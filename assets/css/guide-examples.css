@@ -1,0 +1,18 @@
+.guide-lab{margin:28px 0;padding:clamp(14px,3vw,24px);border:1px solid #d6def6;border-radius:18px;background:#f4f7ff;overflow-wrap:anywhere;line-height:1.55;color:#192343}
+.guide-lab h2{font-size:1.22rem;margin:0 0 16px}
+.guide-lab a,.guide-lab output{display:block;color:#3047aa;font-weight:700;padding-block:10px;text-underline-offset:4px}
+.lab-grid,.lab-fields,.lab-output{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px}
+.lab-output{margin-top:14px}
+.lab-output>div,.lab-grid a{border-radius:12px;background:white;padding:12px 14px}
+.guide-lab strong{display:block;font-size:1.18rem;color:#263fad;margin-top:6px;font-variant-numeric:tabular-nums}
+.guide-lab input[type=number]{display:block;box-sizing:border-box;width:100%;min-height:44px;margin-top:5px;font:inherit;border:1px solid #99a7c4;border-radius:10px;padding:6px 12px;color:#172034;background:white}
+.guide-lab input:invalid{border-color:#be3030}
+.guide-lab :focus-visible{outline:3px solid #3754bc;outline-offset:3px}
+.lab-check{display:flex;align-items:center;gap:12px;padding:10px 0;cursor:pointer;border-bottom:1px solid #dfe4f2;min-height:28px}
+.lab-check input{width:20px;height:20px;flex:none;accent-color:#344db8}
+.lab-check input:checked+span{text-decoration:line-through;color:#546484}
+.guide-lab table{width:100%;border-collapse:collapse;font-size:clamp(13px,2vw,16px);font-variant-numeric:tabular-nums}
+.guide-lab th,.guide-lab td{text-align:start;padding:8px 4px;border-bottom:1px solid #d2d9ee}
+.guide-lab td{white-space:nowrap}
+body[data-rp-page=guides] main :is(article,.hero){min-width:0;overflow-wrap:anywhere}
+body[data-rp-page=guides] main .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}

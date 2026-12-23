@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,7 +95,7 @@
       <p>Randomly Pick hızlı ve basit rastgele kararlar için tarayıcı tabanlı bir araç setidir. Wheel of Names, Lucky Draw, Ladder Draw, takım ayırma, yazı tura ve zar atma içerir.</p>
 
       <h2>İşletmeci ve yayıncı</h2>
-      <p>Randomly Pick Juntae Ko tarafından işletilmektedir. Hizmet soruları, iş teklifleri ve hata bildirimleri newgotae@gmail.com adresine gönderilebilir.</p>
+      <p>Randomly Pick Juntae Ko tarafından işletilmektedir. Hizmet soruları, iş teklifleri ve hata bildirimleri <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> adresine gönderilebilir.</p>
 
       <h2>Odaklandığımız noktalar</h2>
       <ul>
@@ -106,17 +107,22 @@
 
       <h2>Nasıl çalışır</h2>
       <p>Çoğu etkileşim hız ve kullanım kolaylığı için doğrudan tarayıcıda işlenir. Site, giriş zorunluluğu olmayan hafif bir web uygulaması olarak tasarlanmıştır.</p>
-      <p>Temel girdiler ve çekiliş durumu tarayıcı içinde yerel olarak işlenir. Bazı özellikler localStorage kullanabilir, ancak katılımcı listeleri ve durum bilgisi harici bir entegrasyon açıkça gerektirmedikçe sunucularımızda saklanmaz.</p>
+      <p>Çarkın başlangıç hızı rastgele değişir. Çark durduğunda okun gösterdiği dilim kazanır. Tekrara izin verilirse her kayıt ayrı bir dilim alır.</p>
+      <p>Takım aracı listeyi ve ayarları localStorage alanında saklar. Merdiven de isimleri, sonuç etiketlerini, yolları ve ilerlemeyi kaydeder. Dil ve bazı puanlar tarayıcı kapanınca kalabilir.</p>
+
+      <h2><a href="/tr/guides/">Kılavuzlar</a></h2>
+      <p>Kılavuzlarda katılım koşulları, yinelenen kayıtlar ve çekilişin tekrarı ele alınır. Araçla uyuşmayan bir açıklama görürseniz metni ve bağlantıyı işletmeciye gönderin.</p>
 
       <h2>Reklamlar, çerezler ve onay</h2>
-      <p>Site Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback ve benzeri araçlar kullanabilir. Bu sağlayıcılar verileri kendi politikalarına göre işleyebilir.</p>
-      <p>EEA, Birleşik Krallık ve İsviçre ziyaretçileri için kişiselleştirilmiş reklamlar gösterilmeden önce onay istenebilir. Onay yoksa reklamlar sınırlı veya kişiselleştirilmemiş olabilir.</p>
+      <p>Bazı sayfalar Google AdSense reklamları gösterebilir. Google ve reklam ortakları dahil üçüncü taraflar reklamları ölçmek ve bu veya başka sitelere önceki ziyaretlere göre reklam sunmak için çerez kullanabilir.</p>
+      <p>EEA, Birleşik Krallık ve İsviçre’de kişiselleştirilmiş reklamlar için Google, onayladığı bir izin yönetim platformu (<a href="https://support.google.com/adsense/answer/13554116?hl=tr" rel="noreferrer">CMP</a>) üzerinden izin alınmasını şart koşar. İzin mesajı görünürse tercihlerinizi seçin.</p>
+      <p><a href="/tr/privacy/#advertising">Google iş ortağı sitelerin verilerini nasıl kullanır?</a></p>
 
       <h2>Politikalar</h2>
       <p><a href="/tr/contact/">İletişim</a> · <a href="/tr/privacy/">Gizlilik Politikası</a> · <a href="/tr/terms/">Kullanım Koşulları</a></p>
 
       <h2>İletişim</h2>
-      <p>Hizmet veya iş birliğiyle ilgili sorularınızı newgotae@gmail.com adresine gönderebilirsiniz.</p>
+      <p>Hizmet veya iş birliğiyle ilgili sorularınızı <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> adresine gönderebilirsiniz.</p>
       <div class="links">
         <a class="btn" href="/tr/">Ana sayfaya dön</a>
       </div>

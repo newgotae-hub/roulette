@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>Per capire traffico e rendimento pubblicitario e migliorare il servizio.</li>
       </ul>
 
-      <h2>3. Elaborazione locale nel browser</h2>
-      <p>Le funzioni principali di estrazione casuale sono progettate per essere eseguite nel tuo browser. Alcune funzioni di comodità possono usare spazio di archiviazione del browser come localStorage, ma gli elenchi dei partecipanti e lo stato dell’estrazione non vengono salvati sui nostri server salvo quando una integrazione di terze parti lo richiede espressamente.</p>
+      <h2 id="storage">3. Elaborazione locale nel browser</h2>
+      <p>Lo strumento per le squadre salva elenco e impostazioni in localStorage. La scala vi salva nomi, etichette dei risultati, tracciato e progressi. Lingua e alcuni punteggi possono restare dopo la chiusura del browser.</p>
+      <p>La ruota passa gli elenchi alle squadre o ai giochi di estrazione tramite sessionStorage nella stessa scheda. La destinazione elimina la voce alla lettura e accetta elenchi salvati da meno di 90 secondi.</p>
+      <p>Su dispositivi condivisi, chiudi le schede degli strumenti e cancella i dati di randomly-pick.com nelle impostazioni del browser. Elimina separatamente i CSV scaricati e le liste copiate.</p>
 
-      <h2>4. Cookie e servizi di terze parti</h2>
-      <p>Il sito può usare cookie, localStorage o tecnologie simili per funzioni principali, analisi e pubblicità. Possiamo inoltre usare servizi di terze parti come Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity e Userback, che possono trattare dati secondo le proprie politiche. Per i visitatori nello SEE, nel Regno Unito e in Svizzera, il consenso può essere richiesto tramite banner o CMP prima di mostrare annunci personalizzati. In assenza di consenso, la pubblicità può essere limitata o non personalizzata.</p>
+      <h2 id="advertising">4. Cookie e servizi di terze parti</h2>
+      <p>Alcune pagine usano Google Tag Manager per gestire i tag e Google Analytics per misurare visite e interazioni. Al caricamento Google può ricevere URL e indirizzo IP e usare cookie per distinguere le visite.</p>
+      <p>Alcune pagine possono mostrare annunci Google AdSense. Terze parti, tra cui Google e i suoi partner pubblicitari, possono usare cookie per misurare gli annunci e mostrarli in base alle visite precedenti a questo o ad altri siti.</p>
+      <p>Per gli annunci personalizzati nello SEE, nel Regno Unito e in Svizzera, Google richiede il consenso tramite una piattaforma di gestione del consenso (<a href="https://support.google.com/adsense/answer/13554116?hl=it" rel="noreferrer">CMP</a>) certificata da Google. Se appare un avviso, scegli le tue preferenze.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=it" rel="noreferrer">Utilizzo dei dati dei siti partner da parte di Google</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=it" rel="noreferrer">Disattiva gli annunci personalizzati di Google</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=it" rel="noreferrer">Componente per disattivare Google Analytics</a></li>
+      </ul>
 
       <h2>5. Conservazione e diritti degli utenti</h2>
       <p>Conserviamo le informazioni solo per il tempo necessario per motivi operativi o legali. Quando applicabile, puoi richiedere accesso, correzione o cancellazione dei tuoi dati personali.</p>
 
       <h2>6. Contatto</h2>
-      <p>Per domande sulla privacy, contattaci all’indirizzo newgotae@gmail.com.</p>
+      <p>Per domande sulla privacy, contattaci all’indirizzo <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/it/contact/">Contatti</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/it/">Torna alla home</a>
       </div>

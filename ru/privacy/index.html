@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>Чтобы понимать трафик и рекламную эффективность и улучшать сервис.</li>
       </ul>
 
-      <h2>3. Локальная обработка в браузере</h2>
-      <p>Основные функции случайного выбора работают в вашем браузере. Некоторые вспомогательные функции могут использовать хранилище браузера, например localStorage, но списки участников и состояние розыгрыша не сохраняются на наших серверах, если только этого явно не требует сторонняя интеграция.</p>
+      <h2 id="storage">3. Локальная обработка в браузере</h2>
+      <p>Деление на команды сохраняет список и настройки в localStorage. Лестница хранит там имена, названия результатов, схему и ход игры. Язык и некоторые рекорды могут сохраниться после закрытия браузера.</p>
+      <p>Колесо передаёт список в команды или игры через sessionStorage в той же вкладке. Страница назначения удаляет запись при чтении и принимает списки, сохранённые менее 90 секунд назад.</p>
+      <p>На общем устройстве закройте вкладки с инструментами и удалите данные randomly-pick.com в настройках браузера. Загруженные CSV и скопированные списки удалите отдельно.</p>
 
-      <h2>4. Cookie и сторонние сервисы</h2>
-      <p>Сайт может использовать cookie, localStorage и аналогичные технологии для основной работы, аналитики и рекламы. Мы также можем использовать сторонние сервисы, такие как Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity и Userback, которые могут обрабатывать данные по своим собственным правилам. Для посетителей из ЕЭЗ, Великобритании и Швейцарии перед показом персонализированной рекламы может запрашиваться согласие через баннер или CMP. При отсутствии согласия реклама может быть ограниченной или неперсонализированной.</p>
+      <h2 id="advertising">4. Cookie и сторонние сервисы</h2>
+      <p>На некоторых страницах Google Tag Manager управляет тегами, а Google Analytics измеряет посещения и действия. При загрузке Google может получить URL и IP-адрес и различать посещения с помощью файлов cookie.</p>
+      <p>Некоторые страницы могут показывать рекламу Google AdSense. Третьи лица, включая Google и рекламных партнёров, могут использовать cookie для оценки рекламы и её показа с учётом прошлых посещений этого и других сайтов.</p>
+      <p>Для персонализированной рекламы в ЕЭЗ, Великобритании и Швейцарии Google требует согласия через сертифицированную Google платформу управления согласием (<a href="https://support.google.com/adsense/answer/13554116?hl=ru" rel="noreferrer">CMP</a>). Если появится запрос, выберите свои настройки.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=ru" rel="noreferrer">Как Google использует данные сайтов-партнёров</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=ru" rel="noreferrer">Отключить персонализацию рекламы Google</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=ru" rel="noreferrer">Дополнение для отключения Google Analytics</a></li>
+      </ul>
 
       <h2>5. Срок хранения и права пользователей</h2>
       <p>Мы храним данные только столько, сколько необходимо по операционным или юридическим причинам. Когда это применимо, вы можете запросить доступ, исправление или удаление своих персональных данных.</p>
 
       <h2>6. Контакты</h2>
-      <p>По вопросам конфиденциальности пишите на newgotae@gmail.com.</p>
+      <p>По вопросам конфиденциальности пишите на <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/ru/contact/">Контакты</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/ru/">Вернуться на главную</a>
       </div>

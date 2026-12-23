@@ -61,10 +61,45 @@ body[data-rp-page] .party-layout .warn{color:#ab3124!important}
 #party-finish{display:flex;gap:8px;padding:13px}
 #party-finish button{flex:1;font-size:14px;min-height:40px}
 #party-finish #party-copy{background:#ecebff;color:#4637df;border:0}
-.party-notes{max-width:950px;margin:50px auto 0;padding:26px 4px 0;border-top:1px solid var(--rp-line);line-height:1.75;color:#545f7a;word-break:keep-all}
-.party-notes h2{font-weight:770;font-size:21px;color:var(--rp-ink)}
+.party-notes,.party-reading{max-width:990px;margin:48px auto 0;padding:30px 4px 0;border-top:1px solid var(--rp-line);line-height:1.7;color:#4e5973;overflow-wrap:anywhere}
+.party-notes:lang(ko){word-break:keep-all}
+.party-notes h2{font-weight:790;font-size:25px;line-height:1.35;color:var(--rp-ink)}
+.party-notes h3{font-weight:740;font-size:18px;color:var(--rp-ink);line-height:1.4}
 .party-notes p{margin:10px 0;font-size:15px}
-.party-notes a{color:#5146ed;display:inline-block;margin:13px 20px 0 0;font-size:14px;font-weight:630}
+.party-notes .party-intro{max-width:85ch;margin-top:13px}
+.party-classroom{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:34px;padding:25px 0 15px;margin-top:22px;border-block:1px solid var(--rp-line)}
+.party-classroom h3{display:flex;align-items:center;gap:10px}
+.party-classroom h3:before{content:"";flex:none;width:11px;height:11px;border-radius:50%;background:#f6a627}
+.party-classroom>div+div h3:before{background:#14a284}
+.party-seats,.party-stalls{background:#fff;border:1px solid var(--rp-line);border-radius:14px;padding:4px 14px;margin:16px 0;color:var(--rp-ink);font-size:14px}
+.party-seats>div{display:grid;align-items:baseline;grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:12px;padding:9px 0}
+.party-seats>div+div{border-top:1px solid #e9ecf3}
+.party-seats bdi,.party-intro bdi{white-space:nowrap}
+.party-seats dt,.party-stalls dt{font-weight:680}
+.party-seats dt b{margin-inline-start:4px;color:#5347d5;font-size:13px}
+.party-seats dd{color:#4e5973}
+.party-stalls{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:14px 0;text-align:center}
+.party-stalls>div{padding:0 4px}
+.party-stalls>div+div{border-inline-start:1px solid var(--rp-line)}
+.party-stalls dd,.party-stalls span{display:flex;align-items:center;justify-content:center;gap:6px}
+.party-stalls dd{margin-top:5px}
+.party-stalls span{gap:3px}
+.party-stalls i{width:11px;height:11px;border-radius:50%;background:#7566e9}
+.party-stalls>div:nth-child(2) i{background:#16a888}
+.party-stalls>div:last-child i{background:#f49649}
+.party-explain{margin-top:24px}
+.party-reading{display:flex;gap:10px 26px;flex-wrap:wrap;padding-top:21px}
+.party-reading a{color:#4c41ce;font-size:14px;font-weight:650;text-decoration:underline;text-underline-offset:4px}
+.party-reading a:hover{color:#241e81}
+.rp-ad+.party-reading{margin-top:64px}
+@media(max-width:800px){
+  .party-classroom{grid-template-columns:minmax(0,1fr);gap:12px;padding:20px 0 10px}
+  .party-classroom h3,.party-explain h3{font-size:16px}
+  .party-seats,.party-stalls{font-size:13px}
+  .party-seats{padding-inline:10px}
+  .party-stalls i{width:9px;height:9px}
+  .party-reading{gap:12px 18px;margin-top:26px}
+}
 @media(min-width:951px) and (max-width:1160px){
 .party-layout{gap:12px;grid-template-columns:225px minmax(0,1fr) 220px}.party-modes{width:57%}.party-modes button{font-size:14px;gap:7px;padding:9px}.party-modes button svg{width:30px}.party-heading{padding-inline:12px}.party-heading h2{font-size:15px}.party-heading h2>svg{display:none}
 }
@@ -163,6 +198,5 @@ html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] #hero-title{
 @media(min-width:951px){body[data-rp-page=party] .rp-head-actions{max-width:13%}body[data-rp-page=party] #rp-full{white-space:normal;line-height:1.22;overflow-wrap:anywhere}#rp-full svg{flex:none}}
 
 @media(min-width:951px) and (max-height:795px){html:not(:lang(ko)) .party-modes{top:46px}}
-html:lang(ja) .party-notes p,html:lang(zh) .party-notes p{word-break:normal;overflow-wrap:anywhere}
 
 .party-footer{display:flex;justify-content:center;flex-wrap:wrap;gap:10px 24px;color:#535e79;font-size:14px}

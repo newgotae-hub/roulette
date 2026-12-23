@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>ट्रैफ़िक और विज्ञापन प्रदर्शन को समझकर सेवा बेहतर करने के लिए।</li>
       </ul>
 
-      <h2>3. ब्राउज़र में स्थानीय प्रोसेसिंग</h2>
-      <p>मुख्य रैंडम-ड्रॉ सुविधाएँ आपके ब्राउज़र में चलने के लिए बनाई गई हैं। कुछ सुविधाएँ localStorage जैसे ब्राउज़र स्टोरेज का उपयोग कर सकती हैं, लेकिन प्रतिभागी सूची और ड्रॉ स्थिति हमारे सर्वर पर तब तक संग्रहीत नहीं होती जब तक किसी बाहरी इंटीग्रेशन को इसकी आवश्यकता न हो।</p>
+      <h2 id="storage">3. ब्राउज़र में स्थानीय प्रोसेसिंग</h2>
+      <p>टीम टूल सूची और सेटिंग को localStorage में रखता है। सीढ़ी टूल नाम, परिणाम के लेबल, रास्ते और प्रगति भी रखता है। भाषा और कुछ खेलों के अंक ब्राउज़र बंद करने के बाद भी रह सकते हैं।</p>
+      <p>पहिया उसी टैब में sessionStorage से सूची टीम या ड्रॉ गेम को भेजता है। अगला पेज पढ़ते ही प्रविष्टि मिटाता है और केवल 90 सेकंड से कम पुरानी सूची लेता है।</p>
+      <p>साझा डिवाइस पर टूल के सभी टैब बंद करें और ब्राउज़र सेटिंग में randomly-pick.com का साइट डेटा मिटाएँ। डाउनलोड की गई CSV और कॉपी की गई सूचियाँ अलग से हटाएँ।</p>
 
-      <h2>4. कुकीज़ और तृतीय-पक्ष सेवाएँ</h2>
-      <p>साइट मुख्य कार्य, एनालिटिक्स और विज्ञापन के लिए कुकीज़, localStorage या समान तकनीकों का उपयोग कर सकती है। हम Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity और Userback जैसी तृतीय-पक्ष सेवाएँ भी उपयोग कर सकते हैं, जो अपनी नीतियों के अनुसार डेटा प्रोसेस कर सकती हैं। EEA, UK और Switzerland के आगंतुकों के लिए व्यक्तिगत विज्ञापन दिखाने से पहले बैनर या CMP के माध्यम से सहमति माँगी जा सकती है। सहमति न मिलने पर विज्ञापन सीमित या गैर-व्यक्तिगत हो सकते हैं।</p>
+      <h2 id="advertising">4. कुकीज़ और तृतीय-पक्ष सेवाएँ</h2>
+      <p>कुछ पेज टैग प्रबंधन के लिए Google Tag Manager और विज़िट व गतिविधि मापने के लिए Google Analytics इस्तेमाल करते हैं। सेवाएँ लोड होने पर Google को URL और IP पता मिल सकता है और कुकी से विज़िट पहचानी जा सकती हैं।</p>
+      <p>कुछ पेज Google AdSense के विज्ञापन दिखा सकते हैं। Google और उसके विज्ञापन साझेदार जैसे तीसरे पक्ष कुकी से विज्ञापनों का असर माप सकते हैं और इस या अन्य साइटों पर पिछली विज़िट के आधार पर विज्ञापन दिखा सकते हैं।</p>
+      <p>EEA, यूनाइटेड किंगडम और स्विट्ज़रलैंड में व्यक्तिगत विज्ञापनों के लिए Google अपने प्रमाणित सहमति प्रबंधन प्लेटफ़ॉर्म (<a href="https://support.google.com/adsense/answer/13554116?hl=hi" rel="noreferrer">CMP</a>) से सहमति लेना ज़रूरी मानता है। संदेश दिखे तो अपनी प्राथमिकताएँ चुनें।</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=hi" rel="noreferrer">Google पार्टनर साइटों के डेटा का उपयोग कैसे करता है</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=hi" rel="noreferrer">Google के व्यक्तिगत विज्ञापन बंद करें</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=hi" rel="noreferrer">Google Analytics ऑप्ट-आउट ऐड-ऑन</a></li>
+      </ul>
 
       <h2>5. संग्रह अवधि और उपयोगकर्ता अधिकार</h2>
       <p>हम जानकारी को केवल उतने समय तक रखते हैं जितना परिचालन या कानूनी कारणों से आवश्यक हो। जहाँ लागू हो, आप अपने व्यक्तिगत डेटा की पहुँच, सुधार या हटाने का अनुरोध कर सकते हैं।</p>
 
       <h2>6. संपर्क</h2>
-      <p>गोपनीयता से जुड़े प्रश्नों के लिए newgotae@gmail.com पर संपर्क करें।</p>
+      <p>गोपनीयता से जुड़े प्रश्नों के लिए <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> पर संपर्क करें।</p>
+      <p><a href="/hi/contact/">संपर्क</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/hi/">होम पर वापस जाएँ</a>
       </div>

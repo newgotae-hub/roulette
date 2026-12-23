@@ -219,6 +219,12 @@ for (const rel of REQUIRED_GUIDE_FILES.filter((file) => fs.existsSync(path.join(
   const html = readFile(rel);
   const locale = LOCALES.find((name) => rel.startsWith(`${name}/`));
   const prefix = locale ? `/${locale}` : '';
+  if (rel.includes('/guides/') || rel.startsWith('guides/')) {
+    const slug = rel.split('/').at(-2);
+    if (slug !== 'guides' && (!html.includes('data-lab="' + slug + '"') || html.includes('class="ref"'))) {
+      findings.push(rel + ': missing guide example or legacy duplicate article.');
+    }
+  }
   const expectedLinks = [`${prefix}/about/`, `${prefix}/privacy/`, `${prefix}/contact/`];
   for (const href of expectedLinks) {
     if (!html.includes(`href="${href}"`)) {

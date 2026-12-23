@@ -120,7 +120,70 @@ function translatePlay(main,slug,u,games) {
     });
 }
 
+const strategies = require('./game-strategies');
+// Each diagram has a question state and a worked answer. Directions refer to
+// board coordinates, including in right-to-left UI locales.
+const diagrams = {
+  snake: [4,'● . . . / . ■ ▶ .','● ← ↑ . / . . ■ .'],
+  'sudoku-mini': [4,'1 ? 3 . / . 4 . 2 / 2 . 4 . / . 3 . 1','1 2 3 4 / . 4 . 2 / 2 . 4 . / . 3 . 1'],
+  'number-merge': [4,'2 2 4 4','4 8 . .'],
+  'brick-breaker': [3,'▤ ▤ ▤','+10 +12 +14'],
+  'memory-match': [3,'♣♣ ♦♦ ♥♥','+12 +14 +16'],
+  minesweeper: [2,'1 1 / 1 ?','1 1 / 1 ⚑'],
+  'reaction-tap': [5,'160 180 200 220 240','160 180 200 220 240'],
+  'color-lines': [5,'● ● ● ● ? / . . . . ●','● ● ● ● ● / . . . . ↑'],
+  'bubble-pop': [3,'● ● ● / ● ● ●','● ● ● / ● ● ●'],
+  'sequence-flash': [4,'① ② ② +④','① ② ② ④'],
+  'sliding-puzzle': [4,'13 . 14 15','13 14 15 .'],
+  'connect-four': [7,'● ● ● ? ○ . ○','● ● ● ○ ○ . ○'],
+  'solitaire-mini': [3,'7♣ 6♥ 7♦','7♣ 6♥ 7♦'],
+  'word-swipe': [3,'M O D / G R E','M O D / G R E']
+};
+const results = {
+  snake:'↑  ←', 'sudoku-mini':'2  ·  4', 'number-merge':'4 + 8 = 12',
+  'brick-breaker':'10 + 12 + 14 = 36', 'memory-match':'12 + 14 + 16 = 42',
+  minesweeper:'↘  ⚑', 'reaction-tap':'1000 ÷ 5 = 200 ms', 'color-lines':'5 × 2 = 10',
+  'bubble-pop':'−1 + 1 = 0', 'sequence-flash':'① ② ② ④', 'sliding-puzzle':'14 ←    15 ←',
+  'connect-four':'↓  4', 'solitaire-mini':'7♣  ←  6♥', 'word-swipe':'MO → DE  /  MO ↓ RE'
+};
+function examplePanel(code,slug){
+  const {example,reveal,move,tips}=strategies[code];
+  const {question,answer}=tips[slug];
+  const [columns,start,end]=diagrams[slug];
+  function figure(board,solution){
+    let offset=0;
+    const cells=board.split(' ').filter(x=>x!=='/').map(cell=>{
+      const n=offset++;
+      let tone='';
+      if(cell==='.')tone='empty';
+      else if(cell==='?'||cell==='⚑')tone='spot';
+      else if(/[♦♥]/.test(cell)||slug==='snake'&&cell==='●'||slug==='connect-four'&&cell==='●')tone='red';
+      else if(cell==='○'||cell.includes('④'))tone='gold';
+      else if(cell==='●'||cell==='①')tone='mint';
+      else if(cell==='②')tone='blue';
+      else if(slug==='word-swipe'&&n!==3&&solution||slug==='reaction-tap'&&n===2&&solution||slug==='solitaire-mini'&&n===0&&solution||slug==='sudoku-mini'&&[1,3].includes(n)&&solution)tone='spot';
+      return '<span class="'+tone+'">'+(cell==='.'?'':cell)+'</span>';
+    }).join('');
+    return '<div class="pg-ex-grid" '+(solution?'aria-hidden="true"':'role="img" aria-label="'+esc(board)+'"')+'>'+cells+'</div>';
+  }
+  return '<section class="pg-example" aria-labelledby="pg-example-title">'+
+    '<div class="pg-ex-picture" dir="ltr" style="--columns:'+columns+'">'+figure(start,false)+figure(end,true)+
+    '<b dir="ltr" aria-hidden="true">'+esc(results[slug])+'</b></div>'+
+    '<div class="pg-ex-copy"><h2 id="pg-example-title">'+esc(example)+'</h2><p>'+esc(question)+'</p>'+
+    '<details><summary>'+esc(reveal)+'</summary><p>'+esc(answer)+'</p></details></div></section>';
+}
+function chooser(code) {
+  const {choose,choices}=strategies[code];
+  const games=['reaction-tap','sudoku-mini','connect-four','number-merge'];
+  const list=games.map((slug,i)=>{
+    const title=code==='ko'?koTitles[slugs.indexOf(slug)]:code==='en'?enTitles[slugs.indexOf(slug)]:content[code].games[slug].title;
+    return '<li><a href="'+route(code,slug)+'">'+esc(title)+'</a><p>'+esc(choices[i])+'</p></li>';
+  });
+  return '<details class="pg-chooser"><summary>'+esc(choose)+'</summary><ul>'+list.join('')+'</ul></details>';
+}
+const extraStart='<!-- game exercise -->', extraEnd='<!-- /game exercise -->';
 function generate(sourceHtml,slug,code) {
+  sourceHtml=sourceHtml.replace(/<!-- game exercise -->[\s\S]*?<!-- \/game exercise -->/g,'');
   const translated=content[code], ui=translated?.ui||source[code];
   const {head,foot}=chrome(code,slug,ui);
   const game=translated?.games[slug];
@@ -159,6 +222,9 @@ function generate(sourceHtml,slug,code) {
       .replace('<div class="pg-library">','<section class="pg-library" data-adsense-content="library" data-ad-after>')
       .replace(/<\/a><\/div>\s*<\/main>/,'</a></section>\n </main>');
   }
+  const before=slug?'<section class="pg-related">':'<div class="pg-tabs"';
+  if(!html.includes(before))throw Error('No insertion point: '+code+' '+slug);
+  html=html.replace(before,extraStart+(slug?examplePanel(code,slug):chooser(code))+extraEnd+before);
   if(!html.includes('hreflang="'+code+'"')||!html.includes('<details class="pg-language"'))throw Error('Invalid chrome '+code+'/'+slug);
   return html;
 }

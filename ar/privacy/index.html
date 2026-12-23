@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>لفهم حركة الزيارات وأداء الإعلانات وتحسين الخدمة.</li>
       </ul>
 
-      <h2>3. المعالجة المحلية داخل المتصفح</h2>
-      <p>تم تصميم وظائف السحب الأساسية لتعمل داخل متصفحك. قد تستخدم بعض الميزات المساعدة مساحة تخزين المتصفح مثل localStorage، لكن قوائم المشاركين وحالة السحب لا تُخزَّن على خوادمنا ما لم يتطلب تكامل خارجي ذلك بشكل واضح.</p>
+      <h2 id="storage">3. المعالجة المحلية داخل المتصفح</h2>
+      <p>تحفظ أداة الفرق القائمة والإعدادات في localStorage. وتحفظ أداة السلم الأسماء وتسميات النتائج والمسارات والتقدم. قد تبقى اللغة وبعض النقاط بعد إغلاق المتصفح.</p>
+      <p>تستخدم العجلة sessionStorage لنقل القوائم إلى الفرق أو ألعاب السحب في التبويب نفسه. تحذف صفحة الوصول السجل عند قراءته وتقبل القوائم التي لم يمضِ على حفظها 90 ثانية.</p>
+      <p>على جهاز مشترك، أغلق تبويبات الأدوات وامسح بيانات randomly-pick.com من إعدادات المتصفح. احذف ملفات CSV المنزلة والقوائم المنسوخة بشكل منفصل.</p>
 
-      <h2>4. ملفات تعريف الارتباط وخدمات الجهات الخارجية</h2>
-      <p>قد يستخدم الموقع ملفات تعريف الارتباط أو localStorage أو تقنيات مشابهة للوظائف الأساسية والتحليلات والإعلانات. وقد نستخدم أيضًا خدمات خارجية مثل Google AdSense وGoogle Analytics وGoogle Tag Manager وMicrosoft Clarity وUserback، وقد تعالج هذه الخدمات البيانات وفقًا لسياساتها الخاصة. بالنسبة للزوار في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، قد يُطلب الاختيار عبر لافتة موافقة أو CMP قبل عرض الإعلانات المخصصة. إذا لم تتوفر الموافقة، فقد تكون الإعلانات محدودة أو غير مخصصة.</p>
+      <h2 id="advertising">4. ملفات تعريف الارتباط وخدمات الجهات الخارجية</h2>
+      <p>تستخدم بعض الصفحات Google Tag Manager لإدارة العلامات وGoogle Analytics لقياس الزيارات والتفاعلات. عند التحميل قد تتلقى Google رابط الصفحة وعنوان IP وتستخدم ملفات تعريف الارتباط لتمييز الزيارات.</p>
+      <p>قد تعرض بعض الصفحات إعلانات Google AdSense. قد تستخدم جهات خارجية، منها Google وشركاؤها الإعلانيون، ملفات تعريف الارتباط لقياس الإعلانات وعرضها بناءً على زيارات سابقة لهذا الموقع أو لمواقع أخرى.</p>
+      <p>تشترط Google لعرض إعلانات مخصّصة في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا الحصول على الموافقة عبر منصة إدارة موافقة (<a href="https://support.google.com/adsense/answer/13554116?hl=ar" rel="noreferrer">CMP</a>) معتمدة منها. إذا ظهر طلب موافقة فحدّد تفضيلاتك.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=ar" rel="noreferrer">كيف تستخدم Google بيانات المواقع الشريكة</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=ar" rel="noreferrer">إيقاف تخصيص إعلانات Google</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=ar" rel="noreferrer">إضافة إيقاف Google Analytics</a></li>
+      </ul>
 
       <h2>5. مدة الاحتفاظ والحقوق</h2>
       <p>نحتفظ بالمعلومات فقط للمدة اللازمة لأسباب تشغيلية أو قانونية. وعند انطباق ذلك، يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها.</p>
 
       <h2>6. التواصل</h2>
-      <p>للاستفسارات المتعلقة بالخصوصية، تواصل معنا عبر newgotae@gmail.com.</p>
+      <p>للاستفسارات المتعلقة بالخصوصية، تواصل معنا عبر <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/ar/contact/">اتصل بنا</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/ar/">العودة إلى الرئيسية</a>
       </div>

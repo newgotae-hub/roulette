@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const trust = require('./trust-content');
 const {
   ALL_LOCALES,
   NON_KO_LOCALES,
@@ -31,7 +32,6 @@ const I18N = {
       emailLabel: '이메일',
       operatorLabel: '운영자',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick 운영과 문의 응답은 아래 이메일 창구를 기준으로 처리됩니다.',
       policyLabel: '안내 페이지',
       aboutLabel: '소개',
       privacyLabel: '개인정보처리방침',
@@ -65,11 +65,11 @@ const I18N = {
         },
         {
           title: '3. 브라우저 내부 처리',
-          body: 'Randomly Pick의 핵심 추첨 기능은 브라우저 안에서 동작하도록 설계되어 있습니다. 일부 편의 기능은 localStorage 같은 브라우저 저장소를 사용할 수 있지만, 사용자가 입력한 명단과 현재 추첨 상태는 별도 전송이 필요한 외부 서비스가 없는 한 서버에 저장되지 않습니다.'
+          content: 'storage'
         },
         {
           title: '4. 쿠키와 외부 서비스',
-          body: '사이트는 기본 기능, 방문 분석, 광고 운영을 위해 쿠키, localStorage 또는 유사 기술을 사용할 수 있습니다. 또한 Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback 같은 외부 서비스를 사용할 수 있으며, 이들 서비스는 각자의 정책에 따라 데이터를 처리할 수 있습니다. EEA, 영국, 스위스처럼 관련 법령이나 광고 플랫폼 정책이 적용되는 지역에서는 개인 맞춤 광고 전에 동의 배너나 CMP를 통해 선택을 요청할 수 있으며, 동의가 없으면 비개인화 광고 또는 제한된 광고만 표시될 수 있습니다.'
+          content: 'partners'
         },
         {
           title: '5. 보관 기간과 이용자 권리',
@@ -131,7 +131,6 @@ const I18N = {
       emailLabel: 'Email',
       operatorLabel: 'Operator',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick is operated and supported through the contact channel below.',
       policyLabel: 'Policy links',
       aboutLabel: 'About',
       privacyLabel: 'Privacy Policy',
@@ -165,11 +164,11 @@ const I18N = {
         },
         {
           title: '3. Browser-local processing',
-          body: 'The core random-draw features are designed to run in your browser. Some convenience features may use browser storage such as localStorage, but participant lists and draw state are not stored on our servers unless a third-party integration specifically requires it.'
+          content: 'storage'
         },
         {
           title: '4. Cookies and third-party services',
-          body: 'The site may use cookies, localStorage, or similar technologies for core functionality, analytics, and advertising. We may also use third-party services such as Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, and Userback, each of which may process data under its own policies. For visitors in the EEA, UK, and Switzerland, consent choices may be requested through a banner or CMP before personalized ads are shown. If consent is not available, advertising may be limited or non-personalized.'
+          content: 'partners'
         },
         {
           title: '5. Retention and user rights',
@@ -231,7 +230,6 @@ const I18N = {
       emailLabel: 'メール',
       operatorLabel: '運営者',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick の運営とお問い合わせ対応は、以下のメール窓口を中心に行っています。',
       policyLabel: '関連ページ',
       aboutLabel: 'サイト紹介',
       privacyLabel: 'プライバシーポリシー',
@@ -265,11 +263,11 @@ const I18N = {
         },
         {
           title: '3. ブラウザ内での処理',
-          body: '主要な抽選機能はブラウザ内で動作するよう設計されています。一部の補助機能では localStorage などのブラウザ保存領域を使う場合がありますが、参加者リストや抽選状態は、特定の外部連携が必要な場合を除き、当サイトのサーバーに保存されません。'
+          content: 'storage'
         },
         {
           title: '4. Cookie と外部サービス',
-          body: 'サイトでは基本機能、アクセス解析、広告配信のために Cookie、localStorage、または類似技術を使用する場合があります。また、Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback などの外部サービスを利用する場合があり、各サービスは独自のポリシーに基づいてデータを処理することがあります。EEA、英国、スイスなど、法令や広告プラットフォームの要件が適用される地域では、パーソナライズ広告の前に同意バナーや CMP を通じて選択をお願いする場合があります。同意が得られない場合、非パーソナライズ広告または制限付き広告のみが表示されることがあります。'
+          content: 'partners'
         },
         {
           title: '5. 保存期間と利用者の権利',
@@ -331,7 +329,6 @@ const I18N = {
       emailLabel: '邮箱',
       operatorLabel: '运营者',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick 的运营与咨询回复以上述邮箱渠道为主。',
       policyLabel: '相关页面',
       aboutLabel: '关于本站',
       privacyLabel: '隐私政策',
@@ -365,11 +362,11 @@ const I18N = {
         },
         {
           title: '3. 浏览器本地处理',
-          body: '核心随机抽取功能被设计为在浏览器中运行。部分辅助功能可能会使用 localStorage 等浏览器存储，但除非某些第三方集成功能明确需要，否则参与名单和抽签状态不会存储到我们的服务器。'
+          content: 'storage'
         },
         {
           title: '4. Cookie 与第三方服务',
-          body: '网站可能会为基础功能、统计分析和广告使用 Cookie、localStorage 或类似技术。我们也可能使用 Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback 等第三方服务，这些服务会按照各自的政策处理数据。对于位于 EEA、英国和瑞士的访客，在展示个性化广告前，可能会通过同意横幅或 CMP 请求你的选择。如果无法获得同意，广告可能只会以非个性化或受限形式展示。'
+          content: 'partners'
         },
         {
           title: '5. 保存期限与用户权利',
@@ -431,7 +428,6 @@ const I18N = {
       emailLabel: '電子郵件',
       operatorLabel: '營運者',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick 的營運與聯絡回覆以上述電子郵件管道為主。',
       policyLabel: '相關頁面',
       aboutLabel: '關於本站',
       privacyLabel: '隱私權政策',
@@ -465,11 +461,11 @@ const I18N = {
         },
         {
           title: '3. 瀏覽器本地處理',
-          body: '核心隨機抽取功能設計為在瀏覽器中執行。部分輔助功能可能會使用 localStorage 等瀏覽器儲存空間，但除非某些第三方整合明確需要，否則參與名單與抽籤狀態不會儲存在我們的伺服器。'
+          content: 'storage'
         },
         {
           title: '4. Cookie 與第三方服務',
-          body: '網站可能會為基本功能、流量分析與廣告使用 Cookie、localStorage 或類似技術。我們也可能使用 Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback 等第三方服務，這些服務會依照各自政策處理資料。對於位於 EEA、英國與瑞士的訪客，在顯示個人化廣告前，可能會透過同意橫幅或 CMP 請求你的選擇。若無法取得同意，廣告可能僅以非個人化或受限形式顯示。'
+          content: 'partners'
         },
         {
           title: '5. 保存期間與使用者權利',
@@ -526,8 +522,33 @@ Object.assign(I18N, EXTRA_LEGAL_I18N);
 function esc(value) {
   return String(value)
     .replace(/&/g, '&amp;')
+    .replace(/"/g, '&quot;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;');
+}
+
+const email = 'newgotae@gmail.com';
+const emailLink = `<a dir="ltr" href="mailto:${email}">${email}</a>`;
+function linkedText(value) {
+  return esc(value).replaceAll(email, emailLink);
+}
+
+function consentNotice(locale) {
+  const link = `https://support.google.com/adsense/answer/13554116?hl=${locale}`;
+  return esc(ABOUT_I18N[locale].adsBody2).replace('CMP', `<a href="${link}" rel="noreferrer">CMP</a>`);
+}
+
+function googleLinks(locale) {
+  const text = trust[locale];
+  const hl = ({ 'zh-cn': 'zh-CN', 'zh-tw': 'zh-TW', 'pt-br': 'pt-BR' })[locale] || locale;
+  const links = [
+    ['https://policies.google.com/technologies/partner-sites', text.details],
+    ['https://myadcenter.google.com/', text.settings],
+    ['https://tools.google.com/dlpage/gaoptout', text.optout]
+  ];
+  return '<ul>\n' + links.map(([href, label]) =>
+    `        <li><a href="${href}?hl=${hl}" rel="noreferrer">${esc(label)}</a></li>`
+  ).join('\n') + '\n      </ul>';
 }
 
 function localePath(locale, slug) {
@@ -616,7 +637,8 @@ ${legalCanonicalPatch(slug)}
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -647,56 +669,75 @@ function renderContact(locale) {
   const labels = FOOTER_LABELS[locale];
   const body = `      <h1>${esc(t.heading)}</h1>
       <p>${esc(t.intro)}</p>
-      <p><strong>${esc(t.emailLabel)}:</strong> <a href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
-      <p><strong>${esc(t.operatorLabel)}:</strong> ${esc(t.operatorName)}</p>
-      <p>${esc(t.operatorDetail)}</p>
+      <p><strong>${esc(t.emailLabel)}</strong> · ${emailLink}</p>
+      <p><strong>${esc(t.operatorLabel)}</strong> · <bdi>${esc(t.operatorName)}</bdi></p>
       <p>${esc(t.detail1)}</p>
+      <p>${esc(trust[locale].help)}</p>
       <p>${esc(t.detail2)}</p>
-      <p><strong>${esc(t.policyLabel)}:</strong> <a href="${localePath(locale, 'about')}">${esc(t.aboutLabel || labels.about)}</a> · <a href="${localePath(locale, 'privacy')}">${esc(t.privacyLabel || labels.privacy)}</a> · <a href="${localePath(locale, 'terms')}">${esc(t.termsLabel || labels.terms)}</a></p>`;
+      <h2>${esc(t.policyLabel)}</h2>
+      <p><a href="${localePath(locale, 'about')}">${esc(t.aboutLabel || labels.about)}</a> · <a href="${localePath(locale, 'privacy')}">${esc(t.privacyLabel || labels.privacy)}</a> · <a href="${localePath(locale, 'terms')}">${esc(t.termsLabel || labels.terms)}</a></p>`;
   return layout(locale, 'contact', t.title, t.description, body);
 }
 
 function renderPrivacy(locale) {
   const t = I18N[locale].privacy;
+  const text = trust[locale];
   const sections = t.sections.map((section) => {
+    if (section.content === 'storage') {
+      return `      <h2 id="storage">${esc(section.title)}</h2>
+      <p>${esc(text.storage)}</p>
+      <p>${esc(text.transfer)}</p>
+      <p>${esc(text.erase)}</p>`;
+    }
+    if (section.content === 'partners') {
+      return `      <h2 id="advertising">${esc(section.title)}</h2>
+      <p>${esc(text.analytics)}</p>
+      <p>${esc(text.ads)}</p>
+      <p>${consentNotice(locale)}</p>
+      ${googleLinks(locale)}`;
+    }
     if (section.bullets) {
       return `      <h2>${esc(section.title)}</h2>\n      <ul>\n${section.bullets.map((item) => `        <li>${esc(item)}</li>`).join('\n')}\n      </ul>`;
     }
-    return `      <h2>${esc(section.title)}</h2>\n      <p>${esc(section.body)}</p>`;
+    return `      <h2>${esc(section.title)}</h2>\n      <p>${linkedText(section.body)}</p>`;
   }).join('\n\n');
   const body = `      <h1>${esc(t.heading)}</h1>
       <p class="meta">${esc(t.effective)}</p>
       <p>${esc(t.lead)}</p>
 
-${sections}`;
+${sections}
+      <p><a href="${localePath(locale, 'contact')}">${esc(FOOTER_LABELS[locale].contact)}</a> · <bdi>${esc(I18N[locale].contact.operatorName)}</bdi></p>`;
   return layout(locale, 'privacy', t.title, t.description, body);
 }
 
 function renderTerms(locale) {
   const t = I18N[locale].terms;
-  const sections = t.sections.map((section) => {
+  const sections = t.sections.map((section, index) => {
     if (section.bullets) {
       return `      <h2>${esc(section.title)}</h2>\n      <ul>\n${section.bullets.map((item) => `        <li>${esc(item)}</li>`).join('\n')}\n      </ul>`;
     }
-    return `      <h2>${esc(section.title)}</h2>\n      <p>${esc(section.body)}</p>`;
+    const scope = index === 0 ? `\n      <p>${esc(trust[locale].scope)}</p>` : '';
+    return `      <h2>${esc(section.title)}</h2>\n      <p>${linkedText(section.body)}</p>${scope}`;
   }).join('\n\n');
   const body = `      <h1>${esc(t.heading)}</h1>
       <p class="meta">${esc(t.effective)}</p>
       <p>${esc(t.lead)}</p>
 
-${sections}`;
+${sections}
+      <p><a href="${localePath(locale, 'contact')}">${esc(FOOTER_LABELS[locale].contact)}</a> · <a href="${localePath(locale, 'privacy')}">${esc(FOOTER_LABELS[locale].privacy)}</a></p>`;
   return layout(locale, 'terms', t.title, t.description, body);
 }
 
 function renderAbout(locale) {
   const t = ABOUT_I18N[locale];
+  const text = trust[locale];
   const labels = FOOTER_LABELS[locale];
   if (!t) throw new Error(`Missing about locale data for ${locale}`);
   const body = `      <h1>${esc(t.heading)}</h1>
       <p>${esc(t.intro)}</p>
 
       <h2>${esc(t.operatorTitle)}</h2>
-      <p>${esc(t.operatorBody)}</p>
+      <p>${linkedText(t.operatorBody)}</p>
 
       <h2>${esc(t.focusTitle)}</h2>
       <ul>
@@ -705,17 +746,22 @@ ${t.focusItems.map((item) => `        <li>${esc(item)}</li>`).join('\n')}
 
       <h2>${esc(t.worksTitle)}</h2>
       <p>${esc(t.worksBody1)}</p>
-      <p>${esc(t.worksBody2)}</p>
+      <p>${esc(text.wheel)}</p>
+      <p>${esc(text.storage)}</p>
+
+      <h2><a href="${localePath(locale, 'guides')}">${esc(text.guide)}</a></h2>
+      <p>${esc(text.editorial)}</p>
 
       <h2>${esc(t.adsTitle)}</h2>
-      <p>${esc(t.adsBody1)}</p>
-      <p>${esc(t.adsBody2)}</p>
+      <p>${esc(text.ads)}</p>
+      <p>${consentNotice(locale)}</p>
+      <p><a href="${localePath(locale, 'privacy')}#advertising">${esc(text.details)}</a></p>
 
       <h2>${esc(t.policiesTitle)}</h2>
       <p><a href="${localePath(locale, 'contact')}">${esc(labels.contact)}</a> · <a href="${localePath(locale, 'privacy')}">${esc(labels.privacy)}</a> · <a href="${localePath(locale, 'terms')}">${esc(labels.terms)}</a></p>
 
       <h2>${esc(t.contactTitle)}</h2>
-      <p>${esc(t.contactBody)}</p>`;
+      <p>${linkedText(t.contactBody)}</p>`;
   return layout(locale, 'about', t.title, t.description, body);
 }
 

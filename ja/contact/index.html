@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -92,12 +93,13 @@
       <span class="eyebrow">Randomly Pick</span>
       <h1>お問い合わせ</h1>
       <p>サポート、バグ報告、広告・提携に関するご相談は、以下のメールアドレスまでご連絡ください。</p>
-      <p><strong>メール:</strong> <a href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
-      <p><strong>運営者:</strong> Juntae Ko</p>
-      <p>Randomly Pick の運営とお問い合わせ対応は、以下のメール窓口を中心に行っています。</p>
+      <p><strong>メール</strong> · <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
+      <p><strong>運営者</strong> · <bdi>Juntae Ko</bdi></p>
       <p>不具合報告の際は、ページURL、使用言語、端末種類、ブラウザ情報を添えていただくと再現と修正が早くなります。</p>
+      <p>操作手順、期待した結果、実際の結果を添えてください。名前は仮名にし、画像の連絡先は隠してください。ガイドの訂正は該当文もお知らせください。</p>
       <p>広告や提携のご相談では、目的、希望掲載位置、期間をご記載ください。</p>
-      <p><strong>関連ページ:</strong> <a href="/ja/about/">サイト紹介</a> · <a href="/ja/privacy/">プライバシーポリシー</a> · <a href="/ja/terms/">利用規約</a></p>
+      <h2>関連ページ</h2>
+      <p><a href="/ja/about/">サイト紹介</a> · <a href="/ja/privacy/">プライバシーポリシー</a> · <a href="/ja/terms/">利用規約</a></p>
       <div class="links">
         <a class="btn" href="/ja/">ホームへ戻る</a>
       </div>

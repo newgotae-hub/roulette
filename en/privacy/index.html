@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>To understand traffic and advertising performance so we can improve the service.</li>
       </ul>
 
-      <h2>3. Browser-local processing</h2>
-      <p>The core random-draw features are designed to run in your browser. Some convenience features may use browser storage such as localStorage, but participant lists and draw state are not stored on our servers unless a third-party integration specifically requires it.</p>
+      <h2 id="storage">3. Browser-local processing</h2>
+      <p>Team Split saves the roster and settings in localStorage. Ladder Draw saves names, result labels, the ladder layout and progress there too. Language choices and some game scores may also survive a browser restart.</p>
+      <p>Sending a list from the wheel to teams or party draws uses sessionStorage in the same tab. The destination removes the entry when it reads it and accepts lists less than 90 seconds old.</p>
+      <p>On a shared device, close all tool tabs and clear site data for randomly-pick.com in browser settings. Delete downloaded CSV files and copied lists separately.</p>
 
-      <h2>4. Cookies and third-party services</h2>
-      <p>The site may use cookies, localStorage, or similar technologies for core functionality, analytics, and advertising. We may also use third-party services such as Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, and Userback, each of which may process data under its own policies. For visitors in the EEA, UK, and Switzerland, consent choices may be requested through a banner or CMP before personalized ads are shown. If consent is not available, advertising may be limited or non-personalized.</p>
+      <h2 id="advertising">4. Cookies and third-party services</h2>
+      <p>Some pages use Google Tag Manager to manage tags and Google Analytics to measure visits and interactions. Loading Google services may send Google the page URL and IP address. Cookies can help distinguish visits.</p>
+      <p>Some pages may display Google AdSense ads. Third parties including Google and its advertising partners may use cookies to measure ads and serve them based on prior visits to this site or other sites.</p>
+      <p>For personalized ads in the EEA, UK and Switzerland, Google requires consent through a Google-certified consent management platform (<a href="https://support.google.com/adsense/answer/13554116?hl=en" rel="noreferrer">CMP</a>). If a consent message appears, use it to choose your preferences.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=en" rel="noreferrer">How Google uses data from partner sites</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=en" rel="noreferrer">Turn off personalized Google ads</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=en" rel="noreferrer">Google Analytics opt-out add-on</a></li>
+      </ul>
 
       <h2>5. Retention and user rights</h2>
       <p>We keep information only for as long as needed for operational or legal reasons. Where applicable, you may request access, correction, or deletion of your personal data.</p>
 
       <h2>6. Contact</h2>
-      <p>For privacy-related questions, contact us at newgotae@gmail.com.</p>
+      <p>For privacy-related questions, contact us at <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/en/contact/">Contact</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/en/">Back to Home</a>
       </div>

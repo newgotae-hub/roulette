@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -96,6 +97,7 @@
 
       <h2>1. 서비스 범위</h2>
       <p>사이트는 무료 온라인 추첨 도구를 제공합니다. 기능과 화면, 제공 방식은 운영상 필요에 따라 추가·변경·중단될 수 있습니다.</p>
+      <p>추첨과 팀 배정, 게임 결과는 진행자가 확인해 주세요. 중복 참가와 재추첨 규칙은 미리 합의하고, 추첨 기록이 필요하다면 페이지를 닫기 전에 따로 저장하세요. 이 사이트는 결과 인증서를 발급하지 않습니다.</p>
 
       <h2>2. 허용되지 않는 사용</h2>
       <ul>
@@ -114,7 +116,8 @@
       <p>사이트는 외부 분석 도구, 고객지원 도구, 광고 서비스를 사용할 수 있습니다. 해당 서비스 이용에는 각 제공자의 약관과 정책이 추가로 적용될 수 있습니다.</p>
 
       <h2>6. 약관 변경과 문의</h2>
-      <p>약관은 운영상 필요에 따라 바뀔 수 있으며, 변경 후 계속 이용하면 개정 약관에 동의한 것으로 봅니다. 서비스 관련 문의는 newgotae@gmail.com 으로 보내주세요.</p>
+      <p>약관은 운영상 필요에 따라 바뀔 수 있으며, 변경 후 계속 이용하면 개정 약관에 동의한 것으로 봅니다. 서비스 관련 문의는 <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> 으로 보내주세요.</p>
+      <p><a href="/contact/">문의</a> · <a href="/privacy/">개인정보처리방침</a></p>
       <div class="links">
         <a class="btn" href="/">홈으로 돌아가기</a>
       </div>

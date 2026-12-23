@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>Trafik ve reklam performansını anlayıp hizmeti iyileştirmek için.</li>
       </ul>
 
-      <h2>3. Tarayıcı içi yerel işleme</h2>
-      <p>Temel rastgele seçim işlevleri tarayıcınızda çalışacak şekilde tasarlanmıştır. Bazı yardımcı özellikler localStorage gibi tarayıcı depolamasını kullanabilir, ancak katılımcı listeleri ve çekiliş durumu, üçüncü taraf bir entegrasyon açıkça gerektirmedikçe sunucularımızda saklanmaz.</p>
+      <h2 id="storage">3. Tarayıcı içi yerel işleme</h2>
+      <p>Takım aracı listeyi ve ayarları localStorage alanında saklar. Merdiven de isimleri, sonuç etiketlerini, yolları ve ilerlemeyi kaydeder. Dil ve bazı puanlar tarayıcı kapanınca kalabilir.</p>
+      <p>Çark, aynı sekmede takım veya çekiliş oyunlarına listeyi sessionStorage üzerinden aktarır. Hedef sayfa okuduğu kaydı siler ve yalnızca 90 saniyeden yeni listeleri kabul eder.</p>
+      <p>Ortak cihazda araç sekmelerini kapatın ve tarayıcı ayarlarından randomly-pick.com site verilerini silin. İndirilen CSV dosyalarını ve liste kopyalarını ayrıca kaldırın.</p>
 
-      <h2>4. Çerezler ve üçüncü taraf hizmetler</h2>
-      <p>Site; temel işlevler, analiz ve reklam için çerezler, localStorage veya benzer teknolojiler kullanabilir. Ayrıca Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity ve Userback gibi üçüncü taraf hizmetlerden yararlanabiliriz; bu hizmetler verileri kendi politikalarına göre işleyebilir. EEA, Birleşik Krallık ve İsviçre’deki ziyaretçiler için kişiselleştirilmiş reklamlar gösterilmeden önce banner veya CMP üzerinden onay istenebilir. Onay yoksa reklamlar sınırlı veya kişiselleştirilmemiş olabilir.</p>
+      <h2 id="advertising">4. Çerezler ve üçüncü taraf hizmetler</h2>
+      <p>Bazı sayfalar etiket yönetimi için Google Tag Manager, ziyaret ve etkileşim ölçümü için Google Analytics kullanır. Yükleme sırasında Google URL ve IP adresini alabilir ve ziyaretleri çerezlerle ayırt edebilir.</p>
+      <p>Bazı sayfalar Google AdSense reklamları gösterebilir. Google ve reklam ortakları dahil üçüncü taraflar reklamları ölçmek ve bu veya başka sitelere önceki ziyaretlere göre reklam sunmak için çerez kullanabilir.</p>
+      <p>EEA, Birleşik Krallık ve İsviçre’de kişiselleştirilmiş reklamlar için Google, onayladığı bir izin yönetim platformu (<a href="https://support.google.com/adsense/answer/13554116?hl=tr" rel="noreferrer">CMP</a>) üzerinden izin alınmasını şart koşar. İzin mesajı görünürse tercihlerinizi seçin.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=tr" rel="noreferrer">Google iş ortağı sitelerin verilerini nasıl kullanır?</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=tr" rel="noreferrer">Kişiselleştirilmiş Google reklamlarını kapat</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=tr" rel="noreferrer">Google Analytics devre dışı bırakma eklentisi</a></li>
+      </ul>
 
       <h2>5. Saklama süresi ve kullanıcı hakları</h2>
       <p>Bilgileri yalnızca operasyonel veya yasal nedenlerle gerekli olduğu sürece saklarız. Uygulanabildiği durumlarda kişisel verilerinize erişim, düzeltme veya silme talebinde bulunabilirsiniz.</p>
 
       <h2>6. İletişim</h2>
-      <p>Gizlilikle ilgili sorular için newgotae@gmail.com adresine yazın.</p>
+      <p>Gizlilikle ilgili sorular için <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> adresine yazın.</p>
+      <p><a href="/tr/contact/">İletişim</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/tr/">Ana sayfaya dön</a>
       </div>

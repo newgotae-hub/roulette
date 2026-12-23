@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>Um Verkehrsdaten und Werbeleistung zu verstehen und den Dienst zu verbessern.</li>
       </ul>
 
-      <h2>3. Lokale Verarbeitung im Browser</h2>
-      <p>Die zentralen Ziehungsfunktionen sind so ausgelegt, dass sie in Ihrem Browser laufen. Einige Komfortfunktionen können Browserspeicher wie localStorage verwenden, aber Teilnehmerlisten und Ziehungsstatus werden nicht auf unseren Servern gespeichert, sofern dies nicht ausdrücklich durch eine Drittintegration erforderlich ist.</p>
+      <h2 id="storage">3. Lokale Verarbeitung im Browser</h2>
+      <p>Die Teamaufteilung speichert Liste und Einstellungen in localStorage. Die Leiter speichert dort Namen, Ziele, Verlauf und Fortschritt. Sprache und einige Spielstände können nach dem Schließen erhalten bleiben.</p>
+      <p>Das Rad übergibt Listen im selben Tab per sessionStorage an Teams oder Losspiele. Die Zielseite entfernt den Eintrag beim Lesen und übernimmt nur Listen, die jünger als 90 Sekunden sind.</p>
+      <p>Schließen Sie auf gemeinsam genutzten Geräten alle Werkzeug-Tabs und löschen Sie im Browser die Websitedaten für randomly-pick.com. Entfernen Sie CSV-Dateien und kopierte Listen separat.</p>
 
-      <h2>4. Cookies und Drittanbieter</h2>
-      <p>Die Website kann Cookies, localStorage oder ähnliche Technologien für Kernfunktionen, Analysen und Werbung verwenden. Außerdem können Drittanbieter wie Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity und Userback eingebunden werden, die Daten nach ihren eigenen Richtlinien verarbeiten können. Für Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz kann vor personalisierter Werbung eine Einwilligung über ein Banner oder eine CMP abgefragt werden. Ohne Einwilligung kann Werbung eingeschränkt oder nicht personalisiert sein.</p>
+      <h2 id="advertising">4. Cookies und Drittanbieter</h2>
+      <p>Einige Seiten nutzen Google Tag Manager zur Tag-Verwaltung und Google Analytics zur Messung von Besuchen und Interaktionen. Google kann beim Laden die URL und IP-Adresse erhalten und Besuche per Cookie unterscheiden.</p>
+      <p>Auf manchen Seiten kann Google AdSense Werbung zeigen. Drittanbieter wie Google und seine Werbepartner können mit Cookies die Wirkung messen und Anzeigen anhand früherer Besuche auf dieser oder anderen Websites schalten.</p>
+      <p>Für personalisierte Werbung im EWR, im Vereinigten Königreich und in der Schweiz verlangt Google eine Einwilligung über eine von Google zertifizierte Plattform (<a href="https://support.google.com/adsense/answer/13554116?hl=de" rel="noreferrer">CMP</a>). Falls ein Hinweis erscheint, können Sie dort Ihre Auswahl treffen.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=de" rel="noreferrer">So nutzt Google Daten von Partnerseiten</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=de" rel="noreferrer">Personalisierte Google-Werbung deaktivieren</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=de" rel="noreferrer">Browser-Add-on zur Deaktivierung von Google Analytics</a></li>
+      </ul>
 
       <h2>5. Speicherdauer und Rechte</h2>
       <p>Wir speichern Informationen nur so lange, wie es aus betrieblichen oder rechtlichen Gründen erforderlich ist. Soweit anwendbar, können Sie Zugang, Berichtigung oder Löschung Ihrer personenbezogenen Daten verlangen.</p>
 
       <h2>6. Kontakt</h2>
-      <p>Bei Fragen zum Datenschutz kontaktieren Sie uns unter newgotae@gmail.com.</p>
+      <p>Bei Fragen zum Datenschutz kontaktieren Sie uns unter <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/de/contact/">Kontakt</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/de/">Zur Startseite</a>
       </div>

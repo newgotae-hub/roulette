@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,7 +95,7 @@
       <p>Randomly Pick adalah kumpulan alat berbasis browser untuk keputusan acak yang cepat dan sederhana. Di dalamnya ada Wheel of Names, Lucky Draw, Ladder Draw, pembagi tim, lempar koin, dan lempar dadu.</p>
 
       <h2>Operator dan penerbit</h2>
-      <p>Randomly Pick dioperasikan oleh Juntae Ko. Pertanyaan layanan, penawaran bisnis, dan laporan bug dapat dikirim ke newgotae@gmail.com.</p>
+      <p>Randomly Pick dioperasikan oleh Juntae Ko. Pertanyaan layanan, penawaran bisnis, dan laporan bug dapat dikirim ke <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
 
       <h2>Fokus kami</h2>
       <ul>
@@ -106,17 +107,22 @@
 
       <h2>Cara kerja</h2>
       <p>Sebagian besar interaksi diproses langsung di browser agar tetap cepat dan ringan digunakan. Situs ini dirancang sebagai aplikasi web ringan tanpa keharusan login.</p>
-      <p>Masukan inti dan status undian ditangani secara lokal di browser. Beberapa fitur dapat menggunakan localStorage, tetapi daftar peserta dan status undian tidak disimpan di server kami kecuali integrasi eksternal memang memerlukannya.</p>
+      <p>Kecepatan awal roda berubah secara acak. Segmen di bawah penunjuk saat roda berhenti menang. Jika duplikat diizinkan, setiap entri mendapat satu segmen.</p>
+      <p>Pembagi tim menyimpan daftar dan pengaturan di localStorage. Tangga juga menyimpan nama, label hasil, jalur, dan kemajuan. Bahasa dan sebagian skor dapat bertahan setelah peramban ditutup.</p>
+
+      <h2><a href="/id/guides/">Panduan</a></h2>
+      <p>Panduan membahas syarat peserta, entri ganda, dan pengundian ulang. Jika petunjuk berbeda dari alat, kirim kutipan dan tautannya kepada pengelola.</p>
 
       <h2>Iklan, cookie, dan persetujuan</h2>
-      <p>Situs dapat menggunakan Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback, dan alat serupa. Penyedia tersebut dapat memproses data sesuai kebijakan mereka sendiri.</p>
-      <p>Untuk pengunjung di EEA, Inggris, dan Swiss, persetujuan dapat diminta sebelum iklan yang dipersonalisasi ditampilkan. Jika tidak ada persetujuan, iklan dapat dibatasi atau tidak dipersonalisasi.</p>
+      <p>Beberapa halaman dapat menampilkan iklan Google AdSense. Pihak ketiga termasuk Google dan mitra iklannya dapat memakai cookie untuk mengukur iklan dan menayangkannya berdasarkan kunjungan sebelumnya ke situs ini atau situs lain.</p>
+      <p>Untuk iklan yang dipersonalisasi di EEA, Inggris, dan Swiss, Google mewajibkan persetujuan melalui platform pengelolaan izin (<a href="https://support.google.com/adsense/answer/13554116?hl=id" rel="noreferrer">CMP</a>) bersertifikat Google. Jika permintaan muncul, pilih preferensi Anda.</p>
+      <p><a href="/id/privacy/#advertising">Cara Google menggunakan data situs mitra</a></p>
 
       <h2>Kebijakan</h2>
       <p><a href="/id/contact/">Kontak</a> · <a href="/id/privacy/">Kebijakan privasi</a> · <a href="/id/terms/">Ketentuan penggunaan</a></p>
 
       <h2>Kontak</h2>
-      <p>Pertanyaan layanan atau kerja sama dapat dikirim ke newgotae@gmail.com.</p>
+      <p>Pertanyaan layanan atau kerja sama dapat dikirim ke <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
       <div class="links">
         <a class="btn" href="/id/">Kembali ke beranda</a>
       </div>

@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>Untuk memahami trafik dan performa iklan agar layanan bisa ditingkatkan.</li>
       </ul>
 
-      <h2>3. Pemrosesan lokal di browser</h2>
-      <p>Fitur undian utama dirancang untuk berjalan di browser Anda. Beberapa fitur tambahan dapat menggunakan penyimpanan browser seperti localStorage, tetapi daftar peserta dan status undian tidak disimpan di server kami kecuali integrasi pihak ketiga memang memerlukannya.</p>
+      <h2 id="storage">3. Pemrosesan lokal di browser</h2>
+      <p>Pembagi tim menyimpan daftar dan pengaturan di localStorage. Tangga juga menyimpan nama, label hasil, jalur, dan kemajuan. Bahasa dan sebagian skor dapat bertahan setelah peramban ditutup.</p>
+      <p>Roda mengirim daftar ke pembagi tim atau permainan undian melalui sessionStorage di tab yang sama. Halaman tujuan menghapus entri saat membacanya dan menerima daftar berumur kurang dari 90 detik.</p>
+      <p>Pada perangkat bersama, tutup semua tab alat dan hapus data situs randomly-pick.com di pengaturan peramban. Hapus unduhan CSV dan salinan daftar secara terpisah.</p>
 
-      <h2>4. Cookie dan layanan pihak ketiga</h2>
-      <p>Situs dapat menggunakan cookie, localStorage, atau teknologi serupa untuk fungsi utama, analitik, dan iklan. Kami juga dapat menggunakan layanan pihak ketiga seperti Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, dan Userback, yang dapat memproses data sesuai kebijakan masing-masing. Untuk pengunjung di EEA, Inggris, dan Swiss, persetujuan dapat diminta melalui banner atau CMP sebelum iklan yang dipersonalisasi ditampilkan. Jika persetujuan tidak tersedia, iklan dapat dibatasi atau tidak dipersonalisasi.</p>
+      <h2 id="advertising">4. Cookie dan layanan pihak ketiga</h2>
+      <p>Beberapa halaman memakai Google Tag Manager untuk mengelola tag dan Google Analytics untuk mengukur kunjungan serta interaksi. Saat layanan dimuat, Google dapat menerima URL dan alamat IP serta memakai cookie untuk membedakan kunjungan.</p>
+      <p>Beberapa halaman dapat menampilkan iklan Google AdSense. Pihak ketiga termasuk Google dan mitra iklannya dapat memakai cookie untuk mengukur iklan dan menayangkannya berdasarkan kunjungan sebelumnya ke situs ini atau situs lain.</p>
+      <p>Untuk iklan yang dipersonalisasi di EEA, Inggris, dan Swiss, Google mewajibkan persetujuan melalui platform pengelolaan izin (<a href="https://support.google.com/adsense/answer/13554116?hl=id" rel="noreferrer">CMP</a>) bersertifikat Google. Jika permintaan muncul, pilih preferensi Anda.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=id" rel="noreferrer">Cara Google menggunakan data situs mitra</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=id" rel="noreferrer">Nonaktifkan iklan Google yang dipersonalisasi</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=id" rel="noreferrer">Add-on penonaktifan Google Analytics</a></li>
+      </ul>
 
       <h2>5. Retensi dan hak pengguna</h2>
       <p>Kami menyimpan informasi hanya selama diperlukan untuk alasan operasional atau hukum. Jika berlaku, Anda dapat meminta akses, koreksi, atau penghapusan data pribadi Anda.</p>
 
       <h2>6. Kontak</h2>
-      <p>Untuk pertanyaan terkait privasi, hubungi kami di newgotae@gmail.com.</p>
+      <p>Untuk pertanyaan terkait privasi, hubungi kami di <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/id/contact/">Kontak</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/id/">Kembali ke beranda</a>
       </div>

@@ -488,7 +488,7 @@
           <h3 id="faq-title" class="text-base font-semibold text-slate-900">คำถามที่พบบ่อย</h3>
           <details class="mt-3 rounded-lg border border-slate-200 p-3">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">รองรับรูปแบบการกรอกแบบไหนบ้าง?</summary>
-            <p id="faq1-a" class="mt-2 text-sm text-slate-600">ขึ้นบรรทัดใหม่ ช่องว่าง จุลภาค tab อัฒภาค slash และ pipe</p>
+            <p id="faq1-a" class="mt-2 text-sm text-slate-600">ป้อนชื่อหรือผลลัพธ์บรรทัดละรายการ หรือวางจาก Excel ทีละคอลัมน์ ระบบจะเก็บช่องว่างในชื่อไว้</p>
           </details>
           <details class="mt-2 rounded-lg border border-slate-200 p-3">
             <summary id="faq2-q" class="cursor-pointer text-sm font-medium text-slate-900">แก้จำนวนไม่ตรงกันอัตโนมัติได้ไหม?</summary>
@@ -527,37 +527,11 @@
         <div>
           <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">วิธีใช้งาน</h2>
           <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>เตรียมรายการหรือค่าที่จะใช้ใน จับฉลากบันได.</li>
-            <li>ปรับตัวเลือกการสุ่มให้เหมาะกับงานของคุณ.</li>
-            <li>เริ่มสุ่ม ตรวจผลลัพธ์ และทำรอบถัดไปเมื่อจำเป็น.</li>
-            <li>ดูประวัติและส่งออกผลเป็น CSV.</li>
+            <li>วางชื่อสี่คนจากคอลัมน์เดียวใน Excel ใส่รหัสกำกับคนที่ชื่อซ้ำกัน</li>
+            <li>ในช่องผลลัพธ์ให้ใส่ เตรียมงาน สองครั้ง และ เก็บงาน สองครั้ง แยกบรรทัดละงาน</li>
+            <li>ตรวจว่ามีจุดเริ่มและปลายทางอย่างละสี่จุด ตามเส้นแล้วบันทึกการแบ่งงานเป็น CSV</li>
           </ul>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">เครื่องมือนี้คืออะไร?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">จับฉลากบันได เป็นเครื่องมือสุ่มบนเบราว์เซอร์ เหมาะกับกิจกรรม ห้องเรียน และการตัดสินใจแบบรวดเร็ว.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">ข้อมูลและผลลัพธ์อัปเดตทันทีบนหน้าเว็บ และดูง่ายทั้งมือถือและเดสก์ท็อป.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">คำถามที่พบบ่อย</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">ใช้งานบนมือถือได้ดีไหม?</summary>
-              <p class="mt-2 text-sm text-slate-600">ได้ดี เลย์เอาต์จะปรับตามขนาดหน้าจออัตโนมัติ.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">บันทึกประวัติผลได้ไหม?</summary>
-              <p class="mt-2 text-sm text-slate-600">ได้ สามารถส่งออกเป็น CSV ได้.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">รองรับตัวคั่นอินพุตทั่วไปไหม?</summary>
-              <p class="mt-2 text-sm text-slate-600">รองรับ เช่น ขึ้นบรรทัดใหม่ เว้นวรรค และจุลภาค.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">ข้อมูลถูกส่งออกไปยังเซิร์ฟเวอร์ภายนอกไหม?</summary>
-              <p class="mt-2 text-sm text-slate-600">ไม่ ข้อมูลประมวลผลภายในเบราว์เซอร์เท่านั้น.</p>
-            </details>
-          </div>
+          <p class="mt-3 text-sm md:text-base text-slate-600">ชื่อที่เหมือนกันจะรวมกัน แต่งานที่ซ้ำกันยังแยกช่อง หากขาดหนึ่งคนให้ลบงานหนึ่งช่องด้วย</p>
         </div>
         <div>
           <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ลองใช้เครื่องมืออื่น</h2>

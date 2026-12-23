@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,7 +95,7 @@
       <p>Randomly Pick तेज और सरल रैंडम निर्णयों के लिए ब्राउज़र-आधारित टूलकिट है। इसमें Wheel of Names, Lucky Draw, Ladder Draw, टीम विभाजन, कॉइन फ्लिप और डाइस रोल शामिल हैं।</p>
 
       <h2>ऑपरेटर और प्रकाशक</h2>
-      <p>Randomly Pick का संचालन Juntae Ko करते हैं। सेवा संबंधी प्रश्न, व्यावसायिक संपर्क और बग रिपोर्ट newgotae@gmail.com पर भेजी जा सकती हैं।</p>
+      <p>Randomly Pick का संचालन Juntae Ko करते हैं। सेवा संबंधी प्रश्न, व्यावसायिक संपर्क और बग रिपोर्ट <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> पर भेजी जा सकती हैं।</p>
 
       <h2>हम किस पर ध्यान देते हैं</h2>
       <ul>
@@ -106,17 +107,22 @@
 
       <h2>यह कैसे काम करता है</h2>
       <p>अधिकांश इंटरैक्शन गति और उपयोगिता के लिए सीधे ब्राउज़र में प्रोसेस होते हैं। साइट को बिना अकाउंट साइन-इन वाली हल्की वेब ऐप के रूप में बनाया गया है।</p>
-      <p>मुख्य इनपुट और ड्रॉ की स्थिति स्थानीय रूप से ब्राउज़र में संभाली जाती है। कुछ सुविधाएँ localStorage का उपयोग कर सकती हैं, लेकिन प्रतिभागी सूची और ड्रॉ स्थिति हमारे सर्वर पर तब तक संग्रहीत नहीं होती जब तक किसी बाहरी इंटीग्रेशन को इसकी आवश्यकता न हो।</p>
+      <p>पहिए की शुरुआती गति यादृच्छिक होती है। रुकने पर संकेतक के नीचे वाला खंड जीतता है। दोहरी प्रविष्टि की अनुमति देने पर एक नाम को कई खंड मिलते हैं।</p>
+      <p>टीम टूल सूची और सेटिंग को localStorage में रखता है। सीढ़ी टूल नाम, परिणाम के लेबल, रास्ते और प्रगति भी रखता है। भाषा और कुछ खेलों के अंक ब्राउज़र बंद करने के बाद भी रह सकते हैं।</p>
+
+      <h2><a href="/hi/guides/">मार्गदर्शिकाएँ</a></h2>
+      <p>मार्गदर्शिकाएँ पात्रता, दोहरी प्रविष्टियों और दोबारा ड्रॉ के नियम समझाती हैं। निर्देश और टूल अलग दिखें तो संबंधित वाक्य और लिंक संचालक को भेजें।</p>
 
       <h2>विज्ञापन, कुकी और सहमति</h2>
-      <p>साइट Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback और समान टूल का उपयोग कर सकती है। ये प्रदाता अपनी नीतियों के अनुसार डेटा प्रोसेस कर सकते हैं।</p>
-      <p>EEA, UK और Switzerland के विज़िटर्स से व्यक्तिगत विज्ञापन दिखाने से पहले सहमति माँगी जा सकती है। सहमति न होने पर विज्ञापन सीमित या गैर-व्यक्तिगत हो सकते हैं।</p>
+      <p>कुछ पेज Google AdSense के विज्ञापन दिखा सकते हैं। Google और उसके विज्ञापन साझेदार जैसे तीसरे पक्ष कुकी से विज्ञापनों का असर माप सकते हैं और इस या अन्य साइटों पर पिछली विज़िट के आधार पर विज्ञापन दिखा सकते हैं।</p>
+      <p>EEA, यूनाइटेड किंगडम और स्विट्ज़रलैंड में व्यक्तिगत विज्ञापनों के लिए Google अपने प्रमाणित सहमति प्रबंधन प्लेटफ़ॉर्म (<a href="https://support.google.com/adsense/answer/13554116?hl=hi" rel="noreferrer">CMP</a>) से सहमति लेना ज़रूरी मानता है। संदेश दिखे तो अपनी प्राथमिकताएँ चुनें।</p>
+      <p><a href="/hi/privacy/#advertising">Google पार्टनर साइटों के डेटा का उपयोग कैसे करता है</a></p>
 
       <h2>नीतियाँ</h2>
       <p><a href="/hi/contact/">संपर्क</a> · <a href="/hi/privacy/">गोपनीयता नीति</a> · <a href="/hi/terms/">उपयोग की शर्तें</a></p>
 
       <h2>संपर्क</h2>
-      <p>सेवा या साझेदारी से जुड़े प्रश्न newgotae@gmail.com पर भेजें।</p>
+      <p>सेवा या साझेदारी से जुड़े प्रश्न <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> पर भेजें।</p>
       <div class="links">
         <a class="btn" href="/hi/">होम पर वापस जाएँ</a>
       </div>

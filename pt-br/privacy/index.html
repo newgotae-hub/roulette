@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>Para entender tráfego e desempenho de anúncios e melhorar o serviço.</li>
       </ul>
 
-      <h2>3. Processamento local no navegador</h2>
-      <p>Os principais recursos de sorteio foram projetados para rodar no seu navegador. Alguns recursos de conveniência podem usar armazenamento do navegador, como localStorage, mas listas de participantes e o estado do sorteio não são guardados em nossos servidores, salvo quando uma integração de terceiros exigir isso de forma explícita.</p>
+      <h2 id="storage">3. Processamento local no navegador</h2>
+      <p>O gerador de equipes salva a lista e os ajustes no localStorage. A escada salva nomes, destinos, traçado e progresso. O idioma e algumas pontuações também podem permanecer ao fechar o navegador.</p>
+      <p>A roleta usa o sessionStorage para enviar listas às equipes ou aos jogos de sorteio na mesma aba. A página de destino apaga o registro ao lê-lo e aceita listas salvas há menos de 90 segundos.</p>
+      <p>Em dispositivos compartilhados, feche as abas das ferramentas e apague os dados de randomly-pick.com no navegador. Exclua separadamente os arquivos CSV baixados e as listas copiadas.</p>
 
-      <h2>4. Cookies e serviços de terceiros</h2>
-      <p>O site pode usar cookies, localStorage ou tecnologias semelhantes para funções principais, análise e publicidade. Também podemos usar serviços de terceiros como Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity e Userback, que podem tratar dados segundo suas próprias políticas. Para visitantes do EEE, Reino Unido e Suíça, o consentimento pode ser solicitado por banner ou CMP antes da exibição de anúncios personalizados. Sem consentimento, a publicidade pode ser limitada ou não personalizada.</p>
+      <h2 id="advertising">4. Cookies e serviços de terceiros</h2>
+      <p>Algumas páginas usam o Google Tag Manager para gerenciar tags e o Google Analytics para medir visitas e interações. Ao carregar esses serviços, o Google pode receber a URL e o endereço IP e usar cookies para distinguir visitas.</p>
+      <p>Algumas páginas podem exibir anúncios do Google AdSense. Terceiros, como o Google e seus parceiros de publicidade, podem usar cookies para medir anúncios e exibi-los conforme visitas anteriores a este ou a outros sites.</p>
+      <p>Para anúncios personalizados no EEE, Reino Unido e Suíça, o Google exige consentimento por uma plataforma de gestão de consentimento (<a href="https://support.google.com/adsense/answer/13554116?hl=pt-br" rel="noreferrer">CMP</a>) certificada pelo Google. Se aparecer um aviso, defina suas preferências.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=pt-BR" rel="noreferrer">Como o Google usa dados de sites parceiros</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=pt-BR" rel="noreferrer">Desativar anúncios personalizados do Google</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=pt-BR" rel="noreferrer">Complemento para desativar o Google Analytics</a></li>
+      </ul>
 
       <h2>5. Retenção e direitos do usuário</h2>
       <p>Mantemos as informações apenas pelo tempo necessário por motivos operacionais ou legais. Quando aplicável, você pode solicitar acesso, correção ou exclusão dos seus dados pessoais.</p>
 
       <h2>6. Contato</h2>
-      <p>Para dúvidas sobre privacidade, escreva para newgotae@gmail.com.</p>
+      <p>Para dúvidas sobre privacidade, escreva para <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/pt-br/contact/">Contato</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/pt-br/">Voltar ao início</a>
       </div>

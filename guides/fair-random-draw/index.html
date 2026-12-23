@@ -41,6 +41,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/guide-examples.css">
 </head>
 <body data-rp-page="guides">
   <main>
@@ -70,6 +71,7 @@
       <h2>5. 가장 좋은 운영 방식은 단순한 방식입니다</h2>
       <p>규칙이 많을수록 운영자는 설명에 실패하기 쉽습니다. 가능한 한 단순하게 정리하는 편이 안전합니다. 예를 들어 “중복 이름 없음, 당첨 즉시 제외, 결과는 CSV 저장”처럼 세 문장으로 요약되는 규칙이 가장 좋습니다. 사용자가 이해할 수 있는 수준으로 단순화한 뒤, 그 규칙을 끝까지 지키는 것이 진짜 공정성입니다.</p>
 
+      <!-- example --><section class="guide-lab" data-lab="fair-random-draw"><h2>내가 한 번 이상 당첨될 확률</h2><p>한 사람당 응모권 한 장으로, 매회 남아 있는 응모권을 같은 확률로 뽑는 경우입니다. 당첨자를 제외할 때는 경품 수가 참가자 수 이하여야 합니다.</p><div class="lab-fields"><label>참가자 수<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>경품 수<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>당첨자 제외<strong>25%</strong></div><div>중복 당첨 허용<strong>22.97%</strong></div></div></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
       <div class="links">
         <a class="btn" href="/guides/">가이드 목록</a>
         <a class="btn" href="/">룰렛 열기</a>

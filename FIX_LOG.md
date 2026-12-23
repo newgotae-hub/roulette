@@ -8,6 +8,16 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-24
+
+### Publisher content and usability
+
+- Replaced duplicated English article bodies in 16 translations with localized worked examples. All 18 languages now include six task-specific examples, including a CSV sample, class rotation and probability comparisons. Added a release check for missing examples.
+- Replaced generic ladder and number draw steps with role assignments and an incomplete ticket series. Corrected ladder instructions for Excel names with spaces.
+- Added playable strategy exercises for 14 games, game selection guidance and an eight-person worked example for the physics draws across 18 languages.
+- Updated the localized about, privacy, terms and contact pages with storage, ad choices, result handling and reporting instructions.
+- Checked 595 HTML files, browser-tested the 126 guide pages and verified single placements on 144 eligible pages with mocked ads. These checks do not determine Google's review outcome.
+
 ## 2026-12-23
 
 ### Production ad integration

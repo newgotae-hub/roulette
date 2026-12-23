@@ -1,0 +1,866 @@
+{
+  "ko": {
+    "summary": "추첨 규칙에 따라 당첨 확률이 얼마나 달라지는지 비교하고, 발표 순서와 팀별 인원을 정해 보세요. 행사 당일에 쓸 점검표와 기록 양식도 준비했습니다.",
+    "choose": "상황에 맞는 도구 고르기",
+    "options": [
+      "다음 발표자 한 명 뽑기",
+      "번호표로 경품 추첨하기",
+      "청소 구역 하나씩 맡기",
+      "모둠별 인원 나누기",
+      "두 팀의 선공 정하기",
+      "말이 움직일 칸 수 정하기"
+    ],
+    "odds": [
+      "내가 한 번 이상 당첨될 확률",
+      "한 사람당 응모권 한 장으로, 매회 남아 있는 응모권을 같은 확률로 뽑는 경우입니다. 당첨자를 제외할 때는 경품 수가 참가자 수 이하여야 합니다.",
+      "참가자 수",
+      "경품 수",
+      "당첨자 제외",
+      "중복 당첨 허용"
+    ],
+    "check": [
+      "행사 시작 전 점검표",
+      "명단과 접수 마감 시각을 확인했다.",
+      "등수별 인원과 예비 당첨자 수를 정했다.",
+      "중복 당첨과 재추첨 기준을 공지했다.",
+      "가상 명단으로 화면과 음량을 확인했다.",
+      "결과를 저장할 담당자를 정했다."
+    ],
+    "record": [
+      "당첨 기록 예시",
+      "회차",
+      "참가 코드",
+      "추첨 시각",
+      "공개용 기록에는 이름 대신 참가 코드를 씁니다. 코드와 연락처를 연결하는 파일은 따로 보관하세요.",
+      "예시 CSV 받기"
+    ],
+    "speakers": [
+      "한 명씩 모두 발표하려면",
+      "학생 수",
+      "한 수업의 발표 인원",
+      "필요한 수업 횟수",
+      "마지막 수업 발표 인원"
+    ],
+    "teams": [
+      "팀별 인원 미리 보기",
+      "팀 수",
+      "가장 큰 팀과 작은 팀의 인원 차이가 한 명 이내가 되도록 나눕니다. 실력은 계산에 포함하지 않습니다."
+    ]
+  },
+  "en": {
+    "summary": "Compare repeat-win rules, plan a full class rotation or work out group sizes. Use the checklist and sample log to run a live draw.",
+    "choose": "Choose by task",
+    "options": [
+      "Pick the next speaker",
+      "Draw a ticket number",
+      "Assign one duty per person",
+      "Split a group into teams",
+      "Decide which side starts",
+      "Roll for spaces to move"
+    ],
+    "odds": [
+      "Chance of winning at least once",
+      "Each person has one ticket. Every remaining ticket is equally likely on each draw. Without repeat wins, prizes cannot outnumber entrants.",
+      "Entrants",
+      "Prizes",
+      "Exclude previous winners",
+      "Allow repeat wins"
+    ],
+    "check": [
+      "Before going live",
+      "Check the final list and closing time.",
+      "Set the number of winners and reserves per prize tier.",
+      "Announce repeat-win and redraw rules.",
+      "Test the screen and sound with dummy entries.",
+      "Assign someone to save the results."
+    ],
+    "record": [
+      "Sample draw log",
+      "Round",
+      "Entry code",
+      "Draw time",
+      "Use entry codes in the public log. Keep the file that links codes to contact details separate.",
+      "Download sample CSV"
+    ],
+    "speakers": [
+      "One turn per student",
+      "Students",
+      "Speakers per lesson",
+      "Lessons needed",
+      "Speakers in the last lesson"
+    ],
+    "teams": [
+      "Preview group sizes",
+      "Teams",
+      "The largest and smallest teams differ by at most one person. This calculation ignores skill levels."
+    ]
+  },
+  "ja": {
+    "summary": "重複当選のルールで確率がどう変わるかを比べたり、発表に必要な授業数や班の人数を計算したりできます。当日の確認表と記録例もあります。",
+    "choose": "目的から選ぶ",
+    "options": [
+      "次の発表者を選ぶ",
+      "抽選券の番号を引く",
+      "一人ずつ係を割り当てる",
+      "班に分ける",
+      "先攻を決める",
+      "進むマス数を決める"
+    ],
+    "odds": [
+      "自分が一度以上当たる確率",
+      "一人一枚で、残った券は毎回どれも同じ確率で当たるとします。重複当選なしの場合、景品数は参加者数までです。",
+      "参加者数",
+      "景品数",
+      "当選者を除外",
+      "重複当選あり"
+    ],
+    "check": [
+      "本番前の確認表",
+      "最終名簿と締切時刻を確認した。",
+      "各賞の当選者数と補欠数を決めた。",
+      "重複当選と引き直しのルールを伝えた。",
+      "仮の名簿で画面と音量を確認した。",
+      "結果の保存担当を決めた。"
+    ],
+    "record": [
+      "抽選記録の例",
+      "回",
+      "参加コード",
+      "抽選時刻",
+      "公開用の記録には参加コードを使い、連絡先との対応表は別に保管します。",
+      "CSVの例を保存"
+    ],
+    "speakers": [
+      "全員が一度ずつ発表するには",
+      "生徒数",
+      "授業ごとの発表者数",
+      "必要な授業数",
+      "最後の授業の発表者数"
+    ],
+    "teams": [
+      "班ごとの人数",
+      "班の数",
+      "人数差が一人以内になるように分けます。実力差は考慮しません。"
+    ]
+  },
+  "zh-cn": {
+    "summary": "比较不同中奖规则下的概率，计算全班轮流发言需要几节课，预览各组人数。现场抽奖还可使用核对表和记录样例。",
+    "choose": "按用途选择",
+    "options": [
+      "选出下一位发言人",
+      "抽取奖券号码",
+      "每人分配一项任务",
+      "分组",
+      "决定哪方先开始",
+      "决定前进几格"
+    ],
+    "odds": [
+      "个人至少中奖一次的概率",
+      "假设每人一张券，每轮剩余的券机会均等。若不能重复中奖，奖品数不能超过人数。",
+      "参与人数",
+      "奖品数",
+      "排除已中奖者",
+      "允许重复中奖"
+    ],
+    "check": [
+      "开始前的核对表",
+      "已核对最终名单和截止时间。",
+      "已确定各奖项的获奖和候补人数。",
+      "已公布重复中奖和重抽规则。",
+      "已用模拟名单测试屏幕和音量。",
+      "已指定保存结果的负责人。"
+    ],
+    "record": [
+      "抽奖记录示例",
+      "轮次",
+      "参与编号",
+      "抽奖时间",
+      "公开记录时使用参与编号，编号与联系方式的对照表请单独保存。",
+      "下载 CSV 样例"
+    ],
+    "speakers": [
+      "每位同学发言一次",
+      "学生人数",
+      "每节课发言人数",
+      "所需课时",
+      "最后一节课发言人数"
+    ],
+    "teams": [
+      "各组人数预览",
+      "组数",
+      "各组人数最多相差一人，计算时未考虑能力差异。"
+    ]
+  },
+  "zh-tw": {
+    "summary": "比較不同中獎規則下的機率，試算全班輪流發言需要幾堂課，預覽各組人數。現場抽獎也能使用檢查表和紀錄範例。",
+    "choose": "依用途選擇",
+    "options": [
+      "選出下一位發言人",
+      "抽出獎券號碼",
+      "每人分配一項任務",
+      "分組",
+      "決定哪方先開始",
+      "決定前進幾格"
+    ],
+    "odds": [
+      "個人至少中獎一次的機率",
+      "假設每人一張券，每輪剩餘的券機會均等。若不能重複中獎，獎品數不得超過人數。",
+      "參加人數",
+      "獎品數",
+      "排除已中獎者",
+      "允許重複中獎"
+    ],
+    "check": [
+      "開始前的檢查表",
+      "已核對最終名單與截止時間。",
+      "已決定各獎項的正取和備取人數。",
+      "已公布重複中獎和重抽規則。",
+      "已用模擬名單測試畫面與音量。",
+      "已指定儲存結果的負責人。"
+    ],
+    "record": [
+      "抽獎紀錄範例",
+      "輪次",
+      "參加編號",
+      "抽獎時間",
+      "公開紀錄請使用參加編號，將編號與聯絡資訊對照表分開保管。",
+      "下載 CSV 範例"
+    ],
+    "speakers": [
+      "每位同學發言一次",
+      "學生人數",
+      "每堂課發言人數",
+      "所需堂數",
+      "最後一堂課發言人數"
+    ],
+    "teams": [
+      "各組人數預覽",
+      "組數",
+      "各組人數最多相差一人，計算時未考慮能力差異。"
+    ]
+  },
+  "es": {
+    "summary": "Compara probabilidades, planifica turnos de clase y calcula el tamaño de los equipos. Para un evento, usa la lista de control y el registro de ejemplo.",
+    "choose": "Elegir por objetivo",
+    "options": [
+      "Elegir al próximo ponente",
+      "Sortear un número de boleto",
+      "Repartir una tarea por persona",
+      "Formar equipos",
+      "Decidir quién empieza",
+      "Determinar cuántas casillas avanzar"
+    ],
+    "odds": [
+      "Probabilidad de ganar al menos una vez",
+      "Cada persona tiene un boleto y todos los boletos restantes tienen la misma probabilidad en cada ronda. Sin repetir ganadores, no puede haber más premios que participantes.",
+      "Participantes",
+      "Premios",
+      "Excluir a quienes ya ganaron",
+      "Permitir repetir premio"
+    ],
+    "check": [
+      "Antes de empezar",
+      "Verifiqué la lista y la hora de cierre.",
+      "Fijé titulares y suplentes por categoría.",
+      "Anuncié cuándo se puede repetir premio o sorteo.",
+      "Probé imagen y sonido con datos ficticios.",
+      "Asigné a alguien para guardar los resultados."
+    ],
+    "record": [
+      "Ejemplo de registro",
+      "Ronda",
+      "Código",
+      "Hora",
+      "Publica códigos de participación. Guarda por separado la tabla que los vincula a los datos de contacto.",
+      "Descargar CSV de ejemplo"
+    ],
+    "speakers": [
+      "Un turno por estudiante",
+      "Estudiantes",
+      "Ponentes por clase",
+      "Clases necesarias",
+      "Ponentes en la última clase"
+    ],
+    "teams": [
+      "Tamaño de cada equipo",
+      "Equipos",
+      "La diferencia máxima es de una persona. El cálculo no tiene en cuenta la habilidad."
+    ]
+  },
+  "fr": {
+    "summary": "Comparez les probabilités, planifiez les passages en classe et calculez les effectifs par équipe. Une liste de contrôle et un modèle de registre vous aident le jour du tirage.",
+    "choose": "Choisir selon le besoin",
+    "options": [
+      "Choisir la prochaine personne à intervenir",
+      "Tirer un numéro de billet",
+      "Attribuer une tâche par personne",
+      "Former des équipes",
+      "Déterminer qui commence",
+      "Déterminer le nombre de cases à avancer"
+    ],
+    "odds": [
+      "Probabilité de gagner au moins une fois",
+      "Chaque personne a un billet. À chaque tour, tous les billets restants ont la même chance. Sans gain multiple, il faut au moins autant de participants que de lots.",
+      "Participants",
+      "Lots",
+      "Exclure les gagnants précédents",
+      "Autoriser plusieurs gains"
+    ],
+    "check": [
+      "Avant le tirage",
+      "Vérifier la liste finale et l’heure de clôture.",
+      "Fixer le nombre de gagnants et de suppléants par catégorie.",
+      "Annoncer les règles de cumul et de nouveau tirage.",
+      "Tester l’écran et le son avec des données fictives.",
+      "Désigner la personne qui enregistrera les résultats."
+    ],
+    "record": [
+      "Exemple de registre",
+      "Tour",
+      "Code de participation",
+      "Heure",
+      "Publiez les codes de participation. Conservez séparément le fichier reliant ces codes aux coordonnées.",
+      "Télécharger le modèle CSV"
+    ],
+    "speakers": [
+      "Un passage par élève",
+      "Élèves",
+      "Passages par séance",
+      "Séances nécessaires",
+      "Passages à la dernière séance"
+    ],
+    "teams": [
+      "Effectifs par équipe",
+      "Équipes",
+      "Les effectifs diffèrent d’une personne au maximum. Le niveau des joueurs n’entre pas dans le calcul."
+    ]
+  },
+  "de": {
+    "summary": "Vergleiche Gewinnchancen, plane Vorträge im Unterricht und berechne Teamgrößen. Für die Verlosung gibt es eine Checkliste und ein Musterprotokoll.",
+    "choose": "Nach Aufgabe auswählen",
+    "options": [
+      "Nächsten Vortrag auslosen",
+      "Losnummer ziehen",
+      "Pro Person eine Aufgabe verteilen",
+      "Teams bilden",
+      "Bestimmen, wer anfängt",
+      "Felder zum Vorrücken auswürfeln"
+    ],
+    "odds": [
+      "Chance auf mindestens einen Gewinn",
+      "Jede Person hat ein Los. Jedes verbleibende Los hat pro Runde die gleiche Chance. Ohne Mehrfachgewinn darf es höchstens so viele Preise wie Teilnehmende geben.",
+      "Teilnehmende",
+      "Preise",
+      "Bisherige Gewinner ausschließen",
+      "Mehrfachgewinne zulassen"
+    ],
+    "check": [
+      "Vor der Verlosung",
+      "Liste und Anmeldeschluss geprüft.",
+      "Gewinne und Ersatzplätze je Kategorie festgelegt.",
+      "Regeln für Mehrfachgewinne und Neuziehungen erklärt.",
+      "Bild und Ton mit Testdaten geprüft.",
+      "Verantwortliche Person für das Protokoll bestimmt."
+    ],
+    "record": [
+      "Musterprotokoll",
+      "Runde",
+      "Loscode",
+      "Uhrzeit",
+      "Veröffentliche nur Loscodes. Bewahre die Zuordnung zu den Kontaktdaten getrennt auf.",
+      "CSV-Beispiel herunterladen"
+    ],
+    "speakers": [
+      "Ein Vortrag pro Person",
+      "Klassengröße",
+      "Vorträge pro Stunde",
+      "Benötigte Stunden",
+      "Vorträge in der letzten Stunde"
+    ],
+    "teams": [
+      "Personen pro Team",
+      "Teams",
+      "Die Teamgrößen unterscheiden sich um höchstens eine Person. Spielstärke wird nicht berücksichtigt."
+    ]
+  },
+  "pt-br": {
+    "summary": "Compare as chances de ganhar, planeje apresentações na turma e calcule o tamanho das equipes. Para o sorteio ao vivo, use a lista de verificação e o modelo de registro.",
+    "choose": "Escolha pela tarefa",
+    "options": [
+      "Escolher quem vai apresentar",
+      "Sortear um número de bilhete",
+      "Atribuir uma tarefa por pessoa",
+      "Formar equipes",
+      "Decidir quem começa",
+      "Definir quantas casas avançar"
+    ],
+    "odds": [
+      "Chance de ganhar pelo menos uma vez",
+      "Cada pessoa tem um bilhete. Em cada rodada, os bilhetes restantes têm chances iguais. Sem ganhadores repetidos, o número de prêmios não pode superar o de participantes.",
+      "Participantes",
+      "Prêmios",
+      "Excluir quem já ganhou",
+      "Permitir ganhar novamente"
+    ],
+    "check": [
+      "Antes do sorteio",
+      "Conferi a lista final e o horário de encerramento.",
+      "Defini ganhadores e suplentes por categoria.",
+      "Anunciei as regras para ganhar novamente e refazer o sorteio.",
+      "Testei tela e som com dados fictícios.",
+      "Defini quem vai salvar os resultados."
+    ],
+    "record": [
+      "Exemplo de registro",
+      "Rodada",
+      "Código",
+      "Horário",
+      "Publique os códigos de participação. Guarde separadamente a relação entre códigos e dados de contato.",
+      "Baixar exemplo em CSV"
+    ],
+    "speakers": [
+      "Uma apresentação por estudante",
+      "Estudantes",
+      "Apresentações por aula",
+      "Aulas necessárias",
+      "Apresentações na última aula"
+    ],
+    "teams": [
+      "Pessoas por equipe",
+      "Equipes",
+      "A diferença máxima é de uma pessoa. O cálculo não considera o nível de habilidade."
+    ]
+  },
+  "hi": {
+    "summary": "जीतने की संभावनाएँ देखें, कक्षा में बोलने की बारी तय करें और हर टीम के सदस्यों की संख्या निकालें। आयोजन के लिए जाँच सूची और रिकॉर्ड का नमूना भी है।",
+    "choose": "काम के अनुसार चुनें",
+    "options": [
+      "अगला वक्ता चुनें",
+      "टिकट नंबर निकालें",
+      "हर व्यक्ति को एक काम दें",
+      "टीमें बनाएँ",
+      "पहली चाल तय करें",
+      "कितने खाने चलना है तय करें"
+    ],
+    "odds": [
+      "कम से कम एक बार जीतने की संभावना",
+      "हर व्यक्ति का एक टिकट है। हर दौर में बचे सभी टिकटों का मौका बराबर है। दोबारा जीतने की मनाही हो तो पुरस्कारों की संख्या प्रतिभागियों से अधिक नहीं हो सकती।",
+      "प्रतिभागी",
+      "पुरस्कार",
+      "विजेताओं को हटाएँ",
+      "दोबारा जीतने दें"
+    ],
+    "check": [
+      "शुरुआत से पहले जाँचें",
+      "अंतिम सूची और समय सीमा जाँची।",
+      "हर श्रेणी के विजेताओं और वैकल्पिक नामों की संख्या तय की।",
+      "दोबारा जीतने और फिर से ड्रॉ करने के नियम बताए।",
+      "नमूना सूची से स्क्रीन और आवाज़ जाँची।",
+      "नतीजे सहेजने की ज़िम्मेदारी सौंपी।"
+    ],
+    "record": [
+      "रिकॉर्ड का नमूना",
+      "दौर",
+      "भागीदारी कोड",
+      "समय",
+      "सार्वजनिक सूची में कोड लिखें। कोड और संपर्क विवरण की तालिका अलग रखें।",
+      "नमूना CSV डाउनलोड करें"
+    ],
+    "speakers": [
+      "हर छात्र की एक बारी",
+      "छात्र",
+      "हर कक्षा में वक्ता",
+      "कुल कक्षाएँ",
+      "आखिरी कक्षा में वक्ता"
+    ],
+    "teams": [
+      "हर टीम में सदस्य",
+      "टीमें",
+      "टीमों के बीच अधिकतम एक सदस्य का अंतर है। कौशल को गणना में शामिल नहीं किया गया है।"
+    ]
+  },
+  "ar": {
+    "summary": "قارن فرص الفوز وخطط لمشاركة طلاب الصف واحسب حجم كل فريق. استخدم قائمة التحقق ونموذج السجل يوم السحب.",
+    "choose": "اختر حسب المهمة",
+    "options": [
+      "اختيار المتحدث التالي",
+      "سحب رقم تذكرة",
+      "توزيع مهمة لكل شخص",
+      "تكوين فرق",
+      "تحديد من يبدأ",
+      "تحديد عدد خانات التقدم"
+    ],
+    "odds": [
+      "احتمال الفوز مرة واحدة على الأقل",
+      "لكل شخص تذكرة واحدة ولكل التذاكر المتبقية فرصة متساوية في كل جولة. عند منع تكرار الفوز يجب ألا يتجاوز عدد الجوائز عدد المشاركين.",
+      "المشاركون",
+      "الجوائز",
+      "استبعاد الفائزين السابقين",
+      "السماح بتكرار الفوز"
+    ],
+    "check": [
+      "قبل السحب",
+      "راجعت القائمة النهائية وموعد الإغلاق.",
+      "حددت عدد الفائزين والبدلاء في كل فئة.",
+      "أعلنت قواعد تكرار الفوز وإعادة السحب.",
+      "اختبرت الشاشة والصوت ببيانات وهمية.",
+      "حددت المسؤول عن حفظ النتائج."
+    ],
+    "record": [
+      "نموذج سجل السحب",
+      "الجولة",
+      "رمز المشاركة",
+      "الوقت",
+      "انشر رموز المشاركة واحتفظ بجدول الربط بين الرموز وبيانات الاتصال في ملف منفصل.",
+      "تنزيل نموذج CSV"
+    ],
+    "speakers": [
+      "مشاركة واحدة لكل طالب",
+      "الطلاب",
+      "المتحدثون في الحصة",
+      "عدد الحصص المطلوبة",
+      "المتحدثون في الحصة الأخيرة"
+    ],
+    "teams": [
+      "حجم كل فريق",
+      "الفرق",
+      "لا يتجاوز الفرق في العدد شخصًا واحدًا ولا تراعي الحسبة مستوى المهارة."
+    ]
+  },
+  "ru": {
+    "summary": "Сравните шансы на выигрыш, составьте график выступлений и рассчитайте размеры команд. В день розыгрыша пригодятся список проверок и образец журнала.",
+    "choose": "Выберите задачу",
+    "options": [
+      "Выбрать следующего выступающего",
+      "Вытянуть номер билета",
+      "Раздать по одному заданию",
+      "Разбить на команды",
+      "Определить первый ход",
+      "Узнать, на сколько клеток идти"
+    ],
+    "odds": [
+      "Вероятность выиграть хотя бы раз",
+      "У каждого один билет. В каждом раунде все оставшиеся билеты равновероятны. Без повторных выигрышей число призов не должно превышать число участников.",
+      "Участники",
+      "Призы",
+      "Исключать победителей",
+      "Разрешить повторный выигрыш"
+    ],
+    "check": [
+      "Перед розыгрышем",
+      "Проверить список и время окончания регистрации.",
+      "Установить число победителей и запасных по категориям.",
+      "Объявить правила повторного выигрыша и переигровки.",
+      "Проверить экран и звук на вымышленных данных.",
+      "Назначить ответственного за сохранение итогов."
+    ],
+    "record": [
+      "Образец журнала",
+      "Раунд",
+      "Код участника",
+      "Время",
+      "Публикуйте коды участников. Таблицу соответствия кодов контактным данным храните отдельно.",
+      "Скачать образец CSV"
+    ],
+    "speakers": [
+      "По одному выступлению на ученика",
+      "Ученики",
+      "Выступлений за урок",
+      "Всего уроков",
+      "Выступлений на последнем уроке"
+    ],
+    "teams": [
+      "Численность команд",
+      "Команды",
+      "Размеры команд отличаются максимум на одного человека. Уровень игроков не учитывается."
+    ]
+  },
+  "id": {
+    "summary": "Bandingkan peluang menang, rencanakan giliran presentasi, dan hitung ukuran tim. Gunakan daftar periksa dan contoh catatan saat acara berlangsung.",
+    "choose": "Pilih sesuai tugas",
+    "options": [
+      "Pilih pembicara berikutnya",
+      "Undi nomor tiket",
+      "Bagikan satu tugas per orang",
+      "Bentuk tim",
+      "Tentukan siapa yang mulai",
+      "Tentukan jumlah petak untuk maju"
+    ],
+    "odds": [
+      "Peluang menang setidaknya sekali",
+      "Setiap orang punya satu tiket. Semua tiket yang tersisa memiliki peluang yang sama di setiap putaran. Jika pemenang tidak boleh berulang, jumlah hadiah tidak boleh melebihi jumlah peserta.",
+      "Peserta",
+      "Hadiah",
+      "Keluarkan pemenang sebelumnya",
+      "Boleh menang lagi"
+    ],
+    "check": [
+      "Sebelum pengundian",
+      "Periksa daftar akhir dan batas waktu.",
+      "Tentukan jumlah pemenang dan cadangan per kategori.",
+      "Umumkan aturan menang lagi dan pengundian ulang.",
+      "Uji layar dan suara dengan data fiktif.",
+      "Tunjuk petugas untuk menyimpan hasil."
+    ],
+    "record": [
+      "Contoh catatan undian",
+      "Putaran",
+      "Kode peserta",
+      "Waktu",
+      "Gunakan kode peserta untuk publik. Simpan daftar penghubung kode dan kontak secara terpisah.",
+      "Unduh contoh CSV"
+    ],
+    "speakers": [
+      "Satu giliran per siswa",
+      "Siswa",
+      "Pembicara per pertemuan",
+      "Jumlah pertemuan",
+      "Pembicara pada pertemuan terakhir"
+    ],
+    "teams": [
+      "Anggota tiap tim",
+      "Tim",
+      "Selisih ukuran tim paling banyak satu orang. Kemampuan tidak diperhitungkan."
+    ]
+  },
+  "tr": {
+    "summary": "Kazanma olasılıklarını karşılaştırın, sınıfta sunum sırasını planlayın ve takım büyüklüklerini hesaplayın. Çekiliş günü için kontrol listesi ve örnek kayıt da var.",
+    "choose": "Amaca göre seçim",
+    "options": [
+      "Sıradaki konuşmacıyı seç",
+      "Bilet numarası çek",
+      "Kişi başına bir görev dağıt",
+      "Takımlara ayır",
+      "İlk başlayanı belirle",
+      "Kaç kare ilerleyeceğini belirle"
+    ],
+    "odds": [
+      "En az bir kez kazanma olasılığı",
+      "Herkesin bir bileti var. Her turda kalan biletlerin şansı eşit. Tekrar kazanmak yasaksa ödül sayısı katılımcı sayısını aşamaz.",
+      "Katılımcılar",
+      "Ödüller",
+      "Kazananları çıkar",
+      "Tekrar kazanmaya izin ver"
+    ],
+    "check": [
+      "Çekiliş öncesi kontrol",
+      "Son listeyi ve kapanış saatini kontrol ettim.",
+      "Her kategori için kazanan ve yedek sayısını belirledim.",
+      "Tekrar kazanma ve çekilişi yenileme kurallarını açıkladım.",
+      "Örnek verilerle ekranı ve sesi denedim.",
+      "Sonuçları kaydedecek kişiyi belirledim."
+    ],
+    "record": [
+      "Örnek çekiliş kaydı",
+      "Tur",
+      "Katılım kodu",
+      "Saat",
+      "Herkese açık kayıtta kod kullanın. Kodlarla iletişim bilgilerini eşleştiren dosyayı ayrı saklayın.",
+      "Örnek CSV indir"
+    ],
+    "speakers": [
+      "Her öğrenciye bir sıra",
+      "Öğrenci",
+      "Ders başına sunum",
+      "Gereken ders sayısı",
+      "Son dersteki sunumlar"
+    ],
+    "teams": [
+      "Takım başına kişi",
+      "Takımlar",
+      "Takımlar arasında en fazla bir kişilik fark olur. Beceri düzeyi hesaba katılmaz."
+    ]
+  },
+  "it": {
+    "summary": "Confronta le probabilità, pianifica i turni in classe e calcola le dimensioni delle squadre. Per il giorno del sorteggio trovi una lista di controllo e un registro di esempio.",
+    "choose": "Scegli in base allo scopo",
+    "options": [
+      "Scegli chi parla dopo",
+      "Estrai un numero di biglietto",
+      "Assegna un compito a testa",
+      "Forma le squadre",
+      "Decidi chi inizia",
+      "Stabilisci di quante caselle avanzare"
+    ],
+    "odds": [
+      "Probabilità di vincere almeno una volta",
+      "Ogni persona ha un biglietto. A ogni turno i biglietti rimasti hanno la stessa probabilità. Senza vincite multiple, i premi non possono superare i partecipanti.",
+      "Partecipanti",
+      "Premi",
+      "Escludi chi ha già vinto",
+      "Consenti vincite multiple"
+    ],
+    "check": [
+      "Prima del sorteggio",
+      "Controllare elenco finale e orario di chiusura.",
+      "Fissare vincitori e riserve per categoria.",
+      "Annunciare le regole per vincite multiple e nuove estrazioni.",
+      "Provare schermo e audio con dati fittizi.",
+      "Decidere chi salverà i risultati."
+    ],
+    "record": [
+      "Esempio di registro",
+      "Turno",
+      "Codice",
+      "Ora",
+      "Pubblica i codici dei partecipanti. Conserva a parte il file che associa i codici ai recapiti.",
+      "Scarica il CSV di esempio"
+    ],
+    "speakers": [
+      "Un turno per studente",
+      "Studenti",
+      "Interventi per lezione",
+      "Lezioni necessarie",
+      "Interventi nell’ultima lezione"
+    ],
+    "teams": [
+      "Dimensione delle squadre",
+      "Squadre",
+      "Le squadre differiscono al massimo di una persona. Il calcolo non considera il livello dei giocatori."
+    ]
+  },
+  "vi": {
+    "summary": "So sánh xác suất trúng, lên lịch phát biểu và tính sĩ số từng đội. Dùng danh sách kiểm tra và mẫu biên bản trong ngày bốc thăm.",
+    "choose": "Chọn theo mục đích",
+    "options": [
+      "Chọn người phát biểu tiếp theo",
+      "Rút số vé",
+      "Giao mỗi người một việc",
+      "Chia đội",
+      "Chọn bên đi trước",
+      "Xác định số ô di chuyển"
+    ],
+    "odds": [
+      "Xác suất trúng ít nhất một lần",
+      "Mỗi người có một vé. Các vé còn lại có cơ hội như nhau ở mỗi lượt. Nếu không được trúng lại thì số giải không được vượt quá số người tham gia.",
+      "Người tham gia",
+      "Giải thưởng",
+      "Loại người đã trúng",
+      "Cho phép trúng lại"
+    ],
+    "check": [
+      "Trước khi bốc thăm",
+      "Kiểm tra danh sách cuối và giờ chốt.",
+      "Chốt số người trúng và dự bị theo hạng giải.",
+      "Công bố quy tắc trúng lại và bốc lại.",
+      "Thử màn hình và âm thanh bằng dữ liệu giả.",
+      "Phân công người lưu kết quả."
+    ],
+    "record": [
+      "Mẫu biên bản",
+      "Lượt",
+      "Mã tham gia",
+      "Giờ",
+      "Dùng mã khi công bố kết quả. Lưu riêng bảng liên kết mã với thông tin liên hệ.",
+      "Tải mẫu CSV"
+    ],
+    "speakers": [
+      "Mỗi học sinh một lượt",
+      "Học sinh",
+      "Số người phát biểu mỗi tiết",
+      "Số tiết cần có",
+      "Số người phát biểu tiết cuối"
+    ],
+    "teams": [
+      "Số người từng đội",
+      "Số đội",
+      "Các đội chênh lệch tối đa một người. Phép tính không xét trình độ."
+    ]
+  },
+  "th": {
+    "summary": "เปรียบเทียบโอกาสชนะ วางแผนการนำเสนอในชั้นเรียน และคำนวณขนาดทีม พร้อมรายการตรวจสอบและตัวอย่างบันทึกสำหรับวันจับรางวัล",
+    "choose": "เลือกตามงาน",
+    "options": [
+      "เลือกผู้พูดคนถัดไป",
+      "จับหมายเลขบัตร",
+      "มอบหมายงานคนละหนึ่งอย่าง",
+      "แบ่งทีม",
+      "ตัดสินว่าใครเริ่มก่อน",
+      "กำหนดจำนวนช่องที่เดิน"
+    ],
+    "odds": [
+      "โอกาสชนะอย่างน้อยหนึ่งครั้ง",
+      "แต่ละคนมีบัตรหนึ่งใบ บัตรที่เหลือมีโอกาสเท่ากันในแต่ละรอบ หากห้ามชนะซ้ำ จำนวนรางวัลต้องไม่เกินจำนวนผู้เข้าร่วม",
+      "ผู้เข้าร่วม",
+      "รางวัล",
+      "ตัดผู้ชนะออก",
+      "ชนะซ้ำได้"
+    ],
+    "check": [
+      "ตรวจสอบก่อนเริ่ม",
+      "ตรวจรายชื่อสุดท้ายและเวลาปิดรับ",
+      "กำหนดจำนวนผู้ชนะและตัวสำรองแต่ละระดับ",
+      "แจ้งกติกาการชนะซ้ำและจับใหม่",
+      "ทดสอบภาพและเสียงด้วยรายชื่อสมมติ",
+      "กำหนดผู้บันทึกผล"
+    ],
+    "record": [
+      "ตัวอย่างบันทึกผล",
+      "รอบ",
+      "รหัสผู้เข้าร่วม",
+      "เวลา",
+      "ใช้รหัสในการประกาศผล เก็บตารางเชื่อมรหัสกับข้อมูลติดต่อแยกต่างหาก",
+      "ดาวน์โหลด CSV ตัวอย่าง"
+    ],
+    "speakers": [
+      "นักเรียนคนละหนึ่งครั้ง",
+      "นักเรียน",
+      "ผู้นำเสนอต่อคาบ",
+      "จำนวนคาบที่ต้องใช้",
+      "ผู้นำเสนอในคาบสุดท้าย"
+    ],
+    "teams": [
+      "จำนวนคนในแต่ละทีม",
+      "จำนวนทีม",
+      "แต่ละทีมมีจำนวนคนต่างกันไม่เกินหนึ่งคน โดยไม่คิดระดับทักษะ"
+    ]
+  },
+  "nl": {
+    "summary": "Vergelijk winkansen, plan spreekbeurten en bereken de teamgrootte. Gebruik de controlelijst en het voorbeeldlogboek op de dag van de trekking.",
+    "choose": "Kies op basis van je doel",
+    "options": [
+      "Kies de volgende spreker",
+      "Trek een lotnummer",
+      "Verdeel één taak per persoon",
+      "Maak teams",
+      "Bepaal wie begint",
+      "Bepaal hoeveel vakjes je vooruit mag"
+    ],
+    "odds": [
+      "Kans om minstens één keer te winnen",
+      "Iedereen heeft één lot. Alle resterende loten hebben per ronde evenveel kans. Zonder dubbele winnaars kunnen er niet meer prijzen dan deelnemers zijn.",
+      "Deelnemers",
+      "Prijzen",
+      "Eerdere winnaars uitsluiten",
+      "Vaker winnen toestaan"
+    ],
+    "check": [
+      "Vóór de trekking",
+      "Definitieve lijst en sluitingstijd gecontroleerd.",
+      "Aantal winnaars en reserves per categorie bepaald.",
+      "Regels voor meermaals winnen en opnieuw trekken bekendgemaakt.",
+      "Beeld en geluid getest met fictieve gegevens.",
+      "Iemand aangewezen om de uitslag op te slaan."
+    ],
+    "record": [
+      "Voorbeeldlogboek",
+      "Ronde",
+      "Deelnamecode",
+      "Tijd",
+      "Publiceer deelnamecodes. Bewaar het bestand dat codes aan contactgegevens koppelt apart.",
+      "Voorbeeld als CSV downloaden"
+    ],
+    "speakers": [
+      "Eén beurt per leerling",
+      "Leerlingen",
+      "Spreekbeurten per les",
+      "Benodigde lessen",
+      "Spreekbeurten in de laatste les"
+    ],
+    "teams": [
+      "Aantal personen per team",
+      "Teams",
+      "De teams verschillen hooguit één persoon in grootte. Er wordt geen rekening gehouden met speelsterkte."
+    ]
+  }
+}

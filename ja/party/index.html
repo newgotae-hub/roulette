@@ -44,11 +44,17 @@
 <section class="party-card" id="party-output"><div class="party-heading"><h2 id="party-result-title">当選者</h2><button id="party-export" type="button" disabled>CSV</button></div>
 <div id="party-results"></div><div id="party-finish" hidden><button id="party-replay" type="button">リプレイ</button><button id="party-copy" type="button">結果をコピー</button></div></section>
 </section>
-<section class="party-notes" data-adsense-content="party" data-ad-after><h2>抽選の仕組み</h2>
-<p>Excelの名簿を貼り付けてください。1セルにつき1人として扱うので、同姓同名の人には番号を付けます。ゲームを切り替えても同じ名簿を使えます。</p>
-<p>最終バスでは乗車順に上の賞から決まります。夜市ではビー玉が入った屋台ごとにチームを作ります。定員の合計を参加人数に合わせてください。満員の屋台はビー玉を弾き返します。</p>
-<p>毎回違う条件でスタートし、ぶつかるとビー玉の動きが変わります。ゴールを通過した順に結果が記録されます。スキップしても残りの動きを計算します。リプレイでは同じ条件で再現できます。ページの更新前に結果を保存してください。</p>
-<a href="/ja/">ルーレットに戻る</a><a href="/ja/games/">ミニゲーム</a></section></main><footer class="party-footer"><a id="footer-about" href="/ja/about/">サイト紹介</a><a id="footer-guides" href="/ja/guides/">ガイド</a><a id="footer-privacy" href="/ja/privacy/">プライバシーポリシー</a><a id="footer-terms" href="/ja/terms/">利用規約</a><a id="footer-contact" href="/ja/contact/">お問い合わせ</a></footer>
+<section class="party-notes" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
+<h2 id="party-guide-title">8人の授業で役割を決める例</h2>
+<p class="party-intro">Excelの名前の列だけを貼り付け、人数が8人になっているか確認します。空欄は飛ばしますが、同じ名前が2つあればビー玉も2つです。同名の生徒は<bdi>はる A</bdi>、<bdi>はる B</bdi>と区別し、同じ人を二度入力した場合は片方を消します。</p>
+<div class="party-classroom">
+<div><h3>最終バス</h3><p>討論の授業なら、賞の1行目を「司会」1人、2行目を「討論者」3人に設定します。ビー玉はピンや回転する羽根にぶつかりながら進みます。バスの入口を最初に通過した人が司会、続く3人が討論者になり、そこで抽選終了です。結果の一例を示します。</p><dl class="party-seats"><div><dt>司会 <b>1</b></dt><dd><bdi>そら</bdi></dd></div><div><dt>討論者 <b>3</b></dt><dd><bdi>はる B</bdi>、<bdi>りく</bdi>、<bdi>ひな</bdi></dd></div><div><dt>乗車なし <b>4</b></dt><dd><bdi>はる A</bdi>、<bdi>ゆい</bdi>、<bdi>みお</bdi>、<bdi>れん</bdi></dd></div></dl></div>
+<div><h3>夜市</h3><p>同じ名簿で班を作るときは屋台を3つにして「均等に分ける」を選びます。まず各班に2人ずつ、残りの2人分を上から順に1人ずつ加えます。成績や技能は考慮せず、人数をそろえます。</p><dl class="party-stalls"><div><dt>トッポギ</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>スンデ</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>天ぷら</dt><dd><span aria-hidden="true"><i></i><i></i></span><b>2</b></dd></div></dl><p>満員の屋台ではビー玉が跳ね返り、別の屋台を目指します。欠席者が1人いれば、名簿から外してもう一度均等に分けます。7人なら3人、2人、2人です。</p></div>
+</div>
+<div class="party-explain"><h3>発表の順番はどう決める？</h3><p>全員が発表する日はアヒルや橋のレースでゴールした順を使えます。リング脱出では国旗の円盤全体が外側の輪を越えた時点で記録します。「最初に脱出」では最初に出た人、「最後まで残る」では最後に出た人が1位です。三重リングでは回る3つの輪をすべて通過します。</p></div>
+<div class="party-explain"><h3>僅差の結果を確認するには</h3><p>ビー玉の動きは1秒を120段階に分けて計算します。同じ段階で2人が入口を通過しても、その中での通過時刻を比べます。スキップしても残りの計算は続きます。リプレイは同じ出発条件を使い、再抽選では条件が変わります。名簿の編集や再読み込みの前に、順位と時間をCSVで保存しましょう。</p></div>
+</section>
+<div class="party-reading"><a href="/ja/guides/classroom-random-picker/">授業での抽選のコツ</a><a href="/ja/guides/winner-records/">抽選記録の残し方</a><a href="/ja/">ルーレットに戻る</a><a href="/ja/games/">ミニゲーム</a></div></main><footer class="party-footer"><a id="footer-about" href="/ja/about/">サイト紹介</a><a id="footer-guides" href="/ja/guides/">ガイド</a><a id="footer-privacy" href="/ja/privacy/">プライバシーポリシー</a><a id="footer-terms" href="/ja/terms/">利用規約</a><a id="footer-contact" href="/ja/contact/">お問い合わせ</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js"></script>
 <script src="/assets/js/pick-core.js"></script>

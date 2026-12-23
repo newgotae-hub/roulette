@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>เพื่อทำความเข้าใจทราฟฟิกและประสิทธิภาพโฆษณาและปรับปรุงบริการ</li>
       </ul>
 
-      <h2>3. การประมวลผลในเบราว์เซอร์</h2>
-      <p>ฟังก์ชันสุ่มหลักถูกออกแบบให้ทำงานในเบราว์เซอร์ของคุณ ฟีเจอร์เสริมบางอย่างอาจใช้พื้นที่เก็บข้อมูลในเบราว์เซอร์ เช่น localStorage แต่รายชื่อผู้เข้าร่วมและสถานะการจับฉลากจะไม่ถูกเก็บไว้บนเซิร์ฟเวอร์ของเรา เว้นแต่การเชื่อมต่อกับบริการภายนอกจะต้องใช้โดยชัดเจน</p>
+      <h2 id="storage">3. การประมวลผลในเบราว์เซอร์</h2>
+      <p>เครื่องมือแบ่งทีมเก็บรายชื่อและการตั้งค่าใน localStorage ส่วนเกมบันไดเก็บชื่อ ป้ายผลลัพธ์ เส้นทาง และความคืบหน้า ภาษาและคะแนนบางเกมอาจยังอยู่หลังปิดเบราว์เซอร์</p>
+      <p>วงล้อส่งรายชื่อไปยังเครื่องมือแบ่งทีมหรือเกมจับสลากผ่าน sessionStorage ในแท็บเดียวกัน หน้าปลายทางจะลบรายการเมื่ออ่านและรับเฉพาะรายชื่อที่บันทึกไว้ไม่ถึง 90 วินาที</p>
+      <p>หากใช้อุปกรณ์ร่วมกัน ให้ปิดแท็บเครื่องมือทั้งหมดและลบข้อมูลเว็บไซต์ randomly-pick.com ในการตั้งค่าเบราว์เซอร์ ลบไฟล์ CSV ที่ดาวน์โหลดและรายชื่อที่คัดลอกแยกต่างหาก</p>
 
-      <h2>4. คุกกี้และบริการภายนอก</h2>
-      <p>เว็บไซต์อาจใช้คุกกี้ localStorage หรือเทคโนโลยีที่คล้ายกันสำหรับฟังก์ชันหลัก การวิเคราะห์ และโฆษณา เราอาจใช้บริการภายนอก เช่น Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity และ Userback ซึ่งอาจประมวลผลข้อมูลตามนโยบายของตนเอง สำหรับผู้เข้าชมใน EEA สหราชอาณาจักร และสวิตเซอร์แลนด์ อาจมีการขอความยินยอมผ่านแบนเนอร์หรือ CMP ก่อนแสดงโฆษณาแบบปรับตามบุคคล หากไม่มีความยินยอม โฆษณาอาจถูกจำกัดหรือไม่ปรับตามบุคคล</p>
+      <h2 id="advertising">4. คุกกี้และบริการภายนอก</h2>
+      <p>บางหน้าใช้ Google Tag Manager จัดการแท็กและ Google Analytics วัดการเข้าชมและการโต้ตอบ เมื่อโหลดบริการ Google อาจได้รับ URL และที่อยู่ IP และใช้คุกกี้แยกการเข้าชม</p>
+      <p>บางหน้าอาจแสดงโฆษณา Google AdSense บุคคลที่สามรวมถึง Google และพาร์ทเนอร์โฆษณาอาจใช้คุกกี้วัดผลและแสดงโฆษณาตามการเข้าชมเว็บไซต์นี้หรือเว็บไซต์อื่นก่อนหน้า</p>
+      <p>สำหรับโฆษณาเฉพาะบุคคลใน EEA สหราชอาณาจักร และสวิตเซอร์แลนด์ Google กำหนดให้ขอความยินยอมผ่านแพลตฟอร์มจัดการความยินยอม (<a href="https://support.google.com/adsense/answer/13554116?hl=th" rel="noreferrer">CMP</a>) ที่ Google รับรอง หากมีข้อความขอความยินยอม ให้เลือกตามความต้องการ</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=th" rel="noreferrer">วิธีที่ Google ใช้ข้อมูลจากเว็บไซต์พาร์ทเนอร์</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=th" rel="noreferrer">ปิดโฆษณาเฉพาะบุคคลของ Google</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=th" rel="noreferrer">ส่วนเสริมปิดใช้ Google Analytics</a></li>
+      </ul>
 
       <h2>5. ระยะเวลาการเก็บรักษาและสิทธิของผู้ใช้</h2>
       <p>เราจะเก็บข้อมูลไว้เท่าที่จำเป็นด้วยเหตุผลด้านการดำเนินงานหรือกฎหมายเท่านั้น หากกฎหมายที่ใช้บังคับรองรับ คุณสามารถขอเข้าถึง แก้ไข หรือลบข้อมูลส่วนบุคคลของคุณได้</p>
 
       <h2>6. ติดต่อ</h2>
-      <p>หากมีคำถามเกี่ยวกับความเป็นส่วนตัว โปรดติดต่อ newgotae@gmail.com</p>
+      <p>หากมีคำถามเกี่ยวกับความเป็นส่วนตัว โปรดติดต่อ <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
+      <p><a href="/th/contact/">ติดต่อ</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/th/">กลับหน้าแรก</a>
       </div>

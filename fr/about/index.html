@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,7 +95,7 @@
       <p>Randomly Pick est une boîte à outils dans le navigateur pour prendre rapidement des décisions aléatoires. Elle comprend une roue, Lucky Draw, Ladder Draw, générateur d'équipes, pile ou face et lancer de dés.</p>
 
       <h2>Exploitant et éditeur</h2>
-      <p>Randomly Pick est exploité par Juntae Ko. Les questions sur le service, les demandes commerciales et les rapports de bugs sont traités via newgotae@gmail.com.</p>
+      <p>Randomly Pick est exploité par Juntae Ko. Les questions sur le service, les demandes commerciales et les rapports de bugs sont traités via <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
 
       <h2>Nos priorités</h2>
       <ul>
@@ -106,17 +107,22 @@
 
       <h2>Fonctionnement</h2>
       <p>La plupart des interactions sont traitées directement dans le navigateur pour privilégier la rapidité et la simplicité. Le site vise une web app légère sans création de compte.</p>
-      <p>Les entrées principales et l’état des tirages sont gérés localement dans le navigateur. Certaines fonctions peuvent utiliser localStorage, mais les listes et l’état du tirage ne sont pas stockés sur nos serveurs sauf si une intégration externe l’exige.</p>
+      <p>La vitesse initiale de la roue varie au hasard. La case sous la flèche à l’arrêt gagne. Si les doublons sont autorisés, chaque occurrence occupe une case.</p>
+      <p>L’outil de répartition conserve la liste et les réglages dans localStorage. Le tirage à l’échelle y conserve noms, destinations, tracé et progression. La langue et certains scores peuvent aussi subsister après fermeture.</p>
+
+      <h2><a href="/fr/guides/">Guides</a></h2>
+      <p>Les guides expliquent les conditions de participation, les doublons et les nouveaux tirages. Si une consigne diffère de l’outil, envoyez le passage et son lien à l’éditeur.</p>
 
       <h2>Publicité, cookies et consentement</h2>
-      <p>Le site peut utiliser Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback et des outils similaires. Ces fournisseurs peuvent traiter des données selon leurs propres politiques.</p>
-      <p>Pour les visiteurs de l’EEE, du Royaume-Uni et de la Suisse, un consentement peut être demandé avant l’affichage de publicités personnalisées. Sans consentement, la publicité peut être limitée ou non personnalisée.</p>
+      <p>Certaines pages peuvent afficher des annonces Google AdSense. Des tiers, dont Google et ses partenaires publicitaires, peuvent utiliser des cookies pour mesurer les annonces et les diffuser selon vos visites antérieures sur ce site ou d’autres.</p>
+      <p>Pour les annonces personnalisées dans l’EEE, au Royaume-Uni et en Suisse, Google exige un consentement via une plateforme de gestion du consentement (<a href="https://support.google.com/adsense/answer/13554116?hl=fr" rel="noreferrer">CMP</a>) certifiée par Google. Si un message apparaît, indiquez vos préférences.</p>
+      <p><a href="/fr/privacy/#advertising">Utilisation par Google des données des sites partenaires</a></p>
 
       <h2>Politiques</h2>
       <p><a href="/fr/contact/">Contact</a> · <a href="/fr/privacy/">Politique de confidentialité</a> · <a href="/fr/terms/">Conditions d'utilisation</a></p>
 
       <h2>Contact</h2>
-      <p>Les questions sur le service ou les partenariats peuvent être envoyées à newgotae@gmail.com.</p>
+      <p>Les questions sur le service ou les partenariats peuvent être envoyées à <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
       <div class="links">
         <a class="btn" href="/fr/">Retour à l'accueil</a>
       </div>

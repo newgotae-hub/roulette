@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,7 +95,7 @@
       <p>Randomly Pick は、素早くシンプルにランダムな決定を行うためのブラウザベースのツール集です。ルーレット、Lucky Draw、あみだくじ、チーム分け、コイントス、サイコロを提供しています。</p>
 
       <h2>運営者・発行者</h2>
-      <p>Randomly Pick は Juntae Ko が運営しています。サービスに関する質問、ビジネスの相談、不具合報告は newgotae@gmail.com で受け付けています。</p>
+      <p>Randomly Pick は Juntae Ko が運営しています。サービスに関する質問、ビジネスの相談、不具合報告は <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> で受け付けています。</p>
 
       <h2>重視していること</h2>
       <ul>
@@ -106,17 +107,22 @@
 
       <h2>仕組み</h2>
       <p>多くのツール操作は速度と使いやすさを優先してブラウザ内で直接処理されます。アカウント登録なしで使える軽量な Web アプリを目指しています。</p>
-      <p>主要な入力値と抽選状態はブラウザ内で処理されます。localStorage などを使う場合はありますが、特定の外部連携が必要な場合を除き、参加者リストや抽選状態をサーバーに保存しません。</p>
+      <p>ルーレットは初速をランダムに変え、停止時に矢印が指す枠を当選とします。重複を許可した場合、同じ名前でも入力数だけ枠を占めます。</p>
+      <p>チーム分けの名簿と設定、あみだくじの名前、結果欄、線の配置と進行状況は localStorage に保存します。言語や一部ゲームの記録もブラウザを閉じた後に残る場合があります。</p>
+
+      <h2><a href="/ja/guides/">使い方ガイド</a></h2>
+      <p>ガイドでは参加条件、重複、再抽選の判断を解説しています。実際の画面と異なる場合は、該当箇所とページのURLを運営者にお知らせください。</p>
 
       <h2>広告、Cookie、同意</h2>
-      <p>サイトでは Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback などのツールを利用する場合があり、各サービスは独自のポリシーに従ってデータを処理することがあります。</p>
-      <p>EEA、英国、スイスの訪問者には、パーソナライズ広告の前に同意バナーや CMP を通じて選択をお願いする場合があります。同意がない場合、広告は制限付きまたは非パーソナライズとなることがあります。</p>
+      <p>一部のページで Google AdSense の広告を表示することがあります。Googleや広告パートナーなどの第三者はCookieを使い、当サイトや他サイトへの過去の訪問に基づいて広告を配信し、効果を測定する場合があります。</p>
+      <p>EEA、英国、スイスでパーソナライズ広告を表示するには、Google 認定の同意管理プラットフォーム（<a href="https://support.google.com/adsense/answer/13554116?hl=ja" rel="noreferrer">CMP</a>）を通じた同意が必要です。同意画面が表示された場合は希望する設定を選択してください。</p>
+      <p><a href="/ja/privacy/#advertising">Googleによるパートナーサイトのデータ利用</a></p>
 
       <h2>ポリシー</h2>
       <p><a href="/ja/contact/">お問い合わせ</a> · <a href="/ja/privacy/">プライバシーポリシー</a> · <a href="/ja/terms/">利用規約</a></p>
 
       <h2>お問い合わせ</h2>
-      <p>サービスに関するご質問やご提案は newgotae@gmail.com までご連絡ください。</p>
+      <p>サービスに関するご質問やご提案は <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> までご連絡ください。</p>
       <div class="links">
         <a class="btn" href="/ja/">ホームへ戻る</a>
       </div>

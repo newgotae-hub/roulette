@@ -26,7 +26,7 @@
   <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/guides/winner-records/" />
   <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/guides/winner-records/" />
   <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/winner-records/" />
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     body { margin: 0; font-family: "Noto Sans", "Noto Sans KR", "Noto Sans JP", Arial, sans-serif; background: #f8fafc; color: #0f172a; }
     main { max-width: 860px; margin: 0 auto; padding: 32px 18px 64px; line-height: 1.8; }
@@ -41,24 +41,17 @@
     a { color: #111827; }
     .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
-    .panel { margin-top: 22px; padding: 18px 18px; border-radius: 20px; background: #f8fafc; border: 1px solid #e2e8f0; }
-    .ref { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2e8f0; }
-    .ref-title { margin-top: 0; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/guide-examples.css">
 </head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta">Rehber 4 · 2026-03-18</p>
+      <p class="meta">Rehber 4</p>
       <h1>Kazanan kayıtları neden önemlidir</h1>
       <p>Kazanan kayıtları itirazları azaltır, iç devri kolaylaştırır ve çok turlu çekilişlerden sonra gelen soruları yanıtlamayı kolaylaştırır.</p>
-
-      <section class="panel">
-        <h2>Yerel özet</h2>
-        <p>Bu sayfa Türkçe bir özet ile ayrıntılı İngilizce referansı bir araya getirir.</p>
-      </section>
 
       <h2>Önemli noktalar</h2>
       <ul>
@@ -70,33 +63,8 @@
       <h2>Bunu Randomly Pick içinde nasıl uygularsın</h2>
       <p>Her turun hemen ardından sonuçları dışa aktarın; etkinlik bittiğinde yeniden oluşturmaya çalışmayın.</p>
 
-      <section class="ref">
-        <h2>İngilizce ayrıntılı rehber</h2>
-        <p>Aşağıda tam İngilizce sürüm yer alıyor; terimleri karşılaştırmak veya daha ayrıntılı okumak için kullanabilirsiniz.</p>
-        <h3 class="ref-title">Why Winner Records Matter</h3>
-      <p>Many operators focus on the draw itself and leave record-keeping for later. In practice, disputes usually happen after the draw, not during it. Questions like “why was I skipped?”, “was that person already selected?”, or “which round produced that result?” are hard to answer without records. A result log is part of operation quality, not an optional extra.</p>
-
-      <h4>1. Records answer review requests quickly</h4>
-      <p>When you keep results in order, you can immediately verify who was selected in each round. This matters especially for repeated or multi-winner draws, where confusion grows as the number of rounds increases.</p>
-
-      <h4>2. Records separate operator mistakes from tool logic</h4>
-      <p>When somebody complains, you need to know whether the issue came from the random logic, the participant list, or the exclusion settings. Without a record, everything becomes guesswork. With a log, you can narrow the problem much faster.</p>
-
-      <h4>3. Records make internal handoffs easier</h4>
-      <p>In real events, the person who runs the draw is not always the person who answers follow-up questions later. A saved history lets another teammate review the same facts and give a consistent answer.</p>
-
-      <h4>4. What should you keep?</h4>
-      <ul>
-        <li>The draw round and timestamp.</li>
-        <li>The selected winner name or number.</li>
-        <li>Whether winner exclusion was enabled.</li>
-        <li>If needed, which participant list version was used.</li>
-      </ul>
-      <p>You do not always need to store the entire raw input forever, but you should keep enough information to explain the result later.</p>
-
-      <h4>5. CSV export is usually the simplest option</h4>
-      <p>Captures are useful as momentary evidence, but they are harder to search and organize later. CSV files open directly in spreadsheets, are easier to sort, and are practical for managing many draw rounds over time.</p>
-      </section>
+      <section class="guide-lab" data-lab="winner-records"><h2>Örnek çekiliş kaydı</h2><p>Herkese açık kayıtta kod kullanın. Kodlarla iletişim bilgilerini eşleştiren dosyayı ayrı saklayın.</p><table><tr><th><bdi>Tur</bdi></th><th><bdi>Katılım kodu</bdi></th><th><bdi>Saat</bdi></th></tr><tr><td><bdi>1</bdi></td><td><bdi>A007</bdi></td><td><bdi>14:00:05</bdi></td></tr><tr><td><bdi>2</bdi></td><td><bdi>A012</bdi></td><td><bdi>14:00:22</bdi></td></tr><tr><td><bdi>3</bdi></td><td><bdi>A004</bdi></td><td><bdi>14:00:41</bdi></td></tr></table><a download="draw-example.csv" href="data:text/csv;charset=utf-8,%EF%BB%BFTur%2CKat%C4%B1l%C4%B1m%20kodu%2CSaat%0D%0A1%2CA007%2C14%3A00%3A05%0D%0A2%2CA012%2C14%3A00%3A22%0D%0A3%2CA004%2C14%3A00%3A41%0D%0A">Örnek CSV indir ↓</a></section>
+      <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links">
         <a class="btn" href="/tr/guides/">Rehber listesi</a>

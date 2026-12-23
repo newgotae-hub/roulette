@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>About | Randomly Pick</title>
-  <meta name="description" content="About Randomly Pick, its operator, browser-based random tools, guide standards, validation approach, ads, cookies, and policy links." />
+  <meta name="description" content="About Randomly Pick, its operator, browser-based random tools, ads, cookies, and policy links." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/en/about/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/about/" />
@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,39 +95,34 @@
       <p>Randomly Pick is a browser-based toolkit for fast and simple random decisions. It includes Wheel of Names, Lucky Draw, Ladder Draw, Team Split, Coin Flip, and Dice Roll.</p>
 
       <h2>Operator and Publisher</h2>
-      <p>Randomly Pick is operated by Juntae Ko. Service questions, business inquiries, and bug reports are handled through newgotae@gmail.com.</p>
-
-      <h2>Why the site includes guides as well as tools</h2>
-      <p>Random tools alone do not explain how to run a trustworthy draw. In real events, classrooms, streams, and group activities, users need to understand who is included, which rules apply, and how results can be reviewed later. That is why Randomly Pick publishes operation guides and policy pages alongside the interactive tools.</p>
-
-      <h2>Content and guide standards</h2>
-      <p>The guide pages are original site content written around actual tool usage and operating decisions. The focus is not on filling space with keywords, but on explaining practical rules such as list checks, exclusion handling, tool selection, classroom usage, and winner-record management.</p>
-      <p>The <a href="/en/guides/">English guide hub</a> covers tool comparison, fair draw operation, event checklists, classroom usage, and balanced team generation.</p>
+      <p>Randomly Pick is operated by Juntae Ko. Service questions, business inquiries, and bug reports are handled through <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
 
       <h2>What We Focus On</h2>
       <ul>
         <li>Fast input workflows for names and options</li>
-        <li>Clear, reproducible draw results and records</li>
+        <li>Clear results and records for review</li>
         <li>Practical tools for events, classrooms, team splits, and balanced drafts</li>
         <li>Simple export and history handling where available</li>
       </ul>
 
       <h2>How It Works</h2>
-      <p>Most tool interactions are processed directly in your browser for speed and usability. The site is designed as a lightweight web app without account sign-in requirements.</p>
-      <p>Core inputs and draw states are handled locally in the browser. Some convenience features may use localStorage, but participant lists and draw state are not stored on our servers unless a specific third-party integration requires it.</p>
+      <p>The tools calculate draws and team assignments in your browser. You can use the tools and games without creating an account.</p>
+      <p>The wheel varies its launch speed at random. The segment under the pointer when the wheel stops wins. With duplicates enabled, repeated names occupy multiple segments.</p>
+      <p>Team Split saves the roster and settings in localStorage. Ladder Draw saves names, result labels, the ladder layout and progress there too. Language choices and some game scores may also survive a browser restart.</p>
 
-      <h2>Validation before deployment</h2>
-      <p>Before deployment, the site checks metadata, policy links, sitemap coverage, guide discoverability, and the content blocks used for ad-review readiness. The review is not limited to whether the tool works; it also checks whether the surrounding explanation, trust links, and discovery paths remain intact.</p>
+      <h2><a href="/en/guides/">Guides</a></h2>
+      <p>Our guides cover eligibility, duplicate entries and when a redraw is appropriate. If a guide differs from the tool, send the operator the sentence and page link for review.</p>
 
       <h2>Advertising, Cookies, and Consent</h2>
-      <p>The site may use Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback, and similar tools. These providers may process data under their own policies.</p>
-      <p>For visitors in the EEA, UK, and Switzerland, consent choices may be requested before personalized advertising is shown. If consent is unavailable, advertising may be limited or non-personalized.</p>
+      <p>Some pages may display Google AdSense ads. Third parties including Google and its advertising partners may use cookies to measure ads and serve them based on prior visits to this site or other sites.</p>
+      <p>For personalized ads in the EEA, UK and Switzerland, Google requires consent through a Google-certified consent management platform (<a href="https://support.google.com/adsense/answer/13554116?hl=en" rel="noreferrer">CMP</a>). If a consent message appears, use it to choose your preferences.</p>
+      <p><a href="/en/privacy/#advertising">How Google uses data from partner sites</a></p>
 
       <h2>Policies</h2>
       <p><a href="/en/contact/">Contact</a> · <a href="/en/privacy/">Privacy Policy</a> · <a href="/en/terms/">Terms</a></p>
 
       <h2>Contact</h2>
-      <p>Questions or business inquiries can be sent to newgotae@gmail.com.</p>
+      <p>Questions or business inquiries can be sent to <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
       <div class="links">
         <a class="btn" href="/en/">Back to Home</a>
       </div>

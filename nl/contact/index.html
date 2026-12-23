@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -92,12 +93,13 @@
       <span class="eyebrow">Randomly Pick</span>
       <h1>Contact</h1>
       <p>Voor support, bugmeldingen, advertenties of partnerschappen kun je ons mailen via het onderstaande adres.</p>
-      <p><strong>E-mail:</strong> <a href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
-      <p><strong>Beheerder:</strong> Juntae Ko</p>
-      <p>Randomly Pick wordt voornamelijk beheerd en ondersteund via het onderstaande contactkanaal.</p>
+      <p><strong>E-mail</strong> · <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
+      <p><strong>Beheerder</strong> · <bdi>Juntae Ko</bdi></p>
       <p>Stuur bij een probleem ook de pagina-URL, taal, apparaat en browser mee zodat we het sneller kunnen reproduceren.</p>
+      <p>Vermeld de stappen, het verwachte en het werkelijke resultaat. Gebruik verzonnen namen en verberg contactgegevens op schermafbeeldingen. Citeer voor een correctie de betreffende passage.</p>
       <p>Noem bij advertentie- of partnerverzoeken het doel, de gewenste plaatsing en de planning.</p>
-      <p><strong>Belangrijke links:</strong> <a href="/nl/about/">Over ons</a> · <a href="/nl/privacy/">Privacybeleid</a> · <a href="/nl/terms/">Gebruiksvoorwaarden</a></p>
+      <h2>Belangrijke links</h2>
+      <p><a href="/nl/about/">Over ons</a> · <a href="/nl/privacy/">Privacybeleid</a> · <a href="/nl/terms/">Gebruiksvoorwaarden</a></p>
       <div class="links">
         <a class="btn" href="/nl/">Terug naar home</a>
       </div>

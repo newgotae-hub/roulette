@@ -488,7 +488,7 @@
           <h3 id="faq-title" class="text-base font-semibold text-slate-900">FAQ</h3>
           <details class="mt-3 rounded-lg border border-slate-200 p-3">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">どんな入力形式に対応していますか？</summary>
-            <p id="faq1-a" class="mt-2 text-sm text-slate-600">改行・空白・カンマ・タブ・セミコロン・スラッシュ・パイプに対応しています。</p>
+            <p id="faq1-a" class="mt-2 text-sm text-slate-600">名前と結果は一行に一つずつ入力するか、Excelから一列ずつ貼り付けます。名前の中の空白は残ります。</p>
           </details>
           <details class="mt-2 rounded-lg border border-slate-200 p-3">
             <summary id="faq2-q" class="cursor-pointer text-sm font-medium text-slate-900">参加者数と結果数が違っても調整できますか？</summary>
@@ -527,37 +527,11 @@
         <div>
           <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">使い方</h2>
           <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>あみだくじで使う入力リストや値を準備します。</li>
-            <li>用途に合わせて抽選オプションを調整します。</li>
-            <li>抽選を実行して結果を確認し、必要なら次のラウンドを進めます。</li>
-            <li>履歴パネルで結果を確認し、CSVで保存します。</li>
+            <li>Excelの一列から4人の名前を貼り付けます。同姓同名は名簿番号で区別します。</li>
+            <li>準備と片付けを2人ずつにするには、結果欄に「準備」「準備」「片付け」「片付け」を一行ずつ入力します。</li>
+            <li>出発点と到着点が各4つあることを確かめ、線をたどって割り当てをCSVに保存します。</li>
           </ul>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">このツールとは？</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">あみだくじは、イベントや授業、チーム運営に使えるブラウザベースのランダム抽選ツールです。</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">入力データと結果はページ上ですぐ反映され、モバイルとデスクトップの両方で見やすく確認できます。</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">モバイルでも使えますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">はい。画面幅に合わせてレイアウトが自動調整されます。</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">結果履歴は保存できますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">はい。CSVとして書き出せます。</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">入力区切り文字は対応していますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">改行、スペース、カンマなど一般的な区切りに対応しています。</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">入力データは外部に送信されますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">いいえ。データはブラウザ内で処理されます。</p>
-            </details>
-          </div>
+          <p class="mt-3 text-sm md:text-base text-slate-600">同じ名前は一つにまとまりますが、同じ係は入力した数だけ残ります。欠席が一人なら係も一枠減らします。</p>
         </div>
         <div>
           <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">他のツールも使ってみる</h2>

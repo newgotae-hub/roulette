@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -92,12 +93,13 @@
       <span class="eyebrow">Randomly Pick</span>
       <h1>聯絡我們</h1>
       <p>若需技術支援、錯誤回報、廣告投放或合作洽詢，請透過以下信箱聯絡我們。</p>
-      <p><strong>電子郵件:</strong> <a href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
-      <p><strong>營運者:</strong> Juntae Ko</p>
-      <p>Randomly Pick 的營運與聯絡回覆以上述電子郵件管道為主。</p>
+      <p><strong>電子郵件</strong> · <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
+      <p><strong>營運者</strong> · <bdi>Juntae Ko</bdi></p>
       <p>回報問題時，請附上頁面網址、使用語言、裝置類型與瀏覽器資訊，方便我們更快重現問題。</p>
+      <p>請說明操作步驟、預期和實際結果。使用化名並遮住截圖中的聯絡資料。更正指南時請附上相關原文。</p>
       <p>若是廣告或合作洽詢，請一併說明目的、希望曝光的位置與時程。</p>
-      <p><strong>相關頁面:</strong> <a href="/zh-tw/about/">關於本站</a> · <a href="/zh-tw/privacy/">隱私權政策</a> · <a href="/zh-tw/terms/">使用條款</a></p>
+      <h2>相關頁面</h2>
+      <p><a href="/zh-tw/about/">關於本站</a> · <a href="/zh-tw/privacy/">隱私權政策</a> · <a href="/zh-tw/terms/">使用條款</a></p>
       <div class="links">
         <a class="btn" href="/zh-tw/">返回首頁</a>
       </div>

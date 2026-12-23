@@ -17,19 +17,14 @@ const GUIDE_ORDER = [
 const DATA = {
   ja: {
     hubTitle: '抽選ガイド',
-    hubSummary: 'このページでは、Randomly Pick の主要ガイドを日本語で要点整理し、必要に応じて英語の詳細版も確認できるようにしています。ツール選び、公平な抽選運営、授業利用、チーム分け、記録管理までまとめて追えます。',
     backHome: 'ホームに戻る',
     englishGuides: '英語ガイド',
     openGuide: 'ガイドを見る',
     guideList: 'ガイド一覧',
     openTool: 'おすすめツールを開く',
     englishGuide: '英語版ガイド',
-    localizedSummaryHeading: 'このページの要点',
     keyPointsHeading: '確認ポイント',
     usageHeading: 'Randomly Pick で使う時の見方',
-    englishReferenceHeading: '英語の詳細ガイド',
-    referenceIntro: '下には英語版の詳細ガイドをそのまま載せています。用語や補足を確認したいときに使ってください。',
-    hybridNote: 'このページは日本語の要点整理と、英語の詳細リファレンスを続けて読める構成です。',
     trustTitle: '運営情報とポリシー',
     trustBody: 'ガイドと合わせて、運営者情報、お問い合わせ、プライバシーポリシー、利用規約も確認できます。',
     guideWord: 'ガイド',
@@ -98,19 +93,14 @@ const DATA = {
   },
   'zh-cn': {
     hubTitle: '抽签指南',
-    hubSummary: '这个页面把 Randomly Pick 的核心指南先用简体中文整理要点，再附上英文详细版，方便你同时查看操作原则、工具选择、课堂使用、团队分配和记录保存。',
     backHome: '返回首页',
     englishGuides: '英文指南',
     openGuide: '查看指南',
     guideList: '指南列表',
     openTool: '打开推荐工具',
     englishGuide: '英文原版',
-    localizedSummaryHeading: '本页重点',
     keyPointsHeading: '检查重点',
     usageHeading: '在 Randomly Pick 中怎么用',
-    englishReferenceHeading: '英文详细指南',
-    referenceIntro: '下面附上英文详细版，适合对照术语或继续查看完整说明。',
-    hybridNote: '本页先提供中文重点摘要，再继续附上英文详细参考内容。',
     trustTitle: '站点信息与政策',
     trustBody: '除了指南之外，你也可以继续查看运营者信息、联系方式、隐私政策和使用条款。',
     guideWord: '指南',
@@ -179,19 +169,14 @@ const DATA = {
   },
   'zh-tw': {
     hubTitle: '抽籤指南',
-    hubSummary: '這個頁面會先用繁體中文整理 Randomly Pick 的重點指南，再附上英文詳細版，方便你同時查看工具選擇、公開抽籤、課堂使用、分隊與記錄保存。',
     backHome: '返回首頁',
     englishGuides: '英文指南',
     openGuide: '查看指南',
     guideList: '指南列表',
     openTool: '開啟推薦工具',
     englishGuide: '英文原版',
-    localizedSummaryHeading: '本頁重點',
     keyPointsHeading: '檢查重點',
     usageHeading: '在 Randomly Pick 中怎麼用',
-    englishReferenceHeading: '英文詳細指南',
-    referenceIntro: '下方附上英文詳細版，適合對照術語或繼續查看完整說明。',
-    hybridNote: '本頁先提供中文重點摘要，後面再接上英文詳細參考內容。',
     trustTitle: '網站資訊與政策',
     trustBody: '除了指南之外，你也可以繼續查看營運者資訊、聯絡方式、隱私權政策與使用條款。',
     guideWord: '指南',
@@ -260,19 +245,14 @@ const DATA = {
   },
   es: {
     hubTitle: 'Guías de sorteos',
-    hubSummary: 'Esta sección resume en español las guías principales de Randomly Pick y añade la versión detallada en inglés para que puedas revisar criterios operativos, elección de herramientas, uso en clase, equipos y registros.',
     backHome: 'Volver al inicio',
     englishGuides: 'Guías en inglés',
     openGuide: 'Ver guía',
     guideList: 'Lista de guías',
     openTool: 'Abrir herramienta recomendada',
     englishGuide: 'Guía en inglés',
-    localizedSummaryHeading: 'Resumen local',
     keyPointsHeading: 'Puntos clave',
     usageHeading: 'Cómo aplicarlo en Randomly Pick',
-    englishReferenceHeading: 'Guía detallada en inglés',
-    referenceIntro: 'Debajo aparece la versión completa en inglés para contrastar términos o seguir leyendo con más detalle.',
-    hybridNote: 'Esta página combina un resumen en español con una referencia detallada en inglés.',
     trustTitle: 'Información del sitio y políticas',
     trustBody: 'Además de las guías, también puedes revisar la información del operador, el contacto, la política de privacidad y los términos de uso.',
     guideWord: 'Guía',
@@ -341,19 +321,14 @@ const DATA = {
   },
   fr: {
     hubTitle: 'Guides de tirage',
-    hubSummary: 'Cette section résume en français les principaux guides de Randomly Pick et ajoute la version détaillée en anglais, afin de couvrir le choix de l’outil, les règles de tirage, l’usage en classe, les équipes et les enregistrements.',
     backHome: 'Retour à l’accueil',
     englishGuides: 'Guides en anglais',
     openGuide: 'Voir le guide',
     guideList: 'Liste des guides',
     openTool: 'Ouvrir l’outil recommandé',
     englishGuide: 'Guide anglais',
-    localizedSummaryHeading: 'Résumé local',
     keyPointsHeading: 'Points à vérifier',
     usageHeading: 'Application dans Randomly Pick',
-    englishReferenceHeading: 'Guide détaillé en anglais',
-    referenceIntro: 'La version détaillée en anglais apparaît ci-dessous si vous souhaitez comparer la terminologie ou lire la version complète.',
-    hybridNote: 'Cette page réunit un résumé en français et une référence détaillée en anglais.',
     trustTitle: 'Informations du site et politiques',
     trustBody: 'En plus des guides, vous pouvez aussi consulter les informations sur l’opérateur, le contact, la politique de confidentialité et les conditions.',
     guideWord: 'Guide',
@@ -422,19 +397,14 @@ const DATA = {
   },
   de: {
     hubTitle: 'Ziehungsleitfäden',
-    hubSummary: 'Dieser Bereich fasst die wichtigsten Randomly-Pick-Leitfäden auf Deutsch zusammen und ergänzt sie um die ausführliche englische Version. So lassen sich Werkzeugwahl, faire Ziehungen, Unterrichtsnutzung, Teamaufteilung und Protokolle gemeinsam prüfen.',
     backHome: 'Zur Startseite',
     englishGuides: 'Englische Guides',
     openGuide: 'Guide öffnen',
     guideList: 'Guide-Übersicht',
     openTool: 'Empfohlenes Tool öffnen',
     englishGuide: 'Englischer Guide',
-    localizedSummaryHeading: 'Kurzfassung',
     keyPointsHeading: 'Wichtige Punkte',
     usageHeading: 'So nutzt du es in Randomly Pick',
-    englishReferenceHeading: 'Ausführlicher Guide auf Englisch',
-    referenceIntro: 'Darunter findest du die vollständige englische Version, wenn du Begriffe abgleichen oder weiter ins Detail gehen willst.',
-    hybridNote: 'Diese Seite kombiniert eine deutsche Kurzfassung mit einer ausführlichen englischen Referenz.',
     trustTitle: 'Betreiber- und Richtlinienseiten',
     trustBody: 'Neben den Guides kannst du auch Betreiberinformationen, Kontakt, Datenschutz und Nutzungsbedingungen prüfen.',
     guideWord: 'Guide',
@@ -503,19 +473,14 @@ const DATA = {
   },
   'pt-br': {
     hubTitle: 'Guias de sorteio',
-    hubSummary: 'Esta área resume em português do Brasil os principais guias do Randomly Pick e inclui a versão detalhada em inglês, cobrindo escolha de ferramenta, sorteios justos, uso em sala, divisão de times e registro de resultados.',
     backHome: 'Voltar ao início',
     englishGuides: 'Guias em inglês',
     openGuide: 'Ver guia',
     guideList: 'Lista de guias',
     openTool: 'Abrir ferramenta recomendada',
     englishGuide: 'Guia em inglês',
-    localizedSummaryHeading: 'Resumo local',
     keyPointsHeading: 'Pontos principais',
     usageHeading: 'Como aplicar no Randomly Pick',
-    englishReferenceHeading: 'Guia detalhado em inglês',
-    referenceIntro: 'Abaixo está a versão completa em inglês para conferir termos ou continuar lendo com mais detalhes.',
-    hybridNote: 'Esta página junta um resumo em português com uma referência detalhada em inglês.',
     trustTitle: 'Informações do site e políticas',
     trustBody: 'Além dos guias, você também pode consultar informações do operador, contato, política de privacidade e termos de uso.',
     guideWord: 'Guia',
@@ -584,19 +549,14 @@ const DATA = {
   },
   hi: {
     hubTitle: 'ड्रॉ गाइड',
-    hubSummary: 'यह सेक्शन Randomly Pick की मुख्य गाइडों को हिंदी में संक्षेप में समझाता है और साथ में अंग्रेज़ी का विस्तृत संस्करण भी देता है, ताकि टूल चयन, निष्पक्ष ड्रॉ, कक्षा उपयोग, टीम संतुलन और रिकॉर्ड प्रबंधन एक साथ समझे जा सकें।',
     backHome: 'होम पर लौटें',
     englishGuides: 'अंग्रेज़ी गाइड',
     openGuide: 'गाइड खोलें',
     guideList: 'गाइड सूची',
     openTool: 'सुझाया गया टूल खोलें',
     englishGuide: 'अंग्रेज़ी गाइड',
-    localizedSummaryHeading: 'स्थानीय सार',
     keyPointsHeading: 'मुख्य बिंदु',
     usageHeading: 'Randomly Pick में इसे कैसे लागू करें',
-    englishReferenceHeading: 'अंग्रेज़ी में विस्तृत गाइड',
-    referenceIntro: 'नीचे पूरा अंग्रेज़ी संस्करण दिया गया है, जिससे आप शब्दावली मिलान कर सकते हैं या अधिक विस्तार पढ़ सकते हैं।',
-    hybridNote: 'इस पेज में हिंदी सारांश और अंग्रेज़ी विस्तृत संदर्भ दोनों शामिल हैं।',
     trustTitle: 'साइट जानकारी और नीतियाँ',
     trustBody: 'गाइड के अलावा आप ऑपरेटर जानकारी, संपर्क, गोपनीयता नीति और उपयोग की शर्तें भी देख सकते हैं।',
     guideWord: 'गाइड',
@@ -665,19 +625,14 @@ const DATA = {
   },
   ar: {
     hubTitle: 'أدلة السحب',
-    hubSummary: 'تقدّم هذه الصفحة ملخصًا عربيًا لأهم أدلة Randomly Pick، ثم تضع النسخة الإنجليزية المفصلة تحتها حتى تتمكن من مراجعة اختيار الأداة، وعدالة السحب، والاستخدام في الصف، وتقسيم الفرق، وحفظ السجلات في مكان واحد.',
     backHome: 'العودة إلى الرئيسية',
     englishGuides: 'الأدلة الإنجليزية',
     openGuide: 'فتح الدليل',
     guideList: 'قائمة الأدلة',
     openTool: 'فتح الأداة المقترحة',
     englishGuide: 'الدليل الإنجليزي',
-    localizedSummaryHeading: 'الملخص المحلي',
     keyPointsHeading: 'نقاط مهمة',
     usageHeading: 'كيفية تطبيق ذلك في Randomly Pick',
-    englishReferenceHeading: 'الدليل الإنجليزي المفصل',
-    referenceIntro: 'ستجد أدناه النسخة الإنجليزية الكاملة إذا أردت مراجعة المصطلحات أو قراءة الشرح بالتفصيل.',
-    hybridNote: 'تجمع هذه الصفحة بين ملخص عربي ومرجع إنجليزي مفصل.',
     trustTitle: 'معلومات الموقع والسياسات',
     trustBody: 'إلى جانب الأدلة، يمكنك أيضًا مراجعة معلومات المشغّل وصفحة التواصل وسياسة الخصوصية وشروط الاستخدام.',
     guideWord: 'دليل',
@@ -746,19 +701,14 @@ const DATA = {
   },
   ru: {
     hubTitle: 'Руководства по розыгрышам',
-    hubSummary: 'Этот раздел кратко объясняет основные руководства Randomly Pick на русском языке и добавляет подробную английскую версию, чтобы можно было вместе оценить выбор инструмента, честность розыгрыша, использование в классе, деление на команды и ведение записей.',
     backHome: 'Вернуться на главную',
     englishGuides: 'Руководства на английском',
     openGuide: 'Открыть руководство',
     guideList: 'Список руководств',
     openTool: 'Открыть рекомендуемый инструмент',
     englishGuide: 'Английская версия',
-    localizedSummaryHeading: 'Краткое резюме',
     keyPointsHeading: 'Ключевые моменты',
     usageHeading: 'Как применять это в Randomly Pick',
-    englishReferenceHeading: 'Подробное руководство на английском',
-    referenceIntro: 'Ниже размещена полная английская версия, если нужно сверить термины или прочитать больше деталей.',
-    hybridNote: 'Эта страница сочетает русское резюме и подробную английскую справку.',
     trustTitle: 'Информация о сайте и политики',
     trustBody: 'Помимо руководств, вы можете также открыть сведения об операторе, страницу контактов, политику конфиденциальности и условия использования.',
     guideWord: 'Руководство',
@@ -827,19 +777,14 @@ const DATA = {
   },
   id: {
     hubTitle: 'Panduan undian',
-    hubSummary: 'Bagian ini merangkum panduan utama Randomly Pick dalam bahasa Indonesia dan menambahkan versi Inggris yang lebih rinci, supaya pemilihan alat, keadilan undian, penggunaan di kelas, pembagian tim, dan pencatatan hasil bisa dilihat sekaligus.',
     backHome: 'Kembali ke beranda',
     englishGuides: 'Panduan bahasa Inggris',
     openGuide: 'Buka panduan',
     guideList: 'Daftar panduan',
     openTool: 'Buka alat yang disarankan',
     englishGuide: 'Panduan Inggris',
-    localizedSummaryHeading: 'Ringkasan lokal',
     keyPointsHeading: 'Poin penting',
     usageHeading: 'Cara menerapkannya di Randomly Pick',
-    englishReferenceHeading: 'Panduan detail dalam bahasa Inggris',
-    referenceIntro: 'Versi lengkap berbahasa Inggris ada di bawah jika Anda ingin mencocokkan istilah atau membaca lebih rinci.',
-    hybridNote: 'Halaman ini menggabungkan ringkasan bahasa Indonesia dengan referensi bahasa Inggris yang lebih detail.',
     trustTitle: 'Informasi situs dan kebijakan',
     trustBody: 'Selain panduan, Anda juga dapat melihat informasi operator, kontak, kebijakan privasi, dan ketentuan penggunaan.',
     guideWord: 'Panduan',
@@ -908,19 +853,14 @@ const DATA = {
   },
   tr: {
     hubTitle: 'Çekiliş rehberleri',
-    hubSummary: 'Bu bölüm, Randomly Pick’in temel rehberlerini Türkçe olarak özetler ve ayrıntılı İngilizce sürümü de ekler. Böylece araç seçimi, adil çekiliş, sınıf kullanımı, takım bölme ve kayıt tutma aynı yerde incelenebilir.',
     backHome: 'Ana sayfaya dön',
     englishGuides: 'İngilizce rehberler',
     openGuide: 'Rehberi aç',
     guideList: 'Rehber listesi',
     openTool: 'Önerilen aracı aç',
     englishGuide: 'İngilizce rehber',
-    localizedSummaryHeading: 'Yerel özet',
     keyPointsHeading: 'Önemli noktalar',
     usageHeading: 'Bunu Randomly Pick içinde nasıl uygularsın',
-    englishReferenceHeading: 'İngilizce ayrıntılı rehber',
-    referenceIntro: 'Aşağıda tam İngilizce sürüm yer alıyor; terimleri karşılaştırmak veya daha ayrıntılı okumak için kullanabilirsiniz.',
-    hybridNote: 'Bu sayfa Türkçe bir özet ile ayrıntılı İngilizce referansı bir araya getirir.',
     trustTitle: 'Site bilgileri ve politikalar',
     trustBody: 'Rehberlerin yanında işletmeci bilgisi, iletişim, gizlilik politikası ve kullanım koşullarını da inceleyebilirsiniz.',
     guideWord: 'Rehber',
@@ -989,19 +929,14 @@ const DATA = {
   },
   it: {
     hubTitle: 'Guide ai sorteggi',
-    hubSummary: 'Questa sezione riassume in italiano le guide principali di Randomly Pick e aggiunge la versione inglese completa, così puoi valutare scelta dello strumento, correttezza del sorteggio, uso in classe, divisione squadre e registri dei risultati in un unico punto.',
     backHome: 'Torna alla home',
     englishGuides: 'Guide in inglese',
     openGuide: 'Apri guida',
     guideList: 'Elenco guide',
     openTool: 'Apri lo strumento consigliato',
     englishGuide: 'Guida inglese',
-    localizedSummaryHeading: 'Sintesi locale',
     keyPointsHeading: 'Punti chiave',
     usageHeading: 'Come applicarlo in Randomly Pick',
-    englishReferenceHeading: 'Guida dettagliata in inglese',
-    referenceIntro: 'Qui sotto trovi la versione completa in inglese se vuoi confrontare i termini o leggere i dettagli completi.',
-    hybridNote: 'Questa pagina unisce una sintesi in italiano a una referenza inglese più dettagliata.',
     trustTitle: 'Informazioni del sito e policy',
     trustBody: 'Oltre alle guide, puoi consultare anche i dettagli sull’operatore, i contatti, l’informativa sulla privacy e i termini di utilizzo.',
     guideWord: 'Guida',
@@ -1070,19 +1005,14 @@ const DATA = {
   },
   vi: {
     hubTitle: 'Hướng dẫn quay số',
-    hubSummary: 'Phần này tóm tắt bằng tiếng Việt các hướng dẫn chính của Randomly Pick và kèm theo bản tiếng Anh đầy đủ, để bạn xem cùng lúc cách chọn công cụ, vận hành quay số công bằng, dùng trong lớp học, chia đội và lưu kết quả.',
     backHome: 'Quay lại trang chủ',
     englishGuides: 'Hướng dẫn tiếng Anh',
     openGuide: 'Mở hướng dẫn',
     guideList: 'Danh sách hướng dẫn',
     openTool: 'Mở công cụ được gợi ý',
     englishGuide: 'Bản tiếng Anh',
-    localizedSummaryHeading: 'Tóm tắt bản địa',
     keyPointsHeading: 'Điểm chính',
     usageHeading: 'Áp dụng trong Randomly Pick như thế nào',
-    englishReferenceHeading: 'Hướng dẫn chi tiết bằng tiếng Anh',
-    referenceIntro: 'Bên dưới là bản tiếng Anh đầy đủ nếu bạn muốn đối chiếu thuật ngữ hoặc đọc chi tiết hơn.',
-    hybridNote: 'Trang này kết hợp phần tóm tắt tiếng Việt với bản tham khảo tiếng Anh chi tiết.',
     trustTitle: 'Thông tin trang web và chính sách',
     trustBody: 'Ngoài hướng dẫn, bạn cũng có thể xem thông tin người vận hành, liên hệ, chính sách quyền riêng tư và điều khoản sử dụng.',
     guideWord: 'Hướng dẫn',
@@ -1151,19 +1081,14 @@ const DATA = {
   },
   th: {
     hubTitle: 'คู่มือการสุ่ม',
-    hubSummary: 'ส่วนนี้สรุปคู่มือหลักของ Randomly Pick เป็นภาษาไทย และแนบฉบับภาษาอังกฤษแบบละเอียดไว้ด้านล่าง เพื่อให้ตรวจสอบการเลือกเครื่องมือ ความยุติธรรมของการสุ่ม การใช้ในห้องเรียน การแบ่งทีม และการเก็บบันทึกได้ในที่เดียว',
     backHome: 'กลับหน้าแรก',
     englishGuides: 'คู่มือภาษาอังกฤษ',
     openGuide: 'เปิดคู่มือ',
     guideList: 'รายการคู่มือ',
     openTool: 'เปิดเครื่องมือที่แนะนำ',
     englishGuide: 'คู่มืออังกฤษ',
-    localizedSummaryHeading: 'สรุปภาษาไทย',
     keyPointsHeading: 'ประเด็นสำคัญ',
     usageHeading: 'วิธีนำไปใช้ใน Randomly Pick',
-    englishReferenceHeading: 'คู่มือภาษาอังกฤษฉบับละเอียด',
-    referenceIntro: 'ด้านล่างคือฉบับภาษาอังกฤษเต็ม หากต้องการเทียบคำศัพท์หรืออ่านรายละเอียดเพิ่มเติม',
-    hybridNote: 'หน้านี้รวมสรุปภาษาไทยและเอกสารอ้างอิงภาษาอังกฤษแบบละเอียดไว้ด้วยกัน',
     trustTitle: 'ข้อมูลเว็บไซต์และนโยบาย',
     trustBody: 'นอกจากคู่มือแล้ว คุณยังสามารถดูข้อมูลผู้ดูแล ช่องทางติดต่อ นโยบายความเป็นส่วนตัว และข้อกำหนดการใช้งานได้ด้วย',
     guideWord: 'คู่มือ',
@@ -1232,19 +1157,14 @@ const DATA = {
   },
   nl: {
     hubTitle: 'Gidsen voor lotingen',
-    hubSummary: 'Deze sectie vat de belangrijkste Randomly Pick-gidsen in het Nederlands samen en voegt de uitgebreide Engelse versie toe, zodat je toolkeuze, eerlijke lotingen, gebruik in de klas, teamverdeling en resultaatregistratie samen kunt beoordelen.',
     backHome: 'Terug naar home',
     englishGuides: 'Engelse gidsen',
     openGuide: 'Gids openen',
     guideList: 'Gidsoverzicht',
     openTool: 'Aanbevolen tool openen',
     englishGuide: 'Engelse gids',
-    localizedSummaryHeading: 'Lokale samenvatting',
     keyPointsHeading: 'Belangrijke punten',
     usageHeading: 'Hoe je dit toepast in Randomly Pick',
-    englishReferenceHeading: 'Uitgebreide Engelse gids',
-    referenceIntro: 'Hieronder staat de volledige Engelse versie als je termen wilt vergelijken of dieper wilt lezen.',
-    hybridNote: 'Deze pagina combineert een Nederlandse samenvatting met een uitgebreidere Engelse referentie.',
     trustTitle: 'Site-informatie en beleid',
     trustBody: 'Naast de gidsen kun je ook informatie over de beheerder, contact, privacybeleid en gebruiksvoorwaarden bekijken.',
     guideWord: 'Gids',
@@ -1338,24 +1258,7 @@ function pagePath(locale, slug) {
   return slug ? `/${locale}/guides/${slug}/` : `/${locale}/guides/`;
 }
 
-function englishGuideInner(slug) {
-  const file = path.join(ROOT, 'en', 'guides', slug, 'index.html');
-  const html = fs.readFileSync(file, 'utf8');
-  const match = html.match(/<article>([\s\S]*?)<div class="links">/i);
-  if (!match) {
-    throw new Error(`Could not extract English guide body for ${slug}`);
-  }
-
-  let inner = match[1]
-    .replace(/^\s*<p class="meta">[\s\S]*?<\/p>\s*/i, '')
-    .replace(/<h1>/i, '<h3 class="ref-title">')
-    .replace(/<\/h1>/i, '</h3>')
-    .replace(/<h2>/g, '<h4>')
-    .replace(/<\/h2>/g, '</h4>');
-
-  return inner.trim();
-}
-
+const {data, example} = require('./guide-examples');
 function alternates(slug) {
   return ['ko', ...NON_KO_LOCALES, 'x-default'].map((lang) => {
     const code = lang === 'x-default' ? 'en' : lang;
@@ -1383,7 +1286,7 @@ function renderHub(locale, copy) {
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escHtml(copy.hubTitle)} | Randomly Pick</title>
-  <meta name="description" content="${escHtml(copy.hubSummary)}" />
+  <meta name="description" content="${escHtml(data[locale].summary)}" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="${urlFor(locale, '')}" />
 ${alternates('')}
@@ -1404,13 +1307,14 @@ ${alternates('')}
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/guide-examples.css">
 </head>
 <body data-rp-page="guides">
   <main>
     <section class="hero">
-      <span class="eyebrow">Randomly Pick Guides</span>
+      <span class="eyebrow">Randomly Pick</span>
       <h1>${escHtml(copy.hubTitle)}</h1>
-      <p>${escHtml(copy.hubSummary)}</p>
+      <p>${escHtml(data[locale].summary)}</p>
       <a class="btn" href="/${locale}/">${escHtml(copy.backHome)}</a>
       <a class="btn" href="/en/guides/">${escHtml(copy.englishGuides)}</a>
     </section>
@@ -1419,7 +1323,7 @@ ${alternates('')}
     </section>
 
     <section class="hero" style="margin-top:22px;">
-      <span class="eyebrow">Trust</span>
+
       <h2>${escHtml(copy.trustTitle)}</h2>
       <p>${escHtml(copy.trustBody)}</p>
       <a class="btn" href="/${locale}/about/">${escHtml(labels.about)}</a>
@@ -1437,7 +1341,6 @@ ${alternates('')}
 function renderGuide(locale, copy, slug, index, tool) {
   const labels = FOOTER_LABELS[locale];
   const page = copy.pages[slug];
-  const englishRef = englishGuideInner(slug);
 
   return `<!doctype html>
 <html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ''}>
@@ -1464,24 +1367,17 @@ ${alternates(slug)}
     a { color: #111827; }
     .links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
-    .panel { margin-top: 22px; padding: 18px 18px; border-radius: 20px; background: #f8fafc; border: 1px solid #e2e8f0; }
-    .ref { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2e8f0; }
-    .ref-title { margin-top: 0; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/guide-examples.css">
 </head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta">${escHtml(copy.guideWord)} ${index + 1} · 2026-03-18</p>
+      <p class="meta">${escHtml(copy.guideWord)} ${index + 1}</p>
       <h1>${escHtml(page.title)}</h1>
       <p>${escHtml(page.summary)}</p>
-
-      <section class="panel">
-        <h2>${escHtml(copy.localizedSummaryHeading)}</h2>
-        <p>${escHtml(copy.hybridNote)}</p>
-      </section>
 
       <h2>${escHtml(copy.keyPointsHeading)}</h2>
       <ul>
@@ -1491,11 +1387,8 @@ ${alternates(slug)}
       <h2>${escHtml(copy.usageHeading)}</h2>
       <p>${escHtml(page.usage)}</p>
 
-      <section class="ref">
-        <h2>${escHtml(copy.englishReferenceHeading)}</h2>
-        <p>${escHtml(copy.referenceIntro)}</p>
-        ${englishRef}
-      </section>
+      ${example(locale,slug)}
+      <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links">
         <a class="btn" href="/${locale}/guides/">${escHtml(copy.guideList)}</a>
@@ -1529,6 +1422,20 @@ for (const locale of TARGET_LOCALES) {
     fs.writeFileSync(path.join(dir, 'index.html'), renderGuide(locale, copy, slug, index, tool));
     written += 1;
   });
+}
+
+// Keep the original Korean and English long-form articles.
+for (const locale of ['ko','en']) {
+  const hub = path.join(ROOT, locale === 'ko' ? '' : locale, 'guides');
+  for (const {slug} of GUIDE_ORDER) {
+    const file = path.join(hub, slug, 'index.html');
+    let html = fs.readFileSync(file,'utf8').replace(/      <!-- example -->[\s\S]*?<!-- end example -->\s*?\r?\n/,'');
+    if (!html.includes('guide-examples.css')) html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/css/guide-examples.css">\n</head>');
+    html = html.replace('      <div class="links">','      <!-- example -->'+example(locale,slug)+'<script defer src="/assets/js/guide-examples.js"></script><!-- end example -->\n      <div class="links">');
+    if (!html.includes('data-lab=')) throw new Error(file);
+    fs.writeFileSync(file,html);
+    written++;
+  }
 }
 
 console.log(`localized guides generated: ${written}`);

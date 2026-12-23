@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -92,12 +93,13 @@
       <span class="eyebrow">Randomly Pick</span>
       <h1>İletişim</h1>
       <p>Destek, hata bildirimi, reklam veya iş birliği için aşağıdaki e-posta adresinden bize ulaşın.</p>
-      <p><strong>E-posta:</strong> <a href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
-      <p><strong>İşletmeci:</strong> Juntae Ko</p>
-      <p>Randomly Pick ağırlıklı olarak aşağıdaki iletişim kanalı üzerinden işletilir ve desteklenir.</p>
+      <p><strong>E-posta</strong> · <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a></p>
+      <p><strong>İşletmeci</strong> · <bdi>Juntae Ko</bdi></p>
       <p>Bir sorun bildirirken sayfa URL’sini, dili, cihazı ve tarayıcıyı paylaşırsanız sorunu daha hızlı tekrar edebiliriz.</p>
+      <p>Adımları, beklediğiniz ve aldığınız sonucu yazın. Takma adlar kullanın ve ekran görüntülerindeki iletişim bilgilerini gizleyin. Kılavuz düzeltmeleri için ilgili cümleyi ekleyin.</p>
       <p>Reklam veya iş birliği taleplerinde amacınızı, istediğiniz yerleşimi ve takvimi belirtin.</p>
-      <p><strong>Güven bağlantıları:</strong> <a href="/tr/about/">Hakkımızda</a> · <a href="/tr/privacy/">Gizlilik Politikası</a> · <a href="/tr/terms/">Kullanım Koşulları</a></p>
+      <h2>Güven bağlantıları</h2>
+      <p><a href="/tr/about/">Hakkımızda</a> · <a href="/tr/privacy/">Gizlilik Politikası</a> · <a href="/tr/terms/">Kullanım Koşulları</a></p>
       <div class="links">
         <a class="btn" href="/tr/">Ana sayfaya dön</a>
       </div>

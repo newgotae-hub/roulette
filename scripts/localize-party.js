@@ -1,10 +1,11 @@
 /* Run from any directory with node scripts/localize-party.js [--check].
- * English is the markup template. Only alternate links are updated on the
- * original English and Korean pages. Browser controls share the same strings. */
+ * English supplies the markup. English and Korean keep their own controls.
+ * The classroom example and alternate links are generated for every locale. */
 'use strict';
 const fs = require('node:fs');
 const path = require('node:path');
 const forLanguage = require('../assets/js/party-i18n.js');
+const {renderGuide}=require('./party-guide');
 const root = path.resolve(__dirname, '..');
 const locales = ['ko','en','ja','zh-cn','zh-tw','es','fr','de','pt-br','hi','ar','ru','id','tr','it','vi','th','nl'];
 const prefix = lang => lang === 'ko' ? '/' : '/' + lang + '/';
@@ -87,25 +88,6 @@ function staticCopy(lang) {
     "nl": "Knikkerspel, willekeurige teams en eendenrace|Plak 2 tot 60 namen uit Excel. Loot winnaars in de laatste bus, maak teams op de nachtmarkt of bepaal de spreekvolgorde met een eendenrace."
   });
 
-  add({
-    "en": "Paste names from Excel. Each cell gets one entry, so include a number to distinguish people with the same name. Switch games to keep playing with this list.|Bus passengers fill your award groups from top to bottom. Each market stall collects the marbles that enter it. Capacities must add up to your roster. A full stall bounces marbles back.|Each round varies starting conditions. Collisions affect the marbles, and the finish sensor records actual arrivals. Skip runs the remaining physics steps. Replay repeats the same initial conditions. Save your results before refreshing.",
-    "ja": "Excelの名簿を貼り付けてください。1セルにつき1人として扱うので、同姓同名の人には番号を付けます。ゲームを切り替えても同じ名簿を使えます。|最終バスでは乗車順に上の賞から決まります。夜市ではビー玉が入った屋台ごとにチームを作ります。定員の合計を参加人数に合わせてください。満員の屋台はビー玉を弾き返します。|毎回違う条件でスタートし、ぶつかるとビー玉の動きが変わります。ゴールを通過した順に結果が記録されます。スキップしても残りの動きを計算します。リプレイでは同じ条件で再現できます。ページの更新前に結果を保存してください。",
-    "zh-cn": "从 Excel 粘贴名单，每个单元格算一人。遇到重名，请加上编号。切换游戏后仍可沿用这份名单。|乘客按上车顺序从上往下分配奖项。在夜市，弹珠进入哪个摊位，就加入哪支队伍。各摊位的名额总数须与人数一致，满员后会弹回新的弹珠。|每轮的起始条件不同，碰撞会改变弹珠的运动轨迹。系统按实际到达顺序记录结果。跳过动画仍会计算剩余过程，回放则会重现相同条件下的比赛。刷新前请保存结果。",
-    "zh-tw": "從 Excel 貼上名單，每個儲存格代表一人。同名者請加上編號。切換遊戲後仍能沿用同一份名單。|乘客依上車順序由上往下分配獎項。在夜市，彈珠進入哪個攤位，就加入哪一隊。各攤位的總名額要與人數一致，滿員後會彈回新的彈珠。|每輪起始條件不同，碰撞會改變彈珠的路徑。系統依實際抵達順序記錄結果。跳過動畫仍會計算之後的過程，重播則會用相同的條件重現比賽。重新整理前請儲存結果。",
-    "es": "Pega los nombres desde Excel, uno por celda. Si dos personas se llaman igual, añade un número. Puedes cambiar de juego y conservar la lista.|Quien sube al bus recibe el primer premio disponible, de arriba abajo. En el mercado, cada canica se une al puesto en el que entra. Las plazas deben sumar el número de personas. Si el puesto se llena, las canicas rebotan.|Las condiciones de salida cambian en cada ronda. Los choques desvían las canicas y la meta registra el orden de llegada. Al saltar la animación se calculan los pasos restantes. Repetir usa las mismas condiciones iniciales. Guarda los resultados antes de recargar.",
-    "fr": "Collez les noms depuis Excel, un par cellule. Ajoutez un numéro pour distinguer les homonymes. Gardez la même liste en changeant de jeu.|Le bus attribue les lots de haut en bas, dans l’ordre de montée. Au marché, chaque bille rejoint le stand où elle entre. Prévoyez autant de places que de joueurs. Un stand complet renvoie les billes.|Le départ varie à chaque manche. Les chocs dévient les billes et la ligne d’arrivée enregistre leur passage. Même si vous passez l’animation, la simulation va jusqu’au bout. La relecture reprend les mêmes conditions de départ. Enregistrez les résultats avant d’actualiser la page.",
-    "de": "Füge pro Excel-Zelle einen Namen ein. Unterscheide gleichnamige Personen durch Nummern. Beim Spielwechsel bleibt die Liste erhalten.|Im Bus werden die Preise von oben nach unten in der Reihenfolge des Einstiegs vergeben. Auf dem Markt entscheidet der Stand, in dem die Murmel landet, über das Team. Plane einen Platz pro Person ein. Volle Stände lassen weitere Murmeln abprallen.|Jede Runde startet unter anderen Bedingungen. Zusammenstöße lenken die Murmeln ab. Am Ziel zählt die tatsächliche Ankunft. Beim Überspringen berechnet das Spiel die restlichen Schritte. Eine Wiederholung nutzt dieselben Startbedingungen. Speichere das Ergebnis vor dem Neuladen.",
-    "pt-br": "Cole os nomes do Excel, um por célula. Acrescente um número para distinguir pessoas com o mesmo nome. A lista continua disponível ao trocar de jogo.|Os passageiros recebem os prêmios de cima para baixo, na ordem de embarque. Na feira, cada bolinha entra na equipe da barraca em que cair. O total de vagas deve ser igual ao de pessoas. Uma barraca lotada rebate as próximas bolinhas.|As condições iniciais mudam a cada rodada. As colisões desviam as bolinhas e a chegada registra a ordem real. Ao pular a animação, o jogo calcula as etapas restantes. A reprise mantém as condições originais. Salve os resultados antes de atualizar a página.",
-    "it": "Incolla i nomi da Excel, uno per cella. Aggiungi un numero per distinguere gli omonimi. Puoi cambiare gioco mantenendo lo stesso elenco.|I premi vengono assegnati dall’alto in basso a chi sale sul bus. Al mercato ogni biglia entra nella squadra del banco che la raccoglie. Il totale dei posti deve corrispondere al numero di persone. Un banco pieno respinge le biglie.|Le condizioni di partenza cambiano a ogni turno. Gli urti deviano le biglie e il traguardo registra gli arrivi effettivi. Saltando l’animazione, il gioco calcola i passaggi restanti. Il replay riparte dalle stesse condizioni. Salva i risultati prima di ricaricare.",
-    "ru": "Вставьте имена из Excel, по одному в ячейке. Добавьте номера к одинаковым именам. При смене игры список сохранится.|Призы выдаются сверху вниз в порядке посадки в автобус. На рынке команда зависит от того, в какую лавку попал шарик. Общее число мест должно совпадать с числом игроков. Если лавка заполнена, шарики отскакивают.|Условия старта меняются в каждом раунде. Шарики сталкиваются и меняют траекторию. На финише учитывается порядок пересечения черты. При пропуске игра рассчитывает оставшиеся шаги, а при повторе воспроизводит тот же старт. Сохраните результат перед обновлением страницы.",
-    "ar": "الصق الأسماء من Excel، اسمًا واحدًا لكل خلية. أضف رقمًا لتمييز الأسماء المتشابهة. يمكنك تغيير اللعبة والاحتفاظ بالقائمة.|تُوزع الجوائز من الأعلى إلى الأسفل حسب ترتيب صعود الركاب. في السوق ينضم كل لاعب إلى فريق الكشك الذي تدخل إليه كرته. اجعل مجموع الأماكن مساويًا لعدد اللاعبين. ترتد الكرة إذا كان الكشك ممتلئًا.|تتغير ظروف البداية مع كل جولة. تؤثر التصادمات في حركة الكرات ويسجَّل ترتيب الوصول الفعلي. عند التخطي يستمر حساب الخطوات المتبقية، وعند إعادة العرض تتكرر ظروف البداية نفسها. احفظ النتائج قبل تحديث الصفحة.",
-    "hi": "Excel से नाम पेस्ट करें। हर सेल एक खिलाड़ी है। मिलते-जुलते नामों के साथ अलग नंबर लिखें। खेल बदलने पर भी सूची बनी रहती है।|बस में चढ़ने के क्रम में ऊपर से नीचे तक इनाम मिलते हैं। बाज़ार में कंचा जिस दुकान में जाता है, वही उसकी टीम होती है। कुल सीटें खिलाड़ियों की संख्या के बराबर रखें। भरी दुकान से कंचा वापस उछल जाता है।|हर दौर की शुरुआत अलग होती है। टक्कर से कंचे की दिशा बदलती है और खिलाड़ी पहुँचने के क्रम में दर्ज होते हैं। सीधे नतीजे देखने पर भी बाकी चालों की गणना होती है। फिर देखने पर शुरुआत की स्थितियाँ वही रहती हैं। पेज रीफ़्रेश करने से पहले नतीजे सहेजें।",
-    "tr": "Excel’den her hücreye bir isim gelecek şekilde yapıştırın. Aynı isimleri sayılarla ayırın. Oyun değiştirirken listeyi kullanmaya devam edebilirsiniz.|Yolculara biniş sırasına göre yukarıdan aşağıya ödül verilir. Pazarda misketin girdiği tezgâh takımını belirler. Toplam kontenjan kişi sayısına eşit olmalıdır. Dolu tezgâh misketleri geri sektirir.|Her turun başlangıcı farklıdır. Çarpışmalar misketlerin yönünü değiştirir ve geçişler varış sırasında kaydedilir. Sonuçlara geçerseniz kalan adımlar hesaplanır. Tekrar izlerken başlangıç koşulları aynı kalır. Sayfayı yenilemeden sonuçları kaydedin.",
-    "id": "Tempel nama dari Excel, satu nama per sel. Beri nomor untuk membedakan nama yang sama. Daftar tetap tersedia saat berganti permainan.|Hadiah dibagikan dari atas ke bawah sesuai urutan naik bus. Di pasar, tim ditentukan oleh kios yang dimasuki kelereng. Jumlah tempat harus sama dengan jumlah pemain. Kios yang penuh memantulkan kelereng.|Kondisi awal berubah setiap ronde. Tabrakan mengubah arah kelereng dan garis finis mencatat urutan kedatangan. Saat animasi dilewati, sisa langkah tetap dihitung. Putar ulang memakai kondisi awal yang sama. Simpan hasil sebelum memuat ulang halaman.",
-    "vi": "Dán tên từ Excel, mỗi ô một tên. Thêm số để phân biệt những người trùng tên. Bạn có thể đổi trò mà vẫn giữ danh sách.|Người lên xe nhận giải theo thứ tự từ trên xuống. Ở chợ đêm, viên bi lọt vào quầy nào thì người đó thuộc đội của quầy đó. Tổng số chỗ phải bằng số người. Quầy đã đầy sẽ đẩy bi trở lại.|Điều kiện xuất phát thay đổi mỗi lượt. Va chạm làm bi đổi hướng và kết quả được ghi theo thứ tự về đích thực tế. Khi bỏ qua hoạt ảnh, trò chơi vẫn tính các bước còn lại. Xem lại sẽ dùng đúng điều kiện ban đầu. Hãy lưu kết quả trước khi tải lại trang.",
-    "th": "วางรายชื่อจาก Excel เซลล์ละหนึ่งชื่อ ถ้ามีชื่อซ้ำให้ใส่หมายเลขกำกับ เปลี่ยนเกมแล้วใช้รายชื่อเดิมต่อได้|ผู้โดยสารจะได้รางวัลจากบนลงล่างตามลำดับขึ้นรถ ที่ตลาด ลูกแก้วเข้าร้านไหนก็ได้อยู่ทีมนั้น ให้จำนวนที่รวมทุกร้านเท่ากับจำนวนผู้เล่น ร้านที่เต็มจะเด้งลูกแก้วออก|แต่ละรอบเริ่มต่างกัน การชนเปลี่ยนทิศทางลูกแก้วและระบบบันทึกลำดับที่เข้าเส้นชัยจริง หากข้ามเกมจะคำนวณขั้นตอนที่เหลือให้ ส่วนการดูซ้ำจะเริ่มด้วยเงื่อนไขเดิม บันทึกผลก่อนโหลดหน้าใหม่",
-    "nl": "Plak namen uit Excel, één per cel. Geef mensen met dezelfde naam een nummer. Je kunt van spel wisselen en de lijst blijven gebruiken.|De bus verdeelt de prijzen van boven naar beneden op volgorde van instappen. Op de markt bepaalt de kraam waar je knikker belandt je team. Zorg voor één plaats per persoon. Bij een volle kraam stuitert de knikker terug.|Iedere ronde begint anders. Botsingen veranderen de baan van de knikkers en de finish registreert de werkelijke aankomst. Ook bij overslaan worden de resterende stappen berekend. Terugkijken gebruikt dezelfde startomstandigheden. Sla de uitslag op voordat je de pagina vernieuwt."
-  });
   const tr = forLanguage(lang);
   return function translate(value) {
     const key = value.trim();
@@ -127,20 +109,20 @@ const loader='<script defer src="/assets/js/third-party-loader.js"></script>';
 function attachAds(html,lang){
   const navigation=['about','guides','privacy','terms','contact'].map(k=>'<a id="footer-'+k+'" href="'+prefix(lang)+k+'/">'+(FOOTER_LABELS[lang][k]||guideLabels[lang])+'</a>').join('');
   const footer='<footer class="party-footer">'+navigation+'</footer>';
-  const details={
-    'zh-cn':'圆环挑战按国旗完全穿过缺口的先后顺序排名。选择最后生还模式时，最后离开的玩家获胜。三重圆环模式要连续穿过三道旋转的缺口。',
-    'zh-tw':'圓環挑戰按照國旗完全穿過缺口的先後順序排名。選擇生存模式時，最後離開的人獲勝。三重圓環模式必須連續穿過三道旋轉的缺口。'
-  };
-  if(details[lang])html=html.replace('<a href="'+prefix(lang)+'">','<p>'+details[lang]+'</p>\n<a href="'+prefix(lang)+'">');
+  const tr=lang==='en'?s=>s:lang==='ko'?null:staticCopy(lang);
+  const labels=lang==='ko'
+    ? {bus:'막차 타기',market:'야시장',wheel:'룰렛으로 돌아가기',games:'미니게임'}
+    : {bus:tr('Last Bus'),market:tr('Night Market'),wheel:tr('Back to the wheel'),games:tr('Mini games')};
+  if(!html.includes('<!--party-guide-->'))throw new Error('Party guide slot not found for '+lang);
+  html=html.replace('<!--party-guide-->',()=>renderGuide(lang,prefix(lang),labels));
   return html.replace(/<html lang="[^"]+">/,tag=>tag.slice(0,-1)+' data-third-party="ads">')
     .replace('<head>','<head>\n'+publisherMeta+'\n'+loader)
-    .replace('data-party-ad>', 'data-adsense-content="party" data-ad-after>')
-    .replace(/<a href="[^"]*privacy\/">[^<]*<\/a><\/section><\/main>/,'</section></main>').replace('</main>', '</main>'+footer);
+    .replace('</main>', '</main>'+footer);
 }
 function source(lang){
   return fs.readFileSync(file(lang),'utf8').replace(/\r\n/g,'\n').replace(' data-third-party="ads"','')
     .replace(publisherMeta+'\n','').replace(loader+'\n','')
-    .replace('data-adsense-content="party" data-ad-after>', 'data-party-ad>')
+    .replace(/<section class="party-notes"[^>]*>[\s\S]*?<\/section>(?:\s*<div class="party-reading">[\s\S]*?<\/div>)?/,'<!--party-guide-->')
     .replace(/<footer class="party-footer">.*?<\/footer>/,'');
 }
 const template = source('en');

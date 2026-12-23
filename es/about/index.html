@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,7 +95,7 @@
       <p>Randomly Pick es un conjunto de herramientas en el navegador para tomar decisiones aleatorias de forma rápida y simple. Incluye ruleta, Lucky Draw, Ladder Draw, generador de equipos, cara o cruz y lanzamiento de dados.</p>
 
       <h2>Operador y editor</h2>
-      <p>Randomly Pick es operado por Juntae Ko. Las consultas del servicio, propuestas comerciales y reportes de errores se atienden en newgotae@gmail.com.</p>
+      <p>Randomly Pick es operado por Juntae Ko. Las consultas del servicio, propuestas comerciales y reportes de errores se atienden en <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
 
       <h2>En qué nos enfocamos</h2>
       <ul>
@@ -106,17 +107,22 @@
 
       <h2>Cómo funciona</h2>
       <p>La mayoría de las interacciones se procesan directamente en el navegador para priorizar velocidad y facilidad de uso. El sitio está pensado como una web app ligera sin inicio de sesión.</p>
-      <p>Las entradas principales y el estado de los sorteos se manejan localmente en el navegador. Algunas funciones pueden usar localStorage, pero las listas y el estado del sorteo no se guardan en nuestros servidores salvo que una integración externa lo requiera.</p>
+      <p>La velocidad inicial de la ruleta varía al azar. Gana la casilla bajo el puntero al detenerse. Si se permiten duplicados, cada aparición ocupa una casilla.</p>
+      <p>Los equipos guardan la lista y los ajustes en localStorage. La escalera guarda nombres, destinos, trazado y progreso. El idioma y algunas puntuaciones también pueden persistir al cerrar el navegador.</p>
+
+      <h2><a href="/es/guides/">Guías</a></h2>
+      <p>Las guías explican quién participa, cómo tratar duplicados y cuándo repetir un sorteo. Si una instrucción no coincide con la herramienta, envía el texto y el enlace al responsable.</p>
 
       <h2>Publicidad, cookies y consentimiento</h2>
-      <p>El sitio puede utilizar Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback y herramientas similares. Estos proveedores pueden procesar datos según sus propias políticas.</p>
-      <p>Para visitantes del EEE, Reino Unido y Suiza, puede solicitarse consentimiento antes de mostrar anuncios personalizados. Si no hay consentimiento, la publicidad puede ser limitada o no personalizada.</p>
+      <p>Algunas páginas pueden mostrar anuncios de Google AdSense. Terceros como Google y sus socios publicitarios pueden usar cookies para medir anuncios y mostrarlos según visitas anteriores a este u otros sitios.</p>
+      <p>Para los anuncios personalizados en el EEE, Reino Unido y Suiza, Google exige el consentimiento mediante una plataforma de gestión del consentimiento (<a href="https://support.google.com/adsense/answer/13554116?hl=es" rel="noreferrer">CMP</a>) certificada por Google. Si aparece un aviso, elige tus preferencias.</p>
+      <p><a href="/es/privacy/#advertising">Cómo usa Google los datos de sitios asociados</a></p>
 
       <h2>Políticas</h2>
       <p><a href="/es/contact/">Contacto</a> · <a href="/es/privacy/">Política de privacidad</a> · <a href="/es/terms/">Términos del servicio</a></p>
 
       <h2>Contacto</h2>
-      <p>Las consultas sobre el servicio o colaboraciones pueden enviarse a newgotae@gmail.com.</p>
+      <p>Las consultas sobre el servicio o colaboraciones pueden enviarse a <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
       <div class="links">
         <a class="btn" href="/es/">Volver al inicio</a>
       </div>

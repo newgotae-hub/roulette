@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>用於了解流量與廣告表現，進一步改善服務。</li>
       </ul>
 
-      <h2>3. 瀏覽器本地處理</h2>
-      <p>核心隨機抽取功能設計為在瀏覽器中執行。部分輔助功能可能會使用 localStorage 等瀏覽器儲存空間，但除非某些第三方整合明確需要，否則參與名單與抽籤狀態不會儲存在我們的伺服器。</p>
+      <h2 id="storage">3. 瀏覽器本地處理</h2>
+      <p>分組工具會將名單和設定儲存在 localStorage。梯子抽籤也會儲存姓名、結果標籤、路線配置和進度。語言及部分遊戲紀錄也可能在關閉瀏覽器後保留。</p>
+      <p>從轉盤向分組或抽獎遊戲傳送名單時，會使用同一分頁的 sessionStorage。目的頁面讀取後會刪除該項，只套用儲存未滿90秒的名單。</p>
+      <p>使用共用裝置後，請關閉所有工具分頁，在瀏覽器設定中清除 randomly-pick.com 的網站資料。下載的 CSV 和複製的名單需另外刪除。</p>
 
-      <h2>4. Cookie 與第三方服務</h2>
-      <p>網站可能會為基本功能、流量分析與廣告使用 Cookie、localStorage 或類似技術。我們也可能使用 Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback 等第三方服務，這些服務會依照各自政策處理資料。對於位於 EEA、英國與瑞士的訪客，在顯示個人化廣告前，可能會透過同意橫幅或 CMP 請求你的選擇。若無法取得同意，廣告可能僅以非個人化或受限形式顯示。</p>
+      <h2 id="advertising">4. Cookie 與第三方服務</h2>
+      <p>部分頁面使用 Google Tag Manager 管理代碼，並透過 Google Analytics 統計造訪和互動。載入 Google 服務時，網頁網址和 IP 位址可能會傳送給 Google，Cookie 可用來區分造訪。</p>
+      <p>部分頁面可能顯示 Google AdSense 廣告。Google 及其廣告合作夥伴等第三方可能使用 Cookie 衡量廣告成效，並依據您過去造訪本站或其他網站的紀錄投放廣告。</p>
+      <p>針對 EEA、英國及瑞士的個人化廣告，Google 要求透過其認證的同意管理平台（<a href="https://support.google.com/adsense/answer/13554116?hl=zh-tw" rel="noreferrer">CMP</a>）取得同意。若畫面顯示同意提示，請選擇偏好設定。</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=zh-TW" rel="noreferrer">Google 如何使用合作網站的資料</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=zh-TW" rel="noreferrer">關閉 Google 個人化廣告</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=zh-TW" rel="noreferrer">Google Analytics 停用外掛程式</a></li>
+      </ul>
 
       <h2>5. 保存期間與使用者權利</h2>
       <p>我們只會在營運或法律需要的期間內保留資訊。在適用法規範圍內，你可以要求存取、更正或刪除個人資料。</p>
 
       <h2>6. 聯絡方式</h2>
-      <p>若有隱私相關問題，請寄信至 newgotae@gmail.com。</p>
+      <p>若有隱私相關問題，請寄信至 <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>。</p>
+      <p><a href="/zh-tw/contact/">聯絡我們</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/zh-tw/">返回首頁</a>
       </div>

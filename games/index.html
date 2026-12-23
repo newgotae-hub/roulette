@@ -68,7 +68,7 @@
   <div class="pg-title"><h1>미니 게임</h1>
    <button hidden type="button" id="pg-random"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.5 0 2.5-1 4-3M14 9c1.5-2 2.5-3 4-3h3m-3-3 3 3-3 3"/></svg>랜덤 게임</button>
   </div>
-  <div class="pg-tabs" hidden>
+  <!-- game exercise --><details class="pg-chooser"><summary>지금 어떤 게임이 좋을까요?</summary><ul><li><a href="/games/reaction-tap/">반응속도 테스트</a><p>한 번만 재려면 기본 모드, 다섯 번의 평균을 비교하려면 스프린트를 고르세요.</p></li><li><a href="/games/sudoku-mini/">미니 스도쿠</a><p>숫자를 하나씩 좁혀 가는 퍼즐이에요. 손이 느려도 추리로 풀 수 있어요.</p></li><li><a href="/games/connect-four/">사목</a><p>한 기기에서 번갈아 두세요. 혼자라면 컴퓨터와 대결할 수 있어요.</p></li><li><a href="/games/number-merge/">숫자 합치기</a><p>각자 오늘의 도전으로 시작해 같은 출발판에서 누가 더 큰 수를 만드는지 겨뤄 보세요.</p></li></ul></details><!-- /game exercise --><div class="pg-tabs" hidden>
    <div role="group" aria-label="게임 종류"><button data-group="all" aria-pressed="true" type="button">전체</button><button data-group="arcade" aria-pressed="false" type="button">아케이드</button><button data-group="puzzle" aria-pressed="false" type="button">퍼즐</button><button data-group="memory" aria-pressed="false" type="button">기억력</button><button data-group="strategy" aria-pressed="false" type="button">전략</button></div>
    <span id="pg-count" aria-live="polite"></span>
   </div>

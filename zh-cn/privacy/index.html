@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>用于了解访问情况和广告表现，以改进服务。</li>
       </ul>
 
-      <h2>3. 浏览器本地处理</h2>
-      <p>核心随机抽取功能被设计为在浏览器中运行。部分辅助功能可能会使用 localStorage 等浏览器存储，但除非某些第三方集成功能明确需要，否则参与名单和抽签状态不会存储到我们的服务器。</p>
+      <h2 id="storage">3. 浏览器本地处理</h2>
+      <p>分组工具会将名单和设置保存在 localStorage 中。梯子抽签还会保存姓名、结果标签、路线布局和进度。语言和部分游戏成绩也可能在关闭浏览器后保留。</p>
+      <p>从转盘向分组或抽奖游戏传递名单时，会用到同一标签页的 sessionStorage。目标页面读取后删除该项，只接受保存不足90秒的名单。</p>
+      <p>使用公用设备后，请关闭所有工具标签页，在浏览器设置中清除 randomly-pick.com 的网站数据。下载的 CSV 和复制的名单需另行删除。</p>
 
-      <h2>4. Cookie 与第三方服务</h2>
-      <p>网站可能会为基础功能、统计分析和广告使用 Cookie、localStorage 或类似技术。我们也可能使用 Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback 等第三方服务，这些服务会按照各自的政策处理数据。对于位于 EEA、英国和瑞士的访客，在展示个性化广告前，可能会通过同意横幅或 CMP 请求你的选择。如果无法获得同意，广告可能只会以非个性化或受限形式展示。</p>
+      <h2 id="advertising">4. Cookie 与第三方服务</h2>
+      <p>部分页面使用 Google Tag Manager 管理标签，使用 Google Analytics 统计访问和互动。加载 Google 服务时，页面网址和 IP 地址可能会发送给 Google，Cookie 可用于区分访问。</p>
+      <p>部分页面可能展示 Google AdSense 广告。Google 及其广告合作伙伴等第三方可能使用 Cookie 衡量广告效果，并根据您之前访问本站或其他网站的记录投放广告。</p>
+      <p>对于 EEA、英国和瑞士的个性化广告，Google 要求通过其认证的同意管理平台（<a href="https://support.google.com/adsense/answer/13554116?hl=zh-cn" rel="noreferrer">CMP</a>）征得同意。如显示同意提示，请在其中选择偏好。</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=zh-CN" rel="noreferrer">Google 如何使用合作网站的数据</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=zh-CN" rel="noreferrer">关闭 Google 个性化广告</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=zh-CN" rel="noreferrer">Google Analytics 停用插件</a></li>
+      </ul>
 
       <h2>5. 保存期限与用户权利</h2>
       <p>我们仅在运营或法律需要的期限内保留信息。在适用法律允许的范围内，你可以请求访问、更正或删除个人数据。</p>
 
       <h2>6. 联系方式</h2>
-      <p>如有隐私相关问题，请发送邮件至 newgotae@gmail.com。</p>
+      <p>如有隐私相关问题，请发送邮件至 <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>。</p>
+      <p><a href="/zh-cn/contact/">联系我们</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/zh-cn/">返回首页</a>
       </div>

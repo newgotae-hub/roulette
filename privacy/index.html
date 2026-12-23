@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>방문 통계와 광고 성과를 파악해 서비스 품질을 개선하기 위해 사용합니다.</li>
       </ul>
 
-      <h2>3. 브라우저 내부 처리</h2>
-      <p>Randomly Pick의 핵심 추첨 기능은 브라우저 안에서 동작하도록 설계되어 있습니다. 일부 편의 기능은 localStorage 같은 브라우저 저장소를 사용할 수 있지만, 사용자가 입력한 명단과 현재 추첨 상태는 별도 전송이 필요한 외부 서비스가 없는 한 서버에 저장되지 않습니다.</p>
+      <h2 id="storage">3. 브라우저 내부 처리</h2>
+      <p>팀 나누기는 명단과 설정을, 사다리는 이름과 결과 항목, 사다리 모양과 진행 상태를 localStorage에 저장합니다. 언어 설정과 일부 게임 기록도 브라우저를 닫은 뒤 남을 수 있습니다.</p>
+      <p>룰렛에서 팀 나누기나 뽑기 게임으로 명단을 옮길 때 같은 탭의 sessionStorage를 사용합니다. 도착 화면은 항목을 읽으면서 지우고, 저장한 지 90초가 지나기 전의 명단만 적용합니다.</p>
+      <p>공용 기기라면 도구를 연 탭을 모두 닫고 브라우저 설정에서 randomly-pick.com의 사이트 데이터를 삭제하세요. 내려받은 CSV 파일과 복사한 명단은 별도로 지워야 합니다.</p>
 
-      <h2>4. 쿠키와 외부 서비스</h2>
-      <p>사이트는 기본 기능, 방문 분석, 광고 운영을 위해 쿠키, localStorage 또는 유사 기술을 사용할 수 있습니다. 또한 Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback 같은 외부 서비스를 사용할 수 있으며, 이들 서비스는 각자의 정책에 따라 데이터를 처리할 수 있습니다. EEA, 영국, 스위스처럼 관련 법령이나 광고 플랫폼 정책이 적용되는 지역에서는 개인 맞춤 광고 전에 동의 배너나 CMP를 통해 선택을 요청할 수 있으며, 동의가 없으면 비개인화 광고 또는 제한된 광고만 표시될 수 있습니다.</p>
+      <h2 id="advertising">4. 쿠키와 외부 서비스</h2>
+      <p>일부 페이지에서 Google Tag Manager로 태그를 관리하고 Google Analytics로 방문과 이용 현황을 측정합니다. Google 서비스가 로드되면 페이지 주소와 IP 주소가 Google에 전송될 수 있으며, 쿠키를 이용해 방문을 구분할 수 있습니다.</p>
+      <p>일부 페이지에 Google AdSense 광고가 표시될 수 있습니다. Google과 광고 파트너 등 외부 업체는 쿠키를 사용해 이 사이트나 다른 사이트의 이전 방문을 바탕으로 광고를 게재하고 효과를 측정할 수 있습니다.</p>
+      <p>Google은 유럽경제지역(EEA), 영국, 스위스 방문자에게 맞춤 광고를 표시하려면 Google이 인증한 동의 관리 플랫폼(<a href="https://support.google.com/adsense/answer/13554116?hl=ko" rel="noreferrer">CMP</a>)을 통해 동의를 받도록 요구합니다. 동의 안내가 표시되면 원하는 항목을 선택하세요.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=ko" rel="noreferrer">Google의 파트너 사이트 데이터 이용 방식</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=ko" rel="noreferrer">Google 맞춤 광고 해제</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=ko" rel="noreferrer">Google 애널리틱스 차단 부가 기능</a></li>
+      </ul>
 
       <h2>5. 보관 기간과 이용자 권리</h2>
       <p>관련 법령이나 운영 목적이 허용하는 범위 안에서 필요한 기간 동안만 정보를 보관합니다. 적용 가능한 법률이 있는 경우, 이용자는 열람·정정·삭제를 요청할 수 있습니다.</p>
 
       <h2>6. 문의</h2>
-      <p>개인정보 처리와 관련한 질문은 newgotae@gmail.com 으로 보내주세요.</p>
+      <p>개인정보 처리와 관련한 질문은 <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> 으로 보내주세요.</p>
+      <p><a href="/contact/">문의</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/">홈으로 돌아가기</a>
       </div>

@@ -11,7 +11,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'Correo',
       operatorLabel: 'Operador',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick se opera y se atiende principalmente a través del siguiente canal de contacto.',
       policyLabel: 'Enlaces de confianza',
       detail1: 'Si reportas un problema, incluye la URL de la página, el idioma, el dispositivo y el navegador para que podamos reproducirlo más rápido.',
       detail2: 'Para publicidad o colaboraciones, indica tu objetivo, la ubicación deseada y el periodo previsto.'
@@ -42,11 +41,11 @@ const EXTRA_LEGAL_I18N = {
         },
         {
           title: '3. Procesamiento local en el navegador',
-          body: 'Las funciones principales de sorteo están diseñadas para ejecutarse en tu navegador. Algunas funciones de conveniencia pueden usar almacenamiento del navegador, como localStorage, pero las listas y el estado del sorteo no se guardan en nuestros servidores salvo que una integración de terceros lo requiera expresamente.'
+          content: 'storage'
         },
         {
           title: '4. Cookies y servicios de terceros',
-          body: 'El sitio puede usar cookies, localStorage o tecnologías similares para funciones básicas, analítica y publicidad. También podemos usar servicios de terceros como Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity y Userback, que pueden procesar datos según sus propias políticas. Para visitantes del EEE, Reino Unido y Suiza, puede solicitarse consentimiento mediante un banner o una CMP antes de mostrar anuncios personalizados. Si no hay consentimiento, la publicidad puede mostrarse de forma limitada o no personalizada.'
+          content: 'partners'
         },
         {
           title: '5. Conservación y derechos del usuario',
@@ -108,7 +107,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'E-mail',
       operatorLabel: 'Exploitant',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick est exploité et pris en charge principalement via le canal ci-dessous.',
       policyLabel: 'Liens utiles',
       detail1: "Lors d'un signalement, indiquez l'URL, la langue, l'appareil et le navigateur afin d'accélérer la reproduction du problème.",
       detail2: 'Pour les demandes publicitaires ou de partenariat, précisez votre objectif, le placement souhaité et la période.'
@@ -139,11 +137,11 @@ const EXTRA_LEGAL_I18N = {
         },
         {
           title: '3. Traitement local dans le navigateur',
-          body: "Les fonctions principales de tirage sont conçues pour s'exécuter dans votre navigateur. Certaines fonctions de confort peuvent utiliser un stockage navigateur comme localStorage, mais les listes de participants et l'état du tirage ne sont pas stockés sur nos serveurs sauf si une intégration tierce l'exige explicitement."
+          content: 'storage'
         },
         {
           title: '4. Cookies et services tiers',
-          body: "Le site peut utiliser des cookies, localStorage ou des technologies similaires pour les fonctions principales, l'analyse et la publicité. Nous pouvons également utiliser des services tiers tels que Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity et Userback, qui peuvent traiter des données selon leurs propres politiques. Pour les visiteurs de l'EEE, du Royaume-Uni et de la Suisse, un choix de consentement peut être demandé via une bannière ou une CMP avant l'affichage de publicités personnalisées. Sans consentement, la publicité peut être limitée ou non personnalisée."
+          content: 'partners'
         },
         {
           title: '5. Conservation et droits des utilisateurs',
@@ -205,7 +203,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'E-Mail',
       operatorLabel: 'Betreiber',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick wird hauptsächlich über den folgenden Kontaktkanal betrieben und betreut.',
       policyLabel: 'Vertrauensseiten',
       detail1: 'Wenn Sie ein Problem melden, nennen Sie bitte Seiten-URL, Sprache, Gerät und Browser, damit wir es schneller nachvollziehen können.',
       detail2: 'Bei Werbe- oder Partnerschaftsanfragen nennen Sie bitte Ziel, gewünschte Platzierung und Zeitraum.'
@@ -236,11 +233,11 @@ const EXTRA_LEGAL_I18N = {
         },
         {
           title: '3. Lokale Verarbeitung im Browser',
-          body: 'Die zentralen Ziehungsfunktionen sind so ausgelegt, dass sie in Ihrem Browser laufen. Einige Komfortfunktionen können Browserspeicher wie localStorage verwenden, aber Teilnehmerlisten und Ziehungsstatus werden nicht auf unseren Servern gespeichert, sofern dies nicht ausdrücklich durch eine Drittintegration erforderlich ist.'
+          content: 'storage'
         },
         {
           title: '4. Cookies und Drittanbieter',
-          body: 'Die Website kann Cookies, localStorage oder ähnliche Technologien für Kernfunktionen, Analysen und Werbung verwenden. Außerdem können Drittanbieter wie Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity und Userback eingebunden werden, die Daten nach ihren eigenen Richtlinien verarbeiten können. Für Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz kann vor personalisierter Werbung eine Einwilligung über ein Banner oder eine CMP abgefragt werden. Ohne Einwilligung kann Werbung eingeschränkt oder nicht personalisiert sein.'
+          content: 'partners'
         },
         {
           title: '5. Speicherdauer und Rechte',
@@ -302,7 +299,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'E-mail',
       operatorLabel: 'Operador',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'O Randomly Pick é operado e atendido principalmente pelo canal abaixo.',
       policyLabel: 'Links importantes',
       detail1: 'Ao reportar um problema, inclua a URL da página, o idioma, o dispositivo e o navegador para acelerar a reprodução.',
       detail2: 'Para pedidos de publicidade ou parceria, informe seu objetivo, a posição desejada e o período.'
@@ -333,11 +329,11 @@ const EXTRA_LEGAL_I18N = {
         },
         {
           title: '3. Processamento local no navegador',
-          body: 'Os principais recursos de sorteio foram projetados para rodar no seu navegador. Alguns recursos de conveniência podem usar armazenamento do navegador, como localStorage, mas listas de participantes e o estado do sorteio não são guardados em nossos servidores, salvo quando uma integração de terceiros exigir isso de forma explícita.'
+          content: 'storage'
         },
         {
           title: '4. Cookies e serviços de terceiros',
-          body: 'O site pode usar cookies, localStorage ou tecnologias semelhantes para funções principais, análise e publicidade. Também podemos usar serviços de terceiros como Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity e Userback, que podem tratar dados segundo suas próprias políticas. Para visitantes do EEE, Reino Unido e Suíça, o consentimento pode ser solicitado por banner ou CMP antes da exibição de anúncios personalizados. Sem consentimento, a publicidade pode ser limitada ou não personalizada.'
+          content: 'partners'
         },
         {
           title: '5. Retenção e direitos do usuário',
@@ -399,7 +395,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'ईमेल',
       operatorLabel: 'ऑपरेटर',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick का संचालन और सहायता मुख्य रूप से नीचे दिए गए संपर्क चैनल से की जाती है।',
       policyLabel: 'विश्वास लिंक',
       detail1: 'समस्या बताते समय पेज URL, भाषा, डिवाइस और ब्राउज़र की जानकारी भी भेजें, ताकि हम उसे जल्दी दोहरा सकें।',
       detail2: 'विज्ञापन या साझेदारी अनुरोध में अपना उद्देश्य, पसंदीदा स्थान और अवधि बताएं।'
@@ -413,8 +408,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. कौन-सी जानकारी प्रोसेस हो सकती है?', bullets: ['विज़िट समय, ब्राउज़र प्रकार, डिवाइस जानकारी और IP पते जैसी बुनियादी एक्सेस जानकारी एकत्र की जा सकती है।', 'यदि आप हमसे संपर्क करते हैं, तो आपका नाम, ईमेल पता और संदेश की सामग्री प्रोसेस की जा सकती है।', 'प्रतिभागी सूची और ड्रॉ परिणाम जैसे टूल इनपुट सामान्यतः आपके ब्राउज़र के भीतर ही संभाले जाते हैं।'] },
         { title: '2. हम इस जानकारी का उपयोग क्यों करते हैं?', bullets: ['साइट को विश्वसनीय रूप से चलाने और त्रुटियाँ ठीक करने के लिए।', 'दुरुपयोग का पता लगाने, सुरक्षा बनाए रखने और उपलब्धता सुनिश्चित करने के लिए।', 'सहायता, विज्ञापन और साझेदारी से जुड़ी पूछताछ का जवाब देने के लिए।', 'ट्रैफ़िक और विज्ञापन प्रदर्शन को समझकर सेवा बेहतर करने के लिए।'] },
-        { title: '3. ब्राउज़र में स्थानीय प्रोसेसिंग', body: 'मुख्य रैंडम-ड्रॉ सुविधाएँ आपके ब्राउज़र में चलने के लिए बनाई गई हैं। कुछ सुविधाएँ localStorage जैसे ब्राउज़र स्टोरेज का उपयोग कर सकती हैं, लेकिन प्रतिभागी सूची और ड्रॉ स्थिति हमारे सर्वर पर तब तक संग्रहीत नहीं होती जब तक किसी बाहरी इंटीग्रेशन को इसकी आवश्यकता न हो।' },
-        { title: '4. कुकीज़ और तृतीय-पक्ष सेवाएँ', body: 'साइट मुख्य कार्य, एनालिटिक्स और विज्ञापन के लिए कुकीज़, localStorage या समान तकनीकों का उपयोग कर सकती है। हम Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity और Userback जैसी तृतीय-पक्ष सेवाएँ भी उपयोग कर सकते हैं, जो अपनी नीतियों के अनुसार डेटा प्रोसेस कर सकती हैं। EEA, UK और Switzerland के आगंतुकों के लिए व्यक्तिगत विज्ञापन दिखाने से पहले बैनर या CMP के माध्यम से सहमति माँगी जा सकती है। सहमति न मिलने पर विज्ञापन सीमित या गैर-व्यक्तिगत हो सकते हैं।' },
+        { title: '3. ब्राउज़र में स्थानीय प्रोसेसिंग', content: 'storage' },
+        { title: '4. कुकीज़ और तृतीय-पक्ष सेवाएँ', content: 'partners' },
         { title: '5. संग्रह अवधि और उपयोगकर्ता अधिकार', body: 'हम जानकारी को केवल उतने समय तक रखते हैं जितना परिचालन या कानूनी कारणों से आवश्यक हो। जहाँ लागू हो, आप अपने व्यक्तिगत डेटा की पहुँच, सुधार या हटाने का अनुरोध कर सकते हैं।' },
         { title: '6. संपर्क', body: 'गोपनीयता से जुड़े प्रश्नों के लिए newgotae@gmail.com पर संपर्क करें।' }
       ]
@@ -447,7 +442,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'البريد الإلكتروني',
       operatorLabel: 'المشغّل',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'يتم تشغيل Randomly Pick والرد على الاستفسارات بشكل أساسي عبر قناة التواصل التالية.',
       policyLabel: 'روابط موثوقة',
       detail1: 'عند الإبلاغ عن مشكلة، أرسل رابط الصفحة واللغة والجهاز والمتصفح حتى نتمكن من إعادة المشكلة بسرعة.',
       detail2: 'في طلبات الإعلانات أو الشراكات، اذكر الهدف والمكان المطلوب والمدة المقترحة.'
@@ -461,8 +455,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. ما المعلومات التي قد تتم معالجتها؟', bullets: ['قد يتم جمع بيانات وصول أساسية مثل وقت الزيارة ونوع المتصفح ومعلومات الجهاز وعنوان IP.', 'إذا تواصلت معنا، فقد تتم معالجة الاسم والبريد الإلكتروني ومحتوى الرسالة.', 'عادةً ما تتم معالجة مدخلات الأدوات مثل قوائم المشاركين ونتائج السحب داخل متصفحك.'] },
         { title: '2. لماذا نستخدم هذه المعلومات؟', bullets: ['لتشغيل الموقع بشكل موثوق وإصلاح الأخطاء.', 'لاكتشاف إساءة الاستخدام وحماية الأمان والحفاظ على التوفر.', 'للرد على استفسارات الدعم والإعلانات والشراكات.', 'لفهم حركة الزيارات وأداء الإعلانات وتحسين الخدمة.'] },
-        { title: '3. المعالجة المحلية داخل المتصفح', body: 'تم تصميم وظائف السحب الأساسية لتعمل داخل متصفحك. قد تستخدم بعض الميزات المساعدة مساحة تخزين المتصفح مثل localStorage، لكن قوائم المشاركين وحالة السحب لا تُخزَّن على خوادمنا ما لم يتطلب تكامل خارجي ذلك بشكل واضح.' },
-        { title: '4. ملفات تعريف الارتباط وخدمات الجهات الخارجية', body: 'قد يستخدم الموقع ملفات تعريف الارتباط أو localStorage أو تقنيات مشابهة للوظائف الأساسية والتحليلات والإعلانات. وقد نستخدم أيضًا خدمات خارجية مثل Google AdSense وGoogle Analytics وGoogle Tag Manager وMicrosoft Clarity وUserback، وقد تعالج هذه الخدمات البيانات وفقًا لسياساتها الخاصة. بالنسبة للزوار في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، قد يُطلب الاختيار عبر لافتة موافقة أو CMP قبل عرض الإعلانات المخصصة. إذا لم تتوفر الموافقة، فقد تكون الإعلانات محدودة أو غير مخصصة.' },
+        { title: '3. المعالجة المحلية داخل المتصفح', content: 'storage' },
+        { title: '4. ملفات تعريف الارتباط وخدمات الجهات الخارجية', content: 'partners' },
         { title: '5. مدة الاحتفاظ والحقوق', body: 'نحتفظ بالمعلومات فقط للمدة اللازمة لأسباب تشغيلية أو قانونية. وعند انطباق ذلك، يمكنك طلب الوصول إلى بياناتك الشخصية أو تصحيحها أو حذفها.' },
         { title: '6. التواصل', body: 'للاستفسارات المتعلقة بالخصوصية، تواصل معنا عبر newgotae@gmail.com.' }
       ]
@@ -495,7 +489,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'Эл. почта',
       operatorLabel: 'Оператор',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick управляется и поддерживается в основном через следующий канал связи.',
       policyLabel: 'Полезные ссылки',
       detail1: 'При сообщении о проблеме укажите URL страницы, язык, устройство и браузер, чтобы мы быстрее повторили ошибку.',
       detail2: 'Для рекламы или партнёрства укажите цель, желаемое размещение и сроки.'
@@ -509,8 +502,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. Какие данные могут обрабатываться?', bullets: ['Могут собираться базовые данные доступа, такие как время посещения, тип браузера, сведения об устройстве и IP-адрес.', 'Если вы связываетесь с нами, могут обрабатываться ваше имя, адрес электронной почты и содержание сообщения.', 'Вводимые данные инструментов, такие как списки участников и результаты, обычно обрабатываются внутри вашего браузера.'] },
         { title: '2. Зачем мы используем эту информацию?', bullets: ['Чтобы стабильно работать и исправлять ошибки.', 'Чтобы выявлять злоупотребления, поддерживать безопасность и доступность.', 'Чтобы отвечать на запросы поддержки, рекламы и партнёрства.', 'Чтобы понимать трафик и рекламную эффективность и улучшать сервис.'] },
-        { title: '3. Локальная обработка в браузере', body: 'Основные функции случайного выбора работают в вашем браузере. Некоторые вспомогательные функции могут использовать хранилище браузера, например localStorage, но списки участников и состояние розыгрыша не сохраняются на наших серверах, если только этого явно не требует сторонняя интеграция.' },
-        { title: '4. Cookie и сторонние сервисы', body: 'Сайт может использовать cookie, localStorage и аналогичные технологии для основной работы, аналитики и рекламы. Мы также можем использовать сторонние сервисы, такие как Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity и Userback, которые могут обрабатывать данные по своим собственным правилам. Для посетителей из ЕЭЗ, Великобритании и Швейцарии перед показом персонализированной рекламы может запрашиваться согласие через баннер или CMP. При отсутствии согласия реклама может быть ограниченной или неперсонализированной.' },
+        { title: '3. Локальная обработка в браузере', content: 'storage' },
+        { title: '4. Cookie и сторонние сервисы', content: 'partners' },
         { title: '5. Срок хранения и права пользователей', body: 'Мы храним данные только столько, сколько необходимо по операционным или юридическим причинам. Когда это применимо, вы можете запросить доступ, исправление или удаление своих персональных данных.' },
         { title: '6. Контакты', body: 'По вопросам конфиденциальности пишите на newgotae@gmail.com.' }
       ]
@@ -543,7 +536,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'Email',
       operatorLabel: 'Operator',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick dioperasikan dan didukung terutama melalui saluran kontak berikut.',
       policyLabel: 'Tautan penting',
       detail1: 'Saat melaporkan masalah, sertakan URL halaman, bahasa, perangkat, dan browser agar kami bisa mereproduksinya lebih cepat.',
       detail2: 'Untuk permintaan iklan atau kerja sama, jelaskan tujuan, penempatan yang diinginkan, dan jadwalnya.'
@@ -557,8 +549,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. Informasi apa yang dapat diproses?', bullets: ['Data akses dasar seperti waktu kunjungan, jenis browser, informasi perangkat, dan alamat IP dapat dikumpulkan.', 'Jika Anda menghubungi kami, nama, alamat email, dan isi pesan Anda dapat diproses.', 'Masukan alat seperti daftar peserta dan hasil undian biasanya diproses di dalam browser Anda.'] },
         { title: '2. Mengapa kami menggunakan informasi ini?', bullets: ['Untuk menjalankan situs dengan andal dan memperbaiki kesalahan.', 'Untuk mendeteksi penyalahgunaan, menjaga keamanan, dan mempertahankan ketersediaan.', 'Untuk menanggapi pertanyaan dukungan, iklan, dan kerja sama.', 'Untuk memahami trafik dan performa iklan agar layanan bisa ditingkatkan.'] },
-        { title: '3. Pemrosesan lokal di browser', body: 'Fitur undian utama dirancang untuk berjalan di browser Anda. Beberapa fitur tambahan dapat menggunakan penyimpanan browser seperti localStorage, tetapi daftar peserta dan status undian tidak disimpan di server kami kecuali integrasi pihak ketiga memang memerlukannya.' },
-        { title: '4. Cookie dan layanan pihak ketiga', body: 'Situs dapat menggunakan cookie, localStorage, atau teknologi serupa untuk fungsi utama, analitik, dan iklan. Kami juga dapat menggunakan layanan pihak ketiga seperti Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, dan Userback, yang dapat memproses data sesuai kebijakan masing-masing. Untuk pengunjung di EEA, Inggris, dan Swiss, persetujuan dapat diminta melalui banner atau CMP sebelum iklan yang dipersonalisasi ditampilkan. Jika persetujuan tidak tersedia, iklan dapat dibatasi atau tidak dipersonalisasi.' },
+        { title: '3. Pemrosesan lokal di browser', content: 'storage' },
+        { title: '4. Cookie dan layanan pihak ketiga', content: 'partners' },
         { title: '5. Retensi dan hak pengguna', body: 'Kami menyimpan informasi hanya selama diperlukan untuk alasan operasional atau hukum. Jika berlaku, Anda dapat meminta akses, koreksi, atau penghapusan data pribadi Anda.' },
         { title: '6. Kontak', body: 'Untuk pertanyaan terkait privasi, hubungi kami di newgotae@gmail.com.' }
       ]
@@ -591,7 +583,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'E-posta',
       operatorLabel: 'İşletmeci',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick ağırlıklı olarak aşağıdaki iletişim kanalı üzerinden işletilir ve desteklenir.',
       policyLabel: 'Güven bağlantıları',
       detail1: 'Bir sorun bildirirken sayfa URL’sini, dili, cihazı ve tarayıcıyı paylaşırsanız sorunu daha hızlı tekrar edebiliriz.',
       detail2: 'Reklam veya iş birliği taleplerinde amacınızı, istediğiniz yerleşimi ve takvimi belirtin.'
@@ -605,8 +596,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. Hangi bilgiler işlenebilir?', bullets: ['Ziyaret zamanı, tarayıcı türü, cihaz bilgileri ve IP adresi gibi temel erişim verileri toplanabilir.', 'Bizimle iletişime geçerseniz adınız, e-posta adresiniz ve mesaj içeriğiniz işlenebilir.', 'Katılımcı listeleri ve sonuçlar gibi araç girdileri genellikle tarayıcınız içinde işlenir.'] },
         { title: '2. Bu bilgileri neden kullanıyoruz?', bullets: ['Siteyi güvenilir şekilde çalıştırmak ve hataları düzeltmek için.', 'Kötüye kullanımı tespit etmek, güvenliği korumak ve erişilebilirliği sürdürmek için.', 'Destek, reklam ve iş birliği taleplerine yanıt vermek için.', 'Trafik ve reklam performansını anlayıp hizmeti iyileştirmek için.'] },
-        { title: '3. Tarayıcı içi yerel işleme', body: 'Temel rastgele seçim işlevleri tarayıcınızda çalışacak şekilde tasarlanmıştır. Bazı yardımcı özellikler localStorage gibi tarayıcı depolamasını kullanabilir, ancak katılımcı listeleri ve çekiliş durumu, üçüncü taraf bir entegrasyon açıkça gerektirmedikçe sunucularımızda saklanmaz.' },
-        { title: '4. Çerezler ve üçüncü taraf hizmetler', body: 'Site; temel işlevler, analiz ve reklam için çerezler, localStorage veya benzer teknolojiler kullanabilir. Ayrıca Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity ve Userback gibi üçüncü taraf hizmetlerden yararlanabiliriz; bu hizmetler verileri kendi politikalarına göre işleyebilir. EEA, Birleşik Krallık ve İsviçre’deki ziyaretçiler için kişiselleştirilmiş reklamlar gösterilmeden önce banner veya CMP üzerinden onay istenebilir. Onay yoksa reklamlar sınırlı veya kişiselleştirilmemiş olabilir.' },
+        { title: '3. Tarayıcı içi yerel işleme', content: 'storage' },
+        { title: '4. Çerezler ve üçüncü taraf hizmetler', content: 'partners' },
         { title: '5. Saklama süresi ve kullanıcı hakları', body: 'Bilgileri yalnızca operasyonel veya yasal nedenlerle gerekli olduğu sürece saklarız. Uygulanabildiği durumlarda kişisel verilerinize erişim, düzeltme veya silme talebinde bulunabilirsiniz.' },
         { title: '6. İletişim', body: 'Gizlilikle ilgili sorular için newgotae@gmail.com adresine yazın.' }
       ]
@@ -639,7 +630,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'Email',
       operatorLabel: 'Gestore',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick viene gestito e supportato principalmente tramite il seguente canale di contatto.',
       policyLabel: 'Link utili',
       detail1: 'Quando segnali un problema, includi URL della pagina, lingua, dispositivo e browser per aiutarci a riprodurlo più velocemente.',
       detail2: 'Per richieste pubblicitarie o partnership, indica obiettivo, posizione desiderata e periodo.'
@@ -653,8 +643,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. Quali informazioni possono essere trattate?', bullets: ['Possono essere raccolti dati di accesso di base come ora della visita, tipo di browser, informazioni sul dispositivo e indirizzo IP.', 'Se ci contatti, possono essere trattati il tuo nome, il tuo indirizzo email e il contenuto del messaggio.', 'Gli input degli strumenti, come elenchi dei partecipanti e risultati, vengono generalmente gestiti nel tuo browser.'] },
         { title: '2. Perché usiamo queste informazioni?', bullets: ['Per gestire il sito in modo affidabile e correggere gli errori.', 'Per rilevare abusi, proteggere la sicurezza e mantenere la disponibilità.', 'Per rispondere a richieste di supporto, pubblicità e partnership.', 'Per capire traffico e rendimento pubblicitario e migliorare il servizio.'] },
-        { title: '3. Elaborazione locale nel browser', body: 'Le funzioni principali di estrazione casuale sono progettate per essere eseguite nel tuo browser. Alcune funzioni di comodità possono usare spazio di archiviazione del browser come localStorage, ma gli elenchi dei partecipanti e lo stato dell’estrazione non vengono salvati sui nostri server salvo quando una integrazione di terze parti lo richiede espressamente.' },
-        { title: '4. Cookie e servizi di terze parti', body: 'Il sito può usare cookie, localStorage o tecnologie simili per funzioni principali, analisi e pubblicità. Possiamo inoltre usare servizi di terze parti come Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity e Userback, che possono trattare dati secondo le proprie politiche. Per i visitatori nello SEE, nel Regno Unito e in Svizzera, il consenso può essere richiesto tramite banner o CMP prima di mostrare annunci personalizzati. In assenza di consenso, la pubblicità può essere limitata o non personalizzata.' },
+        { title: '3. Elaborazione locale nel browser', content: 'storage' },
+        { title: '4. Cookie e servizi di terze parti', content: 'partners' },
         { title: '5. Conservazione e diritti degli utenti', body: 'Conserviamo le informazioni solo per il tempo necessario per motivi operativi o legali. Quando applicabile, puoi richiedere accesso, correzione o cancellazione dei tuoi dati personali.' },
         { title: '6. Contatto', body: 'Per domande sulla privacy, contattaci all’indirizzo newgotae@gmail.com.' }
       ]
@@ -687,7 +677,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'Email',
       operatorLabel: 'Người vận hành',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick được vận hành và hỗ trợ chủ yếu qua kênh liên hệ dưới đây.',
       policyLabel: 'Liên kết tin cậy',
       detail1: 'Khi báo lỗi, hãy gửi kèm URL trang, ngôn ngữ, thiết bị và trình duyệt để chúng tôi tái hiện nhanh hơn.',
       detail2: 'Với yêu cầu quảng cáo hoặc hợp tác, hãy nêu mục tiêu, vị trí mong muốn và thời gian dự kiến.'
@@ -701,8 +690,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. Những thông tin nào có thể được xử lý?', bullets: ['Dữ liệu truy cập cơ bản như thời gian truy cập, loại trình duyệt, thông tin thiết bị và địa chỉ IP có thể được thu thập.', 'Nếu bạn liên hệ với chúng tôi, tên, địa chỉ email và nội dung tin nhắn của bạn có thể được xử lý.', 'Dữ liệu nhập vào công cụ như danh sách người tham gia và kết quả thường được xử lý ngay trong trình duyệt của bạn.'] },
         { title: '2. Vì sao chúng tôi sử dụng thông tin này?', bullets: ['Để vận hành trang web ổn định và sửa lỗi.', 'Để phát hiện lạm dụng, bảo vệ an toàn và duy trì khả năng truy cập.', 'Để trả lời yêu cầu hỗ trợ, quảng cáo và hợp tác.', 'Để hiểu lưu lượng truy cập và hiệu quả quảng cáo nhằm cải thiện dịch vụ.'] },
-        { title: '3. Xử lý cục bộ trong trình duyệt', body: 'Các chức năng rút thăm chính được thiết kế để chạy trong trình duyệt của bạn. Một số tính năng tiện lợi có thể sử dụng bộ nhớ trình duyệt như localStorage, nhưng danh sách người tham gia và trạng thái rút thăm sẽ không được lưu trên máy chủ của chúng tôi trừ khi một tích hợp bên thứ ba yêu cầu rõ ràng.' },
-        { title: '4. Cookie và dịch vụ bên thứ ba', body: 'Trang web có thể sử dụng cookie, localStorage hoặc công nghệ tương tự cho chức năng chính, phân tích và quảng cáo. Chúng tôi cũng có thể sử dụng các dịch vụ bên thứ ba như Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity và Userback, và các dịch vụ này có thể xử lý dữ liệu theo chính sách riêng của họ. Đối với khách truy cập tại EEA, Vương quốc Anh và Thụy Sĩ, sự đồng ý có thể được yêu cầu qua banner hoặc CMP trước khi hiển thị quảng cáo được cá nhân hóa. Nếu không có sự đồng ý, quảng cáo có thể bị giới hạn hoặc không cá nhân hóa.' },
+        { title: '3. Xử lý cục bộ trong trình duyệt', content: 'storage' },
+        { title: '4. Cookie và dịch vụ bên thứ ba', content: 'partners' },
         { title: '5. Thời gian lưu trữ và quyền của người dùng', body: 'Chúng tôi chỉ lưu giữ thông tin trong thời gian cần thiết vì lý do vận hành hoặc pháp lý. Khi phù hợp, bạn có thể yêu cầu truy cập, chỉnh sửa hoặc xóa dữ liệu cá nhân của mình.' },
         { title: '6. Liên hệ', body: 'Nếu có câu hỏi về quyền riêng tư, hãy liên hệ newgotae@gmail.com.' }
       ]
@@ -735,7 +724,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'อีเมล',
       operatorLabel: 'ผู้ดำเนินการ',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick ดำเนินการและให้การสนับสนุนหลักผ่านช่องทางติดต่อต่อไปนี้',
       policyLabel: 'ลิงก์ที่เกี่ยวข้อง',
       detail1: 'เมื่อรายงานปัญหา โปรดส่ง URL หน้า ภาษา อุปกรณ์ และเบราว์เซอร์เพื่อให้เราตรวจสอบได้เร็วขึ้น',
       detail2: 'สำหรับคำขอโฆษณาหรือความร่วมมือ โปรดระบุวัตถุประสงค์ ตำแหน่งที่ต้องการ และช่วงเวลา'
@@ -749,8 +737,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. ข้อมูลใดอาจถูกประมวลผล?', bullets: ['อาจมีการเก็บข้อมูลการเข้าถึงพื้นฐาน เช่น เวลาที่เข้าชม ประเภทเบราว์เซอร์ ข้อมูลอุปกรณ์ และที่อยู่ IP', 'หากคุณติดต่อเรา ชื่อ อีเมล และเนื้อหาข้อความของคุณอาจถูกประมวลผล', 'ข้อมูลที่กรอกลงในเครื่องมือ เช่น รายชื่อผู้เข้าร่วมและผลลัพธ์ โดยทั่วไปจะถูกประมวลผลภายในเบราว์เซอร์ของคุณ'] },
         { title: '2. เราใช้ข้อมูลนี้ทำไม?', bullets: ['เพื่อให้เว็บไซต์ทำงานได้อย่างเสถียรและแก้ไขข้อผิดพลาด', 'เพื่อตรวจจับการใช้งานที่ผิดปกติ ปกป้องความปลอดภัย และรักษาความพร้อมใช้งาน', 'เพื่อตอบคำถามด้านการสนับสนุน โฆษณา และความร่วมมือ', 'เพื่อทำความเข้าใจทราฟฟิกและประสิทธิภาพโฆษณาและปรับปรุงบริการ'] },
-        { title: '3. การประมวลผลในเบราว์เซอร์', body: 'ฟังก์ชันสุ่มหลักถูกออกแบบให้ทำงานในเบราว์เซอร์ของคุณ ฟีเจอร์เสริมบางอย่างอาจใช้พื้นที่เก็บข้อมูลในเบราว์เซอร์ เช่น localStorage แต่รายชื่อผู้เข้าร่วมและสถานะการจับฉลากจะไม่ถูกเก็บไว้บนเซิร์ฟเวอร์ของเรา เว้นแต่การเชื่อมต่อกับบริการภายนอกจะต้องใช้โดยชัดเจน' },
-        { title: '4. คุกกี้และบริการภายนอก', body: 'เว็บไซต์อาจใช้คุกกี้ localStorage หรือเทคโนโลยีที่คล้ายกันสำหรับฟังก์ชันหลัก การวิเคราะห์ และโฆษณา เราอาจใช้บริการภายนอก เช่น Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity และ Userback ซึ่งอาจประมวลผลข้อมูลตามนโยบายของตนเอง สำหรับผู้เข้าชมใน EEA สหราชอาณาจักร และสวิตเซอร์แลนด์ อาจมีการขอความยินยอมผ่านแบนเนอร์หรือ CMP ก่อนแสดงโฆษณาแบบปรับตามบุคคล หากไม่มีความยินยอม โฆษณาอาจถูกจำกัดหรือไม่ปรับตามบุคคล' },
+        { title: '3. การประมวลผลในเบราว์เซอร์', content: 'storage' },
+        { title: '4. คุกกี้และบริการภายนอก', content: 'partners' },
         { title: '5. ระยะเวลาการเก็บรักษาและสิทธิของผู้ใช้', body: 'เราจะเก็บข้อมูลไว้เท่าที่จำเป็นด้วยเหตุผลด้านการดำเนินงานหรือกฎหมายเท่านั้น หากกฎหมายที่ใช้บังคับรองรับ คุณสามารถขอเข้าถึง แก้ไข หรือลบข้อมูลส่วนบุคคลของคุณได้' },
         { title: '6. ติดต่อ', body: 'หากมีคำถามเกี่ยวกับความเป็นส่วนตัว โปรดติดต่อ newgotae@gmail.com' }
       ]
@@ -783,7 +771,6 @@ const EXTRA_LEGAL_I18N = {
       emailLabel: 'E-mail',
       operatorLabel: 'Beheerder',
       operatorName: 'Juntae Ko',
-      operatorDetail: 'Randomly Pick wordt voornamelijk beheerd en ondersteund via het onderstaande contactkanaal.',
       policyLabel: 'Belangrijke links',
       detail1: 'Stuur bij een probleem ook de pagina-URL, taal, apparaat en browser mee zodat we het sneller kunnen reproduceren.',
       detail2: 'Noem bij advertentie- of partnerverzoeken het doel, de gewenste plaatsing en de planning.'
@@ -797,8 +784,8 @@ const EXTRA_LEGAL_I18N = {
       sections: [
         { title: '1. Welke informatie kan worden verwerkt?', bullets: ['Basistoegangsgegevens zoals bezoektijd, browsertype, apparaatinformatie en IP-adres kunnen worden verzameld.', 'Als je contact met ons opneemt, kunnen je naam, e-mailadres en berichtinhoud worden verwerkt.', 'Toolinvoer zoals deelnemerslijsten en resultaten wordt normaal gesproken in je browser verwerkt.'] },
         { title: '2. Waarom gebruiken we deze informatie?', bullets: ['Om de site betrouwbaar te laten werken en fouten op te lossen.', 'Om misbruik te detecteren, de beveiliging te beschermen en beschikbaarheid te behouden.', 'Om te reageren op vragen over support, advertenties en partnerschappen.', 'Om verkeer en advertentieprestaties te begrijpen en de dienst te verbeteren.'] },
-        { title: '3. Lokale verwerking in de browser', body: 'De kernfuncties voor random draws zijn ontworpen om in je browser te draaien. Sommige functies kunnen browseropslag zoals localStorage gebruiken, maar deelnemerslijsten en de drawstatus worden niet op onze servers opgeslagen tenzij een integratie van derden dat expliciet vereist.' },
-        { title: '4. Cookies en externe diensten', body: 'De site kan cookies, localStorage of vergelijkbare technologieën gebruiken voor kernfunctionaliteit, analyses en advertenties. We kunnen ook externe diensten gebruiken zoals Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity en Userback. Die diensten kunnen gegevens verwerken volgens hun eigen beleid. Voor bezoekers in de EER, het VK en Zwitserland kan via een banner of CMP toestemming worden gevraagd voordat gepersonaliseerde advertenties worden getoond. Zonder toestemming kunnen advertenties beperkt of niet-gepersonaliseerd zijn.' },
+        { title: '3. Lokale verwerking in de browser', content: 'storage' },
+        { title: '4. Cookies en externe diensten', content: 'partners' },
         { title: '5. Bewaartermijn en rechten van gebruikers', body: 'We bewaren informatie alleen zolang dat nodig is voor operationele of wettelijke redenen. Waar van toepassing kun je toegang, correctie of verwijdering van je persoonsgegevens aanvragen.' },
         { title: '6. Contact', body: 'Voor privacygerelateerde vragen kun je mailen naar newgotae@gmail.com.' }
       ]
@@ -826,9 +813,9 @@ const ABOUT_I18N = {
     title: '소개 | Randomly Pick',
     description: 'Randomly Pick 운영자 정보, 브라우저 기반 랜덤 도구 설명, 광고 및 정책 안내 페이지입니다.',
     heading: 'Randomly Pick 소개',
-    intro: 'Randomly Pick은 빠르고 간단한 랜덤 결정을 돕는 브라우저 기반 툴 모음입니다. 룰렛, 럭키드로우, 사다리타기, 팀 나누기, 코인 던지기, 주사위를 제공합니다.',
+    intro: 'Randomly Pick에서는 룰렛, 번호 추첨, 사다리타기, 팀 나누기, 동전 던지기, 주사위를 이용할 수 있습니다. 모임에서 함께 즐기는 뽑기 게임과 혼자 연습하는 미니게임도 제공합니다.',
     operatorTitle: '운영자 및 발행자',
-    operatorBody: 'Randomly Pick은 Juntae Ko가 운영합니다. 서비스 문의, 비즈니스 제안, 버그 제보는 newgotae@gmail.com 으로 받습니다.',
+    operatorBody: 'Juntae Ko가 Randomly Pick을 운영합니다. 도구 사용 중 발견한 오류나 가이드 수정 요청은 newgotae@gmail.com으로 보내 주세요.',
     focusTitle: '우리가 중요하게 보는 점',
     focusItems: [
       '이름과 선택지를 빠르게 입력할 수 있는 흐름',
@@ -837,11 +824,9 @@ const ABOUT_I18N = {
       '가능한 경우 CSV 저장과 내역 확인'
     ],
     worksTitle: '작동 방식',
-    worksBody1: '대부분의 도구 상호작용은 속도와 사용성을 위해 브라우저 안에서 직접 처리됩니다. 계정 가입 없이 가볍게 쓰는 웹앱을 목표로 합니다.',
-    worksBody2: '핵심 입력값과 추첨 상태는 브라우저 안에서 처리되며, localStorage 같은 브라우저 저장소를 쓸 수는 있지만 특정 외부 연동이 필요한 경우를 제외하면 서버에 저장하지 않습니다.',
+    worksBody1: '회원 가입 없이 사용할 수 있습니다. 추첨과 팀 배정은 사용 중인 브라우저에서 계산합니다.',
     adsTitle: '광고, 쿠키, 동의',
-    adsBody1: '사이트는 Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback 같은 도구를 포함할 수 있으며, 이들 서비스는 각자의 정책에 따라 데이터를 처리할 수 있습니다.',
-    adsBody2: 'EEA, 영국, 스위스 방문자에게는 개인 맞춤 광고 전 동의 배너나 CMP를 통해 선택을 요청할 수 있으며, 동의가 없으면 제한적이거나 비개인화된 광고만 표시될 수 있습니다.',
+    adsBody2: 'Google은 유럽경제지역(EEA), 영국, 스위스 방문자에게 맞춤 광고를 표시하려면 Google이 인증한 동의 관리 플랫폼(CMP)을 통해 동의를 받도록 요구합니다. 동의 안내가 표시되면 원하는 항목을 선택하세요.',
     policiesTitle: '정책 링크',
     contactTitle: '문의',
     contactBody: '서비스 문의나 제휴 제안은 newgotae@gmail.com 으로 보내주세요.'
@@ -856,16 +841,14 @@ const ABOUT_I18N = {
     focusTitle: 'What We Focus On',
     focusItems: [
       'Fast input workflows for names and options',
-      'Clear, reproducible draw results and records',
+      'Clear results and records for review',
       'Practical tools for events, classrooms, team splits, and balanced drafts',
       'Simple export and history handling where available'
     ],
     worksTitle: 'How It Works',
-    worksBody1: 'Most tool interactions are processed directly in your browser for speed and usability. The site is designed as a lightweight web app without account sign-in requirements.',
-    worksBody2: 'Core inputs and draw states are handled locally in the browser. Some convenience features may use localStorage, but participant lists and draw state are not stored on our servers unless a specific third-party integration requires it.',
+    worksBody1: 'The tools calculate draws and team assignments in your browser. You can use the tools and games without creating an account.',
     adsTitle: 'Advertising, Cookies, and Consent',
-    adsBody1: 'The site may use Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback, and similar tools. These providers may process data under their own policies.',
-    adsBody2: 'For visitors in the EEA, UK, and Switzerland, consent choices may be requested before personalized advertising is shown. If consent is unavailable, advertising may be limited or non-personalized.',
+    adsBody2: 'For personalized ads in the EEA, UK and Switzerland, Google requires consent through a Google-certified consent management platform (CMP). If a consent message appears, use it to choose your preferences.',
     policiesTitle: 'Policies',
     contactTitle: 'Contact',
     contactBody: 'Questions or business inquiries can be sent to newgotae@gmail.com.'
@@ -886,10 +869,8 @@ const ABOUT_I18N = {
     ],
     worksTitle: '仕組み',
     worksBody1: '多くのツール操作は速度と使いやすさを優先してブラウザ内で直接処理されます。アカウント登録なしで使える軽量な Web アプリを目指しています。',
-    worksBody2: '主要な入力値と抽選状態はブラウザ内で処理されます。localStorage などを使う場合はありますが、特定の外部連携が必要な場合を除き、参加者リストや抽選状態をサーバーに保存しません。',
     adsTitle: '広告、Cookie、同意',
-    adsBody1: 'サイトでは Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback などのツールを利用する場合があり、各サービスは独自のポリシーに従ってデータを処理することがあります。',
-    adsBody2: 'EEA、英国、スイスの訪問者には、パーソナライズ広告の前に同意バナーや CMP を通じて選択をお願いする場合があります。同意がない場合、広告は制限付きまたは非パーソナライズとなることがあります。',
+    adsBody2: 'EEA、英国、スイスでパーソナライズ広告を表示するには、Google 認定の同意管理プラットフォーム（CMP）を通じた同意が必要です。同意画面が表示された場合は希望する設定を選択してください。',
     policiesTitle: 'ポリシー',
     contactTitle: 'お問い合わせ',
     contactBody: 'サービスに関するご質問やご提案は newgotae@gmail.com までご連絡ください。'
@@ -905,10 +886,8 @@ const ABOUT_I18N = {
     focusItems: ['更快输入名字和选项的流程', '清晰且便于复查的抽签结果与记录', '适合活动、课堂、团队分组与平衡分队的实用工具', '在支持的页面提供简单的导出与历史记录管理'],
     worksTitle: '工作方式',
     worksBody1: '大多数工具交互会直接在浏览器中完成，以获得更快的速度和更轻的使用体验。网站被设计成无需登录的轻量网页应用。',
-    worksBody2: '核心输入和抽签状态在浏览器中本地处理。部分便捷功能可能使用 localStorage 等浏览器存储，但除非某个第三方集成明确需要，否则参与名单和状态不会保存在我们的服务器上。',
     adsTitle: '广告、Cookie 与同意',
-    adsBody1: '网站可能使用 Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback 等工具，这些服务会根据各自政策处理数据。',
-    adsBody2: '对于位于 EEA、英国和瑞士的访客，在展示个性化广告前可能会通过同意横幅或 CMP 请求你的选择。如果无法获得同意，广告可能仅以受限或非个性化形式展示。',
+    adsBody2: '对于 EEA、英国和瑞士的个性化广告，Google 要求通过其认证的同意管理平台（CMP）征得同意。如显示同意提示，请在其中选择偏好。',
     policiesTitle: '政策链接',
     contactTitle: '联系方式',
     contactBody: '如有服务问题或商务咨询，请发送邮件至 newgotae@gmail.com。'
@@ -924,10 +903,8 @@ const ABOUT_I18N = {
     focusItems: ['更快輸入名字與選項的流程', '清楚且便於回顧的抽籤結果與紀錄', '適合活動、課堂、團隊分組與平衡分隊的實用工具', '在支援的頁面提供簡單匯出與歷史紀錄管理'],
     worksTitle: '運作方式',
     worksBody1: '多數工具互動會直接在瀏覽器內完成，以提供更快且更輕量的使用體驗。網站被設計成不需登入的輕量網頁應用。',
-    worksBody2: '核心輸入與抽籤狀態會在瀏覽器本地處理。部分便利功能可能使用 localStorage 等瀏覽器儲存空間，但除非某個第三方整合明確要求，否則參與名單與狀態不會儲存在我們的伺服器。',
     adsTitle: '廣告、Cookie 與同意',
-    adsBody1: '網站可能使用 Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback 等工具，這些服務會依照各自政策處理資料。',
-    adsBody2: '對於位於 EEA、英國與瑞士的訪客，在顯示個人化廣告前可能會透過同意橫幅或 CMP 請求你的選擇。若無法取得同意，廣告可能僅以受限或非個人化形式顯示。',
+    adsBody2: '針對 EEA、英國及瑞士的個人化廣告，Google 要求透過其認證的同意管理平台（CMP）取得同意。若畫面顯示同意提示，請選擇偏好設定。',
     policiesTitle: '政策連結',
     contactTitle: '聯絡',
     contactBody: '若有服務問題或商務合作需求，請寄信至 newgotae@gmail.com。'
@@ -943,10 +920,8 @@ const ABOUT_I18N = {
     focusItems: ['Flujos rápidos para introducir nombres y opciones', 'Resultados y registros claros que se pueden revisar fácilmente', 'Herramientas útiles para eventos, clases, equipos y sorteos equilibrados', 'Exportación simple y manejo de historial cuando está disponible'],
     worksTitle: 'Cómo funciona',
     worksBody1: 'La mayoría de las interacciones se procesan directamente en el navegador para priorizar velocidad y facilidad de uso. El sitio está pensado como una web app ligera sin inicio de sesión.',
-    worksBody2: 'Las entradas principales y el estado de los sorteos se manejan localmente en el navegador. Algunas funciones pueden usar localStorage, pero las listas y el estado del sorteo no se guardan en nuestros servidores salvo que una integración externa lo requiera.',
     adsTitle: 'Publicidad, cookies y consentimiento',
-    adsBody1: 'El sitio puede utilizar Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback y herramientas similares. Estos proveedores pueden procesar datos según sus propias políticas.',
-    adsBody2: 'Para visitantes del EEE, Reino Unido y Suiza, puede solicitarse consentimiento antes de mostrar anuncios personalizados. Si no hay consentimiento, la publicidad puede ser limitada o no personalizada.',
+    adsBody2: 'Para los anuncios personalizados en el EEE, Reino Unido y Suiza, Google exige el consentimiento mediante una plataforma de gestión del consentimiento (CMP) certificada por Google. Si aparece un aviso, elige tus preferencias.',
     policiesTitle: 'Políticas',
     contactTitle: 'Contacto',
     contactBody: 'Las consultas sobre el servicio o colaboraciones pueden enviarse a newgotae@gmail.com.'
@@ -962,10 +937,8 @@ const ABOUT_I18N = {
     focusItems: ['Des flux rapides pour saisir des noms et des options', 'Des résultats et historiques faciles à relire', 'Des outils pratiques pour les événements, les classes et la répartition équilibrée des équipes', 'Une exportation simple et une gestion claire de l’historique'],
     worksTitle: 'Fonctionnement',
     worksBody1: 'La plupart des interactions sont traitées directement dans le navigateur pour privilégier la rapidité et la simplicité. Le site vise une web app légère sans création de compte.',
-    worksBody2: 'Les entrées principales et l’état des tirages sont gérés localement dans le navigateur. Certaines fonctions peuvent utiliser localStorage, mais les listes et l’état du tirage ne sont pas stockés sur nos serveurs sauf si une intégration externe l’exige.',
     adsTitle: 'Publicité, cookies et consentement',
-    adsBody1: 'Le site peut utiliser Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback et des outils similaires. Ces fournisseurs peuvent traiter des données selon leurs propres politiques.',
-    adsBody2: 'Pour les visiteurs de l’EEE, du Royaume-Uni et de la Suisse, un consentement peut être demandé avant l’affichage de publicités personnalisées. Sans consentement, la publicité peut être limitée ou non personnalisée.',
+    adsBody2: 'Pour les annonces personnalisées dans l’EEE, au Royaume-Uni et en Suisse, Google exige un consentement via une plateforme de gestion du consentement (CMP) certifiée par Google. Si un message apparaît, indiquez vos préférences.',
     policiesTitle: 'Politiques',
     contactTitle: 'Contact',
     contactBody: 'Les questions sur le service ou les partenariats peuvent être envoyées à newgotae@gmail.com.'
@@ -981,10 +954,8 @@ const ABOUT_I18N = {
     focusItems: ['Schnelle Eingabe von Namen und Optionen', 'Klare Ergebnisse und leicht prüfbare Verlaufseinträge', 'Praktische Tools für Events, Unterricht, Teams und ausgewogene Gruppen', 'Einfache Exporte und Verlaufspflege, wo verfügbar'],
     worksTitle: 'So funktioniert es',
     worksBody1: 'Die meisten Interaktionen werden direkt im Browser verarbeitet, damit die Nutzung schnell und leicht bleibt. Die Website ist als schlanke Web-App ohne Kontoanmeldung konzipiert.',
-    worksBody2: 'Kerneingaben und Ziehungsstatus werden lokal im Browser verarbeitet. Einige Komfortfunktionen können localStorage verwenden, aber Teilnehmerlisten und Zustände werden nicht auf unseren Servern gespeichert, sofern dies nicht ausdrücklich durch eine externe Integration nötig ist.',
     adsTitle: 'Werbung, Cookies und Einwilligung',
-    adsBody1: 'Die Website kann Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback und ähnliche Tools einsetzen. Diese Anbieter können Daten nach ihren eigenen Richtlinien verarbeiten.',
-    adsBody2: 'Für Besucher aus dem EWR, dem Vereinigten Königreich und der Schweiz kann vor personalisierter Werbung eine Einwilligung abgefragt werden. Ohne Einwilligung kann Werbung eingeschränkt oder nicht personalisiert sein.',
+    adsBody2: 'Für personalisierte Werbung im EWR, im Vereinigten Königreich und in der Schweiz verlangt Google eine Einwilligung über eine von Google zertifizierte Plattform (CMP). Falls ein Hinweis erscheint, können Sie dort Ihre Auswahl treffen.',
     policiesTitle: 'Richtlinien',
     contactTitle: 'Kontakt',
     contactBody: 'Fragen zum Service oder zu Partnerschaften können an newgotae@gmail.com gesendet werden.'
@@ -1000,10 +971,8 @@ const ABOUT_I18N = {
     focusItems: ['Fluxos rápidos para inserir nomes e opções', 'Resultados claros e históricos fáceis de revisar', 'Ferramentas práticas para eventos, salas de aula, equipes e divisões equilibradas', 'Exportação simples e histórico quando disponível'],
     worksTitle: 'Como funciona',
     worksBody1: 'A maioria das interações é processada diretamente no navegador para manter velocidade e praticidade. O site foi pensado como um web app leve, sem necessidade de login.',
-    worksBody2: 'Entradas principais e estados do sorteio são tratados localmente no navegador. Alguns recursos podem usar localStorage, mas listas e estados não são salvos em nossos servidores, a menos que uma integração externa exija isso.',
     adsTitle: 'Publicidade, cookies e consentimento',
-    adsBody1: 'O site pode usar Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback e ferramentas semelhantes. Esses provedores podem processar dados segundo suas próprias políticas.',
-    adsBody2: 'Para visitantes do EEE, Reino Unido e Suíça, o consentimento pode ser solicitado antes da exibição de anúncios personalizados. Sem consentimento, os anúncios podem ser limitados ou não personalizados.',
+    adsBody2: 'Para anúncios personalizados no EEE, Reino Unido e Suíça, o Google exige consentimento por uma plataforma de gestão de consentimento (CMP) certificada pelo Google. Se aparecer um aviso, defina suas preferências.',
     policiesTitle: 'Políticas',
     contactTitle: 'Contato',
     contactBody: 'Perguntas sobre o serviço ou parcerias podem ser enviadas para newgotae@gmail.com.'
@@ -1019,10 +988,8 @@ const ABOUT_I18N = {
     focusItems: ['नाम और विकल्प जल्दी दर्ज करने का आसान प्रवाह', 'स्पष्ट परिणाम और आसानी से जाँचा जा सकने वाला इतिहास', 'इवेंट, क्लासरूम, टीम विभाजन और बैलेंस ड्राफ्ट के लिए उपयोगी टूल', 'जहाँ उपलब्ध हो वहाँ सरल एक्सपोर्ट और हिस्ट्री प्रबंधन'],
     worksTitle: 'यह कैसे काम करता है',
     worksBody1: 'अधिकांश इंटरैक्शन गति और उपयोगिता के लिए सीधे ब्राउज़र में प्रोसेस होते हैं। साइट को बिना अकाउंट साइन-इन वाली हल्की वेब ऐप के रूप में बनाया गया है।',
-    worksBody2: 'मुख्य इनपुट और ड्रॉ की स्थिति स्थानीय रूप से ब्राउज़र में संभाली जाती है। कुछ सुविधाएँ localStorage का उपयोग कर सकती हैं, लेकिन प्रतिभागी सूची और ड्रॉ स्थिति हमारे सर्वर पर तब तक संग्रहीत नहीं होती जब तक किसी बाहरी इंटीग्रेशन को इसकी आवश्यकता न हो।',
     adsTitle: 'विज्ञापन, कुकी और सहमति',
-    adsBody1: 'साइट Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback और समान टूल का उपयोग कर सकती है। ये प्रदाता अपनी नीतियों के अनुसार डेटा प्रोसेस कर सकते हैं।',
-    adsBody2: 'EEA, UK और Switzerland के विज़िटर्स से व्यक्तिगत विज्ञापन दिखाने से पहले सहमति माँगी जा सकती है। सहमति न होने पर विज्ञापन सीमित या गैर-व्यक्तिगत हो सकते हैं।',
+    adsBody2: 'EEA, यूनाइटेड किंगडम और स्विट्ज़रलैंड में व्यक्तिगत विज्ञापनों के लिए Google अपने प्रमाणित सहमति प्रबंधन प्लेटफ़ॉर्म (CMP) से सहमति लेना ज़रूरी मानता है। संदेश दिखे तो अपनी प्राथमिकताएँ चुनें।',
     policiesTitle: 'नीतियाँ',
     contactTitle: 'संपर्क',
     contactBody: 'सेवा या साझेदारी से जुड़े प्रश्न newgotae@gmail.com पर भेजें।'
@@ -1038,10 +1005,8 @@ const ABOUT_I18N = {
     focusItems: ['إدخال سريع للأسماء والخيارات', 'نتائج واضحة وسجل يسهل مراجعته', 'أدوات عملية للفعاليات والفصول وتقسيم الفرق والتوزيع المتوازن', 'تصدير بسيط وإدارة للسجل عند توفرها'],
     worksTitle: 'كيف يعمل',
     worksBody1: 'تتم معظم التفاعلات مباشرة داخل المتصفح للحفاظ على السرعة وسهولة الاستخدام. وقد صُمم الموقع كتطبيق ويب خفيف من دون متطلبات تسجيل دخول.',
-    worksBody2: 'تتم معالجة المدخلات الأساسية وحالة السحب محليًا داخل المتصفح. وقد تستخدم بعض الميزات localStorage، لكن قوائم المشاركين وحالة السحب لا تُحفظ على خوادمنا ما لم يتطلب تكامل خارجي ذلك.',
     adsTitle: 'الإعلانات وملفات تعريف الارتباط والموافقة',
-    adsBody1: 'قد يستخدم الموقع Google AdSense وGoogle Analytics وGoogle Tag Manager وMicrosoft Clarity وUserback وأدوات مشابهة. ويمكن لهؤلاء المزوّدين معالجة البيانات وفق سياساتهم الخاصة.',
-    adsBody2: 'بالنسبة للزوار في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا، قد تُطلب الموافقة قبل عرض الإعلانات المخصصة. وإذا لم تتوفر الموافقة، فقد تكون الإعلانات محدودة أو غير مخصصة.',
+    adsBody2: 'تشترط Google لعرض إعلانات مخصّصة في المنطقة الاقتصادية الأوروبية والمملكة المتحدة وسويسرا الحصول على الموافقة عبر منصة إدارة موافقة (CMP) معتمدة منها. إذا ظهر طلب موافقة فحدّد تفضيلاتك.',
     policiesTitle: 'السياسات',
     contactTitle: 'التواصل',
     contactBody: 'يمكن إرسال أسئلة الخدمة أو عروض الشراكة إلى newgotae@gmail.com.'
@@ -1057,10 +1022,8 @@ const ABOUT_I18N = {
     focusItems: ['Быстрый ввод имён и вариантов', 'Понятные результаты и удобная история', 'Практичные инструменты для событий, классов, команд и сбалансированных распределений', 'Простой экспорт и работа с историей там, где это доступно'],
     worksTitle: 'Как это работает',
     worksBody1: 'Большинство действий обрабатывается прямо в браузере ради скорости и удобства. Сайт задуман как лёгкое веб-приложение без обязательной регистрации.',
-    worksBody2: 'Основные входные данные и состояние розыгрыша обрабатываются локально в браузере. Некоторые функции могут использовать localStorage, но списки участников и состояние розыгрыша не сохраняются на наших серверах, если только это явно не требуется внешней интеграцией.',
     adsTitle: 'Реклама, cookie и согласие',
-    adsBody1: 'Сайт может использовать Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback и похожие инструменты. Эти поставщики могут обрабатывать данные по своим правилам.',
-    adsBody2: 'Для посетителей из ЕЭЗ, Великобритании и Швейцарии перед показом персонализированной рекламы может запрашиваться согласие. При его отсутствии реклама может быть ограниченной или неперсонализированной.',
+    adsBody2: 'Для персонализированной рекламы в ЕЭЗ, Великобритании и Швейцарии Google требует согласия через сертифицированную Google платформу управления согласием (CMP). Если появится запрос, выберите свои настройки.',
     policiesTitle: 'Политики',
     contactTitle: 'Контакты',
     contactBody: 'Вопросы по сервису или предложения о сотрудничестве можно отправить на newgotae@gmail.com.'
@@ -1076,10 +1039,8 @@ const ABOUT_I18N = {
     focusItems: ['Alur cepat untuk memasukkan nama dan pilihan', 'Hasil yang jelas dan riwayat yang mudah ditinjau', 'Alat praktis untuk acara, kelas, pembagian tim, dan penyusunan seimbang', 'Ekspor sederhana dan pengelolaan riwayat saat tersedia'],
     worksTitle: 'Cara kerja',
     worksBody1: 'Sebagian besar interaksi diproses langsung di browser agar tetap cepat dan ringan digunakan. Situs ini dirancang sebagai aplikasi web ringan tanpa keharusan login.',
-    worksBody2: 'Masukan inti dan status undian ditangani secara lokal di browser. Beberapa fitur dapat menggunakan localStorage, tetapi daftar peserta dan status undian tidak disimpan di server kami kecuali integrasi eksternal memang memerlukannya.',
     adsTitle: 'Iklan, cookie, dan persetujuan',
-    adsBody1: 'Situs dapat menggunakan Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback, dan alat serupa. Penyedia tersebut dapat memproses data sesuai kebijakan mereka sendiri.',
-    adsBody2: 'Untuk pengunjung di EEA, Inggris, dan Swiss, persetujuan dapat diminta sebelum iklan yang dipersonalisasi ditampilkan. Jika tidak ada persetujuan, iklan dapat dibatasi atau tidak dipersonalisasi.',
+    adsBody2: 'Untuk iklan yang dipersonalisasi di EEA, Inggris, dan Swiss, Google mewajibkan persetujuan melalui platform pengelolaan izin (CMP) bersertifikat Google. Jika permintaan muncul, pilih preferensi Anda.',
     policiesTitle: 'Kebijakan',
     contactTitle: 'Kontak',
     contactBody: 'Pertanyaan layanan atau kerja sama dapat dikirim ke newgotae@gmail.com.'
@@ -1095,10 +1056,8 @@ const ABOUT_I18N = {
     focusItems: ['İsimleri ve seçenekleri hızlı girme akışı', 'Açık sonuçlar ve kolay gözden geçirilebilen kayıtlar', 'Etkinlikler, sınıflar, takım bölme ve dengeli dağıtım için pratik araçlar', 'Mevcut olduğunda basit dışa aktarma ve geçmiş yönetimi'],
     worksTitle: 'Nasıl çalışır',
     worksBody1: 'Çoğu etkileşim hız ve kullanım kolaylığı için doğrudan tarayıcıda işlenir. Site, giriş zorunluluğu olmayan hafif bir web uygulaması olarak tasarlanmıştır.',
-    worksBody2: 'Temel girdiler ve çekiliş durumu tarayıcı içinde yerel olarak işlenir. Bazı özellikler localStorage kullanabilir, ancak katılımcı listeleri ve durum bilgisi harici bir entegrasyon açıkça gerektirmedikçe sunucularımızda saklanmaz.',
     adsTitle: 'Reklamlar, çerezler ve onay',
-    adsBody1: 'Site Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback ve benzeri araçlar kullanabilir. Bu sağlayıcılar verileri kendi politikalarına göre işleyebilir.',
-    adsBody2: 'EEA, Birleşik Krallık ve İsviçre ziyaretçileri için kişiselleştirilmiş reklamlar gösterilmeden önce onay istenebilir. Onay yoksa reklamlar sınırlı veya kişiselleştirilmemiş olabilir.',
+    adsBody2: 'EEA, Birleşik Krallık ve İsviçre’de kişiselleştirilmiş reklamlar için Google, onayladığı bir izin yönetim platformu (CMP) üzerinden izin alınmasını şart koşar. İzin mesajı görünürse tercihlerinizi seçin.',
     policiesTitle: 'Politikalar',
     contactTitle: 'İletişim',
     contactBody: 'Hizmet veya iş birliğiyle ilgili sorularınızı newgotae@gmail.com adresine gönderebilirsiniz.'
@@ -1114,10 +1073,8 @@ const ABOUT_I18N = {
     focusItems: ['Flussi rapidi per inserire nomi e opzioni', 'Risultati chiari e storico facile da rivedere', 'Strumenti pratici per eventi, classi, divisioni di squadra e gruppi bilanciati', 'Esportazione semplice e gestione dello storico dove disponibile'],
     worksTitle: 'Come funziona',
     worksBody1: 'La maggior parte delle interazioni viene elaborata direttamente nel browser per garantire velocità e semplicità. Il sito è pensato come una web app leggera senza obbligo di accesso.',
-    worksBody2: 'Gli input principali e lo stato delle estrazioni vengono gestiti localmente nel browser. Alcune funzioni possono usare localStorage, ma gli elenchi dei partecipanti e lo stato dell’estrazione non vengono salvati sui nostri server salvo necessità esplicite di integrazioni esterne.',
     adsTitle: 'Pubblicità, cookie e consenso',
-    adsBody1: 'Il sito può usare Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback e strumenti simili. Questi fornitori possono trattare dati secondo le proprie politiche.',
-    adsBody2: 'Per i visitatori nello SEE, nel Regno Unito e in Svizzera, può essere richiesto il consenso prima di mostrare pubblicità personalizzata. In assenza di consenso, la pubblicità può essere limitata o non personalizzata.',
+    adsBody2: 'Per gli annunci personalizzati nello SEE, nel Regno Unito e in Svizzera, Google richiede il consenso tramite una piattaforma di gestione del consenso (CMP) certificata da Google. Se appare un avviso, scegli le tue preferenze.',
     policiesTitle: 'Politiche',
     contactTitle: 'Contatti',
     contactBody: 'Domande sul servizio o proposte di collaborazione possono essere inviate a newgotae@gmail.com.'
@@ -1133,10 +1090,8 @@ const ABOUT_I18N = {
     focusItems: ['Quy trình nhập tên và lựa chọn thật nhanh', 'Kết quả rõ ràng và lịch sử dễ kiểm tra lại', 'Công cụ thực tế cho sự kiện, lớp học, chia đội và phân nhóm cân bằng', 'Xuất dữ liệu đơn giản và quản lý lịch sử khi có hỗ trợ'],
     worksTitle: 'Cách hoạt động',
     worksBody1: 'Phần lớn thao tác được xử lý trực tiếp trong trình duyệt để giữ tốc độ và sự gọn nhẹ. Trang web được thiết kế như một web app nhẹ, không yêu cầu đăng nhập.',
-    worksBody2: 'Dữ liệu nhập cốt lõi và trạng thái rút thăm được xử lý cục bộ trong trình duyệt. Một số tính năng có thể dùng localStorage, nhưng danh sách người tham gia và trạng thái sẽ không được lưu trên máy chủ của chúng tôi trừ khi tích hợp bên ngoài yêu cầu.',
     adsTitle: 'Quảng cáo, cookie và sự đồng ý',
-    adsBody1: 'Trang web có thể sử dụng Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback và các công cụ tương tự. Những nhà cung cấp này có thể xử lý dữ liệu theo chính sách riêng của họ.',
-    adsBody2: 'Đối với khách truy cập ở EEA, Vương quốc Anh và Thụy Sĩ, sự đồng ý có thể được yêu cầu trước khi hiển thị quảng cáo cá nhân hóa. Nếu không có sự đồng ý, quảng cáo có thể bị giới hạn hoặc không cá nhân hóa.',
+    adsBody2: 'Để hiển thị quảng cáo cá nhân hóa ở EEA, Vương quốc Anh và Thụy Sĩ, Google yêu cầu lấy sự đồng ý qua nền tảng quản lý sự đồng ý (CMP) do Google chứng nhận. Nếu thấy thông báo, hãy chọn tùy chọn của bạn.',
     policiesTitle: 'Chính sách',
     contactTitle: 'Liên hệ',
     contactBody: 'Câu hỏi về dịch vụ hoặc hợp tác có thể gửi tới newgotae@gmail.com.'
@@ -1152,10 +1107,8 @@ const ABOUT_I18N = {
     focusItems: ['ขั้นตอนการกรอกชื่อและตัวเลือกที่รวดเร็ว', 'ผลลัพธ์ชัดเจนและประวัติที่ตรวจสอบย้อนหลังได้ง่าย', 'เครื่องมือที่ใช้งานได้จริงสำหรับอีเวนต์ ห้องเรียน การแบ่งทีม และการจัดกลุ่มแบบสมดุล', 'การส่งออกและการจัดการประวัติอย่างเรียบง่ายเมื่อรองรับ'],
     worksTitle: 'การทำงาน',
     worksBody1: 'การโต้ตอบส่วนใหญ่จะประมวลผลโดยตรงในเบราว์เซอร์เพื่อให้ใช้งานได้รวดเร็วและเบา เว็บไซต์ถูกออกแบบเป็นเว็บแอปที่ไม่ต้องสมัครสมาชิก',
-    worksBody2: 'ข้อมูลหลักและสถานะการสุ่มจะถูกจัดการภายในเบราว์เซอร์ บางฟีเจอร์อาจใช้ localStorage แต่รายชื่อผู้เข้าร่วมและสถานะจะไม่ถูกเก็บบนเซิร์ฟเวอร์ของเรา เว้นแต่การเชื่อมต่อภายนอกจะต้องใช้',
     adsTitle: 'โฆษณา คุกกี้ และความยินยอม',
-    adsBody1: 'เว็บไซต์อาจใช้ Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback และเครื่องมือที่คล้ายกัน ผู้ให้บริการเหล่านี้อาจประมวลผลข้อมูลตามนโยบายของตนเอง',
-    adsBody2: 'สำหรับผู้เข้าชมจาก EEA สหราชอาณาจักร และสวิตเซอร์แลนด์ อาจมีการขอความยินยอมก่อนแสดงโฆษณาแบบปรับตามบุคคล หากไม่มีความยินยอม โฆษณาอาจถูกจำกัดหรือไม่ปรับตามบุคคล',
+    adsBody2: 'สำหรับโฆษณาเฉพาะบุคคลใน EEA สหราชอาณาจักร และสวิตเซอร์แลนด์ Google กำหนดให้ขอความยินยอมผ่านแพลตฟอร์มจัดการความยินยอม (CMP) ที่ Google รับรอง หากมีข้อความขอความยินยอม ให้เลือกตามความต้องการ',
     policiesTitle: 'นโยบาย',
     contactTitle: 'ติดต่อ',
     contactBody: 'คำถามเกี่ยวกับบริการหรือความร่วมมือสามารถส่งไปที่ newgotae@gmail.com'
@@ -1171,10 +1124,8 @@ const ABOUT_I18N = {
     focusItems: ['Snelle invoer van namen en opties', 'Duidelijke resultaten en goed controleerbare geschiedenis', 'Praktische tools voor evenementen, lessen, teamverdeling en gebalanceerde groepen', 'Eenvoudige export en historiekbeheer waar beschikbaar'],
     worksTitle: 'Hoe het werkt',
     worksBody1: 'De meeste interacties worden direct in de browser verwerkt om de ervaring snel en licht te houden. De site is opgezet als een lichte webapp zonder verplichte login.',
-    worksBody2: 'Kerninvoer en trekstatus worden lokaal in de browser verwerkt. Sommige functies kunnen localStorage gebruiken, maar deelnemerslijsten en trekstatus worden niet op onze servers opgeslagen tenzij een externe integratie dat vereist.',
     adsTitle: 'Advertenties, cookies en toestemming',
-    adsBody1: 'De site kan Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback en vergelijkbare tools gebruiken. Deze aanbieders kunnen gegevens verwerken volgens hun eigen beleid.',
-    adsBody2: 'Voor bezoekers uit de EER, het VK en Zwitserland kan toestemming worden gevraagd voordat gepersonaliseerde advertenties worden getoond. Zonder toestemming kunnen advertenties beperkt of niet-gepersonaliseerd zijn.',
+    adsBody2: 'Voor gepersonaliseerde advertenties in de EER, het VK en Zwitserland vereist Google toestemming via een door Google gecertificeerd platform voor toestemmingsbeheer (CMP). Verschijnt er een melding, kies dan je voorkeuren.',
     policiesTitle: 'Beleid',
     contactTitle: 'Contact',
     contactBody: 'Vragen over de dienst of samenwerkingen kunnen worden gestuurd naar newgotae@gmail.com.'

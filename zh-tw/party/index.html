@@ -44,12 +44,17 @@
 <section class="party-card" id="party-output"><div class="party-heading"><h2 id="party-result-title">得獎者</h2><button id="party-export" type="button" disabled>CSV</button></div>
 <div id="party-results"></div><div id="party-finish" hidden><button id="party-replay" type="button">重播</button><button id="party-copy" type="button">複製結果</button></div></section>
 </section>
-<section class="party-notes" data-adsense-content="party" data-ad-after><h2>如何抽籤？</h2>
-<p>從 Excel 貼上名單，每個儲存格代表一人。同名者請加上編號。切換遊戲後仍能沿用同一份名單。</p>
-<p>乘客依上車順序由上往下分配獎項。在夜市，彈珠進入哪個攤位，就加入哪一隊。各攤位的總名額要與人數一致，滿員後會彈回新的彈珠。</p>
-<p>每輪起始條件不同，碰撞會改變彈珠的路徑。系統依實際抵達順序記錄結果。跳過動畫仍會計算之後的過程，重播則會用相同的條件重現比賽。重新整理前請儲存結果。</p>
-<p>圓環挑戰按照國旗完全穿過缺口的先後順序排名。選擇生存模式時，最後離開的人獲勝。三重圓環模式必須連續穿過三道旋轉的缺口。</p>
-<a href="/zh-tw/">回到轉盤</a><a href="/zh-tw/games/">小遊戲</a></section></main><footer class="party-footer"><a id="footer-about" href="/zh-tw/about/">關於</a><a id="footer-guides" href="/zh-tw/guides/">指南</a><a id="footer-privacy" href="/zh-tw/privacy/">隱私權政策</a><a id="footer-terms" href="/zh-tw/terms/">使用條款</a><a id="footer-contact" href="/zh-tw/contact/">聯絡我們</a></footer>
+<section class="party-notes" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
+<h2 id="party-guide-title">用 8 位學生的名單安排課堂討論</h2>
+<p class="party-intro">從 Excel 只複製姓名欄，貼上後確認人數是 8。空白儲存格會跳過，同一個名字出現兩次就有兩顆彈珠。同名的同學可用「<bdi>小明 A</bdi>」和「<bdi>小明 B</bdi>」區分。若是同一人重複輸入，請刪掉一列。</p>
+<div class="party-classroom">
+<div><h3>末班車</h3><p>第一個獎項改為「主持人」，設 1 個名額。第二個改為「與談人」，設 3 個名額。彈珠會撞上釘子和旋轉葉片。第一個通過車門的人當主持人，接下來三人當與談人。第四人上車就結束抽籤。下方是一種可能的結果。</p><dl class="party-seats"><div><dt>主持人 <b>1</b></dt><dd><bdi>小傑</bdi></dd></div><div><dt>與談人 <b>3</b></dt><dd><bdi>小明 B</bdi>、<bdi>小宇</bdi>、<bdi>小雨</bdi></dd></div><div><dt>未上車 <b>4</b></dt><dd><bdi>小明 A</bdi>、<bdi>小林</bdi>、<bdi>小安</bdi>、<bdi>小月</bdi></dd></div></dl></div>
+<div><h3>夜市</h3><p>用原來的名單分組時，設定 3 個攤位並選「平均分配」。每個攤位先分到 2 個名額，剩下的 2 個名額再依序分給前兩個攤位。這個功能只平衡人數，不計入成績或能力。</p><dl class="party-stalls"><div><dt>辣炒年糕</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>血腸</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>炸物</dt><dd><span aria-hidden="true"><i></i><i></i></span><b>2</b></dd></div></dl><p>滿員的攤位會彈回後來的彈珠，讓它們往還有空位的攤位移動。若有一人請假，先從名單移除再重新分配。7 人會分成 3 人、2 人、2 人三組。</p></div>
+</div>
+<div class="party-explain"><h3>誰先發言？</h3><p>若每個人都要發言，可以用小鴨或過橋比賽的完賽順序。圓環逃脫要等整顆國旗球越過最外圈才算離開。「最先逃脫」由第一個出去的人獲勝，「最後留下」由最後出去的人獲勝。三重圓環要通過三道旋轉的缺口。</p></div>
+<div class="party-explain"><h3>兩顆彈珠幾乎同時抵達怎麼辦？</h3><p>遊戲每秒分 120 步計算彈珠的移動。即使兩顆球在同一步通過車門，也會比較這一步內的通過時間。直接看結果會算完剩下的步驟，重播採用相同的起始條件，重新抽籤則會改變起始條件。編輯名單或重新整理前，請將名次與時間存成 CSV。</p></div>
+</section>
+<div class="party-reading"><a href="/zh-tw/guides/classroom-random-picker/">課堂抽籤技巧</a><a href="/zh-tw/guides/winner-records/">如何保留抽籤紀錄</a><a href="/zh-tw/">回到轉盤</a><a href="/zh-tw/games/">小遊戲</a></div></main><footer class="party-footer"><a id="footer-about" href="/zh-tw/about/">關於</a><a id="footer-guides" href="/zh-tw/guides/">指南</a><a id="footer-privacy" href="/zh-tw/privacy/">隱私權政策</a><a id="footer-terms" href="/zh-tw/terms/">使用條款</a><a id="footer-contact" href="/zh-tw/contact/">聯絡我們</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js"></script>
 <script src="/assets/js/pick-core.js"></script>

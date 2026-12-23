@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>アクセス状況や広告パフォーマンスを把握し、サービス改善に役立てるためです。</li>
       </ul>
 
-      <h2>3. ブラウザ内での処理</h2>
-      <p>主要な抽選機能はブラウザ内で動作するよう設計されています。一部の補助機能では localStorage などのブラウザ保存領域を使う場合がありますが、参加者リストや抽選状態は、特定の外部連携が必要な場合を除き、当サイトのサーバーに保存されません。</p>
+      <h2 id="storage">3. ブラウザ内での処理</h2>
+      <p>チーム分けの名簿と設定、あみだくじの名前、結果欄、線の配置と進行状況は localStorage に保存します。言語や一部ゲームの記録もブラウザを閉じた後に残る場合があります。</p>
+      <p>ルーレットからチーム分けや抽選ゲームに名簿を渡す際は同じタブの sessionStorage を使います。移動先は読み取り時に項目を削除し、保存から90秒未満の名簿だけを使います。</p>
+      <p>共用端末ではすべてのツールのタブを閉じ、ブラウザ設定で randomly-pick.com のサイトデータを削除してください。保存したCSVやコピーした名簿は別に削除してください。</p>
 
-      <h2>4. Cookie と外部サービス</h2>
-      <p>サイトでは基本機能、アクセス解析、広告配信のために Cookie、localStorage、または類似技術を使用する場合があります。また、Google AdSense、Google Analytics、Google Tag Manager、Microsoft Clarity、Userback などの外部サービスを利用する場合があり、各サービスは独自のポリシーに基づいてデータを処理することがあります。EEA、英国、スイスなど、法令や広告プラットフォームの要件が適用される地域では、パーソナライズ広告の前に同意バナーや CMP を通じて選択をお願いする場合があります。同意が得られない場合、非パーソナライズ広告または制限付き広告のみが表示されることがあります。</p>
+      <h2 id="advertising">4. Cookie と外部サービス</h2>
+      <p>一部のページで Google Tag Manager によるタグ管理と Google Analytics による訪問・操作の計測を行います。読み込み時にURLやIPアドレスがGoogleに送られ、Cookieで訪問を区別する場合があります。</p>
+      <p>一部のページで Google AdSense の広告を表示することがあります。Googleや広告パートナーなどの第三者はCookieを使い、当サイトや他サイトへの過去の訪問に基づいて広告を配信し、効果を測定する場合があります。</p>
+      <p>EEA、英国、スイスでパーソナライズ広告を表示するには、Google 認定の同意管理プラットフォーム（<a href="https://support.google.com/adsense/answer/13554116?hl=ja" rel="noreferrer">CMP</a>）を通じた同意が必要です。同意画面が表示された場合は希望する設定を選択してください。</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=ja" rel="noreferrer">Googleによるパートナーサイトのデータ利用</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=ja" rel="noreferrer">Googleの広告のパーソナライズをオフにする</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=ja" rel="noreferrer">Google Analytics オプトアウト アドオン</a></li>
+      </ul>
 
       <h2>5. 保存期間と利用者の権利</h2>
       <p>運営上または法令上必要な期間に限って情報を保持します。適用される法令がある場合、利用者は自己情報へのアクセス、訂正、削除を求めることができます。</p>
 
       <h2>6. お問い合わせ</h2>
-      <p>プライバシーに関するご質問は newgotae@gmail.com までご連絡ください。</p>
+      <p>プライバシーに関するご質問は <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a> までご連絡ください。</p>
+      <p><a href="/ja/contact/">お問い合わせ</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/ja/">ホームへ戻る</a>
       </div>

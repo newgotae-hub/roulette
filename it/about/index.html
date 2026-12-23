@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -94,7 +95,7 @@
       <p>Randomly Pick è una raccolta di strumenti nel browser per decisioni casuali rapide e semplici. Include Wheel of Names, Lucky Draw, Ladder Draw, generatore di squadre, lancio della moneta e lancio di dadi.</p>
 
       <h2>Gestore ed editore</h2>
-      <p>Randomly Pick è gestito da Juntae Ko. Domande sul servizio, richieste commerciali e segnalazioni di bug possono essere inviate a newgotae@gmail.com.</p>
+      <p>Randomly Pick è gestito da Juntae Ko. Domande sul servizio, richieste commerciali e segnalazioni di bug possono essere inviate a <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
 
       <h2>Su cosa ci concentriamo</h2>
       <ul>
@@ -106,17 +107,22 @@
 
       <h2>Come funziona</h2>
       <p>La maggior parte delle interazioni viene elaborata direttamente nel browser per garantire velocità e semplicità. Il sito è pensato come una web app leggera senza obbligo di accesso.</p>
-      <p>Gli input principali e lo stato delle estrazioni vengono gestiti localmente nel browser. Alcune funzioni possono usare localStorage, ma gli elenchi dei partecipanti e lo stato dell’estrazione non vengono salvati sui nostri server salvo necessità esplicite di integrazioni esterne.</p>
+      <p>La velocità iniziale della ruota varia in modo casuale. Vince lo spicchio sotto la freccia quando la ruota si ferma. Se si ammettono duplicati, ogni voce occupa uno spicchio.</p>
+      <p>Lo strumento per le squadre salva elenco e impostazioni in localStorage. La scala vi salva nomi, etichette dei risultati, tracciato e progressi. Lingua e alcuni punteggi possono restare dopo la chiusura del browser.</p>
+
+      <h2><a href="/it/guides/">Guide</a></h2>
+      <p>Le guide spiegano i criteri di ammissione, i duplicati e quando ripetere un sorteggio. Se le istruzioni non corrispondono allo strumento, invia il brano e il link al gestore.</p>
 
       <h2>Pubblicità, cookie e consenso</h2>
-      <p>Il sito può usare Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity, Userback e strumenti simili. Questi fornitori possono trattare dati secondo le proprie politiche.</p>
-      <p>Per i visitatori nello SEE, nel Regno Unito e in Svizzera, può essere richiesto il consenso prima di mostrare pubblicità personalizzata. In assenza di consenso, la pubblicità può essere limitata o non personalizzata.</p>
+      <p>Alcune pagine possono mostrare annunci Google AdSense. Terze parti, tra cui Google e i suoi partner pubblicitari, possono usare cookie per misurare gli annunci e mostrarli in base alle visite precedenti a questo o ad altri siti.</p>
+      <p>Per gli annunci personalizzati nello SEE, nel Regno Unito e in Svizzera, Google richiede il consenso tramite una piattaforma di gestione del consenso (<a href="https://support.google.com/adsense/answer/13554116?hl=it" rel="noreferrer">CMP</a>) certificata da Google. Se appare un avviso, scegli le tue preferenze.</p>
+      <p><a href="/it/privacy/#advertising">Utilizzo dei dati dei siti partner da parte di Google</a></p>
 
       <h2>Politiche</h2>
       <p><a href="/it/contact/">Contatti</a> · <a href="/it/privacy/">Informativa sulla privacy</a> · <a href="/it/terms/">Termini di servizio</a></p>
 
       <h2>Contatti</h2>
-      <p>Domande sul servizio o proposte di collaborazione possono essere inviate a newgotae@gmail.com.</p>
+      <p>Domande sul servizio o proposte di collaborazione possono essere inviate a <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
       <div class="links">
         <a class="btn" href="/it/">Torna alla home</a>
       </div>

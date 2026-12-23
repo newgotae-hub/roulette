@@ -41,6 +41,7 @@
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/guide-examples.css">
 </head>
 <body data-rp-page="guides">
   <main>
@@ -70,6 +71,7 @@
       <h2>5. The best rule set is a simple rule set</h2>
       <p>The more conditions you add, the harder it is to explain them clearly. A short rule set like “no duplicate names, winners are excluded, results are saved” is easier for participants to understand and easier for organizers to enforce consistently.</p>
 
+      <!-- example --><section class="guide-lab" data-lab="fair-random-draw"><h2>Chance of winning at least once</h2><p>Each person has one ticket. Every remaining ticket is equally likely on each draw. Without repeat wins, prizes cannot outnumber entrants.</p><div class="lab-fields"><label>Entrants<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Prizes<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Exclude previous winners<strong>25%</strong></div><div>Allow repeat wins<strong>22.97%</strong></div></div></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
       <div class="links">
         <a class="btn" href="/en/guides/">Guide list</a>
         <a class="btn" href="/en/">Open Wheel of Names</a>

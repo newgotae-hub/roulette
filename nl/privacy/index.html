@@ -57,7 +57,7 @@
       } catch (e) {}
     })();
   </script>
-  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -76,7 +76,8 @@
     h1 { margin: 16px 0 10px; font-size: clamp(30px, 4vw, 40px); line-height: 1.15; }
     h2 { margin-top: 28px; margin-bottom: 8px; font-size: 20px; }
     p, li { color: var(--muted); }
-    ul { padding-left: 20px; }
+    ul { padding-inline-start: 20px; }
+    .panel { overflow-wrap: anywhere; }
     .meta { color: var(--subtle); font-size: 14px; margin-bottom: 18px; }
     .links { margin-top: 28px; display: flex; flex-wrap: wrap; gap: 12px; }
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border-radius: 999px; border: 1px solid var(--border); background: #fff; color: var(--text); text-decoration: none; font-weight: 600; }
@@ -109,17 +110,27 @@
         <li>Om verkeer en advertentieprestaties te begrijpen en de dienst te verbeteren.</li>
       </ul>
 
-      <h2>3. Lokale verwerking in de browser</h2>
-      <p>De kernfuncties voor random draws zijn ontworpen om in je browser te draaien. Sommige functies kunnen browseropslag zoals localStorage gebruiken, maar deelnemerslijsten en de drawstatus worden niet op onze servers opgeslagen tenzij een integratie van derden dat expliciet vereist.</p>
+      <h2 id="storage">3. Lokale verwerking in de browser</h2>
+      <p>De teamindeling bewaart de lijst en instellingen in localStorage. De ladder bewaart er namen, uitkomstlabels, routes en voortgang. Taal en sommige scores kunnen na het sluiten bewaard blijven.</p>
+      <p>Het rad stuurt lijsten via sessionStorage naar teams of lotingen in hetzelfde tabblad. De doelpagina wist de invoer bij het lezen en accepteert lijsten die minder dan 90 seconden oud zijn.</p>
+      <p>Sluit op een gedeeld apparaat de tabbladen van de tools en wis in de browserinstellingen de sitegegevens van randomly-pick.com. Verwijder gedownloade CSV-bestanden en gekopieerde lijsten apart.</p>
 
-      <h2>4. Cookies en externe diensten</h2>
-      <p>De site kan cookies, localStorage of vergelijkbare technologieën gebruiken voor kernfunctionaliteit, analyses en advertenties. We kunnen ook externe diensten gebruiken zoals Google AdSense, Google Analytics, Google Tag Manager, Microsoft Clarity en Userback. Die diensten kunnen gegevens verwerken volgens hun eigen beleid. Voor bezoekers in de EER, het VK en Zwitserland kan via een banner of CMP toestemming worden gevraagd voordat gepersonaliseerde advertenties worden getoond. Zonder toestemming kunnen advertenties beperkt of niet-gepersonaliseerd zijn.</p>
+      <h2 id="advertising">4. Cookies en externe diensten</h2>
+      <p>Sommige pagina’s gebruiken Google Tag Manager voor tagbeheer en Google Analytics om bezoeken en interacties te meten. Google kan bij het laden de URL en het IP-adres ontvangen en cookies gebruiken om bezoeken te onderscheiden.</p>
+      <p>Sommige pagina’s kunnen Google AdSense-advertenties tonen. Derden zoals Google en zijn advertentiepartners kunnen cookies gebruiken om advertenties te meten en te tonen op basis van eerdere bezoeken aan deze of andere sites.</p>
+      <p>Voor gepersonaliseerde advertenties in de EER, het VK en Zwitserland vereist Google toestemming via een door Google gecertificeerd platform voor toestemmingsbeheer (<a href="https://support.google.com/adsense/answer/13554116?hl=nl" rel="noreferrer">CMP</a>). Verschijnt er een melding, kies dan je voorkeuren.</p>
+      <ul>
+        <li><a href="https://policies.google.com/technologies/partner-sites?hl=nl" rel="noreferrer">Hoe Google gegevens van partnersites gebruikt</a></li>
+        <li><a href="https://myadcenter.google.com/?hl=nl" rel="noreferrer">Gepersonaliseerde Google-advertenties uitzetten</a></li>
+        <li><a href="https://tools.google.com/dlpage/gaoptout?hl=nl" rel="noreferrer">Browserextensie om Google Analytics uit te schakelen</a></li>
+      </ul>
 
       <h2>5. Bewaartermijn en rechten van gebruikers</h2>
       <p>We bewaren informatie alleen zolang dat nodig is voor operationele of wettelijke redenen. Waar van toepassing kun je toegang, correctie of verwijdering van je persoonsgegevens aanvragen.</p>
 
       <h2>6. Contact</h2>
-      <p>Voor privacygerelateerde vragen kun je mailen naar newgotae@gmail.com.</p>
+      <p>Voor privacygerelateerde vragen kun je mailen naar <a dir="ltr" href="mailto:newgotae@gmail.com">newgotae@gmail.com</a>.</p>
+      <p><a href="/nl/contact/">Contact</a> · <bdi>Juntae Ko</bdi></p>
       <div class="links">
         <a class="btn" href="/nl/">Terug naar home</a>
       </div>
