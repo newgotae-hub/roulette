@@ -2,6 +2,9 @@
   const SIZE = 4;
   const TILE_COUNT = SIZE * SIZE - 1;
   const STORAGE_PREFIX = 'rlt-sliding-puzzle-v1';
+  const BEST_MOVES_STORAGE_KEY = `${STORAGE_PREFIX}-best-moves`;
+  const BEST_TIME_STORAGE_KEY = `${STORAGE_PREFIX}-best-time`;
+  const DAILY_BEST_MOVES_STORAGE_PREFIX = `${STORAGE_PREFIX}-daily-best-moves`;
   const DEFAULT_DAILY_KEY = () => {
     const date = new Date();
     const year = String(date.getFullYear());
@@ -47,6 +50,7 @@
   const timeEl = document.getElementById('sliding-puzzle-time');
   const bestTimeEl = document.getElementById('sliding-puzzle-best-time');
   const bestMovesEl = document.getElementById('sliding-puzzle-best-moves');
+  const dailyBestMovesEl = document.getElementById('sliding-puzzle-daily-best');
   const undoEl = document.getElementById('sliding-puzzle-undos');
   const blankEl = document.getElementById('sliding-puzzle-blank');
   const stateEl = document.getElementById('sliding-puzzle-state');
@@ -71,6 +75,7 @@
     undos: 0,
     bestMoves: 0,
     bestTimeMs: 0,
+    dailyBestMoves: 0,
     blankIndex: 15,
     board: SOLVED.slice(),
     history: [],
@@ -125,6 +130,42 @@
     const minutes = String(Math.floor(total / 60));
     const seconds = String(total % 60).padStart(2, '0');
     return `${minutes}:${seconds}`;
+  }
+
+  function safeGet(key) {
+    try {
+      return window.localStorage.getItem(key);
+    } catch (_) {
+      return null;
+    }
+  }
+
+  function safeSet(key, value) {
+    try {
+      window.localStorage.setItem(key, value);
+    } catch (_) {}
+  }
+
+  function dailyBestMovesKey(dailyKey = state.dailyKey) {
+    const key = String(dailyKey || DEFAULT_DAILY_KEY()).trim();
+    return `${DAILY_BEST_MOVES_STORAGE_PREFIX}-${key}`;
+  }
+
+  function loadStoredScores() {
+    const storedBestMoves = Number(safeGet(BEST_MOVES_STORAGE_KEY) || 0);
+    const storedBestTime = Number(safeGet(BEST_TIME_STORAGE_KEY) || 0);
+    const storedDailyBestMoves = Number(safeGet(dailyBestMovesKey()) || 0);
+    state.bestMoves = Number.isFinite(storedBestMoves) && storedBestMoves > 0 ? storedBestMoves : 0;
+    state.bestTimeMs = Number.isFinite(storedBestTime) && storedBestTime > 0 ? storedBestTime : 0;
+    state.dailyBestMoves = Number.isFinite(storedDailyBestMoves) && storedDailyBestMoves > 0 ? storedDailyBestMoves : 0;
+  }
+
+  function saveStoredScores() {
+    safeSet(BEST_MOVES_STORAGE_KEY, String(state.bestMoves || 0));
+    safeSet(BEST_TIME_STORAGE_KEY, String(state.bestTimeMs || 0));
+    if (state.dailyKey) {
+      safeSet(dailyBestMovesKey(), String(state.dailyBestMoves || 0));
+    }
   }
 
   function buildSeed(mode, variant = 0) {
@@ -186,6 +227,10 @@
     if (!state.bestMoves || state.moves < state.bestMoves) state.bestMoves = state.moves;
     const solvedTime = state.elapsedMs;
     if (!state.bestTimeMs || solvedTime < state.bestTimeMs) state.bestTimeMs = solvedTime;
+    if (state.mode === 'daily' && (!state.dailyBestMoves || state.moves < state.dailyBestMoves)) {
+      state.dailyBestMoves = state.moves;
+    }
+    saveStoredScores();
   }
 
   function syncModeButtons() {
@@ -208,6 +253,7 @@
     if (undoEl) undoEl.textContent = String(state.undos);
     if (bestMovesEl) bestMovesEl.textContent = String(state.bestMoves || 0);
     if (bestTimeEl) bestTimeEl.textContent = state.bestTimeMs ? formatTime(state.bestTimeMs) : '—';
+    if (dailyBestMovesEl) dailyBestMovesEl.textContent = String(state.dailyBestMoves || 0);
     if (blankEl) blankEl.textContent = `${toPoint(state.blankIndex).x},${toPoint(state.blankIndex).y}`;
     if (stateEl) stateEl.textContent = copy.phaseLabels?.[state.phase] || state.phase;
     if (presetEl) presetEl.textContent = state.preset === 'qa'
@@ -229,7 +275,7 @@
       cell.className = 'sp-tile';
       cell.dataset.index = String(index);
       cell.dataset.value = String(value);
-      cell.setAttribute('aria-label', value === 0 ? 'Blank tile' : `Tile ${value}`);
+      cell.setAttribute('aria-label', value === 0 ? (copy.emptyCellLabel || 'Blank tile') : `${copy.cellLabel || 'Tile'} ${value}`);
       cell.disabled = value === 0 || state.phase === 'solved' || state.phase === 'timeout';
       if (value === 0) {
         cell.classList.add('is-blank');
@@ -291,8 +337,7 @@
     state.elapsedMs = 0;
     state.moves = 0;
     state.undos = 0;
-    state.bestMoves = 0;
-    state.bestTimeMs = 0;
+    loadStoredScores();
     state.history = [];
     state.preset = 'standard';
     state.solved = false;
@@ -415,6 +460,7 @@
       undos: state.undos,
       bestMoves: state.bestMoves,
       bestTimeMs: state.bestTimeMs,
+      dailyBestMoves: state.dailyBestMoves,
       blankIndex: state.blankIndex,
       solved: state.solved,
       board: cloneBoard(state.board),

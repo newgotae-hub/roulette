@@ -157,10 +157,10 @@
 
   function gradeReactionMs(value) {
     if (!Number.isFinite(value) || value <= 0) return '';
-    if (value <= 150) return 'Perfect';
-    if (value <= 220) return 'Fast';
-    if (value <= 300) return 'Solid';
-    return 'Steady';
+    if (value <= 150) return copy.grades?.[0] || 'Perfect';
+    if (value <= 220) return copy.grades?.[1] || 'Fast';
+    if (value <= 300) return copy.grades?.[2] || 'Solid';
+    return copy.grades?.[3] || 'Steady';
   }
 
   function reactionBonus(value) {
@@ -279,7 +279,7 @@
         armed: 'Tap now',
         feedback: state.lastReactionMs > 0
           ? (state.reactionGrade || 'Nice')
-          : 'Too soon',
+          : (copy.details?.falseStart || 'Too soon'),
         complete: 'Replay'
       };
       kickerEl.textContent = copy.kickers?.[state.phase] || fallback[state.phase] || fallback.ready;

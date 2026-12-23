@@ -22,7 +22,7 @@ const GAME_SLUGS = [
   'sudoku-mini',
   'word-swipe'
 ];
-const gamePages = ['games'].concat(GAME_SLUGS.map((slug) => `games/${slug}`));
+const gamePages = ['games', 'party'].concat(GAME_SLUGS.map((slug) => `games/${slug}`));
 const legalPages = ['privacy','terms','contact','about'];
 const localizedLegalLangs = NON_KO_LOCALES;
 const localizedLegalPages = ['privacy', 'terms', 'contact', 'about'];
@@ -57,7 +57,6 @@ for (const tool of tools) {
     : `https://randomly-pick.com/${tool}/`;
   main.push('  <url>');
   main.push(`    <loc>${loc}</loc>`);
-  main.push(`    <lastmod>${today}</lastmod>`);
   main.push('    <changefreq>daily</changefreq>');
   main.push('    <priority>0.9</priority>');
   main.push(`    <xhtml:link rel="alternate" hreflang="ko" href="${koHref}"/>`);
@@ -73,7 +72,6 @@ for (const tool of tools) {
 for (const page of legalPages) {
   main.push('  <url>');
   main.push(`    <loc>https://randomly-pick.com/${page}/</loc>`);
-  main.push(`    <lastmod>${today}</lastmod>`);
   main.push('    <changefreq>monthly</changefreq>');
   main.push('    <priority>0.5</priority>');
   main.push('  </url>');
@@ -81,66 +79,45 @@ for (const page of legalPages) {
 for (const page of guidePages) {
   main.push('  <url>');
   main.push(`    <loc>https://randomly-pick.com/${page}/</loc>`);
-  main.push(`    <lastmod>${today}</lastmod>`);
   main.push('    <changefreq>weekly</changefreq>');
   main.push(page === 'guides' ? '    <priority>0.6</priority>' : '    <priority>0.7</priority>');
   main.push('  </url>');
 }
-for (const page of gamePages) {
-  const loc = `https://randomly-pick.com/${page}/`;
-  const enLoc = page === 'games'
-    ? 'https://randomly-pick.com/en/games/'
-    : `https://randomly-pick.com/en/${page}/`;
-  const koLoc = page === 'games'
-    ? 'https://randomly-pick.com/games/'
-    : `https://randomly-pick.com/${page}/`;
-  main.push('  <url>');
-  main.push(`    <loc>${loc}</loc>`);
-  main.push(`    <lastmod>${today}</lastmod>`);
-  main.push('    <changefreq>weekly</changefreq>');
-  main.push('    <priority>0.7</priority>');
-  main.push(`    <xhtml:link rel="alternate" hreflang="ko" href="${koLoc}"/>`);
-  main.push(`    <xhtml:link rel="alternate" hreflang="en" href="${enLoc}"/>`);
-  main.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enLoc}"/>`);
-  main.push('  </url>');
+function gameUrl(language,page){
+  return 'https://randomly-pick.com/'+(language==='ko'?'':language+'/')+page+'/';
 }
+function gameEntry(lines,page,language){
+  lines.push('  <url>', '    <loc>'+gameUrl(language,page)+'</loc>', '    <changefreq>weekly</changefreq>', '    <priority>0.7</priority>');
+  for(const code of ['ko',...langs,'x-default']){
+    lines.push('    <xhtml:link rel="alternate" hreflang="'+code+'" href="'+gameUrl(code==='x-default'?'en':code,page)+'"/>');
+  }
+  lines.push('  </url>');
+}
+for (const page of gamePages) gameEntry(main,page,'ko');
 main.push('</urlset>');
 
 const locales = [];
 locales.push('<?xml version="1.0" encoding="UTF-8"?>');
-locales.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">');
+locales.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
 for (const lang of langs) {
   locales.push('  <url>');
   locales.push(`    <loc>https://randomly-pick.com/${lang}/</loc>`);
-  locales.push(`    <lastmod>${today}</lastmod>`);
   locales.push('    <changefreq>weekly</changefreq>');
   locales.push('    <priority>0.6</priority>');
   locales.push('  </url>');
   for (const tool of tools.filter((name) => name !== 'roulette')) {
     locales.push('  <url>');
     locales.push(`    <loc>https://randomly-pick.com/${lang}/${tool}/</loc>`);
-    locales.push(`    <lastmod>${today}</lastmod>`);
     locales.push('    <changefreq>weekly</changefreq>');
     locales.push('    <priority>0.6</priority>');
     locales.push('  </url>');
   }
 }
-for (const page of gamePages) {
-  const loc = page === 'games'
-    ? 'https://randomly-pick.com/en/games/'
-    : `https://randomly-pick.com/en/${page}/`;
-  locales.push('  <url>');
-  locales.push(`    <loc>${loc}</loc>`);
-  locales.push(`    <lastmod>${today}</lastmod>`);
-  locales.push('    <changefreq>weekly</changefreq>');
-  locales.push('    <priority>0.7</priority>');
-  locales.push('  </url>');
-}
+for (const page of gamePages) for(const lang of langs) gameEntry(locales,page,lang);
 for (const lang of localizedLegalLangs) {
   for (const page of localizedLegalPages) {
     locales.push('  <url>');
     locales.push(`    <loc>https://randomly-pick.com/${lang}/${page}/</loc>`);
-    locales.push(`    <lastmod>${today}</lastmod>`);
     locales.push('    <changefreq>monthly</changefreq>');
     locales.push('    <priority>0.4</priority>');
     locales.push('  </url>');
@@ -150,7 +127,6 @@ for (const lang of localizedGuideLangs) {
   for (const page of guidePages) {
     locales.push('  <url>');
     locales.push(`    <loc>https://randomly-pick.com/${lang}/${page}/</loc>`);
-    locales.push(`    <lastmod>${today}</lastmod>`);
     locales.push('    <changefreq>weekly</changefreq>');
     locales.push(page === 'guides' ? '    <priority>0.5</priority>' : '    <priority>0.6</priority>');
     locales.push('  </url>');
@@ -163,11 +139,9 @@ const index = [
   '<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
   '  <sitemap>',
   '    <loc>https://randomly-pick.com/sitemap-main.xml</loc>',
-  `    <lastmod>${today}</lastmod>`,
   '  </sitemap>',
   '  <sitemap>',
   '    <loc>https://randomly-pick.com/sitemap-locales.xml</loc>',
-  `    <lastmod>${today}</lastmod>`,
   '  </sitemap>',
   '</sitemapindex>'
 ];

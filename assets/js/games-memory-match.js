@@ -8,9 +8,58 @@
   const STORAGE_KEY = 'rlt-memory-match-best-v1';
   const DAILY_STORAGE_KEY = 'rlt-memory-match-daily-best-v1';
 
-  const copy = window.__MEMORY_MATCH_COPY__ || {};
   const meta = window.__MEMORY_MATCH_META__ || {};
   const lang = meta.lang === 'ko' ? 'ko' : 'en';
+  const copy = window.RPGameCopy || (lang === 'ko' ? {
+    modeLabel: '일반',
+    classicModeLabel: '일반',
+    dailyModeLabel: '오늘의 판',
+    readyLabel: '준비',
+    playingLabel: '진행 중',
+    resolvingLabel: '확인 중',
+    completeLabel: '완료',
+    statusReady: '카드를 누르고 시작하세요.',
+    statusReadyDaily: '오늘의 판입니다. 카드를 누르고 시작하세요.',
+    statusPlayingStart: '첫 카드를 열어 보드를 시작하세요.',
+    statusPlaying: '앞서 본 카드를 기억하며 다음 짝을 찾아보세요.',
+    statusResolving: '두 카드가 맞지 않습니다. 잠시 후 다시 닫힙니다.',
+    statusComplete: '모든 짝을 찾았습니다. 새 판이나 리셋으로 바로 다시 시작할 수 있습니다.',
+    hint: '방향키로 이동하고 Enter 또는 Space로 카드를 열어보세요.',
+    mobileHint: '카드를 눌러 뒤집거나 아래 방향 버튼으로 이동하세요.',
+    mobileFlowReady: '두 장씩 뒤집어 같은 그림을 찾아보세요.',
+    mobileFlowResolving: '짝이 안 맞으면 잠시 열려 있다가 다시 닫힙니다.',
+    mobileFlowComplete: '보드를 끝내면 새 판이나 리셋으로 바로 다시 시작하세요.',
+    cardBackLabel: '누르면 열림',
+    resetButton: '리셋',
+    newButton: '새 판',
+    startButton: '게임 시작',
+    dailyButton: '오늘의 판',
+    flipButton: '열기'
+  } : {
+    modeLabel: 'Classic',
+    classicModeLabel: 'Classic',
+    readyLabel: 'Ready',
+    playingLabel: 'Playing',
+    resolvingLabel: 'Checking',
+    completeLabel: 'Complete',
+    statusReady: 'Tap a card to start.',
+    statusReadyDaily: 'Daily challenge ready. Tap a card to start.',
+    statusPlayingStart: 'Open the first card to start the board.',
+    statusPlaying: 'Keep the matched pairs in mind and pick the next card.',
+    statusResolving: 'That pair does not match. The cards will close back down.',
+    statusComplete: 'All pairs are matched. Start a new board or reset to play again.',
+    hint: 'Use the arrow keys to move the focus and Enter or Space to flip a card.',
+    mobileHint: 'On mobile, tap cards to flip them and use the buttons below to move the focus.',
+    mobileFlowReady: 'The board is sized for easy taps and stays readable in embedded browsers.',
+    mobileFlowResolving: 'Mismatched cards stay up briefly, then close back down.',
+    mobileFlowComplete: 'When the board is complete, use New board or Reset to start again right away.',
+    cardBackLabel: 'Tap to reveal',
+    resetButton: 'Reset',
+    newButton: 'New board',
+    startButton: 'Start game',
+    dailyButton: 'Daily challenge',
+    flipButton: 'Flip'
+  });
 
   const boardEl = document.getElementById('memory-match-board');
   if (!boardEl) return;
@@ -41,7 +90,7 @@
     { id: 'moon', symbol: 'MO', ko: '달', en: 'Moon', tone: '#64748b' },
     { id: 'leaf', symbol: 'LE', ko: '잎', en: 'Leaf', tone: '#16a34a' },
     { id: 'wave', symbol: 'WA', ko: '물결', en: 'Wave', tone: '#0284c7' },
-    { id: 'pulse', symbol: 'PU', ko: '파동', en: 'Pulse', tone: '#be123c' },
+    { id: 'pulse', symbol: 'PU', ko: '맥박', en: 'Pulse', tone: '#be123c' },
     { id: 'prism', symbol: 'PR', ko: '프리즘', en: 'Prism', tone: '#7c3aed' },
     { id: 'anchor', symbol: 'AN', ko: '닻', en: 'Anchor', tone: '#0f766e' },
     { id: 'ember', symbol: 'EM', ko: '불씨', en: 'Ember', tone: '#ea580c' }
@@ -189,7 +238,7 @@
   }
 
   function labelFor(card) {
-    return lang === 'ko' ? card.label.ko : card.label.en;
+    return copy.cards?.[card.pairId] || (lang === 'ko' ? card.label.ko : card.label.en);
   }
 
   function escapeHtml(value) {
@@ -288,10 +337,10 @@
     if (startBtn) startBtn.textContent = copy.startButton || (lang === 'ko' ? '게임 시작' : 'Start game');
     if (dailyBtn) dailyBtn.textContent = copy.dailyButton || (lang === 'ko' ? '오늘의 판' : 'Daily challenge');
     if (flipBtn) flipBtn.textContent = copy.flipButton || (lang === 'ko' ? '열기' : 'Flip');
-    if (leftBtn) leftBtn.textContent = lang === 'ko' ? '왼쪽' : 'Left';
-    if (rightBtn) rightBtn.textContent = lang === 'ko' ? '오른쪽' : 'Right';
-    if (upBtn) upBtn.textContent = lang === 'ko' ? '위' : 'Up';
-    if (downBtn) downBtn.textContent = lang === 'ko' ? '아래' : 'Down';
+    if (leftBtn) leftBtn.textContent = copy.leftLabel || (lang === 'ko' ? '왼쪽' : 'Left');
+    if (rightBtn) rightBtn.textContent = copy.rightLabel || (lang === 'ko' ? '오른쪽' : 'Right');
+    if (upBtn) upBtn.textContent = copy.upLabel || (lang === 'ko' ? '위' : 'Up');
+    if (downBtn) downBtn.textContent = copy.downLabel || (lang === 'ko' ? '아래' : 'Down');
   }
 
   function updateBest() {

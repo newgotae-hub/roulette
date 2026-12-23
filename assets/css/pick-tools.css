@@ -1,0 +1,483 @@
+/* The team builder and the two 3D tools share the same workspace shell. */
+body:is([data-rp-page="team-generator"], [data-rp-page="dice"], [data-rp-page="coinflip"]) {
+  --tool-ink: #182239;
+  --tool-dim: #606e86;
+  --tool-line: #e2e5ee;
+  --tool-blue: #5146ed;
+  --tool-tint: #f0efff;
+  --tool-shadow: 0 4px 14px #26325608, 0 1px 3px #26325603;
+  --tool-width: var(--rp-width, min(1200px, calc(100% - 64px)));
+  background: #f7f8fc;
+  color: var(--tool-ink);
+}
+
+body[data-rp-page] :is(.dice-workspace,.coin-workspace,#workspace-shell,#hero-section) {
+  width: var(--tool-width);
+  max-width: none;
+  margin: 0 auto;
+  padding: 0 0 28px;
+  font-family: 'Pretendard Variable', Pretendard, system-ui, sans-serif;
+  letter-spacing: -.018em;
+  overflow-wrap: anywhere;
+}
+body[data-rp-page] :is(.dice-workspace,.coin-workspace,#workspace-shell) :is(input,button,textarea):focus-visible,
+#workspace-shell .rp-team-modes input:focus-visible + div {
+  outline: 3px solid #9e97ff;
+  outline-offset: 2px;
+}
+body[data-rp-page] :is(.rp-settings,.rp-stats,#dice-stage-panel,#coin-stage-panel,#team-controls-panel,#team-results-panel) {
+  background: white;
+  border: 1px solid var(--tool-line);
+  border-radius: 20px;
+  box-shadow: var(--tool-shadow);
+  min-width: 0;
+}
+body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button) {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  min-height: 50px;
+  margin: 0;
+  padding: 12px 16px;
+  line-height: 1.35;
+  background: var(--tool-blue);
+  color: white;
+  border: 0;
+  border-radius: 13px;
+  font-size: 17px;
+  letter-spacing: -.025em;
+  font-weight: 750;
+  box-shadow: 0 5px 12px #5146ed26;
+  transition: background .18s, transform .18s;
+}
+body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button):enabled:hover {background: #4134d9}
+body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button):enabled:active {transform: scale(.985)}
+body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button):disabled {
+  background: #b9b6ec;
+  box-shadow: none;
+  opacity: 1;
+  color: #282466;
+  cursor: not-allowed;
+}
+body[data-rp-page] :is(.rp-quiet,#export-history) {
+  padding: 6px 10px;
+  color: #473cd0;
+  border-radius: 9px;
+  background: var(--tool-tint);
+  font-size: 13px;
+  font-weight: 650;
+  line-height: 1.45;
+}
+body[data-rp-page] :is(.rp-quiet,#export-history):enabled:hover {background: #e3dfff}
+body[data-rp-page] .rp-quiet:disabled {background: #f3f5f9; color: var(--tool-dim); cursor: not-allowed}
+
+/* Team builder */
+body[data-rp-page="team-generator"] #hero-section {display: flex; gap: 10px; align-items: center; justify-content: space-between; padding: 33px 0 23px}
+#hero-section > .max-w-7xl {margin-inline: 0}
+#hero-section #fullscreen-toggle {flex: none}
+#fullscreen-toggle #fullscreen-icon {font-size: 17px}
+#hero-section > div > .grid-paper, #hero-section > div > .grid-paper > div {
+  padding: 0;
+  border: none;
+  box-shadow: none;
+  background: none;
+  border-radius: 0;
+  display: block;
+}
+#hero-section .grid-paper > div > div:last-child,
+#hero-section .grid-paper > div > div:first-child > :not(h1) {display: none}
+#hero-section #hero-title {
+  margin: 0;
+  font: inherit;
+  font-size: 34px;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.045em;
+  color: var(--tool-ink);
+}
+body[data-rp-page] #workspace-grid {
+  display: grid;
+  gap: 20px;
+  grid-template-columns: minmax(340px, 35%) minmax(0,1fr);
+  align-items: stretch;
+}
+#team-controls-panel, #team-results-panel {padding: 22px}
+#team-controls-panel > div > div:first-child {display: none}
+#team-controls-panel :is(.rp-roster,#roster-label) {margin: 0; color: var(--tool-ink)}
+#roster-label,#results-title {font-size: 18px; font-weight: 750; letter-spacing: -.025em}
+#roster-hint, #team-count-hint {display: block; font-size: 12px; line-height: 1.5; color: var(--tool-dim)}
+#roster-hint {margin: 4px 0 9px}
+#roster-input {
+  display: block;
+  resize: vertical;
+  margin: 0;
+  min-height: 100px;
+  height: clamp(144px, 20vh, 220px);
+  border-radius: 13px;
+  border: 1px solid var(--tool-line);
+  padding: 12px 14px;
+  font-size: 16px;
+  line-height: 1.55;
+  background: #f8f9fd;
+  color: var(--tool-ink);
+  tab-size: 5;
+}
+#roster-input::placeholder, .rp-player textarea::placeholder {color: #72809a; opacity: 1}
+#team-controls-panel .rp-participants {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  margin: 9px 0 0;
+  gap: 3px 14px;
+}
+.rp-participants > div {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  background: none;
+  padding: 0;
+  border: none;
+}
+.rp-participants > div > p {font-size: 12px; color: var(--tool-dim); letter-spacing: 0; text-transform: none; margin: 0}
+.rp-participants > div > p + p {color: var(--tool-ink); font-size: 13px; font-weight: 700}
+#participant-count {color: var(--tool-blue)}
+#team-controls-panel .rp-team-modes {border-top: 1px solid #eef0f6; margin-top: 16px; padding-top: 16px}
+#mode-label,#team-count-label {font-size: 14px; font-weight: 700; color: var(--tool-ink); flex: none}
+#mode-label + div {grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5px; padding: 4px; background: #f2f3f9; border-radius: 13px}
+.rp-team-modes input + div {
+  display: grid;
+  place-items: center;
+  background: none;
+  height: 100%;
+  padding: 9px 5px;
+  color: var(--tool-dim);
+  border: 1px solid transparent;
+  border-radius: 10px;
+  text-align: center;
+}
+#team-controls-panel .rp-team-modes input:checked + div {
+  color: #463acc;
+  background: white;
+  border-color: var(--tool-line);
+  box-shadow: 0 2px 4px #1719450d;
+}
+#mode-random-title,#mode-balanced-title {font-size: 14px; font-weight: 700}
+#mode-random-body,#mode-balanced-body {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+#team-count-hint {text-align: end}
+#team-count,#team-controls-panel [data-team-count] {
+  min-height: 40px;
+  border-radius: 10px;
+  font-size: 15px;
+  border-color: var(--tool-line);
+  font-weight: 650;
+  color: #45536d;
+}
+#team-controls-panel .rp-counts {display: grid; grid-template-columns: minmax(94px, 31%) minmax(0, 1fr); gap: 9px}
+.rp-stepper {display: grid; grid-template-columns: 1fr 1fr 1fr; align-items: center; border: 1px solid var(--tool-line); border-radius: 10px}
+.rp-stepper button {min-height: 39px; font-size: 19px; color: var(--tool-blue); font-weight: 600; border-radius: 9px}
+.rp-stepper button:hover {background: var(--tool-tint)}
+#team-count {font-size: 16px; min-width: 0; border: 0; padding: 0; text-align: center; appearance: textfield}
+#team-count::-webkit-inner-spin-button,#team-count::-webkit-outer-spin-button {appearance: none; margin: 0}
+#team-result-note {background: #fff6df; color: #774707; font-size: 14px; line-height: 1.55; border-radius: 10px; padding: 10px 13px; margin-top: 12px}
+#team-controls-panel [data-team-count]:hover {background: #f6f5ff}
+#team-controls-panel [data-team-count].bg-slate-900 {background: var(--tool-tint); border-color: #8c82ff; color: #4036bd}
+#team-results-panel {display: flex; flex-direction: column; scroll-margin-top: 92px}
+#team-results-panel > div:first-child {flex-wrap: wrap}
+#team-results-panel > div:first-child button {min-height: 36px; padding: 7px 11px; border-radius: 10px; font-size: 13px}
+#team-results-panel :is(#score-toggle-btn,#export-btn):enabled {background: var(--tool-tint); color: #4036bd; border-color: #e0defd}
+#team-results-panel > div:first-child #score-toggle-btn[aria-expanded="true"] {background: var(--tool-blue); color: #fff}
+#team-results-panel #empty-state {
+  flex: 1;
+  min-height: 320px;
+  margin-top: 18px;
+  padding: 30px 22px;
+  background: #f9faff;
+  border: 1px dashed #d9ddef;
+  border-radius: 15px;
+}
+#empty-title {font-size: 19px; font-weight: 750; color: var(--tool-ink); margin-top: 24px}
+#empty-body {line-height: 1.7; color: var(--tool-dim); text-wrap: pretty}
+.rp-team-art {display: flex; gap: 8px; direction: ltr}
+.rp-team-group {
+  display: flex;
+  width: 108px;
+  height: 78px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 17px;
+  background: #e9e7ff;
+  color: #665bf4;
+  border: 3px solid #fff;
+  box-shadow: 0 5px 10px #3d43a01a;
+  transform: rotate(-7deg);
+}
+.rp-team-group + div {background: #ffede7; color: #f17761; transform: rotate(7deg)}
+.rp-team-group i {width: 24px; height: 14px; position: relative; margin: 14px -2px 0; background: currentColor; border-radius: 12px 12px 4px 4px}
+.rp-team-group i::before {position: absolute; content: ''; background: currentColor; width: 14px; height: 14px; border-radius: 50%; top: -17px; left: 5px}
+.rp-team-group i:nth-child(2) {transform: translateY(-2px) scale(1.15); z-index: 1; color: #4431df; box-shadow: 0 0 0 2px #e9e7ff}
+.rp-team-group + div i:nth-child(2) {color: #dd553d; box-shadow: 0 0 0 2px #ffede7}
+#team-grid:empty {display: none}
+#team-grid {grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 12px}
+#team-grid article {--team-bg: #efeeff; --team-color: #4438ca; min-width: 0; padding: 14px}
+#team-grid article:nth-child(4n+2) {--team-bg: #ffefea; --team-color: #b5422b}
+#team-grid article:nth-child(4n+3) {--team-bg: #dbf9ef; --team-color: #077052}
+#team-grid article:nth-child(4n+4) {--team-bg: #fff4ce; --team-color: #865600}
+#team-grid article > div:first-child {align-items: center; flex-wrap: wrap; gap: 6px}
+#team-grid article h3 {color: var(--team-color); margin: 0; font-weight: 750}
+#team-grid article > div > div:first-child > p:first-child,
+#team-grid [data-team-winner-pill][aria-hidden="true"], #team-grid [data-team-stat-meta].opacity-0 {display: none}
+#team-grid article > div > div:last-child {background: var(--team-bg); color: var(--team-color); min-height: 0; min-width: 88px; box-shadow: none; border-radius: 12px; text-align: center}
+#team-grid [data-team-stat-label],#team-grid [data-team-stat-meta] {letter-spacing: 0; font-weight: 600; text-transform: none; color: inherit; white-space: normal}
+#team-grid [data-team-stat-value] {margin: 0}
+#team-grid article ul {grid-template-columns: 1fr; margin-top: 12px; gap: 5px}
+#team-grid li > span:first-child {white-space: normal; overflow-wrap: anywhere; font-size: 14px}
+#team-grid li:not(:has(input)):has([aria-hidden="true"]) {display: block; padding-block: 10px}
+#team-grid li > span:has([aria-hidden="true"]) {display: none}
+#team-grid input {font-size: 16px}
+
+/* Stage layout. Actions and status stay next to the 3D models on every screen. */
+body[data-rp-page] :is(.coin-workspace,.dice-workspace) > .grid {
+  display: grid;
+  grid-template-columns: minmax(240px, 24%) minmax(0,1fr) minmax(260px, 25%);
+  align-items: stretch;
+  gap: 18px;
+}
+body[data-rp-page] :is(#coin-controls-panel,#dice-controls-panel,#coin-history-panel,#dice-history-panel,#coin-stage-panel,#dice-stage-panel) {
+  min-height: 0;
+  height: auto;
+  min-width: 0;
+}
+body[data-rp-page] :is(#coin-controls-panel,#dice-controls-panel,#coin-history-panel,#dice-history-panel) {display: flex}
+body[data-rp-page] :is(.rp-settings,.rp-stats,.coin-stage,.dice-stage) {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: auto !important;
+  width: 100%;
+}
+.rp-settings > div:first-child,.rp-stats > div:first-child,.rp-log-head {
+  background: #fff;
+  padding: 17px 19px;
+  border-bottom: 1px solid #edf0f6;
+  gap: 6px;
+}
+.rp-settings h2,.rp-stats h2,.rp-log-head h3 {font-size: 17px; font-weight: 750; color: var(--tool-ink); line-height: 1.32}
+.rp-settings h2 iconify-icon,.rp-stats h2 iconify-icon {color: var(--tool-blue); font-size: 20px}
+.rp-settings #asset-status {background: #e5f9f2; color: #10765d; font-size: 12px; font-weight: 650; padding: 4px 9px; border: none}
+.rp-settings > div:nth-child(2) {padding: 20px; display: grid; align-content: start; gap: 20px; flex: 1}
+.rp-settings > div:nth-child(2) > div:nth-child(n) {margin: 0; padding-top: 0}
+.rp-settings :is(#duration-label,#count-label,#bet-label,#odd-even-name-label) {font-size: 15px; font-weight: 650; color: var(--tool-ink)}
+.rp-settings :is(#count-value,#duration-value) {background: var(--tool-tint); color: #463acc; padding: 3px 10px; font-weight: 700; font-size: 14px; border-radius: 8px; flex: none; font-variant-numeric: tabular-nums}
+.rp-settings input[type="range"] {
+  display: block;
+  height: 30px;
+  margin: 4px 0 -5px;
+  appearance: none;
+  border: 0;
+  accent-color: var(--tool-blue);
+  background: linear-gradient(to right, var(--tool-blue) var(--rp-progress), #e9ebf5 var(--rp-progress)) no-repeat center / 100% 5px;
+}
+[dir="rtl"] .rp-settings input[type="range"] {background-image: linear-gradient(to left, var(--tool-blue) var(--rp-progress), #e9ebf5 var(--rp-progress))}
+.rp-settings input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  width: 19px;
+  height: 19px;
+  background: var(--tool-blue);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #2925594a;
+}
+.rp-settings input[type="range"]::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  background: var(--tool-blue);
+  border: 3px solid #fff;
+  border-radius: 50%;
+  box-shadow: 0 1px 5px #2925594a;
+}
+.rp-settings .rp-sides {border-top: 1px solid #edf0f6; padding-top: 18px !important}
+.rp-sides > div {display: grid; gap: 10px; margin-top: 12px}
+.rp-player {display: flex; align-items: center; gap: 9px; font-size: 13px; color: #463acc; font-weight: 700}
+.rp-player + .rp-player {color: #b5422b}
+.rp-player textarea {
+  min-width: 0;
+  flex: 1;
+  height: 46px;
+  min-height: 46px;
+  padding: 11px;
+  font-size: 15px;
+  line-height: 22px;
+  background: #f8f9fd;
+  border: 1px solid var(--tool-line);
+  border-radius: 11px;
+}
+.rp-player textarea:focus {background: #fff; border-color: var(--tool-blue); box-shadow: none}
+.rp-settings > div:last-child {padding: 15px 20px; margin: 0; background: #fafbfe}
+#dice-controls-panel .rp-settings > div:last-child {display: none}
+.rp-settings :is(#heads-label,#tails-label) {font-size: 14px; font-weight: 650}
+.rp-settings :is(#heads-count,#tails-count) {font-size: 20px; font-weight: 750; line-height: 1.1}
+.rp-settings .rp-match {display: block; color: var(--tool-ink); font-size: 14px; font-weight: 700; text-align: center}
+.rp-match:empty {display: none}
+body[data-rp-page] :is(#coin-stage-panel,#dice-stage-panel) {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  padding: 12px;
+  gap: 12px;
+  background: linear-gradient(156deg,#ffffff 5%,#f4f3ff 55%,#fff 92%);
+  overflow: hidden;
+  isolation: isolate;
+}
+:is(#coin-stage-panel,#dice-stage-panel) > :first-child {max-width: none; flex: 1; min-height: 320px}
+body[data-rp-page] :is(.coin-stage,.dice-stage) {
+  position: absolute;
+  inset: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 0;
+}
+body[data-rp-page] :is(#coins-wrap,#dice-wrap) {
+  display: grid;
+  align-content: stretch;
+  align-items: stretch;
+  justify-items: stretch;
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-rows: minmax(0, 1fr);
+  min-height: 0;
+  height: 100%;
+  padding: 0;
+  gap: 6px;
+}
+:is(#coins-wrap,#dice-wrap) > :is(.dice-slot,.coin-slot) {
+  min-width: 0;
+  min-height: 0;
+  width: 100%;
+  height: 100%;
+  container-type: size;
+  align-items: center;
+}
+:is(#coins-wrap,#dice-wrap) :is(.dice-shell,.spline-coin-shell) {
+  width: min(100cqw, 100cqh);
+  height: min(100cqw, 100cqh);
+}
+#dice-wrap.single-mode .dice-shell {transform: translateY(8%)}
+#dice-wrap.single-mode .dice-badge {display: none}
+#dice-wrap .dice-badge {
+  right: 0;
+  bottom: 0;
+  background: #fff;
+  color: #463acc;
+  border: 1px solid #dedcf9;
+  font-size: 14px;
+}
+@container (max-height: 96px) {
+  #dice-wrap .dice-badge {min-width: 21px; height: 21px; bottom: 0; right: 0; font-size: 12px; box-shadow: 0 1px 4px #18223918}
+}
+#coin-stage-panel #flip-button-mobile {display: none}
+.rp-stage-action {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 11px;
+  padding: 0 10px 10px;
+}
+.rp-stage-action #banner {margin: 0; color: var(--tool-dim); font-size: 14px; text-align: center; line-height: 1.45; animation: none}
+.rp-stage-action #banner.text-green-600 {font-weight: 700; color: var(--tool-ink); font-size: 16px}
+.rp-stage-action #banner.text-red-500 {color: #c72a40}
+.rp-dice-total {display: flex; align-items: baseline; flex-wrap: wrap; gap: 8px 22px; justify-content: center}
+.rp-dice-total span {font-size: 14px; color: var(--tool-dim); display: flex; gap: 8px; align-items: baseline}
+.rp-dice-total strong {font-size: 25px; font-weight: 800; color: var(--tool-blue); line-height: 1.2}
+.rp-stats #history-list {flex: 1 1 0; min-height: 110px; padding: 12px}
+.rp-stats #history-list > div:not(.group) {min-height: 105px; color: var(--tool-dim)}
+.rp-stats #history-list > div:not(.group) p {font-size: 14px}
+#history-list > .group {padding: 9px 5px; gap: 4px; border-radius: 10px}
+#history-list > .group:nth-child(odd) {background: #f7f8fc}
+#history-list > .group > div {gap: 6px}
+#history-list > .group > div > div {flex-wrap: wrap; font-size: 12px}
+#history-list [data-history-id] {opacity: 1; display: grid; place-items: center; width: 30px; height: 30px; font-size: 18px; flex: none}
+.rp-stats > div:has(.cum-face-card) {display: grid; flex: none; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 13px; gap: 6px}
+.rp-stats .cum-face-card {gap: 0; padding: 3px 0 7px; border: 0; background: #f7f8fc}
+.rp-stats .mini-die {transform: scale(.71); box-shadow: 1px 3px 5px #26325614}
+.rp-stats .pip {background: var(--tool-ink)}
+.rp-stats .cum-face-card p {font-size: 15px; color: var(--tool-ink)}
+.rp-stats > div:has(#parity-title) {padding: 12px 18px; background: #fff; display: grid; gap: 5px 10px; grid-template-columns: repeat(2,minmax(0,1fr))}
+.rp-stats > div:has(#parity-title) > p {margin: 0; font-size: 13px}
+.rp-stats > div:has(#parity-title) > p:first-child {grid-column: 1/-1; font-size: 15px; color: var(--tool-ink)}
+#dice-history-panel #winner-name {display: inline-block; max-width: 100%; vertical-align: middle; text-overflow: ellipsis; white-space: nowrap; overflow: hidden}
+.rp-dice-log {flex: 1; display: flex; flex-direction: column; border-top: 1px solid #edf0f6}
+.rp-log-head {display: flex; justify-content: space-between; align-items: center; border: none; padding: 10px 16px}
+.rp-log-head h3 {font-size: 15px}
+.rp-rolls {flex: 1 1 0; min-height: 64px; overflow: auto; padding: 0 16px}
+.rp-rolls li {display: grid; align-items: baseline; grid-template-columns: 35px 1fr auto; padding-block: 7px; gap: 5px; font-size: 13px; color: var(--tool-dim); border-top: 1px solid #eff1f8}
+.rp-rolls b {color: var(--tool-blue)}
+
+@media (max-width: 1023px) {
+  body[data-rp-page] :is(.coin-workspace,.dice-workspace) > .grid {
+    grid-template-columns: minmax(245px, 36%) minmax(0,1fr);
+    grid-template-areas: 'settings stage' 'stats stats';
+    gap: 14px;
+  }
+  :is(#coin-stage-panel,#dice-stage-panel) {grid-area: stage}
+  :is(#coin-controls-panel,#dice-controls-panel) {grid-area: settings}
+  :is(#coin-history-panel,#dice-history-panel) {grid-area: stats}
+  .rp-stats > div:has(.cum-face-card) {grid-template-columns: repeat(6,minmax(0,1fr))}
+  .rp-rolls,.rp-stats #history-list {flex: auto; max-height: 265px}
+  .rp-rolls:empty {min-height: 0}
+}
+@media (max-width: 899px) {
+  body[data-rp-page] #workspace-grid {grid-template-columns: minmax(0,1fr); gap: 14px}
+  body.team-fullscreen-active[data-rp-page] {overflow: auto}
+  body.team-fullscreen-active[data-rp-page] :is(#team-controls-panel,#team-results-panel) {height: auto}
+  #team-results-panel #empty-state {min-height: 225px}
+}
+@media (max-width: 720px) {
+  body:is([data-rp-page="team-generator"], [data-rp-page="dice"], [data-rp-page="coinflip"]) {--tool-width: calc(100% - 32px)}
+  body[data-rp-page="team-generator"] #hero-section {padding: 22px 0 16px}
+  #hero-section #hero-title {font-size: 26px}
+  #team-controls-panel,#team-results-panel {padding: 16px}
+  #roster-input {height: 120px; padding: 10px 12px}
+  #team-controls-panel .rp-team-modes {padding-top: 12px; margin-top: 12px}
+  #team-count-label {max-width: 44%; flex: 0 0 auto}
+  #team-count-label:lang(ko) {max-width: none}
+  .rp-counts > div:last-child {gap: 4px}
+  #team-count-hint {font-size: 11px}
+  #team-count-hint:lang(ko) {font-size: 12px}
+  #team-count-label:lang(ko) {white-space: nowrap}
+  #team-results-panel > div:first-child > div {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px}
+  .rp-team-group {width: 88px; height: 68px}
+  body[data-rp-page] :is(.coin-workspace,.dice-workspace) > .grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: 'stage' 'settings' 'stats';
+  }
+  body[data-rp-page] :is(#coin-stage-panel,#dice-stage-panel) {gap: 8px}
+  :is(#coin-stage-panel,#dice-stage-panel) > :first-child {min-height: clamp(170px, 27svh, 265px)}
+  .rp-stage-action {padding: 0 2px 2px; gap: 8px}
+  .rp-stage-action #banner {font-size: 13px}
+  .rp-stage-action #banner.text-green-600 {font-size: 14px}
+  .rp-dice-total strong {font-size: 21px}
+  .rp-settings > div:first-child,.rp-stats > div:first-child {padding: 12px 16px}
+  .rp-settings > div:nth-child(2) {grid-template-columns: repeat(2,minmax(0, 1fr)); gap: 12px 19px; padding: 14px 16px}
+  .rp-settings > div:nth-child(2) > div > div:first-child {flex-wrap: wrap; gap: 4px}
+  .rp-settings :is(#duration-label,#count-label,#bet-label,#odd-even-name-label) {font-size: 14px}
+  .rp-settings :is(#count-value,#duration-value) {font-size: 13px; padding-inline: 7px}
+  .rp-settings .rp-sides {grid-column: 1/-1; padding-top: 12px !important}
+  .rp-settings .rp-sides > div {display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: 8px; margin-top: 8px}
+  .rp-player {flex-direction: column; align-items: stretch; gap: 5px}
+  .rp-player textarea {font-size: 16px; padding-inline: 9px}
+  .rp-stats > div:has(.cum-face-card) {grid-template-columns: repeat(3,minmax(0,1fr))}
+}
+
+@media (min-width: 1024px) {
+  :is(.coin-workspace,.dice-workspace) > .grid > div {grid-column: auto}
+}

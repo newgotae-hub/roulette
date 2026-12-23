@@ -70,15 +70,15 @@
       targetWords: ['CODE', 'CORE', 'NOTE', 'TONE', 'PLAY'],
       board: [
         ['C', 'O', 'D', 'E'],
-        ['N', 'O', 'T', 'R'],
-        ['P', 'L', 'A', 'Y'],
+        ['N', 'R', 'T', 'S'],
+        ['E', 'I', 'O', 'A'],
         ['P', 'L', 'A', 'Y']
       ],
       paths: [
         [0, 1, 2, 3],
-        [0, 1, 5, 3],
-        [4, 5, 6, 3],
-        [6, 5, 4, 1],
+        [0, 1, 5, 8],
+        [4, 1, 6, 3],
+        [6, 1, 4, 8],
         [12, 13, 14, 15]
       ]
     },
@@ -153,6 +153,7 @@
     status: document.getElementById('word-swipe-status'),
     score: document.getElementById('word-swipe-score'),
     best: document.getElementById('word-swipe-best'),
+    dailyBest: document.getElementById('word-swipe-daily-best'),
     moves: document.getElementById('word-swipe-moves'),
     solved: document.getElementById('word-swipe-solved'),
     target: document.getElementById('word-swipe-target'),
@@ -182,6 +183,7 @@
     targetIndex: 0,
     score: 0,
     best: 0,
+    dailyBest: 0,
     moves: 0,
     elapsedMs: 0,
     dailyKey: '',
@@ -202,6 +204,10 @@
 
   function storageKey(mode) {
     return `${STORAGE_KEY_PREFIX}-${mode}`;
+  }
+
+  function dailyBestStorageKey(key) {
+    return `${STORAGE_KEY_PREFIX}-daily-${String(key || '').trim()}`;
   }
 
   function safeGet(key) {
@@ -325,18 +331,24 @@
     const letters = selectionLetters(state.selection).toUpperCase();
     if (!letters) return '';
     const matches = matchingTargetWords(letters);
+    if (ui.targetWordLabel) {
+      if (!matches.length) return `${letters} · ${ui.invalidStatus}`;
+      if (matches.includes(letters)) return `${letters} ✓`;
+      if (matches.length === 1) return `${matches[0]} · ${letters.length} / ${matches[0].length}`;
+      return `${letters} → ${ui.targetWordLabel} × ${matches.length}`;
+    }
     if (!matches.length) {
-      return `${letters} does not fit any remaining word yet.`;
+      return isKorean ? `${letters}로 시작하는 단어는 없습니다.` : `${letters} does not fit any remaining word yet.`;
     }
     const exact = matches.find((word) => String(word).toUpperCase() === letters);
     if (exact) {
-      return `${letters} completes ${exact}.`;
+      return isKorean ? `${letters} 경로를 확인하세요.` : `${letters} completes ${exact}.`;
     }
     if (matches.length === 1) {
       const target = String(matches[0]).toUpperCase();
-      return `${letters} is ${letters.length}/${target.length} toward ${target}.`;
+      return isKorean ? `${target} · ${letters.length} / ${target.length}글자` : `${letters} is ${letters.length}/${target.length} toward ${target}.`;
     }
-    return `${letters} still fits ${matches.length} remaining words.`;
+    return isKorean ? `${letters}로 시작하는 단어가 ${matches.length}개 남았습니다.` : `${letters} still fits ${matches.length} remaining words.`;
   }
 
   function setButtonText(button, text) {
@@ -371,7 +383,8 @@
       if (state.phase === 'cleared') {
         els.hint.textContent = String(ui.clearedStatus || 'Every target word is solved. Reset to replay.');
       } else if (state.feedbackState === 'solved' && state.lastSolvedWord) {
-        els.hint.textContent = `${state.lastSolvedWord} solved. The next route is already highlighted below.`;
+        els.hint.textContent = ui.targetWordLabel ? `${state.lastSolvedWord} ✓ ${ui.solvedStatus}`
+          : isKorean ? `${state.lastSolvedWord} 완성! 다음 단어를 찾아보세요.` : `${state.lastSolvedWord} solved. The next route is already highlighted below.`;
       } else if (state.phase === 'playing') {
         els.hint.textContent = progressMessage || String(ui.readyStatus || 'Trace connected letters to build the current target word.');
       } else {
@@ -392,7 +405,8 @@
         els.status.textContent = String(ui.clearedStatus || 'Every target word is solved. Reset to replay.');
       } else if (state.feedbackState === 'solved' && state.lastSolvedWord) {
         const nextWord = currentTargetWord();
-        els.status.textContent = nextWord
+        els.status.textContent = ui.targetWordLabel ? `${state.lastSolvedWord} ✓ ${nextWord ? '→ ' + nextWord : ''}`
+          : isKorean ? `${state.lastSolvedWord} 완성! 다음 단어는 ${nextWord}입니다.` : nextWord
           ? `${state.lastSolvedWord} is locked in. Next up: ${nextWord}.`
           : `${state.lastSolvedWord} is locked in.`;
       } else if (state.phase === 'playing') {
@@ -406,7 +420,8 @@
     if (els.progressNote) {
       const modeText = currentModeLabel();
       const extra = state.puzzle.note ? ` · ${state.puzzle.note}` : '';
-      els.progressNote.textContent = `${modeText} board${extra}`;
+      els.progressNote.textContent = ui.targetWordLabel ? `${modeText} · ${state.foundWords.length} / ${state.puzzle.targetWords.length}`
+        : isKorean ? `${modeText} · ${state.foundWords.length} / ${state.puzzle.targetWords.length}개 완성` : `${modeText} board${extra}`;
     }
     if (els.selectionLabel) {
       els.selectionLabel.textContent = selectionLabel();
@@ -416,6 +431,7 @@
   function syncStats() {
     if (els.score) els.score.textContent = String(state.score);
     if (els.best) els.best.textContent = String(state.best);
+    if (els.dailyBest) els.dailyBest.textContent = String(state.dailyBest || 0);
     if (els.moves) els.moves.textContent = String(state.moves);
     if (els.solved) {
       const prefix = ui.solvedFormatPrefix || '';
@@ -425,7 +441,8 @@
     }
     if (els.target) els.target.textContent = currentTargetWord() || (ui.clearedLabel || 'Cleared');
     if (els.progressNote && state.phase === 'ready') {
-      els.progressNote.textContent = `${currentModeLabel()} board · ${state.puzzle.note}`;
+      els.progressNote.textContent = isKorean ? `${currentModeLabel()} · 이웃한 글자를 이어 영어 단어를 만드세요.`
+        : ui.targetWordLabel ? `${currentModeLabel()} · ${ui.hint}` : `${currentModeLabel()} board · ${state.puzzle.note}`;
     }
     if (els.targetList) {
       els.targetList.innerHTML = '';
@@ -441,7 +458,11 @@
           chip.classList.add('is-match');
         }
         chip.textContent = word;
-        chip.setAttribute('aria-label', state.foundWords.includes(word) ? `${word} solved` : `${word} target word`);
+        chip.setAttribute('aria-label', ui.targetWordLabel
+          ? `${state.foundWords.includes(word) ? ui.clearedLabel : ui.targetWordLabel} · ${word}`
+          : state.foundWords.includes(word)
+          ? (isKorean ? `${word} 완료` : `${word} solved`)
+          : (isKorean ? `목표 단어 ${word}` : `${word} target word`));
         state.foundWords.includes(word) ? chip.setAttribute('aria-current', 'false') : undefined;
         if (index === state.targetIndex && state.phase !== 'cleared') {
           chip.setAttribute('aria-current', 'true');
@@ -461,12 +482,7 @@
         : state.selection.length
           ? 'tracking'
           : 'idle';
-    const solvedPaths = new Set();
-    state.puzzle.targetWords.forEach((word, index) => {
-      if (state.foundWords.includes(word)) {
-        state.puzzle.paths[index].forEach((cellIndex) => solvedPaths.add(cellIndex));
-      }
-    });
+    const solvedPaths = state.solvedPaths;
 
     const selectionMap = new Map();
     state.selection.forEach((cellIndex, stepIndex) => {
@@ -478,7 +494,8 @@
       button.type = 'button';
       button.className = 'ws-cell';
       button.textContent = letter;
-      button.setAttribute('aria-label', `${letter} cell ${index + 1}`);
+      button.setAttribute('aria-label', ui.cellLabel ? `${ui.cellLabel} ${index + 1} · ${letter}`
+        : isKorean ? `${index + 1}번 칸 ${letter}` : `${letter} cell ${index + 1}`);
       button.setAttribute('data-index', String(index));
       button.dataset.state = solvedPaths.has(index)
         ? 'solved'
@@ -501,7 +518,8 @@
       }
       button.addEventListener('click', (event) => {
         event.preventDefault();
-        chooseCell(index, { source: 'tap' });
+        // Physical taps already selected on pointerdown. Keep non-pointer activation accessible.
+        if (!event.pointerType && event.detail === 0) chooseCell(index, { source: 'tap' });
       });
       button.addEventListener('pointerdown', (event) => {
         event.preventDefault();
@@ -544,25 +562,28 @@
     state.lastSolvedWord = '';
     const storedBest = Number(safeGet(storageKey(state.mode)) || 0);
     state.best = Number.isFinite(storedBest) && storedBest > 0 ? storedBest : 0;
+    const dailyBestKey = state.mode === 'daily' ? state.dailyKey : todayKey();
+    const storedDailyBest = Number(safeGet(dailyBestStorageKey(dailyBestKey)) || 0);
+    state.dailyBest = Number.isFinite(storedDailyBest) && storedDailyBest > 0 ? storedDailyBest : 0;
   }
 
   function markSolved(word) {
     if (state.foundWords.includes(word)) return false;
     state.foundWords.push(word);
-    state.solvedPaths.add(word);
-    const puzzleIndex = state.puzzle.targetWords.findIndex((entry) => entry === word);
-    if (puzzleIndex >= 0) {
-      state.puzzle.paths[puzzleIndex].forEach((cellIndex) => state.solvedPaths.add(cellIndex));
-    }
+    state.selection.forEach((index) => state.solvedPaths.add(index));
     state.score += 100 + (word.length * 15);
     state.moves += 1;
-    state.targetIndex = state.foundWords.length;
+    state.targetIndex = state.puzzle.targetWords.findIndex((entry) => !state.foundWords.includes(entry));
     state.feedbackState = 'solved';
     state.lastSolvedWord = word;
     if (state.foundWords.length >= state.puzzle.targetWords.length) {
       state.phase = 'cleared';
       state.best = Math.max(state.best, state.score);
       safeSet(storageKey(state.mode), String(state.best));
+      if (state.mode === 'daily') {
+        state.dailyBest = Math.max(state.dailyBest, state.score);
+        safeSet(dailyBestStorageKey(state.dailyKey), String(state.dailyBest));
+      }
     }
     return true;
   }
@@ -576,9 +597,9 @@
       return;
     }
 
-    const exactWord = state.puzzle.targetWords.find((word, index) => {
+    const exactWord = state.puzzle.targetWords.find((word) => {
       if (state.foundWords.includes(word)) return false;
-      return String(word).toUpperCase() === letters && arraysEqual(state.selection, state.puzzle.paths[index]);
+      return String(word).toUpperCase() === letters && isConnectedPath(state.selection);
     });
 
     if (exactWord) {
@@ -620,9 +641,10 @@
     }, 220);
   }
 
-  function arraysEqual(left, right) {
-    if (!Array.isArray(left) || !Array.isArray(right) || left.length !== right.length) return false;
-    return left.every((value, index) => value === right[index]);
+  // A word can have multiple valid routes on the same board.
+  function isConnectedPath(path) {
+    return path.length > 0 && new Set(path).size === path.length
+      && path.every((cell, i) => canUseCell(cell) && (i === 0 || isAdjacent(path[i - 1], cell)));
   }
 
   function startGame(mode) {
@@ -702,7 +724,7 @@
     pointerState.dragging = true;
     pointerState.pointerId = event.pointerId;
     pointerState.lastIndex = index;
-    chooseCell(index, { source: 'pointer' });
+    chooseCell(index, { source: 'tap' });
     if (event.currentTarget && event.currentTarget.setPointerCapture) {
       try {
         event.currentTarget.setPointerCapture(event.pointerId);
@@ -732,6 +754,7 @@
       phase: state.phase,
       score: state.score,
       best: state.best,
+      dailyBest: state.dailyBest,
       moves: state.moves,
       wordsSolved: state.foundWords.length,
       targetWord: currentTargetWord(),
@@ -755,14 +778,16 @@
     state.elapsedMs += Math.max(0, Number(ms) || 0);
     if (state.phase === 'playing' && currentTargetWord()) {
       if (els.progressNote) {
-        els.progressNote.textContent = `${currentModeLabel()} board · ${state.puzzle.note} · ${Math.round(state.elapsedMs / 1000)}s`;
+        els.progressNote.textContent = ui.targetWordLabel ? `${currentModeLabel()} · ${Math.round(state.elapsedMs / 1000)} s` : isKorean
+          ? `${currentModeLabel()} · ${Math.round(state.elapsedMs / 1000)}초`
+          : `${currentModeLabel()} board · ${state.puzzle.note} · ${Math.round(state.elapsedMs / 1000)}s`;
       }
     }
     return render_game_to_text();
   }
 
   function wordSwipeTrace(indices) {
-    if (!Array.isArray(indices)) return render_game_to_text();
+    if (!Array.isArray(indices) || !indices.every(canUseCell)) return render_game_to_text();
     if (state.phase === 'cleared') return render_game_to_text();
     if (!state.started) {
       state.phase = 'playing';
@@ -774,10 +799,10 @@
         state.selection.push(index);
       }
     });
-    const exactWord = state.puzzle.targetWords.find((word, index) => {
+    const exactWord = state.puzzle.targetWords.find((word) => {
       return !state.foundWords.includes(word)
         && String(word).toUpperCase() === selectionLetters(state.selection).toUpperCase()
-        && arraysEqual(state.selection, state.puzzle.paths[index]);
+        && isConnectedPath(state.selection);
     });
     if (exactWord) {
       markSolved(exactWord);
@@ -803,6 +828,10 @@
   }
 
   function onKeyDown(event) {
+    if (event.ctrlKey || event.altKey || event.metaKey) return;
+    const cell = event.target.closest?.('.ws-cell');
+    if (!cell && event.target.closest?.('a,button,input,select,textarea')) return;
+    if (cell) state.focusIndex = Number(cell.dataset.index);
     if (state.phase === 'cleared' && event.key !== 'r' && event.key !== 'R') return;
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -830,6 +859,7 @@
       event.preventDefault();
       if (state.focusIndex !== undefined && state.focusIndex !== null) {
         chooseCell(state.focusIndex, { source: 'tap' });
+        els.board.children[state.focusIndex]?.focus({ preventScroll: true });
       }
     }
   }
@@ -841,7 +871,7 @@
     const nextRow = Math.max(0, Math.min(ROWS - 1, row + deltaRow));
     const nextCol = Math.max(0, Math.min(COLS - 1, col + deltaCol));
     state.focusIndex = nextRow * COLS + nextCol;
-    render();
+    els.board.children[state.focusIndex]?.focus();
   }
 
   function attachEvents() {

@@ -802,7 +802,21 @@ async function runScenario(chromiumPort, scenario, outputDir, allowFallback) {
     if (scenario.visualProbe.enabled !== false && !visualChangeDetected) {
       issues.push(`visual change stayed below ${scenario.visualProbe.minDiffRatio || DEFAULT_VISUAL_DIFF_RATIO} diff ratio across non-reset bursts`);
     }
-    if (finalReset && normalizeText(finalReset.state.text) !== baselineText) issues.push('reset did not restore the boot snapshot');
+    if (finalReset) {
+      let expectedReset = baselineText;
+      // Number Merge returns to free play but keeps the day's high score across games.
+      if (scenario.id === 'number-merge' || scenario.id === 'number-merge-en') {
+        const boot = snapshots[0].state.parsed;
+        const daily = snapshots[snapshots.indexOf(finalReset) - 1]?.state.parsed;
+        if (boot?.mode !== 'free' || daily?.mode !== 'daily' || daily.dailyKey !== boot.dailyKey ||
+            !Number.isFinite(daily.dailyBest) || daily.dailyBest < boot.dailyBest) {
+          issues.push('expected same-day Number Merge progress before reset');
+        } else {
+          expectedReset = normalizeText(JSON.stringify({ ...boot, dailyBest: daily.dailyBest }));
+        }
+      }
+      if (normalizeText(finalReset.state.text) !== expectedReset) issues.push('reset did not restore the boot snapshot');
+    }
     if (scenario.parsedAssertions && scenario.parsedAssertions.length) {
       for (const entry of snapshots) {
         issues.push(...validateParsedAssertions(entry.state.parsed, scenario.parsedAssertions).map((issue) => `parsed assertion failed at ${entry.label}: ${issue}`));

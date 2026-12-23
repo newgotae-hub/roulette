@@ -62,6 +62,9 @@
       return forced;
     }
 
+    const pageLocale = normalizeLocale(document.documentElement.lang);
+    if (SUPPORTED_LOCALES.includes(pageLocale)) return pageLocale;
+
     let saved = null;
     try {
       saved = normalizeLocale(window.localStorage.getItem("rlt-lang"));
@@ -88,6 +91,38 @@
     URL.revokeObjectURL(url);
   }
 
+  function downloadCsv(filename, rows) {
+    const csv = rows.map(row => row.map(value => {
+      const raw = String(value ?? "");
+      const safe = /^[\s]*[=+@-]/.test(raw) ? "'" + raw : raw;
+      return '"' + safe.replace(/"/g, '""') + '"';
+    }).join(",")).join("\r\n");
+    downloadText(filename, "\uFEFF" + csv, "text/csv;charset=utf-8");
+  }
+
+  async function copyText(text, label) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch {
+      window.prompt(label, text);
+      return false;
+    }
+  }
+
+  function drawIcon(name, size = 17) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    const use = document.createElementNS(svg.namespaceURI, "use");
+    for (const [key, value] of Object.entries({
+      class: "rp-icon", width: size, height: size, viewBox: "0 0 24 24", fill: "none",
+      stroke: "currentColor", "stroke-width": 1.9, "stroke-linecap": "round",
+      "stroke-linejoin": "round", "aria-hidden": "true"
+    })) svg.setAttribute(key, value);
+    use.setAttribute("href", "/assets/rp-icons.svg#" + name);
+    svg.append(use);
+    return svg;
+  }
+
   function formatNow(locale) {
     const now = new Date();
     return now.toLocaleString(locale === "ko" ? "ko-KR" : "en-US", {
@@ -104,6 +139,9 @@
     parseEntries,
     detectLocale,
     downloadText,
+    downloadCsv,
+    copyText,
+    drawIcon,
     formatNow
   };
 })();

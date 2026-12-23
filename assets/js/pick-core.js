@@ -1,0 +1,93 @@
+/* Shared navigation for the localized tools, guides and information pages. */
+(() => {
+  'use strict';
+  const page = document.body.dataset.rpPage;
+  const langs = {ko:'한국어',en:'English',ja:'日本語','zh-cn':'简体中文','zh-tw':'繁體中文',es:'Español',fr:'Français',de:'Deutsch','pt-br':'Português',hi:'हिन्दी',ar:'العربية',ru:'Русский',id:'Indonesia',it:'Italiano',tr:'Türkçe',vi:'Tiếng Việt',th:'ไทย',nl:'Nederlands'};
+  const lang = Object.hasOwn(langs, location.pathname.split('/')[1]) ? location.pathname.split('/')[1] : 'ko';
+  const base = lang==='ko'?'/':'/'+lang+'/';
+  const byId = id=>document.getElementById(id);
+  const icon=(name,size=20)=>'<svg class="rp-icon" width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="/assets/rp-icons.svg#'+name+'"/></svg>';
+  const tools=['roulette','luckydraw','ladder','team-generator','coinflip','dice','games'];
+  const symbols=['loader-pinwheel','circle-dot-dashed','waypoints','users-round','coins','dices','gamepad-2'];
+  const labels={
+    ko:'룰렛|번호 추첨|사다리|팀 나누기|동전|주사위|게임',en:'Wheel|Numbers|Ladder|Teams|Coin|Dice|Games',
+    ja:'ルーレット|番号抽選|あみだくじ|チーム|コイン|サイコロ|ゲーム','zh-cn':'转盘|抽号|梯子|分组|抛硬币|骰子|游戏','zh-tw':'轉盤|抽號|梯子|分組|擲銅板|骰子|遊戲',
+    es:'Ruleta|Números|Escalera|Equipos|Moneda|Dados|Juegos',fr:'Roue|Numéros|Échelle|Équipes|Pièce|Dés|Jeux',de:'Glücksrad|Zahlen|Leiter|Teams|Münze|Würfel|Spiele',
+    'pt-br':'Roleta|Números|Escada|Equipes|Moeda|Dados|Jogos',hi:'पहिया|नंबर|सीढ़ी|टीम|सिक्का|पासा|खेल',ar:'العجلة|أرقام|السلم|فرق|عملة|نرد|ألعاب',
+    ru:'Колесо|Числа|Лестница|Команды|Монета|Кости|Игры',id:'Roda|Angka|Tangga|Tim|Koin|Dadu|Gim',it:'Ruota|Numeri|Scala|Squadre|Moneta|Dadi|Giochi',tr:'Çark|Sayılar|Merdiven|Takımlar|Para|Zar|Oyunlar',vi:'Vòng quay|Số|Thang|Chia đội|Đồng xu|Xúc xắc|Trò chơi',th:'วงล้อ|ตัวเลข|บันได|ทีม|เหรียญ|ลูกเต๋า|เกม',nl:'Rad|Nummers|Ladder|Teams|Munt|Dobbelsteen|Spellen'
+  };
+  const names=labels[lang].split('|');
+  const partyNames={ko:'뽑기 게임',en:'Party draws',ja:'抽選ゲーム','zh-cn':'抽奖游戏','zh-tw':'抽獎遊戲',es:'Sorteos',fr:'Tirages',de:'Losspiele','pt-br':'Sorteios',hi:'ड्रॉ गेम',ar:'ألعاب السحب',ru:'Розыгрыши',id:'Undian',tr:'Çekilişler',it:'Estrazioni',vi:'Bốc thăm',th:'เกมจับฉลาก',nl:'Lotingen'};
+  tools.splice(2,0,'party');symbols.splice(2,0,'party-popper');names.splice(2,0,partyNames[lang]);
+  const header=document.createElement('header');
+  header.className='rp-header';
+  header.innerHTML='<div class="rp-width rp-bar"><a class="rp-brand" href="'+base+'"><img alt="" width="36" height="36" src="/assets/rp-mark.svg">Randomly Pick</a><nav class="rp-main-nav" aria-label="'+(names.join(', '))+'">'+tools.map((tool,i)=>{
+    const href=base+(i?tool+'/':'');
+    return '<a href="'+href+'"'+(page===tool?' aria-current="page"':'')+'>'+icon(symbols[i],18)+'<span>'+names[i]+'</span></a>';
+  }).join('')+'</nav><div class="rp-actions"><button id="rp-language" aria-haspopup="true" aria-expanded="false" aria-controls="rp-languages">'+icon('globe',18)+'<span>'+langs[lang]+'</span>'+icon('chevron-down',15)+'</button><div hidden id="rp-languages"></div></div></div>';
+  const oldHeader=document.querySelector('body>header');
+  if(oldHeader){oldHeader.hidden=true;oldHeader.inert=true}
+  document.body.prepend(header);
+  const popup=byId('rp-languages'), toggler=byId('rp-language');
+  const suffix=location.pathname.slice(base.length).replace(/index\.html$/,'');
+  for(const [key,name] of Object.entries(langs)){
+    const a=document.createElement('a');
+    a.href=(key==='ko'?'/':'/'+key+'/')+suffix+(page==='party'?location.hash:'');
+    a.lang=key;a.hreflang=key;a.textContent=name;
+    if(lang===key){a.setAttribute('aria-current','true');a.insertAdjacentHTML('beforeend',icon('check',16))}
+    a.addEventListener('click',()=>{try{localStorage.setItem('rlt-lang',key)}catch{}});
+    popup.append(a);
+  }
+  function toggle(show){popup.hidden=!show;toggler.setAttribute('aria-expanded',String(show))}
+  toggler.addEventListener('click',()=>toggle(popup.hidden));
+  document.addEventListener('click',e=>{if(!header.querySelector('.rp-actions').contains(e.target))toggle(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden){toggle(false);toggler.focus()}});
+  header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))toggle(false)});
+  const nav=header.querySelector('nav'),current=nav.querySelector('[aria-current]');
+  if(current)nav.scrollLeft=Math.max(0,current.offsetLeft-(nav.clientWidth-current.offsetWidth)/2);
+  document.querySelectorAll('main>section:not([data-rp-heading]):not(#guide):not([data-adsense-content]):not(#guide-section)').forEach(el=>el.setAttribute('data-clarity-mask','true'));
+  const title=document.querySelector('[data-rp-heading]');
+  if(title){
+    const head=document.createElement('div');head.className='rp-head-copy';
+    head.append(...title.childNodes);title.append(head);
+    if(lang==='ko'&&page!=='roulette'){
+      const titles={luckydraw:'로또 번호 추첨',ladder:'사다리타기',coinflip:'동전 던지기',dice:'주사위 굴리기'};
+      if(titles[page]&&byId('hero-title'))byId('hero-title').textContent=titles[page];
+    }
+    const actions=document.createElement('div');actions.className='rp-head-actions';
+    const full=document.createElement('button');full.id='rp-full'; full.className='rp-plain';
+    const fullscreenText={"ko":["전체화면","전체화면 해제"],"en":["Fullscreen","Exit fullscreen"],"ja":["全画面","全画面を終了"],"zh-cn":["全屏","退出全屏"],"zh-tw":["全螢幕","離開全螢幕"],"es":["Pantalla completa","Salir de pantalla completa"],"fr":["Plein écran","Quitter le plein écran"],"de":["Vollbild","Vollbild beenden"],"pt-br":["Tela cheia","Sair da tela cheia"],"hi":["फुलस्क्रीन","फुलस्क्रीन बंद करें"],"ar":["ملء الشاشة","إنهاء ملء الشاشة"],"ru":["Полный экран","Выйти из полного экрана"],"id":["Layar penuh","Keluar layar penuh"],"tr":["Tam ekran","Tam ekrandan çık"],"it":["Schermo intero","Esci da schermo intero"],"vi":["Toàn màn hình","Thoát toàn màn hình"],"th":["เต็มหน้าจอ","ออกจากเต็มหน้าจอ"],"nl":["Volledig scherm","Volledig scherm afsluiten"]}[lang];
+    const sync=()=>{const txt=fullscreenText[document.fullscreenElement?1:0];
+      full.innerHTML=icon(document.fullscreenElement?'minimize':'maximize',17)+'<span></span>';full.lastChild.textContent=txt;full.setAttribute('aria-label',txt);full.title=txt};
+    sync();document.addEventListener('fullscreenchange',sync);
+    full.onclick=async()=>{try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{full.hidden=true}};
+    if(document.fullscreenEnabled)actions.append(full);
+    title.append(actions);
+  }
+  if(page==='team-generator'){
+    // A deliberate, one-time hand-off in the same tab. No names in URLs or events.
+    try{
+      const entry=sessionStorage.getItem('rp:teams');
+      if(entry){sessionStorage.removeItem('rp:teams');const {names,created}=JSON.parse(entry);
+        const input=byId('roster-input');
+        if(input&&Date.now()-created<90000&&Array.isArray(names)&&names.every(s=>typeof s==='string')){
+          input.dataset.fromWheel='1';
+          input.value=names.join('\n');input.dispatchEvent(new Event('input',{bubbles:true}));
+          input.addEventListener('input',()=>{delete input.dataset.fromWheel},{capture:true,once:true});
+          requestAnimationFrame(()=>input.scrollIntoView({block:'center'}));
+        }
+      }
+    }catch{}
+  }
+  if(page==="team-generator")RPickPaste.bind(byId("roster-input"),byId("roster-label").parentElement,"team");
+  if(page==="ladder")for(const type of ["participants","results"]){
+    const host=byId("label-"+type).parentElement.parentElement;
+    host.classList.add("rp-paste-row");RPickPaste.bind(byId("input-"+type),host,"ladder");
+  }
+  if(page==="luckydraw"){
+    const el=byId("custom-list"),host=document.createElement("div");host.className="rp-paste-row";
+    el.before(host);RPickPaste.bind(el,host);
+  }
+  window.RPick={lang,base,icon,names};
+  if(page==='roulette')document.documentElement.classList.remove('i18n-pending');
+})();

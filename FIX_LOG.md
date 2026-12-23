@@ -8,6 +8,42 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-23
+
+### Production ad integration
+
+- Linked the publisher’s responsive display unit on the six tools, party draws and game library in 18 languages. Added publisher verification metadata. Kept individual arcade boards, local previews and the offline download free of live ad requests.
+- Added localized footer links, content checks for all 144 eligible pages and handling for failed or unfilled units. The browser tests intercept the ad script and do not generate impressions. Google controls site approval and delivery.
+
+### Game languages, gate wheel and Ring Escape
+
+- Extended five draws and fourteen mini-games to 18 locales. Updated the language picker, in-game text, Excel controls, localized navigation, ad labels, alternate links and sitemaps. Preserved custom rosters when changing languages on the party page in the same tab.
+- Replaced the space game with a flag race using the existing URL. Added survival and triple-ring rules. Extended Last Bus and kept a spinning water wheel at the entrance.
+- Fixed Connect Four daily openings, replaced raw Boolean and puzzle identifiers in Solitaire and Sudoku, and localized sequence speed labels. Word Swipe keeps its English target words.
+- Verified the 270 library/game pages in Chromium, 90 localized draws and three ranking options per locale. Corrected Japanese wrapping and desktop game selector overlap. See [implementation notes](RENEWAL_2026-12-23.md).
+
+### Physical draws and reversals
+
+- Changed bus, market and duck results to register finish crossings during a 120 Hz simulation. Added Wobble Bridge and Orbit. Skip advances the remaining steps. Replay restores only the starting conditions.
+- Added custom bus awards in finishing order, editable market names and capacities, and live results with arrival times in CSV. Full stalls bounce subsequent marbles away.
+- Reworked both wheel modes to select the final pointer segment. Added an optional reversal with drag, kickback and rebound, enabled by default.
+- Verified five games at 320, 390 and 1440 pixels, 2 and 60 entrants, custom quotas, replay timings and CSV. Fixed a trap between the bus rails and pins. No production release.
+
+### Spreadsheet paste and three party draws
+
+- Restored the desktop wheel's visible left roster and settings, central wheel and right history. Pasted cells retain spaces and punctuation. The roster can pass once to teams or party games in the same tab.
+- Added clipboard buttons and keyboard paste handling for the wheel, ladder inputs, custom draw, team generator and party games. Fixed team headers, empty names, numeric name suffixes and score column handling.
+- Added Last Bus, Night Market and Duck Rapids at `/party/` and `/en/party/`. Each round uses one shuffled list, with replay, result copy and CSV export. Tested Korean and English screens, off-line play and the 2–60 player limits.
+
+### Randomly Pick local redesign
+
+- Unified the six localized tools, guides and information pages. Rebuilt the wheel and fixed pending names, duplicate handling, draw locking, CSV export and roster transfer to teams.
+- Improved ladder recovery and result exports, bounded the visual ball count for large number pools, and corrected team controls and coin and dice results.
+- Made number draw, coin and dice follow the current locale URL even when another language was previously saved in the same browser.
+- Kept the existing game edits, refreshed the launcher and 14 games in both languages, and fixed daily puzzle, touch and localized text issues.
+- Repaired guide alternates, removed unreliable sitemap dates, and prepared a disabled guide ad slot with a localhost preview. No release or publisher account change.
+- See [implementation and verification notes](RENEWAL_2026-12-23.md).
+
 ## 2026-03-22
 
 ### Korean webgame quality recovery for Solitaire Mini, Memory Match, Connect Four, and the Games launcher

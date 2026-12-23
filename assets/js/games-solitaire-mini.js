@@ -14,8 +14,99 @@
   const DAILY_KEY = 'daily';
   const TIME_LIMIT_MS = 60000;
 
-  const copy = window.__SOLITAIRE_MINI_COPY__ || {};
   const meta = window.__SOLITAIRE_MINI_META__ || {};
+  const lang = meta.lang === 'ko' ? 'ko' : 'en';
+  const copy = window.RPGameCopy || (lang === 'ko' ? {
+    classicModeLabel: '일반',
+    timedModeLabel: '시간 제한',
+    dailyModeLabel: '오늘의 판',
+    readyLabel: '준비',
+    playingLabel: '진행 중',
+    wonLabel: '완료',
+    timeoutLabel: '시간 종료',
+    stuckLabel: '막힘',
+    stockLabel: '뽑을 카드',
+    wasteLabel: '뽑은 카드',
+    drawLabel: '뽑기',
+    recycleLabel: '다시 섞기',
+    wasteTopLabel: '맨 위 카드',
+    emptyWasteLabel: '비어 있음',
+    foundationStartLabel: 'A부터 시작',
+    faceUpLabel: '앞면',
+    faceDownLabel: '뒤면 카드',
+    tableauPileLabel: '카드 열',
+    dailyLabel: '오늘',
+    seedLabel: '시드',
+    timerOffLabel: '제한 없음',
+    drawButton: '카드 뽑기',
+    autoButton: '자동 정리',
+    undoButton: '돌려놓기',
+    resetButton: '새 게임',
+    recycleHint: '뽑은 카드를 다시 카드 더미로 옮겼습니다.',
+    selectionClearedHint: '선택을 해제했습니다. 다른 카드를 골라 보세요.',
+    readyStatus: '카드를 뽑고, 무늬별로 A부터 차례로 쌓으세요.',
+    dailyReadyStatus: '오늘의 판은 모두 같은 시드로 시작합니다. 카드 뽑기를 누르고 바로 플레이하세요.',
+    timedReadyStatus: '시간 제한 모드는 1분 안에 보드를 끝내는 방식입니다.',
+    selectedStatus: '선택한 카드를 옮길 곳을 고르세요.',
+    wonStatus: '모든 카드를 무늬별로 모았습니다.',
+    timeoutStatus: '시간이 끝났습니다. 새 게임으로 다시 시도해 보세요.',
+    stuckStatus: '이제 쓸 수 있는 유용한 수가 없습니다. 되돌리기나 새 게임을 사용해 보세요.',
+    emptyStockHint: '더 이상 뽑을 카드가 없습니다.',
+    drawnLabel: '뽑은 카드',
+    wasteSelectedHint: '뽑은 카드를 옮길 곳을 고르세요.',
+    tableauSelectedHint: '선택한 카드를 옮길 곳을 고르세요.',
+    invalidTargetHint: '그 자리는 이 카드를 받을 수 없습니다.',
+    autoMoveHint: '자동으로 옮길 카드가 없습니다. 다른 카드를 고르거나 이전 수를 취소하세요.',
+    autoMoveDoneHint: '자동 정리가 끝났습니다.',
+    foundationRowLabel: '완성 더미',
+    stockWasteLabel: '뽑을 카드와 뽑은 카드',
+    tableauLabel: '카드 열'
+  } : {
+    classicModeLabel: 'Classic',
+    timedModeLabel: 'Timed',
+    dailyModeLabel: 'Daily',
+    readyLabel: 'Ready',
+    playingLabel: 'Playing',
+    wonLabel: 'Complete',
+    timeoutLabel: 'Timeout',
+    stuckLabel: 'Stuck',
+    stockLabel: 'Stock',
+    wasteLabel: 'Waste',
+    drawLabel: 'Draw',
+    recycleLabel: 'Recycle',
+    wasteTopLabel: 'Top card',
+    emptyWasteLabel: 'Empty',
+    foundationStartLabel: 'Start foundation',
+    faceUpLabel: 'face up',
+    faceDownLabel: 'face down card',
+    tableauPileLabel: 'Tableau',
+    dailyLabel: 'daily',
+    seedLabel: 'seed',
+    timerOffLabel: 'off',
+    drawButton: 'Draw card',
+    autoButton: 'Auto move',
+    undoButton: 'Undo',
+    resetButton: 'New game',
+    recycleHint: 'Waste was recycled into Stock.',
+    selectionClearedHint: 'Selection cleared. Pick another card.',
+    readyStatus: 'Draw a card first, then move the top Waste card or a Tableau card to a valid target.',
+    dailyReadyStatus: "Daily mode uses today's shared seed.",
+    timedReadyStatus: 'Timed mode gives you one minute to finish the board.',
+    selectedStatus: 'Pick a valid target pile or foundation.',
+    wonStatus: 'All foundations are complete. Start a new deal to play again.',
+    timeoutStatus: 'Time is up. Start a new deal and try again.',
+    stuckStatus: 'No useful move is left. Try Undo or start a new game.',
+    emptyStockHint: 'No cards are left to draw.',
+    drawnLabel: 'Drew',
+    wasteSelectedHint: 'Waste card selected. Choose a target.',
+    tableauSelectedHint: 'Tableau card selected. Choose a target.',
+    invalidTargetHint: 'That target does not accept this card.',
+    autoMoveHint: 'No automatic move is available. Try a different card or Undo.',
+    autoMoveDoneHint: 'Auto move finished.',
+    foundationRowLabel: 'Foundations',
+    stockWasteLabel: 'Stock and waste',
+    tableauLabel: 'Tableau'
+  });
 
   const els = {
     mode: document.getElementById('solitaire-mini-mode'),
@@ -315,7 +406,7 @@
       button.id = `solitaire-mini-foundation-${index}`;
       button.dataset.source = 'foundation';
       button.dataset.index = String(index);
-      button.setAttribute('aria-label', `${suit} foundation`);
+      button.setAttribute('aria-label', `${SUIT_GLYPH[suit]} ${copy.foundationRowLabel}`);
       button.innerHTML = `
         <span class="sm-slot-label">${suitGlyph(suit)}</span>
         <strong>${foundation.cards.length ? foundation.cards[foundation.cards.length - 1].label : `A${suitGlyph(suit)}`}</strong>
@@ -396,7 +487,7 @@
         button.classList.add(card.faceUp ? 'is-face-up' : 'is-face-down');
         if (card.faceUp) {
           button.innerHTML = `
-            <span class="sm-card-rank">${card.label.replace(/[?졻솯?ｂ솱]/, '')}</span>
+            <span class="sm-card-rank">${RANK_LABELS[card.rank - 1]}</span>
             <span class="sm-card-suit" data-color="${cardColor(card)}">${SUIT_GLYPH[card.suit]}</span>
           `;
           button.setAttribute('aria-label', `${card.label} ${copy.faceUpLabel || 'face up'}`);
@@ -430,7 +521,7 @@
     if (els.timer) {
       els.timer.textContent = state.timeLimitMs ? `${Math.max(0, Math.ceil(state.timeLeftMs / 1000))}s` : (copy.timerOffLabel || 'off');
     }
-    if (els.undoAvailable) els.undoAvailable.textContent = String(state.undoAvailable);
+    if (els.undoAvailable) els.undoAvailable.textContent = state.undoAvailable ? '✓' : '—';
     if (buttons.draw) buttons.draw.textContent = copy.drawButton || 'Draw';
     if (buttons.auto) {
       buttons.auto.textContent = copy.autoButton || 'Auto';
@@ -535,7 +626,7 @@
     state.moves += 1;
     state.score += 10;
     state.selected = null;
-    state.hint = `${card.label} moved to the foundation.`;
+    state.hint = `${card.label} → ${copy.foundationRowLabel}`;
     return true;
   }
 
@@ -549,7 +640,7 @@
     state.moves += 1;
     state.score += 5;
     state.selected = null;
-    state.hint = `${card.label} moved to tableau ${targetPileIndex + 1}.`;
+    state.hint = `${card.label} → ${copy.tableauLabel} ${targetPileIndex + 1}`;
     return true;
   }
 
@@ -565,7 +656,7 @@
     state.moves += 1;
     state.score += 10;
     state.selected = null;
-    state.hint = `${topCard.label} moved to the foundation.`;
+    state.hint = `${topCard.label} → ${copy.foundationRowLabel}`;
     return true;
   }
 
@@ -583,7 +674,7 @@
     state.moves += 1;
     state.score += moving.length > 1 ? 8 : 5;
     state.selected = null;
-    state.hint = `${topCard.label} moved to tableau ${targetPileIndex + 1}.`;
+    state.hint = `${topCard.label} → ${copy.tableauLabel} ${targetPileIndex + 1}`;
     return true;
   }
 

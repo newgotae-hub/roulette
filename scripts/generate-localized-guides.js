@@ -1356,6 +1356,15 @@ function englishGuideInner(slug) {
   return inner.trim();
 }
 
+function alternates(slug) {
+  return ['ko', ...NON_KO_LOCALES, 'x-default'].map((lang) => {
+    const code = lang === 'x-default' ? 'en' : lang;
+    const prefix = code === 'ko' ? '' : code + '/';
+    const href = 'https://randomly-pick.com/' + prefix + 'guides/' + (slug ? slug + '/' : '');
+    return '  <link rel="alternate" hreflang="' + lang + '" href="' + href + '" />';
+  }).join('\n');
+}
+
 function renderHub(locale, copy) {
   const labels = FOOTER_LABELS[locale];
   const cards = GUIDE_ORDER.map(({ slug }) => {
@@ -1377,11 +1386,8 @@ function renderHub(locale, copy) {
   <meta name="description" content="${escHtml(copy.hubSummary)}" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="${urlFor(locale, '')}" />
-  <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/" />
-  <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/" />
-  <link rel="alternate" hreflang="${locale}" href="${urlFor(locale, '')}" />
-  <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/" />
-  <link rel="icon" href="/favicon-r.svg" type="image/svg+xml" />
+${alternates('')}
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     body { margin: 0; font-family: "Noto Sans", "Noto Sans KR", "Noto Sans JP", Arial, sans-serif; background: linear-gradient(180deg, #f8fafc 0%, #eef2ff 100%); color: #0f172a; }
     main { max-width: 1040px; margin: 0 auto; padding: 32px 18px 72px; }
@@ -1396,8 +1402,10 @@ function renderHub(locale, copy) {
     .eyebrow { display: inline-flex; padding: 6px 12px; border-radius: 999px; background: #eef2ff; color: #3730a3; font-size: 12px; font-weight: 700; }
     .btn { display: inline-flex; align-items: center; justify-content: center; margin-top: 14px; padding: 10px 14px; border-radius: 999px; border: 1px solid #cbd5e1; text-decoration: none; font-weight: 700; }
   </style>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css">
 </head>
-<body>
+<body data-rp-page="guides">
   <main>
     <section class="hero">
       <span class="eyebrow">Randomly Pick Guides</span>
@@ -1420,6 +1428,7 @@ function renderHub(locale, copy) {
       <a class="btn" href="/${locale}/contact/">${escHtml(labels.contact)}</a>
     </section>
   </main>
+  <script src="/assets/js/pick-core.js"></script>
 </body>
 </html>
 `;
@@ -1439,11 +1448,8 @@ function renderGuide(locale, copy, slug, index, tool) {
   <meta name="description" content="${escHtml(page.summary)}" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="${urlFor(locale, slug)}" />
-  <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/${slug}/" />
-  <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/${slug}/" />
-  <link rel="alternate" hreflang="${locale}" href="${urlFor(locale, slug)}" />
-  <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/${slug}/" />
-  <link rel="icon" href="/favicon-r.svg" type="image/svg+xml" />
+${alternates(slug)}
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     body { margin: 0; font-family: "Noto Sans", "Noto Sans KR", "Noto Sans JP", Arial, sans-serif; background: #f8fafc; color: #0f172a; }
     main { max-width: 860px; margin: 0 auto; padding: 32px 18px 64px; line-height: 1.8; }
@@ -1462,8 +1468,10 @@ function renderGuide(locale, copy, slug, index, tool) {
     .ref { margin-top: 28px; padding-top: 24px; border-top: 1px solid #e2e8f0; }
     .ref-title { margin-top: 0; }
   </style>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css">
 </head>
-<body>
+<body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">${escHtml(copy.guideWord)} ${index + 1} · 2026-03-18</p>
@@ -1499,6 +1507,7 @@ function renderGuide(locale, copy, slug, index, tool) {
       </div>
     </article>
   </main>
+  <script src="/assets/js/pick-core.js"></script>
 </body>
 </html>
 `;

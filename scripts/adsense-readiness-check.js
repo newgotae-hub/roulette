@@ -5,7 +5,7 @@ const { NON_KO_LOCALES } = require('./legal-shared');
 
 const ROOT = path.resolve(__dirname, '..');
 const LOCALES = NON_KO_LOCALES;
-const PAGES = ['index.html', 'roulette/index.html', 'ladder/index.html', 'luckydraw/index.html', 'coinflip/index.html', 'dice/index.html'];
+const PAGES = ['index.html', 'team-generator/index.html', 'party/index.html','games/index.html', 'roulette/index.html', 'ladder/index.html', 'luckydraw/index.html', 'coinflip/index.html', 'dice/index.html'];
 const GUIDE_SLUGS = ['which-random-tool-to-use', 'fair-random-draw', 'event-draw-checklist', 'winner-records', 'classroom-random-picker', 'balanced-team-generator'];
 const REQUIRED_GUIDE_FILES = [
   'guides/index.html',
@@ -230,7 +230,8 @@ for (const rel of REQUIRED_GUIDE_FILES.filter((file) => fs.existsSync(path.join(
 for (const rel of files) {
   const html = readFile(rel);
   const hasAds = /<html[^>]*data-third-party="[^"]*\bads\b/i.test(html);
-  if (!hasAds) continue;
+  if (!hasAds) {if(!rel.endsWith('roulette/index.html')) findings.push(rel+': ads not enabled');continue;}
+  if (!html.includes('name="google-adsense-account" content="ca-pub-1010168647313500"') || (html.match(/third-party-loader\.js/g)||[]).length!==1) findings.push(rel+': check publisher and loader');
 
   if (/<meta[^>]*http-equiv=["']refresh["']/i.test(html)) {
     findings.push(`${rel}: ad-enabled page still contains meta refresh.`);

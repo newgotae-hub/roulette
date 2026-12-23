@@ -597,7 +597,7 @@ function layout(locale, slug, pageTitle, description, bodyContent) {
   <link rel="canonical" href="https://randomly-pick.com${localePath(locale, slug)}" />
 ${hreflangs(slug)}
 ${legalCanonicalPatch(slug)}
-  <link rel="icon" href="/favicon-r.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {
       --bg: #f8fafc;
@@ -623,8 +623,10 @@ ${legalCanonicalPatch(slug)}
     .btn:hover { border-color: #94a3b8; }
     a { color: var(--accent); }
   </style>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css">
 </head>
-<body>
+<body data-rp-page="info">
   <main>
     <div class="panel">
       <span class="eyebrow">Randomly Pick</span>
@@ -634,6 +636,7 @@ ${bodyContent}
       </div>
     </div>
   </main>
+  <script src="/assets/js/pick-core.js"></script>
 </body>
 </html>
 `;

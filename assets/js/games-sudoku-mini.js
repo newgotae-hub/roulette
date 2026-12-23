@@ -86,7 +86,7 @@
       button.className = 'sm-cell';
       button.id = `sudoku-mini-cell-${index}`;
       button.dataset.index = String(index);
-      button.setAttribute('aria-label', `Sudoku cell ${index + 1}`);
+      button.setAttribute('aria-label', `${copy.cellLabel || 'Sudoku cell'} ${index + 1}`);
       fragment.appendChild(button);
     }
     boardEl.appendChild(fragment);
@@ -148,7 +148,7 @@
     if (els.best) els.best.textContent = String(state.best);
     if (els.dailyBest) els.dailyBest.textContent = String(state.dailyBest);
     if (els.selectedLabel) els.selectedLabel.textContent = selectedLabel();
-    if (els.puzzleLabel) els.puzzleLabel.textContent = state.puzzle.id;
+    if (els.puzzleLabel) els.puzzleLabel.textContent = String(PUZZLES.indexOf(state.puzzle) + 1);
     if (els.reset) els.reset.textContent = copy.resetButton || 'New puzzle';
     if (els.daily) els.daily.textContent = copy.dailyButton || 'Daily challenge';
     if (els.clear) els.clear.textContent = copy.clearButton || 'Clear cell';

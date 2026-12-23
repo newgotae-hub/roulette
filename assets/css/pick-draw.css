@@ -1,0 +1,411 @@
+/* Draw surfaces share typography and controls. The surrounding page owns navigation and guides. */
+body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
+  width: var(--rp-width);
+  max-width: none;
+  padding-inline: 0;
+  padding-bottom: 32px;
+}
+:is(#ladder-section, .rp-lotto-grid) {
+  --draw-ink: #182239;
+  --draw-muted: #606b83;
+  --draw-action: #5146ed;
+  --draw-line: #e2e5ee;
+  --draw-soft: #f5f6fc;
+  --draw-lilac: #efeeff;
+  --draw-shadow: 0 4px 16px rgba(27, 35, 65, .035);
+  color: var(--draw-ink);
+}
+:is(#ladder-section, .rp-lotto-grid) :is(input, button, textarea) {
+  font-family: inherit;
+  color: inherit;
+}
+:is(#ladder-section, .rp-lotto-grid) button {
+  cursor: pointer;
+  letter-spacing: -.015em;
+  transition: background .16s, box-shadow .16s, transform .16s;
+}
+:is(#ladder-section, .rp-lotto-grid) button:active:not(:disabled) { transform: scale(.977); }
+:is(#ladder-section, .rp-lotto-grid) button:disabled { opacity: .48; cursor: default; }
+:is(#ladder-section, .rp-lotto-grid) :focus-visible { outline: 3px solid #a9a4ff; outline-offset: 2px; }
+:is(#ladder-section, .rp-lotto-grid) h2, .rp-slots-header h2 {
+  font-size: 15px;
+  font-weight: 720;
+  letter-spacing: -.025em;
+  color: var(--draw-ink);
+  margin: 0;
+}
+:is(#ladder-section, .rp-lotto-grid) h2 .rp-icon { color: var(--draw-action); font-size: 17px; }
+:is(#ladder-section, .rp-lotto-grid) :is(textarea,input[type="number"]) {
+  padding: 11px 13px;
+  background: #fafbfe;
+  border: 1px solid #dce1ec;
+  border-radius: 12px;
+  font-size: 15px;
+  font-weight: 500;
+  line-height: 1.55;
+  color: var(--draw-ink);
+  box-shadow: none;
+  transition: border-color .16s, background .16s;
+}
+:is(#ladder-section, .rp-lotto-grid) :is(textarea,input[type="number"]):focus {
+  background: white;
+  outline: 3px solid #eeedff;
+  border-color: var(--draw-action);
+}
+:is(#ladder-section, .rp-lotto-grid) :is(textarea,input)::placeholder { color: #717c94; font-size: 13px; }
+:is(#ladder-section, .rp-lotto-grid) input[type="range"] {
+  accent-color: var(--draw-action);
+  height: 18px;
+  width: 100%;
+  cursor: pointer;
+  background: transparent;
+  display: block;
+  margin-block: 4px;
+}
+:is(#ladder-section, .rp-lotto-grid) input[type="range"]::-webkit-slider-runnable-track {
+  background: #e3e5f1;
+  height: 5px;
+  border-radius: 9px;
+}
+:is(#ladder-section, .rp-lotto-grid) input[type="range"]::-webkit-slider-thumb {
+  appearance: none;
+  height: 17px;
+  width: 17px;
+  border: 2px solid white;
+  margin-top: -6px;
+  background: var(--draw-action);
+  border-radius: 50%;
+  box-shadow: 0 1px 4px #2722583b;
+}
+#ladder-section > .grid, .rp-lotto-grid {
+  display: grid;
+  grid-template-columns: minmax(292px, 27%) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+}
+.rp-lotto-grid { grid-template-columns: minmax(240px, 25%) minmax(0, 1fr) minmax(248px, 25%); }
+#ladder-section > .grid > div, .rp-lotto-grid > div { grid-column: auto; min-width: 0; }
+#controls-panel > div, #ladder-shell, #results-card, #lotto-controls-panel, #lotto-stage-panel,
+#lotto-results-panel > .bg-white {
+  border: 1px solid var(--draw-line);
+  border-radius: 20px;
+  box-shadow: var(--draw-shadow);
+  background: white;
+}
+:is(#ladder-section, .rp-lotto-grid) :is(#btn-generate,#btn-playall-footer,#btn-draw,#btn-draw-mobile,#btn-reset-mobile,#btn-quick-draw) {
+  color: var(--draw-action);
+  background: var(--draw-lilac);
+  font-size: 14px;
+  font-weight: 700;
+  min-height: 46px;
+  height: auto;
+  line-height: 1.3;
+  padding: 11px 9px;
+  border: none;
+  border-radius: 13px;
+  box-shadow: none;
+  animation: none;
+}
+:is(#ladder-section, .rp-lotto-grid) :is(#btn-generate,#btn-draw,#btn-draw-mobile) {
+  background: var(--draw-action);
+  color: white;
+  box-shadow: 0 3px 6px #5146ed1a;
+}
+:is(#ladder-section, .rp-lotto-grid) :is(#btn-generate,#btn-draw,#btn-draw-mobile):hover:not(:disabled) {
+  background: #4338d5;
+  transform: translateY(-1px);
+}
+:is(#ladder-section, .rp-lotto-grid) :is(#btn-playall-footer,#btn-quick-draw,#btn-reset-mobile):hover:not(:disabled) {
+  background: #e2dfff;
+}
+.rp-draw-actions, .rp-slots-header, #results-card > div:first-child {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  flex-wrap: wrap;
+}
+.rp-draw-actions { margin-inline-start: auto; }
+:is(#results-card,#lotto-results-panel) :is(.rp-draw-actions button,#btn-copy,#btn-export) {
+  font-size: 12px;
+  font-weight: 650;
+  padding: 7px 10px;
+  color: var(--draw-action);
+  background: var(--draw-lilac);
+  line-height: 1.4;
+  border-radius: 9px;
+}
+:is(#results-card,#lotto-results-panel) :is(.rp-draw-actions button,#btn-copy,#btn-export):hover:not(:disabled) { background: #e1deff; }
+#progress-text, #count-participants, #count-results, #label-speed-val {
+  color: #4b42c9;
+  background: var(--draw-lilac);
+  font-weight: 680;
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+  border-radius: 99px;
+  padding: 3px 8px;
+  white-space: nowrap;
+}
+
+/* Ladder */
+#controls-panel > div { display: flex; flex-direction: column; padding: 18px; gap: 16px; }
+#controls-panel > div > div { padding: 0; margin: 0; flex-shrink: 0; }
+#controls-panel > div > div:first-child { display: block; background: none; border: 0; white-space: normal; overflow: visible; }
+#controls-panel > div > div:first-child > div { display: flex; flex-wrap: wrap; gap: 6px; }
+#controls-panel [id^="preset-"] {
+  flex: 1 1 auto;
+  background: var(--draw-soft);
+  color: #454f68;
+  border-radius: 10px;
+  border: 0;
+  padding: 9px 6px;
+  font-size: 12px;
+  font-weight: 650;
+}
+#controls-panel [id^="preset-"]:hover { color: var(--draw-action); background: var(--draw-lilac); }
+#controls-panel :is(#btn-clear-participants,#btn-clear-results) { color: var(--draw-muted); border: 0; font-size: 12px; padding: 4px; }
+#controls-panel :is(#btn-clear-participants,#btn-clear-results):hover { color: #b22942; }
+#controls-panel :is(#input-participants,#input-results) { width: 100%; resize: vertical; }
+#controls-panel #input-participants { height: 154px; }
+#controls-panel #input-results { height: 87px; }
+#mismatch-alert > div { background: #fff8e7; border: none; padding: 10px; line-height: 1.5; }
+#mismatch-alert button { grid-column: 1 / -1; font-size: 12px; }
+#mismatch-alert button[hidden] { display: none; }
+#participants-limit-hint { color: #ad2939; font-size: 13px; }
+#ladder-section #controls-panel #controls-footer { margin-top: auto; background: white; border: none; padding: 0; }
+body #ladder-section #controls-panel #controls-footer .fullscreen-only-control:has(#slider-speed) { display: block; }
+#controls-footer span { color: inherit; }
+#controls-footer #label-speed, #label-complexity { font-size: 13px; font-weight: 600; }
+#controls-footer > .grid { margin-top: 13px; }
+#ladder-section #ladder-panel { position: relative; z-index: auto; gap: 16px; }
+#ladder-section #ladder-shell {
+  min-height: 320px;
+  height: auto;
+  overflow: auto hidden;
+  direction: ltr;
+  flex: 1 1 auto;
+  background: radial-gradient(#e4e5f1 .85px, transparent .95px) 0 0 / 18px 18px, white;
+  scrollbar-width: thin;
+}
+.rp-ladder-track {
+  --lane: max(61px, var(--label-width, 0px) + 34px);
+  min-width: calc(32px + var(--columns) * var(--lane));
+  min-height: 100%;
+  position: relative;
+  flex-grow: 1;
+}
+.rp-ladder-track[hidden] { display: none; }
+#ladder-section :is(#nodes-top, #nodes-bottom) {
+  display: grid;
+  grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+  justify-items: center;
+  height: 66px;
+  background: white;
+  border: none;
+}
+#ladder-section .rp-ladder-track > div:has(#ladder-svg) { top: 56px; bottom: 56px; z-index: 21; pointer-events: none; }
+#ladder-section :is(#nodes-top, #nodes-bottom) > * {
+  display: block;
+  min-width: min(50px, calc(100% - 6px));
+  max-width: calc(100% - 6px);
+  width: auto;
+  padding: 0 12px;
+  height: 40px;
+  line-height: 38px;
+  font-size: 14px;
+  font-weight: 680;
+  text-align: center;
+  border-radius: 12px;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+  box-shadow: none;
+}
+#nodes-top > .ladder-node { background: var(--draw-lilac); border-color: transparent; color: #4338ca; }
+#nodes-top > .ladder-node:is(.active,:hover,:focus-visible) { color: white; background: var(--draw-action); }
+#nodes-bottom > .result-node { border: 1px solid transparent; }
+#lines-bg line { stroke: #c4c8e0; stroke-width: 3px; stroke-linecap: round; }
+#lines-rungs line { stroke: #9da4c6; stroke-width: 3px; stroke-linecap: round; }
+#lines-active path { filter: drop-shadow(0 1px 3px #5146ed22); }
+#ladder-section #results-panel { margin: 0; }
+#ladder-section #results-card { padding: 14px 18px 18px; }
+#results-card > div:first-child { border: 0; background: transparent; padding: 0 0 10px; }
+body #ladder-section #results-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(102px, 1fr));
+  gap: 8px;
+  max-height: 156px;
+  overflow: auto;
+  padding: 0;
+}
+#results-list [id^="table-row-"] {
+  min-width: 0;
+  text-align: center;
+  padding: 9px;
+  border-color: var(--draw-line);
+  border-radius: 12px;
+  background: #fafbfe;
+  overflow-wrap: anywhere;
+}
+#results-list p { font-size: 14px; font-weight: 580; }
+#results-list [id^="table-result-"] { margin-top: 3px; color: #78839c; }
+
+/* Number draw */
+#lotto-controls-panel { display: flex; flex-direction: column; padding: 18px; gap: 14px; }
+#lotto-controls-panel > div { margin: 0; border: 0; border-radius: 0; height: auto; min-height: 0; box-shadow: none; overflow: visible; flex: 1; }
+#lotto-controls-panel > div > div:first-child { background: var(--draw-soft); padding: 4px; border: none; border-radius: 12px; }
+#lotto-controls-panel [id^="tab-btn-"] { font-size: 14px; border-radius: 9px; line-height: 1.3; font-weight: 650; color: var(--draw-muted); border: none; }
+#lotto-controls-panel [id^="tab-btn-"][aria-pressed="true"] { background: white; color: var(--draw-action); box-shadow: 0 2px 5px #27346612; }
+#lotto-controls-panel > div > div:last-child { padding: 16px 0 0; border-color: var(--draw-line); background: white; }
+#lotto-controls-panel #custom-list-hint { display: none; }
+#lotto-controls-panel #btn-draw { order: 2; }
+#tab-basic, #tab-custom { padding: 20px 0; flex: 1; }
+#tab-custom #custom-list { height: 130px; min-height: 96px; }
+#lotto-controls-panel :is(label,[id^="label-"]:not(#label-speed-val)) { font-size: 14px; font-weight: 620; }
+#lotto-controls-panel #label-btn-draw { font-size: 16px; }
+#lotto-controls-panel input[type="number"] { font-weight: 680; font-variant-numeric: tabular-nums; }
+#toggle-sound:checked + div { background: var(--draw-action); }
+#toggle-sound:focus-visible + div { outline: 2px solid var(--draw-action); outline-offset: 3px; }
+#lotto-stage-panel {
+  background: radial-gradient(circle at 50% 40%, #f4f2ff 0%, #fafbff 58%, white 83%);
+  margin: 0;
+  padding: 26px 14px 16px;
+  min-height: 0;
+  height: auto;
+  gap: 8px;
+  justify-content: center;
+}
+#lotto-stage-panel #machine-shell { width: min(95%, 405px); margin-inline: auto; }
+#machine-shell #machine-wrap {
+  background: radial-gradient(ellipse at 50% 22%, white 12%, #edf0ff 76%, #dbdefb 100%);
+  border: 6px solid white;
+  box-shadow: 0 0 0 2px #d8dcf3, 0 12px 24px -11px #33369e30, inset 0 -6px 18px #8074f028;
+}
+#machine-shell .glass-highlight { border: 0; box-shadow: inset 0 0 0 1px #dde0f8, inset 2px 5px 12px #5962b512; }
+#machine-shell .tube::after { width: 70px; height: 12px; border: 3px solid white; background: var(--draw-action); box-shadow: 0 2px 4px #26188f40; }
+#lotto-stage-panel > div:has(#btn-reset) { display: flex; align-items: center; margin-top: 8px; justify-content: center; gap: 14px; }
+#rp-remaining { font-size: 14px; font-weight: 680; font-variant-numeric: tabular-nums; color: var(--draw-ink); }
+#lotto-stage-panel #btn-reset {
+  display: inline-flex;
+  height: auto;
+  width: auto;
+  padding: 7px 12px;
+  gap: 6px;
+  border-radius: 10px;
+  border: 1px solid #dce0ef;
+  color: #505a76;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+}
+#btn-reset iconify-icon { font-size: 17px; }
+#lotto-stage-panel #status-banner { display: block; margin: 0; text-align: center; min-height: 0; font-weight: 600; font-size: 14px; color: #087462; animation: none; }
+#lotto-stage-panel #status-banner.rp-draw-error { color: #b32f47; }
+#lotto-results-panel { display: flex; flex-direction: column; gap: 16px; height: auto; }
+#lotto-results-panel > div { margin: 0; }
+#lotto-results-panel > div:first-child { align-items: stretch; padding: 16px; gap: 14px; }
+#lotto-results-panel > div:last-child { min-height: 192px; height: auto; flex: 1 1 0; }
+#lotto-results-panel > div:last-child > div:first-child { background: white; padding: 15px 16px 12px; border-color: var(--draw-line); gap: 6px; flex-wrap: wrap; }
+#lotto-results-panel #btn-copy { margin-inline-start: auto; }
+#lotto-results-panel .rp-draw-actions { justify-content: center; margin: 0; }
+.rp-lotto-grid #lotto-results-panel .rp-draw-actions button { color: var(--draw-muted); background: transparent; }
+.rp-lotto-grid #lotto-results-panel .rp-draw-actions button[aria-pressed="true"] { color: var(--draw-action); background: var(--draw-lilac); }
+#lotto-results-panel #result-slots {
+  display: grid;
+  grid-template-columns: repeat(min(3, var(--slots)), minmax(0, 1fr));
+  justify-items: center;
+  align-items: center;
+  max-width: 100%;
+  max-height: 190px;
+  overflow: auto;
+  padding: 4px;
+  gap: 10px;
+}
+#lotto-results-panel .result-ball {
+  width: min(100%, 60px);
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-size: 18px;
+  font-variant-numeric: tabular-nums;
+  font-weight: 730;
+  box-shadow: none;
+}
+#lotto-results-panel .result-ball.empty { border: 1.5px dashed #c5c9df; background: #f6f7fc; color: #949bb5; }
+#lotto-results-panel #result-slots.rp-list-slots { grid-template-columns: 1fr; }
+#lotto-results-panel .rp-list-slots .result-ball {
+  width: 100%;
+  padding: 8px;
+  font-size: 15px;
+  aspect-ratio: auto;
+  border-radius: 10px;
+  overflow-wrap: anywhere;
+}
+#lotto-results-panel #history-list { min-height: 0; overflow-y: auto; }
+#lotto-results-panel #history-list [data-history-index] { padding: 4px 8px; font-size: 18px; color: var(--draw-muted); flex-shrink: 0; border-radius: 9px; }
+#lotto-results-panel #history-list [data-history-index]:hover { background: #ffedeb; color: #a7323a; }
+#lotto-results-panel #history-list .text-slate-400 { color: var(--draw-muted); }
+#lotto-results-panel #history-list .text-slate-400 p { font-size: 14px; }
+#history-list .rp-history-value { overflow-wrap: anywhere; }
+#history-list > div > div > span { flex-shrink: 0; }
+#history-list > div:only-child { min-height: 0; }
+
+@media (max-width: 1023px) {
+  #ladder-section > .grid, .rp-lotto-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  #ladder-section #controls-panel, .rp-lotto-grid #lotto-controls-panel { order: 0; }
+  #ladder-section #ladder-panel, .rp-lotto-grid #lotto-stage-panel { order: 1; }
+  #ladder-section #controls-panel > div { height: auto; display: grid; grid-template-columns: 1fr 1fr; padding: 14px; gap: 10px; }
+  #controls-panel > div > div { grid-column: 1 / -1; min-width: 0; }
+  #controls-panel > div > div:nth-child(2), #controls-panel > div > div:nth-child(3) { grid-column: auto; }
+  #controls-panel > div > div > .justify-between { flex-wrap: wrap; }
+  #controls-panel > div > div > .justify-between > div { min-width: 0; flex-wrap: wrap; }
+  #ladder-section #controls-panel :is(#input-participants, #input-results) { height: 78px; resize: vertical; font-size: 16px; padding: 8px; flex-grow: 1; }
+  body #ladder-section #controls-panel #controls-footer .fullscreen-only-control:has(#slider-speed) { display: flex; gap: 10px; align-items: center; }
+  #controls-footer input[type="range"] { flex: 1; min-width: 90px; }
+  #ladder-section #controls-footer > .grid { margin-top: 6px; }
+  #ladder-section #ladder-shell { min-height: 270px; height: 32svh !important; max-height: 360px; }
+  #ladder-section #results-card { padding: 12px; }
+  body #ladder-section #results-list { grid-template-columns: repeat(auto-fit, minmax(85px, 1fr)); }
+  .rp-ladder-track {
+    --lane: max(50px, var(--label-width, 0px) + 16px);
+    min-width: calc(16px + var(--columns) * var(--lane));
+  }
+  #ladder-section :is(#nodes-top,#nodes-bottom) { padding-inline: 8px; height: 54px; }
+  #ladder-section .rp-ladder-track > div:has(#ladder-svg) { top: 48px; bottom: 48px; left: 8px; right: 8px; }
+  #ladder-section :is(#nodes-top, #nodes-bottom) > * { padding: 0 5px; font-size: 13px; min-width: min(42px, calc(100% - 3px)); max-width: calc(100% - 3px); }
+  #lotto-controls-panel { padding: 12px; gap: 0; }
+  #lotto-controls-panel > div > div:last-child { display: grid; grid-template-columns: 1fr 1.15fr; align-items: center; gap: 8px 16px; padding-top: 10px; }
+  #lotto-controls-panel > div > div:last-child > * { margin: 0; }
+  #lotto-controls-panel > div > div:last-child > div { padding: 0; }
+  #lotto-controls-panel > div > div:last-child > label { gap: 6px; }
+  #lotto-controls-panel #btn-quick-draw { grid-column: 1 / -1; min-height: 38px; padding: 8px; }
+  #lotto-controls-panel #btn-draw { display: none; }
+  #tab-basic.active { flex-direction: row; gap: 10px; padding: 12px 0; align-items: end; }
+  #tab-basic.active > div { flex: 1; margin: 0; min-width: 0; }
+  #tab-custom { padding: 12px 0; }
+  #tab-custom #custom-list { height: 78px; min-height: 72px; }
+  #lotto-controls-panel :is(input[type="number"],textarea) { font-size: 16px; padding: 8px 10px; }
+  #lotto-stage-panel { padding: 18px 10px 10px; gap: 2px; }
+  #lotto-stage-panel #machine-shell { width: min(65vw, 28svh, 286px); }
+  #lotto-stage-panel #btn-reset { display: none; }
+  .rp-lotto-grid #lotto-results-panel { order: 2; gap: 12px; }
+  #lotto-results-panel #lotto-mobile-actions { display: flex; order: -1; }
+  #lotto-mobile-actions #btn-reset-mobile { flex: 1; }
+  #lotto-mobile-actions #btn-draw-mobile { flex: 2; }
+  #lotto-results-panel > div:first-child { gap: 8px; padding: 12px; }
+  #lotto-results-panel #result-slots { grid-template-columns: repeat(min(6, var(--slots)), minmax(0, 1fr)); gap: 6px; }
+  #lotto-results-panel .result-ball { font-size: 15px; width: min(100%, 46px); }
+  #lotto-results-panel > div:first-child, #ladder-section #results-card { scroll-margin-block: 12px; }
+  #ladder-section #results-card :is(.rp-draw-actions, button) { min-height: 34px; }
+  #ladder-section #results-card .rp-draw-actions button { padding-inline: 8px; }
+  #ladder-section #controls-panel :is(h2, #label-speed, #label-complexity) { overflow-wrap: anywhere; }
+  #ladder-section #controls-panel :is(#label-speed, #label-complexity) { max-width: 62%; }
+  #ladder-section #controls-footer button { overflow-wrap: anywhere; }
+  #lotto-results-panel #result-slots:not(.rp-list-slots) { min-height: 45px; }
+  #lotto-results-panel > div:last-child { flex: auto; }
+  #lotto-results-panel #history-list { max-height: 255px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(#ladder-section,.rp-lotto-grid) * { animation: none !important; transition-duration: 0s !important; }
+}

@@ -1,414 +1,134 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-third-party="ads">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <title>게임 | Randomly Pick</title>
-  <meta name="description" content="Randomly Pick 게임 허브에서 Snake, Sudoku Mini, Number Merge, Brick Breaker, Memory Match, Minesweeper Lite, Reaction Tap, Color Lines, Bubble Pop, Sequence Flash, Sliding Puzzle, Connect Four, Solitaire Mini, Word Swipe를 바로 시작해보세요." />
+<meta name="description" content="스네이크, 미니 스도쿠, 숫자 합치기까지 14가지 게임을 브라우저에서 바로 즐기세요. 아케이드, 퍼즐, 기억력, 전략 중에서 고를 수 있어요." />
+<link rel="canonical" href="https://randomly-pick.com/games/" />
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/games/" />
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/games/" />
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/games/" />
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/games/" />
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/games/" />
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/games/" />
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/games/" />
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/games/" />
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/games/" />
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/games/" />
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/games/" />
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/games/" />
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/games/" />
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/games/" />
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/games/" />
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/games/" />
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/games/" />
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/games/" />
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/games/" />
+<meta property="og:title" content="게임 | Randomly Pick" />
+<meta property="og:url" content="https://randomly-pick.com/games/" />
+<meta property="og:description" content="스네이크, 미니 스도쿠, 숫자 합치기까지 14가지 게임을 브라우저에서 바로 즐기세요. 아케이드, 퍼즐, 기억력, 전략 중에서 고를 수 있어요." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Randomly Pick" />
+<meta property="og:locale" content="ko_KR" />
+<meta property="og:image" content="https://randomly-pick.com/og-image.svg" />
   <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://randomly-pick.com/games/" />
-  <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/games/" />
-  <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/games/" />
-  <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/games/" />
-  <link rel="icon" href="/favicon-r.svg" type="image/svg+xml" />
-  <style>
-    :root {
-      color-scheme: light;
-      --line: rgba(148, 163, 184, 0.22);
-      --panel: rgba(255,255,255,0.94);
-      --text: #0f172a;
-      --muted: #475569;
-      --accent: #0f172a;
-      --accent-soft: #eef2ff;
-    }
-    * { box-sizing: border-box; }
-    html { background: #eef2f7; }
-    body {
-      margin: 0;
-      min-height: 100vh;
-      color: var(--text);
-      font-family: "Noto Sans KR", "Malgun Gothic", "Segoe UI", sans-serif;
-      background:
-        radial-gradient(circle at 14% 10%, rgba(59,130,246,.07), transparent 24%),
-        radial-gradient(circle at 84% 4%, rgba(16,185,129,.08), transparent 20%),
-        linear-gradient(180deg, #f8fafc 0%, #eef2f7 100%);
-      -webkit-font-smoothing: antialiased;
-      text-rendering: optimizeLegibility;
-    }
-    a { color: inherit; }
-    .wrap {
-      max-width: 1200px;
-      margin: 0 auto;
-      padding:
-        calc(14px + env(safe-area-inset-top, 0px))
-        calc(16px + env(safe-area-inset-right, 0px))
-        calc(40px + env(safe-area-inset-bottom, 0px))
-        calc(16px + env(safe-area-inset-left, 0px));
-    }
-    .topbar {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      flex-wrap: wrap;
-      margin-bottom: 14px;
-    }
-    .brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      font-weight: 700;
-      letter-spacing: -.03em;
-    }
-    .brand-mark {
-      width: 34px;
-      height: 34px;
-      display: grid;
-      place-items: center;
-      border-radius: 11px;
-      background: linear-gradient(135deg, #0f172a, #334155);
-      color: #fff;
-      box-shadow: 0 12px 24px rgba(15,23,42,.12);
-    }
-    .brand-sub { margin-top: 2px; color: #64748b; font-size: .84rem; font-weight: 600; }
-    .nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .nav a {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 36px;
-      padding: 0 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line);
-      background: rgba(255,255,255,.8);
-      color: #334155;
-      text-decoration: none;
-      font-size: .92rem;
-    }
-    .nav a.active {
-      background: var(--accent);
-      color: #fff;
-      border-color: var(--accent);
-    }
-    .shell {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2.25fr) minmax(0, 1fr);
-      gap: 16px;
-      align-items: stretch;
-    }
-    .banner-rail {
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      background:
-        linear-gradient(180deg, rgba(255,255,255,.82), rgba(255,255,255,.95)),
-        radial-gradient(circle at top, rgba(148,163,184,.12), transparent 40%);
-      box-shadow: 0 18px 40px rgba(15,23,42,.04);
-      min-height: 100%;
-      overflow: hidden;
-      position: relative;
-    }
-    .banner-rail::before,
-    .banner-rail::after {
-      content: "";
-      position: absolute;
-      inset: 18px;
-      border-radius: 20px;
-      border: 1px dashed rgba(148,163,184,.16);
-      pointer-events: none;
-    }
-    .banner-rail::after {
-      inset: 28px;
-      border-style: solid;
-      border-color: rgba(148,163,184,.08);
-      background: linear-gradient(180deg, rgba(248,250,252,.6), rgba(241,245,249,.2));
-      opacity: .7;
-    }
-    .banner-left { grid-column: 1; }
-    .banner-right { grid-column: 3; }
-    .launcher {
-      grid-column: 2;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 26px;
-      background: var(--panel);
-      box-shadow: 0 24px 56px rgba(15,23,42,.06);
-      backdrop-filter: blur(10px);
-    }
-    .launcher-head {
-      display: flex;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 14px;
-      flex-wrap: wrap;
-    }
-    h1 {
-      margin: 0;
-      font-size: clamp(1.8rem, 4vw, 2.6rem);
-      line-height: 1;
-      letter-spacing: -.06em;
-    }
-    .sub {
-      margin: 6px 0 0;
-      color: var(--muted);
-      font-size: .96rem;
-      line-height: 1.55;
-    }
-    .count {
-      display: inline-flex;
-      align-items: center;
-      min-height: 30px;
-      padding: 0 11px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #3730a3;
-      font-size: .8rem;
-      font-weight: 800;
-    }
-    .quick-launch {
-      margin-bottom: 14px;
-      padding: 14px;
-      border-radius: 22px;
-      background: rgba(248,250,252,.92);
-      border: 1px solid rgba(148,163,184,.18);
-    }
-    .quick-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 10px;
-      color: #334155;
-      font-size: .88rem;
-      font-weight: 700;
-    }
-    .quick-head span {
-      color: #64748b;
-      font-weight: 600;
-    }
-    .quick-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
-      gap: 10px;
-    }
-    .quick-item {
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      min-height: 108px;
-      padding: 14px;
-      border-radius: 18px;
-      border: 1px solid rgba(148,163,184,.2);
-      background: linear-gradient(180deg, rgba(255,255,255,.98), rgba(255,255,255,.94));
-      text-decoration: none;
-      box-shadow: 0 12px 24px rgba(15,23,42,.04);
-    }
-    .quick-item strong {
-      font-size: 1rem;
-      letter-spacing: -.04em;
-    }
-    .quick-item span {
-      margin-top: 8px;
-      color: var(--muted);
-      font-size: .86rem;
-      line-height: 1.45;
-    }
-    .quick-item em {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 34px;
-      margin-top: 12px;
-      width: fit-content;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-style: normal;
-      font-weight: 700;
-    }
-    .grid {
-      display: grid;
-      gap: 10px;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-    }
-    .card {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-      min-height: 164px;
-      padding: 16px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
-      background: linear-gradient(180deg, rgba(255,255,255,.99), rgba(255,255,255,.95));
-      text-decoration: none;
-      box-shadow: 0 12px 28px rgba(15,23,42,.04);
-    }
-    .tag {
-      display: inline-flex;
-      align-items: center;
-      min-height: 24px;
-      padding: 0 9px;
-      border-radius: 999px;
-      background: var(--accent-soft);
-      color: #4338ca;
-      font-size: .72rem;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: .04em;
-    }
-    .card h2 {
-      margin: 10px 0 4px;
-      font-size: 1.04rem;
-      letter-spacing: -.03em;
-    }
-    .card p {
-      margin: 0;
-      color: var(--muted);
-      font-size: .9rem;
-      line-height: 1.5;
-      flex: 1 1 auto;
-    }
-    .go {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 38px;
-      margin-top: 12px;
-      padding: 0 12px;
-      border-radius: 999px;
-      background: var(--accent);
-      color: #fff;
-      font-weight: 700;
-      align-self: flex-start;
-    }
-    .trust {
-      margin-top: 18px;
-      padding-top: 14px;
-      border-top: 1px solid rgba(148,163,184,.25);
-      color: #64748b;
-      font-size: .92rem;
-    }
-    .links {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-top: 10px;
-    }
-    .links a { text-decoration: none; font-weight: 700; }
-    @media (max-width: 980px) {
-      .shell {
-        display: flex;
-        flex-direction: column;
-      }
-      .launcher { grid-column: auto; }
-      .banner-rail { grid-column: auto; }
-      .banner-left { order: 2; }
-      .launcher { order: 1; }
-      .banner-right { order: 3; }
-      .banner-rail {
-        min-height: 88px;
-        border-radius: 22px;
-      }
-      .quick-grid {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
-    }
-    @media (max-width: 640px) {
-      .wrap {
-        padding:
-          calc(10px + env(safe-area-inset-top, 0px))
-          calc(12px + env(safe-area-inset-right, 0px))
-          calc(34px + env(safe-area-inset-bottom, 0px))
-          calc(12px + env(safe-area-inset-left, 0px));
-      }
-      .launcher { padding: 14px; border-radius: 22px; }
-      .launcher-head { margin-bottom: 10px; }
-      .card { min-height: 0; }
-      .quick-launch { padding: 12px; border-radius: 18px; }
-      .quick-grid { grid-template-columns: 1fr; }
-      .banner-rail {
-        min-height: 72px;
-        border-radius: 18px;
-      }
-    }
-  </style>
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="/assets/css/pick-font.css"/>
+  <link rel="stylesheet" href="/assets/css/pick-games.css"/>
+<script defer src="/assets/js/pick-games.js"></script>
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script defer src="/assets/js/third-party-loader.js"></script>
+<link href="/assets/css/pick-ads.css" rel="stylesheet">
 </head>
-<body>
-  <main class="wrap">
-    <div class="topbar">
-      <div class="brand">
-        <div class="brand-mark">R.</div>
-        <div>
-          <div>Randomly Pick</div>
-          <div class="brand-sub">Games</div>
-        </div>
-      </div>
-      <nav class="nav" aria-label="메인 메뉴">
-        <a href="/">홈</a>
-        <a href="/games/" class="active" aria-current="page">Games</a>
-      </nav>
-    </div>
-
-    <section class="shell" aria-label="게임 실행 화면">
-      <aside class="banner-rail banner-left" aria-hidden="true"></aside>
-
-      <section class="launcher">
-        <div class="launcher-head">
-          <div>
-            <h1>바로 시작할 게임</h1>
-            <p class="sub">누르면 곧바로 플레이됩니다.</p>
-          </div>
-          <span class="count">14 games</span>
-        </div>
-
-        <div class="quick-launch" aria-label="빠른 실행">
-          <div class="quick-head">
-            <strong>빠른 실행</strong>
-            <span>원탭 시작</span>
-          </div>
-          <div class="quick-grid">
-            <a class="quick-item" href="/games/snake/"><strong>Snake</strong><span>빠르게 시작하는 반응형 아케이드</span><em>시작</em></a>
-            <a class="quick-item" href="/games/sudoku-mini/"><strong>Sudoku Mini</strong><span>차분하게 푸는 9x9 숫자 퍼즐</span><em>시작</em></a>
-            <a class="quick-item" href="/games/number-merge/"><strong>Number Merge</strong><span>짧게 즐기는 2048 스타일 퍼즐</span><em>시작</em></a>
-            <a class="quick-item" href="/games/connect-four/"><strong>Connect Four</strong><span>바로 붙는 4목 보드 게임</span><em>시작</em></a>
-          </div>
-        </div>
-
-        <div class="grid">
-          <a class="card" href="/games/snake/"><span class="tag">Arcade</span><h2>Snake</h2><p>빠른 반응과 즉시 다시하기가 살아 있는 아케이드 게임입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/sudoku-mini/"><span class="tag">Logic</span><h2>Sudoku Mini</h2><p>차분하게 풀 수 있는 9x9 숫자 퍼즐입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/number-merge/"><span class="tag">Puzzle</span><h2>Number Merge</h2><p>짧은 세션으로 즐기기 좋은 2048 계열 퍼즐입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/brick-breaker/"><span class="tag">Arcade</span><h2>Brick Breaker</h2><p>빠른 템포로 벽돌을 깨는 반응형 게임입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/memory-match/"><span class="tag">Memory</span><h2>Memory Match</h2><p>카드 짝을 맞추는 짧은 기억 게임입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/minesweeper/"><span class="tag">Logic</span><h2>Minesweeper Lite</h2><p>숫자를 읽고 안전한 칸을 찾는 보드 퍼즐입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/reaction-tap/"><span class="tag">Reflex</span><h2>Reaction Tap</h2><p>신호가 바뀌는 순간을 노리는 반응 테스트입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/color-lines/"><span class="tag">Puzzle</span><h2>Color Lines</h2><p>같은 색을 이어 줄을 만드는 보드 퍼즐입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/bubble-pop/"><span class="tag">Puzzle</span><h2>Bubble Pop</h2><p>묶인 버블을 터뜨리며 빈칸을 만드는 퍼즐입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/sequence-flash/"><span class="tag">Memory</span><h2>Sequence Flash</h2><p>순서를 기억하고 다시 누르는 집중 게임입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/sliding-puzzle/"><span class="tag">Puzzle</span><h2>Sliding Puzzle</h2><p>15퍼즐 스타일의 이동 퍼즐입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/connect-four/"><span class="tag">Strategy</span><h2>Connect Four</h2><p>4개를 먼저 잇는 빠른 대결 보드 게임입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/solitaire-mini/"><span class="tag">Card</span><h2>Solitaire Mini</h2><p>짧고 깔끔하게 즐길 수 있는 카드 정리 게임입니다.</p><span class="go">시작</span></a>
-          <a class="card" href="/games/word-swipe/"><span class="tag">Puzzle</span><h2>Word Swipe</h2><p>글자를 이어 단어를 찾는 빠른 퍼즐입니다.</p><span class="go">시작</span></a>
-        </div>
-
-        <section class="trust" aria-label="사이트 링크">
-          <div class="links">
-            <a id="footer-about" href="/about/">About</a>
-            <a href="/guides/">가이드</a>
-            <a id="footer-privacy" href="/privacy/">개인정보처리방침</a>
-            <a id="footer-terms" href="/terms/">이용약관</a>
-            <a id="footer-contact" href="/contact/">문의</a>
-          </div>
-        </section>
-      </section>
-
-      <aside class="banner-rail banner-right" aria-hidden="true"></aside>
-    </section>
-  </main>
+<body class="pg-page"><header class="pg-head"><nav aria-label="게임">
+<a class="pg-brand" href="/"><img alt="" width="32" height="32" src="/assets/rp-mark.svg">Randomly Pick</a>
+<a href="/">홈</a><a href="/party/">뽑기 게임</a><a aria-current="page" href="/games/">게임</a>
+<details class="pg-language"><summary class="pg-lang" aria-label="언어 · 한국어"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>한국어</summary><div>
+<a lang="ko" hreflang="ko" href="/games/" aria-current="true">한국어</a>
+<a lang="en" hreflang="en" href="/en/games/">English</a>
+<a lang="ja" hreflang="ja" href="/ja/games/">日本語</a>
+<a lang="zh-cn" hreflang="zh-cn" href="/zh-cn/games/">简体中文</a>
+<a lang="zh-tw" hreflang="zh-tw" href="/zh-tw/games/">繁體中文</a>
+<a lang="es" hreflang="es" href="/es/games/">Español</a>
+<a lang="fr" hreflang="fr" href="/fr/games/">Français</a>
+<a lang="de" hreflang="de" href="/de/games/">Deutsch</a>
+<a lang="pt-br" hreflang="pt-br" href="/pt-br/games/">Português</a>
+<a lang="hi" hreflang="hi" href="/hi/games/">हिन्दी</a>
+<a lang="ar" hreflang="ar" href="/ar/games/">العربية</a>
+<a lang="ru" hreflang="ru" href="/ru/games/">Русский</a>
+<a lang="id" hreflang="id" href="/id/games/">Bahasa Indonesia</a>
+<a lang="tr" hreflang="tr" href="/tr/games/">Türkçe</a>
+<a lang="it" hreflang="it" href="/it/games/">Italiano</a>
+<a lang="vi" hreflang="vi" href="/vi/games/">Tiếng Việt</a>
+<a lang="th" hreflang="th" href="/th/games/">ไทย</a>
+<a lang="nl" hreflang="nl" href="/nl/games/">Nederlands</a>
+</div></details></nav></header>
+ <main class="pg-home">
+  <div class="pg-title"><h1>미니 게임</h1>
+   <button hidden type="button" id="pg-random"><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c4 0 8 12 12 12h3m-3-3 3 3-3 3M3 18h3c1.5 0 2.5-1 4-3M14 9c1.5-2 2.5-3 4-3h3m-3-3 3 3-3 3"/></svg>랜덤 게임</button>
+  </div>
+  <div class="pg-tabs" hidden>
+   <div role="group" aria-label="게임 종류"><button data-group="all" aria-pressed="true" type="button">전체</button><button data-group="arcade" aria-pressed="false" type="button">아케이드</button><button data-group="puzzle" aria-pressed="false" type="button">퍼즐</button><button data-group="memory" aria-pressed="false" type="button">기억력</button><button data-group="strategy" aria-pressed="false" type="button">전략</button></div>
+   <span id="pg-count" aria-live="polite"></span>
+  </div>
+  <section class="pg-library" data-adsense-content="library" data-ad-after><a class="pg-game" href="/games/snake/" data-game="snake" data-group="arcade">
+   <span class="pg-art" style="background:#d7f7df"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><path d="M37 98H89V49H135V80H158" fill="none" stroke="#169a61" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><path d="M37 93H89V44H135V75H158" fill="none" stroke="#37c981" stroke-width="24" stroke-linejoin="round" stroke-linecap="round"/><rect x="141" y="58" width="35" height="34" rx="13" fill="#169a61"/><rect x="141" y="55" width="35" height="34" rx="13" fill="#37c981"/><circle cx="162" cy="65" r="6" fill="#fff"/><circle cx="164" cy="65" r="3" fill="#192644"/><circle cx="162" cy="79" r="6" fill="#fff"/><circle cx="164" cy="79" r="3" fill="#192644"/><circle cx="202" cy="74" r="13" fill="#ff605e"/><path d="M202 59l4 -7" fill="none" stroke="#0b8c61" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/><circle cx="198" cy="70" r="3" fill="#fff"/></svg></span>
+   <div class="pg-caption"><h2>스네이크</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>사과를 먹고 길어지는 꼬리를 피하세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/sudoku-mini/" data-game="sudoku-mini" data-group="puzzle">
+   <span class="pg-art" style="background:#eae6ff"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(-6 120 72)"><rect x="61" y="12" width="118" height="118" rx="13" fill="#fff"/><rect x="67" y="18" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="79.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">1</text><rect x="94" y="18" width="25" height="25" rx="4" fill="#e7e2ff"/><rect x="121" y="18" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="133.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">3</text><rect x="148" y="18" width="25" height="25" rx="4" fill="#e7e2ff"/><rect x="67" y="45" width="25" height="25" rx="4" fill="#e7e2ff"/><rect x="94" y="45" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="106.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">4</text><rect x="121" y="45" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="133.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">1</text><rect x="148" y="45" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="160.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">2</text><rect x="67" y="72" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="79.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">2</text><rect x="94" y="72" width="25" height="25" rx="4" fill="#e7e2ff"/><rect x="121" y="72" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="133.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">4</text><rect x="148" y="72" width="25" height="25" rx="4" fill="#e7e2ff"/><rect x="67" y="99" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="79.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">4</text><rect x="94" y="99" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="106.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">3</text><rect x="121" y="99" width="25" height="25" rx="4" fill="#5b4ce9"/><text x="133.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">2</text><rect x="148" y="99" width="25" height="25" rx="4" fill="#e7e2ff"/></g></svg></span>
+   <div class="pg-caption"><h2>미니 스도쿠</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>4×4 미니 스도쿠를 풀어 보세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/number-merge/" data-game="number-merge" data-group="puzzle">
+   <span class="pg-art" style="background:#ffebc3"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(-9 120 72)"><rect x="49" y="50" width="47" height="47" rx="10" fill="#df9f5d"/><rect x="49" y="45" width="47" height="47" rx="10" fill="#fff"/><text x="72" y="77" font-size="24" font-weight="850" text-anchor="middle" fill="#192644">8</text><rect x="98" y="59" width="47" height="47" rx="10" fill="#df9f5d"/><rect x="98" y="54" width="47" height="47" rx="10" fill="#ffc735"/><text x="121" y="86" font-size="24" font-weight="850" text-anchor="middle" fill="#192644">16</text><rect x="147" y="38" width="47" height="47" rx="10" fill="#df9f5d"/><rect x="147" y="33" width="47" height="47" rx="10" fill="#ff605e"/><text x="170" y="65" font-size="24" font-weight="850" text-anchor="middle" fill="#fff">32</text></g></svg></span>
+   <div class="pg-caption"><h2>숫자 합치기</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>같은 수를 합쳐 더 큰 수를 만드세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/brick-breaker/" data-game="brick-breaker" data-group="arcade">
+   <span class="pg-art" style="background:#dceaff"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><rect x="29" y="18" width="34" height="15" rx="4" fill="#ff605e"/><rect x="66" y="18" width="34" height="15" rx="4" fill="#ff605e"/><rect x="103" y="18" width="34" height="15" rx="4" fill="#ff605e"/><rect x="140" y="18" width="34" height="15" rx="4" fill="#ff605e"/><rect x="177" y="18" width="34" height="15" rx="4" fill="#ff605e"/><rect x="29" y="37" width="34" height="15" rx="4" fill="#ffc735"/><rect x="66" y="37" width="34" height="15" rx="4" fill="#ffc735"/><rect x="103" y="37" width="34" height="15" rx="4" fill="#ffc735"/><rect x="177" y="37" width="34" height="15" rx="4" fill="#ffc735"/><rect x="29" y="56" width="34" height="15" rx="4" fill="#4593ff"/><rect x="177" y="56" width="34" height="15" rx="4" fill="#4593ff"/><rect x="80" y="115" width="80" height="11" rx="6" fill="#192644"/><path d="M133 105l21 -24" fill="none" stroke="#fff" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><circle cx="157" cy="78" r="9" fill="#5b4ce9"/></svg></span>
+   <div class="pg-caption"><h2>벽돌 깨기</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>공을 튕겨 벽돌을 모두 깨세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/memory-match/" data-game="memory-match" data-group="memory">
+   <span class="pg-art" style="background:#ffe1e6"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(-14 120 72)"><rect x="51" y="57" width="62" height="88" rx="10" fill="#36257b25"/><rect x="51" y="53" width="62" height="88" rx="10" fill="#5b4ce9"/><text x="81" y="107" font-size="32" font-weight="850" text-anchor="middle" fill="#fff">?</text></g><g transform="rotate(0 120 72)"><rect x="90" y="29" width="62" height="88" rx="10" fill="#36257b25"/><rect x="90" y="25" width="62" height="88" rx="10" fill="#fff"/><text x="103" y="43" font-size="14" font-weight="850" text-anchor="middle" fill="#ff605e">2</text><g transform="translate(121 70)"><path d="M0 14C-34 -9 -9 -22 0 -9C9 -22 34 -9 0 14Z" fill="#ff605e"/></g></g><g transform="rotate(13 120 72)"><rect x="130" y="22" width="62" height="88" rx="10" fill="#36257b25"/><rect x="130" y="18" width="62" height="88" rx="10" fill="#fff"/><text x="143" y="36" font-size="14" font-weight="850" text-anchor="middle" fill="#ff605e">2</text><g transform="translate(161 63)"><path d="M0 14C-34 -9 -9 -22 0 -9C9 -22 34 -9 0 14Z" fill="#ff605e"/></g></g></svg></span>
+   <div class="pg-caption"><h2>짝 맞추기</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>카드를 뒤집어 여덟 쌍을 찾으세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/minesweeper/" data-game="minesweeper" data-group="strategy">
+   <span class="pg-art" style="background:#dcf3f5"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(-6 120 72)"><rect x="61" y="12" width="118" height="118" rx="13" fill="#fff"/><rect x="67" y="18" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="94" y="18" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="121" y="18" width="25" height="25" rx="4" fill="#dcf3f5"/><text x="133.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">1</text><rect x="148" y="18" width="25" height="25" rx="4" fill="#dcf3f5"/><text x="160.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">1</text><rect x="67" y="45" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="94" y="45" width="25" height="25" rx="4" fill="#dcf3f5"/><text x="106.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">1</text><rect x="121" y="45" width="25" height="25" rx="4" fill="#dcf3f5"/><path d="M126 64V49" fill="none" stroke="#192644" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/><path d="M127 48l14 6-14 5Z" fill="#ff605e"/><rect x="148" y="45" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="67" y="72" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="94" y="72" width="25" height="25" rx="4" fill="#dcf3f5"/><text x="106.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">1</text><rect x="121" y="72" width="25" height="25" rx="4" fill="#dcf3f5"/><text x="133.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">2</text><rect x="148" y="72" width="25" height="25" rx="4" fill="#dcf3f5"/><text x="160.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">2</text><rect x="67" y="99" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="94" y="99" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="121" y="99" width="25" height="25" rx="4" fill="#42c3b3"/><rect x="148" y="99" width="25" height="25" rx="4" fill="#42c3b3"/></g></svg></span>
+   <div class="pg-caption"><h2>지뢰 찾기</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>숫자를 단서로 지뢰를 피하세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/reaction-tap/" data-game="reaction-tap" data-group="arcade">
+   <span class="pg-art" style="background:#ffdfd2"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><circle cx="120" cy="72" r="55" fill="#ffb59a"/><circle cx="120" cy="72" r="43" fill="#fff"/><circle cx="120" cy="72" r="34" fill="#ff605e"/><path d="M128 46L104 75H117L111 100L138 65H123Z" fill="#fff"/><path d="M146 87l7 38 9 -11 15 16 8 -8-16 -14 13 -6Z" fill="#192644"/></svg></span>
+   <div class="pg-caption"><h2>반응속도 테스트</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>신호가 바뀌는 순간을 잡으세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/color-lines/" data-game="color-lines" data-group="puzzle">
+   <span class="pg-art" style="background:#e3e7ff"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><circle cx="45" cy="29" r="13" fill="#1fbb86"/><circle cx="41" cy="25" r="3" fill="#ffffffc9"/><circle cx="75" cy="29" r="13" fill="#4593ff"/><circle cx="71" cy="25" r="3" fill="#ffffffc9"/><circle cx="105" cy="29" r="13" fill="#ff605e"/><circle cx="101" cy="25" r="3" fill="#ffffffc9"/><circle cx="135" cy="29" r="13" fill="#5b4ce9"/><circle cx="131" cy="25" r="3" fill="#ffffffc9"/><circle cx="165" cy="29" r="13" fill="#ffc735"/><circle cx="161" cy="25" r="3" fill="#ffffffc9"/><circle cx="195" cy="29" r="13" fill="#1fbb86"/><circle cx="191" cy="25" r="3" fill="#ffffffc9"/><circle cx="52" cy="57" r="13" fill="#ff605e"/><circle cx="48" cy="53" r="3" fill="#ffffffc9"/><circle cx="82" cy="57" r="13" fill="#ff605e"/><circle cx="78" cy="53" r="3" fill="#ffffffc9"/><circle cx="112" cy="57" r="13" fill="#ff605e"/><circle cx="108" cy="53" r="3" fill="#ffffffc9"/><circle cx="142" cy="57" r="13" fill="#ff605e"/><circle cx="138" cy="53" r="3" fill="#ffffffc9"/><circle cx="172" cy="57" r="13" fill="#ff605e"/><circle cx="168" cy="53" r="3" fill="#ffffffc9"/><circle cx="202" cy="57" r="13" fill="#ff605e"/><circle cx="198" cy="53" r="3" fill="#ffffffc9"/><circle cx="75" cy="85" r="13" fill="#1fbb86"/><circle cx="71" cy="81" r="3" fill="#ffffffc9"/><circle cx="105" cy="85" r="13" fill="#4593ff"/><circle cx="101" cy="81" r="3" fill="#ffffffc9"/><circle cx="135" cy="85" r="13" fill="#ff605e"/><circle cx="131" cy="81" r="3" fill="#ffffffc9"/><circle cx="165" cy="85" r="13" fill="#5b4ce9"/><circle cx="161" cy="81" r="3" fill="#ffffffc9"/><circle cx="195" cy="85" r="13" fill="#ffc735"/><circle cx="191" cy="81" r="3" fill="#ffffffc9"/><circle cx="112" cy="113" r="13" fill="#5b4ce9"/><circle cx="108" cy="109" r="3" fill="#ffffffc9"/><circle cx="142" cy="113" r="13" fill="#ffc735"/><circle cx="138" cy="109" r="3" fill="#ffffffc9"/><path d="M48 58H201" fill="none" stroke="#ffe9e5" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/></svg></span>
+   <div class="pg-caption"><h2>컬러 라인</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>같은 색 공 다섯 개를 이으세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/bubble-pop/" data-game="bubble-pop" data-group="puzzle">
+   <span class="pg-art" style="background:#fce4f5"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><circle cx="45" cy="29" r="13" fill="#1fbb86"/><circle cx="41" cy="25" r="3" fill="#ffffffc9"/><circle cx="75" cy="29" r="13" fill="#4593ff"/><circle cx="71" cy="25" r="3" fill="#ffffffc9"/><circle cx="105" cy="29" r="13" fill="#ff605e"/><circle cx="101" cy="25" r="3" fill="#ffffffc9"/><circle cx="135" cy="29" r="13" fill="#5b4ce9"/><circle cx="131" cy="25" r="3" fill="#ffffffc9"/><circle cx="165" cy="29" r="13" fill="#ffc735"/><circle cx="161" cy="25" r="3" fill="#ffffffc9"/><circle cx="195" cy="29" r="13" fill="#1fbb86"/><circle cx="191" cy="25" r="3" fill="#ffffffc9"/><circle cx="52" cy="57" r="13" fill="#ff605e"/><circle cx="48" cy="53" r="3" fill="#ffffffc9"/><circle cx="82" cy="57" r="13" fill="#5b4ce9"/><circle cx="78" cy="53" r="3" fill="#ffffffc9"/><circle cx="112" cy="57" r="13" fill="#ffc735"/><circle cx="108" cy="53" r="3" fill="#ffffffc9"/><circle cx="142" cy="57" r="13" fill="#1fbb86"/><circle cx="138" cy="53" r="3" fill="#ffffffc9"/><circle cx="172" cy="57" r="13" fill="#4593ff"/><circle cx="168" cy="53" r="3" fill="#ffffffc9"/><circle cx="202" cy="57" r="13" fill="#ff605e"/><circle cx="198" cy="53" r="3" fill="#ffffffc9"/><circle cx="75" cy="85" r="13" fill="#1fbb86"/><circle cx="71" cy="81" r="3" fill="#ffffffc9"/><circle cx="105" cy="85" r="13" fill="#4593ff"/><circle cx="101" cy="81" r="3" fill="#ffffffc9"/><circle cx="135" cy="85" r="13" fill="#ff605e"/><circle cx="131" cy="81" r="3" fill="#ffffffc9"/><circle cx="165" cy="85" r="13" fill="#5b4ce9"/><circle cx="161" cy="81" r="3" fill="#ffffffc9"/><circle cx="195" cy="85" r="13" fill="#ffc735"/><circle cx="191" cy="81" r="3" fill="#ffffffc9"/><circle cx="112" cy="113" r="13" fill="#5b4ce9"/><circle cx="108" cy="109" r="3" fill="#ffffffc9"/><circle cx="142" cy="113" r="13" fill="#ffc735"/><circle cx="138" cy="109" r="3" fill="#ffffffc9"/></svg></span>
+   <div class="pg-caption"><h2>버블 터뜨리기</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>같은 색 버블을 모아 터뜨리세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/sequence-flash/" data-game="sequence-flash" data-group="memory">
+   <span class="pg-art" style="background:#d5f3ef"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(-6 120 72)"><rect x="63" y="20" width="53" height="52" rx="15" fill="#17294e33"/><rect x="63" y="16" width="53" height="52" rx="15" fill="#ff605e"/><rect x="123" y="20" width="53" height="52" rx="15" fill="#17294e33"/><rect x="123" y="16" width="53" height="52" rx="15" fill="#4593ff"/><rect x="63" y="79" width="53" height="52" rx="15" fill="#17294e33"/><rect x="63" y="75" width="53" height="52" rx="15" fill="#1fbb86"/><rect x="123" y="79" width="53" height="52" rx="15" fill="#17294e33"/><rect x="123" y="75" width="53" height="52" rx="15" fill="#ffc735"/><circle cx="149" cy="40" r="11" fill="#fff"/><circle cx="149" cy="40" r="5" fill="#4593ff"/></g></svg></span>
+   <div class="pg-caption"><h2>순서 기억하기</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>불이 켜진 순서를 기억하세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/sliding-puzzle/" data-game="sliding-puzzle" data-group="puzzle">
+   <span class="pg-art" style="background:#dfeaff"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(5 120 72)"><rect x="61" y="12" width="118" height="118" rx="13" fill="#fff"/><rect x="67" y="18" width="25" height="25" rx="4" fill="#4593ff"/><text x="79.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">1</text><rect x="94" y="18" width="25" height="25" rx="4" fill="#4593ff"/><text x="106.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">2</text><rect x="121" y="18" width="25" height="25" rx="4" fill="#4593ff"/><text x="133.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">3</text><rect x="148" y="18" width="25" height="25" rx="4" fill="#4593ff"/><text x="160.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">4</text><rect x="67" y="45" width="25" height="25" rx="4" fill="#4593ff"/><text x="79.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">5</text><rect x="94" y="45" width="25" height="25" rx="4" fill="#4593ff"/><text x="106.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">6</text><rect x="121" y="45" width="25" height="25" rx="4" fill="#4593ff"/><text x="133.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">7</text><rect x="148" y="45" width="25" height="25" rx="4" fill="#4593ff"/><text x="160.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">8</text><rect x="67" y="72" width="25" height="25" rx="4" fill="#4593ff"/><text x="79.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">9</text><rect x="94" y="72" width="25" height="25" rx="4" fill="#4593ff"/><text x="106.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">10</text><rect x="121" y="72" width="25" height="25" rx="4" fill="#4593ff"/><text x="133.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">11</text><rect x="148" y="72" width="25" height="25" rx="4" fill="#4593ff"/><text x="160.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">12</text><rect x="67" y="99" width="25" height="25" rx="4" fill="#4593ff"/><text x="79.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">13</text><rect x="94" y="99" width="25" height="25" rx="4" fill="#4593ff"/><text x="106.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">14</text><rect x="121" y="99" width="25" height="25" rx="4" fill="#4593ff"/><text x="133.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#fff">15</text><rect x="148" y="99" width="25" height="25" rx="4" fill="#e3efff"/></g></svg></span>
+   <div class="pg-caption"><h2>슬라이딩 퍼즐</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>1부터 15까지 순서대로 맞추세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/connect-four/" data-game="connect-four" data-group="strategy">
+   <span class="pg-art" style="background:#e4dfff"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><rect x="44" y="8" width="152" height="128" rx="12" fill="#5b4ce9"/><circle cx="60" cy="22" r="8" fill="#d3d3ff"/><circle cx="80" cy="22" r="8" fill="#d3d3ff"/><circle cx="100" cy="22" r="8" fill="#d3d3ff"/><circle cx="120" cy="22" r="8" fill="#d3d3ff"/><circle cx="140" cy="22" r="8" fill="#d3d3ff"/><circle cx="160" cy="22" r="8" fill="#d3d3ff"/><circle cx="180" cy="22" r="8" fill="#d3d3ff"/><circle cx="60" cy="42" r="8" fill="#d3d3ff"/><circle cx="80" cy="42" r="8" fill="#d3d3ff"/><circle cx="100" cy="42" r="8" fill="#d3d3ff"/><circle cx="120" cy="42" r="8" fill="#d3d3ff"/><circle cx="140" cy="42" r="8" fill="#d3d3ff"/><circle cx="160" cy="42" r="8" fill="#d3d3ff"/><circle cx="180" cy="42" r="8" fill="#d3d3ff"/><circle cx="60" cy="62" r="8" fill="#d3d3ff"/><circle cx="80" cy="62" r="8" fill="#d3d3ff"/><circle cx="100" cy="62" r="8" fill="#d3d3ff"/><circle cx="120" cy="62" r="8" fill="#ff605e"/><circle cx="140" cy="62" r="8" fill="#d3d3ff"/><circle cx="160" cy="62" r="8" fill="#d3d3ff"/><circle cx="180" cy="62" r="8" fill="#d3d3ff"/><circle cx="60" cy="82" r="8" fill="#d3d3ff"/><circle cx="80" cy="82" r="8" fill="#d3d3ff"/><circle cx="100" cy="82" r="8" fill="#ff605e"/><circle cx="120" cy="82" r="8" fill="#ffc735"/><circle cx="140" cy="82" r="8" fill="#d3d3ff"/><circle cx="160" cy="82" r="8" fill="#ff605e"/><circle cx="180" cy="82" r="8" fill="#d3d3ff"/><circle cx="60" cy="102" r="8" fill="#d3d3ff"/><circle cx="80" cy="102" r="8" fill="#ff605e"/><circle cx="100" cy="102" r="8" fill="#ffc735"/><circle cx="120" cy="102" r="8" fill="#ffc735"/><circle cx="140" cy="102" r="8" fill="#ff605e"/><circle cx="160" cy="102" r="8" fill="#ffc735"/><circle cx="180" cy="102" r="8" fill="#d3d3ff"/><circle cx="60" cy="122" r="8" fill="#ff605e"/><circle cx="80" cy="122" r="8" fill="#ffc735"/><circle cx="100" cy="122" r="8" fill="#ff605e"/><circle cx="120" cy="122" r="8" fill="#ffc735"/><circle cx="140" cy="122" r="8" fill="#ffc735"/><circle cx="160" cy="122" r="8" fill="#ff605e"/><circle cx="180" cy="122" r="8" fill="#ff605e"/></svg></span>
+   <div class="pg-caption"><h2>사목</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>상대보다 먼저 네 개를 이으세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/solitaire-mini/" data-game="solitaire-mini" data-group="strategy">
+   <span class="pg-art" style="background:#d6f4e8"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(-14 120 72)"><rect x="51" y="57" width="62" height="88" rx="10" fill="#36257b25"/><rect x="51" y="53" width="62" height="88" rx="10" fill="#5b4ce9"/><text x="81" y="107" font-size="32" font-weight="850" text-anchor="middle" fill="#fff">?</text></g><g transform="rotate(0 120 72)"><rect x="90" y="29" width="62" height="88" rx="10" fill="#36257b25"/><rect x="90" y="25" width="62" height="88" rx="10" fill="#fff"/><text x="103" y="43" font-size="14" font-weight="850" text-anchor="middle" fill="#ff605e">A</text><g transform="translate(121 70)"><path d="M0 14C-34 -9 -9 -22 0 -9C9 -22 34 -9 0 14Z" fill="#ff605e"/></g></g><g transform="rotate(13 120 72)"><rect x="130" y="22" width="62" height="88" rx="10" fill="#36257b25"/><rect x="130" y="18" width="62" height="88" rx="10" fill="#fff"/><text x="143" y="36" font-size="14" font-weight="850" text-anchor="middle" fill="#ff605e">A</text><g transform="translate(161 63)"><path d="M0 14C-34 -9 -9 -22 0 -9C9 -22 34 -9 0 14Z" fill="#ff605e"/></g></g></svg></span>
+   <div class="pg-caption"><h2>미니 솔리테어</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>무늬별로 카드를 정리하세요.</p></div>
+  </a>
+  <a class="pg-game" href="/games/word-swipe/" data-game="word-swipe" data-group="puzzle">
+   <span class="pg-art" style="background:#ffedc7"><svg aria-hidden="true" focusable="false" viewBox="0 0 240 144"><g transform="rotate(-6 120 72)"><rect x="61" y="12" width="118" height="118" rx="13" fill="#fff"/><rect x="67" y="18" width="25" height="25" rx="4" fill="#ffc735"/><text x="79.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">P</text><rect x="94" y="18" width="25" height="25" rx="4" fill="#ffc735"/><text x="106.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">L</text><rect x="121" y="18" width="25" height="25" rx="4" fill="#ffc735"/><text x="133.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">A</text><rect x="148" y="18" width="25" height="25" rx="4" fill="#ffc735"/><text x="160.5" y="36" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">Y</text><rect x="67" y="45" width="25" height="25" rx="4" fill="#fff3d3"/><text x="79.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">E</text><rect x="94" y="45" width="25" height="25" rx="4" fill="#fff3d3"/><text x="106.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">M</text><rect x="121" y="45" width="25" height="25" rx="4" fill="#fff3d3"/><text x="133.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">O</text><rect x="148" y="45" width="25" height="25" rx="4" fill="#fff3d3"/><text x="160.5" y="63" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">D</text><rect x="67" y="72" width="25" height="25" rx="4" fill="#fff3d3"/><text x="79.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">A</text><rect x="94" y="72" width="25" height="25" rx="4" fill="#fff3d3"/><text x="106.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">G</text><rect x="121" y="72" width="25" height="25" rx="4" fill="#fff3d3"/><text x="133.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">R</text><rect x="148" y="72" width="25" height="25" rx="4" fill="#fff3d3"/><text x="160.5" y="90" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">E</text><rect x="67" y="99" width="25" height="25" rx="4" fill="#fff3d3"/><text x="79.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">M</text><rect x="94" y="99" width="25" height="25" rx="4" fill="#fff3d3"/><text x="106.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">E</text><rect x="121" y="99" width="25" height="25" rx="4" fill="#fff3d3"/><text x="133.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">T</text><rect x="148" y="99" width="25" height="25" rx="4" fill="#fff3d3"/><text x="160.5" y="117" font-size="15" font-weight="850" text-anchor="middle" fill="#192644">S</text></g></svg></span>
+   <div class="pg-caption"><h2>영어 단어 찾기</h2><svg viewBox="0 0 24 24" fill="none" width="20" height="20" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14m-6-6 6 6-6 6"/></svg><p>글자를 이어 영어 단어를 찾으세요.</p></div>
+  </a></section>
+ </main>
+<footer class="pg-footer"><small>© Randomly Pick</small><a id="footer-about" href="/about/">소개</a><a id="footer-guides" href="/guides/">가이드</a><a id="footer-privacy" href="/privacy/">개인정보처리방침</a><a id="footer-terms" href="/terms/">이용약관</a><a id="footer-contact" href="/contact/">문의</a></footer>
 </body>
 </html>

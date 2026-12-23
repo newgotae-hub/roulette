@@ -1,5 +1,5 @@
 (function () {
-  const { parseEntries, detectLocale, downloadText } = window.RLTUtils;
+  const { parseEntries, detectLocale, downloadCsv, copyText } = window.RLTUtils;
   const Random = window.RLTRandom || {
     bool: () => Math.random() >= 0.5,
     choice: (list) => {
@@ -38,7 +38,7 @@
       labelSound: '효과음 재생',
       labelSpeed: '추첨 속도',
       speed1: '느림', speed2: '보통', speed3: '빠름',
-      btnQuick: '애니메이션 스킵 (빠른 추첨)',
+      btnQuick: '빠른 추첨',
       btnDraw: '추첨 시작',
       statusReady: '설정을 확인하고 추첨 시작을 누르세요.',
       statusDrawing: '추첨이 진행 중입니다...',
@@ -93,7 +93,7 @@
       labelSound: 'Sound Effects',
       labelSpeed: 'Speed',
       speed1: 'Slow', speed2: 'Normal', speed3: 'Fast',
-      btnQuick: 'Skip Animation (Quick Draw)',
+      btnQuick: 'Quick Draw',
       btnDraw: 'Start Draw',
       statusReady: 'Check settings and press Start.',
       statusDrawing: 'Drawing in progress...',
@@ -1050,6 +1050,28 @@
     nl: { button: "Taal", search: "Zoek taal", aria: "Taal wijzigen" }
   };
 
+  // Labels by locale: pool reset, available items, insufficient pool, remove history item.
+  const drawLabels = {
+    ko: ['초기화', '남은 공', '뽑을 개수를 줄이거나 공을 초기화하세요.', '기록 삭제'],
+    en: ['Reset', 'Remaining', 'Reduce the draw count or reset the pool.', 'Delete entry'],
+    ja: ['リセット', '残り', '抽選数を減らすかリセットしてください。', '履歴を削除'],
+    'zh-cn': ['重置', '剩余', '请减少抽取数量或重置。', '删除记录'],
+    'zh-tw': ['重設', '剩餘', '請減少抽取數量或重設。', '刪除紀錄'],
+    es: ['Reiniciar', 'Quedan', 'Reduce la cantidad o reinicia el sorteo.', 'Eliminar registro'],
+    fr: ['Réinitialiser', 'Restants', 'Réduisez le nombre ou réinitialisez le tirage.', 'Supprimer'],
+    de: ['Zurücksetzen', 'Übrig', 'Anzahl verringern oder zurücksetzen.', 'Eintrag löschen'],
+    'pt-br': ['Reiniciar', 'Restantes', 'Reduza a quantidade ou reinicie o sorteio.', 'Excluir registro'],
+    hi: ['रीसेट', 'शेष', 'संख्या घटाएँ या रीसेट करें।', 'रिकॉर्ड हटाएँ'],
+    ar: ['إعادة ضبط', 'المتبقي', 'قلّل العدد أو أعد ضبط السحب.', 'حذف السجل'],
+    ru: ['Сбросить', 'Осталось', 'Уменьшите количество или сбросьте выборку.', 'Удалить запись'],
+    id: ['Atur ulang', 'Tersisa', 'Kurangi jumlah atau atur ulang undian.', 'Hapus entri'],
+    tr: ['Sıfırla', 'Kalan', 'Çekiliş sayısını azaltın veya sıfırlayın.', 'Kaydı sil'],
+    it: ['Reimposta', 'Rimasti', 'Riduci la quantità o reimposta il sorteggio.', 'Elimina voce'],
+    vi: ['Đặt lại', 'Còn lại', 'Giảm số lượng hoặc đặt lại.', 'Xóa mục'],
+    th: ['รีเซ็ต', 'คงเหลือ', 'ลดจำนวนที่สุ่มหรือรีเซ็ต', 'ลบรายการ'],
+    nl: ['Resetten', 'Over', 'Verlaag het aantal of reset de trekking.', 'Verwijder regel']
+  };
+  const ballColors = ['#aba8ff', '#ffada2', '#7fdfcf', '#ffda76', '#d6b6ff', '#94c6ff'];
   const state = {
     locale: detectLocale(),
     mode: 'basic',
@@ -1118,10 +1140,42 @@
   const RADIUS = 276;
 
   function getBallRadius(count) {
-    if (count > 80) return 12;
-    if (count > 45) return 16;
-    if (count > 20) return 20;
-    return 24;
+    if (count > 100) return Math.max(6, Math.min(18, Math.floor(190 / Math.sqrt(count))));
+    if (count > 65) return 18;
+    if (count > 45) return 22;
+    if (count > 20) return 26;
+    return 34;
+  }
+
+  function setupDraw() {
+    const grid = document.getElementById('lotto-controls-panel').parentNode;
+    grid.classList.add('rp-lotto-grid');
+    for (const [id, icon] of [['btn-reset','rotate-ccw'],['btn-quick-draw','wand-sparkles'],['btn-export','download']]) {
+      document.querySelector('#' + id + ' iconify-icon')?.replaceWith(window.RLTUtils.drawIcon(icon));
+    }
+    document.querySelector('#lotto-results-panel h2 iconify-icon')?.replaceWith(window.RLTUtils.drawIcon('history'));
+    const header = document.createElement('div');
+    header.className = 'rp-slots-header';
+    header.innerHTML = '<h2 id="label-result-title"></h2><button type="button" id="btn-copy"><span id="label-btn-copy"></span></button>';
+    ui.resultSlots.before(header);
+    const sort = document.createElement('div');
+    sort.className = 'rp-draw-actions';
+    sort.innerHTML = '<button type="button" id="sort-order"></button><button type="button" id="sort-asc"></button>';
+    ui.resultSlots.after(sort);
+    ui.btnSortOrder = sort.firstElementChild;
+    ui.btnSortAsc = sort.lastElementChild;
+    ui.btnCopy = document.getElementById('btn-copy');
+    ui.resultSlots.setAttribute('aria-live', 'polite');
+    ui.statusBanner.setAttribute('role', 'status');
+    ui.remaining = document.createElement('output');
+    ui.remaining.id = 'rp-remaining';
+    ui.btnReset.before(ui.remaining);
+    ui.btnReset.append(document.createElement('span'));
+    ui.btnReset.lastElementChild.id = 'label-btn-reset';
+    for (const [input, id] of [[ui.inpTotal,'label-total-balls'],[ui.inpDrawBasic,'label-draw-count'],
+      [ui.inpCustomList,'tab-btn-custom'],[ui.inpDrawCustom,'label-custom-draw-count'],[ui.sliderSpeed,'label-speed']]) {
+      input.setAttribute('aria-labelledby', id);
+    }
   }
 
   function t(key) {
@@ -1280,6 +1334,9 @@
     setText('label-btn-quick', 'btnQuick');
     setText('label-btn-draw', 'btnDraw');
     setText('label-btn-draw-mobile', 'btnDraw');
+    const [reset] = drawLabels[state.locale] || drawLabels.en;
+    document.getElementById('label-btn-reset').textContent = reset;
+    if (ui.btnResetMobile) document.getElementById('label-btn-reset-mobile').textContent = reset;
     setText('label-result-title', 'resultTitle');
     setText('sort-order', 'sortOrder');
     setText('sort-asc', 'sortAsc');
@@ -1356,12 +1413,14 @@
       this.id = id;
       this.label = String(label);
       this.r = radius;
-      this.x = CX + (Math.random() - 0.5) * 180;
-      this.y = CY + 70 + (Math.random() - 0.5) * 120;
+      const theta = id * 2.39996323;
+      const dist = Math.min(RADIUS - radius, Math.sqrt(id + 0.5) * radius * 1.38);
+      this.x = CX + dist * Math.cos(theta);
+      this.y = CY + dist * Math.sin(theta);
       this.vx = (Math.random() - 0.5) * 4;
       this.vy = (Math.random() - 0.5) * 4;
       this.state = 'mixing';
-      this.color = ['#f8fafc', '#f1f5f9', '#e2e8f0', '#cbd5e1'][id % 4];
+      this.color = ballColors[id % ballColors.length];
     }
 
     update() {
@@ -1409,14 +1468,14 @@
       context.arc(this.x, this.y, this.r, 0, Math.PI * 2);
       context.fillStyle = this.color;
       context.fill();
-      context.strokeStyle = 'rgba(15,23,42,0.12)';
-      context.lineWidth = 1;
+      context.strokeStyle = 'rgba(255,255,255,0.9)';
+      context.lineWidth = 2;
       context.stroke();
-      context.fillStyle = '#0f172a';
-      context.font = `600 ${this.r * 0.8}px Inter`;
+      context.fillStyle = '#182239';
+      context.font = `bold ${this.r * 0.88}px Pretendard, system-ui, sans-serif`;
       context.textAlign = 'center';
       context.textBaseline = 'middle';
-      context.fillText(this.label.length > 2 ? this.label.slice(0, 2) : this.label, this.x, this.y + 1);
+      context.fillText([...this.label].slice(0, 4).join(''), this.x, this.y + 1, this.r * 1.65);
     }
   }
 
@@ -1450,10 +1509,12 @@
 
   function loop() {
     ctx.clearRect(0, 0, 600, 600);
-    for (const b of state.balls) b.update();
-    resolveCollisions();
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      for (const b of state.balls) b.update();
+      resolveCollisions();
+    }
     for (const b of state.balls) b.draw(ctx);
-    state.raf = requestAnimationFrame(loop);
+    state.raf = state.balls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? requestAnimationFrame(loop) : null;
   }
 
   function pickNextBallId(available, skip) {
@@ -1464,12 +1525,13 @@
   function initEngine(pool) {
     cancelAnimationFrame(state.raf);
     const r = getBallRadius(pool.length);
-    state.balls = pool.map((label, idx) => new Ball(idx, label, r));
+    // Large custom lists still draw from the complete pool. Bound canvas work only.
+    state.balls = pool.slice(0, 160).map((label, idx) => new Ball(idx, label, r));
     loop();
   }
 
   function syncCustomPoolSmooth() {
-    const nextPool = parseEntries(ui.inpCustomList.value, { allowDuplicates: false });
+    const nextPool = Array.from(new Set(window.RPickPaste ? RPickPaste.entries(ui.inpCustomList) : parseEntries(ui.inpCustomList.value, { allowDuplicates: false })));
     const radius = getBallRadius(nextPool.length);
 
     if (!state.balls.length) {
@@ -1482,18 +1544,17 @@
     }
 
     const oldByLabel = new Map(state.balls.map((b) => [b.label, b]));
-    const nextBalls = nextPool.map((label, idx) => {
+    const nextBalls = nextPool.slice(0, 160).map((label, idx) => {
       const existing = oldByLabel.get(String(label));
       if (existing) {
         existing.id = idx;
         existing.label = String(label);
+        existing.color = ballColors[idx % ballColors.length];
         if (existing.state === 'drawn') existing.state = 'mixing';
         existing.r = radius;
         return existing;
       }
       const ball = new Ball(idx, label, radius);
-      ball.x = CX + (Math.random() - 0.5) * 80;
-      ball.y = CY + (Math.random() - 0.5) * 80;
       return ball;
     });
 
@@ -1502,17 +1563,16 @@
     state.currentResult = [];
     state.balls = nextBalls;
     renderSlots([]);
+    if (!state.raf) loop();
   }
 
   function preparePool() {
     state.pool = [];
     if (state.mode === 'basic') {
-      let total = Number(ui.inpTotal.value) || 45;
-      total = Math.max(1, Math.min(100, total));
-      ui.inpTotal.value = String(total);
+      const total = ui.inpTotal.validity.valid && ui.inpTotal.value !== '' ? Number(ui.inpTotal.value) : 0;
       for (let i = 1; i <= total; i++) state.pool.push(String(i));
     } else {
-      state.pool = parseEntries(ui.inpCustomList.value, { allowDuplicates: false });
+      state.pool = Array.from(new Set(window.RPickPaste ? RPickPaste.entries(ui.inpCustomList) : parseEntries(ui.inpCustomList.value, { allowDuplicates: false })));
     }
     state.availableIds = state.pool.map((_, i) => i);
     state.currentResult = [];
@@ -1521,8 +1581,10 @@
   }
 
   function switchTab(mode) {
-    if (state.drawing) return;
+    if (state.drawing || (state.mode === mode && ui.tabBasicBtn.hasAttribute('aria-pressed'))) return;
     state.mode = mode;
+    ui.tabBasicBtn.setAttribute('aria-pressed', String(mode === 'basic'));
+    ui.tabCustomBtn.setAttribute('aria-pressed', String(mode === 'custom'));
     if (mode === 'basic') {
       ui.tabBasic.classList.add('active');
       ui.tabCustom.classList.remove('active');
@@ -1540,21 +1602,30 @@
   }
 
   function getDrawCount() {
-    const val = Number(state.mode === 'basic' ? ui.inpDrawBasic.value : ui.inpDrawCustom.value) || 1;
-    return Math.max(1, val);
+    const input = state.mode === 'basic' ? ui.inpDrawBasic : ui.inpDrawCustom;
+    const val = Number(input.value);
+    return input.validity.valid && Number.isSafeInteger(val) && val >= 1 ? val : 0;
+  }
+
+  function updateAvailability() {
+    const [, remaining, shortage] = drawLabels[state.locale] || drawLabels.en;
+    const count = getDrawCount();
+    const left = state.availableIds.length;
+    const error = !state.pool.length ? (state.mode === 'custom' && !ui.inpCustomList.value.trim() ? '' : t('statusErrorNum')) :
+      !count ? t('statusErrorNum') :
+      left && count > left ? shortage : '';
+    ui.remaining.textContent = remaining + ' ' + left + ' / ' + state.pool.length;
+    ui.statusBanner.textContent = state.drawing ? t('statusDrawing') : error || (state.currentResult.length ? t('statusDone') : '');
+    ui.statusBanner.classList.toggle('rp-draw-error', !state.drawing && !!error);
+    for (const button of [ui.btnDraw, ui.btnDrawMobile, ui.btnQuick]) {
+      if (button) button.disabled = state.drawing || !left || !!error;
+    }
+    for (const button of [ui.btnCopy, ui.btnSortOrder, ui.btnSortAsc]) button.disabled = state.drawing || !state.currentResult.length;
+    for (const button of [ui.tabBasicBtn, ui.tabCustomBtn, ui.sliderSpeed]) button.disabled = state.drawing;
   }
 
   function getResultBallVisual(id) {
-    const bg = [
-      'linear-gradient(135deg,#fff,#f1f5f9)',
-      'linear-gradient(135deg,#f8fafc,#e2e8f0)',
-      'linear-gradient(135deg,#f1f5f9,#cbd5e1)',
-      'linear-gradient(135deg,#334155,#0f172a)'
-    ][id % 4];
-    return {
-      background: bg,
-      color: id % 4 === 3 ? '#ffffff' : '#0f172a'
-    };
+    return { background: ballColors[id % ballColors.length], color: '#182239' };
   }
 
   function createResultBallNode(item) {
@@ -1569,6 +1640,7 @@
     node.style.background = visual.background;
     node.style.color = visual.color;
     node.textContent = item.label;
+    node.title = item.label;
     return node;
   }
 
@@ -1639,26 +1711,29 @@
     });
   }
 
+  function orderedResults(results) {
+    if (state.sortMode !== 'asc' || state.drawing) return results;
+    const collator = new Intl.Collator(state.locale, { numeric: true });
+    return [...results].sort((a, b) => collator.compare(a.label, b.label));
+  }
+
   function renderSlots(results) {
-    const drawCount = getDrawCount();
-    const list = [...results];
-
-    const mobile = window.matchMedia && window.matchMedia('(max-width: 1023px)').matches;
-    const columns = mobile ? 6 : (drawCount <= 4 ? drawCount : (drawCount <= 6 ? 3 : 5));
-    ui.resultSlots.style.gridTemplateColumns = `repeat(${columns}, minmax(0, 1fr))`;
-    ui.resultSlots.style.maxWidth = mobile ? '100%' : (drawCount > 6 ? '320px' : '240px');
-
-    ui.resultSlots.innerHTML = '';
-    for (let i = 0; i < drawCount; i++) {
-      const item = list[i];
-      const node = createResultBallNode(item);
-      ui.resultSlots.appendChild(node);
-    }
+    const list = orderedResults(results);
+    const slots = list.length && !state.drawing ? list.length : Math.min(getDrawCount(), 100);
+    ui.resultSlots.classList.toggle('rp-list-slots', state.mode === 'custom');
+    ui.resultSlots.style.setProperty('--slots', Math.max(1, slots));
+    ui.btnSortOrder.setAttribute('aria-pressed', String(state.sortMode === 'order'));
+    ui.btnSortAsc.setAttribute('aria-pressed', String(state.sortMode === 'asc'));
+    ui.resultSlots.replaceChildren();
+    for (let i = 0; i < Math.max(slots, list.length); i++) ui.resultSlots.append(createResultBallNode(list[i]));
+    updateAvailability();
   }
 
   function renderHistory() {
+    ui.btnExport.disabled = !state.history.length;
     if (!state.history.length) {
-      ui.historyList.innerHTML = `<div class="h-full min-h-[200px] flex flex-col items-center justify-center text-slate-400"><iconify-icon icon="solar:ghost-smile-linear" class="text-3xl mb-2"></iconify-icon><p class="text-xs">${t('historyEmpty')}</p></div>`;
+      ui.historyList.innerHTML = `<div class="h-full min-h-[140px] flex flex-col items-center justify-center text-slate-400"><p>${t('historyEmpty')}</p></div>`;
+      ui.historyList.firstElementChild.prepend(window.RLTUtils.drawIcon('clipboard-list', 25));
       return;
     }
     ui.historyList.innerHTML = state.history.map((set, i) => `
@@ -1666,15 +1741,18 @@
         <div class="flex items-center gap-3 min-w-0">
           <span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-xs font-medium text-slate-500">${i + 1}</span>
           <div class="min-w-0">
-            <p class="text-sm font-medium text-slate-900 truncate">${set.results.join(', ')}</p>
+              <p class="rp-history-value text-sm font-medium text-slate-900"></p>
             <p class="text-[11px] text-slate-400">${set.time}</p>
           </div>
         </div>
-        <button data-history-index="${i}" class="opacity-0 group-hover:opacity-100 text-slate-400 hover:text-red-500 transition-all" aria-label="Remove history item">
-          <iconify-icon icon="solar:close-circle-linear" stroke-width="1.5"></iconify-icon>
+        <button data-history-index="${i}" class="text-slate-400 hover:text-red-500 transition-all" aria-label="${(drawLabels[state.locale] || drawLabels.en)[3]}">
+          <span aria-hidden="true">×</span>
         </button>
       </div>
     `).reverse().join('');
+    ui.historyList.querySelectorAll('.rp-history-value').forEach((node, index) => {
+      node.textContent = state.history[state.history.length - 1 - index].results.join(', ');
+    });
   }
 
   function setLocked(flag) {
@@ -1688,7 +1766,7 @@
     ui.inpDrawBasic.disabled = flag;
     ui.inpCustomList.disabled = flag;
     ui.inpDrawCustom.disabled = flag;
-    if (ui.statusBanner) ui.statusBanner.textContent = flag ? t('statusDrawing') : '';
+    updateAvailability();
   }
 
   function tone(freq, dur, type, vol) {
@@ -1711,18 +1789,22 @@
   async function drawSequence(skip) {
     if (state.drawing) return;
     const drawCount = getDrawCount();
-    if (!state.pool.length) {
-      ui.statusBanner.textContent = t('statusErrorNum');
+    if (!drawCount || drawCount > state.availableIds.length) {
+      updateAvailability();
       return;
     }
-
+    skip = skip || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    state.sortMode = 'order';
     setLocked(true);
     state.currentResult = [];
     renderSlots([]);
 
-    let available = [...state.availableIds];
-    let count = drawCount;
-    if (count > available.length) count = available.length;
+    if (window.innerWidth < 1024) {
+      ui.resultSlots.parentNode.scrollIntoView({ block: 'nearest' });
+    }
+
+    const available = [...state.availableIds];
+    const count = drawCount;
 
     const speed = Number(ui.sliderSpeed.value);
     const suctionDelay = skip ? 0 : (speed === 1 ? 700 : speed === 2 ? 450 : 250);
@@ -1748,39 +1830,48 @@
       if (!skip) await animateResultTransfer(picked, speed);
 
       state.currentResult.push(picked);
-      renderSlots(state.currentResult);
-      tone(420, 0.09, 'sine', 0.06);
+      if (!skip) {
+        const slot = ui.resultSlots.querySelector('.result-ball.empty');
+        if (slot) slot.replaceWith(createResultBallNode(picked));
+        else ui.resultSlots.append(createResultBallNode(picked));
+        tone(420, 0.09, 'sine', 0.06);
+      }
 
       if (!skip && i < count - 1) await new Promise((r) => setTimeout(r, between));
     }
 
     tone(523, 0.2, 'triangle', 0.07);
 
-    const time = new Date().toLocaleTimeString(state.locale === 'ko' ? 'ko-KR' : 'en-US', { hour: '2-digit', minute: '2-digit', second: '2-digit' });
+    const time = new Date().toLocaleTimeString(state.locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const save = [...state.currentResult];
     state.history.push({ time, results: save.map((r) => r.label) });
     renderHistory();
     state.availableIds = [...available];
-    state.balls = state.balls.filter((b) => available.includes(b.id));
+    const displayed = new Map(state.balls.map(b => [b.id, b]));
+    state.balls = available.slice(0, 160).map(id => displayed.get(id) || new Ball(id, state.pool[id], getBallRadius(available.length)));
+    if (!state.raf) loop();
 
     setLocked(false);
+    renderSlots(state.currentResult);
   }
 
   function exportCsv() {
     if (!state.history.length) return;
     const header = state.locale === 'ko' ? ['순번', '시간', '결과'] : ['Set', 'Time', 'Results'];
     const rows = state.history.map((item, i) => [i + 1, item.time, item.results.join(' | ')]);
-    const csv = [header, ...rows].map((r) => r.map((c) => `"${String(c).replace(/"/g, '""')}"`).join(',')).join('\n');
-    downloadText(`rlt-lotto-${Date.now()}.csv`, `\uFEFF${csv}`, 'text/csv;charset=utf-8');
+    downloadCsv(`rlt-lotto-${Date.now()}.csv`, [header, ...rows]);
   }
 
-  function copyResult() {
+  async function copyResult() {
     if (!state.currentResult.length) {
       alert(t('noCopy'));
       return;
     }
-    const text = state.currentResult.map((r) => r.label).join(', ');
-    navigator.clipboard.writeText(text).then(() => alert(t('copied')));
+    const text = orderedResults(state.currentResult).map((r) => r.label).join(', ');
+    if (await copyText(text, t('btnCopy'))) {
+      ui.btnCopy.firstElementChild.textContent = '✓';
+      setTimeout(() => { ui.btnCopy.firstElementChild.textContent = t('btnCopy'); }, 1500);
+    }
   }
 
   function bind() {
@@ -1830,6 +1921,9 @@
     ui.tabCustomBtn.addEventListener('click', () => switchTab('custom'));
 
     ui.inpTotal.addEventListener('input', () => !state.drawing && preparePool());
+    for (const input of [ui.inpDrawBasic, ui.inpDrawCustom]) {
+      input.addEventListener('input', () => { if (!state.drawing) renderSlots(state.currentResult); });
+    }
     ui.inpCustomList.addEventListener('input', () => {
       if (state.drawing) return;
       if (state.mode === 'custom') {
@@ -1847,13 +1941,8 @@
     ui.btnReset.addEventListener('click', preparePool);
     if (ui.btnResetMobile) ui.btnResetMobile.addEventListener('click', preparePool);
 
-    state.sortMode = 'order';
-    if (ui.btnSortOrder) {
-      ui.btnSortOrder.className = 'hidden';
-    }
-    if (ui.btnSortAsc) {
-      ui.btnSortAsc.className = 'hidden';
-    }
+    ui.btnSortOrder.addEventListener('click', () => { state.sortMode = 'order'; renderSlots(state.currentResult); });
+    ui.btnSortAsc.addEventListener('click', () => { state.sortMode = 'asc'; renderSlots(state.currentResult); });
 
     if (ui.btnCopy) ui.btnCopy.addEventListener('click', copyResult);
     ui.btnExport.addEventListener('click', exportCsv);
@@ -1879,10 +1968,10 @@
   }
 
   try {
+    setupDraw();
     bind();
     applyI18n();
     switchTab(state.mode);
-    preparePool();
     showFullscreenHint();
   } catch (error) {
     console.error('[lotto] initialization failed:', error);

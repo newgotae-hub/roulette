@@ -55,6 +55,7 @@
   const gameTag = document.getElementById('snake-game-tag');
   const hintEl = document.getElementById('snake-hint');
   const modeBadgeEl = document.getElementById('snake-mode-badge');
+  const phaseStatEl = document.getElementById('snake-mode');
   const rewardBadgeEl = document.getElementById('snake-reward-badge');
   const timerBadgeEl = document.getElementById('snake-timer-badge');
   const streakBadgeEl = document.getElementById('snake-streak-badge');
@@ -161,7 +162,8 @@
     const config = currentModeConfig();
     if (state.bonusActive && state.bonusApple) {
       const totalBonus = config.bonusPoints + streakBonusPoints();
-      return `${copy.bonusRewardLabel || `Bonus +${totalBonus}`} / ${copy.bonusActiveLabel || 'Bonus apple'}`;
+      const reward = (copy.bonusRewardLabel || 'Bonus +{points}').replace('{points}', String(totalBonus));
+      return `${reward} / ${copy.bonusActiveLabel || 'Bonus apple'}`;
     }
     const readyIn = bonusReadyIn();
     if (readyIn <= 0) {
@@ -223,6 +225,7 @@
   }
 
   function setTag(stateName, text) {
+    if (phaseStatEl) phaseStatEl.textContent = text;
     if (!gameTag) return;
     gameTag.dataset.state = stateName;
     gameTag.textContent = text;
@@ -767,10 +770,10 @@
       ctx.textAlign = 'center';
       ctx.fillStyle = titleColor;
       ctx.font = '700 24px Arial, sans-serif';
-      ctx.fillText(phaseLabel(), boardWidth / 2, boardHeight / 2 - 4);
+      ctx.fillText(phaseLabel(), boardWidth / 2, boardHeight / 2 - 4, boardWidth - 24);
       ctx.font = '500 14px Arial, sans-serif';
       ctx.fillStyle = bodyColor;
-      ctx.fillText(phaseStatus(), boardWidth / 2, boardHeight / 2 + 20);
+      ctx.fillText(phaseStatus(), boardWidth / 2, boardHeight / 2 + 20, boardWidth - 24);
       ctx.restore();
     }
 
@@ -781,7 +784,8 @@
       ctx.fill();
       ctx.fillStyle = '#f8fafc';
       ctx.font = '700 14px Inter, Arial, sans-serif';
-      ctx.fillText(`Streak x${state.streak}`, 78, 34);
+      ctx.textAlign = 'center';
+      ctx.fillText(`${copy.streakLabel || 'Streak'} x${state.streak}`, 78, 34, 116);
       ctx.restore();
     }
 

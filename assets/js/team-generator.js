@@ -253,16 +253,6 @@
   }
 
   function parseRosterLine(line) {
-    const cells = String(line || "").split(/\t+/).map((cell) => cell.trim()).filter(Boolean);
-    if (cells.length >= 2) {
-      let score = null;
-      for (let i = cells.length - 1; i >= 1; i -= 1) {
-        score = parseScoreToken(cells[i]);
-        if (score !== null) break;
-      }
-      return { name: cells[0], score };
-    }
-
     const matched = String(line || "").match(/^(.*?)(?:\s*(?:,|\/|\|)\s*|\s+)(-?\d+(?:[.,]\d+)?)$/);
     if (matched) {
       return {
@@ -274,33 +264,68 @@
     return { name: String(line || "").trim(), score: null };
   }
 
-  function looksLikeHeaderLine(line) {
-    const compact = String(line || "").toLowerCase().replace(/\s+/g, "");
-    const hasName = /(?:name|participant|player|member|nickname|이름|참가자|플레이어|닉네임|名前|参加者|氏名|姓名|成员|成員|玩家|membre|joueur|nom|mitglied|teilnehmer|nome|participante|nombre|miembro|नाम|खिलाड़ी|सदस्य|الاسم|المشارك|اللاعب|имя|участник|игрок|nama|peserta|anggota|isim|oyuncu|ad|giocatore|membro|tên|ngườichơi|thànhviên|ชื่อ|ผู้เล่น|deelnemer|speler)/.test(compact);
-    const hasScore = /(?:score|scores|rating|mmr|point|points|점수|실력|티어|スコア|点数|評点|分数|得分|評分|puntaje|puntuación|score|note|bewertung|punkte|pontuação|pontos|स्कोर|अंक|रेटिंग|النتيجة|النقاط|التقييم|очки|рейтинг|skor|puan|punteggio|punti|điểm|xếphạng|แต้ม|คะแนน|punten|beoordeling)/.test(compact);
-    return hasName && (hasScore || compact === "name" || compact === "이름");
+  function columnType(label) {
+    const compact = label.toLowerCase().replace(/[\s_.-]+/g, "");
+    if (/^(?:names?|fullname|participant|player|member|nickname|membername|playername|studentname|이름|성명|학생명|참가자|참가자명|플레이어|닉네임|名前|参加者|氏名|姓名|成员|成員|玩家|membre|joueur|nom|mitglied|teilnehmer|nome|participante|nombre|miembro|नाम|खिलाड़ी|सदस्य|الاسم|المشارك|اللاعب|имя|участник|игрок|nama|peserta|anggota|isim|oyuncu|ad|giocatore|membro|tên|ngườichơi|thànhviên|ชื่อ|ผู้เล่น|deelnemer|speler)$/.test(compact)) return "name";
+    if (/^(?:scores?|rating|mmr|points?|점수|성적|총점|실력|티어|スコア|点数|評点|分数|得分|評分|puntaje|puntuación|note|bewertung|punkte|pontuação|pontos|स्कोर|अंक|रेटिंग|النتيجة|النقاط|التقييم|очки|рейтинг|skor|puan|punteggio|punti|điểm|xếphạng|แต้ม|คะแนน|punten|beoordeling)$/.test(compact)) return "score";
+    return "";
   }
 
   function parseRoster(rawText) {
-    const lines = String(rawText || "").replace(/\r\n?/g, "\n").split("\n");
-    const players = [];
-    let headerSkipped = false;
+    // A wheel handoff has already resolved each cell to one literal name.
+    if (ui.rosterInput?.dataset.fromWheel === "1") {
+      const players = String(rawText || "").split(/\r\n?|\n/).filter(name => name.trim())
+        .map((name, i) => ({ id: i + 1, name, score: 0, hasScore: false }));
+      return { players, scoredCount: 0, missingCount: players.length, headerSkipped: false, imputedScore: null };
+    }
+    // Keep empty columns. A score by itself must never become a participant.
+    const cells = window.RPickPaste?.rows
+      ? window.RPickPaste.rows(rawText)
+      : String(rawText || "").split(/\r\n?|\n/).map(line => line.split("\t").map(cell => cell.trim()));
+    const rows = cells.filter(row => row.some(Boolean));
+    const first = rows[0] || [];
+    const columns = first.map(columnType);
+    const namedHeader = first.length > 1 && columns.includes("name") &&
+      (columns.includes("score") || first.every(cell => parseScoreToken(cell) === null));
+    const nameColumn = namedHeader ? columns.indexOf("name") : -1;
+    const scoreColumn = namedHeader ? columns.indexOf("score") : -1;
+    const titles = first.length === 1 ? first[0].split(/[\s,|/]+/).map(columnType) : [];
+    const namesOnlyHeader = first.length === 1 && /^(?:names?|이름|성명|학생명)$/i.test(first[0]);
+    const headerSkipped = namedHeader || namesOnlyHeader || (titles.includes("name") && titles.includes("score"));
+    if (headerSkipped) rows.shift();
 
-    lines.forEach((line) => {
-      const raw = line.trim();
-      if (!raw) return;
-      if (!headerSkipped && players.length === 0 && looksLikeHeaderLine(raw)) {
-        headerSkipped = true;
-        return;
-      }
-      const parsed = parseRosterLine(raw);
-      if (!parsed.name) return;
+    // Without headings, distinguish a names-only grid from name/score pairs.
+    const pairs = rows.filter(row => row.length > 1);
+    const numbered = pairs.some(row => row[0] && row[1]) &&
+      pairs.every(row => (!row[0] || /^\d+$/.test(row[0])) && parseScoreToken(row[1]) === null);
+    const nameIndex = nameColumn >= 0 ? nameColumn : numbered ? 1 : 0;
+    const scored = scoreColumn >= 0 || pairs.some(row => row.some((cell, i) => i > nameIndex && parseScoreToken(cell) !== null));
+    const players = [];
+    function add(name, score = null) {
+      if (!name) return;
       players.push({
         id: players.length + 1,
-        name: parsed.name,
-        score: parsed.score === null ? 0 : parsed.score,
-        hasScore: parsed.score !== null
+        name,
+        score: score === null ? 0 : score,
+        hasScore: score !== null
       });
+    }
+
+    rows.forEach(row => {
+      if (row.length === 1 && !namedHeader) {
+        const parsed = namesOnlyHeader ? { name: row[0], score: null } : parseRosterLine(row[0]);
+        add(parsed.name, parsed.score);
+      } else if (nameColumn < 0 && !numbered && !scored) {
+        row.forEach(cell => add(cell));
+      } else {
+        let score = null;
+        if (scoreColumn >= 0) {
+          score = parseScoreToken(row[scoreColumn]);
+        } else if (nameColumn < 0) {
+          for (let i = row.length - 1; i > nameIndex && score === null; i--) score = parseScoreToken(row[i]);
+        }
+        add(row[nameIndex], score);
+      }
     });
 
     const scoredPlayers = players.filter((player) => player.hasScore);
@@ -803,6 +828,28 @@
   function renderSummary(result) {
     ensureScoreUi();
     updateScoreToggleButton();
+    let note = document.getElementById("team-result-note");
+    if (result && !note) {
+      note = document.createElement("p");
+      note.id = "team-result-note";
+      note.setAttribute("role", "status");
+      ui.teamGrid.before(note);
+    }
+    if (!note) return;
+    const notices = [];
+    if (result) {
+      if (result.requestedMode !== result.effectiveMode) notices.push(t("warningBalancedFallback"));
+      if (result.effectiveMode === "balanced" && result.parsed.missingCount) {
+        notices.push(t("warningMissingScores", {
+          count: result.parsed.missingCount,
+          score: formatScoreText(result.parsed.imputedScore)
+        }));
+      }
+      if (result.parsed.headerSkipped) notices.push(t("warningHeaderSkipped"));
+    }
+    const message = notices.join(" ");
+    if (note.textContent !== message) note.textContent = message;
+    note.hidden = !message;
   }
 
   function renderTeams(result) {
@@ -893,6 +940,7 @@
   function setQuickTeamButtonsActive(teamCount) {
     ui.quickTeamButtons.forEach((button) => {
       const active = Number(button.dataset.teamCount) === teamCount;
+      button.setAttribute("aria-pressed", String(active));
       button.classList.toggle("bg-slate-900", active);
       button.classList.toggle("text-white", active);
       button.classList.toggle("border-slate-900", active);

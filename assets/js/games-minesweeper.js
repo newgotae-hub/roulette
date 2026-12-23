@@ -4,7 +4,67 @@
   const DEFAULT_SEED = 0x6d696e65;
   const STORAGE_BEST = 'rlt-minesweeper-best-v1';
   const STORAGE_DAILY_PREFIX = 'rlt-minesweeper-daily-best-v1-';
-  const copy = window.__MINESWEEPER_COPY__ || {};
+  const lang = (document.documentElement?.lang || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  const copy = window.RPGameCopy || (lang === 'ko' ? {
+    readyLabel: '준비',
+    playingLabel: '진행 중',
+    wonLabel: '완료',
+    lostLabel: '실패',
+    freeModeLabel: '일반',
+    dailyModeLabel: '오늘의 판',
+    revealToolLabel: '열기',
+    flagToolLabel: '깃발',
+    wonStatus: '보드를 정리했습니다. 더 빠른 기록에 도전해 보세요.',
+    lostStatus: '지뢰가 터졌습니다. 리셋하고 더 안전한 경로로 다시 해 보세요.',
+    flaggingStatus: '의심되는 칸에 깃발을 꽂고 다시 열기 모드로 돌아가세요.',
+    playingStatus: '첫 클릭은 안전합니다. 조심해서 열고 깃발을 활용하세요.',
+    dailyReadyStatus: '오늘의 판은 모두 같은 시드를 공유합니다.',
+    readyStatus: '열기 또는 깃발을 고른 뒤 칸을 눌러 시작하세요.',
+    flagOnRevealedStatus: '이미 열린 칸입니다.',
+    revealBlockedStatus: '이 칸은 먼저 깃발을 해제해야 열 수 있습니다.',
+    rowLabel: '행',
+    columnLabel: '열',
+    hiddenCellLabel: '숨은 칸',
+    flaggedCellLabel: '깃발 칸',
+    hint: '칸을 눌러 열고, 지뢰가 있을 것 같은 칸에는 깃발을 꽂으세요.',
+    mineCellLabel: '지뢰',
+    explodedCellLabel: '터진 지뢰',
+    numberCellLabel: '열린 칸',
+    emptyCellLabel: '빈 칸',
+    ariaBoard: '지뢰찾기 보드',
+    newBoardLabel: '새 보드',
+    dailyBoardLabel: '오늘의 판',
+    resetLabel: '리셋'
+  } : {
+    readyLabel: 'Ready',
+    playingLabel: 'Playing',
+    wonLabel: 'Cleared',
+    lostLabel: 'Exploded',
+    freeModeLabel: 'Free play',
+    dailyModeLabel: 'Daily challenge',
+    revealToolLabel: 'Reveal',
+    flagToolLabel: 'Flag',
+    wonStatus: 'Board cleared. Try a faster run.',
+    lostStatus: 'A mine exploded. Reset and try a cleaner path.',
+    flaggingStatus: 'Flag a suspect square, then switch back to Reveal.',
+    playingStatus: 'First click is safe. Reveal carefully and use Flag for guesses.',
+    dailyReadyStatus: 'Today is a shared challenge. Everyone gets the same seed.',
+    readyStatus: 'Pick Reveal or Flag, then click a square to begin.',
+    flagOnRevealedStatus: 'This square is already open.',
+    revealBlockedStatus: 'Unflag the square first if you want to reveal it.',
+    rowLabel: 'Row',
+    columnLabel: 'Column',
+    hiddenCellLabel: 'Hidden cell',
+    flaggedCellLabel: 'Flagged cell',
+    mineCellLabel: 'Mine',
+    explodedCellLabel: 'Exploded mine',
+    numberCellLabel: 'Revealed cell',
+    emptyCellLabel: 'Empty cell',
+    ariaBoard: 'Minesweeper board',
+    newBoardLabel: 'New board',
+    dailyBoardLabel: 'Daily challenge',
+    resetLabel: 'Reset'
+  });
 
   const boardEl = document.getElementById('ms-board');
   const calloutTitleEl = document.getElementById('ms-callout-title');
@@ -202,7 +262,7 @@
     if (statusEl) statusEl.textContent = text;
     if (calloutTitleEl) calloutTitleEl.textContent = title || phaseLabel();
     if (calloutEl) calloutEl.textContent = text;
-    if (modeBadgeEl) modeBadgeEl.textContent = tagText || `${modeLabel()} 쨌 ${toolLabel()}`;
+    if (modeBadgeEl) modeBadgeEl.textContent = tagText || `${modeLabel()} · ${toolLabel()}`;
   }
 
   function phaseLabel() {
@@ -275,7 +335,7 @@
       dailyBtn.setAttribute('aria-pressed', state.mode === 'daily' ? 'true' : 'false');
     }
     if (resetBtn) resetBtn.textContent = copy.resetLabel || 'Reset';
-    setStatus(statusText(), phaseLabel(), `${modeLabel()} 쨌 ${toolLabel()}`);
+    setStatus(statusText(), phaseLabel(), `${modeLabel()} · ${toolLabel()}`);
     updateStats();
   }
 
@@ -311,16 +371,16 @@
 
   function describeCell(cell, x, y, visibleState) {
     const label = `${copy.rowLabel || 'Row'} ${y + 1}, ${copy.columnLabel || 'Column'} ${x + 1}`;
-    if (visibleState === 'flagged') return `${copy.flaggedCellLabel || 'Flagged cell'} 쨌 ${label}`;
-    if (visibleState === 'mine') return `${copy.mineCellLabel || 'Mine'} 쨌 ${label}`;
-    if (visibleState === 'exploded') return `${copy.explodedCellLabel || 'Exploded mine'} 쨌 ${label}`;
+    if (visibleState === 'flagged') return `${copy.flaggedCellLabel} · ${label}`;
+    if (visibleState === 'mine') return `${copy.mineCellLabel} · ${label}`;
+    if (visibleState === 'exploded') return `${copy.explodedCellLabel} · ${label}`;
     if (cell.revealed && cell.adjacent > 0) {
-      return `${copy.numberCellLabel || 'Revealed cell'} ${cell.adjacent} 쨌 ${label}`;
+      return `${copy.numberCellLabel} ${cell.adjacent} · ${label}`;
     }
     if (cell.revealed) {
-      return `${copy.emptyCellLabel || 'Empty cell'} 쨌 ${label}`;
+      return `${copy.emptyCellLabel} · ${label}`;
     }
-    return `${copy.hiddenCellLabel || 'Hidden cell'} 쨌 ${label}`;
+    return `${copy.hiddenCellLabel} · ${label}`;
   }
 
   function buildBoard() {
@@ -502,7 +562,7 @@
 
     if (tool === 'flag') {
       if (cell.revealed) {
-        setStatus(copy.flagOnRevealedStatus || 'This square is already open.', phaseLabel(), `${modeLabel()} 쨌 ${toolLabel()}`);
+        setStatus(copy.flagOnRevealedStatus, phaseLabel(), `${modeLabel()} · ${toolLabel()}`);
         return;
       }
       cell.flagged = !cell.flagged;
@@ -513,7 +573,7 @@
     }
 
     if (cell.flagged || cell.revealed) {
-      setStatus(copy.revealBlockedStatus || 'Unflag the square first if you want to reveal it.', phaseLabel(), `${modeLabel()} 쨌 ${toolLabel()}`);
+      setStatus(copy.revealBlockedStatus, phaseLabel(), `${modeLabel()} · ${toolLabel()}`);
       return;
     }
 
@@ -756,7 +816,7 @@
       hintEl.textContent = copy.hint;
     }
     if (minesEl) minesEl.textContent = String(MINES_TOTAL);
-    if (boardSizeEl) boardSizeEl.textContent = `${GRID_SIZE}횞${GRID_SIZE}`;
+    if (boardSizeEl) boardSizeEl.textContent = `${GRID_SIZE}x${GRID_SIZE}`;
     initButtons();
     document.addEventListener('keydown', handleKeydown, { passive: false });
     resetGame(DEFAULT_SEED, { mode: 'free' });

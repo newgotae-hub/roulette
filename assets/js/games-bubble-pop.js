@@ -364,7 +364,7 @@
     } else if (state.phase === 'playing') {
       const bestCluster = findBestCluster();
       if (bestCluster.length >= 2) {
-        setMessage(`${copy.readyStatus || 'Tap a bubble group to start your first pop.'} Best opening: ${bestCluster.length} / +${projectedGain(bestCluster.length)}.`);
+        setMessage(`${copy.readyStatus || 'Tap a bubble group to start your first pop.'} ${copy.bestOpening || 'Best opening'}: ${bestCluster.length} / +${projectedGain(bestCluster.length)}.`);
       } else {
         setMessage(copy.readyStatus || 'Tap a bubble group to start your first pop.');
       }
@@ -539,10 +539,11 @@
 
     ctx.fillStyle = '#0f172a';
     ctx.font = '700 40px "Noto Sans KR","Noto Sans",sans-serif';
-    ctx.fillText(copy.canvasTitle || 'Bubble Pop', BOARD_X, 58);
+    ctx.textAlign = 'left';
+    ctx.fillText(copy.canvasTitle || 'Bubble Pop', BOARD_X, 58, W - 2 * BOARD_X);
     ctx.fillStyle = '#475569';
     ctx.font = '20px "Noto Sans KR","Noto Sans",sans-serif';
-    ctx.fillText(copy.canvasSub || 'Tap the same group twice to pop it.', BOARD_X, 88);
+    ctx.fillText(copy.canvasSub || 'Tap the same group twice to pop it.', BOARD_X, 88, W - 2 * BOARD_X);
   }
 
   function drawBoard() {

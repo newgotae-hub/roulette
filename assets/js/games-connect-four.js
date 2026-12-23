@@ -2,8 +2,88 @@
   const ROWS = 6;
   const COLS = 7;
   const DEFAULT_CPU_DELAY = 260;
-  const copy = window.__CONNECT_FOUR_COPY__ || {};
   const config = window.__CONNECT_FOUR_CONFIG__ || window.__CONNECT_FOUR_META__ || {};
+  const lang = (document.documentElement?.lang || '').toLowerCase().startsWith('ko') ? 'ko' : 'en';
+  const copy = window.RPGameCopy || (lang === 'ko' ? {
+    playerOneLabel: '빨강',
+    playerTwoLabel: '노랑',
+    noWinnerLabel: '없음',
+    dailyModeLabel: '오늘의 판',
+    wonLabel: '승리',
+    drawLabel: '무승부',
+    playingLabel: '진행 중',
+    readyLabel: '준비',
+    dailyWinStatus: '오늘의 도전을 이겼습니다.',
+    winStatusSuffix: '이겼습니다. 새 판으로 다시 시작하세요.',
+    dailyDrawStatus: '오늘의 도전이 가득 찼습니다. 새 판으로 다시 시도하세요.',
+    drawStatus: '보드가 가득 찼습니다. 새 게임으로 다시 시작하세요.',
+    cpuThinkingStatus: 'CPU가 다음 수를 고르고 있습니다.',
+    dailyStatus: '오늘의 도전은 모두 같은 시작 보드를 사용합니다. 가장 적은 수로 이겨 보세요.',
+    turnStatusSuffix: '차례입니다. 열을 골라 주세요.',
+    readyStatus: '열을 골라 시작하세요.',
+    cpuHint: '가벼운 CPU와 대전하거나 로컬 2인 모드로 바꿔 보세요.',
+    localHint: '기기를 번갈아 넘기거나 방향키와 Enter를 사용할 수 있습니다.',
+    modeDailyLabel: '오늘의 판',
+    modeCpuLabel: 'CPU 대전',
+    modeLocalLabel: '로컬 2인',
+    modeDailyBadge: '오늘의 판',
+    modeCpuBadge: 'vs CPU',
+    modeLocalBadge: '로컬 2인',
+    dailyBestLabel: '오늘의 최고',
+    dropColumnLabel: '열에 놓기',
+    columnFullLabel: '가득 참',
+    dropHereLabel: '놓기',
+    emptyCellLabel: '빈 칸',
+    columnLabel: '열',
+    discLabel: '돌',
+    cpuOnButton: 'CPU 켜짐',
+    cpuOffButton: 'CPU 꺼짐',
+    turnBadgeSuffix: '차례',
+    mobileFlowCpu: '돌을 놓은 뒤 컴퓨터의 수를 기다리세요.',
+    mobileFlowLocal: '한 기기에서 두 사람이 번갈아 돌을 놓으세요.',
+    startButton: '시작',
+    restartButton: '다시 시작',
+    dailyReadyStatus: '오늘의 도전은 모두 같은 시작 보드를 사용합니다.',
+    firstPlayNote: '열을 골라 시작하세요.'
+  } : {
+    playerOneLabel: 'Red',
+    playerTwoLabel: 'Yellow',
+    noWinnerLabel: 'None',
+    dailyModeLabel: 'Daily challenge',
+    wonLabel: 'Won',
+    drawLabel: 'Draw',
+    playingLabel: 'Playing',
+    readyLabel: 'Ready',
+    dailyWinStatus: "wins today's challenge.",
+    winStatusSuffix: 'wins. Reset for another round.',
+    dailyDrawStatus: "Today's challenge is full. Reset and try again tomorrow.",
+    drawStatus: 'The board is full. Reset for a new game.',
+    cpuThinkingStatus: 'CPU is lining up the next move.',
+    dailyStatus: "Today's challenge uses the same starting board for everyone. Try to win in the fewest moves.",
+    turnStatusSuffix: 'to move. Choose a column.',
+    readyStatus: 'Choose a column to start.',
+    cpuHint: 'Play against a light CPU, or switch back to local two-player mode.',
+    localHint: 'Pass the device back and forth or use arrow keys plus Enter.',
+    modeDailyLabel: 'Daily challenge',
+    modeCpuLabel: 'Solo vs CPU',
+    modeLocalLabel: 'Local two-player',
+    modeDailyBadge: 'Daily challenge',
+    modeCpuBadge: 'vs CPU',
+    modeLocalBadge: 'Local two-player',
+    dailyBestLabel: 'Daily best',
+    dropColumnLabel: 'Drop in column',
+    columnFullLabel: 'Full',
+    dropHereLabel: 'Drop',
+    emptyCellLabel: 'Empty slot',
+    columnLabel: 'column',
+    discLabel: 'disc',
+    cpuOnButton: 'CPU on',
+    cpuOffButton: 'CPU off',
+    startButton: 'Start',
+    restartButton: 'Restart',
+    dailyReadyStatus: "Today's challenge uses the same starting board for everyone.",
+    firstPlayNote: 'Choose a column to start.'
+  });
 
   function byId(...ids) {
     for (const id of ids) {
@@ -181,7 +261,7 @@
         : state.phase === 'draw'
           ? (copy.drawLabel || 'Draw')
           : (state.mode === 'daily'
-            ? (copy.dailyTurnBadge || `${playerName(state.currentPlayer)} to move`)
+            ? (copy.dailyTurnBadge ? `${playerName(state.currentPlayer)} · ${copy.dailyTurnBadge}` : `${playerName(state.currentPlayer)} ${copy.turnBadgeSuffix || 'to move'}`)
             : `${playerName(state.currentPlayer)} ${copy.turnBadgeSuffix || 'turn'}`);
       turnBadgeEl.dataset.state = state.mode === 'daily' ? 'daily' : (state.currentPlayer === 1 ? 'red' : 'yellow');
     }
@@ -528,7 +608,7 @@
       [3, 1, 4, 2, 5, 3],
       [3, 5, 2, 4, 1, 3]
     ];
-    const startIndex = Math.floor(createRng(seed ^ 0x9e3779b9)() * openingOrders.length);
+    const startIndex = (seed >>> 0) % openingOrders.length;
     for (let offset = 0; offset < openingOrders.length; offset += 1) {
       const sequence = openingOrders[(startIndex + offset) % openingOrders.length];
       const board = createBoard();

@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-tw" data-third-party="ads">
 <head>
+    <meta name="google-adsense-account" content="ca-pub-1010168647313500">
   <script>(function(){window.__rltBootLang='zh-tw';try{window.localStorage.setItem('rlt-lang','zh-tw');}catch(e){}})();</script>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -11,7 +12,7 @@
   'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
   })(window,document,'script','dataLayer','GTM-P4JDC9CR');</script>
   <!-- End Google Tag Manager -->
-  <link rel="icon" href="/favicon-r.svg" type="image/svg+xml" />
+  <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
     <link rel="preconnect" href="https://www.googletagmanager.com">
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
@@ -101,7 +102,7 @@
         if (v.indexOf('nl') === 0) return 'nl';
         return v;
       }
-      var lang = null;
+      var lang = document.documentElement.lang;
       var params = new URLSearchParams(window.location.search);
       var forced = normalizeLang(params.get('lang'));
       if (supported.indexOf(forced) !== -1) lang = forced;
@@ -199,31 +200,11 @@
   }
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
+  <link rel="stylesheet" href="/assets/css/pick-base.css">
+  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
   <script type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif']
-          },
-          animation: {
-            'soft-pulse': 'softPulse 1.8s ease-in-out infinite'
-          },
-          keyframes: {
-            softPulse: {
-              '0%, 100%': { opacity: '0.65' },
-              '50%': { opacity: '1' }
-            }
-          }
-        }
-      }
-    };
-  </script>
+
 
   <style>
     :root {
@@ -532,9 +513,12 @@
     </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-tools.css">
 </head>
 
-<body class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
+<body data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
   height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
@@ -582,7 +566,7 @@
     </div>
   </header>
 
-  <section class="mobile-tool-nav md:hidden relative z-[120] border-b border-slate-200/70 bg-white/90 backdrop-blur">
+  <section data-rp-old-nav class="mobile-tool-nav md:hidden relative z-[120] border-b border-slate-200/70 bg-white/90 backdrop-blur">
     <div class="px-4 py-2 overflow-x-auto hide-scrollbar">
       <nav class="flex items-center gap-2 min-w-max">
         <a id="mnav-spin" href="/zh-tw/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">轉盤</a>
@@ -596,7 +580,7 @@
   </section>
 
   <main class="flex-grow flex flex-col">
-    <section class="dice-hero pt-10 pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
+    <section data-rp-heading class="dice-hero pt-10 pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
       <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">擲骰子</h1>
       <p id="hero-subtitle" class="text-base md:text-lg text-slate-500 font-normal">一次可擲 1 到 12 顆骰子，適合桌遊、課堂活動、隨機點數與快速判斷。</p>
     </section>
@@ -2530,8 +2514,12 @@
         setBanner(t('bannerAssets'), 'text-slate-500');
 
         try {
-          const res = await fetch(DICE_GLB_URL, { method: 'GET', cache: 'no-store' });
-          if (!res.ok) throw new Error('dice asset missing');
+          const model = state.dice[0].model;
+          if (!model.loaded) await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(new Error('Dice load timeout')), 25000);
+            model.addEventListener('load', () => { clearTimeout(timeout); resolve(); }, {once: true});
+            model.addEventListener('error', e => { clearTimeout(timeout); reject(e); }, {once: true});
+          });
           state.assets.ready = true;
           ui.assetStatus.textContent = t('assetReady');
           setBanner(t('bannerReady'), 'text-slate-500');
@@ -2767,6 +2755,7 @@
           setBanner(t('bannerDone', { sum, rolls: finalValues.join(', ') }), 'text-green-600');
           updateCumulativeStats(finalValues);
           updateParityReport(sum);
+        document.dispatchEvent(new CustomEvent('rp:dice-result', { detail: { rolls: finalValues.slice() } }));
           state.rolling = false;
           ui.rollButton.disabled = false;
           syncDiceInteractivity();
@@ -2924,5 +2913,7 @@
     <a href="/zh-tw/coinflip/" style="margin-right:12px">擲硬幣</a>
     <a href="/zh-tw/dice/">擲骰子</a>
   </nav>
+  <script src="/assets/js/pick-core.js"></script>
+  <script src="/assets/js/pick-tools.js"></script>
 </body>
 </html>

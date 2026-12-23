@@ -22,10 +22,8 @@
   const MAX_PARTICIPANTS = 15;
   const COMPLEXITY_DEFAULT = "3";
   const SPEED_DEFAULT = "1";
-  const MIN_ROUTE_DURATION_MS = 2000;
-  const ARRIVAL_ADVANCE_MS = 500;
   const PATH_COLORS = [
-    "#0f172a", "#1d4ed8", "#0f766e", "#b45309", "#7c3aed",
+    "#5146ed", "#bd4345", "#087462", "#955900", "#8144bd",
     "#be123c", "#0369a1", "#334155", "#4d7c0f", "#9f1239"
   ];
 
@@ -307,7 +305,67 @@
   }
 
   function setProgress(running) {
-    ui.progressText.textContent = running ? t("progressRunning") : t("progressIdle");
+    const total = state.ladderData ? state.ladderData.n : 0;
+    const count = state.completedRoutes.size;
+    ui.progressText.textContent = count + " / " + total;
+    ui.progressText.setAttribute("aria-label", (running ? t("progressRunning") : t("resultTitle")) + " " + ui.progressText.textContent);
+    const busy = running || state.queue.length > 0;
+    for (const control of [ui.inputParticipants, ui.inputResults, ui.presetTeam, ui.presetSeat, ui.presetClass,
+      ui.btnClearParticipants, ui.btnClearResults, ui.btnAutoFill, ui.btnAutoTrim, ui.sliderComplexity, ui.btnGenerate]) {
+      if (control) control.disabled = busy;
+    }
+    for (const button of [ui.btnPlayAll, ui.btnPlayAllFooter]) {
+      if (button) button.disabled = count >= total || (running && !state.queue.length);
+    }
+    for (const button of ui.downloadActions.children) button.disabled = !count || busy;
+  }
+
+  function setupBoard() {
+    const shell = document.getElementById("ladder-shell");
+    const track = document.createElement("div");
+    track.className = "rp-ladder-track";
+    track.append(ui.nodesTop, ui.svg.parentNode, ui.nodesBottom);
+    shell.prepend(track);
+    ui.track = track;
+    ui.labelParticipants.parentNode.querySelector("iconify-icon")?.replaceWith(window.RLTUtils.drawIcon("users-round"));
+    ui.labelResults.parentNode.querySelector("iconify-icon")?.replaceWith(window.RLTUtils.drawIcon("list"));
+    ui.ladderEmpty.querySelector("iconify-icon")?.replaceWith(window.RLTUtils.drawIcon("waypoints", 32));
+    ui.inputParticipants.setAttribute("aria-labelledby", "label-participants");
+    ui.inputResults.setAttribute("aria-labelledby", "label-results");
+    ui.sliderComplexity.setAttribute("aria-labelledby", "label-complexity");
+    ui.sliderSpeed.setAttribute("aria-labelledby", "label-speed");
+    for (const slider of [ui.sliderSpeed, ui.sliderComplexity]) slider.parentNode.removeAttribute("aria-hidden");
+    ui.resultsList.setAttribute("aria-live", "polite");
+    ui.progressText.setAttribute("role", "status");
+    ui.downloadActions = document.createElement("div");
+    ui.downloadActions.className = "rp-draw-actions";
+    ui.resultTitle.parentNode.append(ui.progressText, ui.downloadActions);
+    for (const format of ["copy", "txt", "csv"]) {
+      const button = document.createElement("button");
+      button.id = "ladder-" + format;
+      button.type = "button";
+      button.textContent = t(format);
+      button.addEventListener("click", () => exportResults(format));
+      ui.downloadActions.append(button);
+    }
+  }
+
+  async function exportResults(format) {
+    if (!state.ladderData || !state.completedRoutes.size || state.playing) return;
+    const rows = [...state.completedRoutes].map(i => [state.participants[i], state.results[state.ladderData.routes[i].end]]);
+    const name = "randomly-pick-ladder-" + Date.now();
+    if (format === "csv") {
+      window.RLTUtils.downloadCsv(name + ".csv", [[t("labelParticipants"), t("labelResults")], ...rows]);
+      return;
+    }
+    const text = rows.map(row => row.join("\t")).join("\r\n");
+    if (format === "txt") {
+      window.RLTUtils.downloadText(name + ".txt", "\uFEFF" + text);
+    } else if (await window.RLTUtils.copyText(text, t("copy"))) {
+      const button = document.getElementById("ladder-copy");
+      button.textContent = "✓";
+      setTimeout(() => { button.textContent = t("copy"); }, 1500);
+    }
   }
 
   function setPlayAllUi(active) {
@@ -380,7 +438,8 @@
     ui.emptyMain.textContent = t("emptyMain");
     ui.emptySub.textContent = t("emptySub");
     ui.resultTitle.textContent = t("resultTitle");
-    ui.noResults.textContent = t("noResults");
+    if (ui.noResults) ui.noResults.textContent = t("noResults");
+    for (const button of ui.downloadActions.children) button.textContent = t(button.id.slice(7));
     var localeUi = localeUiLabels[state.locale] || localeUiLabels.en;
     var langButtonText = localeUi.button;
     var langSearchPlaceholder = localeUi.search;
@@ -437,7 +496,7 @@
     const opts = options || {};
     const allowDuplicates = !!opts.allowDuplicates;
     const tokens = String(text || "")
-      .split(/[\n\r\t,;|/\\·•ㆍ،，、]+/g)
+      .split(ui.inputParticipants.dataset.sheet === "1" ? /[\r\n\t]+/g : /[\n\r\t,;|/\\·•ㆍ،，、]+/g)
       .map((v) => v.trim())
       .filter(Boolean);
 
@@ -458,7 +517,7 @@
     const opts = options || {};
     const allowDuplicates = !!opts.allowDuplicates;
     const chunks = String(text || "")
-      .split(/[\n\r,]+/g)
+      .split(ui.inputResults.dataset.sheet === "1" ? /[\r\n\t]+/g : /[\n\r\t,]+/g)
       .map((v) => v.trim())
       .filter(Boolean);
     const tokens = [];
@@ -477,7 +536,7 @@
         const label = (match[1] || "").trim();
         const count = Number(match[2]);
         if (label && Number.isFinite(count) && count > 0) {
-          for (let i = 0; i < count; i++) tokens.push(label);
+          for (let i = 0; i < count && tokens.length <= MAX_PARTICIPANTS; i++) tokens.push(label);
         }
         cursor = match.index + match[0].length;
       }
@@ -527,6 +586,10 @@
     return list.join(", ");
   }
 
+  function joinResults(items) {
+    return items.join(ui.inputResults.dataset.sheet === "1" ? "\n" : ", ");
+  }
+
   function parsedParticipants() {
     return parseLadderEntries(ui.inputParticipants.value, { allowDuplicates: false });
   }
@@ -540,6 +603,20 @@
     const r = parsedResults();
     ui.countParticipants.textContent = t("countPeople", { n: p.length });
     ui.countResults.textContent = t("countItems", { n: r.length });
+    ui.btnAutoFill.hidden = p.length <= r.length;
+    ui.btnAutoTrim.hidden = p.length >= r.length;
+    if (ui.participantsLimitHint) ui.participantsLimitHint.classList.toggle("hidden", p.length <= MAX_PARTICIPANTS);
+    if (state.ladderData && (JSON.stringify(p) !== JSON.stringify(state.participants) ||
+        JSON.stringify(r) !== JSON.stringify(state.results))) {
+      state.ladderData = null;
+      state.participants = [];
+      state.results = [];
+      state.completedRoutes.clear();
+      ui.track.hidden = true;
+      ui.ladderEmpty.classList.remove("hidden");
+      renderResultsTable();
+      setProgress(false);
+    }
     if (state.applyingPreset) return;
     ui.mismatchAlert.classList.toggle("hidden", !(p.length > 0 && p.length !== r.length));
   }
@@ -549,7 +626,7 @@
     const r = parsedResults();
     if (p.length <= r.length) return;
     const out = buildBalancedResults(r, p.length);
-    ui.inputResults.value = out.join(", ");
+    ui.inputResults.value = joinResults(out);
     updateCounts();
     saveState();
   }
@@ -558,18 +635,20 @@
     const p = parsedParticipants();
     const r = parsedResults();
     if (r.length <= p.length) return;
-    ui.inputResults.value = r.slice(0, p.length).join(", ");
+    ui.inputResults.value = joinResults(r.slice(0, p.length));
     updateCounts();
     saveState();
   }
 
   function clearParticipants() {
+    delete ui.inputParticipants.dataset.sheet;
     ui.inputParticipants.value = "";
     updateCounts();
     saveState();
   }
 
   function clearResults() {
+    delete ui.inputResults.dataset.sheet;
     ui.inputResults.value = "";
     updateCounts();
     saveState();
@@ -620,13 +699,15 @@
         }
       }
     };
-    const pack = (data[type] && data[type][state.locale]) || data[type].ko;
+    const pack = data[type][state.locale] || data[type].en;
     state.applyingPreset = true;
     try {
       if (document.activeElement && typeof document.activeElement.blur === "function") {
         document.activeElement.blur();
       }
       const mobile = window.matchMedia && window.matchMedia("(max-width: 1023px)").matches;
+      delete ui.inputParticipants.dataset.sheet; delete ui.inputResults.dataset.sheet;
+      delete ui.inputParticipants.dataset.example; delete ui.inputResults.dataset.example;
       ui.inputParticipants.value = mobile ? pack.p.join(", ") : pack.p.join("\n");
       ui.inputResults.value = formatPresetResults(type, pack.r);
       buildLadder();
@@ -638,13 +719,7 @@
     }
   }
 
-  function applyDefaultExampleIfEmpty() {
-    let force = false;
-    if (arguments && arguments.length > 0) force = !!arguments[0];
-    const currentParticipants = parsedParticipants();
-    const currentResults = parsedResults();
-    if (!force && (currentParticipants.length > 0 || currentResults.length > 0)) return;
-
+  function showExample() {
     const localizedResults = {
       ko: "A팀(3), B팀(3)",
       en: "Team A(3), Team B(3)",
@@ -685,20 +760,10 @@
       };
     }
 
-    ui.inputParticipants.value = mobile ? sample.participants.join(", ") : sample.participants.join("\n");
+    ui.inputParticipants.value = sample.participants.slice(0, 6).join(mobile ? ", " : "\n");
     ui.inputResults.value = sample.results;
-  }
-
-  function isMobileViewport() {
-    return !!(window.matchMedia && window.matchMedia("(max-width: 1023px)").matches);
-  }
-
-  function applyMobileDefaultLadderAlways() {
-    if (!isMobileViewport()) return;
-    applyDefaultExampleIfEmpty(true);
-    updateCounts();
+    ui.inputParticipants.dataset.example = ui.inputResults.dataset.example = "1";
     buildLadder();
-    saveState();
   }
 
   function getX(col, n) {
@@ -712,7 +777,7 @@
 
   function buildLadderData(participants, results) {
     const n = participants.length;
-    const comp = Math.max(0, Math.min(6, Number(ui.sliderComplexity.value) || Number(COMPLEXITY_DEFAULT)));
+    const comp = Math.max(0, Math.min(6, Number(ui.sliderComplexity.value)));
     const rows = Math.max(10, n * 2 + comp * 2);
     const rungs = [];
     const rungSet = new Set();
@@ -956,19 +1021,9 @@
       .map(([k]) => k)
       .sort();
 
-    const palette = ["#0f766e", "#1d4ed8", "#b45309", "#7c3aed", "#0369a1", "#9f1239"];
+    const palette = ["#5146ed", "#bd4345", "#087462", "#955900", "#8144bd", "#0369a1"];
     const idx = Math.max(0, repeatedLabels.indexOf(normalized));
     return palette[idx % palette.length];
-  }
-
-  function hasDuplicateResultLabels() {
-    const counts = new Map();
-    for (const value of state.results) {
-      const key = normalizeLabel(value);
-      counts.set(key, (counts.get(key) || 0) + 1);
-      if ((counts.get(key) || 0) > 1) return true;
-    }
-    return false;
   }
 
   function applyMatchColor(startIndex, endIndex, color) {
@@ -1006,6 +1061,15 @@
     ui.nodesBottom.innerHTML = "";
     if (!state.ladderData) return;
 
+    ui.track.hidden = false;
+    ui.track.style.setProperty("--columns", state.ladderData.n);
+    // Keep common name endings and team letters readable on narrow displays.
+    const words = [...state.participants, ...state.results];
+    const measure = document.createElement("canvas").getContext("2d");
+    measure.font = '650 14px "Pretendard Variable", system-ui, sans-serif';
+    const width = Math.ceil(Math.max(...words.map(word => measure.measureText(word).width)));
+    ui.track.style.setProperty("--label-width", Math.min(132, width) + "px");
+    ui.track.parentNode.scrollLeft = 0;
     const fontClass = state.ladderData.n > 12 ? "text-[10px]" : "text-[11px]";
 
     state.participants.forEach((name, i) => {
@@ -1013,6 +1077,7 @@
       btn.className = `ladder-node w-12 h-8 ${fontClass} font-medium rounded border border-slate-200 bg-white text-slate-700 shadow-sm truncate px-1 flex-shrink-0`;
       btn.textContent = name;
       btn.title = name;
+      btn.dir = "auto";
       btn.addEventListener("click", () => playRoute(i));
       ui.nodesTop.appendChild(btn);
     });
@@ -1023,6 +1088,10 @@
       item.id = `result-node-${i}`;
       item.textContent = label;
       item.title = label;
+      item.dir = "auto";
+      const color = getLabelColor(label, i);
+      item.style.background = hexToRgba(color, 0.1);
+      item.style.color = color;
       ui.nodesBottom.appendChild(item);
     });
 
@@ -1043,7 +1112,12 @@
       const row = document.createElement("div");
       row.className = "p-2.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 transition-colors";
       row.id = `table-row-${i}`;
-      row.innerHTML = `<p class="text-[11px] font-medium text-slate-900 truncate">${name}</p><p id="table-result-${i}" class="mt-1 text-xs font-semibold text-slate-400 truncate">?</p>`;
+      const entry = document.createElement("p");
+      const result = document.createElement("p");
+      entry.textContent = name;
+      result.id = "table-result-" + i;
+      result.textContent = "?";
+      row.append(entry, result);
       ui.resultsList.appendChild(row);
     });
   }
@@ -1075,15 +1149,19 @@
 
     const route = state.ladderData.routes[index];
     const color = getLabelColor(state.results[route.end], index);
-    const routeStrokeColor = hasDuplicateResultLabels() ? "#0f172a" : color;
     const d = buildPathD(route);
 
     Array.from(ui.nodesTop.children).forEach((node) => node.classList.remove("active"));
     ui.nodesTop.children[index].classList.add("active");
+    const shell = ui.track.parentNode;
+    if (shell.scrollWidth > shell.clientWidth) {
+      const x = ui.nodesTop.children[index].offsetLeft + ui.nodesTop.children[index].offsetWidth / 2;
+      shell.scrollTo({left: x - shell.clientWidth / 2, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth"});
+    }
 
     const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
     path.setAttribute("d", d);
-    path.setAttribute("stroke", routeStrokeColor);
+    path.setAttribute("stroke", "#5146ed");
     path.setAttribute("stroke-width", "4");
     path.setAttribute("fill", "none");
     path.setAttribute("stroke-linecap", "round");
@@ -1091,22 +1169,25 @@
     path.setAttribute("vector-effect", "non-scaling-stroke");
     ui.gActive.appendChild(path);
 
-    const len = path.getTotalLength();
+    // Non-scaling SVG strokes use screen pixels. Account for the responsive aspect ratio.
+    const rect = ui.svg.getBoundingClientRect();
+    const len = route.pathNodes.slice(1).reduce((total, point, i) => {
+      const from = route.pathNodes[i];
+      return total + Math.abs(point.col - from.col) * rect.width / state.ladderData.n
+        + Math.abs(point.row - from.row) * rect.height / state.ladderData.rows;
+    }, 0);
     path.style.strokeDasharray = String(len);
     path.style.strokeDashoffset = String(len);
     path.getBoundingClientRect();
 
     const speed = Math.max(1, Math.min(5, Number(ui.sliderSpeed.value) || Number(SPEED_DEFAULT)));
     const speedRatio = (speed - 1) / 4;
-    const baseDuration = 4100 - speedRatio * 2100;
-    const lengthFactor = Math.max(0.92, Math.min(1.1, len / 980));
-    const duration = Math.max(MIN_ROUTE_DURATION_MS, Math.round(baseDuration * lengthFactor));
+    const duration = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 2200 - 1600 * speedRatio;
     path.style.transition = `stroke-dashoffset ${duration}ms linear`;
     path.style.strokeDashoffset = "0";
 
-    await new Promise((resolve) => {
+    if (duration) await new Promise((resolve) => {
       let done = false;
-      const startedAt = performance.now();
       const finish = () => {
         if (done) return;
         done = true;
@@ -1118,20 +1199,11 @@
         finish();
       };
       path.addEventListener("transitionend", onEnd, { once: true });
-      const earlyArrivalMs = 900 + ARRIVAL_ADVANCE_MS;
-      const tick = (now) => {
-        if (done) return;
-        if (now - startedAt >= Math.max(0, duration - earlyArrivalMs)) {
-          finish();
-          return;
-        }
-        requestAnimationFrame(tick);
-      };
-      requestAnimationFrame(tick);
       // Hard fallback in case browser throttles animation frames heavily.
       const hardFallbackTimer = setTimeout(finish, duration + 120);
     });
 
+    path.style.strokeDasharray = "none";
     ui.nodesTop.children[index].classList.remove("active");
     ui.nodesTop.children[index].classList.add("done");
 
@@ -1159,6 +1231,8 @@
       setPlayAllUi(false);
       return;
     }
+    if (state.playing) return;
+    if (window.innerWidth < 1024) ui.track.parentNode.scrollIntoView({block: "nearest"});
 
     const remaining = [];
     for (let i = 0; i < state.participants.length; i++) {
@@ -1177,9 +1251,13 @@
 
     state.queue = [];
     setPlayAllUi(false);
+    if (window.innerWidth < 1024 && state.completedRoutes.size === state.ladderData?.n) {
+      ui.resultsCard.scrollIntoView({block: "nearest"});
+    }
   }
 
   function buildLadder() {
+    if (state.playing) return;
     const participants = parsedParticipants();
     let results = parsedResults();
 
@@ -1194,17 +1272,13 @@
     }
 
     if (participants.length !== results.length) {
-      if (participants.length > results.length) {
-        results = buildBalancedResults(results, participants.length);
-      } else {
-        results = results.slice(0, participants.length);
-      }
+      updateCounts();
+      ui.inputResults.focus();
+      return;
     }
     results = interleaveResults(results);
     results = Random.shuffle(results);
-    ui.inputResults.value = results.join(", ");
-    updateCounts();
-
+    ui.inputResults.value = joinResults(results);
     state.participants = participants;
     state.results = results;
     state.completedRoutes.clear();
@@ -1212,6 +1286,7 @@
     state.playing = false;
 
     state.ladderData = buildLadderData(participants, results);
+    updateCounts();
 
     ui.ladderEmpty.classList.add("hidden");
     drawBase();
@@ -1290,9 +1365,12 @@
   function saveState() {
     const payload = {
       locale: state.locale,
+      participantCells: ui.inputParticipants.dataset.sheet === "1",
+      resultCells: ui.inputResults.dataset.sheet === "1",
       participantsText: ui.inputParticipants.value,
       resultsText: ui.inputResults.value,
       speed: ui.sliderSpeed.value,
+      complexity: ui.sliderComplexity.value,
       completedRoutes: Array.from(state.completedRoutes),
       ladderData: state.ladderData
     };
@@ -1307,25 +1385,32 @@
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) {
-        applyDefaultExampleIfEmpty();
+        showExample();
         return;
       }
       const saved = JSON.parse(raw);
 
+      if (saved.participantCells) ui.inputParticipants.dataset.sheet = "1";
+      if (saved.resultCells) ui.inputResults.dataset.sheet = "1";
       ui.inputParticipants.value = saved.participantsText || "";
       ui.inputResults.value = saved.resultsText || "";
-      ui.sliderComplexity.value = COMPLEXITY_DEFAULT;
-      ui.sliderSpeed.value = SPEED_DEFAULT;
+      ui.sliderComplexity.value = saved.complexity ?? COMPLEXITY_DEFAULT;
+      ui.sliderSpeed.value = saved.speed ?? SPEED_DEFAULT;
 
       const participants = parsedParticipants();
-      const results = interleaveResults(parsedResults());
+      const results = parsedResults();
 
-      if (saved.ladderData && Array.isArray(saved.ladderData.routes) && participants.length >= 2 && participants.length <= MAX_PARTICIPANTS) {
+      const n = participants.length;
+      const routes = saved.ladderData?.routes;
+      if (n === results.length && n >= 2 && n <= MAX_PARTICIPANTS && saved.ladderData?.n === n &&
+          Array.isArray(routes) && routes.length === n &&
+          routes.every((route, i) => route.start === i && Number.isInteger(route.end) && route.end >= 0 && route.end < n && Array.isArray(route.pathNodes)) &&
+          new Set(routes.map(route => route.end)).size === n) {
         state.participants = participants;
         state.results = results.slice(0, participants.length);
-        ui.inputResults.value = state.results.join(", ");
+        ui.inputResults.value = joinResults(state.results);
         state.ladderData = saved.ladderData;
-        state.completedRoutes = new Set(Array.isArray(saved.completedRoutes) ? saved.completedRoutes : []);
+        state.completedRoutes = new Set(Array.isArray(saved.completedRoutes) ? saved.completedRoutes.filter(i => Number.isInteger(i) && i >= 0 && i < n) : []);
 
         ui.ladderEmpty.classList.add("hidden");
         drawBase();
@@ -1348,7 +1433,7 @@
         });
       }
     } catch (e) {
-      applyDefaultExampleIfEmpty();
+      if (!ui.inputParticipants.value && !ui.inputResults.value) showExample();
     }
   }
 
@@ -1459,8 +1544,8 @@
     });
   }
 
+  setupBoard();
   restoreState();
-  applyMobileDefaultLadderAlways();
   bindEvents();
   applyI18n();
   updateCounts();

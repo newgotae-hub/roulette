@@ -102,7 +102,7 @@ function extractAttributeById(html, id, attr) {
   const tagMatch = html.match(new RegExp(`<[^>]*\\bid="${escapeRegExp(id)}"[^>]*>`, 'i'));
   if (!tagMatch) return null;
   const attrMatch = tagMatch[0].match(new RegExp(`\\b${escapeRegExp(attr)}="([^"]*)"`, 'i'));
-  return attrMatch ? attrMatch[1] : null;
+  return attrMatch ? attrMatch[1].replace(/\r\n/g, '\n') : null;
 }
 
 function extractCodeById(html, id) {

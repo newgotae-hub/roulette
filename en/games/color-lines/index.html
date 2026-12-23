@@ -1,158 +1,120 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Color Lines | Randomly Pick</title>
-  <meta name="description" content="Play Color Lines in the browser. Move one ball at a time, connect five in a row, and read the next colors before the board fills up." />
-  <meta name="robots" content="index,follow" />
-  <link rel="canonical" href="https://randomly-pick.com/en/games/color-lines/" />
-  <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/games/color-lines/" />
-  <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/games/color-lines/" />
-  <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/games/color-lines/" />
-  <link rel="stylesheet" href="/assets/css/games-color-lines.css?v=20260322-cl1" />
-  <link rel="icon" href="/favicon-r.svg" type="image/svg+xml" />
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Color Lines | Randomly Pick</title>
+<meta name="description" content="Play Color Lines in the browser. Move one ball at a time, connect five in a row, and read the next colors before the board fills up." />
+<link rel="canonical" href="https://randomly-pick.com/en/games/color-lines/" />
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/games/color-lines/" />
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/games/color-lines/" />
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/games/color-lines/" />
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/games/color-lines/" />
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/games/color-lines/" />
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/games/color-lines/" />
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/games/color-lines/" />
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/games/color-lines/" />
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/games/color-lines/" />
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/games/color-lines/" />
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/games/color-lines/" />
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/games/color-lines/" />
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/games/color-lines/" />
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/games/color-lines/" />
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/games/color-lines/" />
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/games/color-lines/" />
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/games/color-lines/" />
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/games/color-lines/" />
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/games/color-lines/" />
+<meta property="og:title" content="Color Lines | Randomly Pick" />
+<meta property="og:url" content="https://randomly-pick.com/en/games/color-lines/" />
+<meta property="og:description" content="Play Color Lines in the browser. Move one ball at a time, connect five in a row, and read the next colors before the board fills up." />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Randomly Pick" />
+<meta property="og:locale" content="en_US" />
+<meta property="og:image" content="https://randomly-pick.com/og/og-en.svg" />
+<meta name="robots" content="index,follow" />
+<link href="/assets/css/games-color-lines.css?v=20260322-cl1" rel="stylesheet"/>
+<link href="/assets/rp-mark.svg" rel="icon" type="image/svg+xml"/>
+<link href="/assets/css/pick-font.css" rel="stylesheet"/>
+<link href="/assets/css/pick-games.css" rel="stylesheet"/>
+<script defer src="/assets/js/pick-games.js"></script>
 </head>
-<body>
-  <main class="cl-wrap">
-    <header class="cl-topbar">
-      <div class="cl-brand">
-        <div class="cl-brand-mark">R.</div>
-        <div>
-          <div class="cl-brand-name">Randomly Pick</div>
-          <div class="cl-brand-sub">Color Lines</div>
-        </div>
-      </div>
-      <nav class="cl-nav" aria-label="Primary">
-        <a href="/en/">Home</a>
-        <a href="/en/games/" class="is-active" aria-current="page">Games</a>
-        <a href="/en/luckydraw/">Lucky Draw</a>
-        <a href="/en/ladder/">Ladder Draw</a>
-        <a href="/en/team-generator/">Team Split</a>
-        <a href="/en/coinflip/">Coin Flip</a>
-        <a href="/en/dice/">Dice Roll</a>
-      </nav>
-    </header>
-
-    <section class="cl-hero">
-      <span class="cl-eyebrow">Board puzzle</span>
-      <h1 class="cl-title">Color Lines</h1>
-      <p class="cl-lede">Move one ball at a time, connect five matching colors in a row, and stay ahead of the next three pieces before the board gets crowded. It is a quieter strategy game than Snake, but still easy to restart in one tap.</p>
-      <div class="cl-actions">
-        <a class="cl-button is-primary" href="#play-area">Start board</a>
-        <a class="cl-button" href="/en/games/">Back to Games</a>
-      </div>
-      <div class="cl-chips" aria-label="Game highlights">
-        <span class="cl-chip">Tap to select and move</span>
-        <span class="cl-chip">Next 3 colors visible</span>
-        <span class="cl-chip">Daily challenge</span>
-        <span class="cl-chip">Deterministic QA hooks</span>
-      </div>
-      <div class="cl-tag-row" aria-label="Current game state">
-        <span id="color-lines-tag" class="cl-tag" data-state="ready">Free · Ready</span>
-      </div>
-      <div class="cl-hint" id="color-lines-hint">Tap a colored ball first, then tap an empty cell with an open path. Daily mode gives everyone the same board seed.</div>
-      <div class="cl-mobile-flow" id="color-lines-mobile-flow">On phones, the first tap selects a ball and the second tap sends it. The preview row tells you which colors arrive next if you do not clear a line.</div>
-    </section>
-
-    <div class="cl-layout" id="play-area">
-      <section class="cl-panel" aria-labelledby="board-title">
-        <div class="cl-panel-head">
-          <h2 id="board-title">Game board</h2>
-          <div class="cl-toolbar">
-            <button id="color-lines-reset" type="button">New board</button>
-            <button id="color-lines-daily" type="button">Daily board</button>
-            <button id="color-lines-clear" type="button">Clear selection</button>
-          </div>
-        </div>
-        <div class="cl-board-shell">
-          <div id="color-lines-grid" class="cl-grid" aria-label="Color Lines board"></div>
-        </div>
-        <div class="cl-controls">
-          <div>
-            <div class="cl-stat"><span>Next colors</span><strong id="color-lines-upcoming" class="cl-upcoming"></strong></div>
-          </div>
-          <div>
-            <div class="cl-stats" aria-label="Current game stats">
-              <div class="cl-stat"><span>Score</span><strong id="color-lines-score">0</strong></div>
-              <div class="cl-stat"><span>Best</span><strong id="color-lines-best">0</strong></div>
-              <div class="cl-stat" data-tone="daily"><span>Daily best</span><strong id="color-lines-daily-best">0</strong></div>
-              <div class="cl-stat"><span>Lines cleared</span><strong id="color-lines-lines">0</strong></div>
-              <div class="cl-stat"><span>Moves</span><strong id="color-lines-moves">0</strong></div>
-              <div class="cl-stat"><span>Balls on board</span><strong id="color-lines-balls">0</strong></div>
-              <div class="cl-stat"><span>Selected</span><strong id="color-lines-select">None</strong></div>
-            </div>
-            <div class="cl-status" id="color-lines-status">Pick a ball, then tap an empty cell to move it. If no line is cleared, the next three colors arrive immediately.</div>
-          </div>
-        </div>
-      </section>
-
-      <aside class="cl-panel" aria-labelledby="guide-title">
-        <div class="cl-panel-head"><h2 id="guide-title">How it works</h2></div>
-        <p>Color Lines is about route planning, not speed. Each move is deliberate: open a path, connect five matching colors, and avoid letting the preview pieces trap the center of the board.</p>
-        <div class="cl-section cl-copy-grid" style="margin-top:16px;">
-          <div class="cl-copy-card"><strong>First-play flow</strong><p>The first tap selects a ball. The second tap only works if there is an open route through empty cells, so the board teaches pathfinding without a long tutorial.</p></div>
-          <div class="cl-copy-card"><strong>Daily board</strong><p>Use the daily board when you want the same seed everyone else gets today. That makes this puzzle feel replayable even without a leaderboard.</p></div>
-        </div>
-        <div class="cl-section" style="margin-top:16px;">
-          <div class="cl-section-head"><h2>Why it fits Randomly Pick</h2></div>
-          <p>This page reads like a real product surface, not a thin puzzle embed. It explains the rules, shows upcoming state clearly, and keeps all important information visible in one clean layout.</p>
-        </div>
-      </aside>
-    </div>
-
-    <section class="cl-section" aria-labelledby="howto-title">
-      <div class="cl-section-head">
-        <h2 id="howto-title">How to play</h2>
-        <p>Each turn is about using the current open lanes before the preview row makes the board tighter.</p>
-      </div>
-      <div class="cl-steps">
-        <div class="cl-step"><strong>1. Select a ball.</strong> Tap any filled cell to lock in the color you want to move.</div>
-        <div class="cl-step"><strong>2. Follow an open path.</strong> Only empty-cell routes count, so blocked moves force you to reorganize the board first.</div>
-        <div class="cl-step"><strong>3. Make a line of five.</strong> Horizontal, vertical, and diagonal lines all clear and open space again.</div>
-      </div>
-    </section>
-
-    <section class="cl-section" aria-labelledby="uses-title">
-      <div class="cl-section-head">
-        <h2 id="uses-title">When this game fits</h2>
-        <p>Color Lines works best when you want something thoughtful, tidy, and easy to continue for one more run.</p>
-      </div>
-      <div class="cl-uses">
-        <div class="cl-use"><strong>Calm puzzle breaks</strong> There is no timer, so you can think through a route without rushing.</div>
-        <div class="cl-use"><strong>Daily repeat visits</strong> The shared daily board gives the game a small return loop without adding account systems.</div>
-        <div class="cl-use"><strong>Touch-first strategy</strong> Tap-based movement works naturally on phones and app webviews, while desktop remains clear and precise.</div>
-      </div>
-    </section>
-
-    <section class="cl-section" aria-labelledby="related-title">
-      <div class="cl-section-head">
-        <h2 id="related-title">More Randomly Pick tools</h2>
-        <p>If you want a faster arcade loop or a quick decision tool instead, the rest of the site is still one click away.</p>
-      </div>
-      <div class="cl-related">
-        <a href="/en/games/number-merge/"><strong>Number Merge</strong><br />Stay in the puzzle lane with a merge-focused board.</a>
-        <a href="/en/games/snake/"><strong>Snake</strong><br />Switch to a faster reaction game.</a>
-        <a href="/en/games/brick-breaker/"><strong>Brick Breaker</strong><br />Trade board planning for bounce-angle control.</a>
-        <a href="/en/about/"><strong>About</strong><br />See the product background and site links.</a>
-      </div>
-    </section>
-
-    <section class="cl-trust">
-      <strong>Site links</strong>
-      <div class="cl-links">
-        <a href="/en/about/">About</a>
-        <a href="/en/guides/">Guides</a>
-        <a href="/en/privacy/">Privacy Policy</a>
-        <a href="/en/terms/">Terms</a>
-        <a href="/en/contact/">Contact</a>
-      </div>
-    </section>
-
-    <div class="cl-footer">Randomly Pick · <a href="/en/games/">Games</a></div>
-  </main>
-
-  <script>
+<body class="pg-page pg-detail" data-game="color-lines">
+<header class="pg-head"><nav aria-label="Games">
+<a class="pg-brand" href="/en/"><img alt="" width="32" height="32" src="/assets/rp-mark.svg">Randomly Pick</a>
+<a href="/en/">Home</a><a href="/en/party/">Party draws</a><a aria-current="location" href="/en/games/">Games</a>
+<details class="pg-language"><summary class="pg-lang" aria-label="Language · English"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>English</summary><div>
+<a lang="ko" hreflang="ko" href="/games/color-lines/">한국어</a>
+<a lang="en" hreflang="en" href="/en/games/color-lines/" aria-current="true">English</a>
+<a lang="ja" hreflang="ja" href="/ja/games/color-lines/">日本語</a>
+<a lang="zh-cn" hreflang="zh-cn" href="/zh-cn/games/color-lines/">简体中文</a>
+<a lang="zh-tw" hreflang="zh-tw" href="/zh-tw/games/color-lines/">繁體中文</a>
+<a lang="es" hreflang="es" href="/es/games/color-lines/">Español</a>
+<a lang="fr" hreflang="fr" href="/fr/games/color-lines/">Français</a>
+<a lang="de" hreflang="de" href="/de/games/color-lines/">Deutsch</a>
+<a lang="pt-br" hreflang="pt-br" href="/pt-br/games/color-lines/">Português</a>
+<a lang="hi" hreflang="hi" href="/hi/games/color-lines/">हिन्दी</a>
+<a lang="ar" hreflang="ar" href="/ar/games/color-lines/">العربية</a>
+<a lang="ru" hreflang="ru" href="/ru/games/color-lines/">Русский</a>
+<a lang="id" hreflang="id" href="/id/games/color-lines/">Bahasa Indonesia</a>
+<a lang="tr" hreflang="tr" href="/tr/games/color-lines/">Türkçe</a>
+<a lang="it" hreflang="it" href="/it/games/color-lines/">Italiano</a>
+<a lang="vi" hreflang="vi" href="/vi/games/color-lines/">Tiếng Việt</a>
+<a lang="th" hreflang="th" href="/th/games/color-lines/">ไทย</a>
+<a lang="nl" hreflang="nl" href="/nl/games/color-lines/">Nederlands</a>
+</div></details></nav></header>
+<main class="cl-wrap pg-main">
+<section class="cl-hero pg-intro">
+<h1 class="cl-title">Color Lines</h1>
+<p class="cl-lede">Line up five balls of one color.</p>
+<div class="cl-actions">
+<a class="cl-button is-primary" href="#play-area">Go to board</a>
+</div>
+</section>
+<div class="cl-layout pg-layout" id="play-area">
+<section aria-labelledby="board-title" class="cl-panel">
+<div class="cl-panel-head">
+<h2 id="board-title">Game board</h2>
+<div class="cl-toolbar">
+<button id="color-lines-reset" type="button">New board</button>
+<button id="color-lines-daily" type="button">Daily board</button>
+<button id="color-lines-clear" type="button">Clear selection</button>
+</div>
+</div>
+<div class="cl-board-shell">
+<div aria-label="Color Lines board" class="cl-grid" id="color-lines-grid"></div>
+</div>
+<div class="cl-controls">
+<div>
+<div class="cl-stat"><span>Next colors</span><strong class="cl-upcoming" id="color-lines-upcoming"></strong></div>
+</div>
+<div>
+<div aria-label="Current game stats" class="cl-stats">
+<div class="cl-stat"><span>Score</span><strong id="color-lines-score">0</strong></div>
+<div class="cl-stat"><span>Best</span><strong id="color-lines-best">0</strong></div>
+<div class="cl-stat" data-tone="daily"><span>Daily best</span><strong id="color-lines-daily-best">0</strong></div>
+<div class="cl-stat"><span>Lines cleared</span><strong id="color-lines-lines">0</strong></div>
+<div class="cl-stat"><span>Moves</span><strong id="color-lines-moves">0</strong></div>
+<div class="cl-stat"><span>Balls on board</span><strong id="color-lines-balls">0</strong></div>
+<div class="cl-stat"><span>Selected</span><strong id="color-lines-select">None</strong></div>
+</div>
+<div class="cl-status" id="color-lines-status">Pick a ball, then tap an empty cell to move it. If no line is cleared, the next three colors arrive immediately.</div>
+</div>
+</div>
+</section>
+<aside aria-labelledby="guide-title" class="pg-guide">
+<h2 id="guide-title">How to play</h2>
+<div aria-label="Current game state" class="cl-tag-row">
+<span class="cl-tag" data-state="ready" id="color-lines-tag">Free · Ready</span>
+</div><p>Select a ball and an empty cell it can reach. Five of the same color in a row, column or diagonal disappear.</p><p>Check the upcoming colors and leave a path open through the center of the board.</p>
+<div class="cl-hint" id="color-lines-hint">Tap a colored ball first, then tap an empty cell with an open path. Daily mode gives everyone the same board seed.</div>
+<div class="cl-mobile-flow" id="color-lines-mobile-flow">On phones, the first tap selects a ball and the second tap sends it. The preview row tells you which colors arrive next if you do not clear a line.</div></aside>
+</div>
+<section class="pg-related">
+<h2 id="related-title">More games</h2>
+<div><a href="/en/games/sudoku-mini/"><span class="pg-art" style="background:#eae6ff"><svg aria-hidden="true" focusable="false" viewbox="0 0 240 144"><g transform="rotate(-6 120 72)"><rect fill="#fff" height="118" rx="13" width="118" x="61" y="12"></rect><rect fill="#5b4ce9" height="25" rx="4" width="25" x="67" y="18"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="79.5" y="36">1</text><rect fill="#e7e2ff" height="25" rx="4" width="25" x="94" y="18"></rect><rect fill="#5b4ce9" height="25" rx="4" width="25" x="121" y="18"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="133.5" y="36">3</text><rect fill="#e7e2ff" height="25" rx="4" width="25" x="148" y="18"></rect><rect fill="#e7e2ff" height="25" rx="4" width="25" x="67" y="45"></rect><rect fill="#5b4ce9" height="25" rx="4" width="25" x="94" y="45"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="106.5" y="63">4</text><rect fill="#5b4ce9" height="25" rx="4" width="25" x="121" y="45"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="133.5" y="63">1</text><rect fill="#5b4ce9" height="25" rx="4" width="25" x="148" y="45"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="160.5" y="63">2</text><rect fill="#5b4ce9" height="25" rx="4" width="25" x="67" y="72"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="79.5" y="90">2</text><rect fill="#e7e2ff" height="25" rx="4" width="25" x="94" y="72"></rect><rect fill="#5b4ce9" height="25" rx="4" width="25" x="121" y="72"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="133.5" y="90">4</text><rect fill="#e7e2ff" height="25" rx="4" width="25" x="148" y="72"></rect><rect fill="#5b4ce9" height="25" rx="4" width="25" x="67" y="99"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="79.5" y="117">4</text><rect fill="#5b4ce9" height="25" rx="4" width="25" x="94" y="99"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="106.5" y="117">3</text><rect fill="#5b4ce9" height="25" rx="4" width="25" x="121" y="99"></rect><text fill="#fff" font-size="15" font-weight="850" text-anchor="middle" x="133.5" y="117">2</text><rect fill="#e7e2ff" height="25" rx="4" width="25" x="148" y="99"></rect></g></svg></span><span>Sudoku Mini</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><a href="/en/games/number-merge/"><span class="pg-art" style="background:#ffebc3"><svg aria-hidden="true" focusable="false" viewbox="0 0 240 144"><g transform="rotate(-9 120 72)"><rect fill="#df9f5d" height="47" rx="10" width="47" x="49" y="50"></rect><rect fill="#fff" height="47" rx="10" width="47" x="49" y="45"></rect><text fill="#192644" font-size="24" font-weight="850" text-anchor="middle" x="72" y="77">8</text><rect fill="#df9f5d" height="47" rx="10" width="47" x="98" y="59"></rect><rect fill="#ffc735" height="47" rx="10" width="47" x="98" y="54"></rect><text fill="#192644" font-size="24" font-weight="850" text-anchor="middle" x="121" y="86">16</text><rect fill="#df9f5d" height="47" rx="10" width="47" x="147" y="38"></rect><rect fill="#ff605e" height="47" rx="10" width="47" x="147" y="33"></rect><text fill="#fff" font-size="24" font-weight="850" text-anchor="middle" x="170" y="65">32</text></g></svg></span><span>Number Merge</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a><a href="/en/games/bubble-pop/"><span class="pg-art" style="background:#fce4f5"><svg aria-hidden="true" focusable="false" viewbox="0 0 240 144"><circle cx="45" cy="29" fill="#1fbb86" r="13"></circle><circle cx="41" cy="25" fill="#ffffffc9" r="3"></circle><circle cx="75" cy="29" fill="#4593ff" r="13"></circle><circle cx="71" cy="25" fill="#ffffffc9" r="3"></circle><circle cx="105" cy="29" fill="#ff605e" r="13"></circle><circle cx="101" cy="25" fill="#ffffffc9" r="3"></circle><circle cx="135" cy="29" fill="#5b4ce9" r="13"></circle><circle cx="131" cy="25" fill="#ffffffc9" r="3"></circle><circle cx="165" cy="29" fill="#ffc735" r="13"></circle><circle cx="161" cy="25" fill="#ffffffc9" r="3"></circle><circle cx="195" cy="29" fill="#1fbb86" r="13"></circle><circle cx="191" cy="25" fill="#ffffffc9" r="3"></circle><circle cx="52" cy="57" fill="#ff605e" r="13"></circle><circle cx="48" cy="53" fill="#ffffffc9" r="3"></circle><circle cx="82" cy="57" fill="#5b4ce9" r="13"></circle><circle cx="78" cy="53" fill="#ffffffc9" r="3"></circle><circle cx="112" cy="57" fill="#ffc735" r="13"></circle><circle cx="108" cy="53" fill="#ffffffc9" r="3"></circle><circle cx="142" cy="57" fill="#1fbb86" r="13"></circle><circle cx="138" cy="53" fill="#ffffffc9" r="3"></circle><circle cx="172" cy="57" fill="#4593ff" r="13"></circle><circle cx="168" cy="53" fill="#ffffffc9" r="3"></circle><circle cx="202" cy="57" fill="#ff605e" r="13"></circle><circle cx="198" cy="53" fill="#ffffffc9" r="3"></circle><circle cx="75" cy="85" fill="#1fbb86" r="13"></circle><circle cx="71" cy="81" fill="#ffffffc9" r="3"></circle><circle cx="105" cy="85" fill="#4593ff" r="13"></circle><circle cx="101" cy="81" fill="#ffffffc9" r="3"></circle><circle cx="135" cy="85" fill="#ff605e" r="13"></circle><circle cx="131" cy="81" fill="#ffffffc9" r="3"></circle><circle cx="165" cy="85" fill="#5b4ce9" r="13"></circle><circle cx="161" cy="81" fill="#ffffffc9" r="3"></circle><circle cx="195" cy="85" fill="#ffc735" r="13"></circle><circle cx="191" cy="81" fill="#ffffffc9" r="3"></circle><circle cx="112" cy="113" fill="#5b4ce9" r="13"></circle><circle cx="108" cy="109" fill="#ffffffc9" r="3"></circle><circle cx="142" cy="113" fill="#ffc735" r="13"></circle><circle cx="138" cy="109" fill="#ffffffc9" r="3"></circle></svg></span><span>Bubble Pop</span><svg aria-hidden="true" fill="none" height="20" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="20"><path d="M5 12h14m-6-6 6 6-6 6"></path></svg></a></div></section></main>
+<footer class="pg-footer"><small>© Randomly Pick</small><a id="footer-about" href="/en/about/">About</a><a id="footer-guides" href="/en/guides/">Guides</a><a id="footer-privacy" href="/en/privacy/">Privacy Policy</a><a id="footer-terms" href="/en/terms/">Terms</a><a id="footer-contact" href="/en/contact/">Contact</a></footer>
+<script>
     window.__COLOR_LINES_COPY__ = {
       readyLabel: 'Ready',
       selectedLabel: 'Selected',
@@ -183,6 +145,7 @@
       mode: 'free'
     };
   </script>
-  <script src="/assets/js/games-color-lines.js?v=20260322-cl1"></script>
+<script src="/assets/js/games-runtime-i18n.js"></script>
+<script src="/assets/js/games-color-lines.js?v=20260322-cl1"></script>
 </body>
 </html>

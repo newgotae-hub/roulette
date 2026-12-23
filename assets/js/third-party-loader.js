@@ -1,5 +1,51 @@
 (function () {
   var MIN_ADSENSE_CONTENT_UNITS = 400;
+  // Optional responsive display unit created by the publisher. Never use a sample ID.
+  var GUIDE_SLOT = '4795498111';
+  var CLIENT = 'ca-pub-1010168647313500';
+  var isProduction = location.hostname === 'randomly-pick.com' || location.hostname === 'www.randomly-pick.com';
+  var isPreview = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) &&
+    new URLSearchParams(location.search).get('ad-preview') === '1';
+
+  function reserveGuideSlot() {
+    if (!isPreview && (!isProduction || !/^\d{6,15}$/.test(GUIDE_SLOT))) return null;
+    if (!document.documentElement.matches('[data-third-party~="ads"]') ||
+        getPublisherContentUnits() < MIN_ADSENSE_CONTENT_UNITS || isLocalQaMode()) return null;
+    var intro = document.querySelector('[data-ad-after]') || document.querySelector('#guide > div > .grid') ||
+      document.querySelector('[data-adsense-content] > div > div:first-child');
+    if (!intro || document.querySelector('.rp-ad')) return null;
+    var aside = document.createElement('aside');
+    aside.id = 'rp-ad';
+    aside.className = 'rp-ad';
+    var adLabels={ko:'광고',en:'Advertisement',ja:'広告',zh:'广告','zh-tw':'廣告',es:'Publicidad',fr:'Publicité',de:'Anzeige',pt:'Publicidade',hi:'विज्ञापन',ar:'إعلان',ru:'Реклама',id:'Iklan',tr:'Reklam',it:'Pubblicità',vi:'Quảng cáo',th:'โฆษณา',nl:'Advertentie'};
+    var language = document.documentElement.lang.toLowerCase();
+    aside.setAttribute('aria-label', adLabels[language] || adLabels[language.split('-')[0]] || adLabels.en);
+    var tag = document.createElement('small');
+    tag.textContent = aside.getAttribute('aria-label');
+    aside.appendChild(tag);
+    var unit = document.createElement(isPreview ? 'div' : 'ins');
+    unit.className = isPreview ? 'rp-ad-unit rp-ad-demo' : 'adsbygoogle rp-ad-unit';
+    if (isPreview) {
+      unit.textContent = language === 'ko' ? '광고 위치 미리보기' : aside.getAttribute('aria-label');
+    } else {
+      unit.setAttribute('data-ad-client', CLIENT);
+      unit.setAttribute('data-ad-slot', GUIDE_SLOT);
+    }
+    aside.appendChild(unit);
+    intro.insertAdjacentElement('afterend', aside);
+    if (!isPreview) {
+      // Collapse only ad units that Google reports as unfilled.
+      var watcher = new MutationObserver(function () {
+        var status = unit.getAttribute('data-ad-status');
+        if (!status) return;
+        aside.hidden = status === 'unfilled';
+        watcher.disconnect();
+      });
+      watcher.observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+    }
+    return unit;
+  }
+
   var USERBACK_WIDGET_URL = 'https://static.userback.io/widget/v1.js';
   var USERBACK_OPEN_TIMEOUT_MS = 8000;
   var userbackLoadStarted = false;
@@ -76,9 +122,9 @@
 
   function loadAds() {
     if (hasAdsScript()) return;
-    injectScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-1010168647313500', {
+    injectScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT, {
       crossorigin: 'anonymous'
-    });
+    }, null, function () { if (guideUnit) guideUnit.parentElement.hidden = true; });
   }
 
   function prepareUserbackConfig() {
@@ -205,9 +251,15 @@
     document.documentElement.setAttribute('data-adsense-units', String(contentUnitCount));
     document.documentElement.setAttribute('data-adsense-state', hasContent ? 'eligible' : 'suppressed-low-content');
 
-    if (cfg.indexOf('ads') >= 0 && hasContent) loadAds();
+    if (isProduction && cfg.indexOf('ads') >= 0 && hasContent) {
+      loadAds();
+      if (guideUnit && guideUnit.clientWidth > 0) {
+        (window.adsbygoogle = window.adsbygoogle || []).push({});
+      }
+    }
   }
 
+  var guideUnit = reserveGuideSlot();
   if ('requestIdleCallback' in window) {
     window.requestIdleCallback(run, { timeout: 3000 });
   } else {

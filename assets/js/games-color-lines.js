@@ -179,7 +179,7 @@
         button.id = `color-lines-cell-${row}-${col}`;
         button.dataset.row = String(row);
         button.dataset.col = String(col);
-        button.setAttribute('aria-label', `Cell ${row + 1}, ${col + 1}`);
+        button.setAttribute('aria-label', `${copy.cellLabel || 'Cell'} ${row + 1}, ${col + 1}`);
         fragment.appendChild(button);
         state.cellEls[row][col] = button;
       }

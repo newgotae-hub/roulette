@@ -177,7 +177,7 @@
     if (els.best) els.best.textContent = String(state.bestRound);
     if (els.dailyBest) els.dailyBest.textContent = String(state.dailyBest);
     if (els.streak) els.streak.textContent = state.phase === 'gameover' ? '0' : String(state.streak);
-    if (els.speed) els.speed.textContent = `${Math.round(1000 / currentFlashMs())} /min`;
+    if (els.speed) els.speed.textContent = `${Math.round(60000 / (currentFlashMs() + GAP_MS))} /min`;
     if (els.start) {
       els.start.textContent = state.phase === 'input' && state.replayCharge > 0
         ? (copy.replayButton || 'Replay cue')
