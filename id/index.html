@@ -2,8 +2,7 @@
 <html lang="id" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='id';try{window.localStorage.setItem('rlt-lang','id');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>Wheel of Names | Pengacak Nama</title>
-    <meta id="meta-description" name="description" content="Putar roda nama untuk memilih pemenang secara acak dan simpan riwayat hasil.">
+    <title>Roda undian nama acak online | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.">
     <meta name="keywords" content="Wheel of Names, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/id/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="Wheel of Names | Pengacak Nama">
-    <meta id="meta-og-description" property="og:description" content="Roda undian online untuk memilih pemenang acak dan ekspor riwayat.">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="Roda undian nama acak online | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/id/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="id_ID">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="Wheel of Names | Pengacak Nama">
-    <meta id="meta-twitter-description" name="twitter:description" content="Pengacak nama cepat untuk giveaway, kelas, dan event.">
+    <meta id="meta-twitter-title" name="twitter:title" content="Roda undian nama acak online | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-id.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "Roda Nama",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.",
     "inLanguage": "id-ID",
     "url": "https://randomly-pick.com/id/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Wheel of Names | Pengacak Nama","metaDescription":"Putar roda nama untuk memilih pemenang secara acak dan simpan riwayat hasil.","metaOgTitle":"Wheel of Names | Pengacak Nama","metaOgDescription":"Roda undian online untuk memilih pemenang acak dan ekspor riwayat.","metaTwitterTitle":"Wheel of Names | Pengacak Nama","metaTwitterDescription":"Pengacak nama cepat untuk giveaway, kelas, dan event.","navSpin":"Roda","navLotto":"Undian","navHistory":"Tangga","navCoin":"Koin","navDice":"Dadu","navGuide":"Panduan","languageButton":"Bahasa","languageSearchPh":"Cari bahasa","spinButtonLabel":"Mulai","heroTitle":"Roda Undian Acak","heroSubtitle":"Tempel daftar peserta lalu putar untuk memilih pemenang.","rosterTitle":"Peserta","resetLabel":"Atur ulang","applyLabel":"Terapkan","autoExcludeLabel":"Keluarkan pemenang otomatis","allowDuplicatesLabel":"Izinkan duplikat","soundLabel":"Efek suara","durationLabel":"Durasi putar","historyTitle":"Riwayat pemenang","exportLabel":"Ekspor CSV","guideTitle":"Panduan Roda Nama","guideSubtitle":"Masukkan daftar, putar roda, lalu simpan riwayat hasil.","guideStep1Title":"1. Masukkan daftar","guideStep1Body":"Mendukung spasi, koma, baris baru, tab, dan pemisah lainnya.","guideStep2Title":"2. Buat dan jalankan","guideStep2Body":"Atur kompleksitas dan kecepatan, lalu klik peserta atau jalankan semua.","guideStep3Title":"3. Cek hasil","guideStep3Body":"Lihat hasil akhir setiap peserta di kartu hasil.","faqTitle":"FAQ","faq1Q":"Format input apa yang didukung?","faq1A":"Baris baru, spasi, koma, tab, titik koma, slash, dan pipe.","faq2Q":"Bisa perbaiki jumlah yang tidak cocok otomatis?","faq2A":"Bisa. Gunakan isi atau pangkas untuk menyesuaikan jumlah dengan cepat.","faq3Q":"Bisakah menyimpan hasil?","faq3A":"Hasil dapat dipantau langsung di halaman selama proses undian.","faq4Q":"Apa itu ladder draw?","faq4A":"Metode yang menghubungkan peserta ke hasil lewat jalur horizontal acak.","faq5Q":"Cara kerjanya bagaimana?","faq5A":"Buat ladder, pilih peserta, lalu jalur akan ditelusuri sampai hasil akhir.","faq6Q":"Apakah adil?","faq6A":"Semua peserta melalui struktur yang sama, sehingga prosesnya transparan.","faq7Q":"Cocok untuk event giveaway?","faq7A":"Ya, cocok untuk game, event, kelas, dan undian hadiah.","faq8Q":"Bagaimana data saya diproses?","faq8A":"Data diproses lokal di browser dan tidak dikirim ke server eksternal.","footerTerms":"Ketentuan penggunaan","footerPrivacy":"Kebijakan privasi","footerContact":"Kontak","textareaPlaceholder":"Masukkan nama. Berbagai pemisah didukung, termasuk spasi, koma, baris baru, dan titik koma!","bannerReady":"Terapkan daftar lalu tekan SPIN untuk mulai.","count":"{count} entri","seconds":"{value}d","wheelEmptyTitle":"Masukkan peserta","wheelEmptySub":"Ketik atau tempel nama di sisi kiri","historyEmpty":"Belum ada pemenang.","historyDeleteAria":"Hapus item riwayat","resetDone":"Daftar telah direset.","needAtLeastOne":"Masukkan minimal satu peserta.","applied":"{count} entri diterapkan. Tekan SPIN untuk mulai.","noParticipants":"Tidak ada peserta untuk diundi. Terapkan daftar terlebih dahulu.","spinning":"Sedang berputar...","winner":"Pemenang: {name}","noExport":"Tidak ada riwayat untuk diekspor.","fullscreenHint":"Tekan layar penuh untuk mode fokus.","fullscreen":"Layar penuh","fullscreenExit":"Keluar layar penuh","fullscreenUnsupported":"Layar penuh tidak didukung di browser ini.","fullscreenFailed":"Gagal beralih ke layar penuh."}</script>
+    <script type="application/json" id="rp-copy">{"title":"Roda undian nama acak online | Randomly Pick","metaDescription":"Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.","metaOgTitle":"Roda undian nama acak online | Randomly Pick","metaOgDescription":"Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.","metaTwitterTitle":"Roda undian nama acak online | Randomly Pick","metaTwitterDescription":"Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.","navSpin":"Roda","navLotto":"Undian","navHistory":"Tangga","navCoin":"Koin","navDice":"Dadu","navGuide":"Panduan","languageButton":"Bahasa","languageSearchPh":"Cari bahasa","spinButtonLabel":"Mulai","heroTitle":"Roda Undian Acak","heroSubtitle":"Tempel daftar peserta lalu putar untuk memilih pemenang.","rosterTitle":"Peserta","resetLabel":"Atur ulang","applyLabel":"Terapkan","autoExcludeLabel":"Keluarkan pemenang otomatis","allowDuplicatesLabel":"Izinkan duplikat","soundLabel":"Efek suara","durationLabel":"Durasi putar","historyTitle":"Riwayat pemenang","exportLabel":"Ekspor CSV","guideTitle":"Panduan Roda Nama","guideSubtitle":"Masukkan daftar, putar roda, lalu simpan riwayat hasil.","guideStep1Title":"1. Masukkan daftar","guideStep1Body":"Mendukung spasi, koma, baris baru, tab, dan pemisah lainnya.","guideStep2Title":"2. Buat dan jalankan","guideStep2Body":"Atur kompleksitas dan kecepatan, lalu klik peserta atau jalankan semua.","guideStep3Title":"3. Cek hasil","guideStep3Body":"Lihat hasil akhir setiap peserta di kartu hasil.","faqTitle":"FAQ","faq1Q":"Format input apa yang didukung?","faq1A":"Baris baru, spasi, koma, tab, titik koma, slash, dan pipe.","faq2Q":"Bisa perbaiki jumlah yang tidak cocok otomatis?","faq2A":"Bisa. Gunakan isi atau pangkas untuk menyesuaikan jumlah dengan cepat.","faq3Q":"Bisakah menyimpan hasil?","faq3A":"Hasil dapat dipantau langsung di halaman selama proses undian.","faq4Q":"Apa itu ladder draw?","faq4A":"Metode yang menghubungkan peserta ke hasil lewat jalur horizontal acak.","faq5Q":"Cara kerjanya bagaimana?","faq5A":"Buat ladder, pilih peserta, lalu jalur akan ditelusuri sampai hasil akhir.","faq6Q":"Apakah adil?","faq6A":"Semua peserta melalui struktur yang sama, sehingga prosesnya transparan.","faq7Q":"Cocok untuk event giveaway?","faq7A":"Ya, cocok untuk game, event, kelas, dan undian hadiah.","faq8Q":"Bagaimana data saya diproses?","faq8A":"Data diproses lokal di browser dan tidak dikirim ke server eksternal.","footerTerms":"Ketentuan penggunaan","footerPrivacy":"Kebijakan privasi","footerContact":"Kontak","textareaPlaceholder":"Masukkan nama. Berbagai pemisah didukung, termasuk spasi, koma, baris baru, dan titik koma!","bannerReady":"Terapkan daftar lalu tekan SPIN untuk mulai.","count":"{count} entri","seconds":"{value}d","wheelEmptyTitle":"Masukkan peserta","wheelEmptySub":"Ketik atau tempel nama di sisi kiri","historyEmpty":"Belum ada pemenang.","historyDeleteAria":"Hapus item riwayat","resetDone":"Daftar telah direset.","needAtLeastOne":"Masukkan minimal satu peserta.","applied":"{count} entri diterapkan. Tekan SPIN untuk mulai.","noParticipants":"Tidak ada peserta untuk diundi. Terapkan daftar terlebih dahulu.","spinning":"Sedang berputar...","winner":"Pemenang: {name}","noExport":"Tidak ada riwayat untuk diekspor.","fullscreenHint":"Tekan layar penuh untuk mode fokus.","fullscreen":"Layar penuh","fullscreenExit":"Keluar layar penuh","fullscreenUnsupported":"Layar penuh tidak didukung di browser ini.","fullscreenFailed":"Gagal beralih ke layar penuh."}</script>
 <nav aria-label="Alat terkait" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Alat terkait</strong>
     <a href="/id/" style="margin-right:12px">Roda</a>

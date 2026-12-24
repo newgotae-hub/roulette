@@ -141,18 +141,6 @@ function hasUnsafeSyncLangLinks(source) {
   return !!(match && /searchParams\.set\((['"])lang\1,\s*state\.locale\)/.test(match[0]));
 }
 
-function hasSafeCanonicalPatch(html) {
-  return html.includes('data-rlt-canonical-patch') && html.includes('supportedLangs');
-}
-
-function hasSafeLegalPatch(html) {
-  return html.includes('data-rlt-legal-canonical-patch');
-}
-
-function hasSafeAboutPatch(html) {
-  return html.includes('data-rlt-about-canonical-patch');
-}
-
 function hasEmptySoftwareApplicationDescription(html) {
   return /"@type":\s*"SoftwareApplication"[\s\S]*?"description":\s*""/.test(html);
 }
@@ -589,11 +577,6 @@ for (const page of pages.values()) {
   if (page.canonical !== page.pagePath) findings.push(`${page.pagePath}: canonical mismatch (${page.canonical || 'missing'}).`);
   if (hasUnsafeSyncLangLinks(page.html)) findings.push(`${page.pagePath}: syncLangLinks adds ?lang= to non-tool links.`);
 
-  const isToolIndex = page.pagePath === '/' || new RegExp(`^\\/(?:${LOCALE_PATTERN})\\/$`).test(page.pagePath);
-  const isToolPage = new RegExp(`^\\/(?:(?:${LOCALE_PATTERN})\\/)?(?:luckydraw|ladder|coinflip|dice)\\/$`).test(page.pagePath);
-  const isLegalPage = new RegExp(`^\\/(?:(?:${LOCALE_PATTERN})\\/)?(?:about|contact|privacy|terms)\\/$`).test(page.pagePath);
-  if ((isToolIndex || isToolPage) && !hasSafeCanonicalPatch(page.html)) findings.push(`${page.pagePath}: missing safe query normalization patch.`);
-  if (isLegalPage && !hasSafeLegalPatch(page.html)) findings.push(`${page.pagePath}: missing legal page query normalization patch.`);
   validateDiceCoin3DRuntime(page, findings);
   validateEnglishAcquisitionSignals(page, findings);
   validateSnakeGamePage(page, findings);
@@ -648,6 +631,8 @@ for (const rel of ['assets/js/lotto.js', 'assets/js/ladder.js', 'assets/js/games
   if (hasUnsafeSyncLangLinks(source)) findings.push(`${rel}: source still appends ?lang= to non-tool links.`);
 }
 
+// The shared resolver replaces individual tool and policy query scripts.
+require('./check-language-pages');
 if (findings.length) {
   console.error('SEO validation failed:');
   for (const finding of findings) console.error(`- ${finding}`);

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-24
 
+### Search language and returning visitors
+
+- Matched all 594 page alternates to the XML sitemaps. Set English as x-default on all 33 routes, rewrote the home search snippets in 18 languages and filled missing app descriptions. The SEO audit now checks each localized set before release.
+- Centralized language startup. A direct visit to the bare homepage uses the saved choice, the first supported browser language or English. Localized addresses and links with a referrer keep their own language. A dismissible prompt opens the equivalent page, including the selected party game.
+- Removed automatic preference writes on page load. Tested search referrals, direct visits, return visits, region variants, storage restrictions, selection and dismissal, plus Excel import and 144 mocked ad placements.
+
 ### Roulette slowdown
 
 - Updated both wheel asset URLs on all 18 homepages so visitors with the previous four-hour cached version get the new spin on reload.

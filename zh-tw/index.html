@@ -2,8 +2,7 @@
 <html lang="zh-tw" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='zh-tw';try{window.localStorage.setItem('rlt-lang','zh-tw');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>姓名轉盤 | 線上隨機抽籤</title>
-    <meta id="meta-description" name="description" content="免費姓名轉盤，快速抽出中選者，支援歷史保存與CSV匯出。">
+    <title>隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。">
     <meta name="keywords" content="姓名轉盤, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/zh-tw/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="姓名轉盤 | 線上隨機抽籤">
-    <meta id="meta-og-description" property="og:description" content="貼上名單後旋轉轉盤，立即選出中選者並保留紀錄。">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/zh-tw/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="zh_TW">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="姓名轉盤 | 線上隨機抽籤">
-    <meta id="meta-twitter-description" name="twitter:description" content="適合活動、課堂與直播互動的隨機轉盤工具。">
+    <meta id="meta-twitter-title" name="twitter:title" content="隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-zh-tw.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "轉盤抽籤",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。",
     "inLanguage": "zh-TW",
     "url": "https://randomly-pick.com/zh-tw/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"姓名轉盤 | 線上隨機抽籤","metaDescription":"免費姓名轉盤，快速抽出中選者，支援歷史保存與CSV匯出。","metaOgTitle":"姓名轉盤 | 線上隨機抽籤","metaOgDescription":"貼上名單後旋轉轉盤，立即選出中選者並保留紀錄。","metaTwitterTitle":"姓名轉盤 | 線上隨機抽籤","metaTwitterDescription":"適合活動、課堂與直播互動的隨機轉盤工具。","navSpin":"轉盤","navLotto":"幸運抽籤","navHistory":"爬梯抽籤","navCoin":"擲硬幣","navDice":"擲骰子","navGuide":"指南","languageButton":"語言","languageSearchPh":"搜尋語言","spinButtonLabel":"開始","heroTitle":"隨機抽籤轉盤","heroSubtitle":"貼上名單就能立即抽選，活動與課堂都好用。","rosterTitle":"參與者名單","resetLabel":"重設","applyLabel":"套用","autoExcludeLabel":"中選者自動排除","allowDuplicatesLabel":"允許重複","soundLabel":"音效","durationLabel":"抽籤時間","historyTitle":"抽籤紀錄","exportLabel":"匯出 CSV","guideTitle":"轉盤抽籤指南","guideSubtitle":"從名單輸入到抽籤紀錄保存，全部可在同頁完成。","guideStep1Title":"1. 輸入名單","guideStep1Body":"支援空白、逗號、換行、Tab 等分隔符。","guideStep2Title":"2. 開始旋轉","guideStep2Body":"可調整旋轉時間、音效與自動排除中選者。","guideStep3Title":"3. 儲存結果","guideStep3Body":"抽籤歷史可依順序與時間匯出為 CSV。","faqTitle":"常見問題","faq1Q":"支援哪些輸入格式？","faq1A":"支援換行、空白、逗號、Tab、分號、斜線與直線符號。","faq2Q":"可以自動排除中選者嗎？","faq2A":"可以，開啟後下一輪會自動排除已中選姓名。","faq3Q":"結果可以用 Excel 開啟嗎？","faq3A":"可以，點選歷史區的匯出 CSV 即可。","faq4Q":"什麼是隨機轉盤？","faq4A":"隨機轉盤會從你的名單中隨機選出一個結果。","faq5Q":"它怎麼運作？","faq5A":"輸入名單後按旋轉，系統會自動選出一位結果。","faq6Q":"公平嗎？","faq6A":"預設下每個有效選項中選機率相同。","faq7Q":"可以用於活動抽籤嗎？","faq7A":"可以，適用於抽籤、課堂互動與活動現場。","faq8Q":"我的資料如何處理？","faq8A":"資料只在瀏覽器本機處理，不會傳送到外部伺服器。","footerTerms":"使用條款","footerPrivacy":"隱私權政策","footerContact":"聯絡我們","textareaPlaceholder":"請輸入姓名。支援空格、逗號、換行、分號等多種分隔符！","bannerReady":"請先套用名單，再按 SPIN。","count":"共 {count} 筆","seconds":"{value}秒","wheelEmptyTitle":"請輸入參與者","wheelEmptySub":"在左側輸入或貼上姓名","historyEmpty":"尚無抽籤紀錄。","historyDeleteAria":"刪除紀錄","resetDone":"名單已重設。","needAtLeastOne":"請至少輸入 1 位參與者。","applied":"已套用 {count} 筆，按 SPIN 開始。","noParticipants":"目前沒有可抽取對象，請先套用名單。","spinning":"抽籤中...","winner":"中選者: {name}","noExport":"沒有可匯出的歷史紀錄。","fullscreenHint":"點擊全螢幕進入專注模式。","fullscreen":"全螢幕","fullscreenExit":"離開全螢幕","fullscreenUnsupported":"此瀏覽器不支援全螢幕。","fullscreenFailed":"切換全螢幕失敗。"}</script>
+    <script type="application/json" id="rp-copy">{"title":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","metaOgTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaOgDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","metaTwitterTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaTwitterDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","navSpin":"轉盤","navLotto":"幸運抽籤","navHistory":"爬梯抽籤","navCoin":"擲硬幣","navDice":"擲骰子","navGuide":"指南","languageButton":"語言","languageSearchPh":"搜尋語言","spinButtonLabel":"開始","heroTitle":"隨機抽籤轉盤","heroSubtitle":"貼上名單就能立即抽選，活動與課堂都好用。","rosterTitle":"參與者名單","resetLabel":"重設","applyLabel":"套用","autoExcludeLabel":"中選者自動排除","allowDuplicatesLabel":"允許重複","soundLabel":"音效","durationLabel":"抽籤時間","historyTitle":"抽籤紀錄","exportLabel":"匯出 CSV","guideTitle":"轉盤抽籤指南","guideSubtitle":"從名單輸入到抽籤紀錄保存，全部可在同頁完成。","guideStep1Title":"1. 輸入名單","guideStep1Body":"支援空白、逗號、換行、Tab 等分隔符。","guideStep2Title":"2. 開始旋轉","guideStep2Body":"可調整旋轉時間、音效與自動排除中選者。","guideStep3Title":"3. 儲存結果","guideStep3Body":"抽籤歷史可依順序與時間匯出為 CSV。","faqTitle":"常見問題","faq1Q":"支援哪些輸入格式？","faq1A":"支援換行、空白、逗號、Tab、分號、斜線與直線符號。","faq2Q":"可以自動排除中選者嗎？","faq2A":"可以，開啟後下一輪會自動排除已中選姓名。","faq3Q":"結果可以用 Excel 開啟嗎？","faq3A":"可以，點選歷史區的匯出 CSV 即可。","faq4Q":"什麼是隨機轉盤？","faq4A":"隨機轉盤會從你的名單中隨機選出一個結果。","faq5Q":"它怎麼運作？","faq5A":"輸入名單後按旋轉，系統會自動選出一位結果。","faq6Q":"公平嗎？","faq6A":"預設下每個有效選項中選機率相同。","faq7Q":"可以用於活動抽籤嗎？","faq7A":"可以，適用於抽籤、課堂互動與活動現場。","faq8Q":"我的資料如何處理？","faq8A":"資料只在瀏覽器本機處理，不會傳送到外部伺服器。","footerTerms":"使用條款","footerPrivacy":"隱私權政策","footerContact":"聯絡我們","textareaPlaceholder":"請輸入姓名。支援空格、逗號、換行、分號等多種分隔符！","bannerReady":"請先套用名單，再按 SPIN。","count":"共 {count} 筆","seconds":"{value}秒","wheelEmptyTitle":"請輸入參與者","wheelEmptySub":"在左側輸入或貼上姓名","historyEmpty":"尚無抽籤紀錄。","historyDeleteAria":"刪除紀錄","resetDone":"名單已重設。","needAtLeastOne":"請至少輸入 1 位參與者。","applied":"已套用 {count} 筆，按 SPIN 開始。","noParticipants":"目前沒有可抽取對象，請先套用名單。","spinning":"抽籤中...","winner":"中選者: {name}","noExport":"沒有可匯出的歷史紀錄。","fullscreenHint":"點擊全螢幕進入專注模式。","fullscreen":"全螢幕","fullscreenExit":"離開全螢幕","fullscreenUnsupported":"此瀏覽器不支援全螢幕。","fullscreenFailed":"切換全螢幕失敗。"}</script>
 <nav aria-label="相關工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相關工具</strong>
     <a href="/zh-tw/" style="margin-right:12px">轉盤</a>

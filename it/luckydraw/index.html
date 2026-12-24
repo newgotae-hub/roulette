@@ -2,8 +2,7 @@
 <html lang="it" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='it';try{window.localStorage.setItem('rlt-lang','it');}catch(e){}})();</script>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -57,74 +56,6 @@
   <style>
     html.i18n-pending body { visibility: hidden; }
   </style>
-  <script>
-    (function () {
-      var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-      function normalizeLang(raw) {
-        var v = String(raw || '').toLowerCase().replace('_', '-');
-        if (!v) return '';
-        if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-        if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-        if (v.indexOf('pt-br') === 0) return 'pt-br';
-        if (v.indexOf('ko') === 0) return 'ko';
-        if (v.indexOf('en') === 0) return 'en';
-        if (v.indexOf('ja') === 0) return 'ja';
-        if (v.indexOf('es') === 0) return 'es';
-        if (v.indexOf('fr') === 0) return 'fr';
-        if (v.indexOf('de') === 0) return 'de';
-        if (v.indexOf('hi') === 0) return 'hi';
-        if (v.indexOf('ar') === 0) return 'ar';
-        if (v.indexOf('ru') === 0) return 'ru';
-        if (v.indexOf('id') === 0) return 'id';
-        if (v.indexOf('tr') === 0) return 'tr';
-        if (v.indexOf('it') === 0) return 'it';
-        if (v.indexOf('vi') === 0) return 'vi';
-        if (v.indexOf('th') === 0) return 'th';
-        if (v.indexOf('nl') === 0) return 'nl';
-        return v;
-      }
-      var lang = document.documentElement.lang;
-      var params = new URLSearchParams(window.location.search);
-      var forced = normalizeLang(params.get('lang'));
-      if (supported.indexOf(forced) !== -1) lang = forced;
-      if (!lang) {
-        try {
-          var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-          if (supported.indexOf(cached) !== -1) lang = cached;
-        } catch (e) {}
-      }
-      if (!lang) {
-        var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-        for (var i = 0; i < navs.length; i++) {
-          var cand = normalizeLang(navs[i]);
-          if (supported.indexOf(cand) !== -1) {
-            lang = cand;
-            break;
-          }
-        }
-      }
-      if (!lang) lang = 'en';
-      window.__rltBootLang = lang;
-      document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: 'Selettore numeri casuali | Lotto · RNG · Estrazione Randomly Pick',
-        en: 'Random Number Generator & Lucky Draw | Randomly Pick',
-        ja: 'ランダム抽選ツール | 数字・名前のオンライン抽選',
-        'zh-cn': '随机抽签工具 | 数字与名单抽取',
-        'zh-tw': '隨機抽籤工具 | 數字與名單抽取'
-      };
-      if (bootTitleMap[lang]) document.title = bootTitleMap[lang];
-      document.documentElement.classList.add('i18n-pending');
-      // Fail-safe: never keep body hidden even if downstream scripts fail/cached oddly.
-      setTimeout(function () {
-        document.documentElement.classList.remove('i18n-pending');
-      }, 1200);
-      window.addEventListener('load', function () {
-        document.documentElement.classList.remove('i18n-pending');
-      }, { once: true });
-      try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-    })();
-  </script>
 
 
   <script type="application/ld+json">
@@ -155,7 +86,7 @@
     "name": "Randomly Pick",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Strumento di estrazione casuale con animazione fluida, liste personalizzate ed esportazione CSV.",
     "inLanguage": "it-IT",
     "url": "https://randomly-pick.com/it/luckydraw/",
     "offers": {
@@ -403,32 +334,6 @@
     gtag('config', 'G-9415RVEK2W');
   </script>
 
-    <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var m = url.pathname.match(/^\/(?:((?:(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i);
-          var changed = false;
-          if (m && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = m[2].toLowerCase();
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === '' ? '/' + tool + '/' : '/' + qLang + '/' + tool + '/';
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">

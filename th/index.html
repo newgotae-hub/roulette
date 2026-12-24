@@ -2,8 +2,7 @@
 <html lang="th" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='th';try{window.localStorage.setItem('rlt-lang','th');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>วงล้อสุ่มรายชื่อ | เลือกผู้ชนะออนไลน์</title>
-    <meta id="meta-description" name="description" content="วงล้อสุ่มรายชื่อฟรี เลือกผู้ชนะได้ทันที บันทึกประวัติ และส่งออก CSV ได้ง่าย">
+    <title>วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อสุ่มผู้ชนะ เลือกได้ว่าจะให้มีชื่อซ้ำหรือไม่ นำผู้ชนะออกอัตโนมัติ และดาวน์โหลดประวัติการสุ่มเป็น CSV">
     <meta name="keywords" content="วงล้อสุ่มรายชื่อ, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/th/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="วงล้อสุ่มรายชื่อ | เลือกผู้ชนะออนไลน์">
-    <meta id="meta-og-description" property="og:description" content="หมุนวงล้อ เลือกผู้ชนะ และจัดการประวัติผลลัพธ์ในหน้าเดียว">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อสุ่มผู้ชนะ เลือกได้ว่าจะให้มีชื่อซ้ำหรือไม่ นำผู้ชนะออกอัตโนมัติ และดาวน์โหลดประวัติการสุ่มเป็น CSV">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/th/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="th_TH">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="วงล้อสุ่มรายชื่อ | เลือกผู้ชนะออนไลน์">
-    <meta id="meta-twitter-description" name="twitter:description" content="วงล้อสุ่มสำหรับกิจกรรม แจกของรางวัล และห้องเรียน">
+    <meta id="meta-twitter-title" name="twitter:title" content="วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อสุ่มผู้ชนะ เลือกได้ว่าจะให้มีชื่อซ้ำหรือไม่ นำผู้ชนะออกอัตโนมัติ และดาวน์โหลดประวัติการสุ่มเป็น CSV">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-th.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "วงล้อรายชื่อ",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อสุ่มผู้ชนะ เลือกได้ว่าจะให้มีชื่อซ้ำหรือไม่ นำผู้ชนะออกอัตโนมัติ และดาวน์โหลดประวัติการสุ่มเป็น CSV",
     "inLanguage": "th-TH",
     "url": "https://randomly-pick.com/th/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"วงล้อสุ่มรายชื่อ | เลือกผู้ชนะออนไลน์","metaDescription":"วงล้อสุ่มรายชื่อฟรี เลือกผู้ชนะได้ทันที บันทึกประวัติ และส่งออก CSV ได้ง่าย","metaOgTitle":"วงล้อสุ่มรายชื่อ | เลือกผู้ชนะออนไลน์","metaOgDescription":"หมุนวงล้อ เลือกผู้ชนะ และจัดการประวัติผลลัพธ์ในหน้าเดียว","metaTwitterTitle":"วงล้อสุ่มรายชื่อ | เลือกผู้ชนะออนไลน์","metaTwitterDescription":"วงล้อสุ่มสำหรับกิจกรรม แจกของรางวัล และห้องเรียน","navSpin":"วงล้อ","navLotto":"จับสลาก","navHistory":"บันได","navCoin":"โยนเหรียญ","navDice":"ทอยเต๋า","navGuide":"คู่มือ","languageButton":"ภาษา","languageSearchPh":"ค้นหาภาษา","spinButtonLabel":"เริ่ม","heroTitle":"วงล้อสุ่มจับผู้ชนะ","heroSubtitle":"วางรายชื่อ หมุนวงล้อ และได้ผู้ชนะในไม่กี่วินาที","rosterTitle":"ผู้เข้าร่วม","resetLabel":"รีเซ็ต","applyLabel":"ใช้งาน","autoExcludeLabel":"ตัดผู้ชนะออกอัตโนมัติ","allowDuplicatesLabel":"Allow duplicates","soundLabel":"เอฟเฟกต์เสียง","durationLabel":"เวลาหมุน","historyTitle":"ประวัติผู้ชนะ","exportLabel":"ส่งออก CSV","guideTitle":"คู่มือวงล้อสุ่ม","guideSubtitle":"ตั้งแต่ใส่รายชื่อจนถึงบันทึกผล สามารถทำได้ครบในหน้าเดียว","guideStep1Title":"1. ใส่รายชื่อ","guideStep1Body":"รองรับช่องว่าง เครื่องหมายจุลภาค ขึ้นบรรทัดใหม่ tab และตัวคั่นอื่น ๆ","guideStep2Title":"2. หมุนวงล้อ","guideStep2Body":"ปรับเวลาหมุน เสียง และตัดผู้ชนะอัตโนมัติให้เหมาะกับการใช้งาน","guideStep3Title":"3. บันทึกผล","guideStep3Body":"ส่งออกประวัติผู้ชนะพร้อมลำดับและเวลาเป็น CSV","faqTitle":"FAQ","faq1Q":"รองรับรูปแบบการกรอกแบบไหนบ้าง?","faq1A":"รองรับการขึ้นบรรทัดใหม่ ช่องว่าง จุลภาค tab เซมิโคลอน slash และ pipe","faq2Q":"ตัดผู้ชนะออกอัตโนมัติได้ไหม?","faq2A":"ได้ เปิดตัวเลือกนี้เพื่อไม่ให้ชื่อที่ชนะแล้วถูกสุ่มซ้ำในรอบถัดไป","faq3Q":"เปิดผลใน Excel ได้ไหม?","faq3A":"ได้ กดส่งออก CSV ในส่วนประวัติแล้วเปิดไฟล์ด้วย Excel ได้ทันที","faq4Q":"วงล้อสุ่มคืออะไร?","faq4A":"เครื่องมือดิจิทัลที่สุ่มเลือกหนึ่งตัวเลือกจากรายการของคุณ","faq5Q":"ทำงานอย่างไร?","faq5A":"ใส่ชื่อหรือรายการ กดหมุน แล้วระบบจะเลือกผลลัพธ์แบบสุ่มให้อัตโนมัติ","faq6Q":"ยุติธรรมไหม?","faq6A":"ยุติธรรม แต่ละรายการที่ยังใช้งานมีโอกาสถูกเลือกเท่ากัน","faq7Q":"ใช้กับแจกของรางวัลได้ไหม?","faq7A":"ได้ เหมาะกับกิจกรรม แจกของรางวัล เกม และการเรียนการสอน","faq8Q":"ข้อมูลที่กรอกถูกจัดการอย่างไร?","faq8A":"ข้อมูลจะถูกประมวลผลในเบราว์เซอร์เท่านั้น และไม่ส่งไปยังเซิร์ฟเวอร์ภายนอก","footerTerms":"ข้อกำหนดการใช้งาน","footerPrivacy":"นโยบายความเป็นส่วนตัว","footerContact":"ติดต่อ","textareaPlaceholder":"ป้อนชื่อ รองรับตัวคั่นหลายแบบ เช่น เว้นวรรค เครื่องหมายจุลภาค ขึ้นบรรทัดใหม่ และอัฒภาค!","bannerReady":"กดใช้งานรายชื่อก่อน แล้วค่อยกด SPIN เพื่อเริ่ม","count":"{count} รายการ","seconds":"{value} วินาที","wheelEmptyTitle":"เพิ่มรายชื่อผู้เข้าร่วม","wheelEmptySub":"พิมพ์หรือวางรายชื่อทางด้านซ้าย","historyEmpty":"ยังไม่มีผู้ชนะ","historyDeleteAria":"ลบรายการประวัติ","resetDone":"รีเซ็ตรายชื่อเรียบร้อยแล้ว","needAtLeastOne":"กรุณาเพิ่มผู้เข้าร่วมอย่างน้อย 1 คน","applied":"ใช้รายชื่อแล้ว {count} รายการ กด SPIN เพื่อเริ่ม","noParticipants":"ไม่มีผู้เข้าร่วมให้สุ่ม กรุณาใช้งานรายชื่อก่อน","spinning":"กำลังหมุน...","winner":"ผู้ชนะ: {name}","noExport":"ไม่มีประวัติให้ส่งออก","fullscreenHint":"แตะเต็มหน้าจอเพื่อโหมดโฟกัส","fullscreen":"เต็มหน้าจอ","fullscreenExit":"ออกจากเต็มหน้าจอ","fullscreenUnsupported":"เบราว์เซอร์นี้ไม่รองรับโหมดเต็มหน้าจอ","fullscreenFailed":"สลับโหมดเต็มหน้าจอไม่สำเร็จ"}</script>
+    <script type="application/json" id="rp-copy">{"title":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อสุ่มผู้ชนะ เลือกได้ว่าจะให้มีชื่อซ้ำหรือไม่ นำผู้ชนะออกอัตโนมัติ และดาวน์โหลดประวัติการสุ่มเป็น CSV","metaOgTitle":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaOgDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อสุ่มผู้ชนะ เลือกได้ว่าจะให้มีชื่อซ้ำหรือไม่ นำผู้ชนะออกอัตโนมัติ และดาวน์โหลดประวัติการสุ่มเป็น CSV","metaTwitterTitle":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaTwitterDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อสุ่มผู้ชนะ เลือกได้ว่าจะให้มีชื่อซ้ำหรือไม่ นำผู้ชนะออกอัตโนมัติ และดาวน์โหลดประวัติการสุ่มเป็น CSV","navSpin":"วงล้อ","navLotto":"จับสลาก","navHistory":"บันได","navCoin":"โยนเหรียญ","navDice":"ทอยเต๋า","navGuide":"คู่มือ","languageButton":"ภาษา","languageSearchPh":"ค้นหาภาษา","spinButtonLabel":"เริ่ม","heroTitle":"วงล้อสุ่มจับผู้ชนะ","heroSubtitle":"วางรายชื่อ หมุนวงล้อ และได้ผู้ชนะในไม่กี่วินาที","rosterTitle":"ผู้เข้าร่วม","resetLabel":"รีเซ็ต","applyLabel":"ใช้งาน","autoExcludeLabel":"ตัดผู้ชนะออกอัตโนมัติ","allowDuplicatesLabel":"Allow duplicates","soundLabel":"เอฟเฟกต์เสียง","durationLabel":"เวลาหมุน","historyTitle":"ประวัติผู้ชนะ","exportLabel":"ส่งออก CSV","guideTitle":"คู่มือวงล้อสุ่ม","guideSubtitle":"ตั้งแต่ใส่รายชื่อจนถึงบันทึกผล สามารถทำได้ครบในหน้าเดียว","guideStep1Title":"1. ใส่รายชื่อ","guideStep1Body":"รองรับช่องว่าง เครื่องหมายจุลภาค ขึ้นบรรทัดใหม่ tab และตัวคั่นอื่น ๆ","guideStep2Title":"2. หมุนวงล้อ","guideStep2Body":"ปรับเวลาหมุน เสียง และตัดผู้ชนะอัตโนมัติให้เหมาะกับการใช้งาน","guideStep3Title":"3. บันทึกผล","guideStep3Body":"ส่งออกประวัติผู้ชนะพร้อมลำดับและเวลาเป็น CSV","faqTitle":"FAQ","faq1Q":"รองรับรูปแบบการกรอกแบบไหนบ้าง?","faq1A":"รองรับการขึ้นบรรทัดใหม่ ช่องว่าง จุลภาค tab เซมิโคลอน slash และ pipe","faq2Q":"ตัดผู้ชนะออกอัตโนมัติได้ไหม?","faq2A":"ได้ เปิดตัวเลือกนี้เพื่อไม่ให้ชื่อที่ชนะแล้วถูกสุ่มซ้ำในรอบถัดไป","faq3Q":"เปิดผลใน Excel ได้ไหม?","faq3A":"ได้ กดส่งออก CSV ในส่วนประวัติแล้วเปิดไฟล์ด้วย Excel ได้ทันที","faq4Q":"วงล้อสุ่มคืออะไร?","faq4A":"เครื่องมือดิจิทัลที่สุ่มเลือกหนึ่งตัวเลือกจากรายการของคุณ","faq5Q":"ทำงานอย่างไร?","faq5A":"ใส่ชื่อหรือรายการ กดหมุน แล้วระบบจะเลือกผลลัพธ์แบบสุ่มให้อัตโนมัติ","faq6Q":"ยุติธรรมไหม?","faq6A":"ยุติธรรม แต่ละรายการที่ยังใช้งานมีโอกาสถูกเลือกเท่ากัน","faq7Q":"ใช้กับแจกของรางวัลได้ไหม?","faq7A":"ได้ เหมาะกับกิจกรรม แจกของรางวัล เกม และการเรียนการสอน","faq8Q":"ข้อมูลที่กรอกถูกจัดการอย่างไร?","faq8A":"ข้อมูลจะถูกประมวลผลในเบราว์เซอร์เท่านั้น และไม่ส่งไปยังเซิร์ฟเวอร์ภายนอก","footerTerms":"ข้อกำหนดการใช้งาน","footerPrivacy":"นโยบายความเป็นส่วนตัว","footerContact":"ติดต่อ","textareaPlaceholder":"ป้อนชื่อ รองรับตัวคั่นหลายแบบ เช่น เว้นวรรค เครื่องหมายจุลภาค ขึ้นบรรทัดใหม่ และอัฒภาค!","bannerReady":"กดใช้งานรายชื่อก่อน แล้วค่อยกด SPIN เพื่อเริ่ม","count":"{count} รายการ","seconds":"{value} วินาที","wheelEmptyTitle":"เพิ่มรายชื่อผู้เข้าร่วม","wheelEmptySub":"พิมพ์หรือวางรายชื่อทางด้านซ้าย","historyEmpty":"ยังไม่มีผู้ชนะ","historyDeleteAria":"ลบรายการประวัติ","resetDone":"รีเซ็ตรายชื่อเรียบร้อยแล้ว","needAtLeastOne":"กรุณาเพิ่มผู้เข้าร่วมอย่างน้อย 1 คน","applied":"ใช้รายชื่อแล้ว {count} รายการ กด SPIN เพื่อเริ่ม","noParticipants":"ไม่มีผู้เข้าร่วมให้สุ่ม กรุณาใช้งานรายชื่อก่อน","spinning":"กำลังหมุน...","winner":"ผู้ชนะ: {name}","noExport":"ไม่มีประวัติให้ส่งออก","fullscreenHint":"แตะเต็มหน้าจอเพื่อโหมดโฟกัส","fullscreen":"เต็มหน้าจอ","fullscreenExit":"ออกจากเต็มหน้าจอ","fullscreenUnsupported":"เบราว์เซอร์นี้ไม่รองรับโหมดเต็มหน้าจอ","fullscreenFailed":"สลับโหมดเต็มหน้าจอไม่สำเร็จ"}</script>
 <nav aria-label="เครื่องมือที่เกี่ยวข้อง" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">เครื่องมือที่เกี่ยวข้อง</strong>
     <a href="/th/" style="margin-right:12px">วงล้อ</a>

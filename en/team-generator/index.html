@@ -2,8 +2,7 @@
 <html lang="en" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='en';try{window.localStorage.setItem('rlt-lang','en');}catch(e){}})();</script>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Random Team Generator | Balanced Team Splitter</title>
   <meta id="meta-description" name="description" content="Create random teams from names only, or split balanced teams from names and scores with Excel-friendly paste support." />
@@ -44,26 +43,6 @@
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
   <style>html.i18n-pending body { visibility: hidden; }</style>
   <script>document.documentElement.classList.add('i18n-pending');</script>
-  <script>
-    (function(){
-      try {
-        var url = new URL(window.location.href);
-        var changed = false;
-        var m = url.pathname.match(/^\/(?:(ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)\/)?team-generator\/?$/i);
-        if (m && url.searchParams.has('lang')) {
-          var next = String(url.searchParams.get('lang') || '').toLowerCase();
-          if (["ko","en","ja","zh-cn","zh-tw","es","fr","de","pt-br","hi","ar","ru","id","tr","it","vi","th","nl"].indexOf(next) !== -1) {
-            url.pathname = next === 'ko' ? '/team-generator/' : '/' + next + '/team-generator/';
-            changed = true;
-          }
-          url.searchParams.delete('lang');
-          changed = true;
-        }
-        if (url.hostname === 'www.randomly-pick.com') { url.hostname = 'randomly-pick.com'; changed = true; }
-        if (changed) window.location.replace(url.toString());
-      } catch (e) {}
-    })();
-  </script>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",

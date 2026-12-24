@@ -2,8 +2,7 @@
 <html lang="ar" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='ar';try{window.localStorage.setItem('rlt-lang','ar');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>عجلة الأسماء | اختيار عشوائي سريع</title>
-    <meta id="meta-description" name="description" content="أداة عجلة عشوائية للاسم الفائز والسحوبات مع حفظ النتائج وتصديرها.">
+    <title>عجلة الأسماء للاختيار العشوائي | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.">
     <meta name="keywords" content="عجلة الأسماء, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/ar/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="عجلة الأسماء | اختيار عشوائي سريع">
-    <meta id="meta-og-description" property="og:description" content="دوّر العجلة لاختيار فائز عشوائيًا مع سجل نتائج قابل للتصدير.">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="عجلة الأسماء للاختيار العشوائي | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/ar/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="ar_AE">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="عجلة الأسماء | اختيار عشوائي سريع">
-    <meta id="meta-twitter-description" name="twitter:description" content="عجلة أسماء أونلاين للسحوبات والفعاليات والفصول.">
+    <meta id="meta-twitter-title" name="twitter:title" content="عجلة الأسماء للاختيار العشوائي | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-ar.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "عجلة الأسماء",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.",
     "inLanguage": "ar",
     "url": "https://randomly-pick.com/ar/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"عجلة الأسماء | اختيار عشوائي سريع","metaDescription":"أداة عجلة عشوائية للاسم الفائز والسحوبات مع حفظ النتائج وتصديرها.","metaOgTitle":"عجلة الأسماء | اختيار عشوائي سريع","metaOgDescription":"دوّر العجلة لاختيار فائز عشوائيًا مع سجل نتائج قابل للتصدير.","metaTwitterTitle":"عجلة الأسماء | اختيار عشوائي سريع","metaTwitterDescription":"عجلة أسماء أونلاين للسحوبات والفعاليات والفصول.","navSpin":"العجلة","navLotto":"السحب","navHistory":"السلم","navCoin":"العملة","navDice":"النرد","navGuide":"الدليل","languageButton":"اللغة","languageSearchPh":"ابحث عن اللغة","spinButtonLabel":"ابدأ","heroTitle":"عجلة السحب العشوائي","heroSubtitle":"ألصق القائمة وابدأ الدوران لاختيار فائز خلال ثوانٍ.","rosterTitle":"المشاركون","resetLabel":"إعادة تعيين","applyLabel":"تطبيق","autoExcludeLabel":"استبعاد الفائزين تلقائيًا","allowDuplicatesLabel":"السماح بالتكرار","soundLabel":"المؤثرات الصوتية","durationLabel":"مدة الدوران","historyTitle":"سجل الفائزين","exportLabel":"تصدير CSV","guideTitle":"دليل عجلة السحب","guideSubtitle":"أدخل الأسماء، دوّر العجلة، واحفظ سجل الفائزين بسهولة.","guideStep1Title":"1. أدخل القوائم","guideStep1Body":"يدعم المسافات، الفواصل، الأسطر الجديدة، التبويب، وغيرها من الفواصل.","guideStep2Title":"2. أنشئ وشغّل","guideStep2Body":"اضبط التعقيد والسرعة، ثم اختر مشاركًا أو شغّل الجميع تلقائيًا.","guideStep3Title":"3. راجع النتائج","guideStep3Body":"تحقق من النتيجة النهائية لكل مشارك في بطاقة النتائج.","faqTitle":"الأسئلة الشائعة","faq1Q":"ما صيغ الإدخال المدعومة؟","faq1A":"سطر جديد، مسافات، فواصل، تبويب، فاصلة منقوطة، شرطة مائلة، وبايب.","faq2Q":"هل يمكن إصلاح عدم تطابق العدد تلقائيًا؟","faq2A":"نعم. استخدم الإكمال أو التقليص لمطابقة العدد فورًا.","faq3Q":"هل يمكن حفظ النتائج؟","faq3A":"يمكنك متابعة النتائج مباشرة داخل الصفحة أثناء التنفيذ.","faq4Q":"ما هو سحب السلم؟","faq4A":"طريقة تربط المشاركين بالنتائج عبر وصلات أفقية عشوائية.","faq5Q":"كيف يعمل؟","faq5A":"أنشئ السلم، اختر مشاركًا، وسيتم تتبع المسار حتى النتيجة النهائية.","faq6Q":"هل هو عادل؟","faq6A":"الجميع يسير ضمن نفس البنية، ما يجعل العملية شفافة وواضحة.","faq7Q":"هل يصلح لسحوبات الفعاليات؟","faq7A":"نعم، مناسب للألعاب والفعاليات والفصول وسحوبات الجوائز.","faq8Q":"كيف يتم التعامل مع بياناتي؟","faq8A":"تتم المعالجة داخل المتصفح فقط ولا يتم إرسال البيانات إلى خوادم خارجية.","footerTerms":"شروط الاستخدام","footerPrivacy":"سياسة الخصوصية","footerContact":"اتصل بنا","textareaPlaceholder":"أدخل الأسماء. يتم دعم فواصل متعددة، مثل المسافات والفواصل وفواصل الأسطر والفواصل المنقوطة!","bannerReady":"طبّق القائمة ثم اضغط SPIN للبدء.","count":"{count} إدخال","seconds":"{value}ث","wheelEmptyTitle":"أدخل المشاركين","wheelEmptySub":"اكتب أو الصق الأسماء في الجهة اليسرى","historyEmpty":"لا يوجد فائزون بعد.","historyDeleteAria":"حذف عنصر من السجل","resetDone":"تمت إعادة تعيين القائمة.","needAtLeastOne":"يرجى إدخال مشارك واحد على الأقل.","applied":"تم تطبيق {count} إدخال. اضغط SPIN للبدء.","noParticipants":"لا يوجد مشاركون للسحب. طبّق قائمة أولاً.","spinning":"جارٍ الدوران...","winner":"الفائز: {name}","noExport":"لا يوجد سجل للتصدير.","fullscreenHint":"اضغط ملء الشاشة لوضع التركيز.","fullscreen":"ملء الشاشة","fullscreenExit":"إنهاء ملء الشاشة","fullscreenUnsupported":"ملء الشاشة غير مدعوم في هذا المتصفح.","fullscreenFailed":"فشل التبديل إلى ملء الشاشة."}</script>
+    <script type="application/json" id="rp-copy">{"title":"عجلة الأسماء للاختيار العشوائي | Randomly Pick","metaDescription":"الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.","metaOgTitle":"عجلة الأسماء للاختيار العشوائي | Randomly Pick","metaOgDescription":"الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.","metaTwitterTitle":"عجلة الأسماء للاختيار العشوائي | Randomly Pick","metaTwitterDescription":"الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.","navSpin":"العجلة","navLotto":"السحب","navHistory":"السلم","navCoin":"العملة","navDice":"النرد","navGuide":"الدليل","languageButton":"اللغة","languageSearchPh":"ابحث عن اللغة","spinButtonLabel":"ابدأ","heroTitle":"عجلة السحب العشوائي","heroSubtitle":"ألصق القائمة وابدأ الدوران لاختيار فائز خلال ثوانٍ.","rosterTitle":"المشاركون","resetLabel":"إعادة تعيين","applyLabel":"تطبيق","autoExcludeLabel":"استبعاد الفائزين تلقائيًا","allowDuplicatesLabel":"السماح بالتكرار","soundLabel":"المؤثرات الصوتية","durationLabel":"مدة الدوران","historyTitle":"سجل الفائزين","exportLabel":"تصدير CSV","guideTitle":"دليل عجلة السحب","guideSubtitle":"أدخل الأسماء، دوّر العجلة، واحفظ سجل الفائزين بسهولة.","guideStep1Title":"1. أدخل القوائم","guideStep1Body":"يدعم المسافات، الفواصل، الأسطر الجديدة، التبويب، وغيرها من الفواصل.","guideStep2Title":"2. أنشئ وشغّل","guideStep2Body":"اضبط التعقيد والسرعة، ثم اختر مشاركًا أو شغّل الجميع تلقائيًا.","guideStep3Title":"3. راجع النتائج","guideStep3Body":"تحقق من النتيجة النهائية لكل مشارك في بطاقة النتائج.","faqTitle":"الأسئلة الشائعة","faq1Q":"ما صيغ الإدخال المدعومة؟","faq1A":"سطر جديد، مسافات، فواصل، تبويب، فاصلة منقوطة، شرطة مائلة، وبايب.","faq2Q":"هل يمكن إصلاح عدم تطابق العدد تلقائيًا؟","faq2A":"نعم. استخدم الإكمال أو التقليص لمطابقة العدد فورًا.","faq3Q":"هل يمكن حفظ النتائج؟","faq3A":"يمكنك متابعة النتائج مباشرة داخل الصفحة أثناء التنفيذ.","faq4Q":"ما هو سحب السلم؟","faq4A":"طريقة تربط المشاركين بالنتائج عبر وصلات أفقية عشوائية.","faq5Q":"كيف يعمل؟","faq5A":"أنشئ السلم، اختر مشاركًا، وسيتم تتبع المسار حتى النتيجة النهائية.","faq6Q":"هل هو عادل؟","faq6A":"الجميع يسير ضمن نفس البنية، ما يجعل العملية شفافة وواضحة.","faq7Q":"هل يصلح لسحوبات الفعاليات؟","faq7A":"نعم، مناسب للألعاب والفعاليات والفصول وسحوبات الجوائز.","faq8Q":"كيف يتم التعامل مع بياناتي؟","faq8A":"تتم المعالجة داخل المتصفح فقط ولا يتم إرسال البيانات إلى خوادم خارجية.","footerTerms":"شروط الاستخدام","footerPrivacy":"سياسة الخصوصية","footerContact":"اتصل بنا","textareaPlaceholder":"أدخل الأسماء. يتم دعم فواصل متعددة، مثل المسافات والفواصل وفواصل الأسطر والفواصل المنقوطة!","bannerReady":"طبّق القائمة ثم اضغط SPIN للبدء.","count":"{count} إدخال","seconds":"{value}ث","wheelEmptyTitle":"أدخل المشاركين","wheelEmptySub":"اكتب أو الصق الأسماء في الجهة اليسرى","historyEmpty":"لا يوجد فائزون بعد.","historyDeleteAria":"حذف عنصر من السجل","resetDone":"تمت إعادة تعيين القائمة.","needAtLeastOne":"يرجى إدخال مشارك واحد على الأقل.","applied":"تم تطبيق {count} إدخال. اضغط SPIN للبدء.","noParticipants":"لا يوجد مشاركون للسحب. طبّق قائمة أولاً.","spinning":"جارٍ الدوران...","winner":"الفائز: {name}","noExport":"لا يوجد سجل للتصدير.","fullscreenHint":"اضغط ملء الشاشة لوضع التركيز.","fullscreen":"ملء الشاشة","fullscreenExit":"إنهاء ملء الشاشة","fullscreenUnsupported":"ملء الشاشة غير مدعوم في هذا المتصفح.","fullscreenFailed":"فشل التبديل إلى ملء الشاشة."}</script>
 <nav aria-label="أدوات ذات صلة" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">أدوات ذات صلة</strong>
     <a href="/ar/" style="margin-right:12px">العجلة</a>

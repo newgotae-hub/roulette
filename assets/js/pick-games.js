@@ -1,14 +1,4 @@
 (() => {
-  // Resolve shared ?lang links through this page's own alternate URLs.
-  const url=new URL(location.href),requested=url.searchParams.get('lang')?.toLowerCase();
-  if(requested&&/^https?:$/.test(url.protocol)){
-    const alternate=Array.from(document.querySelectorAll('link[rel=alternate][hreflang]')).find(a=>a.hreflang===requested&&requested!=='x-default');
-    if(alternate){
-      url.pathname=new URL(alternate.href).pathname;url.searchParams.delete('lang');
-      if(url.pathname!==location.pathname){location.replace(url.href);return}
-      history.replaceState(history.state,'',url.href);
-    }
-  }
   const language = document.querySelector('.pg-language');
   if (language) {
     const button = language.querySelector('summary');

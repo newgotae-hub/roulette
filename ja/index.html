@@ -2,8 +2,7 @@
 <html lang="ja" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='ja';try{window.localStorage.setItem('rlt-lang','ja');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>ルーレット抽選 | ランダム当選者選び</title>
-    <meta id="meta-description" name="description" content="無料の名前ルーレットで当選者をすばやく抽選。履歴保存とCSV出力に対応。">
+    <title>ルーレット抽選・名前をランダムに選択 | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。">
     <meta name="keywords" content="ルーレット抽選, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/ja/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="ルーレット抽選 | ランダム当選者選び">
-    <meta id="meta-og-description" property="og:description" content="名前リストを回して当選者を選び、履歴を保存できます。">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="ルーレット抽選・名前をランダムに選択 | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/ja/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="ja_JP">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="ルーレット抽選 | ランダム当選者選び">
-    <meta id="meta-twitter-description" name="twitter:description" content="イベント・授業・配信向けのランダム抽選ルーレット。">
+    <meta id="meta-twitter-title" name="twitter:title" content="ルーレット抽選・名前をランダムに選択 | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-ja.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "ルーレット",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。",
     "inLanguage": "ja-JP",
     "url": "https://randomly-pick.com/ja/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"ルーレット抽選 | ランダム当選者選び","metaDescription":"無料の名前ルーレットで当選者をすばやく抽選。履歴保存とCSV出力に対応。","metaOgTitle":"ルーレット抽選 | ランダム当選者選び","metaOgDescription":"名前リストを回して当選者を選び、履歴を保存できます。","metaTwitterTitle":"ルーレット抽選 | ランダム当選者選び","metaTwitterDescription":"イベント・授業・配信向けのランダム抽選ルーレット。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"ランダム抽選ルーレット","heroSubtitle":"名前リストを入れて回すだけ。すぐに当選者を決められます。","rosterTitle":"参加者リスト","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"当選者を自動除外","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"当選履歴","exportLabel":"CSV出力","guideTitle":"ルーレット抽選ガイド","guideSubtitle":"名簿入力から抽選、履歴保存までを1画面で完了できます。","guideStep1Title":"1. 名簿を入力","guideStep1Body":"空白、カンマ、改行、タブなどを自動認識します。","guideStep2Title":"2. ルーレットを回す","guideStep2Body":"回転時間・効果音・当選者除外を好みに合わせて設定できます。","guideStep3Title":"3. 結果を保存","guideStep3Body":"当選履歴を順番と時刻付きでCSV保存できます。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"改行、空白、カンマ、タブ、セミコロン、スラッシュ、パイプに対応しています。","faq2Q":"当選者を自動で除外できますか？","faq2A":"はい。自動除外をオンにすると次回抽選から除外されます。","faq3Q":"結果をExcelで開けますか？","faq3A":"はい。履歴パネルのCSV出力で保存し、Excelで開けます。","faq4Q":"ランダムルーレットとは？","faq4A":"入力した候補から1つを無作為に選ぶデジタル抽選ツールです。","faq5Q":"使い方は？","faq5A":"候補を入力して回すと、システムが当選者を1名選びます。","faq6Q":"公平ですか？","faq6A":"はい。有効な候補は同じ確率で選ばれます。","faq7Q":"プレゼント企画にも使えますか？","faq7A":"はい。イベント、授業、抽選会など幅広く使えます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"名前を入力してください。スペース、カンマ、改行、セミコロンなど、さまざまな区切り記号に対応しています！","bannerReady":"リストを適用してSPINを押してください。","count":"合計 {count} 件","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ当選履歴がありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"抽選対象がありません。先にリストを適用してください。","spinning":"抽選中...","winner":"当選: {name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。"}</script>
+    <script type="application/json" id="rp-copy">{"title":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","metaOgTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaOgDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","metaTwitterTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaTwitterDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"ランダム抽選ルーレット","heroSubtitle":"名前リストを入れて回すだけ。すぐに当選者を決められます。","rosterTitle":"参加者リスト","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"当選者を自動除外","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"当選履歴","exportLabel":"CSV出力","guideTitle":"ルーレット抽選ガイド","guideSubtitle":"名簿入力から抽選、履歴保存までを1画面で完了できます。","guideStep1Title":"1. 名簿を入力","guideStep1Body":"空白、カンマ、改行、タブなどを自動認識します。","guideStep2Title":"2. ルーレットを回す","guideStep2Body":"回転時間・効果音・当選者除外を好みに合わせて設定できます。","guideStep3Title":"3. 結果を保存","guideStep3Body":"当選履歴を順番と時刻付きでCSV保存できます。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"改行、空白、カンマ、タブ、セミコロン、スラッシュ、パイプに対応しています。","faq2Q":"当選者を自動で除外できますか？","faq2A":"はい。自動除外をオンにすると次回抽選から除外されます。","faq3Q":"結果をExcelで開けますか？","faq3A":"はい。履歴パネルのCSV出力で保存し、Excelで開けます。","faq4Q":"ランダムルーレットとは？","faq4A":"入力した候補から1つを無作為に選ぶデジタル抽選ツールです。","faq5Q":"使い方は？","faq5A":"候補を入力して回すと、システムが当選者を1名選びます。","faq6Q":"公平ですか？","faq6A":"はい。有効な候補は同じ確率で選ばれます。","faq7Q":"プレゼント企画にも使えますか？","faq7A":"はい。イベント、授業、抽選会など幅広く使えます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"名前を入力してください。スペース、カンマ、改行、セミコロンなど、さまざまな区切り記号に対応しています！","bannerReady":"リストを適用してSPINを押してください。","count":"合計 {count} 件","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ当選履歴がありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"抽選対象がありません。先にリストを適用してください。","spinning":"抽選中...","winner":"当選: {name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。"}</script>
 <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>

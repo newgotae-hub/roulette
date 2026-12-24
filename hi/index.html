@@ -2,8 +2,7 @@
 <html lang="hi" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='hi';try{window.localStorage.setItem('rlt-lang','hi');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>नेम रूलेट | रैंडम चयन</title>
-    <meta id="meta-description" name="description" content="तेज़ ड्रॉ के लिए मुफ्त नाम रूलेट, हिस्ट्री सेव और CSV निर्यात सहित।">
+    <title>नाम चुनने का पहिया – ऑनलाइन लकी ड्रॉ | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Excel से नामों की सूची पेस्ट करें और पहिया घुमाएँ। एक नाम को कई बार शामिल करने का विकल्प चुनें, विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।">
     <meta name="keywords" content="नेम रूलेट, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/hi/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="नेम रूलेट | रैंडम चयन">
-    <meta id="meta-og-description" property="og:description" content="रूलेट घुमाएँ, विजेता चुनें और परिणाम इतिहास सहेजें।">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="नाम चुनने का पहिया – ऑनलाइन लकी ड्रॉ | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Excel से नामों की सूची पेस्ट करें और पहिया घुमाएँ। एक नाम को कई बार शामिल करने का विकल्प चुनें, विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/hi/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="hi_IN">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="नेम रूलेट | रैंडम चयन">
-    <meta id="meta-twitter-description" name="twitter:description" content="कक्षा, इवेंट और गिवअवे के लिए रैंडम रूलेट टूल।">
+    <meta id="meta-twitter-title" name="twitter:title" content="नाम चुनने का पहिया – ऑनलाइन लकी ड्रॉ | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Excel से नामों की सूची पेस्ट करें और पहिया घुमाएँ। एक नाम को कई बार शामिल करने का विकल्प चुनें, विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-hi.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "नामों का व्हील",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Excel से नामों की सूची पेस्ट करें और पहिया घुमाएँ। एक नाम को कई बार शामिल करने का विकल्प चुनें, विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।",
     "inLanguage": "hi-IN",
     "url": "https://randomly-pick.com/hi/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"नेम रूलेट | रैंडम चयन","metaDescription":"तेज़ ड्रॉ के लिए मुफ्त नाम रूलेट, हिस्ट्री सेव और CSV निर्यात सहित।","metaOgTitle":"नेम रूलेट | रैंडम चयन","metaOgDescription":"रूलेट घुमाएँ, विजेता चुनें और परिणाम इतिहास सहेजें।","metaTwitterTitle":"नेम रूलेट | रैंडम चयन","metaTwitterDescription":"कक्षा, इवेंट और गिवअवे के लिए रैंडम रूलेट टूल।","navSpin":"रूलेट","navLotto":"ड्रॉ","navHistory":"लैडर","navCoin":"कॉइन","navDice":"डाइस","navGuide":"गाइड","languageButton":"भाषा","languageSearchPh":"भाषा खोजें","spinButtonLabel":"शुरू","heroTitle":"रैंडम ड्रॉ रूलेट","heroSubtitle":"नामों की सूची पेस्ट करें और तुरंत विजेता चुनें।","rosterTitle":"प्रतिभागी सूची","resetLabel":"रीसेट","applyLabel":"लागू करें","autoExcludeLabel":"विजेताओं को ऑटो-एक्सक्लूड करें","allowDuplicatesLabel":"डुप्लिकेट अनुमति","soundLabel":"साउंड इफेक्ट","durationLabel":"स्पिन समय","historyTitle":"विजेता इतिहास","exportLabel":"CSV एक्सपोर्ट","guideTitle":"रूलेट गाइड","guideSubtitle":"तेज़ लिस्ट इनपुट और स्पष्ट परिणाम ट्रैकिंग के लिए बनाया गया टूल।","guideStep1Title":"1. लिस्ट दर्ज करें","guideStep1Body":"स्पेस, कॉमा, लाइन ब्रेक, टैब और अन्य डिलिमिटर समर्थित हैं।","guideStep2Title":"2. बनाएं और चलाएं","guideStep2Body":"जटिलता और गति सेट करें, फिर प्रतिभागी चुनें या सब ऑटो चलाएं।","guideStep3Title":"3. परिणाम देखें","guideStep3Body":"नीचे रिज़ल्ट कार्ड में हर प्रतिभागी का अंतिम परिणाम देखें।","faqTitle":"अक्सर पूछे जाने वाले सवाल","faq1Q":"कौन से इनपुट फॉर्मेट सपोर्ट होते हैं?","faq1A":"लाइन ब्रेक, स्पेस, कॉमा, टैब, सेमीकोलन, स्लैश और पाइप।","faq2Q":"संख्या mismatch को ऑटो ठीक कर सकता हूं?","faq2A":"हाँ, fill या trim बटन से तुरंत संतुलित कर सकते हैं।","faq3Q":"क्या परिणाम सेव कर सकता हूं?","faq3A":"हाँ, परिणाम पेज पर चलते-चलते स्पष्ट रूप से दिखते रहते हैं।","faq4Q":"लैडर ड्रॉ क्या है?","faq4A":"यह एक तरीका है जिसमें रैंडम क्षैतिज कनेक्शन से प्रतिभागी को परिणाम से जोड़ा जाता है।","faq5Q":"यह कैसे काम करता है?","faq5A":"लैडर बनाएं, प्रतिभागी चुनें, और पथ ट्रेस होकर अंतिम परिणाम दिखेगा।","faq6Q":"क्या यह निष्पक्ष है?","faq6A":"सब एक ही संरचना में पथ फॉलो करते हैं, इसलिए प्रक्रिया पारदर्शी रहती है।","faq7Q":"क्या इसे इवेंट में उपयोग कर सकते हैं?","faq7A":"हाँ, गेम, इवेंट, क्लास और गिवअवे के लिए उपयुक्त है।","faq8Q":"मेरे डेटा का क्या होता है?","faq8A":"डेटा ब्राउज़र में ही प्रोसेस होता है, किसी बाहरी सर्वर पर नहीं भेजा जाता।","footerTerms":"उपयोग की शर्तें","footerPrivacy":"गोपनीयता नीति","footerContact":"संपर्क","textareaPlaceholder":"नाम दर्ज करें। स्पेस, कॉमा, लाइन ब्रेक और से미कोलन सहित कई विभाजक समर्थित हैं!","bannerReady":"सूची लागू करें और शुरू करने के लिए SPIN दबाएँ।","count":"कुल {count} प्रविष्टियाँ","seconds":"{value}से","wheelEmptyTitle":"प्रतिभागी दर्ज करें","wheelEmptySub":"बाएँ तरफ नाम टाइप या पेस्ट करें","historyEmpty":"अभी तक कोई विजेता नहीं।","historyDeleteAria":"इतिहास आइटम हटाएँ","resetDone":"सूची रीसेट हो गई।","needAtLeastOne":"कृपया कम से कम एक प्रतिभागी दर्ज करें।","applied":"{count} प्रविष्टियाँ लागू हुईं। शुरू करने के लिए SPIN दबाएँ।","noParticipants":"ड्रॉ के लिए कोई प्रतिभागी नहीं है। पहले सूची लागू करें।","spinning":"घूम रहा है...","winner":"विजेता: {name}","noExport":"निर्यात के लिए कोई इतिहास नहीं है।","fullscreenHint":"फोकस मोड के लिए फुलस्क्रीन दबाएं।","fullscreen":"फुलस्क्रीन","fullscreenExit":"फुलस्क्रीन बंद करें","fullscreenUnsupported":"इस ब्राउज़र में फुलस्क्रीन समर्थित नहीं है।","fullscreenFailed":"फुलस्क्रीन स्विच करने में विफल।"}</script>
+    <script type="application/json" id="rp-copy">{"title":"नाम चुनने का पहिया – ऑनलाइन लकी ड्रॉ | Randomly Pick","metaDescription":"Excel से नामों की सूची पेस्ट करें और पहिया घुमाएँ। एक नाम को कई बार शामिल करने का विकल्प चुनें, विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।","metaOgTitle":"नाम चुनने का पहिया – ऑनलाइन लकी ड्रॉ | Randomly Pick","metaOgDescription":"Excel से नामों की सूची पेस्ट करें और पहिया घुमाएँ। एक नाम को कई बार शामिल करने का विकल्प चुनें, विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।","metaTwitterTitle":"नाम चुनने का पहिया – ऑनलाइन लकी ड्रॉ | Randomly Pick","metaTwitterDescription":"Excel से नामों की सूची पेस्ट करें और पहिया घुमाएँ। एक नाम को कई बार शामिल करने का विकल्प चुनें, विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।","navSpin":"रूलेट","navLotto":"ड्रॉ","navHistory":"लैडर","navCoin":"कॉइन","navDice":"डाइस","navGuide":"गाइड","languageButton":"भाषा","languageSearchPh":"भाषा खोजें","spinButtonLabel":"शुरू","heroTitle":"रैंडम ड्रॉ रूलेट","heroSubtitle":"नामों की सूची पेस्ट करें और तुरंत विजेता चुनें।","rosterTitle":"प्रतिभागी सूची","resetLabel":"रीसेट","applyLabel":"लागू करें","autoExcludeLabel":"विजेताओं को ऑटो-एक्सक्लूड करें","allowDuplicatesLabel":"डुप्लिकेट अनुमति","soundLabel":"साउंड इफेक्ट","durationLabel":"स्पिन समय","historyTitle":"विजेता इतिहास","exportLabel":"CSV एक्सपोर्ट","guideTitle":"रूलेट गाइड","guideSubtitle":"तेज़ लिस्ट इनपुट और स्पष्ट परिणाम ट्रैकिंग के लिए बनाया गया टूल।","guideStep1Title":"1. लिस्ट दर्ज करें","guideStep1Body":"स्पेस, कॉमा, लाइन ब्रेक, टैब और अन्य डिलिमिटर समर्थित हैं।","guideStep2Title":"2. बनाएं और चलाएं","guideStep2Body":"जटिलता और गति सेट करें, फिर प्रतिभागी चुनें या सब ऑटो चलाएं।","guideStep3Title":"3. परिणाम देखें","guideStep3Body":"नीचे रिज़ल्ट कार्ड में हर प्रतिभागी का अंतिम परिणाम देखें।","faqTitle":"अक्सर पूछे जाने वाले सवाल","faq1Q":"कौन से इनपुट फॉर्मेट सपोर्ट होते हैं?","faq1A":"लाइन ब्रेक, स्पेस, कॉमा, टैब, सेमीकोलन, स्लैश और पाइप।","faq2Q":"संख्या mismatch को ऑटो ठीक कर सकता हूं?","faq2A":"हाँ, fill या trim बटन से तुरंत संतुलित कर सकते हैं।","faq3Q":"क्या परिणाम सेव कर सकता हूं?","faq3A":"हाँ, परिणाम पेज पर चलते-चलते स्पष्ट रूप से दिखते रहते हैं।","faq4Q":"लैडर ड्रॉ क्या है?","faq4A":"यह एक तरीका है जिसमें रैंडम क्षैतिज कनेक्शन से प्रतिभागी को परिणाम से जोड़ा जाता है।","faq5Q":"यह कैसे काम करता है?","faq5A":"लैडर बनाएं, प्रतिभागी चुनें, और पथ ट्रेस होकर अंतिम परिणाम दिखेगा।","faq6Q":"क्या यह निष्पक्ष है?","faq6A":"सब एक ही संरचना में पथ फॉलो करते हैं, इसलिए प्रक्रिया पारदर्शी रहती है।","faq7Q":"क्या इसे इवेंट में उपयोग कर सकते हैं?","faq7A":"हाँ, गेम, इवेंट, क्लास और गिवअवे के लिए उपयुक्त है।","faq8Q":"मेरे डेटा का क्या होता है?","faq8A":"डेटा ब्राउज़र में ही प्रोसेस होता है, किसी बाहरी सर्वर पर नहीं भेजा जाता।","footerTerms":"उपयोग की शर्तें","footerPrivacy":"गोपनीयता नीति","footerContact":"संपर्क","textareaPlaceholder":"नाम दर्ज करें। स्पेस, कॉमा, लाइन ब्रेक और से미कोलन सहित कई विभाजक समर्थित हैं!","bannerReady":"सूची लागू करें और शुरू करने के लिए SPIN दबाएँ।","count":"कुल {count} प्रविष्टियाँ","seconds":"{value}से","wheelEmptyTitle":"प्रतिभागी दर्ज करें","wheelEmptySub":"बाएँ तरफ नाम टाइप या पेस्ट करें","historyEmpty":"अभी तक कोई विजेता नहीं।","historyDeleteAria":"इतिहास आइटम हटाएँ","resetDone":"सूची रीसेट हो गई।","needAtLeastOne":"कृपया कम से कम एक प्रतिभागी दर्ज करें।","applied":"{count} प्रविष्टियाँ लागू हुईं। शुरू करने के लिए SPIN दबाएँ।","noParticipants":"ड्रॉ के लिए कोई प्रतिभागी नहीं है। पहले सूची लागू करें।","spinning":"घूम रहा है...","winner":"विजेता: {name}","noExport":"निर्यात के लिए कोई इतिहास नहीं है।","fullscreenHint":"फोकस मोड के लिए फुलस्क्रीन दबाएं।","fullscreen":"फुलस्क्रीन","fullscreenExit":"फुलस्क्रीन बंद करें","fullscreenUnsupported":"इस ब्राउज़र में फुलस्क्रीन समर्थित नहीं है।","fullscreenFailed":"फुलस्क्रीन स्विच करने में विफल।"}</script>
 <nav aria-label="संबंधित टूल" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">संबंधित टूल</strong>
     <a href="/hi/" style="margin-right:12px">रूलेट</a>

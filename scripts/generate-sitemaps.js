@@ -24,8 +24,6 @@ const GAME_SLUGS = [
 ];
 const gamePages = ['games', 'party'].concat(GAME_SLUGS.map((slug) => `games/${slug}`));
 const legalPages = ['privacy','terms','contact','about'];
-const localizedLegalLangs = NON_KO_LOCALES;
-const localizedLegalPages = ['privacy', 'terms', 'contact', 'about'];
 const guidePages = [
   'guides',
   'guides/which-random-tool-to-use',
@@ -35,104 +33,41 @@ const guidePages = [
   'guides/classroom-random-picker',
   'guides/balanced-team-generator'
 ];
-const localizedGuideLangs = NON_KO_LOCALES;
 const today = new Date().toISOString().slice(0, 10);
 
 function write(file, content) {
   fs.writeFileSync(path.join(root, file), content, 'utf8');
 }
 
-const main = [];
-main.push('<?xml version="1.0" encoding="UTF-8"?>');
-main.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
-for (const tool of tools) {
-  const loc = tool === 'roulette'
-    ? 'https://randomly-pick.com/'
-    : `https://randomly-pick.com/${tool}/`;
-  const xDefault = tool === 'roulette'
-    ? 'https://randomly-pick.com/en/'
-    : `https://randomly-pick.com/en/${tool}/`;
-  const koHref = tool === 'roulette'
-    ? 'https://randomly-pick.com/'
-    : `https://randomly-pick.com/${tool}/`;
-  main.push('  <url>');
-  main.push(`    <loc>${loc}</loc>`);
-  main.push('    <changefreq>daily</changefreq>');
-  main.push('    <priority>0.9</priority>');
-  main.push(`    <xhtml:link rel="alternate" hreflang="ko" href="${koHref}"/>`);
-  for (const lang of langs) {
-    const href = tool === 'roulette'
-      ? `https://randomly-pick.com/${lang}/`
-      : `https://randomly-pick.com/${lang}/${tool}/`;
-    main.push(`    <xhtml:link rel="alternate" hreflang="${lang}" href="${href}"/>`);
-  }
-  main.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${xDefault}"/>`);
-  main.push('  </url>');
-}
-for (const page of legalPages) {
-  main.push('  <url>');
-  main.push(`    <loc>https://randomly-pick.com/${page}/</loc>`);
-  main.push('    <changefreq>monthly</changefreq>');
-  main.push('    <priority>0.5</priority>');
-  main.push('  </url>');
-}
-for (const page of guidePages) {
-  main.push('  <url>');
-  main.push(`    <loc>https://randomly-pick.com/${page}/</loc>`);
-  main.push('    <changefreq>weekly</changefreq>');
-  main.push(page === 'guides' ? '    <priority>0.6</priority>' : '    <priority>0.7</priority>');
-  main.push('  </url>');
-}
-function gameUrl(language,page){
-  return 'https://randomly-pick.com/'+(language==='ko'?'':language+'/')+page+'/';
-}
-function gameEntry(lines,page,language){
-  lines.push('  <url>', '    <loc>'+gameUrl(language,page)+'</loc>', '    <changefreq>weekly</changefreq>', '    <priority>0.7</priority>');
-  for(const code of ['ko',...langs,'x-default']){
-    lines.push('    <xhtml:link rel="alternate" hreflang="'+code+'" href="'+gameUrl(code==='x-default'?'en':code,page)+'"/>');
-  }
-  lines.push('  </url>');
-}
-for (const page of gamePages) gameEntry(main,page,'ko');
-main.push('</urlset>');
+const origin = 'https://randomly-pick.com/';
+const entries = [
+  ...tools.map(tool => [tool === 'roulette' ? '' : tool + '/', 'daily', '0.9']),
+  ...legalPages.map(page => [page+'/', 'monthly', '0.5']),
+  ...guidePages.map(page => [page+'/', 'weekly', page === 'guides' ? '0.6' : '0.7']),
+  ...gamePages.map(page => [page+'/', 'weekly', '0.7'])
+];
 
-const locales = [];
-locales.push('<?xml version="1.0" encoding="UTF-8"?>');
-locales.push('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">');
-for (const lang of langs) {
-  locales.push('  <url>');
-  locales.push(`    <loc>https://randomly-pick.com/${lang}/</loc>`);
-  locales.push('    <changefreq>weekly</changefreq>');
-  locales.push('    <priority>0.6</priority>');
-  locales.push('  </url>');
-  for (const tool of tools.filter((name) => name !== 'roulette')) {
-    locales.push('  <url>');
-    locales.push(`    <loc>https://randomly-pick.com/${lang}/${tool}/</loc>`);
-    locales.push('    <changefreq>weekly</changefreq>');
-    locales.push('    <priority>0.6</priority>');
-    locales.push('  </url>');
+function sitemap(languages) {
+  const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
+    '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
+  for (const code of languages) {
+    for (const [suffix, frequency, weight] of entries) {
+      const url = lang => origin + (lang === 'ko' ? '' : lang + '/') + suffix;
+      const priority = code === 'ko' ? weight : weight === '0.9' ? '0.6' : weight === '0.5' ? '0.4' : weight;
+      lines.push('  <url>', '    <loc>'+url(code)+'</loc>',
+        '    <changefreq>'+(code !== 'ko' && frequency === 'daily' ? 'weekly' : frequency)+'</changefreq>',
+        '    <priority>'+priority+'</priority>');
+      for (const lang of ['ko',...langs,'x-default']) {
+        lines.push('    <xhtml:link rel="alternate" hreflang="'+lang+'" href="'+url(lang==='x-default'?'en':lang)+'"/>');
+      }
+      lines.push('  </url>');
+    }
   }
+  lines.push('</urlset>');
+  return lines;
 }
-for (const page of gamePages) for(const lang of langs) gameEntry(locales,page,lang);
-for (const lang of localizedLegalLangs) {
-  for (const page of localizedLegalPages) {
-    locales.push('  <url>');
-    locales.push(`    <loc>https://randomly-pick.com/${lang}/${page}/</loc>`);
-    locales.push('    <changefreq>monthly</changefreq>');
-    locales.push('    <priority>0.4</priority>');
-    locales.push('  </url>');
-  }
-}
-for (const lang of localizedGuideLangs) {
-  for (const page of guidePages) {
-    locales.push('  <url>');
-    locales.push(`    <loc>https://randomly-pick.com/${lang}/${page}/</loc>`);
-    locales.push('    <changefreq>weekly</changefreq>');
-    locales.push(page === 'guides' ? '    <priority>0.5</priority>' : '    <priority>0.6</priority>');
-    locales.push('  </url>');
-  }
-}
-locales.push('</urlset>');
+const main = sitemap(['ko']);
+const locales = sitemap(langs);
 
 const index = [
   '<?xml version="1.0" encoding="UTF-8"?>',

@@ -2,7 +2,7 @@
 <html lang="ko" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -16,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>룰렛 돌리기 | 랜덤 돌림판 추첨기 Randomly Pick</title>
-    <meta id="meta-description" name="description" content="이름·번호·팀을 넣고 바로 돌리는 온라인 랜덤 룰렛·돌림판입니다.">
+    <title>룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="엑셀에서 명단을 붙여넣고 룰렛을 돌려 보세요. 중복 참여와 당첨자 자동 제외를 설정하고 추첨 기록을 CSV로 저장할 수 있어요.">
     <meta name="keywords" content="룰렛, 룰렛 돌리기, 돌림판, 랜덤 돌림판, 랜덤뽑기, 랜덤추첨 룰렛, 추첨 룰렛, 온라인 룰렛">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <meta name="naver-site-verification" content="eb66903557b63d0441ddf07d41d53d97883320b5">
@@ -41,8 +41,8 @@
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
-    <meta id="meta-og-title" property="og:title" content="룰렛 돌리기 | 랜덤 돌림판 추첨기 Randomly Pick">
-    <meta id="meta-og-description" property="og:description" content="이름·번호·팀을 넣고 바로 돌리는 온라인 랜덤 룰렛·돌림판입니다.">
+    <meta id="meta-og-title" property="og:title" content="룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="엑셀에서 명단을 붙여넣고 룰렛을 돌려 보세요. 중복 참여와 당첨자 자동 제외를 설정하고 추첨 기록을 CSV로 저장할 수 있어요.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,66 +51,12 @@
     <meta property="og:locale" content="ko_KR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="룰렛 돌리기 | 랜덤 돌림판 추첨기 Randomly Pick">
-    <meta id="meta-twitter-description" name="twitter:description" content="이름·번호·팀을 넣고 바로 돌리는 온라인 랜덤 룰렛·돌림판입니다.">
+    <meta id="meta-twitter-title" name="twitter:title" content="룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="엑셀에서 명단을 붙여넣고 룰렛을 돌려 보세요. 중복 참여와 당첨자 자동 제외를 설정하고 추첨 기록을 CSV로 저장할 수 있어요.">
     <meta name="twitter:image" content="https://randomly-pick.com/og-image.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = 'ko';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛 돌리기 | 랜덤 돌림판 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-      })();
-    </script>
 <script type="application/ld+json">
     {
       "@context": "https://schema.org",
@@ -118,7 +64,7 @@
       "name": "Randomly Pick. 랜덤 추첨 게임 룰렛",
       "applicationCategory": "GameApplication",
       "operatingSystem": "Web",
-      "description": "편리한 명단 입력과 룰렛 뽑기를 지원하는 랜덤 추첨 게임",
+      "description": "엑셀에서 명단을 붙여넣고 룰렛을 돌려 보세요. 중복 참여와 당첨자 자동 제외를 설정하고 추첨 기록을 CSV로 저장할 수 있어요.",
       "inLanguage": "ko-KR",
       "url": "https://randomly-pick.com/",
       "offers": {
@@ -329,37 +275,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -628,7 +543,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"룰렛 돌리기 | 랜덤 돌림판 추첨기 Randomly Pick","metaDescription":"이름·번호·팀을 넣고 바로 돌리는 온라인 랜덤 룰렛·돌림판입니다.","metaOgTitle":"룰렛 돌리기 | 랜덤 돌림판 추첨기 Randomly Pick","metaOgDescription":"이름·번호·팀을 넣고 바로 돌리는 온라인 랜덤 룰렛·돌림판입니다.","metaTwitterTitle":"룰렛 돌리기 | 랜덤 돌림판 추첨기 Randomly Pick","metaTwitterDescription":"이름·번호·팀을 넣고 바로 돌리는 온라인 랜덤 룰렛·돌림판입니다.","navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","navGuide":"제비뽑기","languageButton":"언어","languageSearchPh":"언어 검색","spinButtonLabel":"룰렛 돌리기","heroTitle":"랜덤 룰렛","heroSubtitle":"엑셀에서 명단을 복사해 붙여넣고, 가운데 시작을 누르세요.","rosterTitle":"참가자","resetLabel":"전체 삭제","applyLabel":"적용하기","autoExcludeLabel":"당첨자 자동 제외","allowDuplicatesLabel":"중복 허용","soundLabel":"효과음","durationLabel":"추첨 시간","historyTitle":"당첨 내역","exportLabel":"CSV 저장","guideTitle":"룰렛 사용법","guideSubtitle":"발표 순서부터 경품 추첨까지, 한 번에 한 명씩 뽑을 수 있어요.","guideStep1Title":"명단 준비","guideStep1Body":"엑셀에서 여러 칸을 복사해 붙여넣으면 한 칸이 한 명이 됩니다. 빈칸은 건너뜁니다.","guideStep2Title":"추첨 설정","guideStep2Body":"한 사람이 두 번 당첨되면 안 되는 행사라면 중복 허용을 끄고 당첨자 자동 제외를 켜세요.","guideStep3Title":"결과 저장","guideStep3Body":"당첨 내역에서 추첨 순서와 시각을 확인하세요. 창을 닫기 전에 CSV로 저장할 수 있습니다.","faqTitle":"자주 묻는 질문","faq1Q":"룰렛 명단은 어떤 형식을 지원하나요?","faq1A":"줄바꿈, 공백, 쉼표, 탭, 세미콜론, 슬래시, 파이프를 포함한 다양한 구분기호를 지원합니다.","faq2Q":"당첨자를 다음 추첨에서 자동 제외할 수 있나요?","faq2A":"명단 아래에서 당첨자 자동 제외를 켜면 이미 뽑은 항목은 다음 추첨에서 빠집니다.","faq3Q":"추첨 기록을 엑셀에서 볼 수 있나요?","faq3A":"네. 당첨 내역의 엑셀 저장 버튼으로 CSV 파일을 내려받아 바로 확인할 수 있습니다.","faq4Q":"랜덤 휠이 무엇인가요?","faq4A":"랜덤 휠은 입력한 목록 중 하나를 무작위로 선택해 주는 디지털 돌림판입니다.","faq5Q":"어떻게 동작하나요?","faq5A":"이름이나 항목을 입력한 뒤 휠을 돌리면 한 항목이 자동 선택됩니다. 실시간 목록 반영과 당첨자 제외 기능도 지원합니다.","faq6Q":"공정한가요?","faq6A":"네. 기본적으로 활성 항목은 동일한 확률로 선택됩니다. 당첨자 제외를 켜면 이미 뽑힌 항목은 다음 라운드에서 제외됩니다.","faq7Q":"이벤트 경품 추첨에도 사용할 수 있나요?","faq7A":"네. 경품 이벤트, 행사, 콘텐츠 추첨에 사용할 수 있고 당첨 내역을 CSV로 저장해 기록할 수 있습니다.","faq8Q":"내가 입력한 데이터가 어떻게 처리되나요?","faq8A":"입력한 명단과 추첨 상태는 브라우저에서만 처리되며 외부 서버로 전송되거나 저장되지 않습니다.","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","textareaPlaceholder":"이름을 입력하세요. 공백, 쉼표, 줄바꿈, 세미콜론 등 다양한 구분표시가 가능합니다!","bannerReady":"명단을 적용한 뒤 시작을 눌러 추첨하세요.","count":"총 {count}명","seconds":"{value}초","wheelEmptyTitle":"명단을 입력하세요","wheelEmptySub":"왼쪽에서 이름을 입력/붙여넣기","historyEmpty":"아직 추첨 내역이 없습니다.","historyDeleteAria":"내역 삭제","resetDone":"명단이 초기화되었습니다.","needAtLeastOne":"최소 1명 이상 입력해 주세요.","applied":"{count}명 적용 완료. 시작을 눌러 추첨을 시작하세요.","noParticipants":"이름이나 항목을 먼저 입력해 주세요.","spinning":"추첨 중...","winner":"{name} 당첨!","noExport":"내보낼 추첨 내역이 없습니다.","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다."}</script>
+    <script type="application/json" id="rp-copy">{"title":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaDescription":"엑셀에서 명단을 붙여넣고 룰렛을 돌려 보세요. 중복 참여와 당첨자 자동 제외를 설정하고 추첨 기록을 CSV로 저장할 수 있어요.","metaOgTitle":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaOgDescription":"엑셀에서 명단을 붙여넣고 룰렛을 돌려 보세요. 중복 참여와 당첨자 자동 제외를 설정하고 추첨 기록을 CSV로 저장할 수 있어요.","metaTwitterTitle":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaTwitterDescription":"엑셀에서 명단을 붙여넣고 룰렛을 돌려 보세요. 중복 참여와 당첨자 자동 제외를 설정하고 추첨 기록을 CSV로 저장할 수 있어요.","navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","navGuide":"제비뽑기","languageButton":"언어","languageSearchPh":"언어 검색","spinButtonLabel":"룰렛 돌리기","heroTitle":"랜덤 룰렛","heroSubtitle":"엑셀에서 명단을 복사해 붙여넣고, 가운데 시작을 누르세요.","rosterTitle":"참가자","resetLabel":"전체 삭제","applyLabel":"적용하기","autoExcludeLabel":"당첨자 자동 제외","allowDuplicatesLabel":"중복 허용","soundLabel":"효과음","durationLabel":"추첨 시간","historyTitle":"당첨 내역","exportLabel":"CSV 저장","guideTitle":"룰렛 사용법","guideSubtitle":"발표 순서부터 경품 추첨까지, 한 번에 한 명씩 뽑을 수 있어요.","guideStep1Title":"명단 준비","guideStep1Body":"엑셀에서 여러 칸을 복사해 붙여넣으면 한 칸이 한 명이 됩니다. 빈칸은 건너뜁니다.","guideStep2Title":"추첨 설정","guideStep2Body":"한 사람이 두 번 당첨되면 안 되는 행사라면 중복 허용을 끄고 당첨자 자동 제외를 켜세요.","guideStep3Title":"결과 저장","guideStep3Body":"당첨 내역에서 추첨 순서와 시각을 확인하세요. 창을 닫기 전에 CSV로 저장할 수 있습니다.","faqTitle":"자주 묻는 질문","faq1Q":"룰렛 명단은 어떤 형식을 지원하나요?","faq1A":"줄바꿈, 공백, 쉼표, 탭, 세미콜론, 슬래시, 파이프를 포함한 다양한 구분기호를 지원합니다.","faq2Q":"당첨자를 다음 추첨에서 자동 제외할 수 있나요?","faq2A":"명단 아래에서 당첨자 자동 제외를 켜면 이미 뽑은 항목은 다음 추첨에서 빠집니다.","faq3Q":"추첨 기록을 엑셀에서 볼 수 있나요?","faq3A":"네. 당첨 내역의 엑셀 저장 버튼으로 CSV 파일을 내려받아 바로 확인할 수 있습니다.","faq4Q":"랜덤 휠이 무엇인가요?","faq4A":"랜덤 휠은 입력한 목록 중 하나를 무작위로 선택해 주는 디지털 돌림판입니다.","faq5Q":"어떻게 동작하나요?","faq5A":"이름이나 항목을 입력한 뒤 휠을 돌리면 한 항목이 자동 선택됩니다. 실시간 목록 반영과 당첨자 제외 기능도 지원합니다.","faq6Q":"공정한가요?","faq6A":"네. 기본적으로 활성 항목은 동일한 확률로 선택됩니다. 당첨자 제외를 켜면 이미 뽑힌 항목은 다음 라운드에서 제외됩니다.","faq7Q":"이벤트 경품 추첨에도 사용할 수 있나요?","faq7A":"네. 경품 이벤트, 행사, 콘텐츠 추첨에 사용할 수 있고 당첨 내역을 CSV로 저장해 기록할 수 있습니다.","faq8Q":"내가 입력한 데이터가 어떻게 처리되나요?","faq8A":"입력한 명단과 추첨 상태는 브라우저에서만 처리되며 외부 서버로 전송되거나 저장되지 않습니다.","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","textareaPlaceholder":"이름을 입력하세요. 공백, 쉼표, 줄바꿈, 세미콜론 등 다양한 구분표시가 가능합니다!","bannerReady":"명단을 적용한 뒤 시작을 눌러 추첨하세요.","count":"총 {count}명","seconds":"{value}초","wheelEmptyTitle":"명단을 입력하세요","wheelEmptySub":"왼쪽에서 이름을 입력/붙여넣기","historyEmpty":"아직 추첨 내역이 없습니다.","historyDeleteAria":"내역 삭제","resetDone":"명단이 초기화되었습니다.","needAtLeastOne":"최소 1명 이상 입력해 주세요.","applied":"{count}명 적용 완료. 시작을 눌러 추첨을 시작하세요.","noParticipants":"이름이나 항목을 먼저 입력해 주세요.","spinning":"추첨 중...","winner":"{name} 당첨!","noExport":"내보낼 추첨 내역이 없습니다.","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다."}</script>
   <script src="/assets/js/pick-paste.js"></script>
   <script src="/assets/js/pick-core.js"></script>
   <script src="/assets/js/pick-wheel.js?v=a3b2705eb8"></script>

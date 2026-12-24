@@ -2,8 +2,7 @@
 <html lang="de" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='de';try{window.localStorage.setItem('rlt-lang','de');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>Namenrad | Zufallsauswahl</title>
-    <meta id="meta-description" name="description" content="Kostenloses Namenrad für schnelle Ziehungen mit Verlauf und CSV-Export.">
+    <title>Glücksrad mit Namen – online auslosen | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Füge Namen aus Excel ein und drehe das Glücksrad. Erlaube Mehrfacheinträge, schließe Gewinner automatisch aus und speichere die Ergebnisse als CSV.">
     <meta name="keywords" content="Namenrad, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/de/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="Namenrad | Zufallsauswahl">
-    <meta id="meta-og-description" property="og:description" content="Drehe das Rad, wähle einen Gewinner und speichere den Verlauf.">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="Glücksrad mit Namen – online auslosen | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Füge Namen aus Excel ein und drehe das Glücksrad. Erlaube Mehrfacheinträge, schließe Gewinner automatisch aus und speichere die Ergebnisse als CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/de/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="de_DE">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="Namenrad | Zufallsauswahl">
-    <meta id="meta-twitter-description" name="twitter:description" content="Zufallsrad für Unterricht, Events und Gewinnspiele.">
+    <meta id="meta-twitter-title" name="twitter:title" content="Glücksrad mit Namen – online auslosen | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Füge Namen aus Excel ein und drehe das Glücksrad. Erlaube Mehrfacheinträge, schließe Gewinner automatisch aus und speichere die Ergebnisse als CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-de.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "Glücksrad",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Füge Namen aus Excel ein und drehe das Glücksrad. Erlaube Mehrfacheinträge, schließe Gewinner automatisch aus und speichere die Ergebnisse als CSV.",
     "inLanguage": "de-DE",
     "url": "https://randomly-pick.com/de/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -389,7 +282,7 @@
 
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Zufallsrad fuer Gewinner</h1>
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Glücksrad mit Namen</h1>
             <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Liste einfuegen, drehen und sofort einen Gewinner ziehen.</p>
         </section>
 
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Namenrad | Zufallsauswahl","metaDescription":"Kostenloses Namenrad für schnelle Ziehungen mit Verlauf und CSV-Export.","metaOgTitle":"Namenrad | Zufallsauswahl","metaOgDescription":"Drehe das Rad, wähle einen Gewinner und speichere den Verlauf.","metaTwitterTitle":"Namenrad | Zufallsauswahl","metaTwitterDescription":"Zufallsrad für Unterricht, Events und Gewinnspiele.","navSpin":"Rad","navLotto":"Auslosung","navHistory":"Leiter","navCoin":"Münzwurf","navDice":"Würfel","navGuide":"Anleitung","languageButton":"Sprache","languageSearchPh":"Sprache suchen","spinButtonLabel":"Starten","heroTitle":"Zufallsrad fuer Gewinner","heroSubtitle":"Liste einfuegen, drehen und sofort einen Gewinner ziehen.","rosterTitle":"Teilnehmer","resetLabel":"Zuruecksetzen","applyLabel":"Anwenden","autoExcludeLabel":"Gewinner automatisch ausschliessen","allowDuplicatesLabel":"Duplikate erlauben","soundLabel":"Soundeffekte","durationLabel":"Drehdauer","historyTitle":"Gewinnerverlauf","exportLabel":"CSV exportieren","guideTitle":"Guide fuer das Zufallsrad","guideSubtitle":"Für schnelle Listeneingabe und klar nachvollziehbare Ergebnisse entwickelt.","guideStep1Title":"1. Listen eingeben","guideStep1Body":"Unterstützt Leerzeichen, Kommas, Zeilenumbrüche, Tabs und weitere Trennzeichen.","guideStep2Title":"2. Erstellen und starten","guideStep2Body":"Komplexität und Geschwindigkeit einstellen, dann Teilnehmer anklicken oder alles abspielen.","guideStep3Title":"3. Ergebnisse prüfen","guideStep3Body":"Endzuordnungen direkt in der Ergebnis-Karte kontrollieren.","faqTitle":"FAQ","faq1Q":"Welche Eingabeformate werden unterstützt?","faq1A":"Zeilenumbrüche, Leerzeichen, Kommas, Tabs, Semikolons, Slashes und Pipes.","faq2Q":"Kann ich eine Mengenabweichung automatisch korrigieren?","faq2A":"Ja. Mit Auffüllen oder Kürzen sind die Mengen sofort angepasst.","faq3Q":"Kann ich Ergebnisse speichern?","faq3A":"Die Resultate lassen sich während der Ziehung direkt in der Seite verfolgen.","faq4Q":"Was ist eine Leiterziehung?","faq4A":"Eine Methode, bei der Teilnehmer über zufällige horizontale Verbindungen Ergebnissen zugeordnet werden.","faq5Q":"Wie funktioniert das?","faq5A":"Leiter erzeugen, Teilnehmer wählen und der Pfad führt automatisch zum Endergebnis.","faq6Q":"Ist das fair?","faq6A":"Alle laufen in derselben Struktur über sichtbare Pfade - der Ablauf ist transparent.","faq7Q":"Kann ich das für Events nutzen?","faq7A":"Ja, geeignet für Spiele, Events, Unterricht und Giveaway-Auslosungen.","faq8Q":"Wie werden meine Daten verarbeitet?","faq8A":"Die Verarbeitung erfolgt lokal im Browser, ohne Übertragung an externe Server.","footerTerms":"Nutzungsbedingungen","footerPrivacy":"Datenschutzerklärung","footerContact":"Kontakt","textareaPlaceholder":"Gib Namen ein. Verschiedene Trennzeichen werden unterstützt, darunter Leerzeichen, Kommas, Zeilenumbrüche und Semikolons.","bannerReady":"Liste anwenden und SPIN drücken, um zu starten.","count":"{count} Einträge","seconds":"{value} Sek.","wheelEmptyTitle":"Teilnehmer eingeben","wheelEmptySub":"Namen links eingeben oder einfügen","historyEmpty":"Noch keine Gewinner.","historyDeleteAria":"Verlaufseintrag löschen","resetDone":"Die Liste wurde zurückgesetzt.","needAtLeastOne":"Bitte mindestens einen Teilnehmer eingeben.","applied":"{count} Einträge angewendet. Mit SPIN starten.","noParticipants":"Keine Teilnehmer für die Ziehung. Bitte zuerst eine Liste anwenden.","spinning":"Dreht...","winner":"Gewinner: {name}","noExport":"Kein Verlauf zum Exportieren.","fullscreenHint":"Drücke Vollbild für den Fokusmodus.","fullscreen":"Vollbild","fullscreenExit":"Vollbild beenden","fullscreenUnsupported":"Vollbild wird in diesem Browser nicht unterstützt.","fullscreenFailed":"Vollbild konnte nicht umgeschaltet werden."}</script>
+    <script type="application/json" id="rp-copy">{"title":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Erlaube Mehrfacheinträge, schließe Gewinner automatisch aus und speichere die Ergebnisse als CSV.","metaOgTitle":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaOgDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Erlaube Mehrfacheinträge, schließe Gewinner automatisch aus und speichere die Ergebnisse als CSV.","metaTwitterTitle":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaTwitterDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Erlaube Mehrfacheinträge, schließe Gewinner automatisch aus und speichere die Ergebnisse als CSV.","navSpin":"Rad","navLotto":"Auslosung","navHistory":"Leiter","navCoin":"Münzwurf","navDice":"Würfel","navGuide":"Anleitung","languageButton":"Sprache","languageSearchPh":"Sprache suchen","spinButtonLabel":"Starten","heroTitle":"Glücksrad mit Namen","heroSubtitle":"Liste einfuegen, drehen und sofort einen Gewinner ziehen.","rosterTitle":"Teilnehmer","resetLabel":"Zuruecksetzen","applyLabel":"Anwenden","autoExcludeLabel":"Gewinner automatisch ausschliessen","allowDuplicatesLabel":"Duplikate erlauben","soundLabel":"Soundeffekte","durationLabel":"Drehdauer","historyTitle":"Gewinnerverlauf","exportLabel":"CSV exportieren","guideTitle":"Guide fuer das Zufallsrad","guideSubtitle":"Für schnelle Listeneingabe und klar nachvollziehbare Ergebnisse entwickelt.","guideStep1Title":"1. Listen eingeben","guideStep1Body":"Unterstützt Leerzeichen, Kommas, Zeilenumbrüche, Tabs und weitere Trennzeichen.","guideStep2Title":"2. Erstellen und starten","guideStep2Body":"Komplexität und Geschwindigkeit einstellen, dann Teilnehmer anklicken oder alles abspielen.","guideStep3Title":"3. Ergebnisse prüfen","guideStep3Body":"Endzuordnungen direkt in der Ergebnis-Karte kontrollieren.","faqTitle":"FAQ","faq1Q":"Welche Eingabeformate werden unterstützt?","faq1A":"Zeilenumbrüche, Leerzeichen, Kommas, Tabs, Semikolons, Slashes und Pipes.","faq2Q":"Kann ich eine Mengenabweichung automatisch korrigieren?","faq2A":"Ja. Mit Auffüllen oder Kürzen sind die Mengen sofort angepasst.","faq3Q":"Kann ich Ergebnisse speichern?","faq3A":"Die Resultate lassen sich während der Ziehung direkt in der Seite verfolgen.","faq4Q":"Was ist eine Leiterziehung?","faq4A":"Eine Methode, bei der Teilnehmer über zufällige horizontale Verbindungen Ergebnissen zugeordnet werden.","faq5Q":"Wie funktioniert das?","faq5A":"Leiter erzeugen, Teilnehmer wählen und der Pfad führt automatisch zum Endergebnis.","faq6Q":"Ist das fair?","faq6A":"Alle laufen in derselben Struktur über sichtbare Pfade - der Ablauf ist transparent.","faq7Q":"Kann ich das für Events nutzen?","faq7A":"Ja, geeignet für Spiele, Events, Unterricht und Giveaway-Auslosungen.","faq8Q":"Wie werden meine Daten verarbeitet?","faq8A":"Die Verarbeitung erfolgt lokal im Browser, ohne Übertragung an externe Server.","footerTerms":"Nutzungsbedingungen","footerPrivacy":"Datenschutzerklärung","footerContact":"Kontakt","textareaPlaceholder":"Gib Namen ein. Verschiedene Trennzeichen werden unterstützt, darunter Leerzeichen, Kommas, Zeilenumbrüche und Semikolons.","bannerReady":"Liste anwenden und SPIN drücken, um zu starten.","count":"{count} Einträge","seconds":"{value} Sek.","wheelEmptyTitle":"Teilnehmer eingeben","wheelEmptySub":"Namen links eingeben oder einfügen","historyEmpty":"Noch keine Gewinner.","historyDeleteAria":"Verlaufseintrag löschen","resetDone":"Die Liste wurde zurückgesetzt.","needAtLeastOne":"Bitte mindestens einen Teilnehmer eingeben.","applied":"{count} Einträge angewendet. Mit SPIN starten.","noParticipants":"Keine Teilnehmer für die Ziehung. Bitte zuerst eine Liste anwenden.","spinning":"Dreht...","winner":"Gewinner: {name}","noExport":"Kein Verlauf zum Exportieren.","fullscreenHint":"Drücke Vollbild für den Fokusmodus.","fullscreen":"Vollbild","fullscreenExit":"Vollbild beenden","fullscreenUnsupported":"Vollbild wird in diesem Browser nicht unterstützt.","fullscreenFailed":"Vollbild konnte nicht umgeschaltet werden."}</script>
 <nav aria-label="Verwandte Tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Verwandte Tools</strong>
     <a href="/de/" style="margin-right:12px">Rad</a>

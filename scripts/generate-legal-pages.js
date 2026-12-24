@@ -5,8 +5,6 @@ const trust = require('./trust-content');
 const {
   ALL_LOCALES,
   NON_KO_LOCALES,
-  QUERY_LANG_PATTERN,
-  LOCALIZED_LEGAL_PATTERN,
   FOOTER_LABELS,
   RTL_LOCALES
 } = require('./legal-shared');
@@ -570,54 +568,19 @@ function hreflangs(slug) {
   return lines.join('\n');
 }
 
-function legalCanonicalPatch(slug) {
-  return `  <script data-rlt-legal-canonical-patch>
-    (function(){
-      try {
-        var url = new URL(window.location.href);
-        var host = url.hostname.toLowerCase();
-        var supportedLangs = /^${QUERY_LANG_PATTERN}$/i;
-        var localizedLegalLangs = /^${LOCALIZED_LEGAL_PATTERN}$/i;
-        var legalPathRegex = /^\\/(?:(?:${QUERY_LANG_PATTERN})\\/)?${slug}\\/?$/i;
-        var changed = false;
-        if (legalPathRegex.test(url.pathname) && url.searchParams.has('lang')) {
-          var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-          if (supportedLangs.test(qLang)) {
-            var nextPath = '/' + '${slug}' + '/';
-            if (localizedLegalLangs.test(qLang)) nextPath = '/' + qLang + '/' + '${slug}' + '/';
-            else if (qLang !== 'ko') nextPath = '/en/' + '${slug}' + '/';
-            if (nextPath !== url.pathname) {
-              url.pathname = nextPath;
-              changed = true;
-            }
-          }
-          url.searchParams.delete('lang');
-          changed = true;
-        }
-        if (host === 'www.randomly-pick.com') {
-          url.hostname = 'randomly-pick.com';
-          changed = true;
-        }
-        if (changed) window.location.replace(url.toString());
-      } catch (e) {}
-    })();
-  </script>`;
-}
-
 function layout(locale, slug, pageTitle, description, bodyContent) {
   const homePath = I18N[locale].homePath;
   const dirAttr = RTL_LOCALES.has(locale) ? ' dir="rtl"' : '';
   return `<!doctype html>
 <html lang="${locale}"${dirAttr}>
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(description)}" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com${localePath(locale, slug)}" />
 ${hreflangs(slug)}
-${legalCanonicalPatch(slug)}
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml" />
   <style>
     :root {

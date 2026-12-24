@@ -1283,7 +1283,7 @@ function renderHub(locale, copy) {
   return `<!doctype html>
 <html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ''}>
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escHtml(copy.hubTitle)} | Randomly Pick</title>
   <meta name="description" content="${escHtml(data[locale].summary)}" />
@@ -1345,7 +1345,7 @@ function renderGuide(locale, copy, slug, index, tool) {
   return `<!doctype html>
 <html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ''}>
 <head>
-  <meta charset="utf-8" />
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escHtml(page.title)} | Randomly Pick</title>
   <meta name="description" content="${escHtml(page.summary)}" />

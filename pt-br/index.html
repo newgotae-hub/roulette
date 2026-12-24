@@ -2,8 +2,7 @@
 <html lang="pt-br" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='pt-br';try{window.localStorage.setItem('rlt-lang','pt-br');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>Roleta de Nomes | Escolha Aleatória</title>
-    <meta id="meta-description" name="description" content="Roleta de nomes gratuita para sorteios rápidos com histórico e exportação CSV.">
+    <title>Roleta de nomes para sorteios online | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Cole uma lista do Excel e gire a roleta para sortear um nome. Escolha se aceita repetições, exclua ganhadores automaticamente e baixe o histórico em CSV.">
     <meta name="keywords" content="Roleta de Nomes, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/pt-br/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="Roleta de Nomes | Escolha Aleatória">
-    <meta id="meta-og-description" property="og:description" content="Gire a roleta, escolha um vencedor e salve o histórico.">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="Roleta de nomes para sorteios online | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Cole uma lista do Excel e gire a roleta para sortear um nome. Escolha se aceita repetições, exclua ganhadores automaticamente e baixe o histórico em CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/pt-br/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="pt_BR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="Roleta de Nomes | Escolha Aleatória">
-    <meta id="meta-twitter-description" name="twitter:description" content="Ferramenta de roleta aleatória para aulas, eventos e sorteios.">
+    <meta id="meta-twitter-title" name="twitter:title" content="Roleta de nomes para sorteios online | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Cole uma lista do Excel e gire a roleta para sortear um nome. Escolha se aceita repetições, exclua ganhadores automaticamente e baixe o histórico em CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-pt-br.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "Roleta",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Cole uma lista do Excel e gire a roleta para sortear um nome. Escolha se aceita repetições, exclua ganhadores automaticamente e baixe o histórico em CSV.",
     "inLanguage": "pt-BR",
     "url": "https://randomly-pick.com/pt-br/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -389,7 +282,7 @@
 
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Roleta de Sorteio Aleatorio</h1>
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Roleta de nomes</h1>
             <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Cole a lista e escolha um vencedor em segundos.</p>
         </section>
 
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Roleta de Nomes | Escolha Aleatória","metaDescription":"Roleta de nomes gratuita para sorteios rápidos com histórico e exportação CSV.","metaOgTitle":"Roleta de Nomes | Escolha Aleatória","metaOgDescription":"Gire a roleta, escolha um vencedor e salve o histórico.","metaTwitterTitle":"Roleta de Nomes | Escolha Aleatória","metaTwitterDescription":"Ferramenta de roleta aleatória para aulas, eventos e sorteios.","navSpin":"Roleta","navLotto":"Sorteio","navHistory":"Escada","navCoin":"Moeda","navDice":"Dados","navGuide":"Guia","languageButton":"Idioma","languageSearchPh":"Buscar idioma","spinButtonLabel":"Iniciar","heroTitle":"Roleta de Sorteio Aleatorio","heroSubtitle":"Cole a lista e escolha um vencedor em segundos.","rosterTitle":"Participantes","resetLabel":"Redefinir","applyLabel":"Aplicar","autoExcludeLabel":"Excluir vencedores automaticamente","allowDuplicatesLabel":"Permitir duplicados","soundLabel":"Efeitos sonoros","durationLabel":"Tempo de giro","historyTitle":"Historico de vencedores","exportLabel":"Exportar CSV","guideTitle":"Guia da roleta aleatoria","guideSubtitle":"Projetado para entrada rápida de lista e leitura clara dos resultados.","guideStep1Title":"1. Insira as listas","guideStep1Body":"Suporta espaço, vírgula, quebra de linha, tab e outros separadores.","guideStep2Title":"2. Gere e execute","guideStep2Body":"Ajuste complexidade e velocidade, depois clique em um participante ou execute tudo.","guideStep3Title":"3. Confira os resultados","guideStep3Body":"Veja o resultado final de cada participante no cartão de resultados.","faqTitle":"Perguntas frequentes","faq1Q":"Quais formatos de entrada são suportados?","faq1A":"Quebras de linha, espaços, vírgulas, tabulações, ponto e vírgula, barras e pipes.","faq2Q":"Posso corrigir diferença de quantidade automaticamente?","faq2A":"Sim. Use preencher ou cortar para alinhar quantidades instantaneamente.","faq3Q":"Posso salvar os resultados?","faq3A":"Você pode acompanhar os resultados diretamente na página durante o sorteio.","faq4Q":"O que é sorteio de escada?","faq4A":"É um método que liga participantes a resultados por conexões horizontais aleatórias.","faq5Q":"Como funciona?","faq5A":"Gere a escada, escolha um participante e a rota será traçada até o resultado final.","faq6Q":"É justo?","faq6A":"Todos percorrem rotas na mesma estrutura, com processo visível e transparente.","faq7Q":"Serve para sorteio de evento?","faq7A":"Sim. Funciona para jogos, eventos, turmas e sorteios promocionais.","faq8Q":"Como meus dados são tratados?","faq8A":"Os dados são processados localmente no navegador e não enviados a servidores externos.","footerTerms":"Termos de uso","footerPrivacy":"Política de privacidade","footerContact":"Contato","textareaPlaceholder":"Digite os nomes. Vários separadores são suportados, incluindo espaços, vírgulas, quebras de linha e ponto e vírgula!","bannerReady":"Aplique a lista e pressione SPIN para começar.","count":"{count} entradas","seconds":"{value}s","wheelEmptyTitle":"Digite participantes","wheelEmptySub":"Digite ou cole nomes à esquerda","historyEmpty":"Ainda não há vencedores.","historyDeleteAria":"Remover item do histórico","resetDone":"A lista foi redefinida.","needAtLeastOne":"Insira pelo menos um participante.","applied":"{count} entradas aplicadas. Pressione SPIN para iniciar.","noParticipants":"Não há participantes para sortear. Aplique uma lista primeiro.","spinning":"Girando...","winner":"Vencedor: {name}","noExport":"Não há histórico para exportar.","fullscreenHint":"Toque em tela cheia para modo foco.","fullscreen":"Tela cheia","fullscreenExit":"Sair da tela cheia","fullscreenUnsupported":"Tela cheia não é suportada neste navegador.","fullscreenFailed":"Falha ao alternar tela cheia."}</script>
+    <script type="application/json" id="rp-copy">{"title":"Roleta de nomes para sorteios online | Randomly Pick","metaDescription":"Cole uma lista do Excel e gire a roleta para sortear um nome. Escolha se aceita repetições, exclua ganhadores automaticamente e baixe o histórico em CSV.","metaOgTitle":"Roleta de nomes para sorteios online | Randomly Pick","metaOgDescription":"Cole uma lista do Excel e gire a roleta para sortear um nome. Escolha se aceita repetições, exclua ganhadores automaticamente e baixe o histórico em CSV.","metaTwitterTitle":"Roleta de nomes para sorteios online | Randomly Pick","metaTwitterDescription":"Cole uma lista do Excel e gire a roleta para sortear um nome. Escolha se aceita repetições, exclua ganhadores automaticamente e baixe o histórico em CSV.","navSpin":"Roleta","navLotto":"Sorteio","navHistory":"Escada","navCoin":"Moeda","navDice":"Dados","navGuide":"Guia","languageButton":"Idioma","languageSearchPh":"Buscar idioma","spinButtonLabel":"Iniciar","heroTitle":"Roleta de nomes","heroSubtitle":"Cole a lista e escolha um vencedor em segundos.","rosterTitle":"Participantes","resetLabel":"Redefinir","applyLabel":"Aplicar","autoExcludeLabel":"Excluir vencedores automaticamente","allowDuplicatesLabel":"Permitir duplicados","soundLabel":"Efeitos sonoros","durationLabel":"Tempo de giro","historyTitle":"Historico de vencedores","exportLabel":"Exportar CSV","guideTitle":"Guia da roleta aleatoria","guideSubtitle":"Projetado para entrada rápida de lista e leitura clara dos resultados.","guideStep1Title":"1. Insira as listas","guideStep1Body":"Suporta espaço, vírgula, quebra de linha, tab e outros separadores.","guideStep2Title":"2. Gere e execute","guideStep2Body":"Ajuste complexidade e velocidade, depois clique em um participante ou execute tudo.","guideStep3Title":"3. Confira os resultados","guideStep3Body":"Veja o resultado final de cada participante no cartão de resultados.","faqTitle":"Perguntas frequentes","faq1Q":"Quais formatos de entrada são suportados?","faq1A":"Quebras de linha, espaços, vírgulas, tabulações, ponto e vírgula, barras e pipes.","faq2Q":"Posso corrigir diferença de quantidade automaticamente?","faq2A":"Sim. Use preencher ou cortar para alinhar quantidades instantaneamente.","faq3Q":"Posso salvar os resultados?","faq3A":"Você pode acompanhar os resultados diretamente na página durante o sorteio.","faq4Q":"O que é sorteio de escada?","faq4A":"É um método que liga participantes a resultados por conexões horizontais aleatórias.","faq5Q":"Como funciona?","faq5A":"Gere a escada, escolha um participante e a rota será traçada até o resultado final.","faq6Q":"É justo?","faq6A":"Todos percorrem rotas na mesma estrutura, com processo visível e transparente.","faq7Q":"Serve para sorteio de evento?","faq7A":"Sim. Funciona para jogos, eventos, turmas e sorteios promocionais.","faq8Q":"Como meus dados são tratados?","faq8A":"Os dados são processados localmente no navegador e não enviados a servidores externos.","footerTerms":"Termos de uso","footerPrivacy":"Política de privacidade","footerContact":"Contato","textareaPlaceholder":"Digite os nomes. Vários separadores são suportados, incluindo espaços, vírgulas, quebras de linha e ponto e vírgula!","bannerReady":"Aplique a lista e pressione SPIN para começar.","count":"{count} entradas","seconds":"{value}s","wheelEmptyTitle":"Digite participantes","wheelEmptySub":"Digite ou cole nomes à esquerda","historyEmpty":"Ainda não há vencedores.","historyDeleteAria":"Remover item do histórico","resetDone":"A lista foi redefinida.","needAtLeastOne":"Insira pelo menos um participante.","applied":"{count} entradas aplicadas. Pressione SPIN para iniciar.","noParticipants":"Não há participantes para sortear. Aplique uma lista primeiro.","spinning":"Girando...","winner":"Vencedor: {name}","noExport":"Não há histórico para exportar.","fullscreenHint":"Toque em tela cheia para modo foco.","fullscreen":"Tela cheia","fullscreenExit":"Sair da tela cheia","fullscreenUnsupported":"Tela cheia não é suportada neste navegador.","fullscreenFailed":"Falha ao alternar tela cheia."}</script>
 <nav aria-label="Ferramentas relacionadas" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Ferramentas relacionadas</strong>
     <a href="/pt-br/" style="margin-right:12px">Roleta</a>

@@ -2,8 +2,7 @@
 <html lang="fr" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='fr';try{window.localStorage.setItem('rlt-lang','fr');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>Roue des Noms | Sélecteur Aléatoire</title>
-    <meta id="meta-description" name="description" content="Roue des noms gratuite pour tirages rapides avec historique et export CSV.">
+    <title>Roue des noms pour tirage au sort | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Collez une liste depuis Excel et faites tourner la roue. Gérez les doublons, excluez automatiquement les gagnants et téléchargez les résultats au format CSV.">
     <meta name="keywords" content="Roue des Noms, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/fr/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="Roue des Noms | Sélecteur Aléatoire">
-    <meta id="meta-og-description" property="og:description" content="Faites tourner la roue, choisissez un gagnant et enregistrez l’historique.">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="Roue des noms pour tirage au sort | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Collez une liste depuis Excel et faites tourner la roue. Gérez les doublons, excluez automatiquement les gagnants et téléchargez les résultats au format CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/fr/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="fr_FR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="Roue des Noms | Sélecteur Aléatoire">
-    <meta id="meta-twitter-description" name="twitter:description" content="Outil de roue aléatoire pour cours, événements et concours.">
+    <meta id="meta-twitter-title" name="twitter:title" content="Roue des noms pour tirage au sort | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Collez une liste depuis Excel et faites tourner la roue. Gérez les doublons, excluez automatiquement les gagnants et téléchargez les résultats au format CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-fr.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "Roue des noms",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Collez une liste depuis Excel et faites tourner la roue. Gérez les doublons, excluez automatiquement les gagnants et téléchargez les résultats au format CSV.",
     "inLanguage": "fr-FR",
     "url": "https://randomly-pick.com/fr/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -389,7 +282,7 @@
 
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Roue de Tirage Aleatoire</h1>
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Roue de tirage au sort</h1>
             <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Collez votre liste et tirez un gagnant en un clic.</p>
         </section>
 
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Roue des Noms | Sélecteur Aléatoire","metaDescription":"Roue des noms gratuite pour tirages rapides avec historique et export CSV.","metaOgTitle":"Roue des Noms | Sélecteur Aléatoire","metaOgDescription":"Faites tourner la roue, choisissez un gagnant et enregistrez l’historique.","metaTwitterTitle":"Roue des Noms | Sélecteur Aléatoire","metaTwitterDescription":"Outil de roue aléatoire pour cours, événements et concours.","navSpin":"Roulette","navLotto":"Tirage","navHistory":"Échelle","navCoin":"Pile ou Face","navDice":"Dés","navGuide":"Guide","languageButton":"Langue","languageSearchPh":"Rechercher une langue","spinButtonLabel":"Lancer","heroTitle":"Roue de Tirage Aleatoire","heroSubtitle":"Collez votre liste et tirez un gagnant en un clic.","rosterTitle":"Participants","resetLabel":"Reinitialiser","applyLabel":"Appliquer","autoExcludeLabel":"Exclure automatiquement les gagnants","allowDuplicatesLabel":"Autoriser les doublons","soundLabel":"Effets sonores","durationLabel":"Duree du tirage","historyTitle":"Historique des gagnants","exportLabel":"Exporter CSV","guideTitle":"Guide de la roue aleatoire","guideSubtitle":"Conçu pour la saisie rapide et le suivi clair des résultats sur un seul écran.","guideStep1Title":"1. Saisir les listes","guideStep1Body":"Supporte espaces, virgules, retours ligne, tabulations et autres séparateurs.","guideStep2Title":"2. Générer et lancer","guideStep2Body":"Réglez complexité et vitesse, puis cliquez un participant ou lancez tout.","guideStep3Title":"3. Vérifier les résultats","guideStep3Body":"Consultez les correspondances finales dans la carte des résultats.","faqTitle":"FAQ","faq1Q":"Quels formats d'entrée sont pris en charge ?","faq1A":"Retours à la ligne, espaces, virgules, tabulations, point-virgules, slashs et pipes.","faq2Q":"Puis-je corriger un décalage automatiquement ?","faq2A":"Oui. Utilisez compléter ou réduire pour aligner les quantités instantanément.","faq3Q":"Puis-je sauvegarder les résultats ?","faq3A":"Vous pouvez consulter les résultats directement sur la page pendant tout le tirage.","faq4Q":"Qu'est-ce qu'un tirage en échelle ?","faq4A":"C'est une méthode qui associe participants et résultats via des connexions horizontales aléatoires.","faq5Q":"Comment ça fonctionne ?","faq5A":"Générez l'échelle, sélectionnez un participant et son trajet mènera au résultat final.","faq6Q":"Est-ce équitable ?","faq6A":"Tous suivent des trajets dans la même structure, ce qui rend le processus transparent.","faq7Q":"Puis-je l'utiliser pour des événements ?","faq7A":"Oui, pour jeux, événements, cours et tirages type giveaway.","faq8Q":"Comment mes données sont-elles traitées ?","faq8A":"Les données sont traitées localement dans le navigateur et non envoyées à des serveurs externes.","footerTerms":"Conditions d'utilisation","footerPrivacy":"Politique de confidentialité","footerContact":"Contact","textareaPlaceholder":"Saisissez des noms. Plusieurs séparateurs sont pris en charge, notamment les espaces, virgules, retours à la ligne et points-virgules.","bannerReady":"Appliquez la liste puis appuyez sur SPIN pour commencer.","count":"{count} entrées","seconds":"{value}s","wheelEmptyTitle":"Entrez des participants","wheelEmptySub":"Saisissez ou collez des noms à gauche","historyEmpty":"Aucun gagnant pour le moment.","historyDeleteAria":"Supprimer un élément","resetDone":"La liste a été réinitialisée.","needAtLeastOne":"Veuillez entrer au moins un participant.","applied":"{count} entrées appliquées. Appuyez sur SPIN pour démarrer.","noParticipants":"Aucun participant à tirer. Appliquez d’abord une liste.","spinning":"Rotation en cours...","winner":"Gagnant : {name}","noExport":"Aucun historique à exporter.","fullscreenHint":"Appuyez sur plein écran pour le mode focus.","fullscreen":"Plein écran","fullscreenExit":"Quitter le plein écran","fullscreenUnsupported":"Le plein écran n’est pas pris en charge sur ce navigateur.","fullscreenFailed":"Échec du basculement en plein écran."}</script>
+    <script type="application/json" id="rp-copy">{"title":"Roue des noms pour tirage au sort | Randomly Pick","metaDescription":"Collez une liste depuis Excel et faites tourner la roue. Gérez les doublons, excluez automatiquement les gagnants et téléchargez les résultats au format CSV.","metaOgTitle":"Roue des noms pour tirage au sort | Randomly Pick","metaOgDescription":"Collez une liste depuis Excel et faites tourner la roue. Gérez les doublons, excluez automatiquement les gagnants et téléchargez les résultats au format CSV.","metaTwitterTitle":"Roue des noms pour tirage au sort | Randomly Pick","metaTwitterDescription":"Collez une liste depuis Excel et faites tourner la roue. Gérez les doublons, excluez automatiquement les gagnants et téléchargez les résultats au format CSV.","navSpin":"Roulette","navLotto":"Tirage","navHistory":"Échelle","navCoin":"Pile ou Face","navDice":"Dés","navGuide":"Guide","languageButton":"Langue","languageSearchPh":"Rechercher une langue","spinButtonLabel":"Lancer","heroTitle":"Roue de tirage au sort","heroSubtitle":"Collez votre liste et tirez un gagnant en un clic.","rosterTitle":"Participants","resetLabel":"Reinitialiser","applyLabel":"Appliquer","autoExcludeLabel":"Exclure automatiquement les gagnants","allowDuplicatesLabel":"Autoriser les doublons","soundLabel":"Effets sonores","durationLabel":"Duree du tirage","historyTitle":"Historique des gagnants","exportLabel":"Exporter CSV","guideTitle":"Guide de la roue aleatoire","guideSubtitle":"Conçu pour la saisie rapide et le suivi clair des résultats sur un seul écran.","guideStep1Title":"1. Saisir les listes","guideStep1Body":"Supporte espaces, virgules, retours ligne, tabulations et autres séparateurs.","guideStep2Title":"2. Générer et lancer","guideStep2Body":"Réglez complexité et vitesse, puis cliquez un participant ou lancez tout.","guideStep3Title":"3. Vérifier les résultats","guideStep3Body":"Consultez les correspondances finales dans la carte des résultats.","faqTitle":"FAQ","faq1Q":"Quels formats d'entrée sont pris en charge ?","faq1A":"Retours à la ligne, espaces, virgules, tabulations, point-virgules, slashs et pipes.","faq2Q":"Puis-je corriger un décalage automatiquement ?","faq2A":"Oui. Utilisez compléter ou réduire pour aligner les quantités instantanément.","faq3Q":"Puis-je sauvegarder les résultats ?","faq3A":"Vous pouvez consulter les résultats directement sur la page pendant tout le tirage.","faq4Q":"Qu'est-ce qu'un tirage en échelle ?","faq4A":"C'est une méthode qui associe participants et résultats via des connexions horizontales aléatoires.","faq5Q":"Comment ça fonctionne ?","faq5A":"Générez l'échelle, sélectionnez un participant et son trajet mènera au résultat final.","faq6Q":"Est-ce équitable ?","faq6A":"Tous suivent des trajets dans la même structure, ce qui rend le processus transparent.","faq7Q":"Puis-je l'utiliser pour des événements ?","faq7A":"Oui, pour jeux, événements, cours et tirages type giveaway.","faq8Q":"Comment mes données sont-elles traitées ?","faq8A":"Les données sont traitées localement dans le navigateur et non envoyées à des serveurs externes.","footerTerms":"Conditions d'utilisation","footerPrivacy":"Politique de confidentialité","footerContact":"Contact","textareaPlaceholder":"Saisissez des noms. Plusieurs séparateurs sont pris en charge, notamment les espaces, virgules, retours à la ligne et points-virgules.","bannerReady":"Appliquez la liste puis appuyez sur SPIN pour commencer.","count":"{count} entrées","seconds":"{value}s","wheelEmptyTitle":"Entrez des participants","wheelEmptySub":"Saisissez ou collez des noms à gauche","historyEmpty":"Aucun gagnant pour le moment.","historyDeleteAria":"Supprimer un élément","resetDone":"La liste a été réinitialisée.","needAtLeastOne":"Veuillez entrer au moins un participant.","applied":"{count} entrées appliquées. Appuyez sur SPIN pour démarrer.","noParticipants":"Aucun participant à tirer. Appliquez d’abord une liste.","spinning":"Rotation en cours...","winner":"Gagnant : {name}","noExport":"Aucun historique à exporter.","fullscreenHint":"Appuyez sur plein écran pour le mode focus.","fullscreen":"Plein écran","fullscreenExit":"Quitter le plein écran","fullscreenUnsupported":"Le plein écran n’est pas pris en charge sur ce navigateur.","fullscreenFailed":"Échec du basculement en plein écran."}</script>
 <nav aria-label="Outils associés" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Outils associés</strong>
     <a href="/fr/" style="margin-right:12px">Roulette</a>

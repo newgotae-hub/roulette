@@ -2,44 +2,11 @@
 <html lang="th" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='th';try{window.localStorage.setItem('rlt-lang','th');}catch(e){}})();</script>
-  <meta charset="UTF-8" />
+  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
     html.i18n-pending body { visibility: hidden; }
   </style>
-  <script>
-    (function () {
-      function normalizeLang(raw) {
-        const v = String(raw || "").toLowerCase().replace("_", "-");
-        if (!v) return "";
-        if (v === "zh" || v.startsWith("zh-cn") || v.startsWith("zh-hans")) return "zh-cn";
-        if (v.startsWith("zh-tw") || v.startsWith("zh-hk") || v.startsWith("zh-mo") || v.startsWith("zh-hant")) return "zh-tw";
-        if (v.startsWith("pt-br")) return "pt-br";
-        const base = v.split("-")[0];
-        const aliases = { jp: "ja", kr: "ko", cn: "zh-cn", tw: "zh-tw" };
-        return aliases[base] || base;
-      }
-      var supported = ["ko", "en", "ja", "zh-cn", "zh-tw", "es", "fr", "de", "pt-br", "hi", "ar", "ru", "id", "tr", "it", "vi", "th", "nl"];
-      var lang = "th";
-      window.__rltBootLang = lang;
-      document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: "사다리타기 | 온라인 사다리뽑기 - 빠른 입력·결과 저장",
-        en: "Ladder Draw | Random Match Generator Randomly Pick",
-        ja: "あみだくじ | オンライン抽選ツール"
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-      document.documentElement.classList.add("i18n-pending");
-      window.setTimeout(function () {
-        document.documentElement.classList.remove("i18n-pending");
-      }, 2200);
-      window.addEventListener("load", function () {
-        document.documentElement.classList.remove("i18n-pending");
-      }, { once: true });
-      try { window.localStorage.setItem("rlt-lang", lang); } catch (e) {}
-    })();
-  </script>
   <!-- Google Tag Manager -->
   <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
   new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
@@ -117,7 +84,7 @@
     "name": "เกมบันได",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "เครื่องมือสุ่มบันไดออนไลน์ วางรายชื่อผู้เข้าร่วมและผลลัพธ์ แล้วดูเส้นทางแอนิเมชันจนถึงผลสุดท้ายทันที",
     "inLanguage": "th-TH",
     "url": "https://randomly-pick.com/th/ladder/",
     "offers": {
@@ -249,32 +216,6 @@
     gtag('config', 'G-9415RVEK2W');
   </script>
 
-    <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var m = url.pathname.match(/^\/(?:((?:(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i);
-          var changed = false;
-          if (m && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = m[2].toLowerCase();
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === '' ? '/' + tool + '/' : '/' + qLang + '/' + tool + '/';
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">

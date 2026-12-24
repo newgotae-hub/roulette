@@ -2,8 +2,7 @@
 <html lang="en" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='en';try{window.localStorage.setItem('rlt-lang','en');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>Wheel of Names | Lucky Draw &amp; Random Name Picker</title>
-    <meta id="meta-description" name="description" content="Free wheel of names, lucky draw wheel, and random name picker. Spin for giveaways, classrooms, raffles, presenters, and team picks, then save winner history instantly.">
+    <title>Wheel of Names – Random Name Picker &amp; Lucky Draw | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Paste names from Excel and spin the wheel to pick a winner. Allow repeat entries, remove winners automatically and download the draw history as a CSV.">
     <meta name="keywords" content="Wheel of Names, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/en/">
@@ -41,8 +40,8 @@
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
-    <meta id="meta-og-title" property="og:title" content="Wheel of Names | Lucky Draw &amp; Random Name Picker">
-    <meta id="meta-og-description" property="og:description" content="Spin a wheel of names for giveaways, classrooms, raffles, presenters, and team picks with saved winner history and fast lucky draw reruns.">
+    <meta id="meta-og-title" property="og:title" content="Wheel of Names – Random Name Picker &amp; Lucky Draw | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Paste names from Excel and spin the wheel to pick a winner. Allow repeat entries, remove winners automatically and download the draw history as a CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/en/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="en_US">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="Wheel of Names | Lucky Draw &amp; Random Name Picker">
-    <meta id="meta-twitter-description" name="twitter:description" content="Use a free lucky draw wheel and random name picker for fast, fair draws and saved winner history.">
+    <meta id="meta-twitter-title" name="twitter:title" content="Wheel of Names – Random Name Picker &amp; Lucky Draw | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Paste names from Excel and spin the wheel to pick a winner. Allow repeat entries, remove winners automatically and download the draw history as a CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-en.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Lucky Draw & Random Name Picker',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "Wheel of Names",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "Free wheel of names and random name picker for giveaways, classrooms, raffles, and team picks.",
+    "description": "Paste names from Excel and spin the wheel to pick a winner. Allow repeat entries, remove winners automatically and download the draw history as a CSV.",
     "inLanguage": "en-US",
     "url": "https://randomly-pick.com/en/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -610,7 +503,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Wheel of Names | Lucky Draw & Random Name Picker","metaDescription":"Free wheel of names, lucky draw wheel, and random name picker. Spin for giveaways, classrooms, raffles, presenters, and team picks, then save winner history instantly.","metaOgTitle":"Wheel of Names | Lucky Draw & Random Name Picker","metaOgDescription":"Spin a wheel of names for giveaways, classrooms, raffles, presenters, and team picks with saved winner history and fast lucky draw reruns.","metaTwitterTitle":"Wheel of Names | Lucky Draw & Random Name Picker","metaTwitterDescription":"Use a free lucky draw wheel and random name picker for fast, fair draws and saved winner history.","navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","navGuide":"Guide","languageButton":"LANGUAGE","languageSearchPh":"Search language","spinButtonLabel":"Spin the wheel","heroTitle":"Wheel of Names","heroSubtitle":"Enter names or choices, then spin to pick a winner.","rosterTitle":"Entries","resetLabel":"Clear all","applyLabel":"Apply","autoExcludeLabel":"Auto-exclude winners","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Sound effects","durationLabel":"Spin duration","historyTitle":"Winners","exportLabel":"Save CSV","guideTitle":"How to Use the Wheel of Names","guideSubtitle":"Use Randomly Pick as a wheel of names, random name picker, and raffle wheel with fast input, full-screen spinning, and winner history export.","guideStep1Title":"1. Enter names","guideStep1Body":"Supports spaces, commas, line breaks, tabs, and more delimiters. The wheel updates in real time.","guideStep2Title":"2. Spin the wheel","guideStep2Body":"Combine spin duration, sound effects, and auto-exclude to match your preferred draw flow.","guideStep3Title":"3. Save results","guideStep3Body":"Save winning history with order and timestamp as CSV for easy tracking.","faqTitle":"FAQ","faq1Q":"What input formats are supported?","faq1A":"Line breaks, spaces, commas, tabs, semicolons, slashes, and pipes are supported.","faq2Q":"Can I auto-exclude winners?","faq2A":"Yes. Turn on auto-exclude winners to remove selected names from the next spins.","faq3Q":"Can I open the results in Excel?","faq3A":"Yes. Use Export CSV in the history panel and open it directly in Excel.","faq4Q":"What is a wheel of names?","faq4A":"A wheel of names is a random wheel that spins through your entries and selects one result fairly at random.","faq5Q":"How does it work?","faq5A":"Enter names or options, spin the wheel, and one result is selected automatically. Real-time updates and winner exclusion are supported.","faq6Q":"Is it fair?","faq6A":"Yes. Every active entry has an equal chance by default.","faq7Q":"Can I use it for giveaways?","faq7A":"Yes. It is suitable for giveaways and contests, and you can export winner history as CSV.","faq8Q":"How is my input data handled?","faq8A":"Your list and draw state are processed locally in your browser only and are never sent to or stored on external servers.","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","textareaPlaceholder":"Enter names. Various separators are supported, including spaces, commas, line breaks, and semicolons!","bannerReady":"Apply your list and press SPIN to start.","count":"{count} entries","seconds":"{value}s","wheelEmptyTitle":"Enter participants","wheelEmptySub":"Type or paste names on the left","historyEmpty":"No winners yet.","historyDeleteAria":"Remove history item","resetDone":"List has been reset.","needAtLeastOne":"Please enter at least one participant.","applied":"{count} entries applied. Press SPIN to start.","noParticipants":"No participants to draw. Please apply a list first.","spinning":"Spinning...","winner":"Winner: {name}","noExport":"There is no history to export.","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen."}</script>
+    <script type="application/json" id="rp-copy">{"title":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaDescription":"Paste names from Excel and spin the wheel to pick a winner. Allow repeat entries, remove winners automatically and download the draw history as a CSV.","metaOgTitle":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaOgDescription":"Paste names from Excel and spin the wheel to pick a winner. Allow repeat entries, remove winners automatically and download the draw history as a CSV.","metaTwitterTitle":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaTwitterDescription":"Paste names from Excel and spin the wheel to pick a winner. Allow repeat entries, remove winners automatically and download the draw history as a CSV.","navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","navGuide":"Guide","languageButton":"LANGUAGE","languageSearchPh":"Search language","spinButtonLabel":"Spin the wheel","heroTitle":"Wheel of Names","heroSubtitle":"Enter names or choices, then spin to pick a winner.","rosterTitle":"Entries","resetLabel":"Clear all","applyLabel":"Apply","autoExcludeLabel":"Auto-exclude winners","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Sound effects","durationLabel":"Spin duration","historyTitle":"Winners","exportLabel":"Save CSV","guideTitle":"How to Use the Wheel of Names","guideSubtitle":"Use Randomly Pick as a wheel of names, random name picker, and raffle wheel with fast input, full-screen spinning, and winner history export.","guideStep1Title":"1. Enter names","guideStep1Body":"Supports spaces, commas, line breaks, tabs, and more delimiters. The wheel updates in real time.","guideStep2Title":"2. Spin the wheel","guideStep2Body":"Combine spin duration, sound effects, and auto-exclude to match your preferred draw flow.","guideStep3Title":"3. Save results","guideStep3Body":"Save winning history with order and timestamp as CSV for easy tracking.","faqTitle":"FAQ","faq1Q":"What input formats are supported?","faq1A":"Line breaks, spaces, commas, tabs, semicolons, slashes, and pipes are supported.","faq2Q":"Can I auto-exclude winners?","faq2A":"Yes. Turn on auto-exclude winners to remove selected names from the next spins.","faq3Q":"Can I open the results in Excel?","faq3A":"Yes. Use Export CSV in the history panel and open it directly in Excel.","faq4Q":"What is a wheel of names?","faq4A":"A wheel of names is a random wheel that spins through your entries and selects one result fairly at random.","faq5Q":"How does it work?","faq5A":"Enter names or options, spin the wheel, and one result is selected automatically. Real-time updates and winner exclusion are supported.","faq6Q":"Is it fair?","faq6A":"Yes. Every active entry has an equal chance by default.","faq7Q":"Can I use it for giveaways?","faq7A":"Yes. It is suitable for giveaways and contests, and you can export winner history as CSV.","faq8Q":"How is my input data handled?","faq8A":"Your list and draw state are processed locally in your browser only and are never sent to or stored on external servers.","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","textareaPlaceholder":"Enter names. Various separators are supported, including spaces, commas, line breaks, and semicolons!","bannerReady":"Apply your list and press SPIN to start.","count":"{count} entries","seconds":"{value}s","wheelEmptyTitle":"Enter participants","wheelEmptySub":"Type or paste names on the left","historyEmpty":"No winners yet.","historyDeleteAria":"Remove history item","resetDone":"List has been reset.","needAtLeastOne":"Please enter at least one participant.","applied":"{count} entries applied. Press SPIN to start.","noParticipants":"No participants to draw. Please apply a list first.","spinning":"Spinning...","winner":"Winner: {name}","noExport":"There is no history to export.","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen."}</script>
 <nav aria-label="Related tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Related tools</strong>
     <a href="/en/" style="margin-right:12px">Wheel of Names</a>

@@ -2,8 +2,7 @@
 <html lang="ru" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='ru';try{window.localStorage.setItem('rlt-lang','ru');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>Колесо Имен | Случайный Выбор Онлайн</title>
-    <meta id="meta-description" name="description" content="Крутите колесо имен, выбирайте победителей и сохраняйте историю розыгрышей.">
+    <title>Колесо имён для случайного выбора | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.">
     <meta name="keywords" content="Колесо Имен, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/ru/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="Колесо Имен | Случайный Выбор Онлайн">
-    <meta id="meta-og-description" property="og:description" content="Онлайн-колесо для случайного выбора победителя и сохранения истории.">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="Колесо имён для случайного выбора | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/ru/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="ru_RU">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="Колесо Имен | Случайный Выбор Онлайн">
-    <meta id="meta-twitter-description" name="twitter:description" content="Случайный выбор имен для розыгрышей, уроков и мероприятий.">
+    <meta id="meta-twitter-title" name="twitter:title" content="Колесо имён для случайного выбора | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-ru.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "Колесо имен",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.",
     "inLanguage": "ru-RU",
     "url": "https://randomly-pick.com/ru/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Колесо Имен | Случайный Выбор Онлайн","metaDescription":"Крутите колесо имен, выбирайте победителей и сохраняйте историю розыгрышей.","metaOgTitle":"Колесо Имен | Случайный Выбор Онлайн","metaOgDescription":"Онлайн-колесо для случайного выбора победителя и сохранения истории.","metaTwitterTitle":"Колесо Имен | Случайный Выбор Онлайн","metaTwitterDescription":"Случайный выбор имен для розыгрышей, уроков и мероприятий.","navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","navGuide":"Гид","languageButton":"Язык","languageSearchPh":"Поиск языка","spinButtonLabel":"Старт","heroTitle":"Колесо Случайного Выбора","heroSubtitle":"Вставьте список и выберите победителя за секунды.","rosterTitle":"Участники","resetLabel":"Сброс","applyLabel":"Применить","autoExcludeLabel":"Автоисключение победителей","allowDuplicatesLabel":"Разрешить дубликаты","soundLabel":"Звуковые эффекты","durationLabel":"Длительность вращения","historyTitle":"История победителей","exportLabel":"Экспорт CSV","guideTitle":"Гид по колесу","guideSubtitle":"Добавьте список, запустите колесо и сохраните историю победителей.","guideStep1Title":"1. Введите списки","guideStep1Body":"Поддерживаются пробелы, запятые, переносы строк, табы и другие разделители.","guideStep2Title":"2. Создайте и запустите","guideStep2Body":"Настройте сложность и скорость, затем выберите участника или запустите всех.","guideStep3Title":"3. Проверьте результаты","guideStep3Body":"Сопоставления участников и итогов отображаются в карточке результатов.","faqTitle":"FAQ","faq1Q":"Какие форматы ввода поддерживаются?","faq1A":"Переносы строк, пробелы, запятые, табы, точки с запятой, слэши и пайпы.","faq2Q":"Можно автоматически исправить несоответствие количества?","faq2A":"Да. Используйте заполнение или обрезку, чтобы быстро выровнять количество.","faq3Q":"Можно ли сохранить результаты?","faq3A":"Да, результаты можно отслеживать прямо на странице в процессе жеребьевки.","faq4Q":"Что такое лестничная жеребьевка?","faq4A":"Это способ случайного сопоставления участников и результатов через горизонтальные связи.","faq5Q":"Как это работает?","faq5A":"Создайте лестницу, выберите участника, и путь приведет к конечному результату.","faq6Q":"Это честно?","faq6A":"Все участники проходят по одной структуре, поэтому процесс прозрачен.","faq7Q":"Подходит для розыгрышей на мероприятиях?","faq7A":"Да, подходит для игр, мероприятий, занятий и giveaway-розыгрышей.","faq8Q":"Как обрабатываются мои данные?","faq8A":"Данные обрабатываются локально в браузере и не отправляются на внешние серверы.","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","textareaPlaceholder":"Введите имена. Поддерживаются разные разделители: пробелы, запятые, переносы строк и точки с запятой!","bannerReady":"Примените список и нажмите SPIN для старта.","count":"{count} записей","seconds":"{value}с","wheelEmptyTitle":"Введите участников","wheelEmptySub":"Введите или вставьте имена слева","historyEmpty":"Победителей пока нет.","historyDeleteAria":"Удалить запись истории","resetDone":"Список сброшен.","needAtLeastOne":"Введите минимум одного участника.","applied":"Применено {count} записей. Нажмите SPIN для старта.","noParticipants":"Нет участников для розыгрыша. Сначала примените список.","spinning":"Вращение...","winner":"Победитель: {name}","noExport":"Нет истории для экспорта.","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается в этом браузере.","fullscreenFailed":"Не удалось переключить полноэкранный режим."}</script>
+    <script type="application/json" id="rp-copy">{"title":"Колесо имён для случайного выбора | Randomly Pick","metaDescription":"Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.","metaOgTitle":"Колесо имён для случайного выбора | Randomly Pick","metaOgDescription":"Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.","metaTwitterTitle":"Колесо имён для случайного выбора | Randomly Pick","metaTwitterDescription":"Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.","navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","navGuide":"Гид","languageButton":"Язык","languageSearchPh":"Поиск языка","spinButtonLabel":"Старт","heroTitle":"Колесо Случайного Выбора","heroSubtitle":"Вставьте список и выберите победителя за секунды.","rosterTitle":"Участники","resetLabel":"Сброс","applyLabel":"Применить","autoExcludeLabel":"Автоисключение победителей","allowDuplicatesLabel":"Разрешить дубликаты","soundLabel":"Звуковые эффекты","durationLabel":"Длительность вращения","historyTitle":"История победителей","exportLabel":"Экспорт CSV","guideTitle":"Гид по колесу","guideSubtitle":"Добавьте список, запустите колесо и сохраните историю победителей.","guideStep1Title":"1. Введите списки","guideStep1Body":"Поддерживаются пробелы, запятые, переносы строк, табы и другие разделители.","guideStep2Title":"2. Создайте и запустите","guideStep2Body":"Настройте сложность и скорость, затем выберите участника или запустите всех.","guideStep3Title":"3. Проверьте результаты","guideStep3Body":"Сопоставления участников и итогов отображаются в карточке результатов.","faqTitle":"FAQ","faq1Q":"Какие форматы ввода поддерживаются?","faq1A":"Переносы строк, пробелы, запятые, табы, точки с запятой, слэши и пайпы.","faq2Q":"Можно автоматически исправить несоответствие количества?","faq2A":"Да. Используйте заполнение или обрезку, чтобы быстро выровнять количество.","faq3Q":"Можно ли сохранить результаты?","faq3A":"Да, результаты можно отслеживать прямо на странице в процессе жеребьевки.","faq4Q":"Что такое лестничная жеребьевка?","faq4A":"Это способ случайного сопоставления участников и результатов через горизонтальные связи.","faq5Q":"Как это работает?","faq5A":"Создайте лестницу, выберите участника, и путь приведет к конечному результату.","faq6Q":"Это честно?","faq6A":"Все участники проходят по одной структуре, поэтому процесс прозрачен.","faq7Q":"Подходит для розыгрышей на мероприятиях?","faq7A":"Да, подходит для игр, мероприятий, занятий и giveaway-розыгрышей.","faq8Q":"Как обрабатываются мои данные?","faq8A":"Данные обрабатываются локально в браузере и не отправляются на внешние серверы.","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","textareaPlaceholder":"Введите имена. Поддерживаются разные разделители: пробелы, запятые, переносы строк и точки с запятой!","bannerReady":"Примените список и нажмите SPIN для старта.","count":"{count} записей","seconds":"{value}с","wheelEmptyTitle":"Введите участников","wheelEmptySub":"Введите или вставьте имена слева","historyEmpty":"Победителей пока нет.","historyDeleteAria":"Удалить запись истории","resetDone":"Список сброшен.","needAtLeastOne":"Введите минимум одного участника.","applied":"Применено {count} записей. Нажмите SPIN для старта.","noParticipants":"Нет участников для розыгрыша. Сначала примените список.","spinning":"Вращение...","winner":"Победитель: {name}","noExport":"Нет истории для экспорта.","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается в этом браузере.","fullscreenFailed":"Не удалось переключить полноэкранный режим."}</script>
 <nav aria-label="Похожие инструменты" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Похожие инструменты</strong>
     <a href="/ru/" style="margin-right:12px">Колесо</a>

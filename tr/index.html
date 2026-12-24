@@ -2,8 +2,7 @@
 <html lang="tr" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <script>(function(){window.__rltBootLang='tr';try{window.localStorage.setItem('rlt-lang','tr');}catch(e){}})();</script>
-    <meta charset="UTF-8">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js"></script>
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <!-- Google Tag Manager -->
     <script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -17,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>İsim Çarkı | Rastgele Seçici</title>
-    <meta id="meta-description" name="description" content="İsim çarkını çevirin, kazananı rastgele seçin ve geçmişi dışa aktarın.">
+    <title>İsim çarkı ile rastgele çekiliş | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.">
     <meta name="keywords" content="İsim Çarkı, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/tr/">
@@ -40,9 +39,9 @@
     <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/">
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
-    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/">
-    <meta id="meta-og-title" property="og:title" content="İsim Çarkı | Rastgele Seçici">
-    <meta id="meta-og-description" property="og:description" content="Çarkı çevirerek anında kazanan seçin ve geçmişi CSV olarak alın.">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
+    <meta id="meta-og-title" property="og:title" content="İsim çarkı ile rastgele çekiliş | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/tr/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -51,87 +50,12 @@
     <meta property="og:locale" content="tr_TR">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="İsim Çarkı | Rastgele Seçici">
-    <meta id="meta-twitter-description" name="twitter:description" content="Çekilişler, sınıf ve etkinlikler için hızlı isim çarkı.">
+    <meta id="meta-twitter-title" name="twitter:title" content="İsim çarkı ile rastgele çekiliş | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-tr.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-    <script>
-      (function () {
-        var supported = ['ko', 'en', 'ja', 'zh-cn', 'zh-tw', 'es', 'fr', 'de', 'pt-br', 'hi', 'ar', 'ru', 'id', 'tr', 'it', 'vi', 'th', 'nl'];
-        function detectChineseRegion() {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var raw = String(navs[i] || '').toLowerCase().replace('_', '-');
-            if (!raw.startsWith('zh')) continue;
-            if (raw.indexOf('tw') >= 0 || raw.indexOf('hk') >= 0 || raw.indexOf('mo') >= 0 || raw.indexOf('hant') >= 0) return 'tw';
-            if (raw.indexOf('cn') >= 0 || raw.indexOf('sg') >= 0 || raw.indexOf('hans') >= 0 || raw === 'zh') return 'cn';
-          }
-          try {
-            var tz = Intl.DateTimeFormat().resolvedOptions().timeZone || '';
-            if (tz === 'Asia/Taipei') return 'tw';
-            if (tz.indexOf('Asia/Shanghai') === 0 || tz.indexOf('Asia/Chongqing') === 0) return 'cn';
-          } catch (e) {}
-          return 'cn';
-        }
-        function normalizeLang(raw) {
-          var v = String(raw || '').toLowerCase().replace('_', '-');
-          if (!v) return '';
-          if (v === 'zh' || v.indexOf('zh-cn') === 0 || v.indexOf('zh-hans') === 0) return 'zh-cn';
-          if (v.indexOf('zh-tw') === 0 || v.indexOf('zh-hk') === 0 || v.indexOf('zh-hant') === 0) return 'zh-tw';
-          if (v.indexOf('pt-br') === 0) return 'pt-br';
-          if (v.indexOf('ko') === 0) return 'ko';
-          if (v.indexOf('en') === 0) return 'en';
-          if (v.indexOf('ja') === 0) return 'ja';
-          if (v.indexOf('es') === 0) return 'es';
-          if (v.indexOf('fr') === 0) return 'fr';
-          if (v.indexOf('de') === 0) return 'de';
-          if (v.indexOf('hi') === 0) return 'hi';
-          if (v.indexOf('ar') === 0) return 'ar';
-          if (v.indexOf('ru') === 0) return 'ru';
-          if (v.indexOf('id') === 0) return 'id';
-          if (v.indexOf('tr') === 0) return 'tr';
-          if (v.indexOf('it') === 0) return 'it';
-          if (v.indexOf('vi') === 0) return 'vi';
-          if (v.indexOf('th') === 0) return 'th';
-          if (v.indexOf('nl') === 0) return 'nl';
-          return v;
-        }
-        var lang = null;
-        var params = new URLSearchParams(window.location.search);
-        var forced = normalizeLang(params.get('lang'));
-        if (supported.indexOf(forced) !== -1) lang = forced;
-        if (!lang) {
-          try {
-            var cached = normalizeLang(window.localStorage.getItem('rlt-lang'));
-            if (supported.indexOf(cached) !== -1) lang = cached;
-          } catch (e) {}
-        }
-        if (!lang) {
-          var navs = navigator.languages && navigator.languages.length ? navigator.languages : [navigator.language || ''];
-          for (var i = 0; i < navs.length; i++) {
-            var cand = normalizeLang(navs[i]);
-            if (supported.indexOf(cand) !== -1) {
-              lang = cand;
-              break;
-            }
-          }
-        }
-        if (!lang) lang = 'en';
-        window.__rltBootLang = lang;
-        window.__rltChineseRegion = detectChineseRegion();
-        document.documentElement.lang = lang;
-      var bootTitleMap = {
-        ko: '룰렛돌리기 | 랜덤뽑기 룰렛 추첨기 Randomly Pick',
-        en: 'Wheel of Names | Random Picker & Roulette Spinner Randomly Pick',
-        ja: 'ルーレット抽選 | ランダム当選者選び'
-      };
-      document.title = bootTitleMap[lang] || bootTitleMap.en;
-        document.documentElement.classList.add('i18n-pending');
-        try { window.localStorage.setItem('rlt-lang', lang); } catch (e) {}
-      })();
-    </script>
 <script type="application/ld+json">
   {
     "@context": "https://schema.org",
@@ -160,7 +84,7 @@
     "name": "İsim Çarkı",
     "applicationCategory": "GameApplication",
     "operatingSystem": "Web",
-    "description": "",
+    "description": "Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.",
     "inLanguage": "tr-TR",
     "url": "https://randomly-pick.com/tr/",
     "offers": {
@@ -279,37 +203,6 @@
       gtag('config', 'G-9415RVEK2W');
     </script>
 
-            <script data-rlt-canonical-patch>
-      (function(){
-        try {
-          var url = new URL(window.location.href);
-          var host = url.hostname.toLowerCase();
-          var supportedLangs = /^(?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)$/i;
-          var toolPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
-          var rootPathRegex = /^\/(?:(((?:ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)))\/?)?$/i;
-          var toolMatch = url.pathname.match(toolPathRegex);
-          var rootMatch = url.pathname.match(rootPathRegex);
-          var changed = false;
-          if ((toolMatch || rootMatch) && url.searchParams.has('lang')) {
-            var qLang = String(url.searchParams.get('lang') || '').toLowerCase();
-            var tool = toolMatch ? toolMatch[3].toLowerCase() : 'roulette';
-            if (supportedLangs.test(qLang)) {
-              var nextPath = qLang === 'ko' || qLang === ''
-                ? (tool === 'roulette' ? '/' : '/' + tool + '/')
-                : (tool === 'roulette' ? '/' + qLang + '/' : '/' + qLang + '/' + tool + '/');
-              if (nextPath !== url.pathname) { url.pathname = nextPath; changed = true; }
-            }
-            url.searchParams.delete('lang');
-            changed = true;
-          }
-          if (host === 'www.randomly-pick.com') {
-            url.hostname = 'randomly-pick.com';
-            changed = true;
-          }
-          if (changed) window.location.replace(url.toString());
-        } catch (e) {}
-      })();
-    </script>
 
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
@@ -564,7 +457,7 @@
     <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"İsim Çarkı | Rastgele Seçici","metaDescription":"İsim çarkını çevirin, kazananı rastgele seçin ve geçmişi dışa aktarın.","metaOgTitle":"İsim Çarkı | Rastgele Seçici","metaOgDescription":"Çarkı çevirerek anında kazanan seçin ve geçmişi CSV olarak alın.","metaTwitterTitle":"İsim Çarkı | Rastgele Seçici","metaTwitterDescription":"Çekilişler, sınıf ve etkinlikler için hızlı isim çarkı.","navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","navGuide":"Rehber","languageButton":"Dil","languageSearchPh":"Dil ara","spinButtonLabel":"Başlat","heroTitle":"Rastgele Çekiliş Çarkı","heroSubtitle":"Listeyi yapıştırın ve saniyeler içinde kazananı belirleyin.","rosterTitle":"Katılımcılar","resetLabel":"Sıfırla","applyLabel":"Uygula","autoExcludeLabel":"Kazananları otomatik çıkar","allowDuplicatesLabel":"Tekrara izin ver","soundLabel":"Ses efektleri","durationLabel":"Dönüş süresi","historyTitle":"Kazanan geçmişi","exportLabel":"CSV dışa aktar","guideTitle":"Çark Rehberi","guideSubtitle":"İsim listesini ekleyin, çarkı döndürün ve kazanan geçmişini kaydedin.","guideStep1Title":"1. Listeleri girin","guideStep1Body":"Boşluk, virgül, satır sonu, tab ve diğer ayraçları destekler.","guideStep2Title":"2. Oluştur ve çalıştır","guideStep2Body":"Karmaşıklık ve hızı ayarlayın, sonra katılımcı seçin veya hepsini oynatın.","guideStep3Title":"3. Sonuçları kontrol edin","guideStep3Body":"Her katılımcının eşleşen sonucunu sonuç kartında görün.","faqTitle":"SSS","faq1Q":"Hangi giriş formatları destekleniyor?","faq1A":"Satır sonu, boşluk, virgül, tab, noktalı virgül, slash ve pipe.","faq2Q":"Sayı uyumsuzluğunu otomatik düzeltebilir miyim?","faq2A":"Evet. Doldur veya kırp ile sayıları anında eşleyebilirsiniz.","faq3Q":"Sonuçları kaydedebilir miyim?","faq3A":"Sonuçlar çekiliş boyunca sayfa içinde net şekilde takip edilebilir.","faq4Q":"Merdiven çekilişi nedir?","faq4A":"Katılımcıları rastgele yatay bağlantılarla sonuçlara eşleyen bir yöntemdir.","faq5Q":"Nasıl çalışır?","faq5A":"Merdiveni oluşturun, katılımcı seçin, yol izlenerek nihai sonuç gösterilir.","faq6Q":"Adil mi?","faq6A":"Herkes aynı yapıdaki yolları izlediği için süreç şeffaftır.","faq7Q":"Etkinlik çekilişlerinde kullanılabilir mi?","faq7A":"Evet, oyun, etkinlik, sınıf ve hediye çekilişleri için uygundur.","faq8Q":"Verilerim nasıl işleniyor?","faq8A":"Veriler tarayıcıda yerel işlenir ve dış sunuculara gönderilmez.","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","textareaPlaceholder":"İsimleri girin. Boşluk, virgül, satır sonu ve noktalı virgül dahil çeşitli ayırıcılar desteklenir!","bannerReady":"Listeyi uygulayın ve başlamak için SPIN'e basın.","count":"{count} giriş","seconds":"{value}sn","wheelEmptyTitle":"Katılımcıları girin","wheelEmptySub":"İsimleri soldan yazın veya yapıştırın","historyEmpty":"Henüz kazanan yok.","historyDeleteAria":"Geçmiş öğesini sil","resetDone":"Liste sıfırlandı.","needAtLeastOne":"Lütfen en az bir katılımcı girin.","applied":"{count} giriş uygulandı. Başlamak için SPIN’e basın.","noParticipants":"Çekiliş için katılımcı yok. Önce bir liste uygulayın.","spinning":"Çeviriliyor...","winner":"Kazanan: {name}","noExport":"Dışa aktarılacak geçmiş yok.","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcıda tam ekran desteklenmiyor.","fullscreenFailed":"Tam ekran geçişi başarısız."}</script>
+    <script type="application/json" id="rp-copy">{"title":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.","metaOgTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaOgDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.","metaTwitterTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaTwitterDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.","navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","navGuide":"Rehber","languageButton":"Dil","languageSearchPh":"Dil ara","spinButtonLabel":"Başlat","heroTitle":"Rastgele Çekiliş Çarkı","heroSubtitle":"Listeyi yapıştırın ve saniyeler içinde kazananı belirleyin.","rosterTitle":"Katılımcılar","resetLabel":"Sıfırla","applyLabel":"Uygula","autoExcludeLabel":"Kazananları otomatik çıkar","allowDuplicatesLabel":"Tekrara izin ver","soundLabel":"Ses efektleri","durationLabel":"Dönüş süresi","historyTitle":"Kazanan geçmişi","exportLabel":"CSV dışa aktar","guideTitle":"Çark Rehberi","guideSubtitle":"İsim listesini ekleyin, çarkı döndürün ve kazanan geçmişini kaydedin.","guideStep1Title":"1. Listeleri girin","guideStep1Body":"Boşluk, virgül, satır sonu, tab ve diğer ayraçları destekler.","guideStep2Title":"2. Oluştur ve çalıştır","guideStep2Body":"Karmaşıklık ve hızı ayarlayın, sonra katılımcı seçin veya hepsini oynatın.","guideStep3Title":"3. Sonuçları kontrol edin","guideStep3Body":"Her katılımcının eşleşen sonucunu sonuç kartında görün.","faqTitle":"SSS","faq1Q":"Hangi giriş formatları destekleniyor?","faq1A":"Satır sonu, boşluk, virgül, tab, noktalı virgül, slash ve pipe.","faq2Q":"Sayı uyumsuzluğunu otomatik düzeltebilir miyim?","faq2A":"Evet. Doldur veya kırp ile sayıları anında eşleyebilirsiniz.","faq3Q":"Sonuçları kaydedebilir miyim?","faq3A":"Sonuçlar çekiliş boyunca sayfa içinde net şekilde takip edilebilir.","faq4Q":"Merdiven çekilişi nedir?","faq4A":"Katılımcıları rastgele yatay bağlantılarla sonuçlara eşleyen bir yöntemdir.","faq5Q":"Nasıl çalışır?","faq5A":"Merdiveni oluşturun, katılımcı seçin, yol izlenerek nihai sonuç gösterilir.","faq6Q":"Adil mi?","faq6A":"Herkes aynı yapıdaki yolları izlediği için süreç şeffaftır.","faq7Q":"Etkinlik çekilişlerinde kullanılabilir mi?","faq7A":"Evet, oyun, etkinlik, sınıf ve hediye çekilişleri için uygundur.","faq8Q":"Verilerim nasıl işleniyor?","faq8A":"Veriler tarayıcıda yerel işlenir ve dış sunuculara gönderilmez.","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","textareaPlaceholder":"İsimleri girin. Boşluk, virgül, satır sonu ve noktalı virgül dahil çeşitli ayırıcılar desteklenir!","bannerReady":"Listeyi uygulayın ve başlamak için SPIN'e basın.","count":"{count} giriş","seconds":"{value}sn","wheelEmptyTitle":"Katılımcıları girin","wheelEmptySub":"İsimleri soldan yazın veya yapıştırın","historyEmpty":"Henüz kazanan yok.","historyDeleteAria":"Geçmiş öğesini sil","resetDone":"Liste sıfırlandı.","needAtLeastOne":"Lütfen en az bir katılımcı girin.","applied":"{count} giriş uygulandı. Başlamak için SPIN’e basın.","noParticipants":"Çekiliş için katılımcı yok. Önce bir liste uygulayın.","spinning":"Çeviriliyor...","winner":"Kazanan: {name}","noExport":"Dışa aktarılacak geçmiş yok.","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcıda tam ekran desteklenmiyor.","fullscreenFailed":"Tam ekran geçişi başarısız."}</script>
 <nav aria-label="İlgili araçlar" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">İlgili araçlar</strong>
     <a href="/tr/" style="margin-right:12px">Çark</a>
