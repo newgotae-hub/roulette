@@ -26,27 +26,6 @@
   };
   const [timeLabel,storageError]={"ko":["시각","저장 공간이 차단되어 있어요. 명단을 복사해 주세요."],"en":["Time","Storage unavailable. Please copy the list."],"ja":["時刻","保存できません。名簿をコピーしてください。"],"zh-cn":["时间","无法保存，请复制名单。"],"zh-tw":["時間","無法儲存，請複製名單。"],"es":["Hora","No se pudo guardar. Copia la lista."],"fr":["Heure","Stockage indisponible. Copiez la liste."],"de":["Uhrzeit","Speichern nicht möglich. Liste kopieren."],"pt-br":["Hora","Não foi possível salvar. Copie a lista."],"hi":["समय","सहेज नहीं सके। सूची कॉपी करें।"],"ar":["الوقت","تعذّر الحفظ. انسخ القائمة."],"ru":["Время","Сохранение недоступно. Скопируйте список."],"id":["Waktu","Gagal menyimpan. Salin daftar."],"tr":["Saat","Kaydedilemedi. Listeyi kopyalayın."],"it":["Ora","Salvataggio non disponibile. Copia la lista."],"vi":["Thời gian","Không lưu được. Hãy sao chép danh sách."],"th":["เวลา","บันทึกไม่ได้ โปรดคัดลอกรายชื่อ"],"nl":["Tijd","Opslaan mislukt. Kopieer de lijst."]}[lang];
   const L=labels[lang].split('|');
-  const twists={
-    ko:['반전 모드','역회전!','다시 앞으로!'],
-    en:['Reversal mode','Reverse!','Bounce back!'],
-    ja:['逆転モード','逆回転！','跳ね返り！'],
-    'zh-cn':['反转模式','反转！','回弹！'],
-    'zh-tw':['反轉模式','反轉！','回彈！'],
-    es:['Modo sorpresa','¡Giro inverso!','¡Rebote!'],
-    fr:['Mode surprise','Demi-tour !','Rebond !'],
-    de:['Richtungswechsel','Rückwärts!','Zurück!'],
-    'pt-br':['Modo surpresa','Ao contrário!','Rebote!'],
-    it:['Modalità sorpresa','Inversione!','Rimbalzo!'],
-    ru:['Режим реверса','Назад!','Отскок!'],
-    ar:['وضع الانعكاس','دوران عكسي!','ارتداد!'],
-    hi:['उलटी चाल','उलटा घुमाव!','फिर आगे!'],
-    tr:['Ters dönüş modu','Tersine!','Geri sekti!'],
-    id:['Mode balik arah','Balik arah!','Memantul!'],
-    vi:['Chế độ đảo chiều','Đảo chiều!','Bật lại!'],
-    th:['โหมดกลับทิศ','หมุนย้อน!','เด้งกลับ!'],
-    nl:['Omkeren','Andersom!','Terug!']
-  }[lang];
-  const bolt='<svg width="16" height="16" viewBox="0 0 20 20" fill="#ffb62c" stroke="#b75919" stroke-width="1.45" stroke-linejoin="round" aria-hidden="true"><path d="M11.6 1 3 11h5.4L7 19 17 7.6h-6.5Z"/></svg>';
   const palettes=[
     ['#766bfa','#ffa98a','#ffda69','#79dfbd','#7ab9ff','#c3a0fa','#ff95b6','#9be0ef'],
     ['#84d9cd','#8da8ff','#94e3f0','#bfa4f6','#89d7b7','#accbfc','#91c7ce','#a5eddb'],
@@ -68,7 +47,7 @@
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2 id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'<b id="participant-count" aria-live="polite"></b></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
     '<div id="roster-card"><div id="rp-import"><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea></div>'+
-    '<div id="rp-settings">'+opt('reversal-mode',bolt+twists[0],true)+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
+    '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
     '<div id="rp-bridge"><button type="button" id="rp-to-party">'+say('party-popper',17)+'<span>'+(ko?'게임으로 뽑기':toolNames[2])+'</span>'+say('arrow-right',16)+'</button><button type="button" id="rp-to-teams">'+say('users-round',17)+'<span>'+L[13]+'</span>'+say('arrow-right',16)+'</button></div>'+
@@ -199,7 +178,7 @@
   function lock(busy){
     state.busy=busy;
     spinLabel.textContent=busy?'…':readyLabel;
-    for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','reversal-mode','rp-sample','spin-duration'])$(id).disabled=busy;
+    for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;
     if(!busy){$('rp-to-teams').disabled=state.entries.length<2;$('rp-shuffle').disabled=state.entries.length<2;$('rp-sample').disabled=state.example}
     app.classList.toggle('is-spinning',busy);
   }
@@ -214,60 +193,25 @@
   }
   function physicalSpin(seconds,reduced,complete){
     // Angles are clockwise degrees. The dynamics never use names or segment count.
-    const hz=240, ticks=seconds*hz, random=()=>RLTRandom.float();
-    const twist=$('reversal-mode').checked;
-    const reverseAt=twist?Math.round(ticks*(.56+random()*.13)):ticks;
-    const stallAt=twist?reverseAt-Math.round(hz*(.12+random()*.12)):ticks;
-    const bounceAt=twist&&random()<.56?Math.round(ticks*(.82+random()*.065)):ticks;
-    const firstLeg=stallAt/hz;
-    // Constant bearing friction stops the launch after T. A speed interval
-    // of 720/T covers a full turn of extra travel under this linear deceleration.
-    let velocity=1260+random()*720/firstLeg;
-    let friction=velocity/firstLeg, drag=0, step=0;
-    const started=performance.now();
+    // Speed decays with the square of the remaining time, reaching zero
+    // smoothly. Vary launch speed by one full turn of total travel.
+    const speed=1188+RLTRandom.float()*1080/seconds;
+    const initial=state.rotation, started=performance.now();
     canvas.style.transition='none';
-    function impulse(kick,end,resistance,phase){
-      velocity+=kick;
-      drag=resistance;
-      // Dry friction + viscous drag. The brake resists either direction.
-      friction=Math.abs(velocity)*drag/Math.expm1(drag*(end-step)/hz);
-      if(!reduced){
-        app.dataset.twist=phase;
-        spinLabel.textContent=ko?(phase==='reverse'?'반전!':'튕김!'):(phase==='reverse'?'↶':'↷');
-        sayStatus(twists[phase==='reverse'?1:2],phase);
-        chime(phase==='reverse'?[784,587,392]:[523,880]);
-      }
-    }
-    function advance(to){
-      while(step<to){
-        if(step===reverseAt){
-          const gust=620+random()*650;
-          impulse(-gust,bounceAt,.88,'reverse');
-        }else if(step===bounceAt){
-          impulse(270+random()*480,ticks,1.7,'rebound');
-        }
-        const speed=Math.abs(velocity), resistance=friction+speed*drag;
-        const next=Math.sign(velocity)*Math.max(0,speed-resistance/hz);
-        state.rotation+=(velocity+next)*.5/hz;
-        velocity=next;
-        step++;
-      }
-    }
     function frame(now){
-      advance(reduced?ticks:Math.min(ticks,Math.floor((now-started)*hz/1000)));
-      if(step<ticks){
-        if(step>=stallAt&&step<reverseAt){app.dataset.twist='stall';spinLabel.textContent='?'}
-        canvas.style.transform='rotate('+state.rotation+'deg)';
+      const elapsed=reduced?seconds:Math.max(0,Math.min(seconds,(now-started)/1000));
+      const remaining=1-elapsed/seconds;
+      state.rotation=initial+speed*seconds/3*(1-remaining**3);
+      canvas.style.transform='rotate('+state.rotation+'deg)';
+      if(elapsed<seconds){
         requestAnimationFrame(frame);
         return;
       }
       // Segment 0 is centered at twelve o'clock on the unrotated canvas.
       // Read the local angle exactly beneath that fixed pointer.
-      state.rotation=((state.rotation%360)+360)%360;
-      canvas.style.transform='rotate('+state.rotation+'deg)';
+      state.rotation%=360;
       const n=state.entries.length;
       const winner=Math.floor((360-state.rotation)*n/360+.5)%n;
-      delete app.dataset.twist;
       setTimeout(()=>complete(winner),reduced?180:40);
     }
     if(reduced)frame(started);

@@ -146,29 +146,6 @@ body[data-rp-page=roulette] [data-rp-heading] #hero-subtitle{display:none}
 }
 /* The pointer is fixed at twelve o'clock in every writing direction. */
 #roulette #wheel{direction:ltr}
-#rp-settings .rp-option:first-child span{display:inline-flex;align-items:center;gap:4px;font-weight:690}
-#rp-settings .rp-option:first-child svg{flex:none}
-.rp-wheel-layout[data-twist=stall] .rp-spin{transform:scale(.88)}
-.rp-wheel-layout[data-twist=stall] .rp-spin svg{animation-play-state:paused}
-.rp-wheel-layout[data-twist=reverse] .rp-spin{background:#b93043;animation:rpKick .43s ease-out}
-.rp-wheel-layout[data-twist=reverse] .rp-spin svg{animation:rpBack .68s linear infinite}
-.rp-wheel-layout[data-twist=rebound] .rp-spin{background:#3e36bc;animation:rpRebound .38s ease-out}
-.rp-wheel-layout[data-twist=reverse] #wheel-shadow:after,
-.rp-wheel-layout[data-twist=rebound] #wheel-shadow:after{
-  content:"";position:absolute;inset:1.5%;border:clamp(4px,.6vw,8px) solid transparent;
-  border-top-color:#fff;border-bottom-color:#ffffffcb;border-radius:50%;pointer-events:none;
-  animation:rpGust .62s ease-out both
-}
-.rp-wheel-layout[data-twist=rebound] #wheel-shadow:after{animation:rpReturn .43s ease-out both}
-.rp-stage #winner-banner[data-tone=reverse],.rp-stage #winner-banner[data-tone=rebound]{
-  padding:5px 11px;font-weight:820;color:#fff;background:#b93043;border-radius:16px
-}
-.rp-stage #winner-banner[data-tone=rebound]{background:#3e36bc}
-@keyframes rpKick{0%{transform:scale(.88)}45%{transform:scale(1.23) rotate(-14deg)}80%{transform:scale(.95) rotate(4deg)}}
-@keyframes rpRebound{0%{transform:scale(.86)}45%{transform:scale(1.18) rotate(12deg)}}
-@keyframes rpBack{from{transform:rotate(0)}to{transform:rotate(-1turn)}}
-@keyframes rpGust{from{transform:rotate(17deg);opacity:1}to{transform:rotate(-1turn);opacity:0}}
-@keyframes rpReturn{from{transform:rotate(-12deg);opacity:1}to{transform:rotate(.8turn);opacity:0}}
 @media(prefers-reduced-motion:reduce){.rp-wheel-layout *{animation:none!important;transition:none!important}}
 
 html:not(:lang(ko),:lang(en)) .rp-spin span{font-size:clamp(11px,1.25vw,18px);letter-spacing:normal}

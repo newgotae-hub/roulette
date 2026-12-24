@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-24
 
+### Roulette slowdown
+
+- Removed the reversal toggle, pause, reverse kick and rebound from the wheel in all 18 languages. Forward speed now eases smoothly to zero, with the final eighth of travel spread across the second half of the chosen duration. The fixed pointer determines the winner.
+- Checked 2, 4 and 10 second runs, 72 localized layouts, Excel paste, winner exclusion, CSV export and the offline wheel.
+
 ### Publisher content and usability
 
 - Replaced duplicated English article bodies in 16 translations with localized worked examples. All 18 languages now include six task-specific examples, including a CSV sample, class rotation and probability comparisons. Added a release check for missing examples.
