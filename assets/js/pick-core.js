@@ -21,7 +21,8 @@
   tools.splice(2,0,'party');symbols.splice(2,0,'party-popper');names.splice(2,0,partyNames[lang]);
   // Naver impressions, 30 days through 2026-12-24. Keep names in their
   // original order for tools that use them outside the header.
-  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party'];
+  tools.push('seating-chart');symbols.push('rows-3');names.push({"ko":"자리 배치","en":"Seating","ja":"席替え","zh-cn":"排座位","zh-tw":"排座位","es":"Asientos","pt-br":"Lugares","de":"Sitzplan","fr":"Places","it":"Posti","nl":"Zitplan","ar":"المقاعد","hi":"बैठक क्रम","ru":"Рассадка","id":"Denah kelas","tr":"Oturma planı","vi":"Xếp chỗ","th":"จัดที่นั่ง"}[lang]);
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart'];
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';

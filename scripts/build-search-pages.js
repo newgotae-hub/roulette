@@ -23,6 +23,7 @@ function links(page,lang) {
   const names=content[lang].titles;
   const heading=read(base+'party/').match(/<h1[^>]*>([^<]+)/)[1];
   const anchors=Object.values(routes).map((slug,i)=>'<a href="'+base+slug+'/">'+esc(names[7+i])+'</a>');
+  anchors.push('<a href="'+base+'seating-chart/">'+esc(require('./seating-copy.json')[lang].title)+'</a>');
   const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
   page=stripLinks(page);
   if(!page.includes('href="/assets/css/draw-links.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');

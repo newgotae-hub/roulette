@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-26
 
+### Classroom seating charts
+
+- Added 18 localized seating charts with Excel column selection, fixed and unavailable desks, print and CSV. Included the tool in navigation, related links, analytics and sitemaps.
+
 ### Korean home and language discovery
 
 - The Korean root could render the English URL on a fresh visit. Offer a language switch instead of redirecting based on browser locale. Keep deliberate preferences, explicit language parameters and localized URLs. Added routing regression checks and refreshed script references.
