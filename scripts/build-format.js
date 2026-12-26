@@ -91,6 +91,7 @@ ${row('league','round-robin',l.send)}
 <nav class="fmt-related" aria-label="${esc(t.guide)}">
 <a href="${base}team-generator/">${esc(b.teamLink)}</a>
 <a href="${base}bracket-maker/">${esc(b.title)}</a>
+<a href="${base}group-stage/">${esc(require('./pools-copy.json')[lang].title)}</a>
 <a href="${base}round-robin/">${esc(l.title)}</a>
 </nav>
 <footer><a href="${base}">Randomly Pick</a><a href="${base}guides/">${esc(t.guide)}</a>${['about','privacy','terms','contact'].map(k=>`<a href="${base+k}/">${esc(labels[k])}</a>`).join('')}</footer>

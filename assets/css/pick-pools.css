@@ -1,0 +1,135 @@
+#po-panel{overflow-wrap:anywhere;scroll-margin-top:84px;min-width:0}
+#po-panel bdi{unicode-bidi:isolate}
+#po-score,#po-panel #po-body{font-variant-numeric:tabular-nums}
+#po-score{letter-spacing:0;white-space:nowrap;color:var(--ev-sub);font-size:15px;font-weight:590}
+.po-numbers{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:10px}
+.po-options .lg-points{font-size:14px}
+.po-options select{font-size:15px}
+#po-draw{width:100%}
+#po-panel :is(select,input):disabled{opacity:.55}
+.po-tabs{margin:18px 0 4px;gap:10px}
+.po-tabs .ev-choice{min-width:0;max-width:100%;gap:2px}
+.po-tabs .ev-choice .ev-button{flex:1 1 auto;font-size:14px;padding:7px 15px;min-height:39px}
+#po-filter{font-size:14px}
+.po-hint,.po-bottom,.po-foot,.po-send{color:var(--ev-sub);font-weight:530;font-size:14px;line-height:1.5}
+.po-hint{margin-block:12px}
+#po-mode{font-weight:620;color:var(--ev-ink)}
+#po-split,#po-finals{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(226px,100%),1fr));gap:14px;align-items:stretch}
+.po-group,.po-pair{display:flex;flex-direction:column;min-width:0;overflow-wrap:anywhere;background:#fff;border:1px solid var(--ev-border);border-radius:14px;padding:0 10px 8px}
+.po-group h3,.po-rank h3{border-radius:13px 13px 0 0;font-size:17px;font-weight:710;letter-spacing:-.02em;background:#f3f6f9;margin:0 -10px 6px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:13px 15px;color:var(--ev-ink)}
+.po-completed{color:var(--ev-sub);font-size:13px;font-weight:560;white-space:nowrap}
+.po-team{display:flex;align-items:center;gap:13px;text-align:start;min-height:47px;padding:8px 10px;font-size:16px;font-weight:620;border:1px solid transparent;border-radius:9px;background:#fff}
+.po-team span{font-size:13px;font-weight:510;color:var(--ev-sub);text-align:center;min-width:18px}
+.po-team bdi{min-width:0;overflow-wrap:anywhere}
+.po-team:hover:not(:disabled){background:#f4f7fa}
+.po-team[aria-pressed=true],.po-team[aria-pressed=true]:hover:not(:disabled){background:var(--ev-ink);color:white}
+.po-team[aria-pressed=true] span{color:#e9f3ff}
+#po-split:has([aria-pressed=true]) .po-team[aria-pressed=false]{border-color:#e1e6ed}
+.po-group .ev-button{margin-top:auto;color:#38516d;justify-content:flex-start;padding-inline-start:11px;min-height:43px}
+.po-group .ev-button svg{width:16px}
+.po-bottom{margin-top:18px;padding:14px 0 0;border-top:1px solid #e7edf3}
+#po-step,#po-next{flex-direction:row-reverse}
+#po-step{padding-inline:16px;border-color:#ced6e0}
+:dir(rtl) :is(#po-step,#po-next,.po-group .ev-button,#po-open) svg{transform:scaleX(-1)}
+#po-view-1 .lg-setup{margin:14px 0 0}
+#po-end{min-height:41px;display:flex;align-items:center;font-size:18px;font-weight:725;color:var(--ev-win);letter-spacing:-.02em;flex-wrap:wrap}
+.po-foot{margin-block:6px 8px}
+#po-error{color:#a63821;font-size:14px;line-height:1.5;margin:10px 0}
+#po-games{max-height:min(68dvh,620px);overflow:auto;scroll-padding-block-start:55px;padding-inline-end:4px}
+#po-games .lg-time{display:grid;grid-template-columns:minmax(0,auto) auto;gap:1px 10px;align-items:center}
+#po-games .lg-time strong{grid-row:span 2;font-weight:650;color:#273b55;overflow-wrap:anywhere}
+#po-games .lg-time span{font-weight:550}
+#po-games .lg-match{grid-template-columns:minmax(117px,1fr) minmax(0,1.7fr) auto minmax(0,1.7fr)}
+.po-rank{margin:0 0 20px}
+.po-rank h3{margin:0 0 0;padding:9px 13px;font-size:16px}
+.po-rank table{width:100%;border-spacing:0;line-height:1.35;font-size:14px;text-align:center}
+.po-rank :is(th,td){padding:10px 8px;border-block-end:1px solid #e8edf3}
+.po-rank :is(th,td):nth-child(2){text-align:start;min-width:100px;max-width:220px;overflow-wrap:anywhere}
+.po-rank th{white-space:nowrap;color:var(--ev-sub);font-weight:580;font-size:13px}
+.po-rank td:is(:nth-child(2),:nth-child(3)){font-weight:690}
+.po-rank td:nth-child(3){font-size:16px}
+.po-rank .po-through{background:#edf7f3;color:var(--ev-win)}
+.po-decide:not(:empty){margin-top:12px;display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;padding:13px 15px;background:#f5f6f9;border-radius:12px;font-size:14px;line-height:1.45}
+.po-decide strong{font-weight:620}
+.po-decide .ev-actions{max-width:100%}
+.po-decide label{display:flex;align-items:center;gap:8px;max-width:100%;flex-wrap:wrap}
+.po-decide select{max-width:min(235px,100%)}
+#po-finals{grid-template-columns:repeat(2,minmax(0,1fr))}
+.po-pair{padding:0 13px}
+.po-pair>div{display:flex;gap:12px;align-items:center;flex:1;text-align:start;min-height:52px;padding-block:9px;font-size:16px;font-weight:640}
+.po-pair>div+div{border-top:1px solid #e4e9ef}
+.po-pair bdi:first-child{text-align:center;color:#42536c;font-size:13px;font-weight:640;padding:4px 6px;min-width:35px;background:#edf1f7;border-radius:7px}
+.po-pair .po-bye{color:var(--ev-sub);font-weight:540;font-size:14px}
+.po-pair bdi:last-child{min-width:0}
+.po-send{margin-block:17px 0}
+#po-view-3:not([hidden])+.po-bottom{display:none}
+@media(min-width:1181px){
+  #po-split:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}
+  #po-split:has(>:nth-child(5)):not(:has(>:nth-child(7))){grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(min-width:821px) and (max-width:1060px){
+  .po-tabs .ev-choice .ev-button{font-size:13px;padding:6px}
+  #po-split{gap:10px;grid-template-columns:1fr 1fr}
+}
+@media(max-width:820px){
+ .ev-roster>.po-options{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end;gap:6px 12px}
+ .po-options .ev-button{min-height:44px}
+ .po-options .lg-points select{font-size:16px;min-height:44px}
+ .po-tabs .ev-choice .ev-button{padding:6px 10px;min-height:42px}
+ .po-team{min-height:44px}
+}
+@media(max-width:640px){
+  #po-panel .ev-toolbar{display:grid;grid-template-columns:minmax(0,1fr) auto auto;align-items:center;margin-bottom:10px}
+  #po-panel .ev-toolbar>.ev-actions{display:contents}
+  #po-panel .ev-files{display:grid;grid-column:1/-1;grid-template-columns:auto auto minmax(0,1fr) minmax(0,1fr);gap:7px}
+  #po-panel .ev-files button{height:100%;padding-inline:4px}
+  .ev-roster>.po-options{grid-template-columns:minmax(0,1fr);gap:5px}
+  .po-options .lg-points{margin-block:1px;font-size:13px}
+  .po-tabs{margin-block-start:12px}
+  .po-tabs .ev-choice{width:100%}
+  .po-tabs .ev-choice .ev-button{font-size:13px;min-width:0;flex:1;padding:5px 3px}
+  .po-tabs .ev-button span{min-width:0}
+  #po-filter{flex:1;min-height:42px}
+  .po-hint{font-size:13px;margin-block:12px}
+  .po-hint #po-mode{display:none}
+  #po-split,#po-finals{grid-template-columns:minmax(0,1fr);gap:12px}
+  .po-group{padding-bottom:5px}
+  .po-group h3{font-size:16px;padding-block:10px}
+  .po-team{gap:9px;padding-inline:7px}
+  .po-bottom{margin-top:12px;padding-top:12px}
+  #po-panel .lg-setup{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);padding:9px;gap:10px}
+  #po-panel .lg-setup :is(input,select){padding-inline:5px}
+  #po-games .lg-match{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);padding:9px 0;gap:5px}
+  #po-games .lg-time{display:flex;grid-column:1/-1;flex-direction:row;gap:12px;justify-content:center;flex-wrap:wrap}
+  #po-games .lg-round h3{font-size:13px}
+  #po-games .lg-score{gap:4px}
+  #po-games .lg-score input{min-height:44px;width:46px;padding:0 1px}
+  .po-rank :is(td,th){padding:9px 6px}
+  .po-rank tr>:nth-child(2){position:sticky;inset-inline-start:0;min-width:90px;max-width:116px;background:white}
+  .po-rank .po-through td:nth-child(2){background:#edf7f3}
+  .po-decide .ev-actions,.po-decide label,.po-decide select{width:100%;max-width:100%}
+  .po-decide select{font-size:16px}
+  #po-open{width:100%}
+}
+@media(min-width:440px) and (max-width:640px){
+ #po-split{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:475px){
+  #po-panel .ev-toolbar h2{gap:6px}
+  html:not(:is([lang=ko],[lang=zh-cn],[lang=zh-tw],[lang=ja])) #po-panel .ev-toolbar h2>span{position:absolute;overflow:hidden;clip-path:inset(50%);height:1px;width:1px}
+  #po-panel .ev-files{grid-template-columns:repeat(4,minmax(0,1fr))}
+  #po-panel #ev-print span,#po-panel #ev-csv svg{display:none}
+  #po-panel #ev-print{width:100%}
+  html:not(:is([lang=ko],[lang=zh-cn],[lang=zh-tw])) .po-tabs .ev-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #po-panel .po-tabs button{height:100%}
+}
+@media print{
+ @page{size:A4 landscape;margin:10mm}
+ #po-panel>*:not(.ev-print){display:none!important}
+ .ev-print{display:block!important}
+ #po-page{margin-block-end:3mm;font-size:13pt}
+ #po-paper table{margin:0 0 5mm;table-layout:auto}
+ #po-paper :is(th,td){text-align:center;padding:1.6mm;max-width:70mm;line-height:1.33}
+ #po-paper th{background:#f0f2f5}
+ #po-paper tr{break-inside:avoid}
+}

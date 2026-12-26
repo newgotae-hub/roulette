@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="nl" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>Poules loten en een wedstrijdschema maken | Randomly Pick</title><meta name="description" content="Maak poules met een Excel-lijst of je eigen teams. Vul uitslagen in, bekijk de standen en stuur de geplaatste teams door naar de knock-outfase.">
+<link rel="canonical" href="https://randomly-pick.com/nl/group-stage/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/group-stage/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/group-stage/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/group-stage/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/group-stage/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/group-stage/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/group-stage/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/group-stage/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/group-stage/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/group-stage/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/group-stage/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/group-stage/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/group-stage/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/group-stage/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/group-stage/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/group-stage/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/group-stage/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/group-stage/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/group-stage/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/group-stage/">
+<meta property="og:title" content="Poules loten en een wedstrijdschema maken | Randomly Pick"><meta property="og:description" content="Maak poules met een Excel-lijst of je eigen teams. Vul uitslagen in, bekijk de standen en stuur de geplaatste teams door naar de knock-outfase.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/nl/group-stage/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<link rel="stylesheet" href="/assets/css/pick-pools.css?v=dd2651a05f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Poules loten en een wedstrijdschema maken","inLanguage":"nl","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"Maak poules met een Excel-lijst of je eigen teams. Vul uitslagen in, bekijk de standen en stuur de geplaatste teams door naar de knock-outfase.","url":"https://randomly-pick.com/nl/group-stage/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="group-stage">
+<a class="ev-skip" href="#ev-tool">Poules loten en een wedstrijdschema maken</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">Poules loten en een wedstrijdschema maken</h1><p id="hero-subtitle">Maak poules met een Excel-lijst of je eigen teams. Vul uitslagen in, bekijk de standen en stuur de geplaatste teams door naar de knock-outfase.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">Deelnemers</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="Wissen" title="Wissen"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Plakken uit Excel</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>Voorbeeld</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="Eén naam per regel"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>Teamleden</summary><div></div></details>
+<a class="ev-team-link" href="/nl/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>Teams indelen<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options po-options">
+<div class="po-numbers">
+<label class="lg-points">Aantal poules<select id="po-groups"></select></label>
+<label class="lg-points">Door per poule<select id="po-advance"><option value="1">1</option><option value="2">2</option></select></label>
+</div>
+<label class="lg-points">Punten<select id="po-points"><option value="3">Winst 3 · Gelijk 1 · Verlies 0</option><option value="2">Winst 2 · Gelijk 1 · Verlies 0</option></select></label>
+<div class="ev-choice"><button type="button" class="ev-button " id="po-list"><span>Lijstvolgorde</span></button><button type="button" class="ev-button " id="po-seed"><span>Plaatsingslijst</span></button></div>
+<button type="button" class="ev-button ev-main" id="po-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Pouleloting</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>De namen worden alleen in deze browser verwerkt.</small></div>
+</section>
+<section class="ev-panel" id="po-panel" aria-label="Poules loten en een wedstrijdschema maken">
+<div class="ev-toolbar"><h2><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>Wedstrijden</span> <bdi id="po-score" aria-live="polite"></bdi></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="po-undo" aria-label="Ongedaan maken" title="Ongedaan maken"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="po-reset" aria-label="Uitslagen wissen" title="Uitslagen wissen"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="Groepsfase openen" title="Groepsfase openen"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="Groepsfase opslaan" title="Groepsfase opslaan"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>Afdrukken</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div id="po-body">
+<div class="ev-line po-tabs">
+<div class="ev-choice" role="group" aria-label="Groepsfase"><button type="button" class="ev-button " id="po-tab-0"><span>Poules</span></button><button type="button" class="ev-button " id="po-tab-1"><span>Speelschema</span></button><button type="button" class="ev-button " id="po-tab-2"><span>Stand</span></button><button type="button" class="ev-button " id="po-tab-3"><span>Knock-outfase</span></button></div>
+<select id="po-filter" aria-label="Alle poules"></select>
+</div>
+<div id="po-view-0">
+<div class="ev-line po-hint"><span id="po-help" role="status"></span><span id="po-mode"></span></div>
+<div id="po-split"></div>
+</div>
+<div id="po-view-1" hidden>
+<div class="lg-setup">
+<label>Velden<select id="po-courts"></select></label>
+<label>Begintijd<input type="time" id="po-start" step="60" required></label>
+<label>Tijdvak (min)<input type="number" inputmode="numeric" min="1" max="360" id="po-min" required></label>
+<div class="lg-end"><span>Eindtijd</span><output id="po-end" dir="ltr" for="po-courts po-start po-min"></output></div>
+</div>
+<div class="ev-line po-foot"><span id="po-left"></span><button type="button" class="ev-button ev-quiet" id="po-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Volgende wedstrijd</span></button></div>
+<p id="po-error" role="alert" hidden>Vul aan beide kanten een geheel getal van 0 tot 9999 in.</p>
+<section id="po-games" aria-label="Speelschema" tabindex="0"></section>
+</div>
+<div id="po-view-2" hidden>
+<p class="po-hint" id="po-rules"></p>
+<div id="po-tables"></div>
+</div>
+<div id="po-view-3" hidden>
+<div class="ev-line po-hint"><span>A1 is de winnaar van poule A. Sla de uitslagen op voordat je het knock-outschema opent.</span></div>
+<div id="po-finals"></div>
+<div id="po-ties"></div>
+<div class="ev-line po-send"><span id="po-ready" role="status"></span><button type="button" class="ev-button ev-main" id="po-open"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>Open knock-outschema</span></button></div>
+</div>
+<div class="ev-line po-bottom"><bdi id="po-summary"></bdi><button type="button" class="ev-button " id="po-step"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Speelschema</span></button></div>
+</div>
+<div class="ev-print"><h2 id="po-page"></h2><div id="po-paper"></div></div>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">Kies de kolom met namen</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> De eerste rij is een koptekst</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>Annuleren</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Toepassen</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">De scores wissen en een nieuw schema maken?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Annuleren</button><button class="ev-button ev-main" value="yes">Toepassen</button></form>
+</dialog>
+</div>
+<section class="ev-guide" data-adsense-content="group-stage" data-ad-after>
+<div><h2>Poules</h2><p>Heb je een ranglijst, plak het sterkste team dan bovenaan en kies de plaatsingsvolgorde. Bij vier poules gaan de nummers 1 tot en met 4 van A naar D en de volgende vier van D naar A. Zonder ranglijst kun je loten. Vóór de eerste uitslag kun je twee namen wisselen om teams van dezelfde school te scheiden.</p></div>
+<div><h2>Speelschema</h2><p>Twaalf teams in drie poules van vier spelen elk drie keer, in totaal 18 wedstrijden. Reken bij tien minuten spelen en twee minuten wisselen met 12 minuten per wedstrijd. Met drie velden speel je van 9.00 tot 10.12 uur. Bij een ander aantal velden blijven de uitslagen behouden.</p></div>
+<div><h2>Knock-outfase</h2><p>Gaan er per poule twee teams door, dan kunnen ze elkaar pas in de finale weer treffen. Bij zes teams uit drie poules zijn de eerste twee geplaatste teams de eerste ronde vrij. Bekijk het schema vóór de loting. Kijk eerst naar punten, dan naar saldo en daarna naar de score voor. Bij een gelijke stand geldt je afgesproken regel of een beslissingswedstrijd.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/nl/guides/tournament-format/">Hoelang duurt een knock-outtoernooi of competitie?</a><a href="/nl/round-robin/">Competitieschema en ranglijst maken</a><a href="/nl/bracket-maker/">Toernooischema maken</a><a href="/nl/team-generator/">Teams maken</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/nl/about/">Over ons</a><a id="footer-guides" href="/nl/guides/">Uitleg</a><a id="footer-privacy" href="/nl/privacy/">Privacybeleid</a><a id="footer-terms" href="/nl/terms/">Gebruiksvoorwaarden</a><a id="footer-contact" href="/nl/contact/">Contact</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Plakken uit Excel","example":"Voorbeeld","clear":"Wissen","hint":"Eén naam per regel","undo":"Ongedaan maken","print":"Afdrukken","column":"Kies de kolom met namen","skip":"De eerste rij is een koptekst","all":"Alle cellen","apply":"Toepassen","cancel":"Annuleren","privacy":"De namen worden alleen in deze browser verwerkt.","roster":"Deelnemers","teamLink":"Teams indelen","members":"Teamleden","match":"Wedstrijd {n}","matches":"Wedstrijden","reset":"Uitslagen wissen","next":"Volgende wedstrijd","storageError":"Sta de opslag van sitegegevens toe om de teams over te nemen.","scoreError":"Vul aan beide kanten een geheel getal van 0 tot 9999 in.","seed":"Plaatsingslijst","original":"Lijstvolgorde","bye":"Vrijgeloot","exampleTeams":["Tijgers","Draken","Dolfijnen","Arenden","Wolven","Vossen","Beren","Valken"],"court":"Veld {n}","courts":"Velden","start":"Begintijd","end":"Eindtijd","interval":"Tijdvak (min)","round":"Ronde {n}","timetable":"Speelschema","standings":"Stand","rank":"Plaats","played":"Gespeeld","wins":"Winst","draws":"Gelijk","losses":"Verlies","for":"Voor","against":"Tegen","diff":"Saldo","points":"Punten","rest":"Vrij","top":"Beste {n}","confirm":"De scores wissen en een nieuw schema maken?","nav":"Groepsfase","title":"Poules loten en een wedstrijdschema maken","intro":"Maak poules met een Excel-lijst of je eigen teams. Vul uitslagen in, bekijk de standen en stuur de geplaatste teams door naar de knock-outfase.","send":"Maak groepsfase","groups":"Aantal poules","group":"Poule {n}","advance":"Door per poule","draw":"Pouleloting","poolTab":"Poules","knockout":"Knock-outfase","allGroups":"Alle poules","range":"Vul 4 tot 64 spelers of teams in, één per regel.","swapHint":"Kies twee namen om van plaats te wisselen.","locked":"Wis de uitslagen voordat je de poules wijzigt.","waiting":"Nog {n} wedstrijden","tied":"Bepaal de volgorde bij een gelijke stand.","decidePlace":"Kies plaats {n}","launch":"Open knock-outschema","save":"Groepsfase opslaan","load":"Groepsfase openen","badFile":"Kies een bestand van de groepsfase dat je hier hebt opgeslagen.","custom":"Handmatige indeling","playHint":"A1 is de winnaar van poule A. Sla de uitslagen op voordat je het knock-outschema opent.","placement":"Heb je een ranglijst, plak het sterkste team dan bovenaan en kies de plaatsingsvolgorde. Bij vier poules gaan de nummers 1 tot en met 4 van A naar D en de volgende vier van D naar A. Zonder ranglijst kun je loten. Vóór de eerste uitslag kun je twee namen wisselen om teams van dezelfde school te scheiden.","clock":"Twaalf teams in drie poules van vier spelen elk drie keer, in totaal 18 wedstrijden. Reken bij tien minuten spelen en twee minuten wisselen met 12 minuten per wedstrijd. Met drie velden speel je van 9.00 tot 10.12 uur. Bij een ander aantal velden blijven de uitslagen behouden.","finish":"Gaan er per poule twee teams door, dan kunnen ze elkaar pas in de finale weer treffen. Bij zes teams uit drie poules zijn de eerste twee geplaatste teams de eerste ronde vrij. Bekijk het schema vóór de loting. Kijk eerst naar punten, dan naar saldo en daarna naar de score voor. Bij een gelijke stand geldt je afgesproken regel of een beslissingswedstrijd."}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script src="/assets/js/pick-core.js?v=f590a171d9"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/bracket-engine.js?v=dc5c7c71c5"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pools-engine.js?v=c7209243b3"></script>
+<script src="/assets/js/pick-pools.js?v=d3c33c789c"></script>
+</body></html>

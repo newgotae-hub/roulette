@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-26
 
+### Group draws, standings and cross-group playoffs
+
+- Created a group-stage planner for 4 to 64 entrants in 18 languages, with team and spreadsheet input, optional seeded or manual placement, shared courts, group filters, score tracking, explicit ties, printable views, CSV and local resume files. The bracket receives the qualifiers, members and next available kickoff.
+- Checked 1,155 draws and 835,644 fixture placements, including 1,869 tied tables, byes and opposite halves. Tested the 12-team example and 16-person team transfer in the browser, all 72 narrow-screen views, save/restore and six qualifiers with two byes.
+
 ### Class duty planner in all 18 languages
 
 - Added spreadsheet and team import, editable duty columns, date exclusions, school weeks, a continuing rotation, conflict checks for swaps, per-job counts, single-day display, print, local JSON and CSV. Added links from the class guide, team results and tool menu.

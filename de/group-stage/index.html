@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="de" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>Gruppen auslosen und Turnierplan erstellen | Randomly Pick</title><meta name="description" content="Erstelle Gruppen aus einer Excel-Liste oder deinen Teams. Trage Ergebnisse ein, prüfe die Tabellen und erstelle den Spielplan für die K.-o.-Runde.">
+<link rel="canonical" href="https://randomly-pick.com/de/group-stage/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/group-stage/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/group-stage/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/group-stage/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/group-stage/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/group-stage/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/group-stage/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/group-stage/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/group-stage/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/group-stage/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/group-stage/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/group-stage/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/group-stage/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/group-stage/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/group-stage/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/group-stage/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/group-stage/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/group-stage/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/group-stage/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/group-stage/">
+<meta property="og:title" content="Gruppen auslosen und Turnierplan erstellen | Randomly Pick"><meta property="og:description" content="Erstelle Gruppen aus einer Excel-Liste oder deinen Teams. Trage Ergebnisse ein, prüfe die Tabellen und erstelle den Spielplan für die K.-o.-Runde.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/de/group-stage/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<link rel="stylesheet" href="/assets/css/pick-pools.css?v=dd2651a05f">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gruppen auslosen und Turnierplan erstellen","inLanguage":"de","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"Erstelle Gruppen aus einer Excel-Liste oder deinen Teams. Trage Ergebnisse ein, prüfe die Tabellen und erstelle den Spielplan für die K.-o.-Runde.","url":"https://randomly-pick.com/de/group-stage/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="group-stage">
+<a class="ev-skip" href="#ev-tool">Gruppen auslosen und Turnierplan erstellen</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">Gruppen auslosen und Turnierplan erstellen</h1><p id="hero-subtitle">Erstelle Gruppen aus einer Excel-Liste oder deinen Teams. Trage Ergebnisse ein, prüfe die Tabellen und erstelle den Spielplan für die K.-o.-Runde.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">Teilnehmer</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="Leeren" title="Leeren"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Aus Excel einfügen</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>Beispiel</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="Ein Name pro Zeile"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>Teammitglieder</summary><div></div></details>
+<a class="ev-team-link" href="/de/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>Teams bilden<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options po-options">
+<div class="po-numbers">
+<label class="lg-points">Gruppenanzahl<select id="po-groups"></select></label>
+<label class="lg-points">Weiter pro Gruppe<select id="po-advance"><option value="1">1</option><option value="2">2</option></select></label>
+</div>
+<label class="lg-points">Punkte<select id="po-points"><option value="3">Siege 3 · Remis 1 · Niederlagen 0</option><option value="2">Siege 2 · Remis 1 · Niederlagen 0</option></select></label>
+<div class="ev-choice"><button type="button" class="ev-button " id="po-list"><span>Listenfolge</span></button><button type="button" class="ev-button " id="po-seed"><span>Setzliste</span></button></div>
+<button type="button" class="ev-button ev-main" id="po-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Gruppen auslosen</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>Namen werden nur in diesem Browser verarbeitet.</small></div>
+</section>
+<section class="ev-panel" id="po-panel" aria-label="Gruppen auslosen und Turnierplan erstellen">
+<div class="ev-toolbar"><h2><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>Spiele</span> <bdi id="po-score" aria-live="polite"></bdi></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="po-undo" aria-label="Rückgängig" title="Rückgängig"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="po-reset" aria-label="Ergebnisse löschen" title="Ergebnisse löschen"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="Gruppenphase öffnen" title="Gruppenphase öffnen"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="Gruppenphase speichern" title="Gruppenphase speichern"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>Drucken</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div id="po-body">
+<div class="ev-line po-tabs">
+<div class="ev-choice" role="group" aria-label="Gruppenphase"><button type="button" class="ev-button " id="po-tab-0"><span>Gruppen</span></button><button type="button" class="ev-button " id="po-tab-1"><span>Spielplan</span></button><button type="button" class="ev-button " id="po-tab-2"><span>Tabelle</span></button><button type="button" class="ev-button " id="po-tab-3"><span>K.-o.-Runde</span></button></div>
+<select id="po-filter" aria-label="Alle Gruppen"></select>
+</div>
+<div id="po-view-0">
+<div class="ev-line po-hint"><span id="po-help" role="status"></span><span id="po-mode"></span></div>
+<div id="po-split"></div>
+</div>
+<div id="po-view-1" hidden>
+<div class="lg-setup">
+<label>Spielfelder<select id="po-courts"></select></label>
+<label>Beginn<input type="time" id="po-start" step="60" required></label>
+<label>Zeitfenster (Min.)<input type="number" inputmode="numeric" min="1" max="360" id="po-min" required></label>
+<div class="lg-end"><span>Ende</span><output id="po-end" dir="ltr" for="po-courts po-start po-min"></output></div>
+</div>
+<div class="ev-line po-foot"><span id="po-left"></span><button type="button" class="ev-button ev-quiet" id="po-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Nächstes Spiel</span></button></div>
+<p id="po-error" role="alert" hidden>Gib auf beiden Seiten eine ganze Zahl von 0 bis 9999 ein.</p>
+<section id="po-games" aria-label="Spielplan" tabindex="0"></section>
+</div>
+<div id="po-view-2" hidden>
+<p class="po-hint" id="po-rules"></p>
+<div id="po-tables"></div>
+</div>
+<div id="po-view-3" hidden>
+<div class="ev-line po-hint"><span>A1 steht für den Sieger der Gruppe A. Speichere die Ergebnisse, bevor du den K.-o.-Plan öffnest.</span></div>
+<div id="po-finals"></div>
+<div id="po-ties"></div>
+<div class="ev-line po-send"><span id="po-ready" role="status"></span><button type="button" class="ev-button ev-main" id="po-open"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>K.-o.-Plan öffnen</span></button></div>
+</div>
+<div class="ev-line po-bottom"><bdi id="po-summary"></bdi><button type="button" class="ev-button " id="po-step"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Spielplan</span></button></div>
+</div>
+<div class="ev-print"><h2 id="po-page"></h2><div id="po-paper"></div></div>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">Namensspalte auswählen</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> Erste Zeile ist eine Überschrift</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>Abbrechen</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Übernehmen</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">Alle Ergebnisse löschen und den Spielplan neu erstellen?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Abbrechen</button><button class="ev-button ev-main" value="yes">Übernehmen</button></form>
+</dialog>
+</div>
+<section class="ev-guide" data-adsense-content="group-stage" data-ad-after>
+<div><h2>Gruppen</h2><p>Gibt es eine Rangliste, füge die stärkste Mannschaft zuerst ein und wähle die Setzliste. Bei vier Gruppen kommen die Plätze 1 bis 4 in A bis D, danach 5 bis 8 in D bis A. Ohne Rangliste kannst du losen. Vor dem ersten Ergebnis kannst du zwei Namen tauschen, etwa um Teams derselben Schule zu trennen.</p></div>
+<div><h2>Spielplan</h2><p>Zwölf Teams in drei Vierergruppen spielen je dreimal, insgesamt 18 Spiele. Bei zehn Minuten Spielzeit und zwei Minuten Wechsel wählst du einen Abstand von 12 Minuten. Auf drei Feldern geht es von 9:00 bis 10:12 Uhr. Auch bei geänderter Feldzahl bleiben die Ergebnisse erhalten.</p></div>
+<div><h2>K.-o.-Runde</h2><p>Bei zwei Qualifizierten pro Gruppe ist ein erneutes Duell erst im Finale möglich. Bei sechs Teams aus drei Gruppen haben die ersten beiden Setzplätze ein Freilos. Prüfe den Plan vor der Auslosung. Es zählen Punkte, Differenz und erzielte Treffer. Bei weiterem Gleichstand gilt die vereinbarte Regel oder ein Entscheidungsspiel.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/de/guides/tournament-format/">Wie lange dauert ein Turnier im K.-o.- oder Ligamodus?</a><a href="/de/round-robin/">Ligaspielplan und Tabelle erstellen</a><a href="/de/bracket-maker/">Turnierbaum erstellen</a><a href="/de/team-generator/">Zufällige Teams bilden</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/de/about/">Über uns</a><a id="footer-guides" href="/de/guides/">Anleitungen</a><a id="footer-privacy" href="/de/privacy/">Datenschutzerklärung</a><a id="footer-terms" href="/de/terms/">Nutzungsbedingungen</a><a id="footer-contact" href="/de/contact/">Kontakt</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Aus Excel einfügen","example":"Beispiel","clear":"Leeren","hint":"Ein Name pro Zeile","undo":"Rückgängig","print":"Drucken","column":"Namensspalte auswählen","skip":"Erste Zeile ist eine Überschrift","all":"Alle Zellen","apply":"Übernehmen","cancel":"Abbrechen","privacy":"Namen werden nur in diesem Browser verarbeitet.","roster":"Teilnehmer","teamLink":"Teams bilden","members":"Teammitglieder","match":"Spiel {n}","matches":"Spiele","reset":"Ergebnisse löschen","next":"Nächstes Spiel","storageError":"Erlaube das Speichern von Websitedaten, um die Teams zu übernehmen.","scoreError":"Gib auf beiden Seiten eine ganze Zahl von 0 bis 9999 ein.","seed":"Setzliste","original":"Listenfolge","bye":"Freilos","exampleTeams":["Tiger","Drachen","Delfine","Adler","Wölfe","Füchse","Bären","Falken"],"court":"Platz {n}","courts":"Spielfelder","start":"Beginn","end":"Ende","interval":"Zeitfenster (Min.)","round":"Spieltag {n}","timetable":"Spielplan","standings":"Tabelle","rank":"Platz","played":"Spiele","wins":"Siege","draws":"Remis","losses":"Niederlagen","for":"Erzielt","against":"Gegentore","diff":"Differenz","points":"Punkte","rest":"Spielfrei","top":"Top {n}","confirm":"Alle Ergebnisse löschen und den Spielplan neu erstellen?","nav":"Gruppenphase","title":"Gruppen auslosen und Turnierplan erstellen","intro":"Erstelle Gruppen aus einer Excel-Liste oder deinen Teams. Trage Ergebnisse ein, prüfe die Tabellen und erstelle den Spielplan für die K.-o.-Runde.","send":"Gruppenphase erstellen","groups":"Gruppenanzahl","group":"Gruppe {n}","advance":"Weiter pro Gruppe","draw":"Gruppen auslosen","poolTab":"Gruppen","knockout":"K.-o.-Runde","allGroups":"Alle Gruppen","range":"Gib 4 bis 64 Personen oder Teams ein, jeweils eine pro Zeile.","swapHint":"Wähle zwei Namen, um ihre Plätze zu tauschen.","locked":"Lösche zuerst die Ergebnisse, um die Gruppen zu ändern.","waiting":"Offene Spiele · {n}","tied":"Lege bei Gleichstand die Reihenfolge fest.","decidePlace":"Platz {n} wählen","launch":"K.-o.-Plan öffnen","save":"Gruppenphase speichern","load":"Gruppenphase öffnen","badFile":"Wähle eine hier gespeicherte Datei der Gruppenphase.","custom":"Manuelle Einteilung","playHint":"A1 steht für den Sieger der Gruppe A. Speichere die Ergebnisse, bevor du den K.-o.-Plan öffnest.","placement":"Gibt es eine Rangliste, füge die stärkste Mannschaft zuerst ein und wähle die Setzliste. Bei vier Gruppen kommen die Plätze 1 bis 4 in A bis D, danach 5 bis 8 in D bis A. Ohne Rangliste kannst du losen. Vor dem ersten Ergebnis kannst du zwei Namen tauschen, etwa um Teams derselben Schule zu trennen.","clock":"Zwölf Teams in drei Vierergruppen spielen je dreimal, insgesamt 18 Spiele. Bei zehn Minuten Spielzeit und zwei Minuten Wechsel wählst du einen Abstand von 12 Minuten. Auf drei Feldern geht es von 9:00 bis 10:12 Uhr. Auch bei geänderter Feldzahl bleiben die Ergebnisse erhalten.","finish":"Bei zwei Qualifizierten pro Gruppe ist ein erneutes Duell erst im Finale möglich. Bei sechs Teams aus drei Gruppen haben die ersten beiden Setzplätze ein Freilos. Prüfe den Plan vor der Auslosung. Es zählen Punkte, Differenz und erzielte Treffer. Bei weiterem Gleichstand gilt die vereinbarte Regel oder ein Entscheidungsspiel."}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script src="/assets/js/pick-core.js?v=f590a171d9"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/bracket-engine.js?v=dc5c7c71c5"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pools-engine.js?v=c7209243b3"></script>
+<script src="/assets/js/pick-pools.js?v=d3c33c789c"></script>
+</body></html>

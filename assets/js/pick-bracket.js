@@ -411,6 +411,7 @@
   if(incoming&&Array.isArray(incoming.names)&&valid(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length)){
     const next=create(incoming.names,false,incoming.teams);
     if(incoming.seeded===true)next.mode='seed';
+    if(B.validPlan(incoming.plan))next.plan={...incoming.plan};
     assign(next);
   }else assign(resume||create(t.exampleTeams.slice(),true));
 })();
