@@ -302,7 +302,7 @@
                 </h2>
                 <div class="flex items-center gap-1.5">
                   <button id="btn-clear-participants" class="px-2 py-0.5 text-[11px] font-medium text-slate-500 bg-white border border-slate-200 rounded-md hover:bg-slate-50 transition-colors">Hapus Semua</button>
-                  <span id="count-participants" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">총 0명</span>
+                  <span id="count-participants" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Total 0</span>
                 </div>
               </div>
               <p id="participants-limit-hint" class="hidden">Anda dapat memasukkan hingga 15 peserta.</p>
@@ -350,7 +350,7 @@
               </div>              <div class="grid grid-cols-2 gap-2">
                 <button id="btn-generate" class="w-full bg-slate-900 text-white rounded-lg py-2.5 text-xs font-medium hover:bg-slate-800 active:scale-[0.99] active:translate-y-px transition-all shadow-sm">Buat Ladder</button>
                 <button id="btn-playall-footer" class="w-full bg-white border border-slate-200 text-slate-700 rounded-lg py-2.5 text-xs font-medium hover:bg-slate-50 active:scale-[0.99] active:translate-y-px transition-all shadow-sm">
-                  <span id="label-playall-footer">전체 자동재생</span>
+                  <span id="label-playall-footer">Putar Semua Otomatis</span>
                 </button>
               </div>
             </div>
@@ -359,10 +359,10 @@
 
         <div id="ladder-panel" class="lg:col-span-9 relative flex flex-col gap-0">
           <div id="ladder-top-controls" class="hidden absolute right-2 -top-9 z-30 items-center gap-2">
-            <div id="progress-text" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">대기 중</div>
+            <div id="progress-text" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2.5 py-1 rounded-full">0 / 0</div>
             <button id="btn-playall" class="bg-white/90 backdrop-blur border border-slate-200 shadow-sm rounded-full px-4 py-2 text-xs font-medium text-slate-700 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
               <iconify-icon icon="solar:play-linear" stroke-width="1.5"></iconify-icon>
-              <span id="label-playall">전체 자동재생</span>
+              <span id="label-playall">Putar Semua Otomatis</span>
             </button>
           </div>
           <div id="ladder-shell" class="h-[300px] lg:h-[360px] bg-white rounded-t-2xl rounded-b-none border border-slate-200 border-b-0 shadow-sm flex-grow flex flex-col relative overflow-hidden">

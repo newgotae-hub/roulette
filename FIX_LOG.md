@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-27
 
+### Fix first-paint translations on lottery and ladder pages
+
+- Render mobile and accessible lottery reset text, both automatic ladder buttons, the participant count and progress in the selected language before scripts run. Reused the existing runtime dictionaries. Rewrote a mixed-script sentence in the Korean classroom guide.
+- Added a script-level language sanity check across 846 routes and 18,719 attributes. It detects mismatched scripts, not all translation errors. Verified the 36 mobile views and existing ticket, draft and analytics checks.
+
 ### Compare raffle odds for multiple tickets
 
 - Added a ticket calculator and example to all 18 versions of the fair draw guide. Show at least one, zero, one and multiple wins, the mean and minimum draws for a chosen probability under two ticket rules. Whole-winner exclusion is explicitly outside the model.

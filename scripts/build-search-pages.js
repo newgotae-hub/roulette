@@ -113,6 +113,7 @@ function build(lang,{titles,copy}) {
     const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
     let page=version(links(read(dir),lang));
     if(i<6)page=require('./analytics-shell').guard(page);
+    if(i===1||i===2)page=require('./initial-tool-labels').apply(page,lang,suffix);
     if(suffix==='team-generator/')page=teamLinks(page,lang);
     if(i===2||i===3)page=require('./draft-panel').add(page,lang,i===3);
     if(i<=2)page=require('./column-dialog').columnPrompt(page,lang);
