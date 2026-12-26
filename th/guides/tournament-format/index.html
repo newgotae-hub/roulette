@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<title>แข่งแบบแพ้คัดออกหรือพบกันหมดใช้เวลากี่นาที | Randomly Pick</title>
+<meta name="description" content="ถ้ามี 8 ทีม 2 สนาม และแข่งช่วงละ 15 นาที แบบแพ้คัดออกจะใช้เวลา 60 นาที ส่วนแบบพบกันหมดหนึ่งรอบใช้ 210 นาที ลองคำนวณก่อนจองสนาม">
+<link rel="canonical" href="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/tournament-format/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/tournament-format/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/guides/tournament-format/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/guides/tournament-format/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/guides/tournament-format/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/guides/tournament-format/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/guides/tournament-format/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/guides/tournament-format/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/guides/tournament-format/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/guides/tournament-format/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/guides/tournament-format/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/guides/tournament-format/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/guides/tournament-format/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/tournament-format/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:title" content="แข่งแบบแพ้คัดออกหรือพบกันหมดใช้เวลากี่นาที | Randomly Pick"><meta property="og:type" content="article">
+<meta property="og:description" content="ถ้ามี 8 ทีม 2 สนาม และแข่งช่วงละ 15 นาที แบบแพ้คัดออกจะใช้เวลา 60 นาที ส่วนแบบพบกันหมดหนึ่งรอบใช้ 210 นาที ลองคำนวณก่อนจองสนาม"><meta property="og:url" content="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/pick-format.css?v=1338c7c264">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"แข่งแบบแพ้คัดออกหรือพบกันหมดใช้เวลากี่นาที","description":"ถ้ามี 8 ทีม 2 สนาม และแข่งช่วงละ 15 นาที แบบแพ้คัดออกจะใช้เวลา 60 นาที ส่วนแบบพบกันหมดหนึ่งรอบใช้ 210 นาที ลองคำนวณก่อนจองสนาม","mainEntityOfPage":"https://randomly-pick.com/th/guides/tournament-format/","inLanguage":"th","author":{"@type":"Organization","name":"Randomly Pick","url":"https://randomly-pick.com/"}}</script>
+</head>
+<body data-rp-page="guides" id="format-guide">
+<main>
+<header class="fmt-intro"><a href="/th/guides/">คู่มือจัดกิจกรรม</a>
+<h1>แข่งแบบแพ้คัดออกหรือพบกันหมดใช้เวลากี่นาที</h1><p>ถ้ามี 8 ทีม 2 สนาม และแข่งช่วงละ 15 นาที แบบแพ้คัดออกจะใช้เวลา 60 นาที ส่วนแบบพบกันหมดหนึ่งรอบใช้ 210 นาที ลองคำนวณก่อนจองสนาม</p></header>
+<section data-lab="tournament-format" class="fmt-paper" aria-label="แข่งแบบแพ้คัดออกหรือพบกันหมดใช้เวลากี่นาที">
+<div class="fmt-form">
+<div class="fmt-inputs">
+<label>จำนวนทีม<input type="number" inputmode="numeric" min="2" max="32" value="8" id="fmt-teams" required></label>
+<label>จำนวนสนาม<input type="number" inputmode="numeric" min="1" max="16" value="2" id="fmt-courts" required></label>
+<label>เวลาเริ่ม<input type="time" id="fmt-start" value="09:00" required></label>
+<label>เวลาต่อรอบ (นาที)<input type="number" inputmode="numeric" min="1" max="360" value="15" id="fmt-minutes" required></label>
+<label>เวลาที่มี (นาที)<input type="number" inputmode="numeric" min="1" max="10080" value="90" id="fmt-budget" required></label>
+</div>
+<label class="fmt-switch"><input type="checkbox" id="fmt-bronze">ชิงอันดับ 3</label>
+<label class="fmt-switch"><input type="checkbox" id="fmt-double">เหย้าและเยือน</label>
+<p>รวมเวลาเปลี่ยนทีมไว้ในแต่ละช่วงด้วย เมื่อเปิดตารางแล้ว ให้วางชื่อทีมจริงแทนชื่อทีมตัวอย่างที่มีหมายเลข</p>
+</div>
+<div class="fmt-board">
+<p id="fmt-storage" hidden role="alert">อนุญาตให้เบราว์เซอร์เก็บข้อมูลเว็บไซต์เพื่อโอนทีม</p>
+<p role="alert" id="fmt-error" hidden>ระบุทีม 2–32 ทีม สนาม 1–16 สนาม เวลาแข่งช่วงละ 1–360 นาที เวลาที่มี 1–10,080 นาที และเวลาเริ่ม</p>
+<div id="fmt-results">
+<p class="fmt-key">เวลาที่มี (นาที) <strong id="fmt-limit">90</strong></p>
+<section class="fmt-result" data-format="bracket" aria-labelledby="fmt-bracket-title">
+<div class="fmt-heading"><h2 id="fmt-bracket-title">แพ้คัดออก</h2><bdi data-field="left" data-over="false">เหลือ 30 นาที</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>การแข่งขัน</dt><dd data-field="games">7</dd></div>
+<div><dt>จำนวนรอบ</dt><dd data-field="rounds">3</dd></div>
+<div><dt>ช่วงแข่งขัน</dt><dd data-field="slots">4</dd></div>
+<div><dt>เวลารวม</dt><dd data-field="duration">60 นาที</dd></div>
+<div><dt>เวลาสิ้นสุด</dt><dd data-field="end">10:00</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>จำนวนสนามขั้นต่ำ</dt><dd data-field="courts">2</dd></div>
+<div><dt>เวลาสูงสุดต่อช่วง</dt><dd data-field="max">22 นาที</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/th/bracket-maker/">สร้างสายแข่ง<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+<section class="fmt-result" data-format="league" aria-labelledby="fmt-league-title">
+<div class="fmt-heading"><h2 id="fmt-league-title">พบกันหมด</h2><bdi data-field="left" data-over="true">ขาด 120 นาที</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>การแข่งขัน</dt><dd data-field="games">28</dd></div>
+<div><dt>จำนวนรอบ</dt><dd data-field="rounds">7</dd></div>
+<div><dt>ช่วงแข่งขัน</dt><dd data-field="slots">14</dd></div>
+<div><dt>เวลารวม</dt><dd data-field="duration">210 นาที</dd></div>
+<div><dt>เวลาสิ้นสุด</dt><dd data-field="end">12:30</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>จำนวนสนามขั้นต่ำ</dt><dd data-field="courts">เพิ่มสนามก็ยังไม่ทัน</dd></div>
+<div><dt>เวลาสูงสุดต่อช่วง</dt><dd data-field="max">6 นาที</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/th/round-robin/">สร้างลีก<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+</div>
+<div id="fmt-status" role="status" aria-atomic="true"></div>
+</div></section>
+<div class="fmt-story">
+<section><h2>8 ทีมแข่งแบบพบกันหมดภายใน 90 นาทีได้ไหม</h2><p>แต่ละทีมมีคู่แข่ง 7 ทีม จึงต้องแข่งอย่างน้อย 7 รอบ หากมี 2 สนาม แต่ละรอบมี 4 คู่ ต้องแบ่งเป็น 2 ช่วง รวมทั้งหมด 14 ช่วง ช่วงละ 6 นาที ใช้เวลา 84 นาที ถ้ามี 4 สนามก็เริ่มได้พร้อมกันทั้ง 4 คู่ ช่วงละ 12 นาทีก็จบใน 84 นาทีเท่ากัน</p></section>
+<section><h2>แพ้คัดออก</h2><p>แต่ละคู่มีทีมตกรอบหนึ่งทีม การหาผู้ชนะจาก 6 ทีมจึงใช้ 5 นัด ในผัง 8 ตำแหน่ง จะมี 2 ทีมผ่านรอบแรกอัตโนมัติ อีก 4 ทีมแข่งกัน 2 นัด ตามด้วยรอบรองชนะเลิศ 2 นัดและรอบชิง 1 นัด ถ้าเพิ่มนัดชิงที่สามจะเป็น 6 นัด ในตารางนี้ถ้ามีอย่างน้อย 2 สนาม นัดชิงที่สามจะแข่งพร้อมกับรอบชิง</p></section>
+<section><h2>พบกันหมด</h2><p>ถ้ามี 5 ทีม แต่ละทีมจะแข่ง 4 นัด เมื่อนับทั้งสองทีมในแต่ละนัดจึงต้องหารสอง ได้ 5 × 4 ÷ 2 = 10 นัด จัด 5 รอบ รอบละ 2 คู่ และผลัดกันพักคนละหนึ่งรอบ หากแข่งแบบเหย้าและเยือนจะมีทั้งหมด 20 นัด</p></section>
+<section><h2>ก่อนแจกตารางแข่ง</h2><p>รอบใหม่เริ่มเมื่อแข่งรอบก่อนหน้าครบทุกคู่แล้ว ให้หักเวลาพิธีเปิดและมอบรางวัลออกก่อน ถ้าใช้เวลาเปลี่ยนทีม 3 นาทีในช่วง 15 นาที จะเหลือเวลาเล่นจริง 12 นาที หากต้องการให้ทุกทีมเล่นอย่างน้อย 2 นัด ให้จัดแบบพบกันหมดตั้งแต่ 3 ทีมขึ้นไป เพราะแบบแพ้คัดออกอาจจบตั้งแต่นัดแรก</p></section>
+</div>
+<nav class="fmt-related" aria-label="คู่มือจัดกิจกรรม">
+<a href="/th/team-generator/">แบ่งทีม</a>
+<a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a>
+<a href="/th/round-robin/">สร้างโปรแกรมแข่งแบบพบกันหมดและตารางคะแนน</a>
+</nav>
+<footer><a href="/th/">Randomly Pick</a><a href="/th/guides/">คู่มือจัดกิจกรรม</a><a href="/th/about/">เกี่ยวกับ</a><a href="/th/privacy/">นโยบายความเป็นส่วนตัว</a><a href="/th/terms/">ข้อกำหนดการใช้งาน</a><a href="/th/contact/">ติดต่อ</a></footer>
+</main>
+<script type="application/json" id="fmt-copy">{"minutes":"{n} นาที","extra":"เหลือ {n} นาที","short":"ขาด {n} นาที","cannot":"เพิ่มสนามก็ยังไม่ทัน","fit":"ปรับเป็น {n} นาที","team":"ทีม {n}"}</script>
+<script src="/assets/js/pick-core.js?v=a716fc9852"></script>
+<script src="/assets/js/format-engine.js?v=e1b05c8bc1"></script>
+<script src="/assets/js/pick-format.js?v=0c4a54076b"></script>
+</body></html>

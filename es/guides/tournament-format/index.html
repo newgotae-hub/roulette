@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<title>¿Cuánto dura un torneo por eliminación o una liga? | Randomly Pick</title>
+<meta name="description" content="Con ocho equipos, dos canchas y turnos de 15 minutos, la eliminación directa dura 60 minutos y la liga a una vuelta, 210. Prueba tus cifras antes de reservar.">
+<link rel="canonical" href="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/tournament-format/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/tournament-format/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/guides/tournament-format/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/guides/tournament-format/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/guides/tournament-format/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/guides/tournament-format/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/guides/tournament-format/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/guides/tournament-format/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/guides/tournament-format/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/guides/tournament-format/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/guides/tournament-format/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/guides/tournament-format/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/guides/tournament-format/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/tournament-format/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:title" content="¿Cuánto dura un torneo por eliminación o una liga? | Randomly Pick"><meta property="og:type" content="article">
+<meta property="og:description" content="Con ocho equipos, dos canchas y turnos de 15 minutos, la eliminación directa dura 60 minutos y la liga a una vuelta, 210. Prueba tus cifras antes de reservar."><meta property="og:url" content="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/pick-format.css?v=1338c7c264">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"¿Cuánto dura un torneo por eliminación o una liga?","description":"Con ocho equipos, dos canchas y turnos de 15 minutos, la eliminación directa dura 60 minutos y la liga a una vuelta, 210. Prueba tus cifras antes de reservar.","mainEntityOfPage":"https://randomly-pick.com/es/guides/tournament-format/","inLanguage":"es","author":{"@type":"Organization","name":"Randomly Pick","url":"https://randomly-pick.com/"}}</script>
+</head>
+<body data-rp-page="guides" id="format-guide">
+<main>
+<header class="fmt-intro"><a href="/es/guides/">Guías de organización</a>
+<h1>¿Cuánto dura un torneo por eliminación o una liga?</h1><p>Con ocho equipos, dos canchas y turnos de 15 minutos, la eliminación directa dura 60 minutos y la liga a una vuelta, 210. Prueba tus cifras antes de reservar.</p></header>
+<section data-lab="tournament-format" class="fmt-paper" aria-label="¿Cuánto dura un torneo por eliminación o una liga?">
+<div class="fmt-form">
+<div class="fmt-inputs">
+<label>Equipos<input type="number" inputmode="numeric" min="2" max="32" value="8" id="fmt-teams" required></label>
+<label>Canchas<input type="number" inputmode="numeric" min="1" max="16" value="2" id="fmt-courts" required></label>
+<label>Hora de inicio<input type="time" id="fmt-start" value="09:00" required></label>
+<label>Turno (min)<input type="number" inputmode="numeric" min="1" max="360" value="15" id="fmt-minutes" required></label>
+<label>Tiempo disponible (min)<input type="number" inputmode="numeric" min="1" max="10080" value="90" id="fmt-budget" required></label>
+</div>
+<label class="fmt-switch"><input type="checkbox" id="fmt-bronze">Tercer puesto</label>
+<label class="fmt-switch"><input type="checkbox" id="fmt-double">Ida y vuelta</label>
+<p>Incluye los cambios en cada turno. Al abrir el calendario, pega los nombres de tus equipos sobre los ejemplos numerados.</p>
+</div>
+<div class="fmt-board">
+<p id="fmt-storage" hidden role="alert">Permite almacenar datos del sitio en el navegador para transferir equipos.</p>
+<p role="alert" id="fmt-error" hidden>Indica de 2 a 32 equipos, de 1 a 16 canchas, de 1 a 360 minutos por turno, de 1 a 10.080 minutos disponibles y la hora de inicio.</p>
+<div id="fmt-results">
+<p class="fmt-key">Tiempo disponible (min) <strong id="fmt-limit">90</strong></p>
+<section class="fmt-result" data-format="bracket" aria-labelledby="fmt-bracket-title">
+<div class="fmt-heading"><h2 id="fmt-bracket-title">Eliminación directa</h2><bdi data-field="left" data-over="false">Sobran 30 min</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>Partidos</dt><dd data-field="games">7</dd></div>
+<div><dt>Rondas</dt><dd data-field="rounds">3</dd></div>
+<div><dt>Turnos</dt><dd data-field="slots">4</dd></div>
+<div><dt>Duración total</dt><dd data-field="duration">60 min</dd></div>
+<div><dt>Fin previsto</dt><dd data-field="end">10:00</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>Mínimo de canchas</dt><dd data-field="courts">2</dd></div>
+<div><dt>Duración máxima por turno</dt><dd data-field="max">22 min</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/es/bracket-maker/">Crear cuadro<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+<section class="fmt-result" data-format="league" aria-labelledby="fmt-league-title">
+<div class="fmt-heading"><h2 id="fmt-league-title">Todos contra todos</h2><bdi data-field="left" data-over="true">Faltan 120 min</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>Partidos</dt><dd data-field="games">28</dd></div>
+<div><dt>Rondas</dt><dd data-field="rounds">7</dd></div>
+<div><dt>Turnos</dt><dd data-field="slots">14</dd></div>
+<div><dt>Duración total</dt><dd data-field="duration">210 min</dd></div>
+<div><dt>Fin previsto</dt><dd data-field="end">12:30</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>Mínimo de canchas</dt><dd data-field="courts">Ni con más canchas alcanza</dd></div>
+<div><dt>Duración máxima por turno</dt><dd data-field="max">6 min</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/es/round-robin/">Crear liga<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+</div>
+<div id="fmt-status" role="status" aria-atomic="true"></div>
+</div></section>
+<div class="fmt-story">
+<section><h2>¿Pueden jugar todos contra todos en 90 minutos?</h2><p>Ocho equipos tienen siete rivales cada uno y necesitan al menos siete rondas. Con dos canchas, cada ronda de cuatro partidos se divide en dos tandas. Son 14 turnos de seis minutos, 84 en total. Con cuatro canchas, los partidos de cada ronda empiezan juntos y caben turnos de 12 minutos en los mismos 84 minutos.</p></section>
+<section><h2>Eliminación directa</h2><p>Cada partido elimina a un equipo. Con seis equipos hacen falta cinco partidos para decidir el campeón. En un cuadro de ocho, dos pasan directamente y los otros cuatro juegan dos partidos. Siguen dos semifinales y la final. Con el tercer puesto son seis partidos. Aquí se disputa a la vez que la final si hay al menos dos canchas.</p></section>
+<section><h2>Todos contra todos</h2><p>Con cinco equipos, cada uno juega cuatro partidos. Como ambos equipos cuentan el mismo partido, hay 5 × 4 ÷ 2 = 10 partidos. Se reparten en cinco rondas de dos, con un equipo distinto de descanso en cada ronda. A ida y vuelta son 20.</p></section>
+<section><h2>Antes de repartir el calendario</h2><p>Cada ronda espera a que termine la anterior. Descuenta la presentación y la entrega de premios. Si los cambios duran tres minutos, quedan 12 de juego en un turno de 15. Para garantizar al menos dos partidos por equipo, organiza una liga con tres o más equipos. En la eliminación directa se puede quedar fuera a la primera.</p></section>
+</div>
+<nav class="fmt-related" aria-label="Guías de organización">
+<a href="/es/team-generator/">Formar equipos</a>
+<a href="/es/bracket-maker/">Generador de cuadros de torneo</a>
+<a href="/es/round-robin/">Generador de ligas todos contra todos</a>
+</nav>
+<footer><a href="/es/">Randomly Pick</a><a href="/es/guides/">Guías de organización</a><a href="/es/about/">Acerca de</a><a href="/es/privacy/">Política de privacidad</a><a href="/es/terms/">Términos del servicio</a><a href="/es/contact/">Contacto</a></footer>
+</main>
+<script type="application/json" id="fmt-copy">{"minutes":"{n} min","extra":"Sobran {n} min","short":"Faltan {n} min","cannot":"Ni con más canchas alcanza","fit":"Usar {n} min","team":"Equipo {n}"}</script>
+<script src="/assets/js/pick-core.js?v=a716fc9852"></script>
+<script src="/assets/js/format-engine.js?v=e1b05c8bc1"></script>
+<script src="/assets/js/pick-format.js?v=0c4a54076b"></script>
+</body></html>

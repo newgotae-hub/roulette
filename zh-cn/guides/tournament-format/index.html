@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-cn">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<title>淘汰赛和循环赛各需要多长时间？ | Randomly Pick</title>
+<meta name="description" content="8 支队伍用两块场地，每场 15 分钟。单败淘汰赛需要 60 分钟，单循环赛要 210 分钟。调整队伍数和比赛时长，看看场地预订多久合适。">
+<link rel="canonical" href="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/tournament-format/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/tournament-format/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/guides/tournament-format/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/guides/tournament-format/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/guides/tournament-format/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/guides/tournament-format/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/guides/tournament-format/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/guides/tournament-format/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/guides/tournament-format/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/guides/tournament-format/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/guides/tournament-format/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/guides/tournament-format/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/guides/tournament-format/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/tournament-format/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:title" content="淘汰赛和循环赛各需要多长时间？ | Randomly Pick"><meta property="og:type" content="article">
+<meta property="og:description" content="8 支队伍用两块场地，每场 15 分钟。单败淘汰赛需要 60 分钟，单循环赛要 210 分钟。调整队伍数和比赛时长，看看场地预订多久合适。"><meta property="og:url" content="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/pick-format.css?v=1338c7c264">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"淘汰赛和循环赛各需要多长时间？","description":"8 支队伍用两块场地，每场 15 分钟。单败淘汰赛需要 60 分钟，单循环赛要 210 分钟。调整队伍数和比赛时长，看看场地预订多久合适。","mainEntityOfPage":"https://randomly-pick.com/zh-cn/guides/tournament-format/","inLanguage":"zh-cn","author":{"@type":"Organization","name":"Randomly Pick","url":"https://randomly-pick.com/"}}</script>
+</head>
+<body data-rp-page="guides" id="format-guide">
+<main>
+<header class="fmt-intro"><a href="/zh-cn/guides/">活动指南</a>
+<h1>淘汰赛和循环赛各需要多长时间？</h1><p>8 支队伍用两块场地，每场 15 分钟。单败淘汰赛需要 60 分钟，单循环赛要 210 分钟。调整队伍数和比赛时长，看看场地预订多久合适。</p></header>
+<section data-lab="tournament-format" class="fmt-paper" aria-label="淘汰赛和循环赛各需要多长时间？">
+<div class="fmt-form">
+<div class="fmt-inputs">
+<label>队伍数<input type="number" inputmode="numeric" min="2" max="32" value="8" id="fmt-teams" required></label>
+<label>场地数<input type="number" inputmode="numeric" min="1" max="16" value="2" id="fmt-courts" required></label>
+<label>开始时间<input type="time" id="fmt-start" value="09:00" required></label>
+<label>每场时段（分钟）<input type="number" inputmode="numeric" min="1" max="360" value="15" id="fmt-minutes" required></label>
+<label>可用时间（分钟）<input type="number" inputmode="numeric" min="1" max="10080" value="90" id="fmt-budget" required></label>
+</div>
+<label class="fmt-switch"><input type="checkbox" id="fmt-bronze">季军赛</label>
+<label class="fmt-switch"><input type="checkbox" id="fmt-double">主客场双循环</label>
+<p>每场时段包含换场时间。打开赛程后，将真实队名粘贴到名单中替换编号示例。</p>
+</div>
+<div class="fmt-board">
+<p id="fmt-storage" hidden role="alert">请允许浏览器存储网站数据，以便导入队伍。</p>
+<p role="alert" id="fmt-error" hidden>请输入 2 至 32 支队伍、1 至 16 块场地、每场 1 至 360 分钟、可用时间 1 至 10,080 分钟及开始时间。</p>
+<div id="fmt-results">
+<p class="fmt-key">可用时间（分钟） <strong id="fmt-limit">90</strong></p>
+<section class="fmt-result" data-format="bracket" aria-labelledby="fmt-bracket-title">
+<div class="fmt-heading"><h2 id="fmt-bracket-title">单败淘汰赛</h2><bdi data-field="left" data-over="false">剩余 30 分钟</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>比赛</dt><dd data-field="games">7</dd></div>
+<div><dt>轮数</dt><dd data-field="rounds">3</dd></div>
+<div><dt>比赛时段数</dt><dd data-field="slots">4</dd></div>
+<div><dt>总时长</dt><dd data-field="duration">60 分钟</dd></div>
+<div><dt>预计结束</dt><dd data-field="end">10:00</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>最少场地数</dt><dd data-field="courts">2</dd></div>
+<div><dt>每场最长时间</dt><dd data-field="max">22 分钟</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/zh-cn/bracket-maker/">生成对阵表<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+<section class="fmt-result" data-format="league" aria-labelledby="fmt-league-title">
+<div class="fmt-heading"><h2 id="fmt-league-title">循环赛</h2><bdi data-field="left" data-over="true">超时 120 分钟</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>比赛</dt><dd data-field="games">28</dd></div>
+<div><dt>轮数</dt><dd data-field="rounds">7</dd></div>
+<div><dt>比赛时段数</dt><dd data-field="slots">14</dd></div>
+<div><dt>总时长</dt><dd data-field="duration">210 分钟</dd></div>
+<div><dt>预计结束</dt><dd data-field="end">12:30</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>最少场地数</dt><dd data-field="courts">增加场地也来不及</dd></div>
+<div><dt>每场最长时间</dt><dd data-field="max">6 分钟</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/zh-cn/round-robin/">创建循环赛<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+</div>
+<div id="fmt-status" role="status" aria-atomic="true"></div>
+</div></section>
+<div class="fmt-story">
+<section><h2>8 支队伍能在 90 分钟内打完循环赛吗？</h2><p>每队有 7 个对手，至少要打 7 轮。每轮 4 场，用两块场地分两批打，共 14 个时段。每个时段 6 分钟，84 分钟就能结束。如果有 4 块场地，每轮 4 场可以同时开始，每场 12 分钟也能在 84 分钟内打完。</p></section>
+<section><h2>单败淘汰赛</h2><p>每场淘汰一队，6 支队伍打 5 场就能决出冠军。8 个签位中有两队轮空，另外 4 队先打两场，再打两场半决赛和一场决赛。加上季军赛就是 6 场。这里有两块及以上场地时，季军赛与决赛同时进行。</p></section>
+<section><h2>循环赛</h2><p>5 支队伍每队打 4 场，每场被双方各计一次，因此共有 5 × 4 ÷ 2 = 10 场。每轮两场，共 5 轮，每轮一队轮休。若按主客场打双循环，则有 20 场。</p></section>
+<section><h2>发放赛程表前</h2><p>每轮所有比赛结束后才开始下一轮。先从可用时间中扣除开幕式和颁奖时间。一个时段 15 分钟，换场占 3 分钟，实际比赛还剩 12 分钟。如果每队至少要打两场，可选 3 队以上的循环赛，避免一场失利就出局。</p></section>
+</div>
+<nav class="fmt-related" aria-label="活动指南">
+<a href="/zh-cn/team-generator/">随机分组</a>
+<a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a>
+<a href="/zh-cn/round-robin/">循环赛赛程与积分榜生成器</a>
+</nav>
+<footer><a href="/zh-cn/">Randomly Pick</a><a href="/zh-cn/guides/">活动指南</a><a href="/zh-cn/about/">关于</a><a href="/zh-cn/privacy/">隐私政策</a><a href="/zh-cn/terms/">使用条款</a><a href="/zh-cn/contact/">联系我们</a></footer>
+</main>
+<script type="application/json" id="fmt-copy">{"minutes":"{n} 分钟","extra":"剩余 {n} 分钟","short":"超时 {n} 分钟","cannot":"增加场地也来不及","fit":"调整为 {n} 分钟","team":"第 {n} 队"}</script>
+<script src="/assets/js/pick-core.js?v=a716fc9852"></script>
+<script src="/assets/js/format-engine.js?v=e1b05c8bc1"></script>
+<script src="/assets/js/pick-format.js?v=0c4a54076b"></script>
+</body></html>

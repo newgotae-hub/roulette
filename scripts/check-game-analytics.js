@@ -72,7 +72,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert(!JSON.stringify(queue).includes('PRIVATE'));
   if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else if (page === 'round-robin/') leagues++; else if (page === 'bingo-card-generator/') bingo++; else if (page === 'presentation-order/') talks++; else if (page === 'weighted-wheel/') weighted++; else games++;
 }
-assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,legacy,other],[378,18,18,18,18,18,18,18,90,198]);
+assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,legacy,other],[378,18,18,18,18,18,18,18,90,216]);
 const prod = 'https://randomly-pick.com/party/';
 assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
 assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);

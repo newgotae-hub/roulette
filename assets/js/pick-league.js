@@ -38,7 +38,14 @@
   const change=fn=>E.confirmChange(edited(),fn);
   const roster=E.roster({checkpoint,replace(names,example){
     change(()=>{
-      checkpoint();assign(sequence(names,example));
+      checkpoint();
+      const next=sequence(names,example);
+      // A pasted roster can replace the numbered draft from the format guide.
+      if(!example&&names.length){
+        next.start=state.start;next.minutes=state.minutes;next.legs=state.legs;next.win=state.win;
+        next.courts=Math.max(1,Math.min(state.courts,Math.floor(names.length/2)));
+      }
+      assign(next);
       if(!names.length)roster.box.focus();
     });
   },edit(names){

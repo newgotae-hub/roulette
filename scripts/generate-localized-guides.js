@@ -1413,13 +1413,13 @@ for (const locale of TARGET_LOCALES) {
 
   const hubDir = path.join(ROOT, locale, 'guides');
   fs.mkdirSync(hubDir, { recursive: true });
-  fs.writeFileSync(path.join(hubDir, 'index.html'), require('./build-search-pages').preview(renderHub(locale, copy)));
+  fs.writeFileSync(path.join(hubDir, 'index.html'), require('./guide-tool-links').enhance(require('./build-search-pages').preview(renderHub(locale, copy)),locale));
   written += 1;
 
   GUIDE_ORDER.forEach(({ slug, tool }, index) => {
     const dir = path.join(hubDir, slug);
     fs.mkdirSync(dir, { recursive: true });
-    fs.writeFileSync(path.join(dir, 'index.html'), require('./build-search-pages').preview(renderGuide(locale, copy, slug, index, tool)));
+    fs.writeFileSync(path.join(dir, 'index.html'), require('./guide-tool-links').enhance(require('./build-search-pages').preview(renderGuide(locale, copy, slug, index, tool)),locale,slug));
     written += 1;
   });
 }
@@ -1433,7 +1433,7 @@ for (const locale of ['ko','en']) {
     if (!html.includes('guide-examples.css')) html = html.replace('</head>', '  <link rel="stylesheet" href="/assets/css/guide-examples.css">\n</head>');
     html = html.replace('      <div class="links">','      <!-- example -->'+example(locale,slug)+'<script defer src="/assets/js/guide-examples.js"></script><!-- end example -->\n      <div class="links">');
     if (!html.includes('data-lab=')) throw new Error(file);
-    fs.writeFileSync(file,require('./build-search-pages').preview(html));
+    fs.writeFileSync(file,require('./guide-tool-links').enhance(require('./build-search-pages').preview(html),locale,slug));
     written++;
   }
 }

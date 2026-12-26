@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### A practical tournament-format guide with live estimates
+
+- Published an original worked guide in all 18 languages. It compares time, games, rounds, minimum courts and the longest slot that fits a given booking, then opens the chosen schedule with numbered sample teams. Spreadsheet replacement keeps the league settings.
+- Added contextual links from the guide hubs, related articles and actual schedules, plus localized canonical, alternate and sitemap entries. Guide pages retain their existing ad-free reading layout.
+- Checked 3,968 estimates against the bracket and round-robin engines. At 320px all locales fit. In-browser checks covered a six-minute live adjustment, an eight-team Excel replacement ending at 10:24 and a six-team draw crossing midnight.
+
 ### Add an editable court schedule to the knockout bracket
 
 - Switch between the live bracket and a timed match list. Set the start, courts, changeover-inclusive intervals and rest. Skip byes and optionally play bronze first. Enter scores from either view, keep settings on language changes and continue using older saved files.

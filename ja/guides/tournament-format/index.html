@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<title>トーナメントと総当たり戦の所要時間は？ | Randomly Pick</title>
+<meta name="description" content="8チーム、コート2面、1試合15分なら、トーナメントは60分、総当たり戦は210分です。チーム数や時間を変えて、会場を使える時間に収まるか確かめましょう。">
+<link rel="canonical" href="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/tournament-format/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/tournament-format/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/guides/tournament-format/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/guides/tournament-format/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/guides/tournament-format/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/guides/tournament-format/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/guides/tournament-format/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/guides/tournament-format/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/guides/tournament-format/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/guides/tournament-format/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/guides/tournament-format/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/guides/tournament-format/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/guides/tournament-format/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/tournament-format/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:title" content="トーナメントと総当たり戦の所要時間は？ | Randomly Pick"><meta property="og:type" content="article">
+<meta property="og:description" content="8チーム、コート2面、1試合15分なら、トーナメントは60分、総当たり戦は210分です。チーム数や時間を変えて、会場を使える時間に収まるか確かめましょう。"><meta property="og:url" content="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/pick-format.css?v=1338c7c264">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"トーナメントと総当たり戦の所要時間は？","description":"8チーム、コート2面、1試合15分なら、トーナメントは60分、総当たり戦は210分です。チーム数や時間を変えて、会場を使える時間に収まるか確かめましょう。","mainEntityOfPage":"https://randomly-pick.com/ja/guides/tournament-format/","inLanguage":"ja","author":{"@type":"Organization","name":"Randomly Pick","url":"https://randomly-pick.com/"}}</script>
+</head>
+<body data-rp-page="guides" id="format-guide">
+<main>
+<header class="fmt-intro"><a href="/ja/guides/">運営ガイド</a>
+<h1>トーナメントと総当たり戦の所要時間は？</h1><p>8チーム、コート2面、1試合15分なら、トーナメントは60分、総当たり戦は210分です。チーム数や時間を変えて、会場を使える時間に収まるか確かめましょう。</p></header>
+<section data-lab="tournament-format" class="fmt-paper" aria-label="トーナメントと総当たり戦の所要時間は？">
+<div class="fmt-form">
+<div class="fmt-inputs">
+<label>チーム数<input type="number" inputmode="numeric" min="2" max="32" value="8" id="fmt-teams" required></label>
+<label>コート数<input type="number" inputmode="numeric" min="1" max="16" value="2" id="fmt-courts" required></label>
+<label>開始時刻<input type="time" id="fmt-start" value="09:00" required></label>
+<label>試合間隔（分）<input type="number" inputmode="numeric" min="1" max="360" value="15" id="fmt-minutes" required></label>
+<label>利用可能時間（分）<input type="number" inputmode="numeric" min="1" max="10080" value="90" id="fmt-budget" required></label>
+</div>
+<label class="fmt-switch"><input type="checkbox" id="fmt-bronze">3位決定戦</label>
+<label class="fmt-switch"><input type="checkbox" id="fmt-double">ホーム＆アウェー</label>
+<p>試合間隔は入れ替え時間込みです。日程を開くと仮のチーム名が入っています。実際のチーム名を貼り付けてください。</p>
+</div>
+<div class="fmt-board">
+<p id="fmt-storage" hidden role="alert">チームを移すにはブラウザでサイトのデータ保存を許可してください。</p>
+<p role="alert" id="fmt-error" hidden>チーム数2～32、コート数1～16、試合間隔1～360分、利用可能時間1～10,080分と開始時刻を入力してください。</p>
+<div id="fmt-results">
+<p class="fmt-key">利用可能時間（分） <strong id="fmt-limit">90</strong></p>
+<section class="fmt-result" data-format="bracket" aria-labelledby="fmt-bracket-title">
+<div class="fmt-heading"><h2 id="fmt-bracket-title">トーナメント</h2><bdi data-field="left" data-over="false">残り30分</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>試合</dt><dd data-field="games">7</dd></div>
+<div><dt>ラウンド数</dt><dd data-field="rounds">3</dd></div>
+<div><dt>試合枠数</dt><dd data-field="slots">4</dd></div>
+<div><dt>所要時間</dt><dd data-field="duration">60分</dd></div>
+<div><dt>終了予定</dt><dd data-field="end">10:00</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>必要なコートの最少数</dt><dd data-field="courts">2</dd></div>
+<div><dt>枠の長さの上限</dt><dd data-field="max">22分</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/ja/bracket-maker/">対戦表を作る<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+<section class="fmt-result" data-format="league" aria-labelledby="fmt-league-title">
+<div class="fmt-heading"><h2 id="fmt-league-title">総当たり戦</h2><bdi data-field="left" data-over="true">120分超過</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>試合</dt><dd data-field="games">28</dd></div>
+<div><dt>ラウンド数</dt><dd data-field="rounds">7</dd></div>
+<div><dt>試合枠数</dt><dd data-field="slots">14</dd></div>
+<div><dt>所要時間</dt><dd data-field="duration">210分</dd></div>
+<div><dt>終了予定</dt><dd data-field="end">12:30</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>必要なコートの最少数</dt><dd data-field="courts">コートを増やしても時間不足</dd></div>
+<div><dt>枠の長さの上限</dt><dd data-field="max">6分</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/ja/round-robin/">リーグ戦を作る<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+</div>
+<div id="fmt-status" role="status" aria-atomic="true"></div>
+</div></section>
+<div class="fmt-story">
+<section><h2>8チームの総当たり戦を90分で終えるには</h2><p>相手が7チームなら最低7ラウンド必要です。コートが2面なら各ラウンド4試合を2回に分けるので計14枠です。1枠6分で84分。4面なら全試合を同時に始められるため、1枠12分でも84分です。</p></section>
+<section><h2>トーナメント</h2><p>1試合ごとに1チームが敗退するため、6チームなら5試合で優勝が決まります。8枠の表では2チームが不戦勝で、残り4チームが2試合を行います。続いて準決勝2試合と決勝です。3位決定戦を加えると計6試合になり、ここではコートが2面以上あれば決勝と同時に行います。</p></section>
+<section><h2>総当たり戦</h2><p>5チームなら各チーム4試合です。1試合を両チームで数えているので、5 × 4 ÷ 2 = 10試合。1ラウンド2試合で計5ラウンドとし、毎回1チームずつ交代で休みます。ホームとアウェーで2度対戦すると20試合です。</p></section>
+<section><h2>日程表を配る前に</h2><p>各ラウンドの全試合が終わってから次に進みます。開会式と表彰式の時間は先に引いておきましょう。15分枠で入れ替えに3分かかると、競技時間は12分です。初戦敗退を避けて全チームに2試合以上保証したいなら、3チーム以上の総当たり戦が向いています。</p></section>
+</div>
+<nav class="fmt-related" aria-label="運営ガイド">
+<a href="/ja/team-generator/">チーム分け</a>
+<a href="/ja/bracket-maker/">トーナメント表作成</a>
+<a href="/ja/round-robin/">総当たり戦の対戦表・順位表作成</a>
+</nav>
+<footer><a href="/ja/">Randomly Pick</a><a href="/ja/guides/">運営ガイド</a><a href="/ja/about/">サイト紹介</a><a href="/ja/privacy/">プライバシーポリシー</a><a href="/ja/terms/">利用規約</a><a href="/ja/contact/">お問い合わせ</a></footer>
+</main>
+<script type="application/json" id="fmt-copy">{"minutes":"{n}分","extra":"残り{n}分","short":"{n}分超過","cannot":"コートを増やしても時間不足","fit":"{n}分に変更","team":"チーム{n}"}</script>
+<script src="/assets/js/pick-core.js?v=a716fc9852"></script>
+<script src="/assets/js/format-engine.js?v=e1b05c8bc1"></script>
+<script src="/assets/js/pick-format.js?v=0c4a54076b"></script>
+</body></html>

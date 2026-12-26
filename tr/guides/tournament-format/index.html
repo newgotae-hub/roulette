@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<title>Eleme usulü turnuva veya lig ne kadar sürer? | Randomly Pick</title>
+<meta name="description" content="Sekiz takım, iki saha ve 15 dakikalık maçlarla tek eleme usulü turnuva 60, tek devreli lig 210 dakika sürer. Sahaları ayırtmadan önce kendi programını dene.">
+<link rel="canonical" href="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/tournament-format/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/tournament-format/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/guides/tournament-format/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/guides/tournament-format/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/guides/tournament-format/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/guides/tournament-format/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/guides/tournament-format/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/guides/tournament-format/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/guides/tournament-format/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/guides/tournament-format/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/guides/tournament-format/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/guides/tournament-format/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/guides/tournament-format/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/tournament-format/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:title" content="Eleme usulü turnuva veya lig ne kadar sürer? | Randomly Pick"><meta property="og:type" content="article">
+<meta property="og:description" content="Sekiz takım, iki saha ve 15 dakikalık maçlarla tek eleme usulü turnuva 60, tek devreli lig 210 dakika sürer. Sahaları ayırtmadan önce kendi programını dene."><meta property="og:url" content="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/pick-format.css?v=1338c7c264">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"Eleme usulü turnuva veya lig ne kadar sürer?","description":"Sekiz takım, iki saha ve 15 dakikalık maçlarla tek eleme usulü turnuva 60, tek devreli lig 210 dakika sürer. Sahaları ayırtmadan önce kendi programını dene.","mainEntityOfPage":"https://randomly-pick.com/tr/guides/tournament-format/","inLanguage":"tr","author":{"@type":"Organization","name":"Randomly Pick","url":"https://randomly-pick.com/"}}</script>
+</head>
+<body data-rp-page="guides" id="format-guide">
+<main>
+<header class="fmt-intro"><a href="/tr/guides/">Organizasyon rehberleri</a>
+<h1>Eleme usulü turnuva veya lig ne kadar sürer?</h1><p>Sekiz takım, iki saha ve 15 dakikalık maçlarla tek eleme usulü turnuva 60, tek devreli lig 210 dakika sürer. Sahaları ayırtmadan önce kendi programını dene.</p></header>
+<section data-lab="tournament-format" class="fmt-paper" aria-label="Eleme usulü turnuva veya lig ne kadar sürer?">
+<div class="fmt-form">
+<div class="fmt-inputs">
+<label>Takım sayısı<input type="number" inputmode="numeric" min="2" max="32" value="8" id="fmt-teams" required></label>
+<label>Saha sayısı<input type="number" inputmode="numeric" min="1" max="16" value="2" id="fmt-courts" required></label>
+<label>Başlangıç<input type="time" id="fmt-start" value="09:00" required></label>
+<label>Süre (dk.)<input type="number" inputmode="numeric" min="1" max="360" value="15" id="fmt-minutes" required></label>
+<label>Ayrılan süre (dk.)<input type="number" inputmode="numeric" min="1" max="10080" value="90" id="fmt-budget" required></label>
+</div>
+<label class="fmt-switch"><input type="checkbox" id="fmt-bronze">Üçüncülük maçı</label>
+<label class="fmt-switch"><input type="checkbox" id="fmt-double">Çift devre</label>
+<p>Takım değişimini maç süresine kat. Fikstür açılınca numaralı örneklerin yerine kendi takım adlarını yapıştır.</p>
+</div>
+<div class="fmt-board">
+<p id="fmt-storage" hidden role="alert">Takımları aktarmak için tarayıcının site verilerini saklamasına izin ver.</p>
+<p role="alert" id="fmt-error" hidden>2–32 takım, 1–16 saha, maç başına 1–360 dakika, toplam 1–10.080 dakika ve bir başlangıç saati gir.</p>
+<div id="fmt-results">
+<p class="fmt-key">Ayrılan süre (dk.) <strong id="fmt-limit">90</strong></p>
+<section class="fmt-result" data-format="bracket" aria-labelledby="fmt-bracket-title">
+<div class="fmt-heading"><h2 id="fmt-bracket-title">Tek eleme</h2><bdi data-field="left" data-over="false">30 dk. artar</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>Maçlar</dt><dd data-field="games">7</dd></div>
+<div><dt>Tur sayısı</dt><dd data-field="rounds">3</dd></div>
+<div><dt>Zaman dilimleri</dt><dd data-field="slots">4</dd></div>
+<div><dt>Toplam süre</dt><dd data-field="duration">60 dk.</dd></div>
+<div><dt>Tahmini bitiş</dt><dd data-field="end">10:00</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>En az saha sayısı</dt><dd data-field="courts">2</dd></div>
+<div><dt>En uzun maç süresi</dt><dd data-field="max">22 dk.</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/tr/bracket-maker/">Turnuva şeması oluştur<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+<section class="fmt-result" data-format="league" aria-labelledby="fmt-league-title">
+<div class="fmt-heading"><h2 id="fmt-league-title">Lig usulü</h2><bdi data-field="left" data-over="true">120 dk. eksik</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>Maçlar</dt><dd data-field="games">28</dd></div>
+<div><dt>Tur sayısı</dt><dd data-field="rounds">7</dd></div>
+<div><dt>Zaman dilimleri</dt><dd data-field="slots">14</dd></div>
+<div><dt>Toplam süre</dt><dd data-field="duration">210 dk.</dd></div>
+<div><dt>Tahmini bitiş</dt><dd data-field="end">12:30</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>En az saha sayısı</dt><dd data-field="courts">Saha eklemek de yetmez</dd></div>
+<div><dt>En uzun maç süresi</dt><dd data-field="max">6 dk.</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/tr/round-robin/">Lig oluştur<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+</div>
+<div id="fmt-status" role="status" aria-atomic="true"></div>
+</div></section>
+<div class="fmt-story">
+<section><h2>Sekiz takım 90 dakikada birbiriyle oynayabilir mi?</h2><p>Her takımın yedi rakibi olduğu için en az yedi tur gerekir. İki sahada her turun dört maçı iki grupta oynanır. Böylece 14 zaman dilimi oluşur. Altışar dakikayla 84 dakikada biter. Dört sahada maçlar aynı anda başlarsa 12 dakikalık maçlar da 84 dakikada tamamlanır.</p></section>
+<section><h2>Tek eleme</h2><p>Her maçta bir takım elenir. Altı takımın şampiyonunu belirlemek için beş maç yeterlidir. Sekiz takımlık tabloda iki takım bay geçer, diğer dört takım iki maç oynar. Ardından iki yarı final ve bir final gelir. Üçüncülük maçıyla toplam altı olur. Burada en az iki saha varsa üçüncülük maçı finalle aynı anda oynanır.</p></section>
+<section><h2>Lig usulü</h2><p>Beş takımın her biri dört maç yapar. Her maç iki takımın da hesabına girdiğinden 5 × 4 ÷ 2 = 10 maç gerekir. Beş turun her birinde iki maç oynanır ve farklı bir takım dinlenir. İç ve dış saha maçlarıyla toplam 20 olur.</p></section>
+<section><h2>Fikstürü paylaşmadan önce</h2><p>Bir turdaki tüm maçlar bitince diğer tur başlar. Açılış ve ödül töreni süresini baştan çıkar. Takım değişimi üç dakika sürüyorsa 15 dakikalık dilimde 12 dakika oyun kalır. Her takımın en az iki kez oynaması için en az üç takımlı lig uygundur. Eleme usulünde ilk yenilgi turnuvanın sonu olabilir.</p></section>
+</div>
+<nav class="fmt-related" aria-label="Organizasyon rehberleri">
+<a href="/tr/team-generator/">Takım oluştur</a>
+<a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a>
+<a href="/tr/round-robin/">Lig fikstürü ve puan tablosu oluştur</a>
+</nav>
+<footer><a href="/tr/">Randomly Pick</a><a href="/tr/guides/">Organizasyon rehberleri</a><a href="/tr/about/">Hakkımızda</a><a href="/tr/privacy/">Gizlilik Politikası</a><a href="/tr/terms/">Kullanım Koşulları</a><a href="/tr/contact/">İletişim</a></footer>
+</main>
+<script type="application/json" id="fmt-copy">{"minutes":"{n} dk.","extra":"{n} dk. artar","short":"{n} dk. eksik","cannot":"Saha eklemek de yetmez","fit":"{n} dk. yap","team":"Takım {n}"}</script>
+<script src="/assets/js/pick-core.js?v=a716fc9852"></script>
+<script src="/assets/js/format-engine.js?v=e1b05c8bc1"></script>
+<script src="/assets/js/pick-format.js?v=0c4a54076b"></script>
+</body></html>

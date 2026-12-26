@@ -31,6 +31,7 @@ const guidePages = [
   'guides/event-draw-checklist',
   'guides/winner-records',
   'guides/classroom-random-picker',
+  'guides/tournament-format',
   'guides/balanced-team-generator'
 ];
 const today = new Date().toISOString().slice(0, 10);

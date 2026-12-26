@@ -47,5 +47,5 @@ ${confirmDialog(t)}
 <div class="ev-actions">${button('lg-cancel',t.cancel)}${button('lg-choose',t.playoff,'arrow-up-right',false,'ev-main')}</div></dialog>`;
   },
   guide:({t})=>guideSections([[t.single,t.how],[t.timetable,t.venues],[t.standings,t.tiebreak]]),
-  related:({lang,teams,seats})=>[['bracket-maker/',bracket[lang].title],['team-generator/',teams],['seating-chart/',seats]]
+  related:({lang,teams,seats})=>[['guides/tournament-format/',require('./format-copy.json')[lang].title],['bracket-maker/',bracket[lang].title],['team-generator/',teams],['seating-chart/',seats]]
 });

@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<title>토너먼트와 리그전, 경기 시간은 얼마나 걸릴까? | Randomly Pick</title>
+<meta name="description" content="8팀이 경기장 두 곳에서 한 경기당 15분씩 뛰면 토너먼트는 60분, 리그전은 210분이 걸려요. 팀 수와 경기 간격을 바꿔 우리 대회에 맞는 방식을 찾아보세요.">
+<link rel="canonical" href="https://randomly-pick.com/guides/tournament-format/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/tournament-format/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/tournament-format/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/guides/tournament-format/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/guides/tournament-format/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/guides/tournament-format/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/guides/tournament-format/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/guides/tournament-format/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/guides/tournament-format/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/guides/tournament-format/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/guides/tournament-format/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/guides/tournament-format/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/guides/tournament-format/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/guides/tournament-format/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/guides/tournament-format/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/guides/tournament-format/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/guides/tournament-format/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/guides/tournament-format/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/guides/tournament-format/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:title" content="토너먼트와 리그전, 경기 시간은 얼마나 걸릴까? | Randomly Pick"><meta property="og:type" content="article">
+<meta property="og:description" content="8팀이 경기장 두 곳에서 한 경기당 15분씩 뛰면 토너먼트는 60분, 리그전은 210분이 걸려요. 팀 수와 경기 간격을 바꿔 우리 대회에 맞는 방식을 찾아보세요."><meta property="og:url" content="https://randomly-pick.com/guides/tournament-format/">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/pick-format.css?v=1338c7c264">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Article","headline":"토너먼트와 리그전, 경기 시간은 얼마나 걸릴까?","description":"8팀이 경기장 두 곳에서 한 경기당 15분씩 뛰면 토너먼트는 60분, 리그전은 210분이 걸려요. 팀 수와 경기 간격을 바꿔 우리 대회에 맞는 방식을 찾아보세요.","mainEntityOfPage":"https://randomly-pick.com/guides/tournament-format/","inLanguage":"ko","author":{"@type":"Organization","name":"Randomly Pick","url":"https://randomly-pick.com/"}}</script>
+</head>
+<body data-rp-page="guides" id="format-guide">
+<main>
+<header class="fmt-intro"><a href="/guides/">운영 가이드</a>
+<h1>토너먼트와 리그전, 경기 시간은 얼마나 걸릴까?</h1><p>8팀이 경기장 두 곳에서 한 경기당 15분씩 뛰면 토너먼트는 60분, 리그전은 210분이 걸려요. 팀 수와 경기 간격을 바꿔 우리 대회에 맞는 방식을 찾아보세요.</p></header>
+<section data-lab="tournament-format" class="fmt-paper" aria-label="토너먼트와 리그전, 경기 시간은 얼마나 걸릴까?">
+<div class="fmt-form">
+<div class="fmt-inputs">
+<label>팀 수<input type="number" inputmode="numeric" min="2" max="32" value="8" id="fmt-teams" required></label>
+<label>경기장 수<input type="number" inputmode="numeric" min="1" max="16" value="2" id="fmt-courts" required></label>
+<label>시작 시각<input type="time" id="fmt-start" value="09:00" required></label>
+<label>경기 간격(분)<input type="number" inputmode="numeric" min="1" max="360" value="15" id="fmt-minutes" required></label>
+<label>사용 가능 시간(분)<input type="number" inputmode="numeric" min="1" max="10080" value="90" id="fmt-budget" required></label>
+</div>
+<label class="fmt-switch"><input type="checkbox" id="fmt-bronze">3·4위전</label>
+<label class="fmt-switch"><input type="checkbox" id="fmt-double">홈·원정</label>
+<p>경기 간격에 교대 시간을 포함하세요. 계산한 일정은 예시 팀으로 열려요. 참가 명단에 실제 팀 이름을 붙여넣으면 됩니다.</p>
+</div>
+<div class="fmt-board">
+<p id="fmt-storage" hidden role="alert">팀을 옮기려면 브라우저의 사이트 저장을 허용하세요.</p>
+<p role="alert" id="fmt-error" hidden>팀은 2~32개, 경기장은 1~16개, 경기 간격은 1~360분, 사용 시간은 1~10,080분으로 입력하고 시작 시각을 정하세요.</p>
+<div id="fmt-results">
+<p class="fmt-key">사용 가능 시간(분) <strong id="fmt-limit">90</strong></p>
+<section class="fmt-result" data-format="bracket" aria-labelledby="fmt-bracket-title">
+<div class="fmt-heading"><h2 id="fmt-bracket-title">토너먼트</h2><bdi data-field="left" data-over="false">30분 남음</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>경기</dt><dd data-field="games">7</dd></div>
+<div><dt>라운드</dt><dd data-field="rounds">3</dd></div>
+<div><dt>시간대 수</dt><dd data-field="slots">4</dd></div>
+<div><dt>소요 시간</dt><dd data-field="duration">60분</dd></div>
+<div><dt>종료 예정</dt><dd data-field="end">10:00</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>최소 경기장 수</dt><dd data-field="courts">2</dd></div>
+<div><dt>가능한 최대 경기 간격</dt><dd data-field="max">22분</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/bracket-maker/">대진표 만들기<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+<section class="fmt-result" data-format="league" aria-labelledby="fmt-league-title">
+<div class="fmt-heading"><h2 id="fmt-league-title">리그전</h2><bdi data-field="left" data-over="true">120분 부족</bdi></div>
+<div class="fmt-scale" aria-hidden="true"><div></div><i></i></div>
+<dl class="fmt-metrics">
+<div><dt>경기</dt><dd data-field="games">28</dd></div>
+<div><dt>라운드</dt><dd data-field="rounds">7</dd></div>
+<div><dt>시간대 수</dt><dd data-field="slots">14</dd></div>
+<div><dt>소요 시간</dt><dd data-field="duration">210분</dd></div>
+<div><dt>종료 예정</dt><dd data-field="end">12:30</dd></div>
+</dl>
+<dl class="fmt-details">
+<div><dt>최소 경기장 수</dt><dd data-field="courts">경기장을 늘려도 시간 부족</dd></div>
+<div><dt>가능한 최대 경기 간격</dt><dd data-field="max">6분</dd></div>
+</dl>
+<div class="fmt-actions">
+<a class="fmt-start" href="/round-robin/">리그전 만들기<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<button type="button" class="fmt-fit" hidden></button>
+</div>
+</section>
+</div>
+<div id="fmt-status" role="status" aria-atomic="true"></div>
+</div></section>
+<div class="fmt-story">
+<section><h2>8팀이 90분 안에 리그전을 마치려면</h2><p>한 팀이 일곱 상대를 차례로 만나려면 적어도 일곱 라운드가 필요해요. 경기장이 두 곳이면 한 라운드 네 경기를 두 번에 나눠 치릅니다. 모두 14번이니 교대까지 6분씩 잡으면 84분에 끝나요. 경기장을 네 곳 쓸 수 있으면 매 라운드를 한 번에 치를 수 있어서 12분씩 뛰어도 84분에 끝납니다.</p></section>
+<section><h2>토너먼트</h2><p>한 경기마다 한 팀이 탈락합니다. 6팀 중 우승팀 하나를 남기려면 5경기면 돼요. 8칸짜리 표에서 두 팀은 첫 경기를 쉬고, 나머지 네 팀이 두 경기를 치릅니다. 이어서 준결승 두 경기와 결승 한 경기가 열려요. 3·4위전을 추가하면 총 6경기입니다. 경기장이 두 곳 이상이면 이 표에서는 결승과 동시에 열립니다.</p></section>
+<section><h2>리그전</h2><p>다섯 팀이 한 번씩 만나면 각 팀은 네 경기를 뜁니다. 두 팀이 같은 경기를 한 번씩 세므로 전체 경기 수는 5 × 4 ÷ 2 = 10입니다. 한 라운드에 두 경기씩 다섯 라운드를 치르고 한 팀씩 돌아가며 쉽니다. 홈·원정으로 두 번씩 만나면 20경기예요.</p></section>
+<section><h2>시간표를 나눠 주기 전에</h2><p>앞 라운드가 모두 끝난 뒤 다음 라운드를 시작하는 일정이에요. 개회식과 시상식은 사용 가능 시간에서 미리 빼세요. 15분 간격에 팀 교대가 3분 걸린다면 실제 경기 시간은 12분입니다. 모든 팀이 두 번 이상 뛰어야 한다면 첫 경기에서 탈락할 수 있는 토너먼트보다 세 팀 이상의 리그전이 맞아요.</p></section>
+</div>
+<nav class="fmt-related" aria-label="운영 가이드">
+<a href="/team-generator/">팀 나누기</a>
+<a href="/bracket-maker/">토너먼트 대진표 만들기</a>
+<a href="/round-robin/">리그전 대진표와 순위표 만들기</a>
+</nav>
+<footer><a href="/">Randomly Pick</a><a href="/guides/">운영 가이드</a><a href="/about/">소개</a><a href="/privacy/">개인정보처리방침</a><a href="/terms/">이용약관</a><a href="/contact/">문의</a></footer>
+</main>
+<script type="application/json" id="fmt-copy">{"minutes":"{n}분","extra":"{n}분 남음","short":"{n}분 부족","cannot":"경기장을 늘려도 시간 부족","fit":"{n}분으로 맞추기","team":"{n}팀"}</script>
+<script src="/assets/js/pick-core.js?v=a716fc9852"></script>
+<script src="/assets/js/format-engine.js?v=e1b05c8bc1"></script>
+<script src="/assets/js/pick-format.js?v=0c4a54076b"></script>
+</body></html>

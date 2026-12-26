@@ -86,7 +86,8 @@ function build(lang,{titles,copy}) {
   const party=base+'party/';
   for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){
     const url=base+dir+'/';
-    write(url,preview(read(url)));
+    const page=preview(read(url));
+    write(url,dir==='guides'||dir.startsWith('guides/')?require('./guide-tool-links').enhance(page,lang,dir.split('/')[1]):page);
   }
   const source=version(links(preview(read(party)),lang));
   write(party,source);
