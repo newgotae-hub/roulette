@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/duck-race/">
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/duck-race/">
 <meta property="og:title" content="Gara di paperelle · Paperelle in gara | Randomly Pick"><meta property="og:description" content="Incolla la lista per assegnare una paperella a ciascuno. Usa la classifica per i turni di presentazione e confronta i tempi di arrivo."><meta property="og:url" content="https://randomly-pick.com/it/duck-race/"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=9df4151227">
+<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=7fe490a6b2">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 <!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-entry="race" data-rp-page="party"><main>
 <section data-rp-heading><h1 id="hero-title">Gara di paperelle</h1></section>
@@ -45,17 +45,18 @@
 <section class="party-card" id="party-output"><div class="party-heading"><h2 id="party-result-title">Vincitori</h2><button id="party-export" type="button" disabled>CSV</button></div>
 <div id="party-results"></div><div id="party-finish" hidden><button id="party-replay" type="button">Rivedi</button><button id="party-copy" type="button">Copia risultati</button></div></section>
 </section>
-<section class="party-notes" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
-<h2 id="party-guide-title">Un dibattito in classe con otto studenti</h2><p class="draw-tip">Incolla la lista per assegnare una paperella a ciascuno. Usa la classifica per i turni di presentazione e confronta i tempi di arrivo.</p>
-<p class="party-intro">Incolla solo la colonna dei nomi da Excel e verifica che il contatore segni 8. Le celle vuote non contano. Due celle con lo stesso nome generano due biglie. Distingui gli omonimi con <bdi>Anna A</bdi> e <bdi>Anna B</bdi>. Se hai copiato due volte una riga, cancellane una.</p>
-<div class="party-explain"><h3>Chi presenta per primo?</h3><p>Per dare un turno a tutti segui l’ordine di arrivo delle paperelle o della gara sul ponte. Nella fuga dall’anello deve uscire l’intero disco con la bandiera. Vince chi esce per primo o, in Ultimo in gara, chi esce per ultimo. Nel triplo anello ci sono tre varchi rotanti.</p></div><div class="party-classroom">
-<div><h3>Ultimo bus</h3><p>Chiama il primo premio «Moderazione» e assegna un posto. Al secondo, «Dibattito», assegnane tre. Le biglie rimbalzano tra pioli e pale rotanti. Chi varca per primo la porta del bus modera il dibattito. I tre successivi partecipano e il sorteggio finisce. Ecco un esempio.</p><dl class="party-seats"><div><dt>Moderazione <b>1</b></dt><dd><bdi>Sara</bdi></dd></div><div><dt>Dibattito <b>3</b></dt><dd><bdi>Anna B</bdi>, <bdi>Paolo</bdi>, <bdi>Luca</bdi></dd></div><div><dt>Senza posto <b>4</b></dt><dd><bdi>Anna A</bdi>, <bdi>Carla</bdi>, <bdi>Eva</bdi>, <bdi>Ugo</bdi></dd></div></dl></div>
-<div><h3>Mercato notturno</h3><p>Per formare gruppi con lo stesso elenco, scegli tre banchi e premi Bilancia. Ogni banco riceve due posti. I due posti rimasti vanno uno per ciascuno ai primi due banchi. Il calcolo considera solo il numero di persone, senza usare i voti.</p><dl class="party-stalls"><div><dt>Tteokbokki</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>Sundae</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>Tempura</dt><dd><span aria-hidden="true"><i></i><i></i></span><b>2</b></dd></div></dl><p>Un banco pieno respinge la biglia verso un altro con posti liberi. Se manca uno studente, togli il suo nome e ripeti la divisione. Con sette studenti i gruppi sono da 3, 2 e 2.</p></div>
-</div>
-
-<div class="party-explain"><h3>Verificare un arrivo ravvicinato</h3><p>Il gioco calcola 120 passi al secondo. Se due biglie passano la porta nello stesso passo, conta l’istante preciso del passaggio. Vai ai risultati completa il calcolo. Rivedi mantiene le condizioni iniziali, Nuovo sorteggio le cambia. Salva il CSV con posizioni e tempi prima di modificare l’elenco o ricaricare la pagina.</p></div>
+<section class="party-notes party-manual" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
+<h2 id="party-guide-title">Decidere una gara di papere al fotofinish</h2>
+<p class="draw-tip">Incolla la lista per assegnare una paperella a ciascuno. Usa la classifica per i turni di presentazione e confronta i tempi di arrivo.</p>
+<article><h3>Due arrivi in un attimo</h3><p>Se A taglia il traguardo in 12,1482 secondi e B in 12,1571, il distacco è di appena 0,0089 secondi. Anche quando le papere sembrano appaiate, puoi leggere i singoli tempi e il divario tra le prime due.</p></article>
+<fieldset class="party-exercise" data-clarity-mask="true" data-exercise="race" data-error="Controlla i limiti.">
+<legend>Modifica l’esempio senza cambiare il sorteggio.</legend>
+<div><label for="example-0"><strong>Tempo A (s) <span dir="ltr">0–45</span></strong><input type="text" value="12,1482" id="example-0" autocomplete="off" maxlength="8" inputmode="decimal"></label><label for="example-1"><strong>Tempo B (s) <span dir="ltr">0–45</span></strong><input type="text" value="12,1571" id="example-1" autocomplete="off" maxlength="8" inputmode="decimal"></label><div class="exercise-result"><strong id="exercise-caption">Distacco</strong><output aria-labelledby="exercise-caption" for="example-0 example-1" dir="ltr">0,0089 s</output></div></div>
+</fieldset>
+<article><h3>Un sorpasso sul finale</h3><p>Un’onda accelera una papera mentre un vortice può rallentare chi è in testa. La simulazione avanza di 120 passi al secondo. Se due papere arrivano nello stesso passo, il tempo di ciascuna si stima dalla posizione prima e dopo la linea.</p></article>
+<article><h3>Usare il risultato per gli interventi</h3><p>Decidete prima della partenza se parlerà per primo chi vince. Trasferisci l’ordine di arrivo al programma degli interventi, regola la durata e le pause, poi avvia il primo timer senza rimescolare la lista.</p></article>
 </section>
-<div class="party-reading"><a href="/it/guides/classroom-random-picker/">Sorteggi in classe</a><a href="/it/guides/winner-records/">Conservare i risultati</a><a href="/it/">Torna alla ruota</a><a href="/it/games/">Minigiochi</a></div></main><footer class="party-footer"><a id="footer-about" href="/it/about/">Chi siamo</a><a id="footer-guides" href="/it/guides/">Guide</a><a id="footer-privacy" href="/it/privacy/">Informativa sulla privacy</a><a id="footer-terms" href="/it/terms/">Termini di servizio</a><a id="footer-contact" href="/it/contact/">Contatti</a></footer>
+<div class="party-reading"><a href="/it/presentation-order/">Presentazioni</a><a href="/it/guides/classroom-random-picker/">Sorteggi in classe</a><a href="/it/guides/winner-records/">Conservare i risultati</a><a href="/it/">Torna alla ruota</a><a href="/it/games/">Minigiochi</a></div></main><footer class="party-footer"><a id="footer-about" href="/it/about/">Chi siamo</a><a id="footer-guides" href="/it/guides/">Guide</a><a id="footer-privacy" href="/it/privacy/">Informativa sulla privacy</a><a id="footer-terms" href="/it/terms/">Termini di servizio</a><a id="footer-contact" href="/it/contact/">Contatti</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
 <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
@@ -81,4 +82,5 @@
 <div class="rp-sheet-actions">
 <button type="button" id="rp-sheet-cancel">Chiudi</button>
 <button type="button" id="rp-sheet-apply" data-label="Applica">Applica</button></div>
-</dialog><!--/sheet-choice--></body></html>
+</dialog><!--/sheet-choice--><script src="/assets/js/party-example.js?v=449517981b"></script>
+</body></html>

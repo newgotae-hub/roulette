@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/duck-race/">
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/duck-race/">
 <meta property="og:title" content="Duck Race · Duck Rapids | Randomly Pick"><meta property="og:description" content="Paste a list to put one duck in the river per person. Use the order across the finish line for speaking turns and compare finish times in the results."><meta property="og:url" content="https://randomly-pick.com/en/duck-race/"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=9df4151227">
+<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=7fe490a6b2">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 <!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-entry="race" data-rp-page="party"><main>
 <section data-rp-heading><h1 id="hero-title">Duck Race</h1></section>
@@ -45,17 +45,18 @@
 <section class="party-card" id="party-output"><div class="party-heading"><h2 id="party-result-title">Winners</h2><button id="party-export" type="button" disabled>CSV</button></div>
 <div id="party-results"></div><div id="party-finish" hidden><button id="party-replay" type="button">Replay</button><button id="party-copy" type="button">Copy results</button></div></section>
 </section>
-<section class="party-notes" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
-<h2 id="party-guide-title">A classroom draw with eight students</h2><p class="draw-tip">Paste a list to put one duck in the river per person. Use the order across the finish line for speaking turns and compare finish times in the results.</p>
-<p class="party-intro">Paste just the name column from Excel and check that the counter reads 8. Blank cells are skipped. Two cells with the same name create two marbles. Label classmates who share a name <bdi>Alex A</bdi> and <bdi>Alex B</bdi>, or delete the extra row if it was a copying mistake.</p>
-<div class="party-explain"><h3>Who presents first?</h3><p>Use the ducks or the bridge for a full speaking order. The finish line determines each place. In Ring Escape, the entire flag disk must clear the outer rim. First out rewards the earliest exit. Last survivor rewards the latest. Triple ring requires passing all three moving openings.</p></div><div class="party-classroom">
-<div><h3>Last Bus</h3><p>For a class discussion, rename the first prize “Moderator” and give it one seat. Give “Panelists” three seats on the second row. The marbles bounce off pins and rotating arms. The first one through the bus gate gets the first role. The next three fill the panel and end the draw. Here’s one possible result.</p><dl class="party-seats"><div><dt>Moderator <b>1</b></dt><dd><bdi>Oliver</bdi></dd></div><div><dt>Panelists <b>3</b></dt><dd><bdi>Alex B</bdi>, <bdi>Noah</bdi>, <bdi>Mia</bdi></dd></div><div><dt>No seat <b>4</b></dt><dd><bdi>Alex A</bdi>, <bdi>Jamie</bdi>, <bdi>Emma</bdi>, <bdi>Liam</bdi></dd></div></dl></div>
-<div><h3>Night Market</h3><p>Use the same list for group work. Choose three stalls and select Balance. Each stall gets two places, then the two spare places go to the first two stalls. This balances headcount only, without using grades or skill levels.</p><dl class="party-stalls"><div><dt>Tteokbokki</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>Sundae</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>Tempura</dt><dd><span aria-hidden="true"><i></i><i></i></span><b>2</b></dd></div></dl><p>A full stall bounces new marbles back toward an opening. If someone is absent, remove their name and balance again. Seven students split into groups of 3, 2 and 2.</p></div>
-</div>
-
-<div class="party-explain"><h3>Checking a close finish</h3><p>The marbles move in 120 simulation steps per second. If two cross the gate in one step, the game compares when each crossed within that step. Skip to results finishes the calculations. Replay repeats the start conditions. New draw changes them. Save the CSV with ranks and times before editing the list or refreshing.</p></div>
+<section class="party-notes party-manual" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
+<h2 id="party-guide-title">Calling a close duck race</h2>
+<p class="draw-tip">Paste a list to put one duck in the river per person. Use the order across the finish line for speaking turns and compare finish times in the results.</p>
+<article><h3>Two finishes in a blink</h3><p>Duck A crosses at 12.1482 seconds and duck B at 12.1571. The gap is just 0.0089 seconds. Even if they appear to arrive together, the results show the individual times and the gap between the first two ducks.</p></article>
+<fieldset class="party-exercise" data-clarity-mask="true" data-exercise="race" data-error="Check the ranges.">
+<legend>Try this example without changing the draw.</legend>
+<div><label for="example-0"><strong>Time A (s) <span dir="ltr">0–45</span></strong><input type="text" value="12.1482" id="example-0" autocomplete="off" maxlength="8" inputmode="decimal"></label><label for="example-1"><strong>Time B (s) <span dir="ltr">0–45</span></strong><input type="text" value="12.1571" id="example-1" autocomplete="off" maxlength="8" inputmode="decimal"></label><div class="exercise-result"><strong id="exercise-caption">Time gap</strong><output aria-labelledby="exercise-caption" for="example-0 example-1" dir="ltr">0.0089 sec</output></div></div>
+</fieldset>
+<article><h3>A lead can disappear</h3><p>A wave can boost a duck while a whirlpool slows the leader. The simulation advances 120 times a second. If two ducks cross during one step, each crossing time is estimated from its positions just before and after the line.</p></article>
+<article><h3>Turn the finish order into a speaking schedule</h3><p>Agree before the start whether the winner will speak first. When the race ends, send the order to the presentation planner. Set the speaking time and the breaks, then start the first timer without shuffling the list again.</p></article>
 </section>
-<div class="party-reading"><a href="/en/guides/classroom-random-picker/">Classroom draw tips</a><a href="/en/guides/winner-records/">Keeping a draw record</a><a href="/en/">Back to the wheel</a><a href="/en/games/">Mini games</a></div></main><footer class="party-footer"><a id="footer-about" href="/en/about/">About</a><a id="footer-guides" href="/en/guides/">Guides</a><a id="footer-privacy" href="/en/privacy/">Privacy Policy</a><a id="footer-terms" href="/en/terms/">Terms</a><a id="footer-contact" href="/en/contact/">Contact</a></footer>
+<div class="party-reading"><a href="/en/presentation-order/">Talk order</a><a href="/en/guides/classroom-random-picker/">Classroom draw tips</a><a href="/en/guides/winner-records/">Keeping a draw record</a><a href="/en/">Back to the wheel</a><a href="/en/games/">Mini games</a></div></main><footer class="party-footer"><a id="footer-about" href="/en/about/">About</a><a id="footer-guides" href="/en/guides/">Guides</a><a id="footer-privacy" href="/en/privacy/">Privacy Policy</a><a id="footer-terms" href="/en/terms/">Terms</a><a id="footer-contact" href="/en/contact/">Contact</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
 <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
@@ -81,4 +82,5 @@
 <div class="rp-sheet-actions">
 <button type="button" id="rp-sheet-cancel">Cancel</button>
 <button type="button" id="rp-sheet-apply" data-label="Apply">Apply</button></div>
-</dialog><!--/sheet-choice--></body></html>
+</dialog><!--/sheet-choice--><script src="/assets/js/party-example.js?v=449517981b"></script>
+</body></html>

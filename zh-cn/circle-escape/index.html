@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/circle-escape/">
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/circle-escape/">
 <meta property="og:title" content="国旗球逃出圆环 · 圆环逃脱 | Randomly Pick"><meta property="og:description" content="国旗球完全飞出外圈才算成功。可以选最先逃出、最后留在圈内获胜，或挑战穿过三层移动缺口。"><meta property="og:url" content="https://randomly-pick.com/zh-cn/circle-escape/"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=9df4151227">
+<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=7fe490a6b2">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 <!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-entry="orbit" data-rp-page="party"><main>
 <section data-rp-heading><h1 id="hero-title">国旗球逃出圆环</h1></section>
@@ -45,17 +45,18 @@
 <section class="party-card" id="party-output"><div class="party-heading"><h2 id="party-result-title">获奖者</h2><button id="party-export" type="button" disabled>CSV</button></div>
 <div id="party-results"></div><div id="party-finish" hidden><button id="party-replay" type="button">回放</button><button id="party-copy" type="button">复制结果</button></div></section>
 </section>
-<section class="party-notes" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
-<h2 id="party-guide-title">用 8 名学生的名单安排课堂讨论</h2><p class="draw-tip">国旗球完全飞出外圈才算成功。可以选最先逃出、最后留在圈内获胜，或挑战穿过三层移动缺口。</p>
-<p class="party-intro">从 Excel 只复制姓名列，粘贴后确认人数是 8。空白格会跳过，两个同名的单元格会生成两颗弹珠。如果是两名同学重名，可以写成“<bdi>小明 A</bdi>”和“<bdi>小明 B</bdi>”。如果是同一人重复出现，请删掉一行。</p>
-<div class="party-explain"><h3>谁先发言？</h3><p>如果人人都要发言，可以按小鸭或过桥比赛的完赛顺序排。圆环逃脱要求整颗国旗球越过最外圈才算出界。“最先逃脱”按离开的先后排名，“最后留下”则是最后离开的人夺冠。三重圆环需要通过三道旋转的缺口。</p></div><div class="party-classroom">
-<div><h3>末班车</h3><p>把第一个奖项改为“主持人”，设 1 个名额。第二个改为“讨论嘉宾”，设 3 个名额。弹珠会撞上钉子和旋转叶片。第一个穿过车门的人当主持人，接下来的三人当嘉宾。第四人上车后抽签结束。下面是一种可能的结果。</p><dl class="party-seats"><div><dt>主持人 <b>1</b></dt><dd><bdi>小杰</bdi></dd></div><div><dt>讨论嘉宾 <b>3</b></dt><dd><bdi>小明 B</bdi>、<bdi>小宇</bdi>、<bdi>小雨</bdi></dd></div><div><dt>未上车 <b>4</b></dt><dd><bdi>小明 A</bdi>、<bdi>小林</bdi>、<bdi>小安</bdi>、<bdi>小月</bdi></dd></div></dl></div>
-<div><h3>夜市</h3><p>用同一份名单分组时，设置 3 个摊位，选择“平均分配”。每个摊位先分到 2 个名额，再把剩下的 2 个名额依次补给前两个摊位。这里平衡的是人数，不考虑成绩或能力。</p><dl class="party-stalls"><div><dt>炒年糕</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>米肠</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>炸物</dt><dd><span aria-hidden="true"><i></i><i></i></span><b>2</b></dd></div></dl><p>满员的摊位会把后来的弹珠弹回，让它们转向还有空位的摊位。如果有一人请假，先从名单中删除，再重新分配。7 人分成 3 人、2 人和 2 人三组。</p></div>
-</div>
-
-<div class="party-explain"><h3>两颗弹珠几乎同时到达怎么办？</h3><p>游戏每秒分 120 步计算弹珠的运动。即使两颗球在同一步穿过车门，也会比较它们在这一步内的通过时间。直接看结果会完成余下计算，回放使用相同的起始条件，重新抽签则更换起始条件。编辑名单或刷新前，请将排名和用时保存为 CSV。</p></div>
+<section class="party-notes party-manual" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
+<h2 id="party-guide-title">国旗球逃出圆环后如何排名</h2>
+<p class="draw-tip">国旗球完全飞出外圈才算成功。可以选最先逃出、最后留在圈内获胜，或挑战穿过三层移动缺口。</p>
+<article><h3>同一组用时，两种读法</h3><p>假设A在4.21秒、B在5.33秒、C在8.04秒逃出圆环。按最先逃脱的规则，A拿第一。比谁坚持得最久，则是最后才离开圆环的C获胜。切换下方示例中的规则，观察顺序如何变化。</p></article>
+<fieldset class="party-exercise" data-clarity-mask="true" data-exercise="orbit" data-error="请检查输入范围。">
+<legend>随意调整这个例子，不会改变上方的实际抽签。</legend>
+<div><label for="example-0"><strong>排名规则</strong><select id="example-0"><option value="0">最先逃脱</option><option value="1">最后留下</option></select></label><div class="exercise-result"><strong id="exercise-caption">排名</strong><output aria-labelledby="exercise-caption" for="example-0" dir="ltr">A → B → C</output></div></div>
+</fieldset>
+<article><h3>碰到缺口为什么还不算？</h3><p>只要球的一部分还压在最外圈上，比赛就在继续。整颗国旗球完全越过外缘，系统才会记录逃脱时间。选择三重圆环时，球就算已经穿过里面两层，也可能在第三层来回反弹，等待旋转的缺口转过来。</p></article>
+<article><h3>切换实际比赛规则之前</h3><p>先查看第一颗球和最后一颗球逃脱的时间差，把需要的结果保存下来。切换上方游戏的规则会清空这次成绩。想看清刚才的路线可以回放，想换一组出发条件再比一次则重新抽签。</p></article>
 </section>
-<div class="party-reading"><a href="/zh-cn/guides/classroom-random-picker/">课堂抽签技巧</a><a href="/zh-cn/guides/winner-records/">如何保留抽签记录</a><a href="/zh-cn/">返回转盘</a><a href="/zh-cn/games/">小游戏</a></div></main><footer class="party-footer"><a id="footer-about" href="/zh-cn/about/">关于</a><a id="footer-guides" href="/zh-cn/guides/">指南</a><a id="footer-privacy" href="/zh-cn/privacy/">隐私政策</a><a id="footer-terms" href="/zh-cn/terms/">使用条款</a><a id="footer-contact" href="/zh-cn/contact/">联系我们</a></footer>
+<div class="party-reading"><a href="/zh-cn/presentation-order/">发言顺序</a><a href="/zh-cn/guides/classroom-random-picker/">课堂抽签技巧</a><a href="/zh-cn/guides/winner-records/">如何保留抽签记录</a><a href="/zh-cn/">返回转盘</a><a href="/zh-cn/games/">小游戏</a></div></main><footer class="party-footer"><a id="footer-about" href="/zh-cn/about/">关于</a><a id="footer-guides" href="/zh-cn/guides/">指南</a><a id="footer-privacy" href="/zh-cn/privacy/">隐私政策</a><a id="footer-terms" href="/zh-cn/terms/">使用条款</a><a id="footer-contact" href="/zh-cn/contact/">联系我们</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
 <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
@@ -81,4 +82,5 @@
 <div class="rp-sheet-actions">
 <button type="button" id="rp-sheet-cancel">取消</button>
 <button type="button" id="rp-sheet-apply" data-label="应用">应用</button></div>
-</dialog><!--/sheet-choice--></body></html>
+</dialog><!--/sheet-choice--><script src="/assets/js/party-example.js?v=449517981b"></script>
+</body></html>

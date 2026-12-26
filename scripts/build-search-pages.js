@@ -53,7 +53,7 @@ function meta(page,title,h1,desc) {
 const versions=new Map();
 function version(page) {
   return page.replace(/(\/assets\/(?:js\/(?:team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-party|party-report|party-bridge|pick-paste|pick-wheel|lotto|team-generator)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-party|party-report|party-bridge|party-example|pick-paste|pick-wheel|lotto|team-generator)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -101,15 +101,9 @@ function build(lang,{titles,copy}) {
     const title=label+(name===label?'':' · '+name)+' | Randomly Pick';
     page=meta(page,title,label,copy[2+i])
       .replace(/<button type="button" data-game="(\w+)" aria-pressed="\w+">([\s\S]*?)<\/button>/g,
-        (_,mode,inside)=>'<a data-game="'+mode+'" href="'+base+routes[mode]+'/"'+(key===mode?' aria-current="page"':'')+'>'+inside+'</a>')
-      .replace(/(<h2 id="party-guide-title"[^>]*>[^<]+<\/h2>)/,'$1<p class="draw-tip">'+esc(copy[2+i])+'</p>');
+        (_,mode,inside)=>'<a data-game="'+mode+'" href="'+base+routes[mode]+'/"'+(key===mode?' aria-current="page"':'')+'>'+inside+'</a>');
+    page=version(require('./draw-manuals').render(page,lang,key,copy[2+i]));
     if(!page.includes('class="draw-tip"') || (page.match(/<a data-game=/g)||[]).length!==5)throw Error(lang+slug);
-    // Put the instructions for this game before examples for related games.
-    if(['race','bridge','orbit'].includes(key)){
-      page=page.replace(/(<div class="party-classroom">[\s\S]*?)(<div class="party-explain">[\s\S]*?<\/div>)/,'$2$1');
-    } else if(key==='market'){
-      page=page.replace(/(<div class="party-classroom">)(<div><h3>[\s\S]*?<\/dl><\/div>)(<div><h3>[\s\S]*?<\/dl><p>[\s\S]*?<\/p><\/div>)/,'$1$3$2');
-    }
     write(base+slug+'/',page);
   });
   const ko=['룰렛 돌리기 · 랜덤 돌림판 뽑기','랜덤 번호 추첨기 · 무작위 번호 뽑기와 로또 6/45','사다리타기 게임 · 엑셀 명단으로 사다리 뽑기','랜덤 팀 나누기 · 점수로 균형 맞추기','동전 던지기 · 앞면 뒷면 코인 토스','주사위 굴리기 · 3D 주사위 1~12개','무료 미니게임 모음'];

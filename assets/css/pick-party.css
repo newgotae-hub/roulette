@@ -221,3 +221,24 @@ html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] #hero-title{
 #party-report:not([hidden])+#party-finish{border-top:0;padding-top:8px}
 #party-finish button{padding:5px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.35}
 #party-restore{font-size:13px;min-height:35px}
+
+/* Sample calculations never touch the roster or the live result panel. */
+body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
+.party-manual article{margin-block:26px 0}
+.party-manual :is(h2,h3,strong){overflow-wrap:anywhere;text-wrap:pretty}
+.party-exercise{border:1px solid #dfe4ed;border-radius:16px;margin:22px 0 30px;padding:14px 20px 20px;min-inline-size:0;background:#f8fafc}
+.party-exercise legend{padding-inline:6px;margin-inline-start:-6px;max-width:100%;font-size:13px;line-height:1.6;font-weight:570;color:#4f5d76}
+.party-exercise>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) minmax(0,1.15fr);gap:14px;align-items:end}
+.party-exercise[data-exercise=orbit]>div{grid-template-columns:1fr 1.1fr}
+.party-exercise :is(input,select,output){display:block;box-sizing:border-box;width:100%;padding:9px 12px;min-height:44px;height:auto;border:1px solid #dce1eb;border-radius:10px;font-size:16px;line-height:1.4;color:var(--rp-ink);background:white;font-weight:580;font-variant-numeric:tabular-nums}
+.party-exercise output{border-color:transparent;background:#e6edf6;font-size:18px;font-weight:760;letter-spacing:.01em;text-align:center}
+.party-exercise output.mistake{font-size:14px;font-weight:600;color:#922c23;background:#fff0ed}
+.party-exercise strong{display:block;margin:0 0 6px;font-size:14px;line-height:1.4;color:#324461;font-weight:690}
+.party-exercise strong span{color:#65708a;font-size:12px;font-weight:500;white-space:nowrap}
+@media(max-width:680px){
+  body[data-rp-page] main>.party-manual{padding-top:20px}
+  .party-exercise{padding:8px 13px 14px}
+  .party-exercise>div,.party-exercise[data-exercise=orbit]>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
+  .party-exercise[data-exercise=orbit] label,.exercise-result{grid-column:1/-1}
+  .party-exercise :is(input,select,output){padding-inline:8px}
+}

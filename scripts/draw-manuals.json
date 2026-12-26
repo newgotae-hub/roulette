@@ -1,0 +1,1154 @@
+{
+  "ko": {
+    "labels": [
+      "예시를 바꿔 봐도 실제 추첨에는 영향을 주지 않아요.",
+      "전체 인원",
+      "탑승 정원",
+      "남은 인원",
+      "가게 수",
+      "가게별 정원",
+      "기록 A",
+      "기록 B",
+      "기록 차이",
+      "중간 순위",
+      "최종 순위",
+      "순위 변동",
+      "순위 규칙",
+      "순위",
+      "범위를 확인해 주세요."
+    ],
+    "bus": [
+      "막차로 상품을 나눌 때",
+      "경품 수부터 맞추세요",
+      "12명이 참가하고 큰 선물 1개와 작은 선물 3개가 있다면 버스에 네 자리만 열어 두세요. 첫 칸의 이름을 ‘큰 선물’, 다음 칸을 ‘작은 선물’로 바꿔 두면 탑승 명단에서 누가 어떤 선물을 받을지 바로 읽을 수 있어요.",
+      "입구에서 순서가 바뀌는 이유",
+      "입구 앞까지 먼저 내려와도 회전 날개에 부딪히면 옆으로 튕겨 나갑니다. 실제로 입구를 통과한 구슬이 빈자리를 차지해요. 마지막 한 자리가 아슬아슬했다면 재생 속도를 0.5배로 맞추고 다시 보기를 눌러 보세요.",
+      "한 사람이 두 번 받지 않으려면",
+      "첫 추첨의 기록을 저장한 뒤 ‘당첨자 빼고 계속’을 누르면 탑승하지 않은 8명만 남아요. 동명이인은 명단 번호로 구분합니다. 한 사람이 두 줄에 적혀 있으면 각각 따로 참가하므로 추첨 전에 중복된 줄을 지워 주세요."
+    ],
+    "market": [
+      "야시장으로 모둠을 나누는 법",
+      "17명을 네 모둠으로 나누면",
+      "한 모둠에 4명씩 넣고 남는 한 사람을 첫 가게에 더하면 정원은 5명, 4명, 4명, 4명입니다. 준비물이 다섯 개 있는 모둠을 첫 줄에 적으세요. 늦게 온 친구가 한 명 더 합류하면 균등 배정을 다시 눌러 5명, 5명, 4명, 4명으로 맞춰요.",
+      "가게별 자리가 다를 때",
+      "책상 수에 따라 6명, 5명, 3명, 3명으로 정원을 직접 정해도 돼요. 합이 명단 인원과 같아야 출발합니다. 먼저 찬 가게는 다음 구슬을 튕겨 내고, 구슬이 빈자리가 있는 가게에 들어가야 소속이 정해져요.",
+      "경기와 당번에 같은 모둠 쓰기",
+      "가게 이름을 모둠 이름으로 쓰면 결과를 옮길 때 팀을 다시 만들 필요가 없어요. 경기할 때는 대진표, 청소 순서를 정할 때는 당번표를 선택하세요. 다음 화면에서 ‘팀별 명단’을 열면 구성원까지 확인할 수 있습니다."
+    ],
+    "race": [
+      "오리 경주에서 접전을 판정하는 법",
+      "두 기록이 같은 순간처럼 보일 때",
+      "A가 12.1482초, B가 12.1571초에 결승선을 지났다면 차이는 0.0089초예요. 눈으로는 동시에 도착한 듯 보여도 결과판에서 두 오리의 기록과 1·2위 차이를 따로 확인할 수 있어요.",
+      "결승선 직전의 역전",
+      "물살을 타면 속도가 붙고 소용돌이를 만나면 앞서던 오리도 뒤처질 수 있어요. 게임은 1초를 120단계로 나눕니다. 같은 단계에서 두 마리가 선을 넘으면 직전과 직후의 위치로 각 오리가 선을 통과한 시각을 계산해요.",
+      "1등부터 바로 발표 시작하기",
+      "경주를 시작하기 전에 첫 발표자를 1등으로 정할지 합의하세요. 경주가 끝나면 ‘이 순서로 발표하기’를 눌러 순위를 시간표로 옮길 수 있어요. 발표 시간을 입력한 뒤 다시 섞지 않고 첫 사람부터 타이머를 시작하면 됩니다."
+    ],
+    "bridge": [
+      "흔들다리에서 누가 가장 많이 따라잡았을까",
+      "중간 7위에서 결승 2위로",
+      "중간 지점을 일곱 번째로 지나 결승선에 두 번째로 도착했다면 다섯 계단을 오른 거예요. 결과판에 +5가 표시됩니다. 중간 1위가 최종 4위로 들어오면 반대로 −3입니다.",
+      "물에 빠지면 탈락할까",
+      "다리 틈으로 빠져도 물에 닿으면 다시 튀어 오릅니다. 회전하는 장애물에 밀려 뒤로 가거나 발판을 밟아 앞설 수도 있어요. 중간 순위는 처음 절반을 통과했을 때 한 번만 기록하므로 뒤로 밀려도 새로 매기지 않아요.",
+      "결승 1등과 역전상을 따로 정하기",
+      "결승 순위와 중간 이후의 순위 변동은 다른 기록이에요. 역전상을 따로 준다면 같은 폭으로 오른 참가자에게 상을 어떻게 나눌지 미리 정하세요. 엑셀 저장 파일에서 도착 시간, 중간 순위, 물에 빠진 횟수를 함께 비교할 수 있어요."
+    ],
+    "orbit": [
+      "국기 원 탈출의 순위 규칙",
+      "같은 기록을 두 방식으로 읽어 보세요",
+      "A가 4.21초, B가 5.33초, C가 8.04초에 원을 빠져나왔다고 해 볼게요. 먼저 탈출에서는 A가 1등이에요. 최후 생존에서는 가장 오래 원 안에 있었던 C가 1등입니다. 아래 예시에서 규칙을 바꿔 차이를 확인하세요.",
+      "틈에 닿았는데 탈출이 안 된 이유",
+      "국기 공의 일부가 바깥에 걸쳐 있어도 아직 경기 중이에요. 공 전체가 가장 바깥쪽 고리를 벗어나야 시간이 찍힙니다. 다중 링에서는 안쪽 고리 두 개를 빠져나가도 마지막 고리의 틈이 돌아올 때까지 튕길 수 있어요.",
+      "진행자가 규칙을 바꾸기 전에",
+      "끝난 경기에서 첫 공과 마지막 공의 탈출 시간 차이를 확인하고 기록을 저장하세요. 위 게임에서 규칙을 바꾸면 이전 결과가 지워져요. 같은 경기를 확인하려면 다시 보기를, 새 출발 조건으로 겨루려면 새로 뽑기를 누르세요."
+    ]
+  },
+  "en": {
+    "labels": [
+      "Try this example without changing the draw.",
+      "Participants",
+      "Bus seats",
+      "Left to draw",
+      "Stalls",
+      "Places at each stall",
+      "Time A",
+      "Time B",
+      "Time gap",
+      "Halfway rank",
+      "Finish rank",
+      "Places gained",
+      "Ranking rule",
+      "Finish order",
+      "Check the ranges."
+    ],
+    "bus": [
+      "Giving out prizes on the last bus",
+      "Count the prizes first",
+      "Suppose 12 people enter a draw for one large prize and three small ones. Open four seats. Name the first row “Large prize” and the second “Small prize” so you can read the passenger list straight from the screen when you hand them out.",
+      "Who gets the last seat?",
+      "A ball can reach the entrance first and still bounce off the rotating paddle. The seat goes to the ball that crosses the entrance. For a close call, set playback to 0.5× and replay the round to watch the last two balls approach the door.",
+      "One prize per person",
+      "Save the first result, then continue without the winners. Eight entries will remain. List numbers distinguish two people with the same name. If someone appears twice by mistake, remove the extra row before starting. Each row gets its own ball."
+    ],
+    "market": [
+      "Planning groups for the night market",
+      "Four stalls for 17 people",
+      "Four people at each stall leaves one extra place. The first stall gets it, so the capacities are 5, 4, 4 and 4. Put the table with five sets of supplies first. If a latecomer joins, balance again to get 5, 5, 4 and 4.",
+      "When tables have different sizes",
+      "A room with tables for 6, 5, 3 and 3 can use those exact capacities. The total must match the list before play starts. A full stall bounces the next ball away. Membership becomes final only when a ball enters a stall with a vacancy.",
+      "Keep the same groups for the next activity",
+      "Name the stalls after your teams. After the draw, open a bracket for a tournament or a duty roster for cleanup. Expand the team list on the next page to check the people in each group before printing."
+    ],
+    "race": [
+      "Calling a close duck race",
+      "Two finishes in a blink",
+      "Duck A crosses at 12.1482 seconds and duck B at 12.1571. The gap is just 0.0089 seconds. Even if they appear to arrive together, the results show the individual times and the gap between the first two ducks.",
+      "A lead can disappear",
+      "A wave can boost a duck while a whirlpool slows the leader. The simulation advances 120 times a second. If two ducks cross during one step, each crossing time is estimated from its positions just before and after the line.",
+      "Turn the finish order into a speaking schedule",
+      "Agree before the start whether the winner will speak first. When the race ends, send the order to the presentation planner. Set the speaking time and the breaks, then start the first timer without shuffling the list again."
+    ],
+    "bridge": [
+      "Reading comebacks on Wobble Bridge",
+      "From seventh at halfway to second",
+      "A runner who passes the midpoint seventh and finishes second gains five places. The result shows +5. A runner who leads at halfway but finishes fourth gets −3. The change measures positions, not seconds.",
+      "Does falling in end the race?",
+      "The river sends runners back up. A rotating obstacle can knock them back, and a springboard can launch them forward. Only the first crossing of the midpoint counts, even if a runner gets knocked behind it later.",
+      "Recognizing two different achievements",
+      "The winner and the runner who gained the most places can be different people. For a comeback prize, agree how to handle a tie beforehand. Save the spreadsheet to compare finish times, halfway positions and falls into the water for everyone."
+    ],
+    "orbit": [
+      "How to rank a circle escape",
+      "Read the same times two ways",
+      "A clears the ring at 4.21 seconds, B at 5.33 and C at 8.04. Under First out, A wins. Under Last survivor, C wins by staying inside longest. Switch the rule in the example below to see how the order changes.",
+      "Why a ball can touch the opening and stay in play",
+      "The whole ball must clear the outside edge before its time is recorded. In Triple ring a ball can pass both inner rings and still bounce around while the opening in the last ring rotates toward it.",
+      "Before you switch the game rule",
+      "Check the time from the first escape to the last and save the results. Changing the rule in the game above clears that result. Replay keeps the starting conditions for a closer look. A new draw starts a different race."
+    ]
+  },
+  "ja": {
+    "labels": [
+      "練習用の数値やルールを変えても実際の抽選には影響しません。",
+      "参加人数",
+      "乗車定員",
+      "残りの人数",
+      "屋台の数",
+      "各屋台の定員",
+      "記録 A",
+      "記録 B",
+      "タイム差",
+      "中間順位",
+      "最終順位",
+      "順位の変化",
+      "順位の決め方",
+      "順位",
+      "入力範囲を確認してください。"
+    ],
+    "bus": [
+      "最終バスで景品を配るには",
+      "景品の数だけ席を用意",
+      "12人の中から特賞を1人、参加賞を3人に渡すなら、用意する席は4つです。1行目を「特賞」、2行目を「参加賞」に変えましょう。抽選後は乗車名簿を上から読むだけで、誰にどの景品を渡すかが分かります。",
+      "最後の席を取ったのは誰？",
+      "真っ先に入口に着いた玉も、回転する羽根にぶつかると横に弾かれます。実際に入口を通過した玉が空席を取ります。最後の2人が僅差だったら、速度を0.5倍にしてリプレイで入口付近を見直しましょう。",
+      "1人につき景品は1つ",
+      "最初の結果を保存して当選者を除くと、残りの8人で次の抽選ができます。同姓同名の人は名簿の番号で区別します。同じ人を誤って2行に記入すると玉も2つになるので、抽選前に余分な行を削除してください。"
+    ],
+    "market": [
+      "夜市でグループの人数を調整する",
+      "17人を4班に分ける場合",
+      "各屋台に4人ずつ割り当てると1人余ります。先頭の屋台に1人加え、定員は5、4、4、4人になります。教材が5組ある机を先頭にしましょう。もう1人加わったら均等に配分し直すと5、5、4、4人になります。",
+      "机ごとに席の数が違う場合",
+      "6人、5人、3人、3人の机なら定員を直接指定できます。合計が名簿の人数と一致すると開始できます。満員の屋台に当たった玉は弾かれ、空きのある屋台に入った時点で班が決まります。",
+      "同じ班で試合や当番を決める",
+      "屋台の名前を班の名前にしておくと、試合の組み合わせや掃除当番を決めるときに班を作り直す手間が省けます。抽選結果からトーナメント表か当番表を開き、次の画面で各班のメンバーを確認できます。"
+    ],
+    "race": [
+      "アヒルのレースで僅差を見極める",
+      "ほぼ同時にゴールしたら",
+      "Aの記録が12.1482秒、Bが12.1571秒なら、差はわずか0.0089秒です。画面では同時に見えても、結果欄には各アヒルがゴールした時刻と、上位2羽のタイム差が表示されます。",
+      "ゴール直前の逆転",
+      "波に乗ると加速し、先頭のアヒルが渦に巻き込まれると順位が入れ替わります。ゲームは1秒を120段階に分け、同じ段階に2羽がゴールした場合も、それぞれの通過前後の位置からゴール時刻を推定します。",
+      "着順で発表を始める",
+      "1位の人から発表するかどうかをレース前に決めておきましょう。終了後に着順を発表順のツールへ移せます。持ち時間と交代の間隔を設定して、順番をシャッフルせずに最初の人のタイマーを開始します。"
+    ],
+    "bridge": [
+      "ぐらぐら橋で一番追い上げたのは？",
+      "中間7位から最終2位へ",
+      "中間地点を7番目に通過し、2番目にゴールした人は順位を5つ上げています。結果欄では「+5」です。反対に、中間で先頭だった人が4位でゴールした場合は「−3」になります。",
+      "川に落ちたら失格？",
+      "橋の隙間から落ちても水面で跳ね返り、走り続けます。回転する障害物で後ろに飛ばされたり、踏み台で一気に前に出たりします。中間順位は最初の通過時に記録されるため、押し戻されても変わりません。",
+      "優勝と追い上げ賞を分ける",
+      "最初にゴールした人と一番順位を上げた人は同じとは限りません。追い上げ賞を設ける場合、同じ数だけ順位を上げた人が複数いたときのルールを先に決めましょう。表計算用ファイルにはゴール時刻、中間順位、落水回数が残ります。"
+    ],
+    "orbit": [
+      "円からの脱出で順位を決める",
+      "同じタイムを2通りに読む",
+      "Aが4.21秒、Bが5.33秒、Cが8.04秒で脱出したとします。先に出た順ならAが1位です。最後まで残るルールなら、一番長く円の中にいたCが優勝です。下の例でルールを切り替えてみましょう。",
+      "出口に触れても記録が出ない理由",
+      "国旗の球が少しでも外の輪にかかっていれば、まだ競技中です。球全体が外周を抜けた瞬間に時刻が記録されます。三重の輪では内側の2つを通過しても、最後の隙間が回ってくるまで弾かれることがあります。",
+      "ルールを変える前に",
+      "最初と最後の脱出時刻の差を確認して結果を保存しましょう。上のゲームでルールを変えると前の結果は消えます。同じ条件で見直すときはリプレイ、新しい条件で競うときは再抽選を選びます。"
+    ]
+  },
+  "zh-cn": {
+    "labels": [
+      "随意调整这个例子，不会改变上方的实际抽签。",
+      "参加人数",
+      "座位数",
+      "剩余人数",
+      "摊位数",
+      "各摊位名额",
+      "用时 A",
+      "用时 B",
+      "用时差",
+      "中途排名",
+      "最终排名",
+      "名次变化",
+      "排名规则",
+      "排名",
+      "请检查输入范围。"
+    ],
+    "bus": [
+      "用末班车分发奖品",
+      "先数奖品再设座位",
+      "12个人参加抽奖，奖品有一份大礼和三份小礼，车上只需开放四个座位。把第一行的名称改成“大奖”，第二行改成“小奖”。活动结束后照着乘客名单念，就能把对应的礼物交给每位获奖者。",
+      "谁抢到了最后一个座位？",
+      "最先滚到车门口的球也可能被旋转的叶片弹开。座位归真正穿过入口的球。如果最后两颗球几乎同时挤到门前，可把播放速度调到0.5倍，回放这一轮，看看它们经过叶片的路线。",
+      "每人限领一份",
+      "保存第一轮结果，移除中奖者后继续，名单就只剩8人。同名的人可以靠名单序号区分。如果同一个人被误填了两次，要在出发前删去多余的那一行，因为每一行都会生成一颗球。"
+    ],
+    "market": [
+      "在夜市安排小组人数",
+      "17个人分成4组",
+      "每个摊位先安排4人，多出来的一个名额加到第一个摊位。四组的名额依次是5、4、4、4。把备有五份材料的桌子放在第一行。如果又来了一位同学，重新平均分配，人数就会变成5、5、4、4。",
+      "桌子大小不一样怎么办？",
+      "假如四张桌子分别能坐6人、5人、3人、3人，也可以手动设置各摊位的上限。名额总数和名单人数相同才能开始。已经满员的摊位会弹开下一颗球，直到球进入还有位置的摊位才确定分组。",
+      "比赛和轮值沿用原来的组",
+      "把摊位改成各队的名称，抽完就能直接编排比赛或值日。选择对阵表安排淘汰赛，选择值日表轮流清扫教室。到下一页展开队员名单，核对每组成员，再打印给大家。"
+    ],
+    "race": [
+      "小鸭比赛如何判断谁先到",
+      "看起来同时过线",
+      "如果A鸭在12.1482秒越过终点，B鸭在12.1571秒过线，两者只差0.0089秒。即使肉眼分不出先后，也能在结果栏中查看每只小鸭的用时，另有一栏专门显示第一名和第二名的时间差。",
+      "终点前还有机会反超",
+      "借着浪头，小鸭会突然加速。遇到漩涡，领先的小鸭也可能掉队。游戏把每秒的运动拆成120步。如果两只小鸭在同一步过线，就根据每只小鸭越线前后的位置估算各自的过线时间。",
+      "按比赛结果安排发言",
+      "开赛前约好是不是由第一名先发言。比赛结束后把名次直接送到发言顺序工具，填好每个人的发言时长和换人间隔。保留原来的顺序，启动第一位发言人的计时器，就可以照着时间表开始了。"
+    ],
+    "bridge": [
+      "谁在摇摇桥的后半段反超最多",
+      "从中途第七到终点第二",
+      "一名选手第七个经过桥的中点，第二个抵达终点，说明后半程净升了5位，成绩旁会显示“+5”。如果通过中点时排名第一，最终却是第四名，变化就是“−3”。这个数字按名次计算。",
+      "落水就被淘汰吗？",
+      "从桥板的空隙掉下去，选手会从水面弹回，接着跑。旋转的障碍可能把人往后拍，弹板也能把人往前送。每名选手只在第一次经过中点时记录中途排名，后来被撞回去也不会重算。",
+      "分开颁发冠军与逆袭奖",
+      "率先冲线的人和后半程进步最大的人可能不同。如果另设逆袭奖，先约好多人上升相同名次时如何分奖。结束后保存电子表格，对照所有人的到达时间、中途排名和落水次数，就能复盘这场比赛。"
+    ],
+    "orbit": [
+      "国旗球逃出圆环后如何排名",
+      "同一组用时，两种读法",
+      "假设A在4.21秒、B在5.33秒、C在8.04秒逃出圆环。按最先逃脱的规则，A拿第一。比谁坚持得最久，则是最后才离开圆环的C获胜。切换下方示例中的规则，观察顺序如何变化。",
+      "碰到缺口为什么还不算？",
+      "只要球的一部分还压在最外圈上，比赛就在继续。整颗国旗球完全越过外缘，系统才会记录逃脱时间。选择三重圆环时，球就算已经穿过里面两层，也可能在第三层来回反弹，等待旋转的缺口转过来。",
+      "切换实际比赛规则之前",
+      "先查看第一颗球和最后一颗球逃脱的时间差，把需要的结果保存下来。切换上方游戏的规则会清空这次成绩。想看清刚才的路线可以回放，想换一组出发条件再比一次则重新抽签。"
+    ]
+  },
+  "zh-tw": {
+    "labels": [
+      "可以試著調整範例，不會影響上方的實際抽籤。",
+      "參加人數",
+      "座位數",
+      "剩餘人數",
+      "攤位數",
+      "各攤位名額",
+      "成績 A",
+      "成績 B",
+      "時間差",
+      "中途排名",
+      "最終排名",
+      "名次變化",
+      "排名方式",
+      "名次",
+      "請檢查輸入範圍。"
+    ],
+    "bus": [
+      "用末班車分配獎品",
+      "依照獎品數量開放座位",
+      "假設有12個人參加抽獎，準備了一份大禮和三份小禮，車上只要開放四個座位。第一列改成「大獎」，第二列填上「小獎」。活動結束後，主持人照乘客名單依序唱名，就能將每份獎品交給對的人。",
+      "誰搶到最後一席？",
+      "第一顆滾到車門前的球可能被旋轉的葉片彈開。真正通過入口的球才拿得到座位。若最後兩顆球同時擠在門口，可以將播放速度調成0.5倍，重播剛才的過程，看看哪一顆先穿過葉片。",
+      "每人限拿一份獎品",
+      "先儲存第一輪的結果，排除得獎者後繼續，名單就只剩8人。同名的參加者可用名單序號區分。若同一位參加者被誤登兩次，記得出發前先刪掉多餘的那一列，因為每列都會產生一顆球。"
+    ],
+    "market": [
+      "在夜市安排各組人數",
+      "17個人分成4組",
+      "每個攤位先安排4人，剩下的一個名額加到第一攤，四組的名額依序是5、4、4、4。把備有五份材料的桌子排在最前面。若有一位同學臨時加入，重新平均分配後就會變成5、5、4、4。",
+      "每張桌子的座位數不同",
+      "如果四張桌子分別能坐6人、5人、3人、3人，可以手動設定各攤位的上限。名額加總必須等於名單人數才能開始。已經額滿的攤位會彈開下一顆球，球落進還有空位的攤位後才確定組別。",
+      "比賽和輪值沿用這次的分組",
+      "把攤位名稱換成隊名，抽完即可沿用原本的隊伍。要打淘汰賽就開啟對戰表，要輪流打掃教室就選值日表。到下一頁展開隊員名單，核對各組的成員，再把表格印給大家。"
+    ],
+    "race": [
+      "小鴨競賽如何判定誰先抵達",
+      "看起來同時過線",
+      "若A鴨在12.1482秒通過終點，B鴨在12.1571秒過線，兩隻只差0.0089秒。就算肉眼看不出先後，結果欄也會列出每隻小鴨的成績，並另外標出第一名與第二名的時間差。",
+      "終點前還有機會逆轉",
+      "順著浪頭可以加速，碰上漩渦時，原本領先的小鴨也可能被追過。遊戲將每秒的移動拆成120步。如果兩隻小鴨在同一步過線，就依照牠們各自通過終點前後的位置，推算過線的時間。",
+      "照完賽名次安排上台順序",
+      "比賽前先說好是否由第一名先上台。比賽結束後，把結果送到上台順序工具，設定每個人的報告時間和換場間隔。保留原本的順序，啟動第一位報告者的計時器，就可以照著時間表開始。"
+    ],
+    "bridge": [
+      "誰在搖搖橋的後半段追得最快",
+      "中途第七，終點第二",
+      "一名選手第七個通過橋的中點，第二個抵達終點，代表後半段進步了5名，成績旁會顯示「+5」。如果通過中點時排第一，最後卻是第四名，名次變化就是「−3」。",
+      "落水會被淘汰嗎？",
+      "從橋板的縫隙掉下去，選手會從水面彈回來繼續跑。旋轉的障礙物可能把人往後打，彈跳板也能把人往前送。中途排名只記錄每個人第一次通過中點的順序，之後被撞回去也不會重算。",
+      "冠軍和最佳進步獎分開頒",
+      "率先衝線的選手和後半段進步最多的選手可能是不同人。如果要頒進步獎，先說好有兩人進步相同名次時如何分獎。完賽後儲存試算表，就能比對每個人的抵達時間、中途排名和落水次數。"
+    ],
+    "orbit": [
+      "國旗球逃出圓環後怎麼排名",
+      "同一組紀錄，兩種玩法",
+      "假設A在4.21秒、B在5.33秒、C在8.04秒逃出圓環。比誰先逃出時，A是第一名。比誰待得最久，最後才離開圓環的C就獲勝了。試著切換下方範例的規則，看看排名怎麼變。",
+      "碰到缺口為什麼還在場內？",
+      "只要球還有一部分壓在最外圈上，比賽就會繼續。整顆國旗球完全越過外緣才會記下逃脫時間。在三重圓環中，球即使已經穿過內側兩圈，也可能在第三圈來回反彈，等到缺口轉過來。",
+      "切換正式比賽規則之前",
+      "先看看第一顆和最後一顆球逃出的時間差，並儲存需要的結果。更改上方遊戲的規則會清除這次的成績。想看清剛才的路線就選擇重播，想換一組起始條件再比一次就重新抽籤。"
+    ]
+  },
+  "es": {
+    "labels": [
+      "Prueba este ejemplo sin cambiar el sorteo.",
+      "Participantes",
+      "Asientos",
+      "Quedan",
+      "Puestos",
+      "Plazas por puesto",
+      "Tiempo A",
+      "Tiempo B",
+      "Diferencia",
+      "Puesto a mitad de camino",
+      "Puesto final",
+      "Puestos ganados",
+      "Criterio",
+      "Clasificación",
+      "Revisa los límites."
+    ],
+    "bus": [
+      "Repartir premios con el último autobús",
+      "Abre un asiento por premio",
+      "Imagina que hay 12 participantes, un premio grande y tres pequeños. Abre cuatro plazas. Llama a la primera fila «Premio grande» y a la segunda «Premio pequeño». Al repartirlos podrás leer en la lista de pasajeros qué le toca a cada persona.",
+      "¿Quién ocupa la última plaza?",
+      "La bola que llega primero a la puerta puede rebotar contra la pala giratoria. La plaza se asigna al cruzar la entrada. Si dos bolas se disputan el último asiento, elige la velocidad 0,5× y repite la jugada para ver el cruce.",
+      "Un premio por persona",
+      "Guarda el resultado y continúa sin los ganadores. Quedarán ocho personas. El número de la lista distingue a quienes se llaman igual. Si alguien figura dos veces por error, borra la fila que sobra antes de empezar. Cada fila recibe una bola."
+    ],
+    "market": [
+      "Organizar equipos en el mercado nocturno",
+      "Cuatro puestos para 17 personas",
+      "Si asignas cuatro plazas a cada puesto, sobra una. Se añade al primero y el reparto queda en 5, 4, 4 y 4. Pon primero la mesa que tenga cinco juegos de materiales. Si llega una persona más, vuelve a equilibrar para obtener 5, 5, 4 y 4.",
+      "Mesas de distintos tamaños",
+      "También puedes fijar aforos de 6, 5, 3 y 3. La suma debe coincidir con la lista. Un puesto lleno hace rebotar la siguiente bola. El equipo queda asignado cuando la bola entra en un puesto con sitio libre.",
+      "Conservar los equipos",
+      "Pon a cada puesto el nombre del equipo. Tras el sorteo, abre un cuadro de eliminatorias para competir o una tabla de turnos para recoger el aula. Despliega la lista en la página siguiente para comprobar quién integra cada equipo."
+    ],
+    "race": [
+      "Decidir una carrera de patos muy ajustada",
+      "Dos llegadas casi simultáneas",
+      "Si A cruza la meta en 12,1482 segundos y B en 12,1571, solo los separan 0,0089 segundos. Aunque parezca un empate, puedes consultar el tiempo de cada pato y la diferencia entre los dos primeros.",
+      "Un cambio de líder en la recta final",
+      "Una ola puede acelerar a un pato y un remolino frenar al líder. La simulación avanza 120 pasos por segundo. Si dos patos cruzan en el mismo paso, se estima el instante de cada cruce a partir de la posición anterior y posterior a la línea.",
+      "Usar la llegada para las exposiciones",
+      "Acordad antes de salir si el ganador hablará primero. Al acabar, pasa el orden al planificador de exposiciones, fija los minutos por persona y las pausas. Inicia el primer cronómetro sin volver a mezclar la lista."
+    ],
+    "bridge": [
+      "Quién remontó más en el puente colgante",
+      "Del séptimo puesto al segundo",
+      "Pasar por la mitad del puente en séptimo lugar y acabar segundo supone ganar cinco puestos. Verás +5 en el resultado. Si quien lideraba a mitad de camino termina cuarto, el cambio será de −3.",
+      "¿Caer al agua elimina a alguien?",
+      "El río impulsa a los corredores de vuelta al puente. Una pala puede empujarlos hacia atrás y un trampolín los puede lanzar hacia delante. Solo se registra el primer paso por la mitad del puente, incluso si vuelven atrás.",
+      "Premiar la remontada",
+      "El ganador y quien ganó más posiciones pueden ser personas distintas. Si hay premio a la remontada, decidid antes cómo repartirlo en caso de empate. Guarda la hoja de cálculo para comparar tiempos, puestos intermedios y caídas al agua."
+    ],
+    "orbit": [
+      "Cómo se clasifica una fuga del círculo",
+      "Dos formas de leer los mismos tiempos",
+      "A sale en 4,21 segundos, B en 5,33 y C en 8,04. Si gana el primero en salir, vence A. Si se premia a quien resiste más, gana C. Cambia el criterio del ejemplo para comparar las dos clasificaciones.",
+      "Tocar la abertura no basta",
+      "El tiempo se registra cuando la bola entera ha superado el borde exterior. En el modo de tres aros puede atravesar los dos primeros y seguir rebotando mientras espera a que gire la abertura del último.",
+      "Antes de cambiar la regla",
+      "Consulta el intervalo entre la primera y la última salida y guarda el resultado. Cambiar la regla en el juego de arriba borra esa ronda. La repetición conserva las condiciones de salida. Un sorteo nuevo las cambia."
+    ]
+  },
+  "pt-br": {
+    "labels": [
+      "Altere o exemplo sem mexer no sorteio.",
+      "Participantes",
+      "Assentos",
+      "Restam",
+      "Barracas",
+      "Vagas por barraca",
+      "Tempo A",
+      "Tempo B",
+      "Diferença",
+      "Posição na metade",
+      "Posição final",
+      "Posições ganhas",
+      "Critério",
+      "Classificação",
+      "Confira os limites."
+    ],
+    "bus": [
+      "Como distribuir prêmios no último ônibus",
+      "Reserve um lugar por prêmio",
+      "Se 12 pessoas disputam um prêmio grande e três pequenos, abra quatro lugares. Dê o nome de “Prêmio grande” à primeira linha e “Prêmio pequeno” à segunda. Na hora da entrega, basta ler a lista de passageiros para saber o que cada pessoa ganhou.",
+      "Quem fica com o último lugar?",
+      "A bolinha que chega primeiro à porta pode bater na pá giratória e voltar. Só ocupa o lugar quem atravessa a entrada. Se a disputa for apertada, reduza a velocidade para 0,5× e reveja as duas últimas bolinhas de perto.",
+      "Um prêmio por pessoa",
+      "Salve o resultado e continue sem os vencedores. Sobram oito participantes. O número da lista distingue pessoas com o mesmo nome. Se repetiu alguém por engano, apague a linha extra antes de começar. Cada linha recebe uma bolinha."
+    ],
+    "market": [
+      "Como montar equipes na feira noturna",
+      "Quatro barracas para 17 pessoas",
+      "Com quatro lugares em cada barraca, sobra uma pessoa. A vaga extra vai para a primeira, e a divisão fica em 5, 4, 4 e 4. Coloque no topo a mesa com cinco kits. Se mais alguém chegar, equilibre de novo para obter 5, 5, 4 e 4.",
+      "Mesas com tamanhos diferentes",
+      "Você pode definir capacidades de 6, 5, 3 e 3. A soma precisa bater com o total da lista. A barraca lotada rebate a próxima bolinha, que só entra em uma equipe ao cair numa barraca com vaga.",
+      "Use as mesmas equipes em outra atividade",
+      "Troque os nomes das barracas pelos das equipes. No fim do sorteio, abra uma chave de mata-mata para disputar um torneio ou uma escala para organizar a limpeza. Na página seguinte, expanda a lista para conferir os integrantes."
+    ],
+    "race": [
+      "Como decidir uma corrida de patos apertada",
+      "Duas chegadas quase juntas",
+      "Se A cruza a linha em 12,1482 segundos e B em 12,1571, a diferença é de apenas 0,0089 segundo. Mesmo que pareça um empate, o painel mostra o tempo de cada pato e a diferença entre os dois primeiros.",
+      "Uma virada perto da linha",
+      "Uma onda pode acelerar um pato e um redemoinho pode segurar o líder. A simulação avança 120 etapas por segundo. Se dois patos cruzam na mesma etapa, a posição antes e depois da linha permite estimar o instante de cada chegada.",
+      "Da corrida para a apresentação",
+      "Combine antes da largada se quem vencer vai falar primeiro. Depois, envie a ordem de chegada para o cronograma de apresentações. Ajuste o tempo de fala e os intervalos e inicie o primeiro cronômetro sem embaralhar de novo."
+    ],
+    "bridge": [
+      "Quem recuperou mais posições na ponte?",
+      "De sétimo para segundo",
+      "Passar pelo meio da ponte em sétimo e terminar em segundo significa ganhar cinco posições. O resultado mostra +5. Se o líder da metade da prova terminar em quarto, a variação será de −3.",
+      "Cair na água elimina o corredor?",
+      "O rio joga o corredor de volta para cima. Uma pá pode empurrá-lo para trás e uma mola pode lançá-lo adiante. A posição no meio da ponte só é registrada na primeira passagem, mesmo que ele seja empurrado de volta.",
+      "Premie a recuperação",
+      "O primeiro a chegar e quem mais avançou podem ser pessoas diferentes. Para dar um prêmio de recuperação, combine antes como tratar empates. Salve a planilha para comparar tempos finais, posições na metade do percurso e quedas na água."
+    ],
+    "orbit": [
+      "Como classificar as saídas do círculo",
+      "Duas leituras dos mesmos tempos",
+      "A sai em 4,21 segundos, B em 5,33 e C em 8,04. Se o objetivo é sair primeiro, A vence. Se for ficar por mais tempo, C ganha. Mude o critério no exemplo para ver a ordem se inverter.",
+      "Encostar na abertura é suficiente?",
+      "O tempo só é registrado quando a bola inteira passa pela borda externa. No modo de três aros, a bola pode atravessar os dois primeiros e continuar quicando enquanto a abertura do último gira em sua direção.",
+      "Antes de mudar a regra",
+      "Veja o intervalo entre a primeira e a última saída e salve o resultado. Trocar a regra no jogo acima apaga a rodada. Use a repetição para rever a mesma disputa ou um novo sorteio para mudar as condições da largada."
+    ]
+  },
+  "fr": {
+    "labels": [
+      "Modifiez cet exemple sans toucher au tirage.",
+      "Participants",
+      "Sièges",
+      "Personnes restantes",
+      "Stands",
+      "Places par stand",
+      "Temps A",
+      "Temps B",
+      "Écart",
+      "Rang à mi-parcours",
+      "Rang final",
+      "Places gagnées",
+      "Règle",
+      "Classement",
+      "Vérifiez les limites."
+    ],
+    "bus": [
+      "Distribuer les lots du dernier bus",
+      "Un siège pour chaque lot",
+      "Pour 12 participants, un gros lot et trois petits, ouvrez quatre places. Nommez la première ligne « Gros lot » et la seconde « Petit lot ». Au moment de la remise, la liste des passagers indique directement le cadeau de chacun.",
+      "À qui revient la dernière place ?",
+      "La bille qui atteint la porte en tête peut rebondir sur la pale en rotation. La place revient à celle qui franchit l’entrée. En cas de doute, réglez la vitesse sur 0,5× et regardez le ralenti à l’approche des deux dernières billes.",
+      "Un seul lot par personne",
+      "Enregistrez le résultat, puis continuez sans les gagnants. Il reste huit personnes. Le numéro de liste distingue les homonymes. Une personne figure deux fois par erreur ? Retirez la ligne en trop avant le départ, car chaque ligne donne droit à une bille."
+    ],
+    "market": [
+      "Composer les équipes du marché de nuit",
+      "Quatre stands pour 17 personnes",
+      "Avec quatre places par stand, il reste une personne. Le premier stand reçoit la place supplémentaire, soit 5, 4, 4 et 4 places. Mettez en tête la table qui dispose de cinq jeux de matériel. Si une personne arrive, rééquilibrez pour obtenir 5, 5, 4 et 4.",
+      "Des tables de tailles différentes",
+      "Vous pouvez fixer les capacités à 6, 5, 3 et 3. Leur somme doit correspondre à la liste. Un stand complet repousse la bille suivante. Elle rejoint une équipe dès son entrée dans un stand où il reste de la place.",
+      "Garder les mêmes groupes",
+      "Donnez aux stands les noms des équipes. Après le tirage, ouvrez un tableau de tournoi pour les rencontres ou un planning de service pour le rangement. Dépliez la liste des équipes sur la page suivante pour vérifier les membres."
+    ],
+    "race": [
+      "Départager deux canards sur la ligne",
+      "Deux arrivées en un clin d’œil",
+      "Si A passe la ligne en 12,1482 secondes et B en 12,1571, l’écart est de 0,0089 seconde. Même si les canards semblent arriver ensemble, le tableau indique leurs temps et l’écart entre les deux premiers.",
+      "Un retournement à l’arrivée",
+      "Une vague peut accélérer un canard et un tourbillon ralentir le meneur. La simulation avance de 120 pas par seconde. Si deux canards passent la ligne au même pas, leur position avant et après la ligne permet d’estimer chaque instant de passage.",
+      "Des arrivées aux exposés",
+      "Décidez avant le départ si le vainqueur prendra la parole en premier. À la fin, envoyez le classement vers le planning des exposés. Réglez la durée des interventions et les pauses, puis lancez le premier chronomètre en gardant cet ordre."
+    ],
+    "bridge": [
+      "Qui a le plus remonté sur le pont ?",
+      "De la septième à la deuxième place",
+      "Passer au milieu du pont en septième position et terminer deuxième fait gagner cinq places. Le résultat affiche +5. Si le meneur à mi-parcours finit quatrième, la variation est de −3.",
+      "Une chute dans l’eau élimine-t-elle un coureur ?",
+      "La rivière renvoie les coureurs vers le haut. Une pale peut les repousser et un tremplin les propulser en avant. Seul le premier passage à mi-parcours compte, même si un choc renvoie ensuite un coureur en arrière.",
+      "Récompenser la remontée",
+      "Le premier à franchir la ligne et la personne qui a gagné le plus de places peuvent être différents. Pour un prix de la remontée, prévoyez les ex æquo. Enregistrez le tableau pour comparer les temps, les rangs à mi-parcours et les chutes dans l’eau."
+    ],
+    "orbit": [
+      "Classer les sorties du cercle",
+      "Deux lectures des mêmes temps",
+      "A sort en 4,21 secondes, B en 5,33 et C en 8,04. Si la première sortie l’emporte, A gagne. Si le but est de rester le plus longtemps, C gagne. Changez la règle dans l’exemple pour comparer les deux classements.",
+      "Toucher l’ouverture ne suffit pas",
+      "Le temps est enregistré quand la balle entière franchit le bord extérieur. Avec trois anneaux, une balle peut passer les deux premiers et continuer de rebondir en attendant que l’ouverture du dernier arrive à sa hauteur.",
+      "Avant de changer de règle",
+      "Consultez le délai entre la première et la dernière sortie, puis enregistrez les résultats. Changer la règle du jeu ci-dessus efface la manche. Le ralenti reprend les mêmes conditions de départ. Un nouveau tirage les modifie."
+    ]
+  },
+  "de": {
+    "labels": [
+      "Änderungen im Beispiel lassen die Auslosung unberührt.",
+      "Teilnehmende",
+      "Sitzplätze",
+      "Noch im Topf",
+      "Stände",
+      "Plätze pro Stand",
+      "Zeit A",
+      "Zeit B",
+      "Abstand",
+      "Platz auf halber Strecke",
+      "Platz im Ziel",
+      "Gewonnene Plätze",
+      "Wertung",
+      "Reihenfolge",
+      "Prüfe die zulässigen Werte."
+    ],
+    "bus": [
+      "Preise mit dem letzten Bus vergeben",
+      "Ein Sitzplatz pro Preis",
+      "Bei 12 Personen, einem Hauptpreis und drei kleinen Gewinnen brauchst du vier Sitze. Nenne die erste Zeile „Hauptpreis“ und die zweite „Kleiner Gewinn“. Bei der Übergabe kannst du direkt von der Fahrgastliste ablesen, wer welchen Preis bekommt.",
+      "Wer bekommt den letzten Sitz?",
+      "Die erste Kugel vor der Tür kann am rotierenden Flügel abprallen. Den Platz erhält die Kugel, die den Eingang passiert. Wird es knapp, stell die Geschwindigkeit auf 0,5× und schau dir die letzten beiden Kugeln in der Wiederholung an.",
+      "Ein Gewinn pro Person",
+      "Speichere das Ergebnis und fahre ohne die Gewinner fort. Nun sind noch acht Personen dabei. Listennummern unterscheiden gleiche Namen. Lösche versehentliche Doppeleinträge vor dem Start, denn jede Zeile erhält eine eigene Kugel."
+    ],
+    "market": [
+      "Gruppen auf dem Nachtmarkt planen",
+      "Vier Stände für 17 Personen",
+      "Bei vier Plätzen pro Stand bleibt eine Person übrig. Der erste Stand erhält den zusätzlichen Platz. So entstehen Gruppen mit 5, 4, 4 und 4 Personen. Setze den Tisch mit fünf Materialsets an die erste Stelle. Kommt noch jemand dazu, verteile erneut auf 5, 5, 4 und 4.",
+      "Unterschiedlich große Tische",
+      "Du kannst auch 6, 5, 3 und 3 Plätze eintragen. Die Summe muss der Personenzahl entsprechen. Ein voller Stand lässt die nächste Kugel abprallen. Erst wenn sie einen freien Platz erreicht, steht ihr Team fest.",
+      "Teams weiterverwenden",
+      "Gib den Ständen die Namen der Teams. Öffne nach der Auslosung den Turnierbaum für einen Wettkampf oder den Dienstplan zum Aufräumen. Klappe auf der nächsten Seite die Teamliste auf und prüfe die Mitglieder."
+    ],
+    "race": [
+      "Ein knappes Entenrennen entscheiden",
+      "Fast gleichzeitig im Ziel",
+      "Ente A erreicht das Ziel nach 12,1482 Sekunden, Ente B nach 12,1571. Der Abstand beträgt nur 0,0089 Sekunden. Selbst wenn beide gleichauf wirken, zeigt die Tabelle die einzelnen Zeiten und den Abstand zwischen den ersten beiden Enten.",
+      "Führungswechsel vor dem Ziel",
+      "Eine Welle gibt einer Ente Schwung, ein Strudel bremst die führende Ente. Die Simulation rechnet mit 120 Schritten pro Sekunde. Überqueren zwei Enten die Linie im selben Schritt, wird die Zielzeit aus den Positionen vor und nach der Linie geschätzt.",
+      "Vom Rennen zum Vortrag",
+      "Legt vor dem Start fest, ob der Sieger zuerst spricht. Übertrage nach dem Rennen die Reihenfolge in den Vortragsplan. Stelle Redezeit und Pausen ein und starte die erste Uhr, ohne die Liste erneut zu mischen."
+    ],
+    "bridge": [
+      "Wer holt auf der Wackelbrücke am meisten auf?",
+      "Von Platz sieben auf Platz zwei",
+      "Wer die Mitte als Siebter passiert und als Zweiter ins Ziel läuft, gewinnt fünf Plätze. In der Liste steht +5. Wer auf halber Strecke führt und als Vierter ankommt, sieht dagegen −3.",
+      "Ist nach einem Sturz Schluss?",
+      "Das Wasser schleudert die Läufer wieder hoch. Ein Drehflügel kann sie zurückwerfen, ein Sprungbrett nach vorn katapultieren. Für den Zwischenstand zählt nur die erste Überquerung der Mitte, selbst wenn jemand später dahinter zurückfällt.",
+      "Eine Aufholjagd auszeichnen",
+      "Wer zuerst ankommt, hat nicht unbedingt die meisten Plätze gewonnen. Klärt vor einem Sonderpreis, was bei Gleichstand passiert. Speichere die Tabelle, um Zielzeiten, Zwischenstände und Stürze ins Wasser zu vergleichen."
+    ],
+    "orbit": [
+      "Die Flucht aus dem Kreis auswerten",
+      "Zwei Wertungen für dieselben Zeiten",
+      "A verlässt den Kreis nach 4,21 Sekunden, B nach 5,33 und C nach 8,04. Soll die erste Kugel draußen gewinnen, siegt A. Geht es ums Durchhalten, gewinnt C. Ändere die Wertung im Beispiel und vergleiche die Reihenfolgen.",
+      "Wann zählt der Ausbruch?",
+      "Erst wenn die gesamte Kugel am äußeren Rand vorbei ist, wird die Zeit erfasst. Beim Dreifachring kann eine Kugel schon beide inneren Ringe hinter sich haben und trotzdem abprallen, bis sich die letzte Öffnung zu ihr dreht.",
+      "Vor dem Regelwechsel",
+      "Prüfe die Zeitspanne zwischen erstem und letztem Ausbruch und speichere das Ergebnis. Ein Regelwechsel im Spiel oben löscht die Runde. Die Wiederholung behält die Startbedingungen bei. Eine neue Auslosung ändert sie."
+    ]
+  },
+  "it": {
+    "labels": [
+      "Modifica l’esempio senza cambiare il sorteggio.",
+      "Partecipanti",
+      "Posti sul bus",
+      "Ancora in lista",
+      "Bancarelle",
+      "Posti per bancarella",
+      "Tempo A",
+      "Tempo B",
+      "Distacco",
+      "Posizione a metà",
+      "Posizione finale",
+      "Posizioni guadagnate",
+      "Regola",
+      "Classifica",
+      "Controlla i limiti."
+    ],
+    "bus": [
+      "Distribuire i premi con l’ultimo autobus",
+      "Un posto per ogni premio",
+      "Con 12 partecipanti, un primo premio e tre premi minori servono quattro posti. Chiama la prima riga “Primo premio” e la seconda “Premio minore”. Al momento della consegna puoi leggere i nomi e i premi direttamente dall’elenco dei passeggeri.",
+      "Chi prende l’ultimo posto?",
+      "La pallina che arriva per prima alla porta può rimbalzare sulla pala rotante. Il posto va a chi attraversa l’ingresso. Se le ultime due palline sono vicine, imposta la velocità a 0,5× e rivedi il passaggio al rallentatore.",
+      "Un solo premio a testa",
+      "Salva il risultato e prosegui senza i vincitori. Restano otto persone. Il numero in elenco distingue gli omonimi. Se una persona compare due volte per errore, elimina la riga in più prima di partire. Ogni riga genera una pallina."
+    ],
+    "market": [
+      "Formare squadre al mercato notturno",
+      "Quattro bancarelle per 17 persone",
+      "Con quattro posti per banco resta una persona. Il posto in più va al primo banco, per un totale di 5, 4, 4 e 4 posti. Metti per primo il tavolo con cinque kit. Se arriva un altro partecipante, riequilibra per ottenere 5, 5, 4 e 4.",
+      "Tavoli di dimensioni diverse",
+      "Puoi impostare 6, 5, 3 e 3 posti. La somma deve coincidere con il numero di persone. Un banco pieno respinge la pallina successiva. La squadra viene assegnata quando la pallina entra in un banco con un posto libero.",
+      "Riutilizzare le squadre",
+      "Dai ai banchi i nomi delle squadre. A sorteggio concluso apri il tabellone per giocare un torneo o il calendario dei turni per riordinare l’aula. Espandi l’elenco nella pagina successiva per verificare i componenti."
+    ],
+    "race": [
+      "Decidere una gara di papere al fotofinish",
+      "Due arrivi in un attimo",
+      "Se A taglia il traguardo in 12,1482 secondi e B in 12,1571, il distacco è di appena 0,0089 secondi. Anche quando le papere sembrano appaiate, puoi leggere i singoli tempi e il divario tra le prime due.",
+      "Un sorpasso sul finale",
+      "Un’onda accelera una papera mentre un vortice può rallentare chi è in testa. La simulazione avanza di 120 passi al secondo. Se due papere arrivano nello stesso passo, il tempo di ciascuna si stima dalla posizione prima e dopo la linea.",
+      "Usare il risultato per gli interventi",
+      "Decidete prima della partenza se parlerà per primo chi vince. Trasferisci l’ordine di arrivo al programma degli interventi, regola la durata e le pause, poi avvia il primo timer senza rimescolare la lista."
+    ],
+    "bridge": [
+      "Chi ha rimontato di più sul ponte?",
+      "Dal settimo al secondo posto",
+      "Chi passa settimo a metà ponte e arriva secondo guadagna cinque posizioni. Nel risultato appare +5. Se chi era in testa a metà percorso chiude al quarto posto, la variazione è −3.",
+      "Cadere in acqua elimina il corridore?",
+      "Il fiume rilancia in alto i corridori. Una pala può respingerli e un trampolino può proiettarli in avanti. Per la classifica intermedia conta il primo passaggio a metà ponte, anche se il corridore viene poi spinto indietro.",
+      "Premiare la rimonta",
+      "Chi vince la gara e chi recupera più posizioni possono essere due persone diverse. Per un premio alla rimonta, decidete in anticipo come gestire i pari merito. Salva il foglio di calcolo per confrontare tempi finali, posizioni intermedie e cadute in acqua."
+    ],
+    "orbit": [
+      "La classifica della fuga dal cerchio",
+      "Due modi di leggere gli stessi tempi",
+      "A esce in 4,21 secondi, B in 5,33 e C in 8,04. Se vince chi esce per primo, il premio va ad A. Se conta restare dentro più a lungo, vince C. Cambia la regola nell’esempio per confrontare le classifiche.",
+      "Sfiorare l’apertura non basta",
+      "Il tempo si registra quando tutta la pallina supera il bordo esterno. Con il triplo anello, la pallina può superare i due cerchi interni e continuare a rimbalzare in attesa che l’apertura dell’ultimo giri verso di lei.",
+      "Prima di cambiare regola",
+      "Controlla l’intervallo tra la prima e l’ultima uscita e salva la classifica. Cambiare la regola nel gioco in alto cancella il risultato. La ripetizione mantiene le stesse condizioni iniziali. Un nuovo sorteggio le cambia."
+    ]
+  },
+  "nl": {
+    "labels": [
+      "Pas dit voorbeeld aan zonder de loting te veranderen.",
+      "Deelnemers",
+      "Zitplaatsen",
+      "Nog te loten",
+      "Kramen",
+      "Plekken per kraam",
+      "Tijd A",
+      "Tijd B",
+      "Tijdsverschil",
+      "Plek halverwege",
+      "Eindpositie",
+      "Plaatsen gewonnen",
+      "Spelregel",
+      "Uitslag",
+      "Controleer de grenzen."
+    ],
+    "bus": [
+      "Prijzen verdelen met de laatste bus",
+      "Eén zitplaats per prijs",
+      "Doen er 12 mensen mee voor één hoofdprijs en drie kleine prijzen? Maak vier stoelen vrij. Noem de eerste rij ‘Hoofdprijs’ en de tweede ‘Kleine prijs’. Bij de uitreiking lees je op de passagierslijst meteen wie welke prijs krijgt.",
+      "Wie pakt de laatste plek?",
+      "De eerste bal bij de deur kan afketsen op de draaiende wiek. De zitplaats gaat naar de bal die echt door de ingang gaat. Zet de snelheid op 0,5× en bekijk de herhaling als twee ballen vlak na elkaar naar binnen rollen.",
+      "Eén prijs per persoon",
+      "Sla de uitslag op en ga verder zonder de winnaars. Er blijven acht deelnemers over. Het lijstnummer onderscheidt mensen met dezelfde naam. Staat iemand per ongeluk dubbel op de lijst, verwijder dan de extra regel voor de start. Elke regel krijgt een eigen bal."
+    ],
+    "market": [
+      "Teams vormen op de avondmarkt",
+      "Vier kramen voor 17 mensen",
+      "Bij vier plekken per kraam blijft er één persoon over. De eerste kraam krijgt de extra plek, dus de verdeling is 5, 4, 4 en 4. Zet de tafel met vijf sets materiaal bovenaan. Komt er nog iemand bij, verdeel dan opnieuw voor 5, 5, 4 en 4.",
+      "Tafels van verschillend formaat",
+      "Je kunt ook 6, 5, 3 en 3 plekken invullen. Het totaal moet gelijk zijn aan het aantal deelnemers. Een volle kraam kaatst de volgende bal terug. Pas als de bal in een kraam met een vrije plek valt, ligt het team vast.",
+      "Dezelfde groepen houden",
+      "Geef de kramen de namen van je teams. Open na de loting het toernooischema voor wedstrijden of het takenrooster om op te ruimen. Klap op de volgende pagina de teamlijst open om de leden te controleren."
+    ],
+    "race": [
+      "Een spannende eendenrace beoordelen",
+      "Bijna tegelijk over de streep",
+      "Eend A finisht na 12,1482 seconden en B na 12,1571. Dat scheelt maar 0,0089 seconde. Ook als ze gelijk lijken te eindigen, zie je van elke eend de tijd en apart het verschil tussen de eerste twee.",
+      "Een inhaalactie op het laatste moment",
+      "Een golf kan een eend versnellen en een draaikolk kan de koploper afremmen. De simulatie rekent met 120 stappen per seconde. Passeren twee eenden de streep in dezelfde stap, dan volgt hun tijd uit de positie vlak voor en na de streep.",
+      "Van finish naar spreekbeurt",
+      "Spreek vooraf af of de winnaar als eerste presenteert. Zet de uitslag over naar de presentatieplanner, stel de spreektijd en pauzes in en start de eerste timer zonder de lijst opnieuw te schudden."
+    ],
+    "bridge": [
+      "Wie won de meeste plaatsen op de wiebelbrug?",
+      "Van zeven naar twee",
+      "Wie halverwege zevende ligt en als tweede finisht, wint vijf plaatsen. In de uitslag staat +5. Wie halverwege aan kop ligt en als vierde binnenkomt, krijgt −3.",
+      "Lig je eruit na een val in het water?",
+      "De rivier veert de lopers weer omhoog. Een draaiende wiek kan ze terugslaan en een springplank kan ze vooruit lanceren. Alleen de eerste passage van het midden telt, ook als een loper daarna wordt teruggeduwd.",
+      "Beloon de inhaalrace",
+      "De winnaar en de loper die het meest is opgeschoven kunnen twee verschillende mensen zijn. Spreek vooraf af hoe je de prijs verdeelt als er meer lopers evenveel plekken winnen. Sla de tabel op om eindtijden, tussenstanden en valpartijen te vergelijken."
+    ],
+    "orbit": [
+      "De uitslag van de ontsnapping uit de cirkel",
+      "Dezelfde tijden, twee uitslagen",
+      "A ontsnapt na 4,21 seconden, B na 5,33 en C na 8,04. Bij de regel ‘Eerste buiten’ wint A. Gaat het erom wie het langst binnen blijft, dan wint C. Wissel in het voorbeeld van regel om de volgorde te vergelijken.",
+      "Waarom de opening aanraken niet genoeg is",
+      "De tijd telt zodra de hele bal voorbij de buitenrand is. Bij drie ringen kan de bal al door de binnenste twee zijn en toch blijven stuiteren tot de opening van de laatste ring voorbijkomt.",
+      "Voor je de regel wijzigt",
+      "Bekijk het verschil tussen de eerste en de laatste ontsnapping en sla de uitslag op. Een andere regel kiezen in het spel hierboven wist de ronde. De herhaling behoudt de startomstandigheden. Een nieuwe loting verandert ze."
+    ]
+  },
+  "ru": {
+    "labels": [
+      "Меняйте значения в примере, не затрагивая розыгрыш.",
+      "Участники",
+      "Места в автобусе",
+      "Осталось",
+      "Киоски",
+      "Места по киоскам",
+      "Время A",
+      "Время B",
+      "Разница",
+      "Место на середине",
+      "Место на финише",
+      "Смена позиции",
+      "Правило",
+      "Порядок мест",
+      "Проверьте диапазон значений."
+    ],
+    "bus": [
+      "Как раздать призы с помощью последнего автобуса",
+      "По одному месту на приз",
+      "Если 12 человек разыгрывают один главный приз и три утешительных, откройте четыре места. Назовите первую строку «Главный приз», вторую — «Утешительный приз». При вручении можно читать имена и названия призов прямо из списка пассажиров.",
+      "Кому достанется последнее место?",
+      "Шарик, который первым докатился до двери, может отскочить от вращающейся лопасти. Место занимает шарик, пересёкший вход. Если два шарика подошли почти одновременно, выберите скорость 0,5× и посмотрите повтор.",
+      "Один приз на человека",
+      "Сохраните результат и продолжите без победителей. В списке останутся восемь участников. Людей с одинаковыми именами различают по номерам строк. Удалите случайный повтор до старта, ведь каждая строка получает отдельный шарик."
+    ],
+    "market": [
+      "Как разделить участников на ночном рынке",
+      "Четыре киоска на 17 человек",
+      "Если отвести по четыре места на киоск, останется один человек. Добавочное место получит первый киоск. Получится 5, 4, 4 и 4. Поставьте первым стол с пятью наборами материалов. Если придёт ещё один участник, повторное выравнивание даст 5, 5, 4 и 4.",
+      "Столы разного размера",
+      "Можно указать вручную 6, 5, 3 и 3 места. Их сумма должна совпадать с числом участников. От заполненного киоска шарик отскакивает. Он попадает в команду, только когда заходит в киоск со свободным местом.",
+      "Сохранить составы",
+      "Назовите киоски по именам команд. После розыгрыша откройте турнирную сетку для соревнования или график дежурств для уборки. На следующей странице разверните список команд и проверьте состав каждой."
+    ],
+    "race": [
+      "Как определить победителя в гонке уток",
+      "Почти одновременный финиш",
+      "Утка A пересекла черту за 12,1482 секунды, утка B за 12,1571. Разница всего 0,0089 секунды. Даже если утки выглядят наравне, на табло есть время каждой и отдельный показатель разрыва между первыми двумя.",
+      "Смена лидера у финиша",
+      "Волна может ускорить утку, а водоворот замедлить лидера. За секунду модель делает 120 шагов. Если две утки финишировали на одном шаге, время каждой рассчитывается по её положению до и после пересечения черты.",
+      "Очередь выступлений",
+      "Решите до старта, будет ли победитель выступать первым. Перенесите порядок финиша в расписание выступлений. Укажите время на доклады и перерывы, затем запустите первый таймер без повторного перемешивания списка."
+    ],
+    "bridge": [
+      "Кто отыграл больше мест на шатком мосту?",
+      "С седьмого места на второе",
+      "Если участник пересёк середину моста седьмым, а финишировал вторым, он отыграл пять позиций. В таблице появится +5. Если лидер на середине дистанции финишировал четвёртым, его показатель равен −3.",
+      "Что происходит после падения в воду?",
+      "Река подбрасывает бегуна обратно. Вращающаяся лопасть может отбросить его назад, а трамплин отправить вперёд. Место в середине гонки фиксируется только при первом пересечении середины моста, даже если участника отбросит назад.",
+      "Приз за рывок",
+      "Первым может прийти вовсе не тот, кто отыграл больше всех мест. Если планируете приз за рывок, договоритесь заранее, как поступить при равенстве. Сохраните таблицу и сравните время финиша, промежуточные места и падения в воду."
+    ],
+    "orbit": [
+      "Как считать места при выходе из круга",
+      "Одинаковое время, два порядка",
+      "Шарик A вышел за 4,21 секунды, B за 5,33, C за 8,04. Если важен первый выход, побеждает A. Если нужно продержаться как можно дольше, выигрывает C. Смените правило в примере и сравните порядок.",
+      "Почему касания проёма мало?",
+      "Время фиксируется, когда шарик целиком пересёк внешнюю границу. В режиме трёх колец он может пройти два внутренних кольца и отскакивать от последнего, пока отверстие не повернётся к нему.",
+      "Перед сменой правила",
+      "Сравните время первого и последнего выхода и сохраните список. При смене правила в игре выше результат исчезает. Повтор сохраняет условия старта, а новый розыгрыш меняет их."
+    ]
+  },
+  "ar": {
+    "labels": [
+      "جرّب تغيير المثال من دون التأثير في القرعة.",
+      "المشاركون",
+      "المقاعد",
+      "المتبقون",
+      "الأكشاك",
+      "سعة كل كشك",
+      "زمن A",
+      "زمن B",
+      "فارق الزمن",
+      "المركز في المنتصف",
+      "المركز النهائي",
+      "التغيّر في الترتيب",
+      "قاعدة الترتيب",
+      "الترتيب",
+      "تحقق من نطاق القيم."
+    ],
+    "bus": [
+      "توزيع الجوائز بحافلة الرحلة الأخيرة",
+      "مقعد لكل جائزة",
+      "إذا شارك 12 شخصًا في سحب على جائزة كبرى وثلاث جوائز صغيرة، فافتح أربعة مقاعد. سمّ الصف الأول «الجائزة الكبرى» والثاني «الجائزة الصغيرة». عند توزيع الهدايا يمكنك قراءة اسم الفائز وجائزته مباشرة من قائمة الركاب.",
+      "من يحجز المقعد الأخير؟",
+      "قد ترتدّ أول كرة تصل إلى الباب إذا اصطدمت بالريشة الدوارة. تحجز الكرة المقعد عندما تعبر المدخل. إذا تقاربت كرتان عند المقعد الأخير، فاختر سرعة 0.5× وأعد مشاهدة لحظة عبورهما.",
+      "جائزة واحدة لكل شخص",
+      "احفظ النتيجة ثم تابع من دون الفائزين. ستبقى ثمانية أسماء. يميّز رقم السطر بين شخصين يحملان الاسم نفسه. إذا أدرجت الشخص ذاته مرتين بالخطأ، فاحذف السطر الزائد قبل الانطلاق لأن لكل سطر كرة مستقلة."
+    ],
+    "market": [
+      "تشكيل الفرق في السوق الليلي",
+      "أربعة أكشاك لسبعة عشر شخصًا",
+      "إذا خصصت أربعة مقاعد لكل كشك، يبقى شخص واحد. يذهب المقعد الإضافي إلى الكشك الأول، فتكون السعات 5 و4 و4 و4. ضع الطاولة التي عليها خمس مجموعات من الأدوات أولًا. إذا انضم شخص آخر، أعد التوزيع بالتساوي لتحصل على 5 و5 و4 و4.",
+      "عندما تختلف أحجام الطاولات",
+      "يمكنك تحديد السعات يدويًا لتكون 6 و5 و3 و3. يجب أن يساوي مجموعها عدد المشاركين. يصدّ الكشك الممتلئ الكرة التالية. يتحدد فريقها عند دخولها كشكًا فيه مقعد شاغر.",
+      "استخدام الفرق في نشاط آخر",
+      "أعطِ الأكشاك أسماء الفرق. بعد القرعة افتح جدول البطولة للمنافسة أو جدول المناوبات لتنظيم تنظيف الصف. في الصفحة التالية افتح قائمة الفرق للتحقق من الأعضاء في كل فريق قبل الطباعة."
+    ],
+    "race": [
+      "حسم سباق البط عند تقارب الأزمنة",
+      "وصول بطتين في لمح البصر",
+      "إذا عبرت البطة A بعد 12.1482 ثانية والبطة B بعد 12.1571 ثانية، فالفارق 0.0089 ثانية فقط. حتى لو بدا أنهما وصلتا معًا تعرض النتيجة زمن كل بطة والفارق بين صاحبتَي المركزين الأول والثاني.",
+      "تغيّر الصدارة قرب النهاية",
+      "قد تسرّع الموجة بطة وتبطئ الدوامة البطة المتصدرة. تحسب المحاكاة الحركة على 120 خطوة في الثانية. إذا تجاوزت بطتان الخط في الخطوة نفسها، يُقدَّر زمن عبور كل واحدة من موضعها قبل الخط وبعده.",
+      "من السباق إلى ترتيب العروض",
+      "اتفقوا قبل الانطلاق على ما إذا كان الفائز سيقدّم عرضه أولًا. انقل ترتيب الوصول إلى جدول العروض، واضبط مدة كل مداخلة والفواصل، ثم ابدأ توقيت العرض الأول من دون خلط الأسماء من جديد."
+    ],
+    "bridge": [
+      "من تقدّم أكثر على الجسر المتأرجح؟",
+      "من المركز السابع إلى الثاني",
+      "من عبر منتصف الجسر سابعًا ووصل إلى النهاية ثانيًا تقدّم خمسة مراكز. تظهر بجوار اسمه القيمة ‎+5. أما من تصدّر في منتصف الطريق ووصل رابعًا فتظهر له القيمة ‎−3.",
+      "هل ينتهي السباق عند السقوط في الماء؟",
+      "يدفع النهر المتسابق إلى أعلى ليتابع الجري. قد تقذفه ريشة دوارة إلى الخلف أو تدفعه منصة قفز إلى الأمام. يُسجّل مركزه عند عبور المنتصف لأول مرة، حتى لو عاد خلفه بسبب اصطدام لاحق.",
+      "جائزة لأكبر تقدّم",
+      "قد يختلف الفائز بالسباق عن صاحب أكبر تقدّم. إذا خصصتم جائزة للتقدّم، فاتفقوا مسبقًا على طريقة توزيعها في حال التعادل. احفظ الجدول لمقارنة أزمنة الوصول والمراكز في المنتصف وعدد مرات السقوط في الماء."
+    ],
+    "orbit": [
+      "كيف تُحسب المراكز عند الخروج من الدائرة؟",
+      "قراءتان للأزمنة نفسها",
+      "خرجت الكرة A بعد 4.21 ثانية وB بعد 5.33 ثانية وC بعد 8.04 ثانية. إذا كان المطلوب الخروج أولًا تفوز A. وإذا كان الهدف البقاء أطول وقت تفوز C. غيّر القاعدة في المثال لترى كيف ينعكس الترتيب.",
+      "لماذا لا تكفي ملامسة الفتحة؟",
+      "لا يُسجّل الوقت إلا عندما تتجاوز الكرة بكاملها الحافة الخارجية. في وضع الحلقات الثلاث قد تتخطى الكرة الحلقتين الداخليتين وتظل ترتدّ عن الحلقة الأخيرة حتى تدور الفتحة نحوها.",
+      "قبل تغيير قاعدة اللعبة",
+      "تحقق من المدة بين أول خروج وآخر خروج واحفظ النتائج. تغيير القاعدة في اللعبة أعلاه يمحو نتيجة الجولة. تتيح الإعادة مشاهدة البداية نفسها، بينما تغيّر القرعة الجديدة ظروف الانطلاق."
+    ]
+  },
+  "hi": {
+    "labels": [
+      "इस उदाहरण में बदलाव करने से असली ड्रॉ नहीं बदलता।",
+      "प्रतिभागी",
+      "बस की सीटें",
+      "बाकी नाम",
+      "स्टॉल",
+      "हर स्टॉल की सीटें",
+      "समय A",
+      "समय B",
+      "समय का अंतर",
+      "आधे रास्ते पर स्थान",
+      "अंतिम स्थान",
+      "स्थान में बदलाव",
+      "क्रम का नियम",
+      "क्रम",
+      "दी गई सीमा जाँचें।"
+    ],
+    "bus": [
+      "आखिरी बस से इनाम कैसे बाँटें",
+      "हर इनाम के लिए एक सीट",
+      "अगर 12 लोगों में एक बड़ा और तीन छोटे इनाम बाँटने हैं, तो बस में चार सीटें रखें। पहली पंक्ति को “बड़ा इनाम” और दूसरी को “छोटा इनाम” नाम दें। नतीजे आने पर यात्रियों की सूची से सीधे पढ़ सकते हैं कि किसे कौन सा इनाम मिला।",
+      "आखिरी सीट किसे मिलेगी?",
+      "दरवाज़े तक सबसे पहले पहुँची गेंद भी घूमते पंखे से टकराकर लौट सकती है। सीट दरवाज़ा पार करने वाली गेंद को मिलती है। अगर दो गेंदें साथ दिखें, तो रफ़्तार 0.5× पर रखकर वही दौर फिर से देखें।",
+      "एक व्यक्ति को एक ही इनाम",
+      "पहला नतीजा सहेजें और विजेताओं को हटाकर आगे बढ़ें। आठ नाम बचेंगे। एक जैसे नाम वाले लोगों की पहचान सूची के क्रमांक से होती है। अगर किसी का नाम गलती से दो बार आ गया है तो शुरू करने से पहले अतिरिक्त पंक्ति हटा दें। हर पंक्ति को एक गेंद मिलती है।"
+    ],
+    "market": [
+      "रात के बाज़ार में टीमें बनाना",
+      "17 लोगों के लिए चार स्टॉल",
+      "हर स्टॉल पर चार जगह रखने से एक व्यक्ति बचता है। पहली जगह पर एक अतिरिक्त सीट जोड़ने से बँटवारा 5, 4, 4 और 4 होगा। जिस मेज़ पर पाँच किट हों उसे पहले रखें। एक और व्यक्ति आए तो दोबारा बराबर बाँटें। अब संख्या 5, 5, 4 और 4 होगी।",
+      "अलग आकार की मेज़ें",
+      "हर स्टॉल की क्षमता खुद भरकर 6, 5, 3 और 3 भी रख सकते हैं। कुल सीटें सूची के बराबर होनी चाहिए। भरे स्टॉल से अगली गेंद टकराकर लौटती है। खाली सीट वाले स्टॉल में जाने पर ही उसकी टीम तय होती है।",
+      "वही टीमें दोबारा इस्तेमाल करें",
+      "स्टॉल को टीमों के नाम दें। ड्रॉ के बाद मैच के लिए टूर्नामेंट तालिका या सफ़ाई के लिए ड्यूटी चार्ट खोलें। अगले पन्ने पर टीम की सूची खोलकर हर सदस्य का नाम जाँच सकते हैं।"
+    ],
+    "race": [
+      "बतखों की क़रीबी दौड़ का फ़ैसला",
+      "एक पल में दो बतखें",
+      "अगर A ने 12.1482 सेकंड और B ने 12.1571 सेकंड में दौड़ पूरी की, तो अंतर सिर्फ़ 0.0089 सेकंड है। दोनों साथ पहुँचती दिखें तो भी परिणाम में हर बतख का समय और पहली दो बतखों का अंतर अलग दिखता है।",
+      "आखिरी पल में उलटफेर",
+      "लहर से एक बतख की रफ़्तार बढ़ सकती है और भँवर आगे वाली को धीमा कर सकता है। खेल हर सेकंड में 120 बार स्थिति की गणना करता है। एक ही चरण में दो बतखें रेखा पार करें तो रेखा के पहले और बाद की स्थिति से दोनों के समय का अनुमान लगता है।",
+      "दौड़ से प्रस्तुति का क्रम",
+      "पहले तय कर लें कि विजेता सबसे पहले बोलेगा या नहीं। दौड़ पूरी होने पर यही क्रम प्रस्तुति की समयसारणी में भेजें। बोलने का समय और बीच का अंतराल तय करें और सूची को दोबारा मिलाए बिना पहला टाइमर शुरू करें।"
+    ],
+    "bridge": [
+      "हिलते पुल पर सबसे ज़्यादा कौन आगे बढ़ा?",
+      "सातवें से दूसरे स्थान पर",
+      "पुल के बीच से सातवें नंबर पर निकलकर दूसरे स्थान पर दौड़ पूरी करने वाला खिलाड़ी पाँच स्थान आगे बढ़ा। परिणाम में +5 दिखेगा। बीच में सबसे आगे रहा खिलाड़ी चौथे नंबर पर पहुँचे तो बदलाव −3 होगा।",
+      "पानी में गिरने पर क्या होता है?",
+      "नदी खिलाड़ी को फिर ऊपर उछालती है। घूमती बाधा उसे पीछे धकेल सकती है और स्प्रिंग उसे आगे उछाल सकती है। बीच का स्थान पहली बार आधा पुल पार करने पर ही दर्ज होता है, भले ही बाद में खिलाड़ी पीछे चला जाए।",
+      "वापसी के लिए अलग इनाम",
+      "पहले स्थान पर आने वाला और सबसे अधिक स्थान आगे बढ़ने वाला अलग हो सकते हैं। वापसी का इनाम हो तो पहले तय करें कि बराबरी पर क्या करेंगे। तालिका सहेजकर अंतिम समय, बीच का स्थान और पानी में गिरने की संख्या की तुलना करें।"
+    ],
+    "orbit": [
+      "गोले से निकलने पर क्रम कैसे तय होता है?",
+      "एक ही समय को दो तरीकों से पढ़ें",
+      "A 4.21 सेकंड में, B 5.33 में और C 8.04 में बाहर निकली। पहले निकलने का नियम हो तो A जीतती है। सबसे देर तक अंदर रहने का नियम हो तो C जीतती है। उदाहरण का नियम बदलकर क्रम देखें।",
+      "खुली जगह छूने पर समय क्यों नहीं आया?",
+      "गेंद पूरी तरह बाहरी किनारे को पार करती है तभी समय दर्ज होता है। तीन घेरों वाले खेल में गेंद अंदर के दोनों घेरे पार करके भी आखिरी घेरे से टकराती रह सकती है, जब तक उसका खुला हिस्सा घूमकर सामने न आए।",
+      "नियम बदलने से पहले",
+      "पहली और आखिरी गेंद के बाहर निकलने का अंतर देखें और परिणाम सहेजें। ऊपर खेल में नियम बदलने से पिछला परिणाम हट जाता है। वही शुरुआत फिर देखने के लिए रीप्ले चुनें। नया ड्रॉ शुरुआती स्थिति बदल देता है।"
+    ]
+  },
+  "id": {
+    "labels": [
+      "Coba ubah contoh ini tanpa memengaruhi undian.",
+      "Peserta",
+      "Kursi bus",
+      "Peserta tersisa",
+      "Kios",
+      "Kapasitas tiap kios",
+      "Waktu A",
+      "Waktu B",
+      "Selisih waktu",
+      "Posisi di tengah",
+      "Posisi akhir",
+      "Perubahan posisi",
+      "Aturan",
+      "Urutan",
+      "Periksa rentang nilai."
+    ],
+    "bus": [
+      "Membagikan hadiah di bus terakhir",
+      "Satu kursi untuk tiap hadiah",
+      "Jika 12 orang memperebutkan satu hadiah utama dan tiga hadiah hiburan, buka empat kursi. Beri nama baris pertama “Hadiah utama” dan baris kedua “Hadiah hiburan”. Saat membagikan hadiah, langsung baca nama penumpang beserta hadiahnya.",
+      "Siapa yang mendapat kursi terakhir?",
+      "Kelereng yang tiba dulu di depan pintu bisa terpental oleh baling-baling. Kursi menjadi milik kelereng yang melewati pintu. Jika dua kelereng hampir bersamaan, pilih kecepatan 0,5× dan putar ulang adegan di depan pintu.",
+      "Satu hadiah per orang",
+      "Simpan hasil pertama lalu lanjutkan tanpa pemenang. Masih ada delapan peserta. Nomor di daftar membedakan dua orang dengan nama yang sama. Jika satu orang tercatat dua kali, hapus baris tambahan sebelum mulai karena setiap baris mendapat satu kelereng."
+    ],
+    "market": [
+      "Membagi kelompok di pasar malam",
+      "Empat kios untuk 17 orang",
+      "Empat tempat di tiap kios menyisakan satu orang. Kios pertama mendapat satu tempat lagi, sehingga pembagiannya 5, 4, 4 dan 4. Taruh meja dengan lima paket alat di urutan pertama. Jika satu orang lagi datang, ratakan kembali menjadi 5, 5, 4 dan 4.",
+      "Jika ukuran meja berbeda",
+      "Kamu juga bisa mengatur kapasitas 6, 5, 3 dan 3. Jumlahnya harus sama dengan jumlah peserta. Kios yang penuh memantulkan kelereng berikutnya. Tim baru ditentukan ketika kelereng masuk ke kios yang masih punya tempat.",
+      "Pakai kelompok yang sama",
+      "Ganti nama kios dengan nama tim. Seusai undian, buka bagan turnamen untuk bertanding atau jadwal piket untuk membersihkan kelas. Buka daftar tim di halaman berikutnya untuk memeriksa anggotanya sebelum dicetak."
+    ],
+    "race": [
+      "Menentukan hasil balap bebek yang ketat",
+      "Dua bebek tiba hampir bersamaan",
+      "Bebek A melewati garis finis dalam 12,1482 detik dan B dalam 12,1571 detik. Selisihnya hanya 0,0089 detik. Meski tampak seri, panel menampilkan waktu setiap bebek dan selisih dua bebek terdepan.",
+      "Kejar-kejaran menjelang finis",
+      "Ombak bisa mempercepat bebek sementara pusaran air memperlambat pemimpin. Simulasi menghitung 120 langkah per detik. Jika dua bebek finis pada langkah yang sama, waktu masing-masing diperkirakan dari posisinya sebelum dan sesudah melewati garis.",
+      "Urutan finis menjadi jadwal presentasi",
+      "Sepakati sebelum mulai apakah pemenang berbicara lebih dulu. Kirim urutan finis ke jadwal presentasi. Atur durasi bicara dan jeda, lalu jalankan pewaktu pertama tanpa mengacak lagi daftar nama."
+    ],
+    "bridge": [
+      "Siapa yang paling banyak menyalip di jembatan?",
+      "Dari posisi tujuh ke posisi dua",
+      "Pelari yang melewati titik tengah di urutan ketujuh dan finis kedua naik lima posisi. Hasilnya menunjukkan +5. Pelari terdepan di tengah lintasan yang finis keempat mendapat −3.",
+      "Apakah jatuh ke air berarti gugur?",
+      "Air sungai melontarkan pelari kembali ke atas. Baling-baling dapat mendorongnya mundur dan papan pegas melontarkannya maju. Posisi tengah hanya dicatat saat pertama kali melewati titik tengah, meski kemudian pelari terdorong ke belakang.",
+      "Hadiah untuk kenaikan posisi",
+      "Pemenang lomba dan pelari yang naik paling banyak bisa berbeda. Jika ada hadiah untuk kenaikan posisi, sepakati dulu cara menangani hasil seri. Simpan lembar kerja untuk membandingkan waktu finis, posisi tengah, dan berapa kali setiap pelari jatuh ke air."
+    ],
+    "orbit": [
+      "Menentukan urutan keluar dari lingkaran",
+      "Dua cara membaca catatan yang sama",
+      "A keluar pada 4,21 detik, B pada 5,33 dan C pada 8,04. Jika yang tercepat keluar menang, juaranya A. Jika tujuannya bertahan selama mungkin, C menang. Ubah aturan dalam contoh untuk membandingkan urutannya.",
+      "Mengapa menyentuh celah belum cukup?",
+      "Waktu tercatat setelah seluruh bola melewati tepi luar. Dalam mode tiga cincin, bola dapat melewati dua cincin dalam tetapi terus memantul sambil menunggu celah cincin terakhir berputar ke arahnya.",
+      "Sebelum mengubah aturan",
+      "Periksa selang waktu antara bola pertama dan terakhir yang keluar, lalu simpan hasilnya. Mengubah aturan di permainan atas akan menghapus hasil. Putar ulang untuk melihat kondisi awal yang sama atau lakukan undian baru untuk mengubahnya."
+    ]
+  },
+  "tr": {
+    "labels": [
+      "Bu örneği değiştirmek asıl çekilişi etkilemez.",
+      "Katılımcılar",
+      "Otobüs koltukları",
+      "Kalan kişi",
+      "Tezgâh sayısı",
+      "Tezgâh başına yer",
+      "A süresi",
+      "B süresi",
+      "Süre farkı",
+      "Yarıdaki sıra",
+      "Bitiş sırası",
+      "Sıra değişimi",
+      "Sıralama kuralı",
+      "Sıralama",
+      "Değer aralıklarını kontrol edin."
+    ],
+    "bus": [
+      "Son otobüste ödül dağıtımı",
+      "Her ödül için bir koltuk",
+      "12 kişi arasından bir büyük ve üç küçük ödül verecekseniz dört koltuk açın. İlk satıra “Büyük ödül”, ikinci satıra “Küçük ödül” yazın. Ödülleri dağıtırken kimin hangi ödülü aldığını yolcu listesinden okuyabilirsiniz.",
+      "Son koltuk kimin?",
+      "Kapıya ilk ulaşan bilye dönen kanada çarpıp sekebilir. Koltuğu girişten geçen bilye alır. İki bilye kapıya çok yakın aralıklarla geldiyse hızı 0,5× yapıp son anları tekrar izleyin.",
+      "Kişi başına tek ödül",
+      "Sonucu kaydedip kazananları çıkararak devam edin. Listede sekiz kişi kalır. Aynı adı taşıyan kişiler liste numarasıyla ayırt edilir. Her satıra bir bilye verildiği için yanlışlıkla iki kez yazılan kişiyi başlamadan önce tek satıra indirin."
+    ],
+    "market": [
+      "Gece pazarında grup oluşturma",
+      "17 kişi için dört tezgâh",
+      "Her tezgâha dört yer ayırınca bir kişi artar. Fazladan yer ilk tezgâha gider ve dağılım 5, 4, 4 ve 4 olur. Beş malzeme seti olan masayı başa yazın. Bir kişi daha gelirse yeniden dengeleyerek 5, 5, 4 ve 4 kişilik gruplar elde edin.",
+      "Masa boyları farklıysa",
+      "İsterseniz kapasiteyi 6, 5, 3 ve 3 olarak girebilirsiniz. Toplam, listedeki kişi sayısına eşit olmalı. Dolu tezgâh sıradaki bilyeyi geri sektirir. Bilye ancak boş yeri olan bir tezgâha girdiğinde takımı belirlenir.",
+      "Aynı takımlarla devam etme",
+      "Tezgâhlara takım adlarını verin. Çekilişten sonra maçlar için turnuva ağacını, sınıf temizliği için nöbet çizelgesini açın. Sonraki sayfada takım listesini genişletip üyeleri kontrol edebilirsiniz."
+    ],
+    "race": [
+      "Başa baş ördek yarışında kazananı bulma",
+      "Göz açıp kapayıncaya kadar",
+      "A çizgiyi 12,1482 saniyede, B ise 12,1571 saniyede geçerse arada yalnızca 0,0089 saniye vardır. Birlikte bitirmiş gibi görünseler bile sonuçlarda her ördeğin süresini ve ilk iki sıra arasındaki farkı görebilirsiniz.",
+      "Son anda lider değişebilir",
+      "Dalga bir ördeği hızlandırırken girdap öndekini yavaşlatabilir. Simülasyon saniyede 120 adım ilerler. İki ördek aynı adımda çizgiyi geçerse her birinin geçiş anı, çizgiden önceki ve sonraki konumundan hesaplanır.",
+      "Bitiş sırasıyla sunum yapma",
+      "Kazananın ilk sunumu yapıp yapmayacağına yarıştan önce karar verin. Bitiş sırasını sunum planına aktarın. Konuşma sürelerini ve araları ayarlayıp listeyi karıştırmadan ilk sayacı başlatın."
+    ],
+    "bridge": [
+      "Sallanan köprüde en çok kim ilerledi?",
+      "Yedincilikten ikinciliğe",
+      "Köprünün ortasından yedinci geçen bir koşucu yarışı ikinci bitirirse beş sıra kazanır. Sonuçta +5 görünür. Yarı yolda lider olan koşucu dördüncü bitirirse değişim −3 olur.",
+      "Suya düşen elenir mi?",
+      "Nehir koşucuyu yeniden yukarı fırlatır. Dönen bir kanat geriye itebilir, sıçrama tahtası ileriye taşıyabilir. Koşucu daha sonra geriye itilse bile orta noktadan ilk geçtiği andaki sırası geçerlidir.",
+      "En çok ilerleyene ödül",
+      "Yarışı kazanan ile en çok sıra kazanan farklı kişiler olabilir. İlerleme ödülü verecekseniz eşitlik durumunda ne yapacağınızı önceden belirleyin. Bitiş süreleri, yarı yoldaki sıralar ve suya düşme sayılarını karşılaştırmak için tabloyu kaydedin."
+    ],
+    "orbit": [
+      "Çemberden kaçışta sıralama",
+      "Aynı sürelerle iki farklı sonuç",
+      "A 4,21 saniyede, B 5,33 saniyede ve C 8,04 saniyede çıkar. İlk çıkmayı hedefleyen oyunda A kazanır. Amaç içeride en uzun süre kalmaksa C kazanır. Örnekte kuralı değiştirerek iki sıralamayı karşılaştırın.",
+      "Boşluğa değmek neden yetmez?",
+      "Süre, topun tamamı dış kenarı geçtiğinde kaydedilir. Üç halka modunda top içteki iki halkayı geçse bile son halkanın açıklığı kendisine dönene kadar sekmeye devam edebilir.",
+      "Kuralı değiştirmeden önce",
+      "İlk ve son çıkış arasındaki süreyi inceleyip sonucu kaydedin. Yukarıdaki oyunda kural değişirse sonuç silinir. Aynı başlangıç koşullarını görmek için tekrarı, koşulları değiştirmek için yeni çekilişi seçin."
+    ]
+  },
+  "vi": {
+    "labels": [
+      "Thay đổi ví dụ này không ảnh hưởng đến lượt bốc thăm.",
+      "Người tham gia",
+      "Ghế trên xe",
+      "Còn lại",
+      "Số quầy",
+      "Số chỗ mỗi quầy",
+      "Thời gian A",
+      "Thời gian B",
+      "Chênh lệch",
+      "Hạng giữa đường",
+      "Hạng về đích",
+      "Thay đổi thứ hạng",
+      "Cách xếp hạng",
+      "Thứ tự",
+      "Kiểm tra lại khoảng giá trị."
+    ],
+    "bus": [
+      "Trao giải bằng chuyến xe cuối",
+      "Mỗi phần thưởng ứng với một ghế",
+      "Nếu 12 người tranh một giải lớn và ba giải nhỏ, hãy mở bốn ghế. Đặt tên dòng đầu là “Giải lớn” và dòng thứ hai là “Giải nhỏ”. Khi trao thưởng, bạn chỉ cần nhìn danh sách hành khách để biết tên người nhận và phần quà tương ứng.",
+      "Ai lấy được ghế cuối?",
+      "Viên bi đến cửa trước có thể va vào cánh quay rồi bật ra. Viên bi đi qua cửa mới giành được ghế. Nếu hai viên cuối bám sát nhau, chọn tốc độ 0,5× rồi xem lại lúc chúng qua cửa.",
+      "Mỗi người một giải",
+      "Lưu kết quả rồi loại những người đã trúng khỏi lượt tiếp theo. Danh sách còn tám người. Số thứ tự giúp phân biệt những người trùng tên. Mỗi dòng nhận một viên bi nên hãy xóa dòng thừa trước khi bắt đầu nếu bạn vô tình nhập một người hai lần."
+    ],
+    "market": [
+      "Chia nhóm ở chợ đêm",
+      "Bốn quầy cho 17 người",
+      "Xếp bốn người vào mỗi quầy thì dư một người. Quầy đầu được thêm một chỗ nên sĩ số là 5, 4, 4 và 4. Hãy đặt bàn có năm bộ dụng cụ ở dòng đầu. Nếu có thêm một bạn, chia đều lại để được 5, 5, 4 và 4.",
+      "Khi số ghế ở mỗi bàn khác nhau",
+      "Bạn có thể tự nhập 6, 5, 3 và 3 chỗ. Tổng số chỗ phải bằng số người trong danh sách. Quầy đủ người sẽ làm viên bi tiếp theo bật ra. Đội chỉ được xác định khi viên bi vào quầy còn chỗ.",
+      "Giữ nguyên đội cho hoạt động sau",
+      "Đổi tên quầy thành tên đội. Sau khi chia xong, mở sơ đồ thi đấu để tổ chức giải hoặc bảng phân công để xếp lịch trực nhật. Mở danh sách đội ở trang kế tiếp để kiểm tra từng thành viên trước khi in."
+    ],
+    "race": [
+      "Phân định một cuộc đua vịt sát nút",
+      "Hai chú vịt về đích trong chớp mắt",
+      "Nếu A về đích sau 12,1482 giây và B sau 12,1571 giây, khoảng cách chỉ là 0,0089 giây. Dù nhìn như về cùng lúc, bảng kết quả vẫn cho biết thời gian từng chú vịt và chênh lệch giữa hai vị trí đầu.",
+      "Đổi ngôi ngay trước vạch đích",
+      "Sóng có thể đẩy một chú vịt đi nhanh hơn còn xoáy nước làm chậm chú vịt dẫn đầu. Mô phỏng tính 120 bước mỗi giây. Nếu hai chú vịt qua đích trong cùng một bước, thời điểm của từng chú được ước tính theo vị trí trước và sau vạch.",
+      "Thuyết trình theo thứ tự về đích",
+      "Thống nhất trước xem người thắng có thuyết trình đầu tiên không. Khi đua xong, chuyển thứ tự sang lịch thuyết trình. Đặt thời lượng mỗi lượt và khoảng nghỉ rồi bấm giờ cho người đầu tiên mà không xáo trộn danh sách."
+    ],
+    "bridge": [
+      "Ai vượt lên nhiều nhất trên cầu lắc?",
+      "Từ hạng bảy lên hạng hai",
+      "Người qua giữa cầu ở vị trí thứ bảy và về đích thứ hai đã tiến năm bậc. Bảng kết quả ghi +5. Người dẫn đầu giữa đường nhưng về thứ tư sẽ có mức thay đổi −3.",
+      "Rơi xuống nước có bị loại không?",
+      "Dòng sông đẩy người chơi bật trở lên. Cánh quay có thể hất họ lùi lại và bàn đạp lò xo có thể đẩy họ về trước. Thứ hạng giữa đường chỉ tính lần đầu qua giữa cầu dù sau đó họ bị đẩy lùi.",
+      "Tặng giải bứt phá",
+      "Người về nhất và người tiến nhiều bậc nhất có thể khác nhau. Nếu có giải bứt phá, hãy thống nhất trước cách xử lý khi nhiều người cùng tiến bằng số bậc. Lưu bảng tính để so sánh thời gian về đích, thứ hạng giữa đường và số lần rơi xuống nước."
+    ],
+    "orbit": [
+      "Xếp hạng khi thoát khỏi vòng tròn",
+      "Cùng thời gian, hai cách tính",
+      "A thoát sau 4,21 giây, B sau 5,33 giây và C sau 8,04 giây. Nếu ai ra trước thắng thì A đứng đầu. Nếu cần trụ lại lâu nhất thì C thắng. Đổi quy tắc trong ví dụ để so sánh hai thứ tự.",
+      "Chạm khe hở đã được tính chưa?",
+      "Thời gian chỉ được ghi khi cả quả bóng vượt qua mép ngoài. Ở chế độ ba vòng, bóng có thể vượt qua hai vòng trong rồi vẫn nảy qua lại cho đến khi khe của vòng cuối xoay tới.",
+      "Trước khi đổi luật",
+      "Xem khoảng cách thời gian từ lần thoát đầu đến lần cuối rồi lưu kết quả. Đổi luật ở trò chơi phía trên sẽ xóa kết quả này. Chọn xem lại để giữ điều kiện xuất phát hoặc bốc thăm lại để bắt đầu một lượt khác."
+    ]
+  },
+  "th": {
+    "labels": [
+      "ลองปรับตัวอย่างได้โดยไม่กระทบการจับฉลากจริง",
+      "ผู้เข้าร่วม",
+      "ที่นั่งบนรถ",
+      "คนที่เหลือ",
+      "จำนวนร้าน",
+      "ที่นั่งแต่ละร้าน",
+      "เวลา A",
+      "เวลา B",
+      "เวลาที่ต่างกัน",
+      "อันดับครึ่งทาง",
+      "อันดับเข้าเส้นชัย",
+      "อันดับที่เปลี่ยนไป",
+      "กติกาจัดอันดับ",
+      "ลำดับ",
+      "ตรวจสอบช่วงของตัวเลข"
+    ],
+    "bus": [
+      "แจกของรางวัลด้วยรถเที่ยวสุดท้าย",
+      "เปิดหนึ่งที่นั่งต่อหนึ่งรางวัล",
+      "ถ้ามีผู้ร่วมจับฉลาก 12 คน รางวัลใหญ่หนึ่งชิ้น และรางวัลเล็กสามชิ้น ให้เปิดที่นั่งสี่ที่ ตั้งชื่อแถวแรกว่า “รางวัลใหญ่” และแถวที่สองว่า “รางวัลเล็ก” ตอนแจกของให้อ่านชื่อและรางวัลจากรายชื่อผู้โดยสารได้เลย",
+      "ใครได้ที่นั่งสุดท้าย",
+      "ลูกแก้วที่กลิ้งมาถึงประตูก่อนอาจชนใบพัดแล้วกระเด็นออกไป ลูกที่ผ่านประตูเข้ามาจึงจะได้ที่นั่ง ถ้าสองลูกสุดท้ายมาถึงไล่เลี่ยกัน ลองปรับความเร็วเป็น 0.5× แล้วดูจังหวะเข้าประตูซ้ำ",
+      "หนึ่งคนรับหนึ่งรางวัล",
+      "บันทึกผลรอบแรกแล้วนำผู้ชนะออกเพื่อจับต่อ จะเหลือแปดคน เลขลำดับในรายชื่อช่วยแยกคนที่ชื่อเหมือนกัน ถ้าเผลอใส่ชื่อคนเดียวกันซ้ำ ให้ลบแถวที่เกินก่อนเริ่ม เพราะหนึ่งแถวจะได้ลูกแก้วหนึ่งลูก"
+    ],
+    "market": [
+      "แบ่งกลุ่มด้วยตลาดกลางคืน",
+      "สี่ร้านสำหรับ 17 คน",
+      "จัดร้านละสี่คนแล้วจะเหลือหนึ่งคน ร้านแรกจึงได้เพิ่มอีกหนึ่งที่ รวมเป็น 5, 4, 4 และ 4 คน ควรนำโต๊ะที่มีอุปกรณ์ห้าชุดไว้แถวแรก ถ้ามีคนมาเพิ่มอีกคน ให้แบ่งเท่า ๆ กันอีกครั้ง จะได้ 5, 5, 4 และ 4 คน",
+      "เมื่อจำนวนเก้าอี้ไม่เท่ากัน",
+      "กำหนดจำนวนที่นั่งเองเป็น 6, 5, 3 และ 3 ได้ ยอดรวมต้องตรงกับจำนวนคนในรายชื่อ ร้านที่เต็มแล้วจะเด้งลูกแก้วลูกถัดไปออกมา ลูกแก้วจะได้ทีมเมื่อเข้าไปในร้านที่ยังมีที่ว่าง",
+      "ใช้ทีมเดิมในกิจกรรมต่อไป",
+      "เปลี่ยนชื่อร้านเป็นชื่อทีม เมื่อแบ่งทีมเสร็จแล้ว เปิดผังการแข่งขันเพื่อจัดแข่งหรือเปิดตารางเวรเพื่อแบ่งงานทำความสะอาด กางรายชื่อทีมในหน้าถัดไปเพื่อตรวจสมาชิกก่อนพิมพ์"
+    ],
+    "race": [
+      "ตัดสินผลแข่งเป็ดเมื่อเข้าเส้นชัยสูสี",
+      "สองตัวเข้าเส้นชัยในพริบตา",
+      "ถ้าเป็ด A ใช้เวลา 12.1482 วินาที และ B ใช้เวลา 12.1571 วินาที เวลาต่างกันเพียง 0.0089 วินาที แม้ดูเหมือนถึงพร้อมกัน ตารางผลจะแสดงเวลาของเป็ดแต่ละตัวและส่วนต่างของสองอันดับแรก",
+      "แซงกันก่อนถึงเส้นชัย",
+      "คลื่นอาจช่วยให้เป็ดเร่งความเร็ว ส่วนน้ำวนอาจทำให้ตัวนำช้าลง เกมคำนวณการเคลื่อนที่วินาทีละ 120 ขั้น หากเป็ดสองตัวผ่านเส้นในขั้นเดียวกัน ระบบจะประมาณเวลาของแต่ละตัวจากตำแหน่งก่อนและหลังข้ามเส้น",
+      "นำเสนอตามลำดับเข้าเส้นชัย",
+      "ตกลงกันก่อนเริ่มว่าผู้ชนะจะพูดเป็นคนแรกหรือไม่ เมื่อแข่งจบให้ส่งลำดับไปยังตารางนำเสนอ ตั้งเวลาพูดและเวลาพัก แล้วเริ่มจับเวลาคนแรกโดยไม่ต้องสลับรายชื่ออีก"
+    ],
+    "bridge": [
+      "ใครไต่อันดับได้มากที่สุดบนสะพานโยก",
+      "จากอันดับเจ็ดขึ้นมาเป็นอันดับสอง",
+      "คนที่ผ่านกลางสะพานเป็นคนที่เจ็ดแล้วถึงเส้นชัยเป็นคนที่สองขยับขึ้นห้าอันดับ ตารางจะแสดง +5 ส่วนคนที่นำตอนครึ่งทางแต่จบอันดับสี่จะได้ −3",
+      "ตกน้ำแล้วตกรอบไหม",
+      "แม่น้ำจะดีดผู้เล่นกลับขึ้นมา ใบพัดอาจผลักให้ถอยหลัง ส่วนแผ่นสปริงช่วยส่งตัวไปข้างหน้า อันดับครึ่งทางจะบันทึกเมื่อผ่านจุดกึ่งกลางครั้งแรกเท่านั้น แม้จะถูกชนกลับไปภายหลังก็ตาม",
+      "มอบรางวัลให้คนที่แซงได้มาก",
+      "ผู้ชนะกับคนที่ไต่อันดับมากที่สุดอาจเป็นคนละคน ถ้าจะมอบรางวัลพิเศษ ให้ตกลงก่อนว่าจะทำอย่างไรเมื่อหลายคนขยับขึ้นเท่ากัน บันทึกตารางเพื่อเทียบเวลาที่เข้าเส้นชัย อันดับครึ่งทาง และจำนวนครั้งที่ตกน้ำ"
+    ],
+    "orbit": [
+      "วิธีจัดอันดับเกมหนีออกจากวงกลม",
+      "เวลาเดียวกันแต่จัดอันดับได้สองแบบ",
+      "A ออกมาใน 4.21 วินาที B ใช้เวลา 5.33 วินาที และ C ใช้เวลา 8.04 วินาที ถ้าแข่งกันออกก่อน A ชนะ แต่ถ้าแข่งกันอยู่ให้นานที่สุด C ชนะ ลองเปลี่ยนกติกาในตัวอย่างเพื่อดูอันดับสลับกัน",
+      "ทำไมแตะช่องเปิดแล้วยังไม่จบ",
+      "เวลาจะถูกบันทึกเมื่อลูกบอลทั้งลูกพ้นขอบวงนอกสุด ในโหมดสามวง ลูกบอลอาจผ่านสองวงในไปแล้วแต่ยังกระเด้งไปมาจนกว่าช่องเปิดของวงสุดท้ายจะหมุนมาตรงจุด",
+      "ก่อนเปลี่ยนกติกา",
+      "ดูเวลาที่ต่างกันระหว่างลูกแรกกับลูกสุดท้ายแล้วบันทึกผล การเปลี่ยนกติกาในเกมด้านบนจะล้างผลรอบเดิม เลือกดูซ้ำเพื่อดูการออกตัวแบบเดิม หรือจับฉลากใหม่เพื่อเปลี่ยนเงื่อนไขตอนเริ่ม"
+    ]
+  }
+}

@@ -24,7 +24,7 @@
 <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/random-order/">
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/random-order/">
 <meta property="og:title" content="สุ่มลำดับ · สะพานโยก | Randomly Pick"><meta property="og:description" content="ใส่ชื่อบรรทัดละหนึ่งคน ผู้ที่ตกสะพานกลับมาแข่งต่อได้ บันทึกลำดับเมื่อคนสุดท้ายถึงเส้นชัย"><meta property="og:url" content="https://randomly-pick.com/th/random-order/"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=9df4151227">
+<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=7fe490a6b2">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 <!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-entry="bridge" data-rp-page="party"><main>
 <section data-rp-heading><h1 id="hero-title">สุ่มลำดับ</h1></section>
@@ -45,17 +45,18 @@
 <section class="party-card" id="party-output"><div class="party-heading"><h2 id="party-result-title">ผู้ชนะ</h2><button id="party-export" type="button" disabled>CSV</button></div>
 <div id="party-results"></div><div id="party-finish" hidden><button id="party-replay" type="button">ดูซ้ำ</button><button id="party-copy" type="button">คัดลอกผล</button></div></section>
 </section>
-<section class="party-notes" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
-<h2 id="party-guide-title">แบ่งหน้าที่อภิปรายในชั้นเรียน 8 คน</h2><p class="draw-tip">ใส่ชื่อบรรทัดละหนึ่งคน ผู้ที่ตกสะพานกลับมาแข่งต่อได้ บันทึกลำดับเมื่อคนสุดท้ายถึงเส้นชัย</p>
-<p class="party-intro">วางเฉพาะคอลัมน์ชื่อจาก Excel แล้วดูว่าจำนวนคนเป็น 8 ระบบจะข้ามเซลล์ว่าง แต่ถ้าชื่อเดียวกันอยู่สองเซลล์จะได้ลูกแก้วสองลูก ถ้าเป็นคนละคนให้ใช้ <bdi>เมย์ A</bdi> และ <bdi>เมย์ B</bdi> แยกกัน ถ้าคัดลอกแถวซ้ำโดยไม่ตั้งใจให้ลบแถวที่เกิน</p>
-<div class="party-explain"><h3>ใครนำเสนอก่อน</h3><p>ใช้ลำดับเข้าเส้นชัยของเป็ดหรือการข้ามสะพานเมื่อทุกคนต้องได้พูด ในเกมหนีออกจากวง แผ่นธงต้องพ้นขอบนอกทั้งแผ่นจึงจะนับ คนที่ออกก่อนชนะ เว้นแต่เลือก “อยู่คนสุดท้าย” ซึ่งคนออกสุดท้ายจะชนะ ส่วนโหมดสามวงต้องผ่านช่องหมุนครบสามช่อง</p></div><div class="party-classroom">
-<div><h3>รถเที่ยวสุดท้าย</h3><p>เปลี่ยนรางวัลแถวแรกเป็น “ผู้ดำเนินรายการ” 1 ที่นั่ง แถวที่สองเป็น “ผู้ร่วมอภิปราย” 3 ที่นั่ง ลูกแก้วจะชนหมุดและแขนหมุน ลูกแรกที่ผ่านประตูรถได้เป็นผู้ดำเนินรายการ อีกสามลูกถัดไปเป็นผู้ร่วมอภิปราย เมื่อครบสี่ที่นั่งก็จบการจับฉลาก ตัวอย่างผลเป็นดังนี้</p><dl class="party-seats"><div><dt>ผู้ดำเนินรายการ <b>1</b></dt><dd><bdi>แพร</bdi></dd></div><div><dt>ผู้ร่วมอภิปราย <b>3</b></dt><dd><bdi>เมย์ B</bdi>, <bdi>ต้น</bdi>, <bdi>บอย</bdi></dd></div><div><dt>ไม่ได้ขึ้นรถ <b>4</b></dt><dd><bdi>เมย์ A</bdi>, <bdi>ฟ้า</bdi>, <bdi>แก้ว</bdi>, <bdi>โอม</bdi></dd></div></dl></div>
-<div><h3>ตลาดกลางคืน</h3><p>เมื่อต้องการแบ่งกลุ่มด้วยรายชื่อเดิม เลือกสามร้านแล้วกด “แบ่งเท่า ๆ กัน” แต่ละร้านได้สองที่ก่อน แล้วสองร้านแรกได้เพิ่มร้านละหนึ่งที่ การแบ่งนี้ดูเฉพาะจำนวนคน ไม่ใช้คะแนนเรียน</p><dl class="party-stalls"><div><dt>ต๊อกบกกี</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>ซุนแด</dt><dd><span aria-hidden="true"><i></i><i></i><i></i></span><b>3</b></dd></div><div><dt>เทมปุระ</dt><dd><span aria-hidden="true"><i></i><i></i></span><b>2</b></dd></div></dl><p>ร้านที่เต็มจะเด้งลูกแก้วไปทางร้านที่ยังว่าง หากมีคนขาดเรียนให้ลบชื่อแล้วแบ่งใหม่ นักเรียน 7 คนจะแบ่งเป็นกลุ่มละ 3, 2 และ 2 คน</p></div>
-</div>
-
-<div class="party-explain"><h3>ตรวจสอบผลที่สูสีกัน</h3><p>เกมคำนวณการเคลื่อนที่ 120 ขั้นต่อวินาที หากลูกแก้วผ่านประตูในขั้นเดียวกันจะเปรียบเทียบเวลาที่ผ่านภายในขั้นนั้น การข้ามไปดูผลจะคำนวณขั้นที่เหลือจนจบ ดูซ้ำใช้เงื่อนไขเริ่มต้นเดิม ส่วนจับฉลากใหม่จะเปลี่ยนเงื่อนไข บันทึกไฟล์ CSV ที่มีอันดับและเวลาก่อนแก้รายชื่อหรือโหลดหน้าใหม่</p></div>
+<section class="party-notes party-manual" data-adsense-content="party" data-ad-after aria-labelledby="party-guide-title">
+<h2 id="party-guide-title">ใครไต่อันดับได้มากที่สุดบนสะพานโยก</h2>
+<p class="draw-tip">ใส่ชื่อบรรทัดละหนึ่งคน ผู้ที่ตกสะพานกลับมาแข่งต่อได้ บันทึกลำดับเมื่อคนสุดท้ายถึงเส้นชัย</p>
+<article><h3>จากอันดับเจ็ดขึ้นมาเป็นอันดับสอง</h3><p>คนที่ผ่านกลางสะพานเป็นคนที่เจ็ดแล้วถึงเส้นชัยเป็นคนที่สองขยับขึ้นห้าอันดับ ตารางจะแสดง +5 ส่วนคนที่นำตอนครึ่งทางแต่จบอันดับสี่จะได้ −3</p></article>
+<fieldset class="party-exercise" data-clarity-mask="true" data-exercise="bridge" data-error="ตรวจสอบช่วงของตัวเลข">
+<legend>ลองปรับตัวอย่างได้โดยไม่กระทบการจับฉลากจริง</legend>
+<div><label for="example-0"><strong>อันดับครึ่งทาง <span dir="ltr">1–60</span></strong><input type="number" value="7" id="example-0" autocomplete="off" min="1" max="60" inputmode="numeric"></label><label for="example-1"><strong>อันดับเข้าเส้นชัย <span dir="ltr">1–60</span></strong><input type="number" value="2" id="example-1" autocomplete="off" min="1" max="60" inputmode="numeric"></label><div class="exercise-result"><strong id="exercise-caption">อันดับที่เปลี่ยนไป</strong><output aria-labelledby="exercise-caption" for="example-0 example-1" dir="ltr">+5</output></div></div>
+</fieldset>
+<article><h3>ตกน้ำแล้วตกรอบไหม</h3><p>แม่น้ำจะดีดผู้เล่นกลับขึ้นมา ใบพัดอาจผลักให้ถอยหลัง ส่วนแผ่นสปริงช่วยส่งตัวไปข้างหน้า อันดับครึ่งทางจะบันทึกเมื่อผ่านจุดกึ่งกลางครั้งแรกเท่านั้น แม้จะถูกชนกลับไปภายหลังก็ตาม</p></article>
+<article><h3>มอบรางวัลให้คนที่แซงได้มาก</h3><p>ผู้ชนะกับคนที่ไต่อันดับมากที่สุดอาจเป็นคนละคน ถ้าจะมอบรางวัลพิเศษ ให้ตกลงก่อนว่าจะทำอย่างไรเมื่อหลายคนขยับขึ้นเท่ากัน บันทึกตารางเพื่อเทียบเวลาที่เข้าเส้นชัย อันดับครึ่งทาง และจำนวนครั้งที่ตกน้ำ</p></article>
 </section>
-<div class="party-reading"><a href="/th/guides/classroom-random-picker/">จับฉลากในห้องเรียน</a><a href="/th/guides/winner-records/">บันทึกผลการจับฉลาก</a><a href="/th/">กลับไปที่วงล้อ</a><a href="/th/games/">มินิเกม</a></div></main><footer class="party-footer"><a id="footer-about" href="/th/about/">เกี่ยวกับ</a><a id="footer-guides" href="/th/guides/">คู่มือ</a><a id="footer-privacy" href="/th/privacy/">นโยบายความเป็นส่วนตัว</a><a id="footer-terms" href="/th/terms/">ข้อกำหนดการใช้งาน</a><a id="footer-contact" href="/th/contact/">ติดต่อ</a></footer>
+<div class="party-reading"><a href="/th/presentation-order/">ลำดับนำเสนอ</a><a href="/th/guides/classroom-random-picker/">จับฉลากในห้องเรียน</a><a href="/th/guides/winner-records/">บันทึกผลการจับฉลาก</a><a href="/th/">กลับไปที่วงล้อ</a><a href="/th/games/">มินิเกม</a></div></main><footer class="party-footer"><a id="footer-about" href="/th/about/">เกี่ยวกับ</a><a id="footer-guides" href="/th/guides/">คู่มือ</a><a id="footer-privacy" href="/th/privacy/">นโยบายความเป็นส่วนตัว</a><a id="footer-terms" href="/th/terms/">ข้อกำหนดการใช้งาน</a><a id="footer-contact" href="/th/contact/">ติดต่อ</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
 <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
@@ -81,4 +82,5 @@
 <div class="rp-sheet-actions">
 <button type="button" id="rp-sheet-cancel">ยกเลิก</button>
 <button type="button" id="rp-sheet-apply" data-label="ตกลง">ตกลง</button></div>
-</dialog><!--/sheet-choice--></body></html>
+</dialog><!--/sheet-choice--><script src="/assets/js/party-example.js?v=449517981b"></script>
+</body></html>
