@@ -8,6 +8,6 @@ function addReport(html,lang){
   if(!copy[lang]||!html.includes('/assets/js/pick-party.js'))throw Error('Missing party controls '+lang);
   const clean=html.replace(/<script id="party-report-copy"[^>]*>[\s\S]*?<\/script>/g,'');
   const scripts=clean.includes('/assets/js/party-report.js')?clean:clean.replace('<script src="/assets/js/pick-party.js','<script src="/assets/js/party-report.js"></script>\n<script src="/assets/js/pick-party.js');
-  return scripts.replace('<script src="/assets/js/party-report.js',()=>meta+'<script src="/assets/js/party-report.js');
+  return require('./record-transfer').transfer(scripts.replace('<script src="/assets/js/party-report.js',()=>meta+'<script src="/assets/js/party-report.js'),lang);
 }
 module.exports={addReport};

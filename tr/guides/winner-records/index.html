@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Kazanan kayıtları neden önemlidir | Randomly Pick</title>
-  <meta name="description" content="Kazanan kayıtları itirazları azaltır, iç devri kolaylaştırır ve çok turlu çekilişlerden sonra gelen soruları yanıtlamayı kolaylaştırır." />
+  <title>Kazanan listesi ve ödül teslim çizelgesi | Randomly Pick</title>
+  <meta name="description" content="Çark, numara çekilişi veya son otobüs sonuçlarını aktarın ya da Excel’den katılımcı kodları yapıştırın. Her tur için ödül ve teslim durumunu kaydedin." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/tr/guides/winner-records/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/winner-records/" />
@@ -43,18 +43,47 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Kazanan kayıtları neden önemlidir | Randomly Pick">
-<meta property="og:description" content="Kazanan kayıtları itirazları azaltır, iç devri kolaylaştırır ve çok turlu çekilişlerden sonra gelen soruları yanıtlamayı kolaylaştırır.">
+<meta property="og:title" content="Kazanan listesi ve ödül teslim çizelgesi | Randomly Pick">
+<meta property="og:description" content="Çark, numara çekilişi veya son otobüs sonuçlarını aktarın ya da Excel’den katılımcı kodları yapıştırın. Her tur için ödül ve teslim durumunu kaydedin.">
 <meta property="og:url" content="https://randomly-pick.com/tr/guides/winner-records/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Rehber 4</p>
-      <h1>Kazanan kayıtları neden önemlidir</h1>
+      <h1>Kazanan listesi ve ödül teslim çizelgesi</h1><!--practice-panel--><p class="gp-lead">Çark, numara çekilişi veya son otobüs sonuçlarını aktarın ya da Excel’den katılımcı kodları yapıştırın. Her tur için ödül ve teslim durumunu kaydedin.</p>
+<section class="gp-box" id="records" aria-labelledby="rec-title" data-clarity-mask="true">
+<div class="gp-bar"><h2 id="rec-title">Kazananları yönet</h2><button type="button" id="rec-export" class="gp-primary">Tümünü Excel’e kaydet</button></div>
+<div class="gp-summary" aria-live="polite"><span>Bekliyor <b id="rec-n0">0</b></span><span>Teslim edildi <b id="rec-n1">0</b></span><span>Yanıt yok <b id="rec-n2">0</b></span></div>
+<details id="rec-edit" open>
+<summary>Kayıt ekle</summary>
+<p id="rec-info">Her satıra bir kod girin. Excel’den kod ve ödül sütunlarını ya da burada kaydettiğiniz dosyanın beş sütununu yapıştırın.</p>
+<textarea rows="3" id="rec-data" dir="auto" aria-label="Kayıt ekle" aria-describedby="rec-info" spellcheck="false" autocomplete="off" placeholder="A007&#10;A012&#10;A004"></textarea>
+<div class="gp-actions"><label><input id="rec-skip" type="checkbox">İlk satır başlık</label><button type="button" id="rec-paste">Excel’den yapıştır</button><button type="button" id="rec-example">Örnek yükle</button><button type="button" id="rec-add" class="gp-primary">Uygula</button></div>
+</details>
+<p id="rec-warning" role="alert" hidden></p>
+<div id="rec-panel" hidden>
+<div class="rec-filter">
+<input type="search" id="rec-search" placeholder="Kod veya ödül ara" aria-label="Kod veya ödül ara" autocomplete="off" spellcheck="false">
+<select id="rec-state" aria-label="Teslim"><option value="-1">Tümü</option><option value="0">Bekliyor</option><option value="1">Teslim edildi</option><option value="2">Yanıt yok</option></select>
+</div>
+<p id="rec-repeat" hidden></p>
+<div class="rec-head" aria-hidden="true"><span>Tur · Saat</span><span>Katılım kodu</span><span>Ödül</span><span>Teslim</span></div>
+<ol id="rec-rows"></ol>
+<p id="rec-none" hidden>Gösterilecek kayıt yok.</p>
+<div id="rec-pager" class="gp-actions"><button type="button" id="rec-prev">Önceki</button><output id="rec-page"></output><button type="button" id="rec-next">Sonraki</button></div>
+</div>
+<div class="gp-actions" id="rec-footer"><button type="button" id="rec-clear">Temizle</button><button type="button" id="rec-undo">Geri al</button></div>
+<p class="gp-tip">Kazanan yanıt vermezse kaydını koruyun ve yedek kişiyi sonraki tura ekleyin. Filtre açıkken de tüm satırlar Excel’e aktarılır. Sayfadan ayrılmadan önce kaydedin.</p>
+</section>
+<script type="application/json" id="rec-copy">{"send":"Kazananları yönet","title":"Kazanan listesi ve ödül teslim çizelgesi","intro":"Çark, numara çekilişi veya son otobüs sonuçlarını aktarın ya da Excel’den katılımcı kodları yapıştırın. Her tur için ödül ve teslim durumunu kaydedin.","prize":"Ödül","claim":"Teslim","pending":"Bekliyor","paid":"Teslim edildi","miss":"Yanıt yok","add":"Kayıt ekle","format":"Her satıra bir kod girin. Excel’den kod ve ödül sütunlarını ya da burada kaydettiğiniz dosyanın beş sütununu yapıştırın.","error":"Sütunları ve kodları kontrol edin. En fazla 20.000 kayıt eklenebilir.","search":"Kod veya ödül ara","all":"Tümü","prev":"Önceki","next":"Sonraki","del":"Sil","dup":"Tekrarlanan kodlar","sample":"Örnek yükle","empty":"Gösterilecek kayıt yok.","export":"Tümünü Excel’e kaydet","tip":"Kazanan yanıt vermezse kaydını koruyun ve yedek kişiyi sonraki tura ekleyin. Filtre açıkken de tüm satırlar Excel’e aktarılır. Sayfadan ayrılmadan önce kaydedin.","headers":["Tur","Katılım kodu","Saat","Ödül","Teslim"],"states":["Bekliyor","Teslim edildi","Yanıt yok"],"books":[{"headers":["회차","참가 코드","추첨 시각","경품","수령 상태"],"states":["대기","수령 완료","미응답"]},{"headers":["Round","Entry code","Draw time","Prize","Collection"],"states":["Pending","Collected","No reply"]},{"headers":["回","参加コード","抽選時刻","景品","受取状況"],"states":["保留","受取済み","返答なし"]},{"headers":["轮次","参与编号","抽奖时间","奖品","领取状态"],"states":["待领取","已领取","未回复"]},{"headers":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"states":["待領取","已領取","未回覆"]},{"headers":["Ronda","Código","Hora","Premio","Entrega"],"states":["Pendiente","Entregado","Sin respuesta"]},{"headers":["Rodada","Código","Horário","Prêmio","Entrega"],"states":["Pendente","Entregue","Sem resposta"]},{"headers":["Tour","Code de participation","Heure","Lot","Remise"],"states":["En attente","Remis","Sans réponse"]},{"headers":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"states":["Offen","Abgeholt","Keine Antwort"]},{"headers":["Turno","Codice","Ora","Premio","Consegna"],"states":["In attesa","Consegnato","Nessuna risposta"]},{"headers":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"states":["Open","Opgehaald","Geen reactie"]},{"headers":["الجولة","رمز المشاركة","الوقت","الجائزة","حالة التسليم"],"states":["قيد الانتظار","تم الاستلام","لا رد"]},{"headers":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"states":["बाकी","मिल गया","जवाब नहीं"]},{"headers":["Раунд","Код участника","Время","Приз","Выдача"],"states":["Ожидает","Получен","Нет ответа"]},{"headers":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"states":["Menunggu","Diterima","Tanpa balasan"]},{"headers":["Lượt","Mã tham gia","Giờ","Phần thưởng","Nhận quà"],"states":["Đang chờ","Đã nhận","Chưa phản hồi"]},{"headers":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"states":["รอรับ","รับแล้ว","ไม่ตอบกลับ"]}]}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/record-sheet.js?v=eed337ba0c"></script>
+<script defer src="/assets/js/pick-records.js?v=be78576d0f"></script><!--/practice-panel-->
       <p>Kazanan kayıtları itirazları azaltır, iç devri kolaylaştırır ve çok turlu çekilişlerden sonra gelen soruları yanıtlamayı kolaylaştırır.</p>
 
       <h2>Önemli noktalar</h2>

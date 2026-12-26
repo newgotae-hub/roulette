@@ -155,3 +155,7 @@ body[data-rp-page=roulette] [data-rp-heading] #hero-subtitle{max-width:76ch;marg
   .rp-option input:checked:before{transform:translateX(18px)}
   #rp-bridge button,#rp-sample,.rp-card-head button{min-height:38px}
 }
+
+:is(#history-card,#lotto-results-panel) .rp-record-link{box-sizing:border-box;flex:none;display:block;align-self:stretch;margin:9px 12px 12px;width:calc(100% - 24px);font-size:14px;font-weight:650;line-height:1.4;min-height:40px;padding:8px 10px;border:1px solid #d2dbe7;border-radius:11px;color:#1c304d;background:#f8fafc;overflow-wrap:anywhere;text-align:center}
+:is(#history-card,#lotto-results-panel) .rp-record-link[hidden]{display:none}
+:is(#history-card,#lotto-results-panel) .rp-record-link:not(:disabled):hover{background:#e9eff6}

@@ -31,6 +31,6 @@ function enhance(html,lang,slug){
     return `<a class="btn" href="${base+routes[k]}/">${esc(label)}</a>`;
   }).join('\n        ');
   if(!strip.includes('<div class="links">'))throw Error('missing guide links '+lang+' '+slug);
-  return strip.replace('<div class="links">',s=>s+marker(links));
+  return require('./guide-practice').enhance(strip.replace('<div class="links">',s=>s+marker(links)),lang,slug);
 }
 module.exports={enhance};

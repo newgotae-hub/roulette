@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-27
 
+### Add a prize collection tracker to 18 winner record guides
+
+- Transfer draw rounds, exact ticket codes and available prizes from the wheel, number picker and Last Bus in the same tab. Keep repeated entries, filter claims, undo edits and export all rows as a local text-only XLSX workbook.
+- Verified the three live controls locally, a downloaded workbook, 324 language pairs, the 20,000-row limit and all 18 mobile layouts. The new activity uses the existing guide URL.
+
 ### Support issued ticket ranges in all 18 number pickers
 
 - Preview up to 10,000 tickets with prefixes, leading zeros, missing ranges and optional exact exclusions from this tab. Indicate duplicate Excel rows before and after applying the list.

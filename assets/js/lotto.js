@@ -1197,6 +1197,7 @@
       ui.inpDrawCustom.select();
     });
     ui.btnTicket=open;
+    ui.ledger=window.RPRecords?.attach(ui.historyList,()=>state.history.flatMap(({time,results},i)=>results.map(code=>[i+1,code,time,'',0])));
     ui.skipLabel=messages.finish;
   }
 
@@ -1795,6 +1796,7 @@
 
   function renderHistory() {
     ui.btnExport.disabled = !state.history.length;
+    if(ui.ledger)ui.ledger.hidden=!state.history.length;
     if (!state.history.length) {
       ui.historyList.innerHTML = `<div class="h-full min-h-[140px] flex flex-col items-center justify-center text-slate-400"><p>${t('historyEmpty')}</p></div>`;
       ui.historyList.firstElementChild.prepend(window.RLTUtils.drawIcon('clipboard-list', 25));
@@ -1831,6 +1833,7 @@
     ui.inpCustomList.disabled = flag;
     ui.inpDrawCustom.disabled = flag;
     if (ui.btnTicket) ui.btnTicket.disabled = flag;
+    if (ui.ledger) ui.ledger.disabled = flag;
     updateAvailability();
   }
 

@@ -38,6 +38,10 @@
     if(mode==='bus'){
       const {next}=info;
       if(next.length)metric(copy.left.replace('{n}',next.length),'');
+      if(window.RPRecords)action(window.RPRecords.label,()=>{
+        // Simulation times are durations. The ledger's draw-time column is for wall-clock times only.
+        window.RPRecords.send(round.arrivals.map(({entry,lane})=>[1,entry.name,'',round.config.teams[lane],0]));
+      });
       if(next.length>=2)action(copy.next,()=>{
         prior={round,rows:rows.slice(),rowLabels,values:list.slice(),sample:!!roster.dataset.example,busAuto,
           renamed:renamed.has('bus'),bus:groups.bus.map(g=>({...g}))};

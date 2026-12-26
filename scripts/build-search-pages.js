@@ -115,6 +115,7 @@ function build(lang,{titles,copy}) {
     if(suffix==='team-generator/')page=teamLinks(page,lang);
     if(i<=2)page=require('./column-dialog').columnPrompt(page,lang);
     if(i===1)page=version(require('./ticket-dialog').ticketDialog(page,lang));
+    if(i<2)page=require('./record-transfer').transfer(page,lang);
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
     page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
     if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');

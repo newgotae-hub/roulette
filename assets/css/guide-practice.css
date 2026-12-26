@@ -1,0 +1,66 @@
+/* Inline guide tools. Each control works independently of the editorial example below it. */
+p.gp-lead{line-height:1.7;margin-block:10px 22px;color:#40516a}
+.gp-box{--gp-ink:#18243a;--gp-line:#dce3ea;--gp-muted:#526078;box-sizing:border-box;background:#f8fafc;border:1px solid var(--gp-line);border-radius:18px;padding:clamp(16px,3vw,24px);margin-block:20px 30px;scroll-margin-top:90px;font:inherit;color:var(--gp-ink);line-height:1.5;overflow-wrap:anywhere}
+.gp-box *{box-sizing:border-box;min-width:0}
+html[lang=ko] main:has(.gp-box) :is(h1,h2,.gp-box p,.gp-lead){word-break:keep-all;overflow-wrap:anywhere}
+.gp-box [hidden]{display:none!important}
+.gp-box :is(button,summary,select){cursor:pointer}
+.gp-box :is(input,textarea,select,button){border:1px solid #d2dbe6;border-radius:10px;background:white;color:var(--gp-ink);font:inherit;font-size:15px;line-height:1.45;padding:8px 10px;min-height:40px;max-width:100%;font-weight:530}
+.gp-box :is(input:not([type=checkbox]),textarea){width:100%}
+.gp-box textarea{resize:vertical;display:block;margin-bottom:10px}
+.gp-box input[type=checkbox]{width:18px;height:18px;min-height:auto;accent-color:#172437;vertical-align:middle;flex:none;margin:0}
+.gp-box label{display:flex;align-items:center;gap:7px;line-height:1.4;color:var(--gp-muted);font-weight:560;font-size:14px}
+.gp-box button{font-weight:660;font-size:14px;padding-inline:13px}
+.gp-box button.gp-primary{background:#1b2b43;color:#fff;border-color:#1b2b43}
+.gp-box button:disabled{cursor:default;opacity:.5}
+.gp-box button:not(:disabled):hover{border-color:#506687;filter:brightness(.96)}
+.gp-box :focus-visible{outline:3px solid #4d7caf;outline-offset:2px}
+.gp-box :is(h2,h3){font-size:19px;line-height:1.4;letter-spacing:-.025em;font-weight:750;color:var(--gp-ink);margin:0}
+.gp-box p{font-size:14px;line-height:1.58;color:var(--gp-muted);margin:8px 0 12px}
+.gp-box p.gp-tip{margin:15px 0 0}
+.gp-bar,.gp-actions,.gp-summary{display:flex;flex-wrap:wrap;gap:9px 10px;align-items:center}
+.gp-bar{justify-content:space-between}
+.gp-actions label{margin-inline-end:auto}
+.gp-summary{margin-block:14px 20px;padding-block:14px;justify-content:space-between;border-bottom:1px solid var(--gp-line);border-top:1px solid var(--gp-line);color:var(--gp-muted);font-size:14px}
+.gp-summary b{display:inline-block;font-weight:720;font-size:19px;color:var(--gp-ink);font-variant-numeric:tabular-nums;margin-inline-start:4px}
+.gp-box details{padding:0;border:none;background:transparent}
+.gp-box summary{padding:4px 0;font-weight:670;font-size:15px}
+#rec-warning,#rec-repeat{color:#914215;font-weight:630}
+#rec-panel{margin-top:15px}
+.rec-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,28%);gap:9px;margin-bottom:14px}
+.rec-head,#rec-rows li{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.2fr) minmax(0,1.38fr) minmax(112px,1.28fr) 34px;gap:9px;align-items:center;font-size:14px}
+.rec-head{padding-bottom:8px;color:var(--gp-muted);font-weight:620;font-size:13px}
+#rec-rows{padding:0;list-style:none;margin:0}
+#rec-rows li{margin:0;padding:11px 0;border-top:1px solid var(--gp-line)}
+.rec-draw{font-weight:670}
+.rec-draw small{display:block;font-size:12px;font-variant-numeric:tabular-nums;font-weight:490;color:var(--gp-muted)}
+.rec-code{font-weight:710;font-size:15px;white-space:pre-wrap}
+.rec-code.rec-dup{text-decoration:underline dotted #a26017 2px;text-underline-offset:4px}
+#rec-rows .rec-remove{min-width:34px;min-height:36px;padding:4px;border:none;font-size:19px;font-weight:550;background:transparent;color:var(--gp-muted)}
+#rec-rows select{width:100%;padding-inline:6px;font-size:14px}
+#rec-rows select[data-claim="1"]{color:#156343;background:#edf9f2;border-color:#c9e9d8}
+#rec-rows select[data-claim="2"]{color:#884215;background:#fff5e9;border-color:#edd8c1}
+#rec-footer,#rec-pager{justify-content:flex-end;border-top:1px solid var(--gp-line);padding-top:12px;margin-top:12px}
+#rec-pager output{font-size:13px;font-weight:620;font-variant-numeric:tabular-nums;margin-inline-end:auto;order:-1}
+@media(max-width:755px){
+  body[data-rp-page=guides] main:has(.gp-box){width:100%;max-width:100%;padding-inline:12px;box-sizing:border-box}
+  body[data-rp-page=guides] main>article:has(.gp-box){padding-inline:15px}
+  .gp-box{margin-inline:-6px;padding:14px}
+  .gp-box :is(input,textarea,select),#rec-rows select{font-size:16px}
+  .gp-summary{gap:8px 14px}
+  .gp-summary b{font-size:17px}
+  .rec-head{display:none}
+  #rec-rows li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 36px;gap:8px}
+  .rec-draw{grid-column:1/3;grid-row:1;display:flex;align-items:baseline;gap:10px;color:var(--gp-muted)}
+  .rec-code{grid-column:1/-1;grid-row:2;font-size:17px}
+  #rec-rows input{grid-column:1/-1;grid-row:3}
+  #rec-rows select{grid-column:1/-1;grid-row:4}
+  #rec-rows .rec-remove{grid-column:3;grid-row:1}
+  #rec-pager output{width:100%}
+  .gp-actions button{flex-grow:1}
+  #rec-edit label{width:100%;margin:4px 0}
+}
+@media(max-width:480px){
+  .rec-filter{grid-template-columns:1fr}
+  .gp-bar button{width:100%}
+}

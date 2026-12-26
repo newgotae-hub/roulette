@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Mengapa catatan pemenang penting | Randomly Pick</title>
-  <meta name="description" content="Catatan pemenang mengurangi sengketa, memudahkan serah terima, dan membantu menjawab pertanyaan setelah beberapa putaran undian." />
+  <title>Daftar pemenang dan penyerahan hadiah | Randomly Pick</title>
+  <meta name="description" content="Pindahkan hasil roda, undian nomor atau bus terakhir, atau tempel kode peserta dari Excel. Catat hadiah dan status penyerahan tiap putaran." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/id/guides/winner-records/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/winner-records/" />
@@ -43,18 +43,47 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Mengapa catatan pemenang penting | Randomly Pick">
-<meta property="og:description" content="Catatan pemenang mengurangi sengketa, memudahkan serah terima, dan membantu menjawab pertanyaan setelah beberapa putaran undian.">
+<meta property="og:title" content="Daftar pemenang dan penyerahan hadiah | Randomly Pick">
+<meta property="og:description" content="Pindahkan hasil roda, undian nomor atau bus terakhir, atau tempel kode peserta dari Excel. Catat hadiah dan status penyerahan tiap putaran.">
 <meta property="og:url" content="https://randomly-pick.com/id/guides/winner-records/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Panduan 4</p>
-      <h1>Mengapa catatan pemenang penting</h1>
+      <h1>Daftar pemenang dan penyerahan hadiah</h1><!--practice-panel--><p class="gp-lead">Pindahkan hasil roda, undian nomor atau bus terakhir, atau tempel kode peserta dari Excel. Catat hadiah dan status penyerahan tiap putaran.</p>
+<section class="gp-box" id="records" aria-labelledby="rec-title" data-clarity-mask="true">
+<div class="gp-bar"><h2 id="rec-title">Kelola pemenang</h2><button type="button" id="rec-export" class="gp-primary">Simpan semua ke Excel</button></div>
+<div class="gp-summary" aria-live="polite"><span>Menunggu <b id="rec-n0">0</b></span><span>Diterima <b id="rec-n1">0</b></span><span>Tanpa balasan <b id="rec-n2">0</b></span></div>
+<details id="rec-edit" open>
+<summary>Tambah catatan</summary>
+<p id="rec-info">Satu kode per baris. Tempel dua kolom Excel berisi kode dan hadiah atau kelima kolom dari file yang disimpan di sini.</p>
+<textarea rows="3" id="rec-data" dir="auto" aria-label="Tambah catatan" aria-describedby="rec-info" spellcheck="false" autocomplete="off" placeholder="A007&#10;A012&#10;A004"></textarea>
+<div class="gp-actions"><label><input id="rec-skip" type="checkbox">Baris pertama berisi judul</label><button type="button" id="rec-paste">Tempel dari Excel</button><button type="button" id="rec-example">Coba contoh</button><button type="button" id="rec-add" class="gp-primary">Terapkan</button></div>
+</details>
+<p id="rec-warning" role="alert" hidden></p>
+<div id="rec-panel" hidden>
+<div class="rec-filter">
+<input type="search" id="rec-search" placeholder="Cari kode atau hadiah" aria-label="Cari kode atau hadiah" autocomplete="off" spellcheck="false">
+<select id="rec-state" aria-label="Penyerahan"><option value="-1">Semua</option><option value="0">Menunggu</option><option value="1">Diterima</option><option value="2">Tanpa balasan</option></select>
+</div>
+<p id="rec-repeat" hidden></p>
+<div class="rec-head" aria-hidden="true"><span>Putaran · Waktu</span><span>Kode peserta</span><span>Hadiah</span><span>Penyerahan</span></div>
+<ol id="rec-rows"></ol>
+<p id="rec-none" hidden>Tidak ada catatan untuk ditampilkan.</p>
+<div id="rec-pager" class="gp-actions"><button type="button" id="rec-prev">Sebelumnya</button><output id="rec-page"></output><button type="button" id="rec-next">Berikutnya</button></div>
+</div>
+<div class="gp-actions" id="rec-footer"><button type="button" id="rec-clear">Hapus</button><button type="button" id="rec-undo">Urungkan</button></div>
+<p class="gp-tip">Jika pemenang tidak merespons, simpan catatannya dan tambahkan cadangan pada putaran berikutnya. File Excel berisi semua baris meski ada filter. Simpan sebelum keluar.</p>
+</section>
+<script type="application/json" id="rec-copy">{"send":"Kelola pemenang","title":"Daftar pemenang dan penyerahan hadiah","intro":"Pindahkan hasil roda, undian nomor atau bus terakhir, atau tempel kode peserta dari Excel. Catat hadiah dan status penyerahan tiap putaran.","prize":"Hadiah","claim":"Penyerahan","pending":"Menunggu","paid":"Diterima","miss":"Tanpa balasan","add":"Tambah catatan","format":"Satu kode per baris. Tempel dua kolom Excel berisi kode dan hadiah atau kelima kolom dari file yang disimpan di sini.","error":"Periksa kolom dan kode. Batas 20.000 catatan.","search":"Cari kode atau hadiah","all":"Semua","prev":"Sebelumnya","next":"Berikutnya","del":"Hapus","dup":"Kode berulang","sample":"Coba contoh","empty":"Tidak ada catatan untuk ditampilkan.","export":"Simpan semua ke Excel","tip":"Jika pemenang tidak merespons, simpan catatannya dan tambahkan cadangan pada putaran berikutnya. File Excel berisi semua baris meski ada filter. Simpan sebelum keluar.","headers":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"states":["Menunggu","Diterima","Tanpa balasan"],"books":[{"headers":["회차","참가 코드","추첨 시각","경품","수령 상태"],"states":["대기","수령 완료","미응답"]},{"headers":["Round","Entry code","Draw time","Prize","Collection"],"states":["Pending","Collected","No reply"]},{"headers":["回","参加コード","抽選時刻","景品","受取状況"],"states":["保留","受取済み","返答なし"]},{"headers":["轮次","参与编号","抽奖时间","奖品","领取状态"],"states":["待领取","已领取","未回复"]},{"headers":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"states":["待領取","已領取","未回覆"]},{"headers":["Ronda","Código","Hora","Premio","Entrega"],"states":["Pendiente","Entregado","Sin respuesta"]},{"headers":["Rodada","Código","Horário","Prêmio","Entrega"],"states":["Pendente","Entregue","Sem resposta"]},{"headers":["Tour","Code de participation","Heure","Lot","Remise"],"states":["En attente","Remis","Sans réponse"]},{"headers":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"states":["Offen","Abgeholt","Keine Antwort"]},{"headers":["Turno","Codice","Ora","Premio","Consegna"],"states":["In attesa","Consegnato","Nessuna risposta"]},{"headers":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"states":["Open","Opgehaald","Geen reactie"]},{"headers":["الجولة","رمز المشاركة","الوقت","الجائزة","حالة التسليم"],"states":["قيد الانتظار","تم الاستلام","لا رد"]},{"headers":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"states":["बाकी","मिल गया","जवाब नहीं"]},{"headers":["Раунд","Код участника","Время","Приз","Выдача"],"states":["Ожидает","Получен","Нет ответа"]},{"headers":["Tur","Katılım kodu","Saat","Ödül","Teslim"],"states":["Bekliyor","Teslim edildi","Yanıt yok"]},{"headers":["Lượt","Mã tham gia","Giờ","Phần thưởng","Nhận quà"],"states":["Đang chờ","Đã nhận","Chưa phản hồi"]},{"headers":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"states":["รอรับ","รับแล้ว","ไม่ตอบกลับ"]}]}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/record-sheet.js?v=eed337ba0c"></script>
+<script defer src="/assets/js/pick-records.js?v=be78576d0f"></script><!--/practice-panel-->
       <p>Catatan pemenang mengurangi sengketa, memudahkan serah terima, dan membantu menjawab pertanyaan setelah beberapa putaran undian.</p>
 
       <h2>Poin penting</h2>
