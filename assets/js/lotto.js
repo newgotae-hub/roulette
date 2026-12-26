@@ -1071,7 +1071,7 @@
     th: ['รีเซ็ต', 'คงเหลือ', 'ลดจำนวนที่สุ่มหรือรีเซ็ต', 'ลบรายการ'],
     nl: ['Resetten', 'Over', 'Verlaag het aantal of reset de trekking.', 'Verwijder regel']
   };
-  const ballColors = ['#aba8ff', '#ffada2', '#7fdfcf', '#ffda76', '#d6b6ff', '#94c6ff'];
+  const ballColors = ['#bfccdd', '#e3e8f0', '#acbfd5', '#dae1eb', '#cdd9e6', '#d1d9e4'];
   const state = {
     locale: detectLocale(),
     mode: 'basic',

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Quiet tool surfaces and legible wheel
+
+- Restored a neutral wheel with a dark center, larger labels and a lighter dial. Keep the four optional color palettes and remember the palette number only. Preserve the slow finish and Excel paste workflow.
+- Simplified navigation, control colors and number balls while retaining distinct game artwork. Refresh stylesheet and wheel/number script references from file contents in the existing localized page builder.
+- Checked wheel layouts in all 18 languages at 320 and 992px, Korean desktop spins and mobile layout, list paste, exclusion, theme persistence, and a six-number draw. SEO, ad readiness and analytics checks passed.
+
 ### Search and independent party draws
 
 - Added five standalone physics draws per locale with linked controls, roster handoff, translated examples, alternate URLs, sitemap coverage and privacy-filtered analytics. The original hub still supports hash navigation.

@@ -6,12 +6,12 @@ body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
   padding-bottom: 32px;
 }
 :is(#ladder-section, .rp-lotto-grid) {
-  --draw-ink: #182239;
-  --draw-muted: #606b83;
-  --draw-action: #5146ed;
-  --draw-line: #e2e5ee;
-  --draw-soft: #f5f6fc;
-  --draw-lilac: #efeeff;
+  --draw-ink: #151a26;
+  --draw-muted: #536178;
+  --draw-action: #1a2639;
+  --draw-line: #dde1e7;
+  --draw-soft: #f8f9fb;
+  --draw-lilac: #eef1f5;
   --draw-shadow: 0 4px 16px rgba(27, 35, 65, .035);
   color: var(--draw-ink);
 }
@@ -26,7 +26,7 @@ body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
 }
 :is(#ladder-section, .rp-lotto-grid) button:active:not(:disabled) { transform: scale(.977); }
 :is(#ladder-section, .rp-lotto-grid) button:disabled { opacity: .48; cursor: default; }
-:is(#ladder-section, .rp-lotto-grid) :focus-visible { outline: 3px solid #a9a4ff; outline-offset: 2px; }
+:is(#ladder-section, .rp-lotto-grid) :focus-visible { outline: 3px solid #637187; outline-offset: 2px; }
 :is(#ladder-section, .rp-lotto-grid) h2, .rp-slots-header h2 {
   font-size: 15px;
   font-weight: 720;
@@ -37,8 +37,8 @@ body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
 :is(#ladder-section, .rp-lotto-grid) h2 .rp-icon { color: var(--draw-action); font-size: 17px; }
 :is(#ladder-section, .rp-lotto-grid) :is(textarea,input[type="number"]) {
   padding: 11px 13px;
-  background: #fafbfe;
-  border: 1px solid #dce1ec;
+  background: #f8f9fb;
+  border: 1px solid #dde1e7;
   border-radius: 12px;
   font-size: 15px;
   font-weight: 500;
@@ -49,10 +49,10 @@ body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
 }
 :is(#ladder-section, .rp-lotto-grid) :is(textarea,input[type="number"]):focus {
   background: white;
-  outline: 3px solid #eeedff;
+  outline: 3px solid #eef1f5;
   border-color: var(--draw-action);
 }
-:is(#ladder-section, .rp-lotto-grid) :is(textarea,input)::placeholder { color: #717c94; font-size: 13px; }
+:is(#ladder-section, .rp-lotto-grid) :is(textarea,input)::placeholder { color: #536178; font-size: 13px; }
 :is(#ladder-section, .rp-lotto-grid) input[type="range"] {
   accent-color: var(--draw-action);
   height: 18px;
@@ -75,7 +75,7 @@ body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
   margin-top: -6px;
   background: var(--draw-action);
   border-radius: 50%;
-  box-shadow: 0 1px 4px #2722583b;
+  box-shadow: 0 1px 4px #1a26393b;
 }
 #ladder-section > .grid, .rp-lotto-grid {
   display: grid;
@@ -109,14 +109,14 @@ body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
 :is(#ladder-section, .rp-lotto-grid) :is(#btn-generate,#btn-draw,#btn-draw-mobile) {
   background: var(--draw-action);
   color: white;
-  box-shadow: 0 3px 6px #5146ed1a;
+  box-shadow: 0 3px 6px #1a26391a;
 }
 :is(#ladder-section, .rp-lotto-grid) :is(#btn-generate,#btn-draw,#btn-draw-mobile):hover:not(:disabled) {
-  background: #4338d5;
+  background: #151a26;
   transform: translateY(-1px);
 }
 :is(#ladder-section, .rp-lotto-grid) :is(#btn-playall-footer,#btn-quick-draw,#btn-reset-mobile):hover:not(:disabled) {
-  background: #e2dfff;
+  background: #dde1e7;
 }
 .rp-draw-actions, .rp-slots-header, #results-card > div:first-child {
   display: flex;
@@ -134,9 +134,9 @@ body[data-rp-page] main > :is(#ladder-section,section:has(> .rp-lotto-grid)) {
   line-height: 1.4;
   border-radius: 9px;
 }
-:is(#results-card,#lotto-results-panel) :is(.rp-draw-actions button,#btn-copy,#btn-export):hover:not(:disabled) { background: #e1deff; }
+:is(#results-card,#lotto-results-panel) :is(.rp-draw-actions button,#btn-copy,#btn-export):hover:not(:disabled) { background: #dde1e7; }
 #progress-text, #count-participants, #count-results, #label-speed-val {
-  color: #4b42c9;
+  color: #28364b;
   background: var(--draw-lilac);
   font-weight: 680;
   font-variant-numeric: tabular-nums;
@@ -183,7 +183,7 @@ body #ladder-section #controls-panel #controls-footer .fullscreen-only-control:h
   overflow: auto hidden;
   direction: ltr;
   flex: 1 1 auto;
-  background: radial-gradient(#e4e5f1 .85px, transparent .95px) 0 0 / 18px 18px, white;
+  background: white;
   scrollbar-width: thin;
 }
 .rp-ladder-track {
@@ -220,12 +220,12 @@ body #ladder-section #controls-panel #controls-footer .fullscreen-only-control:h
   text-overflow: ellipsis;
   box-shadow: none;
 }
-#nodes-top > .ladder-node { background: var(--draw-lilac); border-color: transparent; color: #4338ca; }
+#nodes-top > .ladder-node { background: var(--draw-lilac); border-color: transparent; color: #28364b; }
 #nodes-top > .ladder-node:is(.active,:hover,:focus-visible) { color: white; background: var(--draw-action); }
 #nodes-bottom > .result-node { border: 1px solid transparent; }
 #lines-bg line { stroke: #c4c8e0; stroke-width: 3px; stroke-linecap: round; }
 #lines-rungs line { stroke: #9da4c6; stroke-width: 3px; stroke-linecap: round; }
-#lines-active path { filter: drop-shadow(0 1px 3px #5146ed22); }
+#lines-active path { filter: drop-shadow(0 1px 3px #1a263922); }
 #ladder-section #results-panel { margin: 0; }
 #ladder-section #results-card { padding: 14px 18px 18px; }
 #results-card > div:first-child { border: 0; background: transparent; padding: 0 0 10px; }
@@ -243,18 +243,18 @@ body #ladder-section #results-list {
   padding: 9px;
   border-color: var(--draw-line);
   border-radius: 12px;
-  background: #fafbfe;
+  background: #f8f9fb;
   overflow-wrap: anywhere;
 }
 #results-list p { font-size: 14px; font-weight: 580; }
-#results-list [id^="table-result-"] { margin-top: 3px; color: #78839c; }
+#results-list [id^="table-result-"] { margin-top: 3px; color: #536178; }
 
 /* Number draw */
 #lotto-controls-panel { display: flex; flex-direction: column; padding: 18px; gap: 14px; }
 #lotto-controls-panel > div { margin: 0; border: 0; border-radius: 0; height: auto; min-height: 0; box-shadow: none; overflow: visible; flex: 1; }
 #lotto-controls-panel > div > div:first-child { background: var(--draw-soft); padding: 4px; border: none; border-radius: 12px; }
 #lotto-controls-panel [id^="tab-btn-"] { font-size: 14px; border-radius: 9px; line-height: 1.3; font-weight: 650; color: var(--draw-muted); border: none; }
-#lotto-controls-panel [id^="tab-btn-"][aria-pressed="true"] { background: white; color: var(--draw-action); box-shadow: 0 2px 5px #27346612; }
+#lotto-controls-panel [id^="tab-btn-"][aria-pressed="true"] { background: white; color: var(--draw-action); box-shadow: 0 2px 5px #1a263912; }
 #lotto-controls-panel > div > div:last-child { padding: 16px 0 0; border-color: var(--draw-line); background: white; }
 #lotto-controls-panel #custom-list-hint { display: none; }
 #lotto-controls-panel #btn-draw { order: 2; }
@@ -266,7 +266,7 @@ body #ladder-section #results-list {
 #toggle-sound:checked + div { background: var(--draw-action); }
 #toggle-sound:focus-visible + div { outline: 2px solid var(--draw-action); outline-offset: 3px; }
 #lotto-stage-panel {
-  background: radial-gradient(circle at 50% 40%, #f4f2ff 0%, #fafbff 58%, white 83%);
+  background: radial-gradient(circle at 50% 40%, #f8f9fb 0%, #f8f9fb 58%, white 83%);
   margin: 0;
   padding: 26px 14px 16px;
   min-height: 0;
@@ -276,12 +276,12 @@ body #ladder-section #results-list {
 }
 #lotto-stage-panel #machine-shell { width: min(95%, 405px); margin-inline: auto; }
 #machine-shell #machine-wrap {
-  background: radial-gradient(ellipse at 50% 22%, white 12%, #edf0ff 76%, #dbdefb 100%);
+  background: radial-gradient(ellipse at 50% 22%, white 12%, #eef1f5 76%, #c4ceda 100%);
   border: 6px solid white;
-  box-shadow: 0 0 0 2px #d8dcf3, 0 12px 24px -11px #33369e30, inset 0 -6px 18px #8074f028;
+  box-shadow: 0 0 0 2px #dde1e7, 0 12px 24px -11px #1a263930, inset 0 -6px 18px #1a263928;
 }
-#machine-shell .glass-highlight { border: 0; box-shadow: inset 0 0 0 1px #dde0f8, inset 2px 5px 12px #5962b512; }
-#machine-shell .tube::after { width: 70px; height: 12px; border: 3px solid white; background: var(--draw-action); box-shadow: 0 2px 4px #26188f40; }
+#machine-shell .glass-highlight { border: 0; box-shadow: inset 0 0 0 1px #dde1e7, inset 2px 5px 12px #1a263912; }
+#machine-shell .tube::after { width: 70px; height: 12px; border: 3px solid white; background: var(--draw-action); box-shadow: 0 2px 4px #1a263940; }
 #lotto-stage-panel > div:has(#btn-reset) { display: flex; align-items: center; margin-top: 8px; justify-content: center; gap: 14px; }
 #rp-remaining { font-size: 14px; font-weight: 680; font-variant-numeric: tabular-nums; color: var(--draw-ink); }
 #lotto-stage-panel #btn-reset {
@@ -332,7 +332,7 @@ body #ladder-section #results-list {
   font-weight: 730;
   box-shadow: none;
 }
-#lotto-results-panel .result-ball.empty { border: 1.5px dashed #c5c9df; background: #f6f7fc; color: #949bb5; }
+#lotto-results-panel .result-ball.empty { border: 1.5px dashed #c5c9df; background: #f8f9fb; color: #949bb5; }
 #lotto-results-panel #result-slots.rp-list-slots { grid-template-columns: 1fr; }
 #lotto-results-panel .rp-list-slots .result-ball {
   width: 100%;

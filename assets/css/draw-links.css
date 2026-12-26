@@ -1,7 +1,7 @@
-.draw-links{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.4rem 1rem;margin:1.8rem auto;max-width:1100px;padding:1rem 0;border-block-start:1px solid #dce1ef;font:500 15px/1.5 system-ui,sans-serif}
-.draw-links a{padding:.4rem .15rem;color:#414d73;text-decoration:underline;text-decoration-color:#c2cae1;text-underline-offset:4px}
-.draw-links a:first-child{color:#423bb2;font-weight:750}
-.draw-links a:is(:focus-visible,:hover){color:#423bb2;text-decoration-color:currentColor}
+.draw-links{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.4rem 1rem;margin:1.8rem auto;max-width:1100px;padding:1rem 0;border-block-start:1px solid #dde1e7;font:500 15px/1.5 system-ui,sans-serif}
+.draw-links a{padding:.4rem .15rem;color:#414d73;text-decoration:underline;text-decoration-color:#c4ceda;text-underline-offset:4px}
+.draw-links a:first-child{color:#151a26;font-weight:750}
+.draw-links a:is(:focus-visible,:hover){color:#151a26;text-decoration-color:currentColor}
 html[lang] body[data-rp-page=party][data-entry] main>[data-rp-heading]{height:auto;padding-block:18px}
 html[lang] body[data-rp-page=party][data-entry] main>[data-rp-heading] .rp-head-copy{max-width:100%}
 html[lang] body[data-rp-page=party][data-entry] main>[data-rp-heading] #hero-title{font-size:clamp(22px,2.2vw,32px);line-height:1.25}

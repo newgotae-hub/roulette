@@ -26,7 +26,9 @@
   };
   const [timeLabel,storageError]={"ko":["시각","저장 공간이 차단되어 있어요. 명단을 복사해 주세요."],"en":["Time","Storage unavailable. Please copy the list."],"ja":["時刻","保存できません。名簿をコピーしてください。"],"zh-cn":["时间","无法保存，请复制名单。"],"zh-tw":["時間","無法儲存，請複製名單。"],"es":["Hora","No se pudo guardar. Copia la lista."],"fr":["Heure","Stockage indisponible. Copiez la liste."],"de":["Uhrzeit","Speichern nicht möglich. Liste kopieren."],"pt-br":["Hora","Não foi possível salvar. Copie a lista."],"hi":["समय","सहेज नहीं सके। सूची कॉपी करें।"],"ar":["الوقت","تعذّر الحفظ. انسخ القائمة."],"ru":["Время","Сохранение недоступно. Скопируйте список."],"id":["Waktu","Gagal menyimpan. Salin daftar."],"tr":["Saat","Kaydedilemedi. Listeyi kopyalayın."],"it":["Ora","Salvataggio non disponibile. Copia la lista."],"vi":["Thời gian","Không lưu được. Hãy sao chép danh sách."],"th":["เวลา","บันทึกไม่ได้ โปรดคัดลอกรายชื่อ"],"nl":["Tijd","Opslaan mislukt. Kopieer de lijst."]}[lang];
   const L=labels[lang].split('|');
+  // Index zero is the unpainted, high-contrast wheel. Keep color themes opt-in.
   const palettes=[
+    ['#f6f8fb','#dce2eb','#e8edf4'],
     ['#766bfa','#ffa98a','#ffda69','#79dfbd','#7ab9ff','#c3a0fa','#ff95b6','#9be0ef'],
     ['#84d9cd','#8da8ff','#94e3f0','#bfa4f6','#89d7b7','#accbfc','#91c7ce','#a5eddb'],
     ['#ff939e','#ffcf77','#ffa990','#f7a6dd','#ffe299','#ff957f','#ffc1ae','#f987b3'],
@@ -39,10 +41,10 @@
   const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" id="'+name+'" '+(checked?'checked':'')+'></label>';
   const ko=lang==='ko';
   app.innerHTML=
-    '<div class="rp-stage" data-clarity-mask="true" id="roulette-center"><div class="rp-decor" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i></div>'+
-    '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 56 65"><path d="M8 25A21.5 21.5 0 1 1 48 25L31 58Q28 63 25 58Z" fill="#1b2140" stroke="white" stroke-width="4"/><circle cx="28" cy="19" r="7" fill="white"/></svg></div>'+
+    '<div class="rp-stage" data-clarity-mask="true" id="roulette-center">'+
+    '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
     '<div id="wheel-shadow"><canvas id="wheel" width="1280" height="1280"></canvas></div>'+
-    '<button id="spin-button" class="rp-spin" type="button">'+say('rotate-ccw',24)+'<span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'SPIN':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
+    '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
     '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<p id="winner-banner" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'</div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2 id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'<b id="participant-count" aria-live="polite"></b></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
@@ -61,33 +63,57 @@
   const renderString=(value,key,repl)=>value.replace('{'+key+'}',()=>String(repl));
   const paste=window.RPickPaste;
   const sayStatus=(message,kind='')=>{const el=$('winner-banner');el.textContent=message;el.dataset.tone=kind};
-  function color(i){const pal=palettes[state.palette];return pal[i%pal.length===0&&i>0&&i===state.entries.length-1?3:i%pal.length]}
+  function color(i){
+    const pal=palettes[state.palette],last=i>0&&i===state.entries.length-1;
+    if(!state.palette)return pal[last&&i%2===0?2:i%2];
+    return pal[last&&i%pal.length===0?3:i%pal.length];
+  }
+  function drawDial(){
+    // A continuous light face, with minute marks restricted to the unused outer edge.
+    const wash=ctx.createLinearGradient(0,-640,0,640);
+    wash.addColorStop(0,'#f5f7fa');wash.addColorStop(1,'#e8edf3');
+    ctx.beginPath();ctx.arc(0,0,640,0,2*Math.PI);ctx.fillStyle=wash;ctx.fill();
+    ctx.save();ctx.lineCap='round';
+    for(let i=0;i<60;i++){
+      const major=i%5===0;
+      ctx.strokeStyle=major?'#8895a8':'#bbc5d2';ctx.lineWidth=major?5:3;
+      ctx.beginPath();ctx.moveTo(0,major?592:606);ctx.lineTo(0,620);ctx.stroke();
+      ctx.rotate(Math.PI/30);
+    }
+    ctx.restore();
+  }
   function draw(){
-    const list=state.entries, n=list.length, pieces=n||8, a=2*Math.PI/pieces;
+    const list=state.entries, n=list.length, pieces=n||(state.palette?8:0), a=2*Math.PI/(pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
+    if(!pieces)drawDial();
     const rotation=-Math.PI/2-a/2;
     for(let i=0;i<pieces;i++){
       const start=rotation+i*a;
       ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,639,start,start+a);ctx.closePath();
       ctx.fillStyle=color(i);ctx.fill();
-      if(pieces<=140&&n!==1){ctx.lineWidth=pieces<25?5:1.7;ctx.strokeStyle='#ffffffea';ctx.stroke()}
+      if(pieces<=140&&n!==1){ctx.lineWidth=pieces<25?4:1.7;ctx.strokeStyle='#fff';ctx.stroke()}
     }
     for(let i=0;i<pieces;i++){
       ctx.save();ctx.rotate(-Math.PI/2+i*a);
-      if(pieces<45){ctx.beginPath();ctx.arc(598,0,8,0,Math.PI*2);ctx.fillStyle='#ffffffd9';ctx.fill()}
+      if(pieces<45){
+        ctx.beginPath();ctx.arc(598,0,state.palette?8:6,0,Math.PI*2);
+        ctx.fillStyle=state.palette?'#ffffffd9':'#95a1b2';ctx.fill();
+      }
       if(n&&n<=165){
-        const size=Math.min(innerWidth<=830?67:55,Math.floor(1940/n)), label=Array.from(list[i]);
-        ctx.fillStyle=color(i)==='#766bfa'?'#fff':'#1a2240';ctx.font='740 '+size+'px "Pretendard Variable",sans-serif';
+        const size=Math.min(innerWidth<=830?74:64,Math.floor(2000/n)), label=Array.from(list[i]);
+        ctx.fillStyle=color(i)==='#766bfa'?'#fff':'#111827';ctx.font='710 '+size+'px "Pretendard Variable",sans-serif';
         ctx.textAlign='center';ctx.textBaseline='middle';
         const maxLen=pieces<=10?8:12;
         let val=label.length>maxLen?label.slice(0,maxLen-1).join('')+'…':list[i];
         ctx.translate(391,0);
+        // Resolve orientation when the wheel comes to rest, including after a respin.
+        const angle=i*a+state.rotation*Math.PI/180;
         if(pieces<11){
-          ctx.rotate(Math.PI/2+(Math.cos(i*a)<-.01?Math.PI:0));
-          if(i*a===Math.PI/2||i*a===1.5*Math.PI)ctx.rotate(i*a===Math.PI/2?-Math.PI/2:Math.PI/2);
+          const side=Math.abs(Math.cos(angle))<.18;
+          ctx.rotate(side?Math.PI/2-angle:Math.PI/2+(Math.cos(angle)<0?Math.PI:0));
           ctx.fillText(val,0,0,Math.min(320,Math.max(160,1880/n)));
         }else{
-          if(Math.sin(i*a)<0)ctx.rotate(Math.PI);ctx.fillText(val,0,0,372);
+          if(Math.sin(angle)<0)ctx.rotate(Math.PI);ctx.fillText(val,0,0,372);
         }
       }
       ctx.restore();
@@ -108,7 +134,7 @@
     });
   }
   const tally=$('participant-count');
-  text.placeholder=ko?'엑셀 명단을 여기에 붙여넣으세요.\n\n직접 입력할 때는 줄바꿈이나 쉼표로 이름을 구분하세요.':copy.textareaPlaceholder;
+  text.placeholder=ko?'엑셀 명단을 붙여넣으세요.\n\n직접 입력할 때는 줄바꿈이나 쉼표로 구분하세요.':copy.textareaPlaceholder;
   function setList(list,example=false,updateText=true){
     if(state.busy)return;
     state.example=example;state.raw=list.slice();state.entries=dup.checked?state.raw.slice():[...new Set(state.raw)];
@@ -129,7 +155,15 @@
   dup.onchange=()=>setList(state.raw,state.example,false);
   $('reset-list').onclick=()=>{if(!state.example&&state.entries.length>1&&!window.confirm(L[14]))return;setList([]);delete text.dataset.sheet;text.focus()};
   $('rp-sample').onclick=()=>{setList(sample,true);text.focus();text.select()};
-  $('rp-palette').onclick=()=>{state.palette=(state.palette+1)%palettes.length;draw()};
+  // Keep only the palette choice. Names and results never enter persistent storage.
+  try{
+    const pref=Number(localStorage.getItem('rp:wheel-palette'));
+    if(Number.isInteger(pref)&&palettes[pref])state.palette=pref;
+  }catch{}
+  $('rp-palette').onclick=()=>{
+    state.palette=(state.palette+1)%palettes.length;draw();
+    try{localStorage.setItem('rp:wheel-palette',String(state.palette))}catch{}
+  };
   $('rp-shuffle').onclick=()=>setList(RLTRandom.shuffle(state.raw),state.example);
   function transfer(key,target){
     if(state.busy)return;
@@ -165,9 +199,9 @@
     }catch{}
   }
   function burst(){
-    if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!state.palette||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     for(let i=0;i<44;i++){
-      const dot=document.createElement('i');dot.className='rp-spark';dot.style.backgroundColor=palettes[0][i%8];
+      const dot=document.createElement('i');dot.className='rp-spark';dot.style.backgroundColor=palettes[state.palette][i%8];
       const a=i*Math.PI/22,r=110+Math.random()*175;
       const wrap=award.open?award:$('confetti-layer');wrap.append(dot);
       const dx=Math.cos(a)*r,dy=Math.sin(a)*r;
@@ -234,7 +268,7 @@
       $('rp-again').disabled=auto&&n===1;$('rp-again').hidden=auto&&n===1;
 
       if(auto)award.dataset.remove='1';else delete award.dataset.remove;
-      chime([523,659,784,1047]);award.showModal();burst();
+      chime([523,659,784,1047]);award.showModal();draw();burst();
     }
   }
   function endAward(){

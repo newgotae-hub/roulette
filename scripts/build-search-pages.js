@@ -25,7 +25,7 @@ function links(page,lang) {
   const anchors=Object.values(routes).map((slug,i)=>'<a href="'+base+slug+'/">'+esc(names[7+i])+'</a>');
   const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
   page=stripLinks(page);
-  if(!page.includes('href="/assets/css/draw-links.css"'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');
+  if(!page.includes('href="/assets/css/draw-links.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');
   return page.replace('</main>',block+'</main>');
 }
 function meta(page,title,h1,desc) {
@@ -41,8 +41,17 @@ function meta(page,title,h1,desc) {
       return start+'\n'+JSON.stringify(app,null,2)+'\n'+end;
     });
 }
+// Change a URL only when that asset changes. Normalize Git line endings across platforms.
+const versions=new Map();
 function version(page) {
-  return page.replace(/(\/assets\/(?:js\/(?:pick-party|pick-core|lotto|team-generator-i18n|ladder)\.js|css\/pick-party\.css))(?:\?v=[^"]*)?"/g,'$1?v=draw1"');
+  return page.replace(/(\/assets\/(?:js\/(?:pick-party|pick-core|team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
+    .replace(/(\/assets\/(?:js\/(?:pick-wheel|lotto)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+      if(!versions.has(asset)){
+        const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
+        versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
+      }
+      return asset+'?v='+versions.get(asset)+'"';
+    });
 }
 function preview(html) {
   if(html.includes('property="og:image"'))return html;

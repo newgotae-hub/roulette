@@ -1,13 +1,13 @@
 /* The team builder and the two 3D tools share the same workspace shell. */
 body:is([data-rp-page="team-generator"], [data-rp-page="dice"], [data-rp-page="coinflip"]) {
-  --tool-ink: #182239;
-  --tool-dim: #606e86;
-  --tool-line: #e2e5ee;
-  --tool-blue: #5146ed;
-  --tool-tint: #f0efff;
+  --tool-ink: #151a26;
+  --tool-dim: #536178;
+  --tool-line: #dde1e7;
+  --tool-blue: #1a2639;
+  --tool-tint: #eef1f5;
   --tool-shadow: 0 4px 14px #26325608, 0 1px 3px #26325603;
   --tool-width: var(--rp-width, min(1200px, calc(100% - 64px)));
-  background: #f7f8fc;
+  background: #f8f9fb;
   color: var(--tool-ink);
 }
 
@@ -22,7 +22,7 @@ body[data-rp-page] :is(.dice-workspace,.coin-workspace,#workspace-shell,#hero-se
 }
 body[data-rp-page] :is(.dice-workspace,.coin-workspace,#workspace-shell) :is(input,button,textarea):focus-visible,
 #workspace-shell .rp-team-modes input:focus-visible + div {
-  outline: 3px solid #9e97ff;
+  outline: 3px solid #637187;
   outline-offset: 2px;
 }
 body[data-rp-page] :is(.rp-settings,.rp-stats,#dice-stage-panel,#coin-stage-panel,#team-controls-panel,#team-results-panel) {
@@ -49,28 +49,28 @@ body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button) {
   font-size: 17px;
   letter-spacing: -.025em;
   font-weight: 750;
-  box-shadow: 0 5px 12px #5146ed26;
+  box-shadow: 0 5px 12px #1a263926;
   transition: background .18s, transform .18s;
 }
-body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button):enabled:hover {background: #4134d9}
+body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button):enabled:hover {background: #28364b}
 body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button):enabled:active {transform: scale(.985)}
 body[data-rp-page] :is(#generate-btn,#roll-button,#flip-button):disabled {
-  background: #b9b6ec;
+  background: #c4ceda;
   box-shadow: none;
   opacity: 1;
-  color: #282466;
+  color: #28364b;
   cursor: not-allowed;
 }
 body[data-rp-page] :is(.rp-quiet,#export-history) {
   padding: 6px 10px;
-  color: #473cd0;
+  color: #28364b;
   border-radius: 9px;
   background: var(--tool-tint);
   font-size: 13px;
   font-weight: 650;
   line-height: 1.45;
 }
-body[data-rp-page] :is(.rp-quiet,#export-history):enabled:hover {background: #e3dfff}
+body[data-rp-page] :is(.rp-quiet,#export-history):enabled:hover {background: #dde1e7}
 body[data-rp-page] .rp-quiet:disabled {background: #f3f5f9; color: var(--tool-dim); cursor: not-allowed}
 
 /* Team builder */
@@ -124,7 +124,7 @@ body[data-rp-page] #workspace-grid {
   color: var(--tool-ink);
   tab-size: 5;
 }
-#roster-input::placeholder, .rp-player textarea::placeholder {color: #72809a; opacity: 1}
+#roster-input::placeholder, .rp-player textarea::placeholder {color: #536178; opacity: 1}
 #team-controls-panel .rp-participants {
   display: flex;
   flex-wrap: wrap;
@@ -158,7 +158,7 @@ body[data-rp-page] #workspace-grid {
   text-align: center;
 }
 #team-controls-panel .rp-team-modes input:checked + div {
-  color: #463acc;
+  color: #28364b;
   background: white;
   border-color: var(--tool-line);
   box-shadow: 0 2px 4px #1719450d;
@@ -187,20 +187,20 @@ body[data-rp-page] #workspace-grid {
 #team-count {font-size: 16px; min-width: 0; border: 0; padding: 0; text-align: center; appearance: textfield}
 #team-count::-webkit-inner-spin-button,#team-count::-webkit-outer-spin-button {appearance: none; margin: 0}
 #team-result-note {background: #fff6df; color: #774707; font-size: 14px; line-height: 1.55; border-radius: 10px; padding: 10px 13px; margin-top: 12px}
-#team-controls-panel [data-team-count]:hover {background: #f6f5ff}
-#team-controls-panel [data-team-count].bg-slate-900 {background: var(--tool-tint); border-color: #8c82ff; color: #4036bd}
+#team-controls-panel [data-team-count]:hover {background: #f8f9fb}
+#team-controls-panel [data-team-count].bg-slate-900 {background: var(--tool-tint); border-color: #637187; color: #28364b}
 #team-results-panel {display: flex; flex-direction: column; scroll-margin-top: 92px}
 #team-results-panel > div:first-child {flex-wrap: wrap}
 #team-results-panel > div:first-child button {min-height: 36px; padding: 7px 11px; border-radius: 10px; font-size: 13px}
-#team-results-panel :is(#score-toggle-btn,#export-btn):enabled {background: var(--tool-tint); color: #4036bd; border-color: #e0defd}
+#team-results-panel :is(#score-toggle-btn,#export-btn):enabled {background: var(--tool-tint); color: #28364b; border-color: #dde1e7}
 #team-results-panel > div:first-child #score-toggle-btn[aria-expanded="true"] {background: var(--tool-blue); color: #fff}
 #team-results-panel #empty-state {
   flex: 1;
   min-height: 320px;
   margin-top: 18px;
   padding: 30px 22px;
-  background: #f9faff;
-  border: 1px dashed #d9ddef;
+  background: #f8f9fb;
+  border: 1px dashed #dde1e7;
   border-radius: 15px;
 }
 #empty-title {font-size: 19px; font-weight: 750; color: var(--tool-ink); margin-top: 24px}
@@ -213,20 +213,20 @@ body[data-rp-page] #workspace-grid {
   align-items: center;
   justify-content: center;
   border-radius: 17px;
-  background: #e9e7ff;
-  color: #665bf4;
+  background: #eef1f5;
+  color: #151a26;
   border: 3px solid #fff;
-  box-shadow: 0 5px 10px #3d43a01a;
+  box-shadow: 0 5px 10px #1a26391a;
   transform: rotate(-7deg);
 }
 .rp-team-group + div {background: #ffede7; color: #f17761; transform: rotate(7deg)}
 .rp-team-group i {width: 24px; height: 14px; position: relative; margin: 14px -2px 0; background: currentColor; border-radius: 12px 12px 4px 4px}
 .rp-team-group i::before {position: absolute; content: ''; background: currentColor; width: 14px; height: 14px; border-radius: 50%; top: -17px; left: 5px}
-.rp-team-group i:nth-child(2) {transform: translateY(-2px) scale(1.15); z-index: 1; color: #4431df; box-shadow: 0 0 0 2px #e9e7ff}
+.rp-team-group i:nth-child(2) {transform: translateY(-2px) scale(1.15); z-index: 1; color: #151a26; box-shadow: 0 0 0 2px #eef1f5}
 .rp-team-group + div i:nth-child(2) {color: #dd553d; box-shadow: 0 0 0 2px #ffede7}
 #team-grid:empty {display: none}
 #team-grid {grid-template-columns: repeat(auto-fit, minmax(min(100%, 265px), 1fr)); gap: 12px}
-#team-grid article {--team-bg: #efeeff; --team-color: #4438ca; min-width: 0; padding: 14px}
+#team-grid article {--team-bg: #eef1f5; --team-color: #28364b; min-width: 0; padding: 14px}
 #team-grid article:nth-child(4n+2) {--team-bg: #ffefea; --team-color: #b5422b}
 #team-grid article:nth-child(4n+3) {--team-bg: #dbf9ef; --team-color: #077052}
 #team-grid article:nth-child(4n+4) {--team-bg: #fff4ce; --team-color: #865600}
@@ -275,7 +275,7 @@ body[data-rp-page] :is(.rp-settings,.rp-stats,.coin-stage,.dice-stage) {
 .rp-settings > div:nth-child(2) {padding: 20px; display: grid; align-content: start; gap: 20px; flex: 1}
 .rp-settings > div:nth-child(2) > div:nth-child(n) {margin: 0; padding-top: 0}
 .rp-settings :is(#duration-label,#count-label,#bet-label,#odd-even-name-label) {font-size: 15px; font-weight: 650; color: var(--tool-ink)}
-.rp-settings :is(#count-value,#duration-value) {background: var(--tool-tint); color: #463acc; padding: 3px 10px; font-weight: 700; font-size: 14px; border-radius: 8px; flex: none; font-variant-numeric: tabular-nums}
+.rp-settings :is(#count-value,#duration-value) {background: var(--tool-tint); color: #28364b; padding: 3px 10px; font-weight: 700; font-size: 14px; border-radius: 8px; flex: none; font-variant-numeric: tabular-nums}
 .rp-settings input[type="range"] {
   display: block;
   height: 30px;
@@ -293,7 +293,7 @@ body[data-rp-page] :is(.rp-settings,.rp-stats,.coin-stage,.dice-stage) {
   background: var(--tool-blue);
   border: 3px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 1px 5px #2925594a;
+  box-shadow: 0 1px 5px #1a26394a;
 }
 .rp-settings input[type="range"]::-moz-range-thumb {
   width: 14px;
@@ -301,11 +301,11 @@ body[data-rp-page] :is(.rp-settings,.rp-stats,.coin-stage,.dice-stage) {
   background: var(--tool-blue);
   border: 3px solid #fff;
   border-radius: 50%;
-  box-shadow: 0 1px 5px #2925594a;
+  box-shadow: 0 1px 5px #1a26394a;
 }
 .rp-settings .rp-sides {border-top: 1px solid #edf0f6; padding-top: 18px !important}
 .rp-sides > div {display: grid; gap: 10px; margin-top: 12px}
-.rp-player {display: flex; align-items: center; gap: 9px; font-size: 13px; color: #463acc; font-weight: 700}
+.rp-player {display: flex; align-items: center; gap: 9px; font-size: 13px; color: #28364b; font-weight: 700}
 .rp-player + .rp-player {color: #b5422b}
 .rp-player textarea {
   min-width: 0;
@@ -320,7 +320,7 @@ body[data-rp-page] :is(.rp-settings,.rp-stats,.coin-stage,.dice-stage) {
   border-radius: 11px;
 }
 .rp-player textarea:focus {background: #fff; border-color: var(--tool-blue); box-shadow: none}
-.rp-settings > div:last-child {padding: 15px 20px; margin: 0; background: #fafbfe}
+.rp-settings > div:last-child {padding: 15px 20px; margin: 0; background: #f8f9fb}
 #dice-controls-panel .rp-settings > div:last-child {display: none}
 .rp-settings :is(#heads-label,#tails-label) {font-size: 14px; font-weight: 650}
 .rp-settings :is(#heads-count,#tails-count) {font-size: 20px; font-weight: 750; line-height: 1.1}
@@ -332,7 +332,7 @@ body[data-rp-page] :is(#coin-stage-panel,#dice-stage-panel) {
   align-items: stretch;
   padding: 12px;
   gap: 12px;
-  background: linear-gradient(156deg,#ffffff 5%,#f4f3ff 55%,#fff 92%);
+  background: linear-gradient(156deg,#ffffff 5%,#f8f9fb 55%,#fff 92%);
   overflow: hidden;
   isolation: isolate;
 }
@@ -375,12 +375,12 @@ body[data-rp-page] :is(#coins-wrap,#dice-wrap) {
   right: 0;
   bottom: 0;
   background: #fff;
-  color: #463acc;
-  border: 1px solid #dedcf9;
+  color: #28364b;
+  border: 1px solid #dde1e7;
   font-size: 14px;
 }
 @container (max-height: 96px) {
-  #dice-wrap .dice-badge {min-width: 21px; height: 21px; bottom: 0; right: 0; font-size: 12px; box-shadow: 0 1px 4px #18223918}
+  #dice-wrap .dice-badge {min-width: 21px; height: 21px; bottom: 0; right: 0; font-size: 12px; box-shadow: 0 1px 4px #151a2618}
 }
 #coin-stage-panel #flip-button-mobile {display: none}
 .rp-stage-action {
@@ -402,12 +402,12 @@ body[data-rp-page] :is(#coins-wrap,#dice-wrap) {
 .rp-stats #history-list > div:not(.group) {min-height: 105px; color: var(--tool-dim)}
 .rp-stats #history-list > div:not(.group) p {font-size: 14px}
 #history-list > .group {padding: 9px 5px; gap: 4px; border-radius: 10px}
-#history-list > .group:nth-child(odd) {background: #f7f8fc}
+#history-list > .group:nth-child(odd) {background: #f8f9fb}
 #history-list > .group > div {gap: 6px}
 #history-list > .group > div > div {flex-wrap: wrap; font-size: 12px}
 #history-list [data-history-id] {opacity: 1; display: grid; place-items: center; width: 30px; height: 30px; font-size: 18px; flex: none}
 .rp-stats > div:has(.cum-face-card) {display: grid; flex: none; grid-template-columns: repeat(3,minmax(0,1fr)); padding: 13px; gap: 6px}
-.rp-stats .cum-face-card {gap: 0; padding: 3px 0 7px; border: 0; background: #f7f8fc}
+.rp-stats .cum-face-card {gap: 0; padding: 3px 0 7px; border: 0; background: #f8f9fb}
 .rp-stats .mini-die {transform: scale(.71); box-shadow: 1px 3px 5px #26325614}
 .rp-stats .pip {background: var(--tool-ink)}
 .rp-stats .cum-face-card p {font-size: 15px; color: var(--tool-ink)}
