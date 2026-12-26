@@ -25,6 +25,7 @@ function links(page,lang) {
   const anchors=Object.values(routes).map((slug,i)=>'<a href="'+base+slug+'/">'+esc(names[7+i])+'</a>');
   anchors.push('<a href="'+base+'seating-chart/">'+esc(require('./seating-copy.json')[lang].title)+'</a>');
   anchors.push('<a href="'+base+'bracket-maker/">'+esc(require('./bracket-copy.json')[lang].title)+'</a>');
+  anchors.push('<a href="'+base+'round-robin/">'+esc(require('./league-copy.json')[lang].nav)+'</a>');
   const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
   page=stripLinks(page);
   if(!page.includes('href="/assets/css/draw-links.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');
@@ -67,7 +68,7 @@ function preview(html) {
 function teamLinks(page,lang){
   const base=directory(lang);
   const copy=require('./bracket-copy.json')[lang];
-  const items=[['bracket-maker',copy.send]];
+  const items=[['bracket-maker',copy.send],['round-robin',require('./league-copy.json')[lang].send]];
   const actions=items.map(([route,label])=>'<a href="'+base+route+'/">'+esc(label)+'</a>').join('');
   const block='<!--team-next--><div id="team-next" data-storage-error="'+esc(copy.storageError)+'" hidden>'+actions+'</div><!--/team-next-->';
   const clean=page.replace(/<!--team-next-->[\s\S]*?<!--\/team-next-->/g,'');

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ja" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=24118aa947"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>総当たり戦の対戦表・順位表作成 | Randomly Pick</title><meta name="description" content="全チームが対戦する日程を組めます。得点を入れると勝ち点と順位が更新されます。">
+<link rel="canonical" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/round-robin/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/round-robin/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/round-robin/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/round-robin/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/round-robin/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/round-robin/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/round-robin/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/round-robin/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/round-robin/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/round-robin/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/round-robin/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/round-robin/">
+<meta property="og:title" content="総当たり戦の対戦表・順位表作成 | Randomly Pick"><meta property="og:description" content="全チームが対戦する日程を組めます。得点を入れると勝ち点と順位が更新されます。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/ja/round-robin/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"総当たり戦の対戦表・順位表作成","inLanguage":"ja","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"全チームが対戦する日程を組めます。得点を入れると勝ち点と順位が更新されます。","url":"https://randomly-pick.com/ja/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="round-robin">
+<a class="ev-skip" href="#ev-tool">総当たり戦の対戦表・順位表作成</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">総当たり戦の対戦表・順位表作成</h1><p id="hero-subtitle">全チームが対戦する日程を組めます。得点を入れると勝ち点と順位が更新されます。</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">参加者</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="クリア" title="クリア"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Excelから貼り付け</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>入力例</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="1行に1人ずつ入力"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>チームのメンバー</summary><div></div></details>
+<a class="ev-team-link" href="/ja/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>チーム分け<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="試合">
+<button type="button" class="ev-button " id="league-one"><span>1回総当たり</span></button><button type="button" class="ev-button " id="league-two"><span>ホーム＆アウェー</span></button>
+</div>
+<label class="lg-points">勝ち点<select id="league-points"><option value="3">勝 3 · 分 1 · 敗 0</option><option value="2">勝 2 · 分 1 · 敗 0</option></select></label>
+<button type="button" class="ev-button ev-main" id="league-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>対戦順を抽選</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>名簿はこのブラウザ内で処理します。</small></div>
+</section>
+<section class="ev-panel" id="league" aria-labelledby="league-title">
+<div class="ev-toolbar"><h2 id="league-title"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-undo" aria-label="元に戻す" title="元に戻す"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="lg-reset" aria-label="結果を消去" title="結果を消去"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="保存したリーグ戦を開く" title="保存したリーグ戦を開く"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="リーグ戦を保存" title="リーグ戦を保存"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>印刷</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="lg-setup">
+<label>コート数<select id="lg-courts"></select></label>
+<label>開始時刻<input type="time" id="lg-start" step="60" value="09:00" required></label>
+<label>試合間隔（分）<input type="number" inputmode="numeric" min="1" max="360" step="1" value="15" id="lg-min" required></label>
+<div class="lg-end"><span>終了予定</span><output id="lg-finish" dir="ltr" for="lg-courts lg-start lg-min"></output></div>
+</div>
+<div class="ev-line lg-switch">
+<div class="ev-choice" role="group" aria-label="リーグ戦"><button type="button" class="ev-button " id="show-fixtures"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>試合日程</span></button><button type="button" class="ev-button " id="show-table"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>順位表</span></button></div>
+<button type="button" class="ev-button ev-quiet" id="lg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>次の試合</span></button>
+</div>
+<p id="lg-error" role="alert" hidden>両方の得点に0〜9999の整数を入力してください。</p>
+<section id="lg-fixtures" aria-label="試合日程" tabindex="0"></section>
+<section id="lg-standings" aria-label="順位表" hidden>
+<div class="lg-overflow" tabindex="0"><table><thead><tr><th scope="col">順位</th><th scope="col">参加者</th><th scope="col">勝ち点</th><th scope="col">試合</th><th scope="col">勝</th><th scope="col">分</th><th scope="col">敗</th><th scope="col">得点</th><th scope="col">失点</th><th scope="col">得失点差</th></tr></thead><tbody></tbody></table></div>
+<div class="lg-playoff">
+<select id="lg-count" aria-label="対戦表を作る"></select>
+<button type="button" class="ev-button ev-main" id="lg-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>対戦表を作る</span></button>
+</div>
+<p>勝ち点 · <span id="lg-scale"></span></p>
+</section>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">名前の列を選択</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> 先頭行は見出し</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>キャンセル</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>適用</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">記録した得点を消して日程を組み直しますか？</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>キャンセル</button><button class="ev-button ev-main" value="yes">適用</button></form>
+</dialog>
+<dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>キャンセル</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>対戦表を作る</span></button></div></dialog>
+</div>
+<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<div><h2>1回総当たり</h2><p>5チームの場合は1節に2試合行い、1チームが休みます。5節で各チームが4試合を行い、1回ずつ休みます。ホーム＆アウェーを選ぶと左右を入れ替えてもう一度対戦し、計20試合になります。</p></div>
+<div><h2>試合日程</h2><p>試合が12分、入れ替えが3分なら試合間隔は15分です。5チームの1回総当たりを午前9時に始めると、最後の入れ替えが終わるのは2面なら10時15分、1面なら11時30分です。日付をまたぐと経過日数が時刻の横に表示されます。</p></div>
+<div><h2>順位表</h2><p>勝ち点が同じ場合は得失点差、次に総得点で順位を決めます。すべて同じなら同順位です。進出枠をまたぐ同順位は事前の取り決めで選びます。未入力の試合は集計せず、両方に0を入力すると引き分けになります。</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/team-generator/">ランダムチーム分け</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/ja/about/">サイト紹介</a><a id="footer-guides" href="/ja/guides/">ガイド</a><a id="footer-privacy" href="/ja/privacy/">プライバシーポリシー</a><a id="footer-terms" href="/ja/terms/">利用規約</a><a id="footer-contact" href="/ja/contact/">お問い合わせ</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Excelから貼り付け","example":"入力例","clear":"クリア","hint":"1行に1人ずつ入力","undo":"元に戻す","print":"印刷","column":"名前の列を選択","skip":"先頭行は見出し","all":"すべてのセル","apply":"適用","cancel":"キャンセル","privacy":"名簿はこのブラウザ内で処理します。","roster":"参加者","teamLink":"チーム分け","members":"チームのメンバー","matches":"試合","match":"第{n}試合","score":"得点を入力","reset":"結果を消去","next":"次の試合","storageError":"チームを移すにはブラウザでサイトのデータ保存を許可してください。","scoreError":"両方の得点に0〜9999の整数を入力してください。","nav":"リーグ戦","title":"総当たり戦の対戦表・順位表作成","intro":"全チームが対戦する日程を組めます。得点を入れると勝ち点と順位が更新されます。","send":"リーグ戦を作る","draw":"対戦順を抽選","single":"1回総当たり","double":"ホーム＆アウェー","court":"第{n}コート","courts":"コート数","start":"開始時刻","interval":"試合間隔（分）","end":"終了予定","round":"第{n}節","timetable":"試合日程","standings":"順位表","rank":"順位","played":"試合","wins":"勝","draws":"分","losses":"敗","for":"得点","against":"失点","diff":"得失点差","points":"勝ち点","rest":"休み","top":"上位{n}チーム","decide":"進出ラインで並んでいます。決定戦や事前の取り決めに従って{n}チームを選んでください。","range":"2〜32人またはチームを1行ずつ入力してください。","confirm":"記録した得点を消して日程を組み直しますか？","save":"リーグ戦を保存","load":"保存したリーグ戦を開く","badFile":"このツールで保存したリーグ戦ファイルを選んでください。","how":"5チームの場合は1節に2試合行い、1チームが休みます。5節で各チームが4試合を行い、1回ずつ休みます。ホーム＆アウェーを選ぶと左右を入れ替えてもう一度対戦し、計20試合になります。","venues":"試合が12分、入れ替えが3分なら試合間隔は15分です。5チームの1回総当たりを午前9時に始めると、最後の入れ替えが終わるのは2面なら10時15分、1面なら11時30分です。日付をまたぐと経過日数が時刻の横に表示されます。","tiebreak":"勝ち点が同じ場合は得失点差、次に総得点で順位を決めます。すべて同じなら同順位です。進出枠をまたぐ同順位は事前の取り決めで選びます。未入力の試合は集計せず、両方に0を入力すると引き分けになります。","playoff":"対戦表を作る","exampleTeams":["白虎","青龍","イルカ","ワシ","オオカミ"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=841f0e7a0f"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pick-league.js?v=5fbd5d7ccc"></script>
+</body></html>

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Round robin and playoff draw
+
+- Published localized single- and double-round-robin schedules, venue times, standings and a seeded transfer to the knockout bracket. Require an explicit selection for a shared qualification cutoff.
+- Added an all-tools menu so people can reach every tool when the tab bar overflows. Kept the existing order and same-tab roster transfer.
+- Checked 992 plans and the full flow from teams through scores and a shared playoff cutoff to the bracket. Verified local JSON resume and CSV contents.
+
 ### Tournament brackets and team handoff
 
 - Added single-elimination brackets for 2–128 entrants in all 18 locales, with Excel column selection, seeding, byes, score corrections, optional bronze match, print, CSV and local save/resume.

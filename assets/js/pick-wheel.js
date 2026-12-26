@@ -172,7 +172,7 @@
   }
   $('rp-to-teams').onclick=()=>transfer('rp:teams',base+'team-generator/');
   $('rp-to-party').onclick=()=>transfer('rp:party',base+'party/');
-  document.querySelectorAll('.rp-main-nav a[href$="/seating-chart/"],.rp-main-nav a[href$="/party/"],.rp-main-nav a[href$="/team-generator/"]').forEach(link=>{
+  document.querySelectorAll(':is(.rp-main-nav,#rp-toolbox) a:is([href$="/seating-chart/"],[href$="/party/"],[href$="/team-generator/"])').forEach(link=>{
     link.addEventListener('click',e=>{
       if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||state.busy||!state.entries.length||state.example)return;
       e.preventDefault();transfer(link.pathname.endsWith('/party/')?'rp:party':link.pathname.endsWith('/seating-chart/')?'rp:seats':'rp:teams',link.href);

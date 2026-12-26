@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="tr" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=24118aa947"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>Lig fikstürü ve puan tablosu oluştur | Randomly Pick</title><meta name="description" content="Her takımın diğer takımlarla karşılaşacağı fikstürü hazırla. Skorları girdikçe puanlar ve sıralama güncellenir.">
+<link rel="canonical" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/round-robin/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/round-robin/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/round-robin/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/round-robin/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/round-robin/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/round-robin/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/round-robin/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/round-robin/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/round-robin/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/round-robin/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/round-robin/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/round-robin/">
+<meta property="og:title" content="Lig fikstürü ve puan tablosu oluştur | Randomly Pick"><meta property="og:description" content="Her takımın diğer takımlarla karşılaşacağı fikstürü hazırla. Skorları girdikçe puanlar ve sıralama güncellenir.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/tr/round-robin/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lig fikstürü ve puan tablosu oluştur","inLanguage":"tr","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"Her takımın diğer takımlarla karşılaşacağı fikstürü hazırla. Skorları girdikçe puanlar ve sıralama güncellenir.","url":"https://randomly-pick.com/tr/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="round-robin">
+<a class="ev-skip" href="#ev-tool">Lig fikstürü ve puan tablosu oluştur</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">Lig fikstürü ve puan tablosu oluştur</h1><p id="hero-subtitle">Her takımın diğer takımlarla karşılaşacağı fikstürü hazırla. Skorları girdikçe puanlar ve sıralama güncellenir.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">Katılımcılar</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="Temizle" title="Temizle"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Excel’den yapıştır</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>Örnek</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="Her satıra bir isim"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>Takım üyeleri</summary><div></div></details>
+<a class="ev-team-link" href="/tr/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>Takım oluştur<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="Maçlar">
+<button type="button" class="ev-button " id="league-one"><span>Tek devre</span></button><button type="button" class="ev-button " id="league-two"><span>Çift devre</span></button>
+</div>
+<label class="lg-points">Puan<select id="league-points"><option value="3">Galibiyet 3 · Beraberlik 1 · Mağlubiyet 0</option><option value="2">Galibiyet 2 · Beraberlik 1 · Mağlubiyet 0</option></select></label>
+<button type="button" class="ev-button ev-main" id="league-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Fikstür kurası çek</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>İsimler yalnızca bu tarayıcıda işlenir.</small></div>
+</section>
+<section class="ev-panel" id="league" aria-labelledby="league-title">
+<div class="ev-toolbar"><h2 id="league-title"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-undo" aria-label="Geri al" title="Geri al"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="lg-reset" aria-label="Sonuçları sil" title="Sonuçları sil"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="Kayıtlı ligi aç" title="Kayıtlı ligi aç"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="Ligi kaydet" title="Ligi kaydet"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>Yazdır</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="lg-setup">
+<label>Saha sayısı<select id="lg-courts"></select></label>
+<label>Başlangıç<input type="time" id="lg-start" step="60" value="09:00" required></label>
+<label>Süre (dk.)<input type="number" inputmode="numeric" min="1" max="360" step="1" value="15" id="lg-min" required></label>
+<div class="lg-end"><span>Tahmini bitiş</span><output id="lg-finish" dir="ltr" for="lg-courts lg-start lg-min"></output></div>
+</div>
+<div class="ev-line lg-switch">
+<div class="ev-choice" role="group" aria-label="Lig"><button type="button" class="ev-button " id="show-fixtures"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>Fikstür</span></button><button type="button" class="ev-button " id="show-table"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>Puan durumu</span></button></div>
+<button type="button" class="ev-button ev-quiet" id="lg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Sonraki maç</span></button>
+</div>
+<p id="lg-error" role="alert" hidden>Her iki tarafa da 0 ile 9999 arasında bir tam sayı gir.</p>
+<section id="lg-fixtures" aria-label="Fikstür" tabindex="0"></section>
+<section id="lg-standings" aria-label="Puan durumu" hidden>
+<div class="lg-overflow" tabindex="0"><table><thead><tr><th scope="col">Sıra</th><th scope="col">Katılımcılar</th><th scope="col">Puan</th><th scope="col">Oynanan</th><th scope="col">Galibiyet</th><th scope="col">Beraberlik</th><th scope="col">Mağlubiyet</th><th scope="col">Atılan</th><th scope="col">Yenen</th><th scope="col">Averaj</th></tr></thead><tbody></tbody></table></div>
+<div class="lg-playoff">
+<select id="lg-count" aria-label="Turnuva şeması oluştur"></select>
+<button type="button" class="ev-button ev-main" id="lg-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>Turnuva şeması oluştur</span></button>
+</div>
+<p>Puan · <span id="lg-scale"></span></p>
+</section>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">İsim sütununu seçin</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> İlk satır başlık</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>İptal</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Uygula</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">Girilen skorlar silinsin ve yeni fikstür oluşturulsun mu?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>İptal</button><button class="ev-button ev-main" value="yes">Uygula</button></form>
+</dialog>
+<dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>İptal</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>Turnuva şeması oluştur</span></button></div></dialog>
+</div>
+<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<div><h2>Tek devre</h2><p>Beş takım olduğunda her turda iki maç oynanır ve bir takım bay geçer. Beş tur sonunda her takım dört kez oynar ve bir kez dinlenir. Çift devrede ev sahibi değişerek aynı rakipler bir kez daha karşılaşır ve toplam 20 maç yapılır.</p></div>
+<div><h2>Fikstür</h2><p>12 dakika oyun ve üç dakika değişim için 15 dakikalık süre seç. Beş takımlı tek devreli lig saat 09.00’da başlarsa son değişim iki sahada 10.15’te, tek sahada 11.30’da biter. Gece yarısından sonra saatin yanında geçen gün sayısı gösterilir.</p></div>
+<div><h2>Puan durumu</h2><p>Puan eşitliğinde önce averaja, sonra atılan toplam gole bakılır. Her şey eşitse takımlar aynı sırayı paylaşır. Bu durum tur atlayacak ekipleri etkiliyorsa önceden anlaşılan kuralı uygula. Boş skor oynanmamış maçtır. İki tarafa da sıfır girilirse beraberlik sayılır.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a><a href="/tr/team-generator/">Rastgele takım oluştur</a><a href="/tr/seating-chart/">Sınıf oturma planı oluşturucu</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/tr/about/">Hakkımızda</a><a id="footer-guides" href="/tr/guides/">Rehberler</a><a id="footer-privacy" href="/tr/privacy/">Gizlilik Politikası</a><a id="footer-terms" href="/tr/terms/">Kullanım Koşulları</a><a id="footer-contact" href="/tr/contact/">İletişim</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Excel’den yapıştır","example":"Örnek","clear":"Temizle","hint":"Her satıra bir isim","undo":"Geri al","print":"Yazdır","column":"İsim sütununu seçin","skip":"İlk satır başlık","all":"Tüm hücreler","apply":"Uygula","cancel":"İptal","privacy":"İsimler yalnızca bu tarayıcıda işlenir.","roster":"Katılımcılar","teamLink":"Takım oluştur","members":"Takım üyeleri","matches":"Maçlar","match":"{n}. maç","score":"Skor gir","reset":"Sonuçları sil","next":"Sonraki maç","storageError":"Takımları aktarmak için tarayıcının site verilerini saklamasına izin ver.","scoreError":"Her iki tarafa da 0 ile 9999 arasında bir tam sayı gir.","nav":"Lig","title":"Lig fikstürü ve puan tablosu oluştur","intro":"Her takımın diğer takımlarla karşılaşacağı fikstürü hazırla. Skorları girdikçe puanlar ve sıralama güncellenir.","send":"Lig oluştur","draw":"Fikstür kurası çek","single":"Tek devre","double":"Çift devre","court":"Saha {n}","courts":"Saha sayısı","start":"Başlangıç","interval":"Süre (dk.)","end":"Tahmini bitiş","round":"{n}. tur","timetable":"Fikstür","standings":"Puan durumu","rank":"Sıra","played":"Oynanan","wins":"Galibiyet","draws":"Beraberlik","losses":"Mağlubiyet","for":"Atılan","against":"Yenen","diff":"Averaj","points":"Puan","rest":"Bay geçen","top":"İlk {n}","decide":"Eleme sınırında eşitlik var. Ek maç veya kararlaştırılan kurala göre {n} takım seç.","range":"Her satıra bir ad gelecek şekilde 2–32 oyuncu veya takım gir.","confirm":"Girilen skorlar silinsin ve yeni fikstür oluşturulsun mu?","save":"Ligi kaydet","load":"Kayıtlı ligi aç","badFile":"Bu araçla kaydettiğin bir lig dosyasını seç.","how":"Beş takım olduğunda her turda iki maç oynanır ve bir takım bay geçer. Beş tur sonunda her takım dört kez oynar ve bir kez dinlenir. Çift devrede ev sahibi değişerek aynı rakipler bir kez daha karşılaşır ve toplam 20 maç yapılır.","venues":"12 dakika oyun ve üç dakika değişim için 15 dakikalık süre seç. Beş takımlı tek devreli lig saat 09.00’da başlarsa son değişim iki sahada 10.15’te, tek sahada 11.30’da biter. Gece yarısından sonra saatin yanında geçen gün sayısı gösterilir.","tiebreak":"Puan eşitliğinde önce averaja, sonra atılan toplam gole bakılır. Her şey eşitse takımlar aynı sırayı paylaşır. Bu durum tur atlayacak ekipleri etkiliyorsa önceden anlaşılan kuralı uygula. Boş skor oynanmamış maçtır. İki tarafa da sıfır girilirse beraberlik sayılır.","playoff":"Turnuva şeması oluştur","exampleTeams":["Kaplanlar","Ejderhalar","Yunuslar","Kartallar","Kurtlar"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=841f0e7a0f"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pick-league.js?v=5fbd5d7ccc"></script>
+</body></html>

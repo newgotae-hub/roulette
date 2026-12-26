@@ -37,5 +37,5 @@ ${[0,1].map(i=>`<label class="ev-check"><input type="radio" name="choice" value=
 </dialog>`;
   },
   guide:({t})=>guideSections([[t.bye,t.how],[t.seed,t.seeds],[t.score,t.record]]),
-  related:({teams,home,seats})=>[['team-generator/',teams],['seating-chart/',seats],['',home]]
+  related:({lang,teams,home,seats})=>[['round-robin/',require('./league-copy.json')[lang].title],['team-generator/',teams],['seating-chart/',seats],['',home]]
 });

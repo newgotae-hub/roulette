@@ -23,7 +23,8 @@
   // original order for tools that use them outside the header.
   tools.push('seating-chart');symbols.push('rows-3');names.push({"ko":"자리 배치","en":"Seating","ja":"席替え","zh-cn":"排座位","zh-tw":"排座位","es":"Asientos","pt-br":"Lugares","de":"Sitzplan","fr":"Places","it":"Posti","nl":"Zitplan","ar":"المقاعد","hi":"बैठक क्रम","ru":"Рассадка","id":"Denah kelas","tr":"Oturma planı","vi":"Xếp chỗ","th":"จัดที่นั่ง"}[lang]);
   tools.push('bracket-maker');symbols.push('trophy');names.push({"ko":"대진표","en":"Bracket","ja":"対戦表","zh-cn":"对阵表","zh-tw":"對戰表","es":"Torneo","pt-br":"Chaves","fr":"Tournoi","de":"Turnier","it":"Torneo","nl":"Toernooi","ru":"Турнир","ar":"البطولة","hi":"टूर्नामेंट","id":"Bagan","tr":"Turnuva","vi":"Sơ đồ đấu","th":"สายแข่ง"}[lang]);
-  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker'];
+  tools.push('round-robin');symbols.push('rows-3');names.push({"ko":"리그전","en":"League","ja":"リーグ戦","zh-cn":"循环赛","zh-tw":"循環賽","es":"Liga","fr":"Championnat","pt-br":"Liga","de":"Liga","it":"Girone","nl":"Competitie","ru":"Лига","ar":"الدوري","hi":"लीग","id":"Liga","tr":"Lig","vi":"Vòng tròn","th":"ลีก"}[lang]);
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin'];
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';
@@ -35,6 +36,7 @@
   if(oldHeader){oldHeader.hidden=true;oldHeader.inert=true}
   document.body.prepend(header);
   const popup=byId('rp-languages'), toggler=byId('rp-language');
+  toggler.setAttribute('aria-label',langs[lang]);
   const suffix=location.pathname.slice(base.length).replace(/index\.html$/,'');
   for(const [key,name] of Object.entries(langs)){
     const a=document.createElement('a');
@@ -44,7 +46,23 @@
     a.addEventListener('click',()=>{try{localStorage.setItem('rlt-lang',key)}catch{}});
     popup.append(a);
   }
-  function toggle(show){popup.hidden=!show;toggler.setAttribute('aria-expanded',String(show))}
+  // Small screens can reach every tool without guessing that the tab bar scrolls.
+  const allLabel={"ko":"전체 도구","en":"All tools","ja":"すべてのツール","zh-cn":"所有工具","zh-tw":"所有工具","es":"Todas las herramientas","fr":"Tous les outils","de":"Alle Werkzeuge","pt-br":"Todas as ferramentas","hi":"सभी टूल","ar":"كل الأدوات","ru":"Все инструменты","id":"Semua alat","tr":"Tüm araçlar","it":"Tutti gli strumenti","vi":"Tất cả công cụ","th":"เครื่องมือทั้งหมด","nl":"Alle hulpmiddelen"}[lang];
+  const more=document.createElement('button'),panel=document.createElement('nav');
+  more.id='rp-all';more.type='button';more.title=allLabel;
+  more.setAttribute('aria-label',allLabel);more.setAttribute('aria-controls','rp-toolbox');more.setAttribute('aria-expanded','false');
+  more.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>';
+  panel.id='rp-toolbox';panel.hidden=true;panel.setAttribute('aria-label',allLabel);
+  if(lang==='ar')panel.dir='rtl';
+  const caption=document.createElement('strong');caption.textContent=allLabel;panel.append(caption);
+  for(const link of header.querySelectorAll('.rp-main-nav a'))panel.append(link.cloneNode(true));
+  toggler.before(more,panel);
+  function toolbox(show){panel.hidden=!show;more.setAttribute('aria-expanded',String(show))}
+  function toggle(show){if(show)toolbox(false);popup.hidden=!show;toggler.setAttribute('aria-expanded',String(show))}
+  more.addEventListener('click',()=>{toggle(false);toolbox(panel.hidden)});
+  document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!more.contains(e.target))toolbox(false)});
+  document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){toolbox(false);more.focus()}});
+  more.parentElement.addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget))toolbox(false)});
   toggler.addEventListener('click',()=>toggle(popup.hidden));
   document.addEventListener('click',e=>{if(!header.querySelector('.rp-actions').contains(e.target))toggle(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden){toggle(false);toggler.focus()}});

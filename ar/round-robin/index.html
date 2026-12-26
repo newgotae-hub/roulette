@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=24118aa947"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>إنشاء جدول الدوري وترتيب الفرق | Randomly Pick</title><meta name="description" content="اجعل كل فريق يواجه جميع الفرق الأخرى. أدخل النتائج لتحديث النقاط والترتيب مباشرة.">
+<link rel="canonical" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/round-robin/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/round-robin/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/round-robin/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/round-robin/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/round-robin/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/round-robin/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/round-robin/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/round-robin/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/round-robin/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/round-robin/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/round-robin/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/round-robin/">
+<meta property="og:title" content="إنشاء جدول الدوري وترتيب الفرق | Randomly Pick"><meta property="og:description" content="اجعل كل فريق يواجه جميع الفرق الأخرى. أدخل النتائج لتحديث النقاط والترتيب مباشرة.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/ar/round-robin/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"إنشاء جدول الدوري وترتيب الفرق","inLanguage":"ar","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"اجعل كل فريق يواجه جميع الفرق الأخرى. أدخل النتائج لتحديث النقاط والترتيب مباشرة.","url":"https://randomly-pick.com/ar/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="round-robin">
+<a class="ev-skip" href="#ev-tool">إنشاء جدول الدوري وترتيب الفرق</a>
+<main dir="rtl">
+<section data-rp-heading><h1 id="hero-title">إنشاء جدول الدوري وترتيب الفرق</h1><p id="hero-subtitle">اجعل كل فريق يواجه جميع الفرق الأخرى. أدخل النتائج لتحديث النقاط والترتيب مباشرة.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">المشاركون</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="مسح" title="مسح"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>لصق من Excel</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>مثال</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="اسم واحد في كل سطر"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>أعضاء الفرق</summary><div></div></details>
+<a class="ev-team-link" href="/ar/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>تقسيم الفرق<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="المباريات">
+<button type="button" class="ev-button " id="league-one"><span>دور واحد</span></button><button type="button" class="ev-button " id="league-two"><span>ذهاب وإياب</span></button>
+</div>
+<label class="lg-points">النقاط<select id="league-points"><option value="3">فوز 3 · تعادل 1 · خسارة 0</option><option value="2">فوز 2 · تعادل 1 · خسارة 0</option></select></label>
+<button type="button" class="ev-button ev-main" id="league-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>سحب القرعة</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>تتم معالجة الأسماء في هذا المتصفح فقط.</small></div>
+</section>
+<section class="ev-panel" id="league" aria-labelledby="league-title">
+<div class="ev-toolbar"><h2 id="league-title"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-undo" aria-label="تراجع" title="تراجع"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="lg-reset" aria-label="مسح النتائج" title="مسح النتائج"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="فتح دوري محفوظ" title="فتح دوري محفوظ"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="حفظ ملف الدوري" title="حفظ ملف الدوري"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>طباعة</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="lg-setup">
+<label>عدد الملاعب<select id="lg-courts"></select></label>
+<label>وقت البدء<input type="time" id="lg-start" step="60" value="09:00" required></label>
+<label>الفترة بالدقائق<input type="number" inputmode="numeric" min="1" max="360" step="1" value="15" id="lg-min" required></label>
+<div class="lg-end"><span>النهاية المتوقعة</span><output id="lg-finish" dir="ltr" for="lg-courts lg-start lg-min"></output></div>
+</div>
+<div class="ev-line lg-switch">
+<div class="ev-choice" role="group" aria-label="الدوري"><button type="button" class="ev-button " id="show-fixtures"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>المباريات</span></button><button type="button" class="ev-button " id="show-table"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>الترتيب</span></button></div>
+<button type="button" class="ev-button ev-quiet" id="lg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>المباراة التالية</span></button>
+</div>
+<p id="lg-error" role="alert" hidden>أدخل عددًا صحيحًا من 0 إلى 9999 لكل طرف.</p>
+<section id="lg-fixtures" aria-label="المباريات" tabindex="0"></section>
+<section id="lg-standings" aria-label="الترتيب" hidden>
+<div class="lg-overflow" tabindex="0"><table><thead><tr><th scope="col">المركز</th><th scope="col">المشاركون</th><th scope="col">النقاط</th><th scope="col">لعب</th><th scope="col">فوز</th><th scope="col">تعادل</th><th scope="col">خسارة</th><th scope="col">له</th><th scope="col">عليه</th><th scope="col">الفارق</th></tr></thead><tbody></tbody></table></div>
+<div class="lg-playoff">
+<select id="lg-count" aria-label="إنشاء جدول البطولة"></select>
+<button type="button" class="ev-button ev-main" id="lg-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>إنشاء جدول البطولة</span></button>
+</div>
+<p>النقاط · <span id="lg-scale"></span></p>
+</section>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">اختر عمود الأسماء</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> الصف الأول للعناوين</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>إلغاء</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>تطبيق</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">هل تريد مسح النتائج وإعداد جدول جديد؟</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>إلغاء</button><button class="ev-button ev-main" value="yes">تطبيق</button></form>
+</dialog>
+<dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>إلغاء</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>إنشاء جدول البطولة</span></button></div></dialog>
+</div>
+<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<div><h2>دور واحد</h2><p>عند مشاركة خمسة فرق، تقام مباراتان في كل جولة ويستريح فريق واحد. بعد خمس جولات يكون كل فريق قد لعب أربع مرات واستراح مرة. عند اختيار الذهاب والإياب يتبادل الفريقان دور المضيف في اللقاء الثاني فيصبح المجموع 20 مباراة.</p></div>
+<div><h2>المباريات</h2><p>خصص 15 دقيقة لكل فترة عند اللعب 12 دقيقة وترك ثلاث دقائق للتبديل. إذا بدأ دوري من دور واحد بخمسة فرق الساعة التاسعة صباحًا، ينتهي آخر تبديل في 10:15 على ملعبين أو 11:30 على ملعب واحد. بعد منتصف الليل يظهر عدد الأيام المنقضية بجوار الوقت.</p></div>
+<div><h2>الترتيب</h2><p>عند تساوي النقاط يُقارن فارق الأهداف ثم عدد الأهداف المسجلة. إذا استمر التعادل يتقاسم الفريقان المركز. طبّقوا القاعدة المتفق عليها إذا أثر ذلك على التأهل. ترك النتيجة فارغة يعني أن المباراة لم تُلعب، أما إدخال صفر للفريقين فيُسجّل تعادلًا.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a><a href="/ar/team-generator/">تقسيم الفرق عشوائيًا</a><a href="/ar/seating-chart/">توزيع مقاعد الطلاب في الصف</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/ar/about/">حول الموقع</a><a id="footer-guides" href="/ar/guides/">أدلة</a><a id="footer-privacy" href="/ar/privacy/">سياسة الخصوصية</a><a id="footer-terms" href="/ar/terms/">شروط الاستخدام</a><a id="footer-contact" href="/ar/contact/">اتصل بنا</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"لصق من Excel","example":"مثال","clear":"مسح","hint":"اسم واحد في كل سطر","undo":"تراجع","print":"طباعة","column":"اختر عمود الأسماء","skip":"الصف الأول للعناوين","all":"كل الخلايا","apply":"تطبيق","cancel":"إلغاء","privacy":"تتم معالجة الأسماء في هذا المتصفح فقط.","roster":"المشاركون","teamLink":"تقسيم الفرق","members":"أعضاء الفرق","matches":"المباريات","match":"المباراة {n}","score":"إدخال النتيجة","reset":"مسح النتائج","next":"المباراة التالية","storageError":"اسمح للمتصفح بحفظ بيانات الموقع لنقل الفرق.","scoreError":"أدخل عددًا صحيحًا من 0 إلى 9999 لكل طرف.","nav":"الدوري","title":"إنشاء جدول الدوري وترتيب الفرق","intro":"اجعل كل فريق يواجه جميع الفرق الأخرى. أدخل النتائج لتحديث النقاط والترتيب مباشرة.","send":"إنشاء دوري","draw":"سحب القرعة","single":"دور واحد","double":"ذهاب وإياب","court":"الملعب {n}","courts":"عدد الملاعب","start":"وقت البدء","interval":"الفترة بالدقائق","end":"النهاية المتوقعة","round":"الجولة {n}","timetable":"المباريات","standings":"الترتيب","rank":"المركز","played":"لعب","wins":"فوز","draws":"تعادل","losses":"خسارة","for":"له","against":"عليه","diff":"الفارق","points":"النقاط","rest":"راحة","top":"أفضل {n}","decide":"هناك تعادل عند حد التأهل. اختر {n} من الفرق حسب المباراة الفاصلة أو القاعدة المتفق عليها.","range":"أدخل من 2 إلى 32 لاعبًا أو فريقًا، كل واحد في سطر منفصل.","confirm":"هل تريد مسح النتائج وإعداد جدول جديد؟","save":"حفظ ملف الدوري","load":"فتح دوري محفوظ","badFile":"اختر ملف دوري حفظته باستخدام هذه الأداة.","how":"عند مشاركة خمسة فرق، تقام مباراتان في كل جولة ويستريح فريق واحد. بعد خمس جولات يكون كل فريق قد لعب أربع مرات واستراح مرة. عند اختيار الذهاب والإياب يتبادل الفريقان دور المضيف في اللقاء الثاني فيصبح المجموع 20 مباراة.","venues":"خصص 15 دقيقة لكل فترة عند اللعب 12 دقيقة وترك ثلاث دقائق للتبديل. إذا بدأ دوري من دور واحد بخمسة فرق الساعة التاسعة صباحًا، ينتهي آخر تبديل في 10:15 على ملعبين أو 11:30 على ملعب واحد. بعد منتصف الليل يظهر عدد الأيام المنقضية بجوار الوقت.","tiebreak":"عند تساوي النقاط يُقارن فارق الأهداف ثم عدد الأهداف المسجلة. إذا استمر التعادل يتقاسم الفريقان المركز. طبّقوا القاعدة المتفق عليها إذا أثر ذلك على التأهل. ترك النتيجة فارغة يعني أن المباراة لم تُلعب، أما إدخال صفر للفريقين فيُسجّل تعادلًا.","playoff":"إنشاء جدول البطولة","exampleTeams":["النمور","التنانين","الدلافين","النسور","الذئاب"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=841f0e7a0f"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pick-league.js?v=5fbd5d7ccc"></script>
+</body></html>

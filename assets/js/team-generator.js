@@ -1230,7 +1230,7 @@
   // Save only on an intentional same-tab trip to the selected destination.
   function openTournament(event) {
     if (!state.result || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    const link = event.target.closest('a[href$="/bracket-maker/"]');
+    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"]');
     if (!link || link.origin !== location.origin || (link.target && link.target !== '_self')) return;
     const route = link.pathname.split('/').filter(Boolean).pop();
     const entry = {

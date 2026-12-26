@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="vi" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=24118aa947"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>Lập lịch thi đấu vòng tròn và bảng xếp hạng | Randomly Pick</title><meta name="description" content="Sắp xếp để mỗi đội gặp tất cả các đội còn lại. Nhập tỉ số để cập nhật điểm và thứ hạng.">
+<link rel="canonical" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/round-robin/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/round-robin/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/round-robin/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/round-robin/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/round-robin/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/round-robin/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/round-robin/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/round-robin/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/round-robin/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/round-robin/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/round-robin/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/round-robin/">
+<meta property="og:title" content="Lập lịch thi đấu vòng tròn và bảng xếp hạng | Randomly Pick"><meta property="og:description" content="Sắp xếp để mỗi đội gặp tất cả các đội còn lại. Nhập tỉ số để cập nhật điểm và thứ hạng.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/vi/round-robin/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Lập lịch thi đấu vòng tròn và bảng xếp hạng","inLanguage":"vi","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"Sắp xếp để mỗi đội gặp tất cả các đội còn lại. Nhập tỉ số để cập nhật điểm và thứ hạng.","url":"https://randomly-pick.com/vi/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="round-robin">
+<a class="ev-skip" href="#ev-tool">Lập lịch thi đấu vòng tròn và bảng xếp hạng</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">Lập lịch thi đấu vòng tròn và bảng xếp hạng</h1><p id="hero-subtitle">Sắp xếp để mỗi đội gặp tất cả các đội còn lại. Nhập tỉ số để cập nhật điểm và thứ hạng.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">Danh sách thi đấu</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="Xóa" title="Xóa"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Dán từ Excel</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>Mẫu</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="Mỗi dòng một tên"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>Thành viên từng đội</summary><div></div></details>
+<a class="ev-team-link" href="/vi/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>Chia đội<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="Trận đấu">
+<button type="button" class="ev-button " id="league-one"><span>Một lượt</span></button><button type="button" class="ev-button " id="league-two"><span>Lượt đi và về</span></button>
+</div>
+<label class="lg-points">Điểm<select id="league-points"><option value="3">Thắng 3 · Hòa 1 · Thua 0</option><option value="2">Thắng 2 · Hòa 1 · Thua 0</option></select></label>
+<button type="button" class="ev-button ev-main" id="league-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Bốc thăm lịch đấu</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>Tên chỉ được xử lý trên trình duyệt này.</small></div>
+</section>
+<section class="ev-panel" id="league" aria-labelledby="league-title">
+<div class="ev-toolbar"><h2 id="league-title"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-undo" aria-label="Hoàn tác" title="Hoàn tác"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="lg-reset" aria-label="Xóa kết quả" title="Xóa kết quả"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="Mở giải đã lưu" title="Mở giải đã lưu"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="Lưu tệp giải đấu" title="Lưu tệp giải đấu"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>In</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="lg-setup">
+<label>Số sân<select id="lg-courts"></select></label>
+<label>Giờ bắt đầu<input type="time" id="lg-start" step="60" value="09:00" required></label>
+<label>Thời lượng (phút)<input type="number" inputmode="numeric" min="1" max="360" step="1" value="15" id="lg-min" required></label>
+<div class="lg-end"><span>Dự kiến kết thúc</span><output id="lg-finish" dir="ltr" for="lg-courts lg-start lg-min"></output></div>
+</div>
+<div class="ev-line lg-switch">
+<div class="ev-choice" role="group" aria-label="Vòng tròn"><button type="button" class="ev-button " id="show-fixtures"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>Lịch đấu</span></button><button type="button" class="ev-button " id="show-table"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>Xếp hạng</span></button></div>
+<button type="button" class="ev-button ev-quiet" id="lg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Trận tiếp theo</span></button>
+</div>
+<p id="lg-error" role="alert" hidden>Nhập số nguyên từ 0 đến 9999 cho mỗi bên.</p>
+<section id="lg-fixtures" aria-label="Lịch đấu" tabindex="0"></section>
+<section id="lg-standings" aria-label="Xếp hạng" hidden>
+<div class="lg-overflow" tabindex="0"><table><thead><tr><th scope="col">Hạng</th><th scope="col">Danh sách thi đấu</th><th scope="col">Điểm</th><th scope="col">Đã đấu</th><th scope="col">Thắng</th><th scope="col">Hòa</th><th scope="col">Thua</th><th scope="col">Ghi</th><th scope="col">Lọt lưới</th><th scope="col">Hiệu số</th></tr></thead><tbody></tbody></table></div>
+<div class="lg-playoff">
+<select id="lg-count" aria-label="Tạo sơ đồ đấu"></select>
+<button type="button" class="ev-button ev-main" id="lg-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>Tạo sơ đồ đấu</span></button>
+</div>
+<p>Điểm · <span id="lg-scale"></span></p>
+</section>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">Chọn cột họ tên</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> Dòng đầu là tiêu đề</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>Hủy</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Áp dụng</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">Xóa tỉ số đã ghi và lập lịch mới?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Hủy</button><button class="ev-button ev-main" value="yes">Áp dụng</button></form>
+</dialog>
+<dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>Hủy</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>Tạo sơ đồ đấu</span></button></div></dialog>
+</div>
+<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<div><h2>Một lượt</h2><p>Với năm đội, mỗi vòng có hai trận và một đội nghỉ. Sau năm vòng, mỗi đội đã chơi bốn trận và nghỉ một vòng. Nếu chọn lượt đi và về, hai đội đổi sân trong lần gặp tiếp theo, nâng tổng số trận lên 20.</p></div>
+<div><h2>Lịch đấu</h2><p>Dành 15 phút mỗi lượt nếu thi đấu 12 phút và đổi sân trong ba phút. Giải năm đội một lượt bắt đầu lúc 9 giờ sẽ kết thúc lần đổi sân cuối lúc 10 giờ 15 trên hai sân hoặc 11 giờ 30 trên một sân. Qua nửa đêm, số ngày đã qua nằm bên cạnh giờ.</p></div>
+<div><h2>Xếp hạng</h2><p>Khi bằng điểm, xét hiệu số rồi đến tổng bàn thắng. Nếu vẫn bằng nhau, các đội cùng hạng. Nếu việc này ảnh hưởng đến suất đi tiếp, hãy áp dụng quy tắc đã thống nhất. Để trống là chưa đấu, nhập số 0 cho cả hai đội là hòa.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/vi/bracket-maker/">Tạo sơ đồ thi đấu loại trực tiếp</a><a href="/vi/team-generator/">Chia đội ngẫu nhiên</a><a href="/vi/seating-chart/">Sơ đồ chỗ ngồi trong lớp</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/vi/about/">Giới thiệu</a><a id="footer-guides" href="/vi/guides/">Hướng dẫn</a><a id="footer-privacy" href="/vi/privacy/">Chính sách quyền riêng tư</a><a id="footer-terms" href="/vi/terms/">Điều khoản sử dụng</a><a id="footer-contact" href="/vi/contact/">Liên hệ</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Dán từ Excel","example":"Mẫu","clear":"Xóa","hint":"Mỗi dòng một tên","undo":"Hoàn tác","print":"In","column":"Chọn cột họ tên","skip":"Dòng đầu là tiêu đề","all":"Tất cả các ô","apply":"Áp dụng","cancel":"Hủy","privacy":"Tên chỉ được xử lý trên trình duyệt này.","roster":"Danh sách thi đấu","teamLink":"Chia đội","members":"Thành viên từng đội","matches":"Trận đấu","match":"Trận {n}","score":"Nhập tỉ số","reset":"Xóa kết quả","next":"Trận tiếp theo","storageError":"Hãy cho phép trình duyệt lưu dữ liệu trang web để chuyển các đội.","scoreError":"Nhập số nguyên từ 0 đến 9999 cho mỗi bên.","nav":"Vòng tròn","title":"Lập lịch thi đấu vòng tròn và bảng xếp hạng","intro":"Sắp xếp để mỗi đội gặp tất cả các đội còn lại. Nhập tỉ số để cập nhật điểm và thứ hạng.","send":"Tạo lịch vòng tròn","draw":"Bốc thăm lịch đấu","single":"Một lượt","double":"Lượt đi và về","court":"Sân {n}","courts":"Số sân","start":"Giờ bắt đầu","interval":"Thời lượng (phút)","end":"Dự kiến kết thúc","round":"Vòng {n}","timetable":"Lịch đấu","standings":"Xếp hạng","rank":"Hạng","played":"Đã đấu","wins":"Thắng","draws":"Hòa","losses":"Thua","for":"Ghi","against":"Lọt lưới","diff":"Hiệu số","points":"Điểm","rest":"Nghỉ","top":"Top {n}","decide":"Có đội đồng hạng tại ranh giới đi tiếp. Chọn {n} đội theo kết quả trận phụ hoặc quy định đã thống nhất.","range":"Nhập từ 2 đến 32 người hoặc đội, mỗi tên một dòng.","confirm":"Xóa tỉ số đã ghi và lập lịch mới?","save":"Lưu tệp giải đấu","load":"Mở giải đã lưu","badFile":"Chọn tệp giải đấu được lưu bằng công cụ này.","how":"Với năm đội, mỗi vòng có hai trận và một đội nghỉ. Sau năm vòng, mỗi đội đã chơi bốn trận và nghỉ một vòng. Nếu chọn lượt đi và về, hai đội đổi sân trong lần gặp tiếp theo, nâng tổng số trận lên 20.","venues":"Dành 15 phút mỗi lượt nếu thi đấu 12 phút và đổi sân trong ba phút. Giải năm đội một lượt bắt đầu lúc 9 giờ sẽ kết thúc lần đổi sân cuối lúc 10 giờ 15 trên hai sân hoặc 11 giờ 30 trên một sân. Qua nửa đêm, số ngày đã qua nằm bên cạnh giờ.","tiebreak":"Khi bằng điểm, xét hiệu số rồi đến tổng bàn thắng. Nếu vẫn bằng nhau, các đội cùng hạng. Nếu việc này ảnh hưởng đến suất đi tiếp, hãy áp dụng quy tắc đã thống nhất. Để trống là chưa đấu, nhập số 0 cho cả hai đội là hòa.","playoff":"Tạo sơ đồ đấu","exampleTeams":["Hổ","Rồng","Cá heo","Đại bàng","Sói"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=841f0e7a0f"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pick-league.js?v=5fbd5d7ccc"></script>
+</body></html>

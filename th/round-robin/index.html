@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="th" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=24118aa947"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>สร้างโปรแกรมแข่งแบบพบกันหมดและตารางคะแนน | Randomly Pick</title><meta name="description" content="จัดให้แต่ละทีมพบกับทุกทีม กรอกผลการแข่งขันเพื่ออัปเดตคะแนนและอันดับทันที">
+<link rel="canonical" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/round-robin/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/round-robin/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/round-robin/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/round-robin/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/round-robin/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/round-robin/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/round-robin/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/round-robin/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/round-robin/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/round-robin/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/round-robin/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/round-robin/">
+<meta property="og:title" content="สร้างโปรแกรมแข่งแบบพบกันหมดและตารางคะแนน | Randomly Pick"><meta property="og:description" content="จัดให้แต่ละทีมพบกับทุกทีม กรอกผลการแข่งขันเพื่ออัปเดตคะแนนและอันดับทันที">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/th/round-robin/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"สร้างโปรแกรมแข่งแบบพบกันหมดและตารางคะแนน","inLanguage":"th","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"จัดให้แต่ละทีมพบกับทุกทีม กรอกผลการแข่งขันเพื่ออัปเดตคะแนนและอันดับทันที","url":"https://randomly-pick.com/th/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="round-robin">
+<a class="ev-skip" href="#ev-tool">สร้างโปรแกรมแข่งแบบพบกันหมดและตารางคะแนน</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">สร้างโปรแกรมแข่งแบบพบกันหมดและตารางคะแนน</h1><p id="hero-subtitle">จัดให้แต่ละทีมพบกับทุกทีม กรอกผลการแข่งขันเพื่ออัปเดตคะแนนและอันดับทันที</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">รายชื่อผู้เข้าแข่ง</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="ล้าง" title="ล้าง"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>วางจาก Excel</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>ตัวอย่าง</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="หนึ่งชื่อต่อบรรทัด"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>สมาชิกแต่ละทีม</summary><div></div></details>
+<a class="ev-team-link" href="/th/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>แบ่งทีม<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="การแข่งขัน">
+<button type="button" class="ev-button " id="league-one"><span>พบกันครั้งเดียว</span></button><button type="button" class="ev-button " id="league-two"><span>เหย้าและเยือน</span></button>
+</div>
+<label class="lg-points">คะแนน<select id="league-points"><option value="3">ชนะ 3 · เสมอ 1 · แพ้ 0</option><option value="2">ชนะ 2 · เสมอ 1 · แพ้ 0</option></select></label>
+<button type="button" class="ev-button ev-main" id="league-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>สุ่มตารางแข่ง</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น</small></div>
+</section>
+<section class="ev-panel" id="league" aria-labelledby="league-title">
+<div class="ev-toolbar"><h2 id="league-title"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-undo" aria-label="ย้อนกลับ" title="ย้อนกลับ"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="lg-reset" aria-label="ล้างผลการแข่งขัน" title="ล้างผลการแข่งขัน"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="เปิดลีกที่บันทึกไว้" title="เปิดลีกที่บันทึกไว้"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="บันทึกไฟล์ลีก" title="บันทึกไฟล์ลีก"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>พิมพ์</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="lg-setup">
+<label>จำนวนสนาม<select id="lg-courts"></select></label>
+<label>เวลาเริ่ม<input type="time" id="lg-start" step="60" value="09:00" required></label>
+<label>เวลาต่อรอบ (นาที)<input type="number" inputmode="numeric" min="1" max="360" step="1" value="15" id="lg-min" required></label>
+<div class="lg-end"><span>เวลาสิ้นสุด</span><output id="lg-finish" dir="ltr" for="lg-courts lg-start lg-min"></output></div>
+</div>
+<div class="ev-line lg-switch">
+<div class="ev-choice" role="group" aria-label="ลีก"><button type="button" class="ev-button " id="show-fixtures"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>ตารางแข่ง</span></button><button type="button" class="ev-button " id="show-table"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>ตารางคะแนน</span></button></div>
+<button type="button" class="ev-button ev-quiet" id="lg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>คู่ถัดไป</span></button>
+</div>
+<p id="lg-error" role="alert" hidden>ใส่คะแนนทั้งสองฝ่ายเป็นจำนวนเต็มตั้งแต่ 0 ถึง 9999</p>
+<section id="lg-fixtures" aria-label="ตารางแข่ง" tabindex="0"></section>
+<section id="lg-standings" aria-label="ตารางคะแนน" hidden>
+<div class="lg-overflow" tabindex="0"><table><thead><tr><th scope="col">อันดับ</th><th scope="col">รายชื่อผู้เข้าแข่ง</th><th scope="col">คะแนน</th><th scope="col">แข่ง</th><th scope="col">ชนะ</th><th scope="col">เสมอ</th><th scope="col">แพ้</th><th scope="col">ได้</th><th scope="col">เสีย</th><th scope="col">ผลต่าง</th></tr></thead><tbody></tbody></table></div>
+<div class="lg-playoff">
+<select id="lg-count" aria-label="สร้างสายแข่ง"></select>
+<button type="button" class="ev-button ev-main" id="lg-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>สร้างสายแข่ง</span></button>
+</div>
+<p>คะแนน · <span id="lg-scale"></span></p>
+</section>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">เลือกคอลัมน์ชื่อ</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> แถวแรกเป็นหัวตาราง</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>ยกเลิก</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>ตกลง</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">ล้างคะแนนที่บันทึกไว้แล้วสร้างตารางใหม่ไหม</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>ยกเลิก</button><button class="ev-button ev-main" value="yes">ตกลง</button></form>
+</dialog>
+<dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>ยกเลิก</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>สร้างสายแข่ง</span></button></div></dialog>
+</div>
+<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<div><h2>พบกันครั้งเดียว</h2><p>ถ้ามี 5 ทีม แต่ละรอบจะแข่ง 2 คู่และพัก 1 ทีม เมื่อครบ 5 รอบ ทุกทีมจะแข่ง 4 นัดและพัก 1 รอบ ถ้าเลือกเหย้าและเยือน แต่ละคู่จะสลับเจ้าบ้านแล้วพบกันอีกครั้ง รวมทั้งหมด 20 นัด</p></div>
+<div><h2>ตารางแข่ง</h2><p>ถ้าเล่น 12 นาทีและใช้เวลาเปลี่ยนทีม 3 นาที ให้ตั้งเวลาไว้ 15 นาที ลีก 5 ทีมที่พบกันครั้งเดียวเริ่ม 09:00 น. จะจบการเปลี่ยนทีมครั้งสุดท้ายเวลา 10:15 น. เมื่อใช้สองสนาม หรือ 11:30 น. เมื่อใช้สนามเดียว หลังเที่ยงคืนจะแสดงจำนวนวันที่ผ่านไปข้างเวลา</p></div>
+<div><h2>ตารางคะแนน</h2><p>หากคะแนนเท่ากัน ให้เทียบผลต่างประตูก่อนแล้วจึงเทียบจำนวนประตูที่ทำได้ ถ้ายังเท่ากันจะใช้อันดับร่วม หากมีผลต่อการเข้ารอบให้ใช้กฎที่ตกลงกันไว้ เว้นช่องว่างไว้สำหรับคู่ที่ยังไม่แข่ง หากใส่ศูนย์ทั้งสองฝ่ายจะนับเป็นผลเสมอ</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/team-generator/">สุ่มแบ่งทีม</a><a href="/th/seating-chart/">สุ่มที่นั่งและจัดผังห้องเรียน</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/th/about/">เกี่ยวกับ</a><a id="footer-guides" href="/th/guides/">คู่มือ</a><a id="footer-privacy" href="/th/privacy/">นโยบายความเป็นส่วนตัว</a><a id="footer-terms" href="/th/terms/">ข้อกำหนดการใช้งาน</a><a id="footer-contact" href="/th/contact/">ติดต่อ</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"วางจาก Excel","example":"ตัวอย่าง","clear":"ล้าง","hint":"หนึ่งชื่อต่อบรรทัด","undo":"ย้อนกลับ","print":"พิมพ์","column":"เลือกคอลัมน์ชื่อ","skip":"แถวแรกเป็นหัวตาราง","all":"ทุกเซลล์","apply":"ตกลง","cancel":"ยกเลิก","privacy":"ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น","roster":"รายชื่อผู้เข้าแข่ง","teamLink":"แบ่งทีม","members":"สมาชิกแต่ละทีม","matches":"การแข่งขัน","match":"คู่ที่ {n}","score":"ใส่คะแนน","reset":"ล้างผลการแข่งขัน","next":"คู่ถัดไป","storageError":"อนุญาตให้เบราว์เซอร์เก็บข้อมูลเว็บไซต์เพื่อโอนทีม","scoreError":"ใส่คะแนนทั้งสองฝ่ายเป็นจำนวนเต็มตั้งแต่ 0 ถึง 9999","nav":"ลีก","title":"สร้างโปรแกรมแข่งแบบพบกันหมดและตารางคะแนน","intro":"จัดให้แต่ละทีมพบกับทุกทีม กรอกผลการแข่งขันเพื่ออัปเดตคะแนนและอันดับทันที","send":"สร้างลีก","draw":"สุ่มตารางแข่ง","single":"พบกันครั้งเดียว","double":"เหย้าและเยือน","court":"สนาม {n}","courts":"จำนวนสนาม","start":"เวลาเริ่ม","interval":"เวลาต่อรอบ (นาที)","end":"เวลาสิ้นสุด","round":"รอบที่ {n}","timetable":"ตารางแข่ง","standings":"ตารางคะแนน","rank":"อันดับ","played":"แข่ง","wins":"ชนะ","draws":"เสมอ","losses":"แพ้","for":"ได้","against":"เสีย","diff":"ผลต่าง","points":"คะแนน","rest":"พัก","top":"{n} อันดับแรก","decide":"มีทีมอันดับเท่ากันตรงเส้นคัดเลือก เลือก {n} ทีมตามผลแข่งตัดสินหรือกฎที่ตกลงกันไว้","range":"ใส่ชื่อผู้เล่นหรือทีม 2–32 รายการ บรรทัดละหนึ่งชื่อ","confirm":"ล้างคะแนนที่บันทึกไว้แล้วสร้างตารางใหม่ไหม","save":"บันทึกไฟล์ลีก","load":"เปิดลีกที่บันทึกไว้","badFile":"เลือกไฟล์ลีกที่บันทึกจากเครื่องมือนี้","how":"ถ้ามี 5 ทีม แต่ละรอบจะแข่ง 2 คู่และพัก 1 ทีม เมื่อครบ 5 รอบ ทุกทีมจะแข่ง 4 นัดและพัก 1 รอบ ถ้าเลือกเหย้าและเยือน แต่ละคู่จะสลับเจ้าบ้านแล้วพบกันอีกครั้ง รวมทั้งหมด 20 นัด","venues":"ถ้าเล่น 12 นาทีและใช้เวลาเปลี่ยนทีม 3 นาที ให้ตั้งเวลาไว้ 15 นาที ลีก 5 ทีมที่พบกันครั้งเดียวเริ่ม 09:00 น. จะจบการเปลี่ยนทีมครั้งสุดท้ายเวลา 10:15 น. เมื่อใช้สองสนาม หรือ 11:30 น. เมื่อใช้สนามเดียว หลังเที่ยงคืนจะแสดงจำนวนวันที่ผ่านไปข้างเวลา","tiebreak":"หากคะแนนเท่ากัน ให้เทียบผลต่างประตูก่อนแล้วจึงเทียบจำนวนประตูที่ทำได้ ถ้ายังเท่ากันจะใช้อันดับร่วม หากมีผลต่อการเข้ารอบให้ใช้กฎที่ตกลงกันไว้ เว้นช่องว่างไว้สำหรับคู่ที่ยังไม่แข่ง หากใส่ศูนย์ทั้งสองฝ่ายจะนับเป็นผลเสมอ","playoff":"สร้างสายแข่ง","exampleTeams":["เสือ","มังกร","โลมา","อินทรี","หมาป่า"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=841f0e7a0f"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pick-league.js?v=5fbd5d7ccc"></script>
+</body></html>

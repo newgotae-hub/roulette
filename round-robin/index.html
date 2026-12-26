@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ko" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=24118aa947"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>리그전 대진표와 순위표 만들기 | Randomly Pick</title><meta name="description" content="모든 팀이 한 번씩 만나는 경기 일정을 짜고 점수를 입력하면 승점과 순위가 바로 바뀝니다.">
+<link rel="canonical" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/round-robin/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/round-robin/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/round-robin/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/round-robin/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/round-robin/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/round-robin/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/round-robin/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/round-robin/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/round-robin/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/round-robin/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/round-robin/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/round-robin/">
+<meta property="og:title" content="리그전 대진표와 순위표 만들기 | Randomly Pick"><meta property="og:description" content="모든 팀이 한 번씩 만나는 경기 일정을 짜고 점수를 입력하면 승점과 순위가 바로 바뀝니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/round-robin/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"리그전 대진표와 순위표 만들기","inLanguage":"ko","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"모든 팀이 한 번씩 만나는 경기 일정을 짜고 점수를 입력하면 승점과 순위가 바로 바뀝니다.","url":"https://randomly-pick.com/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="round-robin">
+<a class="ev-skip" href="#ev-tool">리그전 대진표와 순위표 만들기</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">리그전 대진표와 순위표 만들기</h1><p id="hero-subtitle">모든 팀이 한 번씩 만나는 경기 일정을 짜고 점수를 입력하면 승점과 순위가 바로 바뀝니다.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">참가 명단</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="비우기" title="비우기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>엑셀 붙여넣기</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>예시 명단</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="한 줄에 한 명씩 입력하세요."></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>팀별 명단</summary><div></div></details>
+<a class="ev-team-link" href="/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>팀 나누기<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="경기">
+<button type="button" class="ev-button " id="league-one"><span>한 번씩</span></button><button type="button" class="ev-button " id="league-two"><span>홈·원정</span></button>
+</div>
+<label class="lg-points">승점<select id="league-points"><option value="3">승 3 · 무 1 · 패 0</option><option value="2">승 2 · 무 1 · 패 0</option></select></label>
+<button type="button" class="ev-button ev-main" id="league-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>경기 순서 섞기</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>명단은 이 브라우저에서만 처리해요.</small></div>
+</section>
+<section class="ev-panel" id="league" aria-labelledby="league-title">
+<div class="ev-toolbar"><h2 id="league-title"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-undo" aria-label="실행 취소" title="실행 취소"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="lg-reset" aria-label="결과 지우기" title="결과 지우기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="저장한 리그 열기" title="저장한 리그 열기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="리그 파일 저장" title="리그 파일 저장"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>인쇄</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="lg-setup">
+<label>경기장 수<select id="lg-courts"></select></label>
+<label>시작 시각<input type="time" id="lg-start" step="60" value="09:00" required></label>
+<label>경기 간격(분)<input type="number" inputmode="numeric" min="1" max="360" step="1" value="15" id="lg-min" required></label>
+<div class="lg-end"><span>종료 예정</span><output id="lg-finish" dir="ltr" for="lg-courts lg-start lg-min"></output></div>
+</div>
+<div class="ev-line lg-switch">
+<div class="ev-choice" role="group" aria-label="리그전"><button type="button" class="ev-button " id="show-fixtures"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>경기 일정</span></button><button type="button" class="ev-button " id="show-table"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>순위표</span></button></div>
+<button type="button" class="ev-button ev-quiet" id="lg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>다음 경기</span></button>
+</div>
+<p id="lg-error" role="alert" hidden>양쪽 점수에 0부터 9999까지의 정수를 넣어 주세요.</p>
+<section id="lg-fixtures" aria-label="경기 일정" tabindex="0"></section>
+<section id="lg-standings" aria-label="순위표" hidden>
+<div class="lg-overflow" tabindex="0"><table><thead><tr><th scope="col">순위</th><th scope="col">참가 명단</th><th scope="col">승점</th><th scope="col">경기</th><th scope="col">승</th><th scope="col">무</th><th scope="col">패</th><th scope="col">득점</th><th scope="col">실점</th><th scope="col">득실차</th></tr></thead><tbody></tbody></table></div>
+<div class="lg-playoff">
+<select id="lg-count" aria-label="대진표 만들기"></select>
+<button type="button" class="ev-button ev-main" id="lg-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>대진표 만들기</span></button>
+</div>
+<p>승점 · <span id="lg-scale"></span></p>
+</section>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">이름이 있는 열을 선택하세요</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> 첫 줄은 제목</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>취소</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>적용</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">입력한 경기 기록을 지우고 일정을 새로 짤까요?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>취소</button><button class="ev-button ev-main" value="yes">적용</button></form>
+</dialog>
+<dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>취소</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>대진표 만들기</span></button></div></dialog>
+</div>
+<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<div><h2>한 번씩</h2><p>5팀이면 한 라운드에 두 경기가 열리고 한 팀이 쉽니다. 다섯 라운드를 마치면 각 팀은 네 번씩 뛰고 한 번씩 쉬어요. 홈·원정을 선택하면 서로 자리를 바꿔 한 번 더 만나 총 20경기가 됩니다.</p></div>
+<div><h2>경기 일정</h2><p>경기 시간 12분에 교대 시간 3분이면 경기 간격을 15분으로 두세요. 5팀 단일 리그를 오전 9시에 시작하면 경기장 두 개로는 10시 15분, 한 개로는 11시 30분에 마지막 교대가 끝납니다. 자정을 넘기면 시각 옆에 지난 날짜 수를 표시합니다.</p></div>
+<div><h2>순위표</h2><p>승점이 같으면 득실차, 그다음 득점 순으로 비교합니다. 모두 같으면 공동 순위입니다. 결선 진출선에서 동률이 나오면 미리 정한 기준에 따라 직접 고르세요. 빈 점수는 미진행 경기이고 양쪽에 0을 적으면 무승부로 기록됩니다.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/team-generator/">랜덤 팀 나누기</a><a href="/seating-chart/">교실 자리 배치표</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/about/">소개</a><a id="footer-guides" href="/guides/">가이드</a><a id="footer-privacy" href="/privacy/">개인정보처리방침</a><a id="footer-terms" href="/terms/">이용약관</a><a id="footer-contact" href="/contact/">문의</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"엑셀 붙여넣기","example":"예시 명단","clear":"비우기","hint":"한 줄에 한 명씩 입력하세요.","undo":"실행 취소","print":"인쇄","column":"이름이 있는 열을 선택하세요","skip":"첫 줄은 제목","all":"모든 칸","apply":"적용","cancel":"취소","privacy":"명단은 이 브라우저에서만 처리해요.","roster":"참가 명단","teamLink":"팀 나누기","members":"팀별 명단","matches":"경기","match":"{n}경기","score":"점수 입력","reset":"결과 지우기","next":"다음 경기","storageError":"팀을 옮기려면 브라우저의 사이트 저장을 허용하세요.","scoreError":"양쪽 점수에 0부터 9999까지의 정수를 넣어 주세요.","nav":"리그전","title":"리그전 대진표와 순위표 만들기","intro":"모든 팀이 한 번씩 만나는 경기 일정을 짜고 점수를 입력하면 승점과 순위가 바로 바뀝니다.","send":"리그전 만들기","draw":"경기 순서 섞기","single":"한 번씩","double":"홈·원정","court":"경기장 {n}","courts":"경기장 수","start":"시작 시각","interval":"경기 간격(분)","end":"종료 예정","round":"{n}라운드","timetable":"경기 일정","standings":"순위표","rank":"순위","played":"경기","wins":"승","draws":"무","losses":"패","for":"득점","against":"실점","diff":"득실차","points":"승점","rest":"휴식","top":"상위 {n}팀","decide":"결선 진출선에서 동률입니다. 추가 경기나 합의한 기준으로 진출할 팀을 {n}개 고르세요.","range":"2~32명 또는 팀을 한 줄에 하나씩 입력하세요.","confirm":"입력한 경기 기록을 지우고 일정을 새로 짤까요?","save":"리그 파일 저장","load":"저장한 리그 열기","badFile":"이 도구에서 저장한 리그 파일을 선택하세요.","how":"5팀이면 한 라운드에 두 경기가 열리고 한 팀이 쉽니다. 다섯 라운드를 마치면 각 팀은 네 번씩 뛰고 한 번씩 쉬어요. 홈·원정을 선택하면 서로 자리를 바꿔 한 번 더 만나 총 20경기가 됩니다.","venues":"경기 시간 12분에 교대 시간 3분이면 경기 간격을 15분으로 두세요. 5팀 단일 리그를 오전 9시에 시작하면 경기장 두 개로는 10시 15분, 한 개로는 11시 30분에 마지막 교대가 끝납니다. 자정을 넘기면 시각 옆에 지난 날짜 수를 표시합니다.","tiebreak":"승점이 같으면 득실차, 그다음 득점 순으로 비교합니다. 모두 같으면 공동 순위입니다. 결선 진출선에서 동률이 나오면 미리 정한 기준에 따라 직접 고르세요. 빈 점수는 미진행 경기이고 양쪽에 0을 적으면 무승부로 기록됩니다.","playoff":"대진표 만들기","exampleTeams":["백호","청룡","돌고래","독수리","늑대"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=841f0e7a0f"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pick-league.js?v=5fbd5d7ccc"></script>
+</body></html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="fr" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=24118aa947"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>Générateur de championnat et classement | Randomly Pick</title><meta name="description" content="Chaque équipe rencontre toutes les autres. Saisissez les scores pour mettre à jour les points et le classement.">
+<link rel="canonical" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/round-robin/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/round-robin/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/round-robin/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/round-robin/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/round-robin/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/round-robin/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/round-robin/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/round-robin/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/round-robin/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/round-robin/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/round-robin/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/round-robin/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/round-robin/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/round-robin/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/round-robin/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/round-robin/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/round-robin/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/round-robin/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/round-robin/">
+<meta property="og:title" content="Générateur de championnat et classement | Randomly Pick"><meta property="og:description" content="Chaque équipe rencontre toutes les autres. Saisissez les scores pour mettre à jour les points et le classement.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/fr/round-robin/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Générateur de championnat et classement","inLanguage":"fr","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"Chaque équipe rencontre toutes les autres. Saisissez les scores pour mettre à jour les points et le classement.","url":"https://randomly-pick.com/fr/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="round-robin">
+<a class="ev-skip" href="#ev-tool">Générateur de championnat et classement</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">Générateur de championnat et classement</h1><p id="hero-subtitle">Chaque équipe rencontre toutes les autres. Saisissez les scores pour mettre à jour les points et le classement.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">Participants</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="Effacer" title="Effacer"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Coller depuis Excel</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>Exemple</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="Un nom par ligne"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>Membres des équipes</summary><div></div></details>
+<a class="ev-team-link" href="/fr/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>Former des équipes<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="Matchs">
+<button type="button" class="ev-button " id="league-one"><span>Aller simple</span></button><button type="button" class="ev-button " id="league-two"><span>Aller-retour</span></button>
+</div>
+<label class="lg-points">Points<select id="league-points"><option value="3">Victoires 3 · Nuls 1 · Défaites 0</option><option value="2">Victoires 2 · Nuls 1 · Défaites 0</option></select></label>
+<button type="button" class="ev-button ev-main" id="league-draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Tirer le calendrier</span></button></div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>Les noms sont traités uniquement dans ce navigateur.</small></div>
+</section>
+<section class="ev-panel" id="league" aria-labelledby="league-title">
+<div class="ev-toolbar"><h2 id="league-title"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-undo" aria-label="Annuler" title="Annuler"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="lg-reset" aria-label="Effacer les résultats" title="Effacer les résultats"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="Ouvrir un championnat" title="Ouvrir un championnat"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="Enregistrer le championnat" title="Enregistrer le championnat"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>Imprimer</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="lg-setup">
+<label>Terrains<select id="lg-courts"></select></label>
+<label>Début<input type="time" id="lg-start" step="60" value="09:00" required></label>
+<label>Créneau (min)<input type="number" inputmode="numeric" min="1" max="360" step="1" value="15" id="lg-min" required></label>
+<div class="lg-end"><span>Fin prévue</span><output id="lg-finish" dir="ltr" for="lg-courts lg-start lg-min"></output></div>
+</div>
+<div class="ev-line lg-switch">
+<div class="ev-choice" role="group" aria-label="Championnat"><button type="button" class="ev-button " id="show-fixtures"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>Calendrier</span></button><button type="button" class="ev-button " id="show-table"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>Classement</span></button></div>
+<button type="button" class="ev-button ev-quiet" id="lg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Match suivant</span></button>
+</div>
+<p id="lg-error" role="alert" hidden>Saisissez un entier de 0 à 9999 de chaque côté.</p>
+<section id="lg-fixtures" aria-label="Calendrier" tabindex="0"></section>
+<section id="lg-standings" aria-label="Classement" hidden>
+<div class="lg-overflow" tabindex="0"><table><thead><tr><th scope="col">Rang</th><th scope="col">Participants</th><th scope="col">Points</th><th scope="col">Joués</th><th scope="col">Victoires</th><th scope="col">Nuls</th><th scope="col">Défaites</th><th scope="col">Pour</th><th scope="col">Contre</th><th scope="col">Différence</th></tr></thead><tbody></tbody></table></div>
+<div class="lg-playoff">
+<select id="lg-count" aria-label="Créer le tableau"></select>
+<button type="button" class="ev-button ev-main" id="lg-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>Créer le tableau</span></button>
+</div>
+<p>Points · <span id="lg-scale"></span></p>
+</section>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">Choisissez la colonne des noms</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> La première ligne est un en-tête</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>Fermer</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Appliquer</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">Effacer les scores et refaire le calendrier ?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Fermer</button><button class="ev-button ev-main" value="yes">Appliquer</button></form>
+</dialog>
+<dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
+<div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>Fermer</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>Créer le tableau</span></button></div></dialog>
+</div>
+<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<div><h2>Aller simple</h2><p>Avec cinq équipes, chaque journée comprend deux matchs et une équipe au repos. En cinq journées, chacune joue quatre fois et se repose une fois. En aller-retour, les équipes inversent les rôles pour la seconde rencontre. Cela donne 20 matchs en tout.</p></div>
+<div><h2>Calendrier</h2><p>Pour 12 minutes de jeu et trois de transition, prévoyez des créneaux de 15 minutes. Un aller simple à cinq équipes lancé à 9 h finit à 10 h 15 sur deux terrains ou à 11 h 30 sur un seul, dernière transition comprise. Après minuit, le nombre de jours écoulés apparaît à côté de l’heure.</p></div>
+<div><h2>Classement</h2><p>À égalité de points, on compare la différence de score puis le total marqué. Si tout est égal, le rang est partagé. Appliquez la règle convenue pour une égalité au seuil de qualification. Un score vide reste en attente, deux zéros comptent comme un nul.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/fr/bracket-maker/">Créer un tableau de tournoi</a><a href="/fr/team-generator/">Équipes aléatoires</a><a href="/fr/seating-chart/">Plan de classe aléatoire</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/fr/about/">À propos</a><a id="footer-guides" href="/fr/guides/">Guides</a><a id="footer-privacy" href="/fr/privacy/">Politique de confidentialité</a><a id="footer-terms" href="/fr/terms/">Conditions d'utilisation</a><a id="footer-contact" href="/fr/contact/">Contact</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Coller depuis Excel","example":"Exemple","clear":"Effacer","hint":"Un nom par ligne","undo":"Annuler","print":"Imprimer","column":"Choisissez la colonne des noms","skip":"La première ligne est un en-tête","all":"Toutes les cellules","apply":"Appliquer","cancel":"Fermer","privacy":"Les noms sont traités uniquement dans ce navigateur.","roster":"Participants","teamLink":"Former des équipes","members":"Membres des équipes","matches":"Matchs","match":"Match {n}","score":"Saisir le score","reset":"Effacer les résultats","next":"Match suivant","storageError":"Autorisez le stockage des données du site pour transférer les équipes.","scoreError":"Saisissez un entier de 0 à 9999 de chaque côté.","nav":"Championnat","title":"Générateur de championnat et classement","intro":"Chaque équipe rencontre toutes les autres. Saisissez les scores pour mettre à jour les points et le classement.","send":"Créer un championnat","draw":"Tirer le calendrier","single":"Aller simple","double":"Aller-retour","court":"Terrain {n}","courts":"Terrains","start":"Début","interval":"Créneau (min)","end":"Fin prévue","round":"Journée {n}","timetable":"Calendrier","standings":"Classement","rank":"Rang","played":"Joués","wins":"Victoires","draws":"Nuls","losses":"Défaites","for":"Pour","against":"Contre","diff":"Différence","points":"Points","rest":"Repos","top":"Top {n}","decide":"Des équipes sont à égalité au seuil de qualification. Sélectionnez {n} équipes selon le barrage ou la règle convenue.","range":"Indiquez de 2 à 32 joueurs ou équipes, un par ligne.","confirm":"Effacer les scores et refaire le calendrier ?","save":"Enregistrer le championnat","load":"Ouvrir un championnat","badFile":"Choisissez un fichier de championnat enregistré avec cet outil.","how":"Avec cinq équipes, chaque journée comprend deux matchs et une équipe au repos. En cinq journées, chacune joue quatre fois et se repose une fois. En aller-retour, les équipes inversent les rôles pour la seconde rencontre. Cela donne 20 matchs en tout.","venues":"Pour 12 minutes de jeu et trois de transition, prévoyez des créneaux de 15 minutes. Un aller simple à cinq équipes lancé à 9 h finit à 10 h 15 sur deux terrains ou à 11 h 30 sur un seul, dernière transition comprise. Après minuit, le nombre de jours écoulés apparaît à côté de l’heure.","tiebreak":"À égalité de points, on compare la différence de score puis le total marqué. Si tout est égal, le rang est partagé. Appliquez la règle convenue pour une égalité au seuil de qualification. Un score vide reste en attente, deux zéros comptent comme un nul.","playoff":"Créer le tableau","exampleTeams":["Tigres","Dragons","Dauphins","Aigles","Loups"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=841f0e7a0f"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/league-engine.js?v=068b3945b0"></script>
+<script src="/assets/js/pick-league.js?v=5fbd5d7ccc"></script>
+</body></html>

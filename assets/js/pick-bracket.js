@@ -304,6 +304,8 @@
   E.keepOnLocaleChange(()=>board&&(!state.example||board.played||state.mode!=='list'||state.bronze)?snapshot():null);
   const incoming=E.handoff('teams'),resume=read(E.handoff('resume')?.data);
   if(incoming&&Array.isArray(incoming.names)&&valid(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length)){
-    assign(create(incoming.names,false,incoming.teams));
+    const next=create(incoming.names,false,incoming.teams);
+    if(incoming.seeded===true)next.mode='seed';
+    assign(next);
   }else assign(resume||create(t.exampleTeams.slice(),true));
 })();

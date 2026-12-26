@@ -106,3 +106,19 @@ body[data-rp-page=party] .rp-ad{margin-top:65px!important}
 }
 body[data-rp-page=roulette]{background:linear-gradient(#f8f9fb,#fff 84vh) no-repeat,#fff}
 body[data-rp-page] :is(button,a,input,textarea,select):focus-visible{outline:2px solid #35679e;outline-offset:2px}
+
+/* Complete tool directory for screens that cannot show the whole tab bar. */
+.rp-header .rp-actions{display:flex;align-items:center;gap:7px}
+.rp-header .rp-actions #rp-all{padding:0;min-width:40px;min-height:40px;border-radius:50%;flex-shrink:0}
+.rp-header .rp-actions #rp-all[aria-expanded=true]{background:#edf1f5}
+.rp-actions #rp-toolbox{position:absolute;right:0;top:calc(100% + 10px);border-radius:17px;box-shadow:0 18px 48px #1a26391f;padding:10px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;width:min(390px,calc(100vw - 36px));max-height:72dvh;overflow:auto;border:1px solid var(--rp-line);background:white;z-index:3}
+.rp-actions #rp-toolbox[hidden],.rp-actions #rp-languages[hidden]{display:none!important}
+.rp-actions #rp-toolbox strong{grid-column:1/-1;font-size:15px;padding:8px 10px;font-weight:710}
+.rp-actions #rp-toolbox a{display:flex;align-items:center;gap:10px;border-radius:10px;font-size:14px;min-height:45px;padding:9px 10px;line-height:1.35;overflow-wrap:anywhere;text-align:start}
+.rp-actions #rp-toolbox a svg{display:block;color:#50627b}
+.rp-actions #rp-toolbox a:hover,.rp-actions #rp-toolbox a[aria-current]{background:#edf1f5;font-weight:660}
+.rp-actions #rp-toolbox[dir=rtl]{left:auto;right:0}
+html[dir=rtl] .rp-actions #rp-toolbox{right:auto;left:0}
+@media(min-width:951px) and (max-width:1430px){.rp-header .rp-main-nav{gap:3px}.rp-header .rp-main-nav a{font-size:15px;padding-inline:clamp(7px,.77vw,11px)}}
+@media(max-width:950px){.rp-header .rp-actions #rp-all{min-width:35px;min-height:35px}}
+@media(max-width:430px){.rp-header .rp-actions #rp-language span,.rp-header .rp-actions #rp-language svg:last-child{display:none}.rp-header .rp-actions #rp-language{padding:0;min-height:36px;min-width:36px;border-radius:50%}.rp-header .rp-actions #rp-all{min-height:36px;min-width:36px}.rp-actions #rp-toolbox{padding:8px}.rp-actions #rp-toolbox a{gap:6px;padding:8px 6px;font-size:13px}}
