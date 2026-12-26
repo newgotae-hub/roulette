@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>संतुलित टीम जनरेटर इस्तेमाल करने से पहले क्या देखें | Randomly Pick</title>
-  <meta name="description" content="जब कौशल अंतर गतिविधि की गुणवत्ता बिगाड़ सकता है, तब संतुलित टीम बनाना उपयोगी है, लेकिन यह वर्तमान और सही स्कोर इनपुट पर निर्भर करता है।" />
+  <title>टीम का संतुलन जाँचें और खिलाड़ी बदलें | Randomly Pick</title>
+  <meta name="description" content="बनी हुई टीमों के औसत या कुल अंक की तुलना करें। जिन्हें उसी टीम में रखना है उन्हें लॉक करें और देखें कि दो खिलाड़ियों की अदला-बदली से अंतर घटता है या नहीं।" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/hi/guides/balanced-team-generator/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/balanced-team-generator/" />
@@ -43,18 +43,48 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="संतुलित टीम जनरेटर इस्तेमाल करने से पहले क्या देखें | Randomly Pick">
-<meta property="og:description" content="जब कौशल अंतर गतिविधि की गुणवत्ता बिगाड़ सकता है, तब संतुलित टीम बनाना उपयोगी है, लेकिन यह वर्तमान और सही स्कोर इनपुट पर निर्भर करता है।">
+<meta property="og:title" content="टीम का संतुलन जाँचें और खिलाड़ी बदलें | Randomly Pick">
+<meta property="og:description" content="बनी हुई टीमों के औसत या कुल अंक की तुलना करें। जिन्हें उसी टीम में रखना है उन्हें लॉक करें और देखें कि दो खिलाड़ियों की अदला-बदली से अंतर घटता है या नहीं।">
 <meta property="og:url" content="https://randomly-pick.com/hi/guides/balanced-team-generator/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">गाइड 6</p>
-      <h1>संतुलित टीम जनरेटर इस्तेमाल करने से पहले क्या देखें</h1>
+      <h1>टीम का संतुलन जाँचें और खिलाड़ी बदलें</h1><!--practice-panel--><p class="gp-lead">बनी हुई टीमों के औसत या कुल अंक की तुलना करें। जिन्हें उसी टीम में रखना है उन्हें लॉक करें और देखें कि दो खिलाड़ियों की अदला-बदली से अंतर घटता है या नहीं।</p>
+<section class="gp-box" id="balance" data-clarity-mask="true" aria-labelledby="bal-title">
+<div class="gp-bar"><h2 id="bal-title">टीम का संतुलन जाँचें</h2><a href="/hi/team-generator/">टीमें बनाएँ ↗</a></div>
+<details id="bal-import" open>
+<summary>Excel से पेस्ट करें</summary>
+<p id="bal-format">Excel से टीम, नाम और अंक इसी क्रम में पेस्ट करें। चौथे कॉलम में 1 डालने पर खिलाड़ी लॉक होगा। लागू करने से नीचे की टीमें बदल जाएँगी।</p>
+<textarea id="bal-sheet" rows="4" aria-label="नामों की सूची" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="bal-skip">पहली पंक्ति में शीर्षक हैं</label><button type="button" id="bal-paste">Excel से पेस्ट करें</button><button type="button" id="bal-sample">उदाहरण देखें</button><button type="button" id="bal-use" class="gp-primary">लागू करें</button></div>
+</details>
+<p id="bal-error" role="alert" hidden></p>
+<div id="bal-panel" hidden>
+<div class="gp-bar" id="bal-toolbar">
+<label><span>सबसे अधिक और सबसे कम का अंतर</span>
+<select id="bal-metric"><option value="avg">टीम का औसत</option><option value="sum">टीम के कुल अंक</option></select></label>
+<button type="button" id="bal-undo" disabled>पूर्ववत करें</button></div>
+<div id="bal-proposal"><div id="bal-data" aria-live="polite" aria-atomic="true"><span id="bal-status"></span>
+<strong id="bal-change" dir="ltr"></strong><div id="bal-pair" hidden></div></div>
+<button type="button" id="bal-swap" class="gp-primary" hidden>खिलाड़ी बदलें</button></div>
+<div id="bal-groups"></div>
+<div class="gp-actions" id="bal-footer"><button type="button" id="bal-save">सब Excel में सहेजें</button>
+<a href="/hi/bracket-maker/">चार्ट बनाएँ</a>
+<a href="/hi/round-robin/">लीग बनाएँ</a>
+</div>
+</div>
+<p class="gp-tip">उदाहरण में A का औसत 80 और B का 60 है। A के 90 अंक वाले खिलाड़ी को B के 60 अंक वाले खिलाड़ी से बदलने पर दोनों का औसत 70 हो जाता है।</p><p>टीमों में अलग-अलग संख्या हो तो प्रति खिलाड़ी स्तर के लिए औसत चुनें। जिस खेल में सबके अंक जुड़ते हैं वहाँ कुल अंक चुनें। एक बार में एक जोड़ी की जाँच होती है। अधिक खिलाड़ियों को बदलने से बेहतर परिणाम मिल सकता है।</p>
+</section>
+<script type="application/json" id="bal-copy">{"title":"टीम का संतुलन जाँचें और खिलाड़ी बदलें","intro":"बनी हुई टीमों के औसत या कुल अंक की तुलना करें। जिन्हें उसी टीम में रखना है उन्हें लॉक करें और देखें कि दो खिलाड़ियों की अदला-बदली से अंतर घटता है या नहीं।","send":"टीम का संतुलन जाँचें","team":"टीम","name":"नाम","score":"अंक","lock":"लॉक","mean":"टीम का औसत","sum":"टीम के कुल अंक","gap":"सबसे अधिक और सबसे कम का अंतर","offer":"सुझाई गई अदला-बदली","apply":"खिलाड़ी बदलें","none":"किसी एक जोड़ी को बदलने से अंतर नहीं घटेगा।","missing":"जाँचने वाले अंक","format":"Excel से टीम, नाम और अंक इसी क्रम में पेस्ट करें। चौथे कॉलम में 1 डालने पर खिलाड़ी लॉक होगा। लागू करने से नीचे की टीमें बदल जाएँगी।","invalid":"2 से 12 टीमों में कुल 2 से 300 खिलाड़ी भरें। अंक खाली छोड़ें या −10,00,000 से 10,00,000 के बीच की संख्या लिखें।","tip":"उदाहरण में A का औसत 80 और B का 60 है। A के 90 अंक वाले खिलाड़ी को B के 60 अंक वाले खिलाड़ी से बदलने पर दोनों का औसत 70 हो जाता है।","method":"टीमों में अलग-अलग संख्या हो तो प्रति खिलाड़ी स्तर के लिए औसत चुनें। जिस खेल में सबके अंक जुड़ते हैं वहाँ कुल अंक चुनें। एक बार में एक जोड़ी की जाँच होती है। अधिक खिलाड़ियों को बदलने से बेहतर परिणाम मिल सकता है।","zero":"सभी टीमों के अंक बराबर हैं।","blocked":"टीमें लाने के लिए ब्राउज़र में साइट का डेटा सेव करने की अनुमति दें।"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
+<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
       <p>जब कौशल अंतर गतिविधि की गुणवत्ता बिगाड़ सकता है, तब संतुलित टीम बनाना उपयोगी है, लेकिन यह वर्तमान और सही स्कोर इनपुट पर निर्भर करता है।</p>
 
       <h2>मुख्य बिंदु</h2>

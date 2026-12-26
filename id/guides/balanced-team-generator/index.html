@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Apa yang perlu dicek sebelum memakai generator tim seimbang | Randomly Pick</title>
-  <meta name="description" content="Pembagian tim seimbang berguna ketika selisih kemampuan bisa merusak jalannya aktivitas, tetapi tetap bergantung pada nilai input yang relevan dan terbaru." />
+  <title>Cek keseimbangan tim dan tukar pemain | Randomly Pick</title>
+  <meta name="description" content="Bandingkan rata-rata atau total skor tim yang sudah dibentuk. Kunci pemain yang harus tetap di timnya dan lihat apakah menukar dua pemain bisa memperkecil selisih." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/id/guides/balanced-team-generator/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/balanced-team-generator/" />
@@ -43,18 +43,48 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Apa yang perlu dicek sebelum memakai generator tim seimbang | Randomly Pick">
-<meta property="og:description" content="Pembagian tim seimbang berguna ketika selisih kemampuan bisa merusak jalannya aktivitas, tetapi tetap bergantung pada nilai input yang relevan dan terbaru.">
+<meta property="og:title" content="Cek keseimbangan tim dan tukar pemain | Randomly Pick">
+<meta property="og:description" content="Bandingkan rata-rata atau total skor tim yang sudah dibentuk. Kunci pemain yang harus tetap di timnya dan lihat apakah menukar dua pemain bisa memperkecil selisih.">
 <meta property="og:url" content="https://randomly-pick.com/id/guides/balanced-team-generator/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Panduan 6</p>
-      <h1>Apa yang perlu dicek sebelum memakai generator tim seimbang</h1>
+      <h1>Cek keseimbangan tim dan tukar pemain</h1><!--practice-panel--><p class="gp-lead">Bandingkan rata-rata atau total skor tim yang sudah dibentuk. Kunci pemain yang harus tetap di timnya dan lihat apakah menukar dua pemain bisa memperkecil selisih.</p>
+<section class="gp-box" id="balance" data-clarity-mask="true" aria-labelledby="bal-title">
+<div class="gp-bar"><h2 id="bal-title">Cek keseimbangan tim</h2><a href="/id/team-generator/">Bagi tim ↗</a></div>
+<details id="bal-import" open>
+<summary>Tempel dari Excel</summary>
+<p id="bal-format">Tempel kolom tim, nama dan skor dari Excel. Angka 1 di kolom keempat mengunci pemain. Saat diterapkan, daftar ini menggantikan tim di bawah.</p>
+<textarea id="bal-sheet" rows="4" aria-label="Daftar siswa" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="bal-skip">Baris pertama berisi judul</label><button type="button" id="bal-paste">Tempel dari Excel</button><button type="button" id="bal-sample">Coba contoh</button><button type="button" id="bal-use" class="gp-primary">Terapkan</button></div>
+</details>
+<p id="bal-error" role="alert" hidden></p>
+<div id="bal-panel" hidden>
+<div class="gp-bar" id="bal-toolbar">
+<label><span>Selisih tertinggi dan terendah</span>
+<select id="bal-metric"><option value="avg">Rata-rata tim</option><option value="sum">Total tim</option></select></label>
+<button type="button" id="bal-undo" disabled>Urungkan</button></div>
+<div id="bal-proposal"><div id="bal-data" aria-live="polite" aria-atomic="true"><span id="bal-status"></span>
+<strong id="bal-change" dir="ltr"></strong><div id="bal-pair" hidden></div></div>
+<button type="button" id="bal-swap" class="gp-primary" hidden>Tukar pemain</button></div>
+<div id="bal-groups"></div>
+<div class="gp-actions" id="bal-footer"><button type="button" id="bal-save">Simpan semua ke Excel</button>
+<a href="/id/bracket-maker/">Buat bagan</a>
+<a href="/id/round-robin/">Buat liga</a>
+</div>
+</div>
+<p class="gp-tip">Dalam contoh, rata-rata A adalah 80 dan B adalah 60. Jika pemain A dengan skor 90 ditukar dengan pemain B dengan skor 60, rata-rata keduanya menjadi 70.</p><p>Jika jumlah pemain berbeda, gunakan rata-rata untuk membandingkan kemampuan per pemain atau total untuk permainan yang menjumlahkan semua skor. Hanya satu pasang yang diperiksa setiap kali. Memindahkan lebih banyak pemain mungkin lebih baik.</p>
+</section>
+<script type="application/json" id="bal-copy">{"title":"Cek keseimbangan tim dan tukar pemain","intro":"Bandingkan rata-rata atau total skor tim yang sudah dibentuk. Kunci pemain yang harus tetap di timnya dan lihat apakah menukar dua pemain bisa memperkecil selisih.","send":"Cek keseimbangan tim","team":"Tim","name":"Nama","score":"Skor","lock":"Kunci","mean":"Rata-rata tim","sum":"Total tim","gap":"Selisih tertinggi dan terendah","offer":"Saran pertukaran","apply":"Tukar pemain","none":"Tidak ada pertukaran satu pasang pemain yang memperkecil selisih.","missing":"Skor yang perlu dicek","format":"Tempel kolom tim, nama dan skor dari Excel. Angka 1 di kolom keempat mengunci pemain. Saat diterapkan, daftar ini menggantikan tim di bawah.","invalid":"Masukkan 2–12 tim dengan total 2–300 pemain. Biarkan skor kosong atau isi angka antara −1.000.000 dan 1.000.000.","tip":"Dalam contoh, rata-rata A adalah 80 dan B adalah 60. Jika pemain A dengan skor 90 ditukar dengan pemain B dengan skor 60, rata-rata keduanya menjadi 70.","method":"Jika jumlah pemain berbeda, gunakan rata-rata untuk membandingkan kemampuan per pemain atau total untuk permainan yang menjumlahkan semua skor. Hanya satu pasang yang diperiksa setiap kali. Memindahkan lebih banyak pemain mungkin lebih baik.","zero":"Semua tim memiliki nilai yang sama.","blocked":"Izinkan penyimpanan data situs di peramban untuk memindahkan tim."}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
+<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
       <p>Pembagian tim seimbang berguna ketika selisih kemampuan bisa merusak jalannya aktivitas, tetapi tetap bergantung pada nilai input yang relevan dan terbaru.</p>
 
       <h2>Poin penting</h2>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Dengeli takım oluşturucu kullanmadan önce ne kontrol edilmeli | Randomly Pick</title>
-  <meta name="description" content="Seviye farkı etkinliği bozacaksa dengeli takım oluşturmak faydalıdır; ancak bunun için kullanılan puanların güncel ve gerçekten anlamlı olması gerekir." />
+  <title>Takım dengesini kontrol et ve oyuncu değiştir | Randomly Pick</title>
+  <meta name="description" content="Mevcut takımların ortalama veya toplam puanlarını karşılaştırın. Takımında kalması gerekenleri sabitleyin ve iki oyuncunun yer değiştirmesiyle farkın azalıp azalmadığına bakın." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/tr/guides/balanced-team-generator/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/balanced-team-generator/" />
@@ -43,18 +43,48 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Dengeli takım oluşturucu kullanmadan önce ne kontrol edilmeli | Randomly Pick">
-<meta property="og:description" content="Seviye farkı etkinliği bozacaksa dengeli takım oluşturmak faydalıdır; ancak bunun için kullanılan puanların güncel ve gerçekten anlamlı olması gerekir.">
+<meta property="og:title" content="Takım dengesini kontrol et ve oyuncu değiştir | Randomly Pick">
+<meta property="og:description" content="Mevcut takımların ortalama veya toplam puanlarını karşılaştırın. Takımında kalması gerekenleri sabitleyin ve iki oyuncunun yer değiştirmesiyle farkın azalıp azalmadığına bakın.">
 <meta property="og:url" content="https://randomly-pick.com/tr/guides/balanced-team-generator/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Rehber 6</p>
-      <h1>Dengeli takım oluşturucu kullanmadan önce ne kontrol edilmeli</h1>
+      <h1>Takım dengesini kontrol et ve oyuncu değiştir</h1><!--practice-panel--><p class="gp-lead">Mevcut takımların ortalama veya toplam puanlarını karşılaştırın. Takımında kalması gerekenleri sabitleyin ve iki oyuncunun yer değiştirmesiyle farkın azalıp azalmadığına bakın.</p>
+<section class="gp-box" id="balance" data-clarity-mask="true" aria-labelledby="bal-title">
+<div class="gp-bar"><h2 id="bal-title">Takım dengesini kontrol et</h2><a href="/tr/team-generator/">Takım oluştur ↗</a></div>
+<details id="bal-import" open>
+<summary>Excel’den yapıştır</summary>
+<p id="bal-format">Excel’den takım, ad ve puan sütunlarını bu sırayla yapıştırın. Dördüncü sütundaki 1 oyuncuyu sabitler. Uyguladığınızda aşağıdaki takımlar değişir.</p>
+<textarea id="bal-sheet" rows="4" aria-label="Sınıf listesi" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="bal-skip">İlk satır başlık</label><button type="button" id="bal-paste">Excel’den yapıştır</button><button type="button" id="bal-sample">Örnek yükle</button><button type="button" id="bal-use" class="gp-primary">Uygula</button></div>
+</details>
+<p id="bal-error" role="alert" hidden></p>
+<div id="bal-panel" hidden>
+<div class="gp-bar" id="bal-toolbar">
+<label><span>En yüksek ile en düşük arasındaki fark</span>
+<select id="bal-metric"><option value="avg">Takım ortalaması</option><option value="sum">Takım toplamı</option></select></label>
+<button type="button" id="bal-undo" disabled>Geri al</button></div>
+<div id="bal-proposal"><div id="bal-data" aria-live="polite" aria-atomic="true"><span id="bal-status"></span>
+<strong id="bal-change" dir="ltr"></strong><div id="bal-pair" hidden></div></div>
+<button type="button" id="bal-swap" class="gp-primary" hidden>Oyuncuları değiştir</button></div>
+<div id="bal-groups"></div>
+<div class="gp-actions" id="bal-footer"><button type="button" id="bal-save">Tümünü Excel’e kaydet</button>
+<a href="/tr/bracket-maker/">Turnuva şeması oluştur</a>
+<a href="/tr/round-robin/">Lig oluştur</a>
+</div>
+</div>
+<p class="gp-tip">Örnekte A takımının ortalaması 80, B takımınınki 60. A’dan 90 puanlı oyuncuyla B’den 60 puanlı oyuncu yer değiştirirse iki takımın ortalaması da 70 olur.</p><p>Takımların büyüklüğü farklıysa oyuncu başına düzey için ortalamayı, tüm puanların toplandığı oyunlarda toplamı seçin. Her seferinde bir çift incelenir. Daha fazla oyuncu değişimi daha iyi sonuç verebilir.</p>
+</section>
+<script type="application/json" id="bal-copy">{"title":"Takım dengesini kontrol et ve oyuncu değiştir","intro":"Mevcut takımların ortalama veya toplam puanlarını karşılaştırın. Takımında kalması gerekenleri sabitleyin ve iki oyuncunun yer değiştirmesiyle farkın azalıp azalmadığına bakın.","send":"Takım dengesini kontrol et","team":"Takım","name":"Ad","score":"Puan","lock":"Sabitle","mean":"Takım ortalaması","sum":"Takım toplamı","gap":"En yüksek ile en düşük arasındaki fark","offer":"Önerilen değişim","apply":"Oyuncuları değiştir","none":"Tek bir oyuncu çiftiyle fark azalmıyor.","missing":"Kontrol edilecek puanlar","format":"Excel’den takım, ad ve puan sütunlarını bu sırayla yapıştırın. Dördüncü sütundaki 1 oyuncuyu sabitler. Uyguladığınızda aşağıdaki takımlar değişir.","invalid":"2–12 takım ve toplam 2–300 oyuncu girin. Puanı boş bırakın veya −1.000.000 ile 1.000.000 arasında bir sayı girin.","tip":"Örnekte A takımının ortalaması 80, B takımınınki 60. A’dan 90 puanlı oyuncuyla B’den 60 puanlı oyuncu yer değiştirirse iki takımın ortalaması da 70 olur.","method":"Takımların büyüklüğü farklıysa oyuncu başına düzey için ortalamayı, tüm puanların toplandığı oyunlarda toplamı seçin. Her seferinde bir çift incelenir. Daha fazla oyuncu değişimi daha iyi sonuç verebilir.","zero":"Tüm takımların değeri eşit.","blocked":"Takımları aktarmak için tarayıcının site verilerini saklamasına izin ver."}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
+<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
       <p>Seviye farkı etkinliği bozacaksa dengeli takım oluşturmak faydalıdır; ancak bunun için kullanılan puanların güncel ve gerçekten anlamlı olması gerekir.</p>
 
       <h2>Önemli noktalar</h2>

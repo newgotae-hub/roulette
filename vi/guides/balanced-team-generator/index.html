@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cần kiểm tra gì trước khi dùng công cụ chia đội cân bằng | Randomly Pick</title>
-  <meta name="description" content="Chia đội cân bằng hữu ích khi chênh lệch trình độ có thể làm giảm chất lượng hoạt động, nhưng điều đó phụ thuộc vào điểm đầu vào còn phù hợp và cập nhật." />
+  <title>Kiểm tra độ cân bằng và đổi người giữa các đội | Randomly Pick</title>
+  <meta name="description" content="So sánh điểm trung bình hoặc tổng điểm của các đội đã chia. Giữ cố định người cần ở lại rồi xem việc đổi chỗ hai người có giảm chênh lệch không." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/vi/guides/balanced-team-generator/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/balanced-team-generator/" />
@@ -43,18 +43,48 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Cần kiểm tra gì trước khi dùng công cụ chia đội cân bằng | Randomly Pick">
-<meta property="og:description" content="Chia đội cân bằng hữu ích khi chênh lệch trình độ có thể làm giảm chất lượng hoạt động, nhưng điều đó phụ thuộc vào điểm đầu vào còn phù hợp và cập nhật.">
+<meta property="og:title" content="Kiểm tra độ cân bằng và đổi người giữa các đội | Randomly Pick">
+<meta property="og:description" content="So sánh điểm trung bình hoặc tổng điểm của các đội đã chia. Giữ cố định người cần ở lại rồi xem việc đổi chỗ hai người có giảm chênh lệch không.">
 <meta property="og:url" content="https://randomly-pick.com/vi/guides/balanced-team-generator/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Hướng dẫn 6</p>
-      <h1>Cần kiểm tra gì trước khi dùng công cụ chia đội cân bằng</h1>
+      <h1>Kiểm tra độ cân bằng và đổi người giữa các đội</h1><!--practice-panel--><p class="gp-lead">So sánh điểm trung bình hoặc tổng điểm của các đội đã chia. Giữ cố định người cần ở lại rồi xem việc đổi chỗ hai người có giảm chênh lệch không.</p>
+<section class="gp-box" id="balance" data-clarity-mask="true" aria-labelledby="bal-title">
+<div class="gp-bar"><h2 id="bal-title">Kiểm tra cân bằng đội</h2><a href="/vi/team-generator/">Chia đội ↗</a></div>
+<details id="bal-import" open>
+<summary>Dán từ Excel</summary>
+<p id="bal-format">Dán các cột đội, tên và điểm theo thứ tự từ Excel. Nhập 1 ở cột thứ tư để cố định người chơi. Khi áp dụng, danh sách sẽ thay thế các đội bên dưới.</p>
+<textarea id="bal-sheet" rows="4" aria-label="Danh sách lớp" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="bal-skip">Dòng đầu là tiêu đề</label><button type="button" id="bal-paste">Dán từ Excel</button><button type="button" id="bal-sample">Xem ví dụ</button><button type="button" id="bal-use" class="gp-primary">Áp dụng</button></div>
+</details>
+<p id="bal-error" role="alert" hidden></p>
+<div id="bal-panel" hidden>
+<div class="gp-bar" id="bal-toolbar">
+<label><span>Chênh lệch cao nhất và thấp nhất</span>
+<select id="bal-metric"><option value="avg">Điểm trung bình đội</option><option value="sum">Tổng điểm đội</option></select></label>
+<button type="button" id="bal-undo" disabled>Hoàn tác</button></div>
+<div id="bal-proposal"><div id="bal-data" aria-live="polite" aria-atomic="true"><span id="bal-status"></span>
+<strong id="bal-change" dir="ltr"></strong><div id="bal-pair" hidden></div></div>
+<button type="button" id="bal-swap" class="gp-primary" hidden>Đổi hai người</button></div>
+<div id="bal-groups"></div>
+<div class="gp-actions" id="bal-footer"><button type="button" id="bal-save">Lưu tất cả vào Excel</button>
+<a href="/vi/bracket-maker/">Tạo sơ đồ đấu</a>
+<a href="/vi/round-robin/">Tạo lịch vòng tròn</a>
+</div>
+</div>
+<p class="gp-tip">Trong ví dụ, điểm trung bình của A là 80, B là 60. Đổi người 90 điểm ở A với người 60 điểm ở B thì cả hai đội cùng đạt trung bình 70.</p><p>Khi số người khác nhau, dùng điểm trung bình để so sánh trình độ mỗi người hoặc tổng điểm khi trò chơi cộng điểm của tất cả thành viên. Mỗi lần chỉ xét một cặp. Đổi nhiều người có thể cho kết quả tốt hơn.</p>
+</section>
+<script type="application/json" id="bal-copy">{"title":"Kiểm tra độ cân bằng và đổi người giữa các đội","intro":"So sánh điểm trung bình hoặc tổng điểm của các đội đã chia. Giữ cố định người cần ở lại rồi xem việc đổi chỗ hai người có giảm chênh lệch không.","send":"Kiểm tra cân bằng đội","team":"Đội","name":"Tên","score":"Điểm","lock":"Cố định","mean":"Điểm trung bình đội","sum":"Tổng điểm đội","gap":"Chênh lệch cao nhất và thấp nhất","offer":"Đề xuất đổi người","apply":"Đổi hai người","none":"Không có cách đổi một cặp nào làm giảm chênh lệch.","missing":"Số điểm cần kiểm tra","format":"Dán các cột đội, tên và điểm theo thứ tự từ Excel. Nhập 1 ở cột thứ tư để cố định người chơi. Khi áp dụng, danh sách sẽ thay thế các đội bên dưới.","invalid":"Nhập 2–12 đội với tổng cộng 2–300 người. Để trống điểm hoặc nhập số từ −1.000.000 đến 1.000.000.","tip":"Trong ví dụ, điểm trung bình của A là 80, B là 60. Đổi người 90 điểm ở A với người 60 điểm ở B thì cả hai đội cùng đạt trung bình 70.","method":"Khi số người khác nhau, dùng điểm trung bình để so sánh trình độ mỗi người hoặc tổng điểm khi trò chơi cộng điểm của tất cả thành viên. Mỗi lần chỉ xét một cặp. Đổi nhiều người có thể cho kết quả tốt hơn.","zero":"Tất cả các đội có giá trị bằng nhau.","blocked":"Hãy cho phép trình duyệt lưu dữ liệu trang web để chuyển các đội."}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
+<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
       <p>Chia đội cân bằng hữu ích khi chênh lệch trình độ có thể làm giảm chất lượng hoạt động, nhưng điều đó phụ thuộc vào điểm đầu vào còn phù hợp và cập nhật.</p>
 
       <h2>Điểm chính</h2>

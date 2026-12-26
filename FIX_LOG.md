@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-27
 
+### Review existing teams one exchange at a time
+
+- Import teams from the generator or Excel, compare means or totals, lock players and preview the best single exchange before applying it. Missing ratings are not silently filled in. Keep duplicate identities on handoff and preserve original row numbers in an XLSX export.
+- Tested 93,154 eligible exchanges across 1,540 plans, 18 mobile layouts, a downloaded workbook and both competition handoffs. Only the team and participant labels continue to the tournament.
+
 ### Turn the raffle checklist into a printable schedule
 
 - Add prize tiers, alternate counts, a localized host script and earliest/latest finish times with midnight rollover. Support Excel paste, edits, undo, XLSX export and a print view including the existing checks.

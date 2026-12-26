@@ -943,7 +943,11 @@
     ui.copyBtn.disabled = !state.result;
     ui.exportBtn.disabled = !state.result;
     const next = document.getElementById('team-next');
-    if (next) next.hidden = !state.result;
+    if (next) {
+      next.hidden = !state.result;
+      const check = next.querySelector('a[href$="#balance"]');
+      if (check) check.hidden = !state.result || state.result.teams.reduce((n, team) => n + team.members.length, 0) > 300;
+    }
     if (ui.scoreToggleBtn) ui.scoreToggleBtn.disabled = !state.result;
   }
 
@@ -1241,7 +1245,7 @@
   // Save only on an intentional same-tab trip to the selected destination.
   function openTeamTool(event) {
     if (!state.result || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"],a[href$="/group-stage/"],a[href$="/presentation-order/"],a[href$="/classroom-jobs/"]');
+    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"],a[href$="/group-stage/"],a[href$="/presentation-order/"],a[href$="/classroom-jobs/"],a[href$="/guides/balanced-team-generator/#balance"]');
     if (!link || link.origin !== location.origin || (link.target && link.target !== '_self')) return;
     const route = link.pathname.split('/').filter(Boolean).pop();
     const entry = {
@@ -1249,6 +1253,9 @@
       names: state.result.teams.map((_, i) => formatTeamLabel(i)),
       teams: state.result.teams.map(team => team.members.map(member => member.name))
     };
+    if (route === "balanced-team-generator") {
+      entry.scores = state.result.teams.map(team => team.members.map(p => p.hasScore ? p.score : null));
+    }
     event.preventDefault();
     try {
       sessionStorage.setItem('rp:' + route + ':teams', JSON.stringify(entry));

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>バランス型チーム分けを使う前に見るポイント | Randomly Pick</title>
-  <meta name="description" content="戦力差が活動の満足度を下げる場面ではバランス型チーム分けが有効ですが、入力する評価が今の状況に合っていることが前提です。" />
+  <title>チームの戦力差チェックとメンバー交換 | Randomly Pick</title>
+  <meta name="description" content="編成済みのチームの平均点や合計点を比べます。移動させない人を固定すると、残りのメンバーを1人ずつ交換して差を縮められるか分かります。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ja/guides/balanced-team-generator/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/balanced-team-generator/" />
@@ -43,18 +43,48 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="バランス型チーム分けを使う前に見るポイント | Randomly Pick">
-<meta property="og:description" content="戦力差が活動の満足度を下げる場面ではバランス型チーム分けが有効ですが、入力する評価が今の状況に合っていることが前提です。">
+<meta property="og:title" content="チームの戦力差チェックとメンバー交換 | Randomly Pick">
+<meta property="og:description" content="編成済みのチームの平均点や合計点を比べます。移動させない人を固定すると、残りのメンバーを1人ずつ交換して差を縮められるか分かります。">
 <meta property="og:url" content="https://randomly-pick.com/ja/guides/balanced-team-generator/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">ガイド 6</p>
-      <h1>バランス型チーム分けを使う前に見るポイント</h1>
+      <h1>チームの戦力差チェックとメンバー交換</h1><!--practice-panel--><p class="gp-lead">編成済みのチームの平均点や合計点を比べます。移動させない人を固定すると、残りのメンバーを1人ずつ交換して差を縮められるか分かります。</p>
+<section class="gp-box" id="balance" data-clarity-mask="true" aria-labelledby="bal-title">
+<div class="gp-bar"><h2 id="bal-title">チームの戦力差を確認</h2><a href="/ja/team-generator/">チーム分け ↗</a></div>
+<details id="bal-import" open>
+<summary>Excelから貼り付け</summary>
+<p id="bal-format">Excel からチーム、名前、得点の順に貼り付けます。4列目に1を入れると固定されます。適用すると下のチームを置き換えます。</p>
+<textarea id="bal-sheet" rows="4" aria-label="名簿" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="bal-skip">先頭行は見出し</label><button type="button" id="bal-paste">Excelから貼り付け</button><button type="button" id="bal-sample">例を試す</button><button type="button" id="bal-use" class="gp-primary">適用</button></div>
+</details>
+<p id="bal-error" role="alert" hidden></p>
+<div id="bal-panel" hidden>
+<div class="gp-bar" id="bal-toolbar">
+<label><span>最高と最低の差</span>
+<select id="bal-metric"><option value="avg">チーム平均</option><option value="sum">チーム合計</option></select></label>
+<button type="button" id="bal-undo" disabled>元に戻す</button></div>
+<div id="bal-proposal"><div id="bal-data" aria-live="polite" aria-atomic="true"><span id="bal-status"></span>
+<strong id="bal-change" dir="ltr"></strong><div id="bal-pair" hidden></div></div>
+<button type="button" id="bal-swap" class="gp-primary" hidden>2人を交換</button></div>
+<div id="bal-groups"></div>
+<div class="gp-actions" id="bal-footer"><button type="button" id="bal-save">全件をExcelで保存</button>
+<a href="/ja/bracket-maker/">対戦表を作る</a>
+<a href="/ja/round-robin/">リーグ戦を作る</a>
+</div>
+</div>
+<p class="gp-tip">例ではAの平均は80点、Bは60点です。Aの90点の人とBの60点の人を交換すると、どちらも平均70点になります。</p><p>人数が違う場合、1人あたりを比べるなら平均、全員の得点を足す試合なら合計を選びます。候補は一度に1組だけなので、複数人の移動でさらに差が縮まることもあります。</p>
+</section>
+<script type="application/json" id="bal-copy">{"title":"チームの戦力差チェックとメンバー交換","intro":"編成済みのチームの平均点や合計点を比べます。移動させない人を固定すると、残りのメンバーを1人ずつ交換して差を縮められるか分かります。","send":"チームの戦力差を確認","team":"チーム","name":"名前","score":"得点","lock":"固定","mean":"チーム平均","sum":"チーム合計","gap":"最高と最低の差","offer":"交換候補","apply":"2人を交換","none":"1人ずつ交換しても今より差は縮まりません。","missing":"得点の確認が必要な人数","format":"Excel からチーム、名前、得点の順に貼り付けます。4列目に1を入れると固定されます。適用すると下のチームを置き換えます。","invalid":"2～12チーム、合計2～300人を入力してください。得点は空欄または−100万～100万の数値にします。","tip":"例ではAの平均は80点、Bは60点です。Aの90点の人とBの60点の人を交換すると、どちらも平均70点になります。","method":"人数が違う場合、1人あたりを比べるなら平均、全員の得点を足す試合なら合計を選びます。候補は一度に1組だけなので、複数人の移動でさらに差が縮まることもあります。","zero":"全チームが同じ値です。","blocked":"チームを移すにはブラウザでサイトのデータ保存を許可してください。"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
+<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
       <p>戦力差が活動の満足度を下げる場面ではバランス型チーム分けが有効ですが、入力する評価が今の状況に合っていることが前提です。</p>
 
       <h2>確認ポイント</h2>

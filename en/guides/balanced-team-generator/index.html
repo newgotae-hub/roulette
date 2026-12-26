@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>What to Check Before Using a Balanced Team Generator | Randomly Pick</title>
-  <meta name="description" content="Learn when pure random teams are enough, when score-based balance is worth using, and what to explain before running a balanced team split." />
+  <title>Team balance checker and player swaps | Randomly Pick</title>
+  <meta name="description" content="Compare the averages or totals of existing teams. Lock players who need to stay, then see if swapping one pair would narrow the gap." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/en/guides/balanced-team-generator/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/balanced-team-generator/" />
@@ -41,18 +41,48 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #cbd5e1; border-radius:999px; text-decoration:none; font-weight:700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="What to Check Before Using a Balanced Team Generator | Randomly Pick">
-<meta property="og:description" content="Learn when pure random teams are enough, when score-based balance is worth using, and what to explain before running a balanced team split.">
+<meta property="og:title" content="Team balance checker and player swaps | Randomly Pick">
+<meta property="og:description" content="Compare the averages or totals of existing teams. Lock players who need to stay, then see if swapping one pair would narrow the gap.">
 <meta property="og:url" content="https://randomly-pick.com/en/guides/balanced-team-generator/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta">Operations Guide 6 · Updated 2026-03-18</p>
-      <h1>What to Check Before Using a Balanced Team Generator</h1>
+      <p class="meta">Operations Guide 6 · Updated 2026-12-27</p>
+      <h1>Team balance checker and player swaps</h1><!--practice-panel--><p class="gp-lead">Compare the averages or totals of existing teams. Lock players who need to stay, then see if swapping one pair would narrow the gap.</p>
+<section class="gp-box" id="balance" data-clarity-mask="true" aria-labelledby="bal-title">
+<div class="gp-bar"><h2 id="bal-title">Check team balance</h2><a href="/en/team-generator/">Team generator ↗</a></div>
+<details id="bal-import" open>
+<summary>Paste from Excel</summary>
+<p id="bal-format">Paste team, name and score from Excel in that order. A 1 in column four locks a player. Applying the list replaces the teams below.</p>
+<textarea id="bal-sheet" rows="4" aria-label="Class list" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="bal-skip">First row is a header</label><button type="button" id="bal-paste">Paste from Excel</button><button type="button" id="bal-sample">Try an example</button><button type="button" id="bal-use" class="gp-primary">Apply</button></div>
+</details>
+<p id="bal-error" role="alert" hidden></p>
+<div id="bal-panel" hidden>
+<div class="gp-bar" id="bal-toolbar">
+<label><span>Highest minus lowest</span>
+<select id="bal-metric"><option value="avg">Team average</option><option value="sum">Team total</option></select></label>
+<button type="button" id="bal-undo" disabled>Undo</button></div>
+<div id="bal-proposal"><div id="bal-data" aria-live="polite" aria-atomic="true"><span id="bal-status"></span>
+<strong id="bal-change" dir="ltr"></strong><div id="bal-pair" hidden></div></div>
+<button type="button" id="bal-swap" class="gp-primary" hidden>Swap players</button></div>
+<div id="bal-groups"></div>
+<div class="gp-actions" id="bal-footer"><button type="button" id="bal-save">Save all to Excel</button>
+<a href="/en/bracket-maker/">Create bracket</a>
+<a href="/en/round-robin/">Create league</a>
+</div>
+</div>
+<p class="gp-tip">In the example, A averages 80 and B averages 60. Swap A’s 90 for B’s 60 and both teams average 70.</p><p>For unequal team sizes use averages to compare a typical player, or totals if the game adds everyone’s points. The check considers one pair at a time. A larger reshuffle might work better.</p>
+</section>
+<script type="application/json" id="bal-copy">{"title":"Team balance checker and player swaps","intro":"Compare the averages or totals of existing teams. Lock players who need to stay, then see if swapping one pair would narrow the gap.","send":"Check team balance","team":"Team","name":"Name","score":"Score","lock":"Lock","mean":"Team average","sum":"Team total","gap":"Highest minus lowest","offer":"Proposed swap","apply":"Swap players","none":"No single swap would narrow the gap.","missing":"Scores to check","format":"Paste team, name and score from Excel in that order. A 1 in column four locks a player. Applying the list replaces the teams below.","invalid":"Enter 2–12 teams and 2–300 players in total. Leave scores blank or use numbers between −1,000,000 and 1,000,000.","tip":"In the example, A averages 80 and B averages 60. Swap A’s 90 for B’s 60 and both teams average 70.","method":"For unequal team sizes use averages to compare a typical player, or totals if the game adds everyone’s points. The check considers one pair at a time. A larger reshuffle might work better.","zero":"All teams have the same value.","blocked":"Allow site storage in your browser to transfer teams."}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
+<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
       <p>Balanced team generation sounds automatically fair, but fairness depends on what problem you are trying to solve. Sometimes pure randomness is enough. Sometimes the group will only feel satisfied if obvious skill gaps are reduced before the activity starts. The right choice depends on the purpose of the event, the quality of the score signal, and how clearly you explain the method to participants.</p>
 
       <h2>1. Decide whether you need randomness or balance first</h2>
