@@ -2066,9 +2066,10 @@
     try{
       if(window.PickSheet)transferred=PickSheet.receive(PickSheet.keys.out,sessionStorage,Date.now());
     }catch{}
-    if(transferred){
-      RPickPaste.replace(ui.inpCustomList,transferred);
-      ui.inpDrawCustom.value='1';
+    const planned=window.RPickPaste?.fromChooser?.('draw');
+    if(planned||transferred){
+      RPickPaste.replace(ui.inpCustomList,planned?.names||transferred);
+      ui.inpDrawCustom.value=String(planned?.winners||1);
       switchTab('custom');
     }else switchTab(state.mode);
     showFullscreenHint();

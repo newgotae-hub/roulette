@@ -209,5 +209,9 @@
   E.keepOnLocaleChange(()=>valid()?snapshot():null);
   const incoming=E.handoff('teams'),resume=P.read(E.handoff('resume')?.data);
   const imported=incoming&&P.validNames(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length);
-  load(imported?P.initial(incoming.names,incoming.teams):resume||P.initial(t.exampleTeams.slice(),null,true));
+  if(imported){
+    const base=P.initial(incoming.names,incoming.teams);
+    const {budget,gap,duration}=incoming;
+    load(P.read({...base,budget,gap,duration})||base);
+  }else load(resume||P.initial(t.exampleTeams.slice(),null,true));
 })();

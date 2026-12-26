@@ -309,6 +309,11 @@
       setList(names,example);history();
     }
   });
+  const planned=paste.fromChooser?.('wheel');
+  if(planned){
+    state.history=[];state.previous=-1;
+    setList(planned.names);history();
+  }
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});
 })();

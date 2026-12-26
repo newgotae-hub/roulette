@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=831ce52832"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Which Random Tool Should You Use? | Randomly Pick</title>
-  <meta name="description" content="Compare wheel pickers, number draws, ladder draws, team split tools, coin flips, and dice rollers so you can pick the right random tool for each situation." />
+  <title>Which random picker fits your group? | Randomly Pick</title>
+  <meta name="description" content="Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/en/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
@@ -41,18 +41,94 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #cbd5e1; border-radius:999px; text-decoration:none; font-weight:700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Which Random Tool Should You Use? | Randomly Pick">
-<meta property="og:description" content="Compare wheel pickers, number draws, ladder draws, team split tools, coin flips, and dice rollers so you can pick the right random tool for each situation.">
+<meta property="og:title" content="Which random picker fits your group? | Randomly Pick">
+<meta property="og:description" content="Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool.">
 <meta property="og:url" content="https://randomly-pick.com/en/guides/which-random-tool-to-use/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta">Operations Guide 4 · Updated 2026-03-18</p>
-      <h1>Which Random Tool Should You Use?</h1>
+      <p class="meta">Operations Guide 4 · Updated 2026-12-27</p>
+      <h1>Which random picker fits your group?</h1><!--practice-panel--><p class="gp-lead">Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool.</p>
+<noscript><style>#choose{display:none}</style></noscript>
+<section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
+<fieldset><legend id="ch-legend">What are you planning?</legend><div class="ch-goals"><label class="ch-choice">
+<input type="radio" name="ch-goal" value="draw" checked>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
+<span>Prize draw</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="team">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8 1a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 4v2"/></svg>
+<span>Team generator</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="pair">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4c5 0 7 10 12 10h4m-3-3 3 3-3 3M2 17h4c1.5 0 2.6-1.2 3.6-2.4M14.4 9.4C16 7.8 16.5 7 18 7h4m-3-3 3 3-3 3"/></svg>
+<span>Rotate partners</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="seat">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>
+<span>Seating</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="talk">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2"/></svg>
+<span>Talk order</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="cup">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6"/></svg>
+<span>Tournament</span></label></div></fieldset>
+<div class="ch-split">
+<div class="ch-form">
+<div class="ch-fields">
+<label class="ch-field" for="ch-n">
+<span id="ch-n-label">Participants</span>
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
+<span id="ch-winners-label">Winners</span>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<label class="ch-field" for="ch-teams" data-mode="team" hidden>
+<span id="ch-teams-label">Teams</span>
+<input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
+<small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
+<span id="ch-rounds-label">Number of rounds</span>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<label class="ch-field" for="ch-cols" data-mode="seat" hidden>
+<span id="ch-cols-label">Columns</span>
+<input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
+<small id="ch-cols-limits" dir="ltr">1 – 10</small></label><label class="ch-field" for="ch-budget" data-mode="talk" hidden>
+<span id="ch-budget-label">Total time (min)</span>
+<input type="number" inputmode="numeric" id="ch-budget" min="1" max="1440" step="1" value="45" required aria-labelledby="ch-budget-label" aria-describedby="ch-budget-limits">
+<small id="ch-budget-limits" dir="ltr">1 – 1440</small></label><label class="ch-field" for="ch-gap" data-mode="talk" hidden>
+<span id="ch-gap-label">Changeover (min)</span>
+<input type="number" inputmode="numeric" id="ch-gap" min="0" max="30" step="1" value="0" required aria-labelledby="ch-gap-label" aria-describedby="ch-gap-limits">
+<small id="ch-gap-limits" dir="ltr">0 – 30</small></label>
+</div>
+<label id="ch-odd-label" for="ch-odd" hidden>Odd class size
+<select id="ch-odd"><option value="observer">One observer</option><option value="trio">One group of three</option></select></label>
+<details id="ch-edit"><summary>Paste from Excel <b id="ch-total" dir="ltr"></b></summary>
+<textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="Class list" placeholder="01&#10;02&#10;03"></textarea>
+<div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">Clear</button></div>
+<p>Names are processed in this browser only.</p></details>
+</div>
+<div class="ch-output">
+<div id="ch-results" role="status" aria-atomic="true">
+<dl><div class="ch-major"><dt>Chance per person</dt><dd dir="ltr">4.167%</dd></div>
+<div><dt>Winners</dt><dd dir="ltr">1 / 24</dd></div></dl>
+<p>Everyone has one entry and each winner is removed from the draw. For one winner, you can also show the draw on a wheel.</p><p class="ch-summary">Use numbers 1 to 24</p></div>
+<div id="ch-buttons" role="group" aria-label="Start with these settings"><button type="button" class="gp-primary" disabled><span>Random Number Generator</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>Wheel of Names – Random Name Picker</span><span aria-hidden="true">→</span></button></div>
+<p id="ch-warning" role="alert" hidden></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="ch-copy">{"goal":"What are you planning?","people":"Participants","draw":"Prize draw","cup":"Tournament","num":"Use numbers 1 to {n}","roster":"Use the names on your list","sizes":"People per team","chance":"Chance per person","pairCap":"Maximum rounds without a repeat partner","talkTime":"Time per speaker","clock":"Allow at least {n} minutes. Add time or shorten the transitions.","bad":"Check the allowed range.","dup":"The draw combines identical names. Add a column of IDs before the names when pasting from Excel.","launch":"Start with these settings","trouble":"This tab could not pass on the list. Check your browser’s site data settings.","single":"For one winner, you can also show the draw on a wheel.","noRepeat":"Everyone has one entry and each winner is removed from the draw.","group":"Teams differ by at most one person. You can swap two people after making the teams.","pairTip":"With an odd number, rotate an observer or have one group of three.","chairs":"Choose how many people sit in each row. Mark aisles and fixed seats on the next screen.","talkTip":"There is no changeover after the last speaker. Each turn can last up to 90 minutes.","cupTip":"The knockout count excludes a third-place match. Up to 32 teams can play each other once in a league.","labels":{"n":"Participants","winners":"Winners","teams":"Teams","rounds":"Number of rounds","cols":"Columns","budget":"Total time (min)","gap":"Changeover (min)"},"destinations":{"draw":"Random Number Generator","wheel":"Wheel of Names – Random Name Picker","team":"Random Team Generator","seat":"Classroom Seating Chart Maker","talk":"Random Presentation Order Generator & Timer","cup":"Create bracket","league":"Create league","pair":"Create partner schedule"},"base":"/en/","rows":"Rows","empty":"Empty","unique":"Distinct pairs","bye":"Bye","bracket":"Single elimination","league":"Round robin","matches":"Matches","left":"{n} spare"}</script>
+<script defer src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/chooser-plan.js?v=c9944a7934"></script>
+<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
       <p>Most random tools solve the same surface problem, but they do not solve the same presentation problem. In practice, the best tool depends on what users need to see, what kind of result you need to explain afterward, and whether you are picking a person, a number, a side, or a full team assignment. This guide compares the main Randomly Pick tools by real-world use case instead of by feature checklist.</p>
 
       <h2>1. Use the wheel when people need to see the list itself</h2>
@@ -124,5 +200,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Paste from Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Column to import</label><select id="rp-sheet-primary" data-all="All cells"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Add a column before each entry</label><select id="rp-sheet-prefix" data-none="None"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">First row is a header</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Replace the current list</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Preview</span><span id="rp-sheet-duplicates" role="status" data-label="Repeated entries · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Names are processed in this browser only.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Cancel</button>
+<button type="button" id="rp-sheet-apply" data-label="Apply">Apply</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

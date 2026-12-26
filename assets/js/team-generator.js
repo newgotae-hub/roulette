@@ -927,8 +927,10 @@
 
   // Preserve live results only while switching languages. Autosave keeps its
   // original scope of input roster and settings, without post-match scores.
+  const planned = window.RPickPaste?.fromChooser?.("team");
   const draft = isLocalQaMode ? null : window.RosterDraft?.connect(STORAGE_KEY, rosterSnapshot,
-    () => ({ ...rosterSnapshot(), current: Plan.capture(state.result, state.aliases, state.memberScoreInputs, state.exchanged) }));
+    () => ({ ...rosterSnapshot(), current: Plan.capture(state.result, state.aliases, state.memberScoreInputs, state.exchanged) }),
+    planned ? { roster: planned.names.join("\n"), fromWheel: true, teamCount: planned.teamCount, mode: "random", useSuffix: false } : null);
 
   function restoreTeams() {
     const saved = draft?.initial?.current;
@@ -1224,6 +1226,10 @@
       refreshPreview();
     });
     ui.rosterInput.addEventListener("input", (event) => {
+      if (ui.rosterInput.dataset.fromWheel === "1" && !event.isTrusted && !event.inputType) {
+        draft?.pause?.();
+        if (ui.useSuffix) ui.useSuffix.checked = false;
+      }
       if (ui.useSuffix && (!ui.rosterInput.value || event.inputType === "insertFromPaste")) ui.useSuffix.checked = false;
       invalidateResult();
       refreshPreview();

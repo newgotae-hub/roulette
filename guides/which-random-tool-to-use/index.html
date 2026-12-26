@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=831ce52832"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>어떤 랜덤 추첨 도구를 써야 할까? | Randomly Pick</title>
-  <meta name="description" content="룰렛, 번호 추첨기, 사다리타기, 팀 나누기, 코인 던지기, 주사위 굴리기 중 어떤 도구가 상황에 맞는지 비교한 가이드입니다." />
+  <title>인원수에 맞는 랜덤 추첨 도구 찾기 | Randomly Pick</title>
+  <meta name="description" content="수업이나 행사에 몇 명이 참여하나요? 인원수만 입력하거나 엑셀 명단을 붙여넣으면 팀별 인원, 빈자리, 발표 시간, 경기 수를 미리 계산해 드려요." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
@@ -41,18 +41,94 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #cbd5e1; border-radius:999px; text-decoration:none; font-weight:700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="어떤 랜덤 추첨 도구를 써야 할까? | Randomly Pick">
-<meta property="og:description" content="룰렛, 번호 추첨기, 사다리타기, 팀 나누기, 코인 던지기, 주사위 굴리기 중 어떤 도구가 상황에 맞는지 비교한 가이드입니다.">
+<meta property="og:title" content="인원수에 맞는 랜덤 추첨 도구 찾기 | Randomly Pick">
+<meta property="og:description" content="수업이나 행사에 몇 명이 참여하나요? 인원수만 입력하거나 엑셀 명단을 붙여넣으면 팀별 인원, 빈자리, 발표 시간, 경기 수를 미리 계산해 드려요.">
 <meta property="og:url" content="https://randomly-pick.com/guides/which-random-tool-to-use/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta">운영 가이드 4 · 2026-03-18 업데이트</p>
-      <h1>어떤 랜덤 추첨 도구를 써야 할까?</h1>
+      <p class="meta">운영 가이드 4 · 2026-12-27 업데이트</p>
+      <h1>인원수에 맞는 랜덤 추첨 도구 찾기</h1><!--practice-panel--><p class="gp-lead">수업이나 행사에 몇 명이 참여하나요? 인원수만 입력하거나 엑셀 명단을 붙여넣으면 팀별 인원, 빈자리, 발표 시간, 경기 수를 미리 계산해 드려요.</p>
+<noscript><style>#choose{display:none}</style></noscript>
+<section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
+<fieldset><legend id="ch-legend">무엇을 할까요?</legend><div class="ch-goals"><label class="ch-choice">
+<input type="radio" name="ch-goal" value="draw" checked>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
+<span>경품 추첨</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="team">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8 1a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 4v2"/></svg>
+<span>팀 나누기</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="pair">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4c5 0 7 10 12 10h4m-3-3 3 3-3 3M2 17h4c1.5 0 2.6-1.2 3.6-2.4M14.4 9.4C16 7.8 16.5 7 18 7h4m-3-3 3 3-3 3"/></svg>
+<span>짝 바꾸기</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="seat">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>
+<span>자리 배치</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="talk">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2"/></svg>
+<span>발표 순서</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="cup">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6"/></svg>
+<span>대진표</span></label></div></fieldset>
+<div class="ch-split">
+<div class="ch-form">
+<div class="ch-fields">
+<label class="ch-field" for="ch-n">
+<span id="ch-n-label">인원수</span>
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
+<span id="ch-winners-label">당첨 인원</span>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<label class="ch-field" for="ch-teams" data-mode="team" hidden>
+<span id="ch-teams-label">팀 수</span>
+<input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
+<small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
+<span id="ch-rounds-label">활동 횟수</span>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<label class="ch-field" for="ch-cols" data-mode="seat" hidden>
+<span id="ch-cols-label">열</span>
+<input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
+<small id="ch-cols-limits" dir="ltr">1 – 10</small></label><label class="ch-field" for="ch-budget" data-mode="talk" hidden>
+<span id="ch-budget-label">전체 시간(분)</span>
+<input type="number" inputmode="numeric" id="ch-budget" min="1" max="1440" step="1" value="45" required aria-labelledby="ch-budget-label" aria-describedby="ch-budget-limits">
+<small id="ch-budget-limits" dir="ltr">1 – 1440</small></label><label class="ch-field" for="ch-gap" data-mode="talk" hidden>
+<span id="ch-gap-label">교대(분)</span>
+<input type="number" inputmode="numeric" id="ch-gap" min="0" max="30" step="1" value="0" required aria-labelledby="ch-gap-label" aria-describedby="ch-gap-limits">
+<small id="ch-gap-limits" dir="ltr">0 – 30</small></label>
+</div>
+<label id="ch-odd-label" for="ch-odd" hidden>홀수일 때
+<select id="ch-odd"><option value="observer">관찰자 1명</option><option value="trio">3인조 한 모둠</option></select></label>
+<details id="ch-edit"><summary>엑셀 붙여넣기 <b id="ch-total" dir="ltr"></b></summary>
+<textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="명단 입력" placeholder="01&#10;02&#10;03"></textarea>
+<div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">비우기</button></div>
+<p>명단은 이 브라우저에서만 처리해요.</p></details>
+</div>
+<div class="ch-output">
+<div id="ch-results" role="status" aria-atomic="true">
+<dl><div class="ch-major"><dt>한 사람이 뽑힐 확률</dt><dd dir="ltr">4.167%</dd></div>
+<div><dt>당첨 인원</dt><dd dir="ltr">1 / 24</dd></div></dl>
+<p>한 사람당 한 번만 응모하고 뽑힌 사람은 제외하는 조건이에요. 한 명을 뽑는다면 룰렛으로도 과정을 보여 줄 수 있어요.</p><p class="ch-summary">1번부터 24번까지 사용</p></div>
+<div id="ch-buttons" role="group" aria-label="이 설정으로 시작"><button type="button" class="gp-primary" disabled><span>랜덤 번호 추첨기</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>룰렛 돌리기 · 랜덤 돌림판 뽑기</span><span aria-hidden="true">→</span></button></div>
+<p id="ch-warning" role="alert" hidden></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="ch-copy">{"goal":"무엇을 할까요?","people":"인원수","draw":"경품 추첨","cup":"대진표","num":"1번부터 {n}번까지 사용","roster":"입력한 명단 사용","sizes":"팀별 인원","chance":"한 사람이 뽑힐 확률","pairCap":"짝이 겹치지 않는 최대 활동 횟수","talkTime":"한 명당 발표 시간","clock":"발표 시간을 확보하려면 최소 {n}분이 필요해요. 전체 시간을 늘리거나 교대 시간을 줄여 보세요.","bad":"입력 범위를 확인해 주세요.","dup":"같은 이름은 추첨기에서 하나로 합쳐져요. 엑셀 번호 열을 이름 앞에 붙여 구분해 주세요.","launch":"이 설정으로 시작","trouble":"이 탭에서 명단을 넘기지 못했어요. 브라우저의 사이트 데이터 설정을 확인해 주세요.","single":"한 명을 뽑는다면 룰렛으로도 과정을 보여 줄 수 있어요.","noRepeat":"한 사람당 한 번만 응모하고 뽑힌 사람은 제외하는 조건이에요.","group":"팀별 인원 차이는 최대 한 명이에요. 팀을 만든 뒤에는 두 사람의 자리를 바꿀 수 있어요.","pairTip":"홀수일 때는 한 명씩 돌아가며 관찰하거나 한 모둠을 세 명으로 꾸릴 수 있어요.","chairs":"한 줄에 앉을 인원을 정하세요. 다음 화면에서 통로로 비워 둘 자리와 고정석도 고를 수 있어요.","talkTip":"마지막 발표 뒤에는 교대 시간을 넣지 않아요. 한 번에 최대 90분까지 배정해요.","cupTip":"3·4위전은 뺀 경기 수예요. 모든 팀이 한 번씩 만나는 리그전은 32팀까지 가능해요.","labels":{"n":"인원수","winners":"당첨 인원","teams":"팀 수","rounds":"활동 횟수","cols":"열","budget":"전체 시간(분)","gap":"교대(분)"},"destinations":{"draw":"랜덤 번호 추첨기","wheel":"룰렛 돌리기 · 랜덤 돌림판 뽑기","team":"랜덤 팀 나누기","seat":"교실 자리 배치표","talk":"발표 순서 뽑기와 발표 타이머","cup":"대진표 만들기","league":"리그전 만들기","pair":"짝 배정표 만들기"},"base":"/","rows":"행","empty":"빈 좌석","unique":"서로 만난 쌍","bye":"부전승","bracket":"토너먼트","league":"리그전","matches":"경기","left":"{n} 여유"}</script>
+<script defer src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/chooser-plan.js?v=c9944a7934"></script>
+<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
       <p>랜덤 도구는 모두 비슷해 보이지만, 실제 운영에서는 화면에 어떤 과정이 보이는지와 결과를 어떻게 설명할 수 있는지가 크게 다릅니다. 그래서 “무작위로 하나 뽑기”라는 목적이 같아도 룰렛, 번호 추첨기, 사다리타기, 팀 나누기, 코인 던지기, 주사위 굴리기 중 적합한 도구가 달라집니다. 이 문서는 상황별로 어떤 도구를 고르면 운영이 더 매끄러운지 비교한 기준표입니다.</p>
 
       <h2>1. 목록에서 한 명 또는 한 항목을 뽑는다면 룰렛</h2>
@@ -124,5 +200,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">엑셀 붙여넣기</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">가져올 열</label><select id="rp-sheet-primary" data-all="모든 칸"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">앞에 붙일 열</label><select id="rp-sheet-prefix" data-none="선택 안 함"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">첫 줄은 제목</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">기존 명단 바꾸기</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>미리보기</span><span id="rp-sheet-duplicates" role="status" data-label="중복 항목 {n}개" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>명단은 이 브라우저에서만 처리해요.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">취소</button>
+<button type="button" id="rp-sheet-apply" data-label="적용">적용</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=831ce52832"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>該選哪一種隨機工具 | Randomly Pick</title>
-  <meta name="description" content="轉盤、號碼抽籤、梯子抽籤、分隊工具、擲硬幣和骰子，不該只看功能表，而要看你事後要怎麼向參與者說明結果。" />
+  <title>依人數選擇適合的隨機抽籤工具 | Randomly Pick</title>
+  <meta name="description" content="輸入人數或貼上 Excel 名單，先算出各組人數、空位、每人發表時間或比賽場次。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/zh-tw/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
@@ -43,18 +43,94 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="該選哪一種隨機工具 | Randomly Pick">
-<meta property="og:description" content="轉盤、號碼抽籤、梯子抽籤、分隊工具、擲硬幣和骰子，不該只看功能表，而要看你事後要怎麼向參與者說明結果。">
+<meta property="og:title" content="依人數選擇適合的隨機抽籤工具 | Randomly Pick">
+<meta property="og:description" content="輸入人數或貼上 Excel 名單，先算出各組人數、空位、每人發表時間或比賽場次。">
 <meta property="og:url" content="https://randomly-pick.com/zh-tw/guides/which-random-tool-to-use/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">指南 1</p>
-      <h1>該選哪一種隨機工具</h1>
+      <h1>依人數選擇適合的隨機抽籤工具</h1><!--practice-panel--><p class="gp-lead">輸入人數或貼上 Excel 名單，先算出各組人數、空位、每人發表時間或比賽場次。</p>
+<noscript><style>#choose{display:none}</style></noscript>
+<section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
+<fieldset><legend id="ch-legend">要進行什麼活動？</legend><div class="ch-goals"><label class="ch-choice">
+<input type="radio" name="ch-goal" value="draw" checked>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
+<span>抽獎</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="team">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8 1a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 4v2"/></svg>
+<span>隨機分組</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="pair">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4c5 0 7 10 12 10h4m-3-3 3 3-3 3M2 17h4c1.5 0 2.6-1.2 3.6-2.4M14.4 9.4C16 7.8 16.5 7 18 7h4m-3-3 3 3-3 3"/></svg>
+<span>輪替搭檔</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="seat">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>
+<span>排座位</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="talk">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2"/></svg>
+<span>發表順序</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="cup">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6"/></svg>
+<span>賽程對戰</span></label></div></fieldset>
+<div class="ch-split">
+<div class="ch-form">
+<div class="ch-fields">
+<label class="ch-field" for="ch-n">
+<span id="ch-n-label">參加人數</span>
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
+<span id="ch-winners-label">正取人數</span>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<label class="ch-field" for="ch-teams" data-mode="team" hidden>
+<span id="ch-teams-label">隊伍數</span>
+<input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
+<small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
+<span id="ch-rounds-label">活動回合數</span>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<label class="ch-field" for="ch-cols" data-mode="seat" hidden>
+<span id="ch-cols-label">直列</span>
+<input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
+<small id="ch-cols-limits" dir="ltr">1 – 10</small></label><label class="ch-field" for="ch-budget" data-mode="talk" hidden>
+<span id="ch-budget-label">總時間（分鐘）</span>
+<input type="number" inputmode="numeric" id="ch-budget" min="1" max="1440" step="1" value="45" required aria-labelledby="ch-budget-label" aria-describedby="ch-budget-limits">
+<small id="ch-budget-limits" dir="ltr">1 – 1440</small></label><label class="ch-field" for="ch-gap" data-mode="talk" hidden>
+<span id="ch-gap-label">換組（分鐘）</span>
+<input type="number" inputmode="numeric" id="ch-gap" min="0" max="30" step="1" value="0" required aria-labelledby="ch-gap-label" aria-describedby="ch-gap-limits">
+<small id="ch-gap-limits" dir="ltr">0 – 30</small></label>
+</div>
+<label id="ch-odd-label" for="ch-odd" hidden>人數為奇數時
+<select id="ch-odd"><option value="observer">一位觀察員</option><option value="trio">一個三人小組</option></select></label>
+<details id="ch-edit"><summary>貼上 Excel 名單 <b id="ch-total" dir="ltr"></b></summary>
+<textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="學生名單" placeholder="01&#10;02&#10;03"></textarea>
+<div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">清空</button></div>
+<p>名單只在目前的瀏覽器內處理。</p></details>
+</div>
+<div class="ch-output">
+<div id="ch-results" role="status" aria-atomic="true">
+<dl><div class="ch-major"><dt>每人的中獎機率</dt><dd dir="ltr">4.167%</dd></div>
+<div><dt>正取人數</dt><dd dir="ltr">1 / 24</dd></div></dl>
+<p>每人只有一次機會，中獎後就從名單中移除。 只抽一人時，也能用轉盤展示抽獎過程。</p><p class="ch-summary">使用 1 到 24 號</p></div>
+<div id="ch-buttons" role="group" aria-label="依此設定開始"><button type="button" class="gp-primary" disabled><span>亂數產生器</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>線上抽籤轉盤</span><span aria-hidden="true">→</span></button></div>
+<p id="ch-warning" role="alert" hidden></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="ch-copy">{"goal":"要進行什麼活動？","people":"參加人數","draw":"抽獎","cup":"賽程對戰","num":"使用 1 到 {n} 號","roster":"使用輸入的名單","sizes":"各組人數","chance":"每人的中獎機率","pairCap":"搭檔不重複的最多輪數","talkTime":"每人發表時間","clock":"至少需要 {n} 分鐘。請增加總時間或縮短換場時間。","bad":"請確認輸入範圍。","dup":"抽獎時相同的姓名會合併。從 Excel 貼上時，請在姓名前加上編號欄。","launch":"依此設定開始","trouble":"這個分頁無法傳送名單。請檢查瀏覽器的網站資料設定。","single":"只抽一人時，也能用轉盤展示抽獎過程。","noRepeat":"每人只有一次機會，中獎後就從名單中移除。","group":"各組人數最多相差一人。分組後可以互換兩名成員。","pairTip":"人數為奇數時，可輪流擔任觀察員，或安排一個三人小組。","chairs":"選擇每排人數。下一步可以預留走道或固定座位。","talkTip":"最後一人發表完畢後不再預留換場時間。每人上限 90 分鐘。","cupTip":"淘汰賽場次不含季軍戰。單循環賽最多支援 32 支隊伍。","labels":{"n":"參加人數","winners":"正取人數","teams":"隊伍數","rounds":"活動回合數","cols":"直列","budget":"總時間（分鐘）","gap":"換組（分鐘）"},"destinations":{"draw":"亂數產生器","wheel":"線上抽籤轉盤","team":"隨機分隊","seat":"教室隨機排座位與座位表產生器","talk":"隨機排定發表順序與簡報計時器","cup":"建立對戰表","league":"建立循環賽","pair":"產生配對表"},"base":"/zh-tw/","rows":"橫排","empty":"空位","unique":"不同配對數","bye":"輪空","bracket":"單淘汰賽","league":"循環賽","matches":"比賽","left":"剩餘 {n}"}</script>
+<script defer src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/chooser-plan.js?v=c9944a7934"></script>
+<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
       <p>轉盤、號碼抽籤、梯子抽籤、分隊工具、擲硬幣和骰子，不該只看功能表，而要看你事後要怎麼向參與者說明結果。</p>
 
       <h2>檢查重點</h2>
@@ -86,5 +162,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">貼上 Excel 名單</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">匯入欄位</label><select id="rp-sheet-primary" data-all="所有儲存格"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">在每筆資料前加上欄位</label><select id="rp-sheet-prefix" data-none="無"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">第一列是標題</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">取代目前的清單</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>預覽</span><span id="rp-sheet-duplicates" role="status" data-label="重複項目 {n} 筆" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>名單只在目前的瀏覽器內處理。</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">取消</button>
+<button type="button" id="rp-sheet-apply" data-label="套用">套用</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

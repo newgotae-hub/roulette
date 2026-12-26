@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=831ce52832"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>どのランダム抽選ツールを使うべきか | Randomly Pick</title>
-  <meta name="description" content="ルーレット、番号抽選、あみだくじ、チーム分け、コイントス、サイコロは、機能一覧よりも結果の説明方法で選ぶ方が実運用では失敗しにくくなります。" />
+  <title>人数に合った抽選ツールの選び方 | Randomly Pick</title>
+  <meta name="description" content="人数を入力するか、Excelの名簿を貼り付けてください。チームの人数、空席、発表時間、試合数を事前に計算できます。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ja/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
@@ -43,18 +43,94 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="どのランダム抽選ツールを使うべきか | Randomly Pick">
-<meta property="og:description" content="ルーレット、番号抽選、あみだくじ、チーム分け、コイントス、サイコロは、機能一覧よりも結果の説明方法で選ぶ方が実運用では失敗しにくくなります。">
+<meta property="og:title" content="人数に合った抽選ツールの選び方 | Randomly Pick">
+<meta property="og:description" content="人数を入力するか、Excelの名簿を貼り付けてください。チームの人数、空席、発表時間、試合数を事前に計算できます。">
 <meta property="og:url" content="https://randomly-pick.com/ja/guides/which-random-tool-to-use/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">ガイド 1</p>
-      <h1>どのランダム抽選ツールを使うべきか</h1>
+      <h1>人数に合った抽選ツールの選び方</h1><!--practice-panel--><p class="gp-lead">人数を入力するか、Excelの名簿を貼り付けてください。チームの人数、空席、発表時間、試合数を事前に計算できます。</p>
+<noscript><style>#choose{display:none}</style></noscript>
+<section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
+<fieldset><legend id="ch-legend">何をしますか？</legend><div class="ch-goals"><label class="ch-choice">
+<input type="radio" name="ch-goal" value="draw" checked>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
+<span>景品抽選</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="team">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8 1a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 4v2"/></svg>
+<span>チーム分け</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="pair">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4c5 0 7 10 12 10h4m-3-3 3 3-3 3M2 17h4c1.5 0 2.6-1.2 3.6-2.4M14.4 9.4C16 7.8 16.5 7 18 7h4m-3-3 3 3-3 3"/></svg>
+<span>ペア交代</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="seat">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>
+<span>席替え</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="talk">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2"/></svg>
+<span>発表順</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="cup">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6"/></svg>
+<span>対戦表</span></label></div></fieldset>
+<div class="ch-split">
+<div class="ch-form">
+<div class="ch-fields">
+<label class="ch-field" for="ch-n">
+<span id="ch-n-label">参加人数</span>
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
+<span id="ch-winners-label">当選者数</span>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<label class="ch-field" for="ch-teams" data-mode="team" hidden>
+<span id="ch-teams-label">チーム数</span>
+<input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
+<small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
+<span id="ch-rounds-label">活動の回数</span>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<label class="ch-field" for="ch-cols" data-mode="seat" hidden>
+<span id="ch-cols-label">列</span>
+<input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
+<small id="ch-cols-limits" dir="ltr">1 – 10</small></label><label class="ch-field" for="ch-budget" data-mode="talk" hidden>
+<span id="ch-budget-label">全体の時間（分）</span>
+<input type="number" inputmode="numeric" id="ch-budget" min="1" max="1440" step="1" value="45" required aria-labelledby="ch-budget-label" aria-describedby="ch-budget-limits">
+<small id="ch-budget-limits" dir="ltr">1 – 1440</small></label><label class="ch-field" for="ch-gap" data-mode="talk" hidden>
+<span id="ch-gap-label">交代（分）</span>
+<input type="number" inputmode="numeric" id="ch-gap" min="0" max="30" step="1" value="0" required aria-labelledby="ch-gap-label" aria-describedby="ch-gap-limits">
+<small id="ch-gap-limits" dir="ltr">0 – 30</small></label>
+</div>
+<label id="ch-odd-label" for="ch-odd" hidden>奇数のとき
+<select id="ch-odd"><option value="observer">見学係を1人置く</option><option value="trio">1組を3人にする</option></select></label>
+<details id="ch-edit"><summary>Excelから貼り付け <b id="ch-total" dir="ltr"></b></summary>
+<textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="名簿" placeholder="01&#10;02&#10;03"></textarea>
+<div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">クリア</button></div>
+<p>名簿はこのブラウザ内で処理します。</p></details>
+</div>
+<div class="ch-output">
+<div id="ch-results" role="status" aria-atomic="true">
+<dl><div class="ch-major"><dt>1人の当選確率</dt><dd dir="ltr">4.167%</dd></div>
+<div><dt>当選者数</dt><dd dir="ltr">1 / 24</dd></div></dl>
+<p>1人1口で、当選者は次の抽選から外します。 1人を選ぶなら、ルーレットで抽選の様子を見せることもできます。</p><p class="ch-summary">1番から24番までを使う</p></div>
+<div id="ch-buttons" role="group" aria-label="この設定で始める"><button type="button" class="gp-primary" disabled><span>乱数生成・番号抽選</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>ルーレット抽選・二択ルーレット</span><span aria-hidden="true">→</span></button></div>
+<p id="ch-warning" role="alert" hidden></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="ch-copy">{"goal":"何をしますか？","people":"参加人数","draw":"景品抽選","cup":"対戦表","num":"1番から{n}番までを使う","roster":"入力した名簿を使う","sizes":"チームごとの人数","chance":"1人の当選確率","pairCap":"同じペアにならない最大回数","talkTime":"1人あたりの発表時間","clock":"最低{n}分必要です。全体の時間を延ばすか、交代時間を短くしてください。","bad":"入力範囲を確認してください。","dup":"同じ名前は抽選時に1件になります。Excelの番号列を名前の前に付けて区別してください。","launch":"この設定で始める","trouble":"このタブで名簿を渡せませんでした。ブラウザのサイトデータ設定を確認してください。","single":"1人を選ぶなら、ルーレットで抽選の様子を見せることもできます。","noRepeat":"1人1口で、当選者は次の抽選から外します。","group":"チーム間の人数差は最大1人です。作成後に2人を入れ替えられます。","pairTip":"奇数の場合は交代で1人が見学するか、3人組を1組作れます。","chairs":"横1列の人数を指定します。次の画面で通路用の空席や固定席も選べます。","talkTip":"最後の発表後に交代時間は含めません。1人あたりの上限は90分です。","cupTip":"3位決定戦は含みません。1回総当たり戦は32チームまで対応しています。","labels":{"n":"参加人数","winners":"当選者数","teams":"チーム数","rounds":"活動の回数","cols":"列","budget":"全体の時間（分）","gap":"交代（分）"},"destinations":{"draw":"乱数生成・番号抽選","wheel":"ルーレット抽選・二択ルーレット","team":"ランダムチーム分け","seat":"教室の席替え・座席表作成","talk":"発表順決めと発表タイマー","cup":"対戦表を作る","league":"リーグ戦を作る","pair":"ペア表を作る"},"base":"/ja/","rows":"行","empty":"空席","unique":"異なるペア","bye":"不戦勝","bracket":"トーナメント","league":"総当たり戦","matches":"試合","left":"残り {n}"}</script>
+<script defer src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/chooser-plan.js?v=c9944a7934"></script>
+<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
       <p>ルーレット、番号抽選、あみだくじ、チーム分け、コイントス、サイコロは、機能一覧よりも結果の説明方法で選ぶ方が実運用では失敗しにくくなります。</p>
 
       <h2>確認ポイント</h2>
@@ -86,5 +162,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excelから貼り付け</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">取り込む列</label><select id="rp-sheet-primary" data-all="すべてのセル"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">先頭に付ける列</label><select id="rp-sheet-prefix" data-none="なし"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">先頭行は見出し</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">今のリストを置き換える</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>プレビュー</span><span id="rp-sheet-duplicates" role="status" data-label="重複 {n} 件" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>名簿はこのブラウザ内で処理します。</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">キャンセル</button>
+<button type="button" id="rp-sheet-apply" data-label="適用">適用</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

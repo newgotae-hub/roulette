@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=831ce52832"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>ما الأداة العشوائية المناسبة؟ | Randomly Pick</title>
-  <meta name="description" content="عجلة الأسماء، واختيار الأرقام، والسلم، وتقسيم الفرق، ورمي العملة، والنرد لا ينبغي اختيارها من قائمة الميزات فقط، بل وفق الطريقة التي ستشرح بها النتيجة لاحقًا." />
+  <title>ما أداة القرعة المناسبة لمجموعتك؟ | Randomly Pick</title>
+  <meta name="description" content="أدخل عدد المشاركين أو الصق قائمة من Excel. احسب عدد أفراد كل فريق والمقاعد الشاغرة ووقت كل متحدث أو عدد المباريات مسبقًا." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ar/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
@@ -43,18 +43,94 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="ما الأداة العشوائية المناسبة؟ | Randomly Pick">
-<meta property="og:description" content="عجلة الأسماء، واختيار الأرقام، والسلم، وتقسيم الفرق، ورمي العملة، والنرد لا ينبغي اختيارها من قائمة الميزات فقط، بل وفق الطريقة التي ستشرح بها النتيجة لاحقًا.">
+<meta property="og:title" content="ما أداة القرعة المناسبة لمجموعتك؟ | Randomly Pick">
+<meta property="og:description" content="أدخل عدد المشاركين أو الصق قائمة من Excel. احسب عدد أفراد كل فريق والمقاعد الشاغرة ووقت كل متحدث أو عدد المباريات مسبقًا.">
 <meta property="og:url" content="https://randomly-pick.com/ar/guides/which-random-tool-to-use/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">دليل 1</p>
-      <h1>ما الأداة العشوائية المناسبة؟</h1>
+      <h1>ما أداة القرعة المناسبة لمجموعتك؟</h1><!--practice-panel--><p class="gp-lead">أدخل عدد المشاركين أو الصق قائمة من Excel. احسب عدد أفراد كل فريق والمقاعد الشاغرة ووقت كل متحدث أو عدد المباريات مسبقًا.</p>
+<noscript><style>#choose{display:none}</style></noscript>
+<section id="choose" class="gp-box" dir="rtl" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
+<fieldset><legend id="ch-legend">ما النشاط الذي تخطط له؟</legend><div class="ch-goals"><label class="ch-choice">
+<input type="radio" name="ch-goal" value="draw" checked>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
+<span>سحب الجوائز</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="team">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8 1a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 4v2"/></svg>
+<span>تقسيم الفرق</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="pair">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4c5 0 7 10 12 10h4m-3-3 3 3-3 3M2 17h4c1.5 0 2.6-1.2 3.6-2.4M14.4 9.4C16 7.8 16.5 7 18 7h4m-3-3 3 3-3 3"/></svg>
+<span>تبديل الشركاء</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="seat">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>
+<span>المقاعد</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="talk">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2"/></svg>
+<span>ترتيب العروض</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="cup">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6"/></svg>
+<span>بطولة</span></label></div></fieldset>
+<div class="ch-split">
+<div class="ch-form">
+<div class="ch-fields">
+<label class="ch-field" for="ch-n">
+<span id="ch-n-label">عدد المشاركين</span>
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
+<span id="ch-winners-label">الفائزون</span>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<label class="ch-field" for="ch-teams" data-mode="team" hidden>
+<span id="ch-teams-label">عدد الفرق</span>
+<input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
+<small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
+<span id="ch-rounds-label">عدد الجولات</span>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<label class="ch-field" for="ch-cols" data-mode="seat" hidden>
+<span id="ch-cols-label">الأعمدة</span>
+<input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
+<small id="ch-cols-limits" dir="ltr">1 – 10</small></label><label class="ch-field" for="ch-budget" data-mode="talk" hidden>
+<span id="ch-budget-label">الوقت الكلي (دقائق)</span>
+<input type="number" inputmode="numeric" id="ch-budget" min="1" max="1440" step="1" value="45" required aria-labelledby="ch-budget-label" aria-describedby="ch-budget-limits">
+<small id="ch-budget-limits" dir="ltr">1 – 1440</small></label><label class="ch-field" for="ch-gap" data-mode="talk" hidden>
+<span id="ch-gap-label">الانتقال (دقائق)</span>
+<input type="number" inputmode="numeric" id="ch-gap" min="0" max="30" step="1" value="0" required aria-labelledby="ch-gap-label" aria-describedby="ch-gap-limits">
+<small id="ch-gap-limits" dir="ltr">0 – 30</small></label>
+</div>
+<label id="ch-odd-label" for="ch-odd" hidden>عند وجود عدد فردي
+<select id="ch-odd"><option value="observer">مراقب واحد</option><option value="trio">مجموعة واحدة من ثلاثة</option></select></label>
+<details id="ch-edit"><summary>لصق من Excel <b id="ch-total" dir="ltr"></b></summary>
+<textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="قائمة الطلاب" placeholder="01&#10;02&#10;03"></textarea>
+<div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">مسح</button></div>
+<p>تتم معالجة الأسماء في هذا المتصفح فقط.</p></details>
+</div>
+<div class="ch-output">
+<div id="ch-results" role="status" aria-atomic="true">
+<dl><div class="ch-major"><dt>فرصة الفوز لكل شخص</dt><dd dir="ltr">4.167‎%‎</dd></div>
+<div><dt>الفائزون</dt><dd dir="ltr">1 / 24</dd></div></dl>
+<p>لكل شخص مشاركة واحدة ويخرج من السحب عند فوزه. إذا أردت اختيار فائز واحد، يمكنك أيضًا عرض السحب على العجلة.</p><p class="ch-summary">استخدام الأرقام من 1 إلى 24</p></div>
+<div id="ch-buttons" role="group" aria-label="البدء بهذه الإعدادات"><button type="button" class="gp-primary" disabled><span>مولد أرقام عشوائية</span><span aria-hidden="true">←</span></button><button type="button" disabled><span>عجلة الحظ لاختيار الأسماء</span><span aria-hidden="true">←</span></button></div>
+<p id="ch-warning" role="alert" hidden></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="ch-copy">{"goal":"ما النشاط الذي تخطط له؟","people":"عدد المشاركين","draw":"سحب الجوائز","cup":"بطولة","num":"استخدام الأرقام من 1 إلى {n}","roster":"استخدام القائمة المدخلة","sizes":"عدد الأفراد في كل فريق","chance":"فرصة الفوز لكل شخص","pairCap":"أقصى عدد من الجولات دون تكرار الشريك","talkTime":"وقت كل متحدث","clock":"تحتاج إلى {n} دقيقة على الأقل. زِد الوقت الإجمالي أو قلّل وقت الانتقال بين المتحدثين.","bad":"تحقق من النطاق المسموح به.","dup":"يحسب السحب الأسماء المتطابقة مرة واحدة. عند اللصق من Excel أضف عمود الأرقام قبل الأسماء للتمييز بينها.","launch":"البدء بهذه الإعدادات","trouble":"تعذّر نقل القائمة في علامة التبويب هذه. تحقق من إعدادات بيانات الموقع في المتصفح.","single":"إذا أردت اختيار فائز واحد، يمكنك أيضًا عرض السحب على العجلة.","noRepeat":"لكل شخص مشاركة واحدة ويخرج من السحب عند فوزه.","group":"لا يتجاوز الفرق بين أحجام الفرق شخصًا واحدًا. يمكنك تبديل شخصين بعد تشكيل الفرق.","pairTip":"إذا كان العدد فرديًا، يمكن للمشاركين التناوب على دور المراقب أو تشكيل مجموعة واحدة من ثلاثة أشخاص.","chairs":"اختر عدد الأشخاص في كل صف. يمكنك تخصيص ممرات وتثبيت المقاعد في الشاشة التالية.","talkTip":"لا يُضاف وقت للانتقال بعد المتحدث الأخير. الحد الأقصى لكل متحدث 90 دقيقة.","cupTip":"لا يشمل عدد مباريات خروج المغلوب مباراة المركز الثالث. يمكن لما يصل إلى 32 فريقًا اللعب بنظام الدوري من دور واحد.","labels":{"n":"عدد المشاركين","winners":"الفائزون","teams":"عدد الفرق","rounds":"عدد الجولات","cols":"الأعمدة","budget":"الوقت الكلي (دقائق)","gap":"الانتقال (دقائق)"},"destinations":{"draw":"مولد أرقام عشوائية","wheel":"عجلة الحظ لاختيار الأسماء","team":"تقسيم الفرق عشوائيًا","seat":"توزيع مقاعد الطلاب في الصف","talk":"قرعة ترتيب العروض مع مؤقت لكل متحدث","cup":"إنشاء جدول البطولة","league":"إنشاء دوري","pair":"إنشاء جدول الثنائيات"},"base":"/ar/","rows":"الصفوف","empty":"فارغ","unique":"ثنائيات مختلفة","bye":"تأهل مباشر","bracket":"خروج المغلوب","league":"الدوري","matches":"المباريات","left":"وقت متبقٍ {n}"}</script>
+<script defer src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/chooser-plan.js?v=c9944a7934"></script>
+<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
       <p>عجلة الأسماء، واختيار الأرقام، والسلم، وتقسيم الفرق، ورمي العملة، والنرد لا ينبغي اختيارها من قائمة الميزات فقط، بل وفق الطريقة التي ستشرح بها النتيجة لاحقًا.</p>
 
       <h2>نقاط مهمة</h2>
@@ -86,5 +162,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="rtl">
+<h2 id="rp-sheet-title">لصق من Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">العمود المطلوب</label><select id="rp-sheet-primary" data-all="كل الخلايا"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">إضافة عمود قبل كل اسم</label><select id="rp-sheet-prefix" data-none="بلا إضافة"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">الصف الأول للعناوين</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">استبدال القائمة الحالية</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>معاينة</span><span id="rp-sheet-duplicates" role="status" data-label="العناصر المكررة {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>تتم معالجة الأسماء في هذا المتصفح فقط.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">إلغاء</button>
+<button type="button" id="rp-sheet-apply" data-label="تطبيق">تطبيق</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

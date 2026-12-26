@@ -211,7 +211,8 @@
     try{
       const raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);
       const handoff=JSON.parse(raw);
-      if(handoff&&Date.now()-handoff.created<90000)return handoff;
+      const age=Date.now()-handoff?.created;
+      if(Number.isSafeInteger(handoff?.created)&&age>=0&&age<90000)return handoff;
     }catch{}
   }
   document.querySelectorAll('#rp-languages a').forEach(a=>a.addEventListener('click',e=>{
@@ -220,7 +221,13 @@
     try{sessionStorage.setItem('rp:seat-plan',JSON.stringify({created:Date.now(),plan:snapshot()}))}catch{}
   }));
   const incoming=take('rp:seats'),prior=take('rp:seat-plan');
-  if(Array.isArray(incoming?.names))fill(incoming.names);
+  if(Array.isArray(incoming?.names)){
+    if(Number.isInteger(incoming.rows)&&incoming.rows>=1&&incoming.rows<=12&&Number.isInteger(incoming.cols)&&
+       incoming.cols>=1&&incoming.cols<=10&&incoming.rows*incoming.cols>=incoming.names.length){
+      rows=incoming.rows;cols=incoming.cols;
+    }
+    fill(incoming.names);
+  }
   else if(prior?.plan)restore(prior.plan);
   else fill(t.names,true);
 })();

@@ -110,5 +110,22 @@
     new MutationObserver(sync).observe(el,{attributes:true,attributeFilter:['disabled','readonly']});sync();
     return onPaste;
   }
-  window.RPickPaste={rows,entries,replace,bind};
+  // A chooser handoff carries literal cells. Consume it once, in this tab only.
+  function fromChooser(tool){
+    if(!['wheel','team','draw'].includes(tool))return null;
+    try{
+      const key='rp:chooser:'+tool,raw=sessionStorage.getItem(key);
+      if(!raw)return null;
+      sessionStorage.removeItem(key);
+      const data=JSON.parse(raw),{names,created,teamCount,winners}=data;
+      const age=Date.now()-created;
+      if(!Number.isSafeInteger(created)||age<0||age>=90000||!Array.isArray(names)||
+         !names.length||names.length>10000||!names.every(s=>typeof s==='string'&&s.trim()&&s.length<=10000&&!/[\r\n\t]/.test(s)))return null;
+      if(tool==='team')return Number.isInteger(teamCount)&&teamCount>=2&&teamCount<=Math.min(12,names.length)?data:null;
+      if(new Set(names).size!==names.length)return null;
+      if(tool==='wheel')return names.length<=60?data:null;
+      return Number.isInteger(winners)&&winners>=1&&winners<=names.length?data:null;
+    }catch{return null}
+  }
+  window.RPickPaste={rows,entries,replace,bind,fromChooser};
 })();

@@ -1,0 +1,133 @@
+'use strict';
+const A=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const P=require('../assets/js/chooser-plan'),partners=require('../assets/js/partner-plan');
+const presentations=require('../assets/js/presentation-engine'),brackets=require('../assets/js/bracket-engine'),leagues=require('../assets/js/league-engine');
+const {asset,prefix,esc}=require('./event-page'),{copy}=require('./chooser-guide');
+const config=(goal,n,params={})=>({...P.defaults,goal,n,...params});
+const range=n=>Array.from({length:n},(_,i)=>i);
+const store=new Map(),storage={getItem:k=>store.get(k)??null,removeItem:k=>store.delete(k)};
+const w={};
+let runs=0;
+const now=12345678;
+vm.runInNewContext(fs.readFileSync('assets/js/pick-paste.js','utf8'),{window:w,document:{documentElement:{lang:'en'}},sessionStorage:storage,Date:{now:()=>now}});
+for(const goal of P.goals){
+  const [lo,hi]=P.limits[goal];
+  for(const n of [lo-1,hi+1,NaN,null,3.1,Infinity,'6']){
+    A.equal(P.inspect(config(goal,n)).error,'n');
+    A.equal(P.prepare(config(goal,n),[],goal,now),null);
+  }
+  for(const n of [lo,hi,32]){
+    let c=config(goal,n,{rounds:1,teams:2,cols:10});
+    A.ok(P.inspect(c).options.includes(goal),goal+' '+n);
+    for(const option of P.inspect(c).options){
+      const hand=P.prepare(c,[],option,now);
+      A.ok(hand);
+      A.equal((hand.data.names||hand.data.roster).at(-1),String(n));
+      A(!hand.path.includes('?'));
+      if(['draw','team','wheel'].includes(option)){
+        const take=()=>w.RPickPaste.fromChooser(option);
+        store.set(hand.key,JSON.stringify(hand.data));
+        A.equal(take().names.length,n);
+        A.equal(take(),null);
+        for(const created of [now-90000,now+1,0,'1']){
+          store.set(hand.key,JSON.stringify({...hand.data,created}));
+          A.equal(take(),null);
+        }
+        store.set(hand.key,JSON.stringify({...hand.data,names:['123','abc\txyz']}));
+        A.equal(take(),null);
+      }
+    }
+  }
+  for(const bad of [['A','B','C'],[' ','B'],['A\nA','B'],['A\tA','B'],['A',null]]){
+    A.equal(P.prepare(config(goal,2,{teams:2,rounds:1}),bad,goal,now),null);
+  }
+  const literal=['01 · 김 민지','02 · 김 민지','工 3','Alex Rivera','007'];
+  const c=config(goal,5);
+  A.deepEqual((({names,roster})=>names||roster)(P.prepare(c,literal,goal,now).data),literal);
+  A.equal(P.prepare(c,literal,'__proto__',now),null);
+}
+A.equal(P.prepare(config('draw',2),['John Smith','John Smith'],'draw',now),null);
+A.equal(P.prepare(config('draw',3,{winners:2}),[],'wheel',now),null);
+A.equal(P.prepare(config('draw',61),[],'wheel',now),null);
+for(let n=1;n<=10000;n++){
+  for(const winners of new Set([1,Math.ceil(n/2),n])){
+    const r=P.inspect(config('draw',n,{winners}));
+    A.equal(r.chance,winners/n);runs++;
+  }
+  if(n===1)continue;
+  for(let teams=2;teams<=Math.min(12,n);teams++){
+    const {sizes}=P.inspect(config('team',n,{teams}));
+    A.equal(sizes.reduce((sum,num)=>sum+num,0),n);
+    A.equal(sizes.length,teams);
+    A.ok(Math.max(...sizes)-Math.min(...sizes)<=1);
+    runs++;
+  }
+}
+for(let n=1;n<=120;n++)for(let cols=1;cols<=10;cols++){
+  const r=P.inspect(config('seat',n,{cols}));
+  if(n>cols*12)A.equal(r.error,'cols');
+  else{
+    A.equal(n+r.empty,r.rows*r.cols);
+    A.ok(r.rows<=12&&r.empty>=0&&r.empty<cols);
+  }
+  runs++;
+}
+for(let n=2;n<=128;n++){
+  const r=P.inspect(config('cup',n)),b=brackets.build(range(n),false,false);
+  A.equal(r.games,b.count);A.equal(r.byes,b.byes);
+  if(n<=leagues.limit)A.equal(r.league,leagues.draw(range(n),1).matches.length);
+  else A.equal(r.league,null);
+  runs++;
+}
+for(let n=1;n<=200;n++){
+  const names=range(n).map(String);
+  for(const budget of [1,8,45,90,720,1440])for(const gap of [0,1,3,30]){
+    const c=config('talk',n,{budget,gap}),r=P.inspect(c);
+    const source=presentations.initial(names),oracle=presentations.plan({...source,budget:budget*60,gap:gap*60});
+    if(oracle.fit>0){
+      const data=P.prepare(c,names,'talk',now).data;
+      A.equal(r.duration,oracle.fit);
+      A.ok(presentations.read({...source,...data}));
+      A.equal(presentations.plan({...source,...data}).balance,r.spare);
+    }else{
+      A.equal(r.error,'time');
+      A.ok(r.min>budget);
+    }
+    runs++;
+  }
+  if(n<2)continue;
+  for(const trio of [false,true]){
+    const max=partners.limit(n,trio),rounds=Math.min(5,max),c=config('pair',n,{rounds,trio});
+    const r=P.inspect(c);
+    A.equal(r.max,max);
+    const imported=P.prepare(c,names,'pair',now).data;
+    A.deepEqual(partners.receive(imported,now),names);
+    const result=partners.build(range(n),rounds,imported.trio);
+    const rows=result.map(row=>Array.isArray(row)?row:row.groups);
+    const total=rows.flat().reduce((v,group)=>v+group.length*(group.length-1)/2,0);
+    A.equal(r.unique,total);
+    A.equal(P.inspect({...c,rounds:max+1}).error,'rounds');
+    runs++;
+  }
+}
+const all=require('./legal-shared').ALL_LOCALES;
+for(const lang of all){
+  const c=copy[lang],dir='.'+prefix(lang)+'guides/',page=fs.readFileSync(dir+'which-random-tool-to-use/index.html','utf8');
+  A.ok(fs.readFileSync(dir+'index.html','utf8').includes(esc(c.title)),lang);
+  A.deepEqual(Object.keys(c),Object.keys(copy.ko));
+  for(const k of Object.keys(c)){
+    A.equal(c[k].trim(),c[k]);
+    A.ok(c[k]&&!/undefined|�/.test(c[k]));
+    A.equal(c[k].includes('{n}'),copy.ko[k].includes('{n}'));
+  }
+  A.equal((page.match(/id="ch-copy"/g)||[]).length,1);
+  A.equal((page.match(/name="ch-goal"/g)||[]).length,6);
+  A.ok(page.includes('id="rp-sheet-dialog"'));
+  const state=JSON.parse(page.match(/id="ch-copy">([^<]*)</)[1]);
+  A.equal(state.base,prefix(lang));
+  for(const k of [...P.goals,'wheel','league'])A.ok(state.destinations[k]);
+  for(const f of ['css/chooser.css','js/pick-chooser.js','js/chooser-plan.js','js/pick-paste.js','js/pick-columns.js','js/partner-plan.js']){
+    A.ok(page.includes(asset('/assets/'+f)),lang+' '+f);
+  }
+}
+console.log('Chooser',runs,'plans in',all.length,'languages');

@@ -60,7 +60,7 @@
        data.value&&typeof data.value==='object'&&!Array.isArray(data.value))return data.value;
     return null;
   }
-  function connect(key,read,readForLocale=read){
+  function connect(key,read,readForLocale=read,temporary=null){
     const byId=id=>document.getElementById('draft-'+id);
     const box=byId('box'),toggle=byId('remember'),open=byId('open'),remove=byId('remove'),err=byId('error');
     if(!box||!toggle)return;
@@ -82,7 +82,10 @@
       const raw=sessionStorage.getItem(temp);
       if(raw){sessionStorage.removeItem(temp);carry=transferred(raw,Date.now())}
     }catch{}
-    const initial=carry||draft.current();
+    // An imported list must never overwrite an opted-in draft on page load.
+    const pause=()=>{draft.sync();update()};
+    if(temporary||carry?._rpTransient)pause();
+    const initial=temporary||carry||draft.current();
     toggle.onchange=()=>{
       if(toggle.checked)draft.start(read());
       else if(window.confirm(box.dataset.confirm))draft.remove();
@@ -110,12 +113,12 @@
       try{
         const value=readForLocale();
         if(!value)return;
-        sessionStorage.setItem(temp,JSON.stringify({time:Date.now(),value}));
+        sessionStorage.setItem(temp,JSON.stringify({time:Date.now(),value:{...value,_rpTransient:!toggle.checked}}));
       }catch{}
     });
     box.hidden=false;update();
     return {
-      initial,
+      initial,pause,
       save:()=>{
         if(!toggle.checked)return;
         if(!draft.save(read()))update();

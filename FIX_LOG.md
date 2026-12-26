@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Choose a tool from real group sizes and start with the same list
+
+- Added a calculator to the existing tool comparison guide in all 18 languages. Six activities show the actual draw chance, group sizes, unique partner meetings, desk layout, speaking time or competition counts. The visitor can take numbers or literal Excel cells to one of eight tools.
+- Accepted single-use inputs in the wheel, number draw, team builder, seating chart, partner schedule and presentation timer. Existing brackets and leagues also accept the list. Protected saved team drafts from incoming lists, kept language transfers in the same tab and flagged identical draw entries before a name can be lost.
+- Checked 146,456 configurations and all localized pages. Tested eight destinations in the browser, 108 mobile combinations at 320 px, Korean and Arabic language changes, spreadsheet IDs, saved-list recovery and the existing SEO and ad-readiness checks.
+
 ### Share only the public link to a tool, game or guide
 
 - Added a small header control to copy the current language's canonical address, show a scannable QR code, save a PNG and open native sharing where supported. The four informational pages in each language have no control. No names, scores, query values or URL fragments enter the shared address.

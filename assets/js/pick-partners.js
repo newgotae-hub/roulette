@@ -226,11 +226,16 @@
   try{
     const raw=sessionStorage.getItem(key);sessionStorage.removeItem(key);
     if(raw&&location.hash==='#pairs'){
-      const list=P.receive(JSON.parse(raw),Date.now());
-      if(list)clip.replace(input,list);
+      const entry=JSON.parse(raw),list=P.receive(entry,Date.now());
+      if(list){
+        clip.replace(input,list);
+        if(Number.isInteger(entry.rounds)&&entry.rounds>=1&&entry.rounds<=P.limit(list.length,entry.trio===true)){
+          preferred=entry.rounds;odd.value=entry.trio===true?'trio':'observer';
+        }
+      }
     }
   }catch{}
-  inspect(true);reset();
+  inspect();reset();
 
   const localeKey='rp:classroom-random-picker:language';
   document.addEventListener('click',e=>{

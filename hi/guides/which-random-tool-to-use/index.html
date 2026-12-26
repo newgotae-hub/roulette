@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=831ce52832"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>कौन सा रैंडम टूल चुनना चाहिए | Randomly Pick</title>
-  <meta name="description" content="व्हील, नंबर पिकर, लैडर ड्रॉ, टीम जनरेटर, कॉइन फ्लिप और डाइस को सिर्फ फीचर सूची से नहीं, बल्कि इस आधार पर चुनना बेहतर है कि बाद में परिणाम कैसे समझाना होगा।" />
+  <title>अपने समूह के लिए कौन सा ड्रॉ चुनें? | Randomly Pick</title>
+  <meta name="description" content="लोगों की संख्या भरें या Excel की सूची पेस्ट करें। हर टीम का आकार, खाली सीटें, बोलने का समय या मैचों की संख्या पहले से जानें।" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/hi/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
@@ -43,18 +43,94 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="कौन सा रैंडम टूल चुनना चाहिए | Randomly Pick">
-<meta property="og:description" content="व्हील, नंबर पिकर, लैडर ड्रॉ, टीम जनरेटर, कॉइन फ्लिप और डाइस को सिर्फ फीचर सूची से नहीं, बल्कि इस आधार पर चुनना बेहतर है कि बाद में परिणाम कैसे समझाना होगा।">
+<meta property="og:title" content="अपने समूह के लिए कौन सा ड्रॉ चुनें? | Randomly Pick">
+<meta property="og:description" content="लोगों की संख्या भरें या Excel की सूची पेस्ट करें। हर टीम का आकार, खाली सीटें, बोलने का समय या मैचों की संख्या पहले से जानें।">
 <meta property="og:url" content="https://randomly-pick.com/hi/guides/which-random-tool-to-use/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">गाइड 1</p>
-      <h1>कौन सा रैंडम टूल चुनना चाहिए</h1>
+      <h1>अपने समूह के लिए कौन सा ड्रॉ चुनें?</h1><!--practice-panel--><p class="gp-lead">लोगों की संख्या भरें या Excel की सूची पेस्ट करें। हर टीम का आकार, खाली सीटें, बोलने का समय या मैचों की संख्या पहले से जानें।</p>
+<noscript><style>#choose{display:none}</style></noscript>
+<section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
+<fieldset><legend id="ch-legend">आप क्या करना चाहते हैं?</legend><div class="ch-goals"><label class="ch-choice">
+<input type="radio" name="ch-goal" value="draw" checked>
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
+<span>इनाम का ड्रॉ</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="team">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 20v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm8 1a3.5 3.5 0 0 1 0 7m1 3c2 0 4 2 4 4v2"/></svg>
+<span>टीमें बनाएँ</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="pair">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7h4c5 0 7 10 12 10h4m-3-3 3 3-3 3M2 17h4c1.5 0 2.6-1.2 3.6-2.4M14.4 9.4C16 7.8 16.5 7 18 7h4m-3-3 3 3-3 3"/></svg>
+<span>साथी बदलें</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="seat">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 4h7v6H3zM14 4h7v6h-7zM3 14h7v6H3zM14 14h7v6h-7z"/></svg>
+<span>बैठक क्रम</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="talk">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2"/></svg>
+<span>प्रस्तुति क्रम</span></label>
+<label class="ch-choice">
+<input type="radio" name="ch-goal" value="cup">
+<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6"/></svg>
+<span>टूर्नामेंट</span></label></div></fieldset>
+<div class="ch-split">
+<div class="ch-form">
+<div class="ch-fields">
+<label class="ch-field" for="ch-n">
+<span id="ch-n-label">प्रतिभागियों की संख्या</span>
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
+<span id="ch-winners-label">विजेता</span>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<label class="ch-field" for="ch-teams" data-mode="team" hidden>
+<span id="ch-teams-label">टीमें</span>
+<input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
+<small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
+<span id="ch-rounds-label">दौर की संख्या</span>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<label class="ch-field" for="ch-cols" data-mode="seat" hidden>
+<span id="ch-cols-label">कॉलम</span>
+<input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
+<small id="ch-cols-limits" dir="ltr">1 – 10</small></label><label class="ch-field" for="ch-budget" data-mode="talk" hidden>
+<span id="ch-budget-label">कुल समय (मिनट)</span>
+<input type="number" inputmode="numeric" id="ch-budget" min="1" max="1440" step="1" value="45" required aria-labelledby="ch-budget-label" aria-describedby="ch-budget-limits">
+<small id="ch-budget-limits" dir="ltr">1 – 1440</small></label><label class="ch-field" for="ch-gap" data-mode="talk" hidden>
+<span id="ch-gap-label">बदलाव (मिनट)</span>
+<input type="number" inputmode="numeric" id="ch-gap" min="0" max="30" step="1" value="0" required aria-labelledby="ch-gap-label" aria-describedby="ch-gap-limits">
+<small id="ch-gap-limits" dir="ltr">0 – 30</small></label>
+</div>
+<label id="ch-odd-label" for="ch-odd" hidden>विषम संख्या पर
+<select id="ch-odd"><option value="observer">एक पर्यवेक्षक</option><option value="trio">तीन लोगों का एक समूह</option></select></label>
+<details id="ch-edit"><summary>Excel से पेस्ट करें <b id="ch-total" dir="ltr"></b></summary>
+<textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="नामों की सूची" placeholder="01&#10;02&#10;03"></textarea>
+<div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">साफ़ करें</button></div>
+<p>नाम सिर्फ़ इसी ब्राउज़र में संसाधित होते हैं।</p></details>
+</div>
+<div class="ch-output">
+<div id="ch-results" role="status" aria-atomic="true">
+<dl><div class="ch-major"><dt>हर व्यक्ति की जीत की संभावना</dt><dd dir="ltr">4.167%</dd></div>
+<div><dt>विजेता</dt><dd dir="ltr">1 / 24</dd></div></dl>
+<p>हर व्यक्ति की एक एंट्री है। जीतने के बाद उसका नाम ड्रॉ से हट जाता है। एक विजेता चुनना हो तो आप पहिया घुमाकर भी ड्रॉ दिखा सकते हैं।</p><p class="ch-summary">1 से 24 तक के नंबर इस्तेमाल करें</p></div>
+<div id="ch-buttons" role="group" aria-label="इन सेटिंग के साथ शुरू करें"><button type="button" class="gp-primary" disabled><span>रैंडम नंबर जनरेटर</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>नाम चुनने का पहिया</span><span aria-hidden="true">→</span></button></div>
+<p id="ch-warning" role="alert" hidden></p>
+</div>
+</div>
+</section>
+<script type="application/json" id="ch-copy">{"goal":"आप क्या करना चाहते हैं?","people":"प्रतिभागियों की संख्या","draw":"इनाम का ड्रॉ","cup":"टूर्नामेंट","num":"1 से {n} तक के नंबर इस्तेमाल करें","roster":"भरी हुई सूची इस्तेमाल करें","sizes":"हर टीम में सदस्य","chance":"हर व्यक्ति की जीत की संभावना","pairCap":"जोड़ी दोहराए बिना अधिकतम राउंड","talkTime":"प्रति वक्ता समय","clock":"कम से कम {n} मिनट चाहिए। कुल समय बढ़ाएँ या वक्ता बदलने का समय घटाएँ।","bad":"कृपया दी गई सीमा जाँचें।","dup":"ड्रॉ में एक जैसे नाम एक ही बार गिने जाते हैं। Excel से पेस्ट करते समय नामों से पहले पहचान नंबर वाला कॉलम जोड़ें।","launch":"इन सेटिंग के साथ शुरू करें","trouble":"इस टैब से सूची आगे नहीं भेजी जा सकी। ब्राउज़र में साइट डेटा की सेटिंग जाँचें।","single":"एक विजेता चुनना हो तो आप पहिया घुमाकर भी ड्रॉ दिखा सकते हैं।","noRepeat":"हर व्यक्ति की एक एंट्री है। जीतने के बाद उसका नाम ड्रॉ से हट जाता है।","group":"टीमों की सदस्य संख्या में ज़्यादा से ज़्यादा एक का अंतर रहेगा। बाद में दो सदस्यों की अदला-बदली कर सकते हैं।","pairTip":"संख्या विषम हो तो बारी-बारी से एक व्यक्ति पर्यवेक्षक बन सकता है या तीन लोगों का एक समूह बना सकते हैं।","chairs":"एक पंक्ति में कितने लोग बैठेंगे, यह चुनें। अगली स्क्रीन पर रास्ते के लिए सीटें खाली छोड़ सकते हैं और सीटें तय कर सकते हैं।","talkTip":"अंतिम वक्ता के बाद बदलाव का समय नहीं जुड़ता। हर वक्ता को अधिकतम 90 मिनट मिल सकते हैं।","cupTip":"नॉकआउट में तीसरे स्थान का मैच शामिल नहीं है। लीग में 32 तक टीमें एक-दूसरे से एक-एक बार खेल सकती हैं।","labels":{"n":"प्रतिभागियों की संख्या","winners":"विजेता","teams":"टीमें","rounds":"दौर की संख्या","cols":"कॉलम","budget":"कुल समय (मिनट)","gap":"बदलाव (मिनट)"},"destinations":{"draw":"रैंडम नंबर जनरेटर","wheel":"नाम चुनने का पहिया","team":"टीम बनाएँ","seat":"कक्षा में बैठने की व्यवस्था","talk":"प्रस्तुति का क्रम चुनें और टाइमर चलाएँ","cup":"चार्ट बनाएँ","league":"लीग बनाएँ","pair":"जोड़ियों की सूची बनाएँ"},"base":"/hi/","rows":"पंक्तियाँ","empty":"खाली","unique":"अलग-अलग जोड़ियाँ","bye":"बाई","bracket":"नॉकआउट","league":"राउंड रॉबिन","matches":"मैच","left":"{n} शेष"}</script>
+<script defer src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/chooser-plan.js?v=c9944a7934"></script>
+<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
       <p>व्हील, नंबर पिकर, लैडर ड्रॉ, टीम जनरेटर, कॉइन फ्लिप और डाइस को सिर्फ फीचर सूची से नहीं, बल्कि इस आधार पर चुनना बेहतर है कि बाद में परिणाम कैसे समझाना होगा।</p>
 
       <h2>मुख्य बिंदु</h2>
@@ -86,5 +162,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excel से पेस्ट करें</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">कॉलम चुनें</label><select id="rp-sheet-primary" data-all="सभी सेल"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">हर नाम के पहले एक कॉलम जोड़ें</label><select id="rp-sheet-prefix" data-none="कोई नहीं"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">पहली पंक्ति में शीर्षक हैं</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">मौजूदा सूची बदलें</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>झलक</span><span id="rp-sheet-duplicates" role="status" data-label="दोहराई गई प्रविष्टियाँ {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>नाम सिर्फ़ इसी ब्राउज़र में संसाधित होते हैं।</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">रद्द करें</button>
+<button type="button" id="rp-sheet-apply" data-label="लागू करें">लागू करें</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>
