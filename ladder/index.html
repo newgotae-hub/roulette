@@ -277,7 +277,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
 <body data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -378,7 +378,13 @@
                 </div>
               </div>
               <p id="participants-limit-hint" class="hidden"></p>
-              <textarea id="input-participants" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="이름을 입력하세요"></textarea>
+              <textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="이름을 입력하세요"></textarea><!--draft-ui--><div id="draft-box" data-confirm="이 도구가 기기에 저장한 명단과 설정을 지울까요? 화면에 보이는 내용은 유지됩니다." data-restore="저장본을 열면 현재 입력을 바꾸고 이 기기에 자동 저장합니다. 계속할까요?" hidden>
+<label id="draft-label"><input type="checkbox" autocomplete="off" id="draft-remember" aria-describedby="draft-help">이 기기에 자동 저장</label>
+<button type="button" id="draft-open" hidden>저장본 열기</button>
+<button type="button" id="draft-remove" hidden>저장본 삭제</button>
+<a id="draft-help" href="/privacy/#storage">공용 기기에서는 꺼두세요.</a>
+<span id="draft-error" hidden role="alert">기기 저장소를 확인하세요. 현재 입력은 화면에 남아 있습니다.</span>
+</div><!--/draft-ui-->
             </div>
 
             <div class="px-4 pt-0 pb-1 flex flex-col min-h-0">
@@ -392,7 +398,7 @@
                   <span id="count-results" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">총 0개</span>
                 </div>
               </div>
-              <textarea id="input-results" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="결과를 입력하세요 (예: A팀(3), B팀(4))"></textarea>
+              <textarea id="input-results" autocomplete="off" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="결과를 입력하세요 (예: A팀(3), B팀(4))"></textarea>
             </div>
 
             <div id="mismatch-alert" class="hidden px-4 pb-3">
@@ -615,7 +621,7 @@
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
-  <script src="/assets/js/ladder.js?v=draw1"></script>
+  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><script src="/assets/js/ladder.js?v=ef4c3420ec"></script>
   <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">엑셀 붙여넣기</h2>

@@ -256,7 +256,7 @@
 
   function syncLangLinks() {
     const toolPathRegex = /^\/(?:(ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)\/)?(roulette|luckydraw|ladder|coinflip|dice)\/?$/i;
-    document.querySelectorAll("a[href]").forEach((a) => {
+    document.querySelectorAll("a[href]:not([hreflang])").forEach((a) => {
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
       const url = new URL(href, window.location.origin);
@@ -1356,9 +1356,11 @@
     return out;
   }
 
-  function saveState() {
-    const payload = {
+  function ladderSnapshot() {
+    return {
       locale: state.locale,
+      exampleParticipants: ui.inputParticipants.dataset.example === "1",
+      exampleResults: ui.inputResults.dataset.example === "1",
       participantCells: ui.inputParticipants.dataset.sheet === "1",
       resultCells: ui.inputResults.dataset.sheet === "1",
       participantsText: ui.inputParticipants.value,
@@ -1368,22 +1370,26 @@
       completedRoutes: Array.from(state.completedRoutes),
       ladderData: state.ladderData
     };
-    try {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(payload));
-    } catch (e) {}
+  }
+
+  const draft = window.RosterDraft?.connect(STORAGE_KEY, ladderSnapshot);
+
+  function saveState() {
+    draft?.save();
   }
 
   function restoreState() {
     ui.sliderComplexity.value = COMPLEXITY_DEFAULT;
     ui.sliderSpeed.value = SPEED_DEFAULT;
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) {
+      const saved = draft?.initial;
+      if (!saved) {
         showExample();
         return;
       }
-      const saved = JSON.parse(raw);
 
+      if (saved.exampleParticipants) ui.inputParticipants.dataset.example = "1";
+      if (saved.exampleResults) ui.inputResults.dataset.example = "1";
       if (saved.participantCells) ui.inputParticipants.dataset.sheet = "1";
       if (saved.resultCells) ui.inputResults.dataset.sheet = "1";
       ui.inputParticipants.value = saved.participantsText || "";

@@ -221,7 +221,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
 <body data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -322,7 +322,13 @@
                 </div>
               </div>
               <p id="participants-limit-hint" class="hidden">Можно ввести до 15 участников.</p>
-              <textarea id="input-participants" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Введите имена (перенос, пробел, запятая, tab, точка с запятой, слэш, пайп)"></textarea>
+              <textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Введите имена (перенос, пробел, запятая, tab, точка с запятой, слэш, пайп)"></textarea><!--draft-ui--><div id="draft-box" data-confirm="Удалить сохранённый список и настройки этого инструмента? Данные на экране останутся." data-restore="Текущие данные будут заменены списком, а автосохранение включится на этом устройстве. Продолжить?" hidden>
+<label id="draft-label"><input type="checkbox" autocomplete="off" id="draft-remember" aria-describedby="draft-help">Автосохранение на устройстве</label>
+<button type="button" id="draft-open" hidden>Открыть список</button>
+<button type="button" id="draft-remove" hidden>Удалить копию</button>
+<a id="draft-help" href="/ru/privacy/#storage">Отключите на общем устройстве.</a>
+<span id="draft-error" hidden role="alert">Проверьте хранилище браузера. Введённые данные остались на экране.</span>
+</div><!--/draft-ui-->
             </div>
 
             <div class="px-4 pt-0 pb-1 flex flex-col min-h-0">
@@ -336,7 +342,7 @@
                   <span id="count-results" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Всего 0</span>
                 </div>
               </div>
-              <textarea id="input-results" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Введите результаты (например: Команда Красные(3), Команда Синие(4) или Команда Красные, Команда Синие)"></textarea>
+              <textarea id="input-results" autocomplete="off" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Введите результаты (например: Команда Красные(3), Команда Синие(4) или Команда Красные, Команда Синие)"></textarea>
             </div>
 
             <div id="mismatch-alert" class="hidden px-4 pb-3">
@@ -548,7 +554,7 @@
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
-  <script src="/assets/js/ladder.js?v=draw1"></script>
+  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><script src="/assets/js/ladder.js?v=ef4c3420ec"></script>
   <nav aria-label="Похожие инструменты" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Похожие инструменты</strong>
     <a href="/ru/" style="margin-right:12px">Колесо</a>

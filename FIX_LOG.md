@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Preserve language destinations and make local rosters opt-in
+
+- Stop legacy tool link rewriting from changing language links. Reproduced all team-generator language choices pointing to the current language on the live site. Tested 1,944 rendered destinations across six localized tools after the fix.
+- Team and ladder drafts stay off by default. Keep prior saves behind explicit open or delete actions. One-time language transfers expire after 90 seconds. Avoid overwrites across tabs and keep unrelated browser data. Updated the about and privacy text in all 18 locales.
+- Tested dismissal, restoration, deletion, unavailable storage and stale tabs, roster handoffs, and 36 narrow layouts.
+
 ### Review existing teams one exchange at a time
 
 - Import teams from the generator or Excel, compare means or totals, lock players and preview the best single exchange before applying it. Missing ratings are not silently filled in. Keep duplicate identities on handoff and preserve original row numbers in an XLSX export.

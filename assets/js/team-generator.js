@@ -1002,25 +1002,34 @@
     saveState();
   }
 
+  function rosterSnapshot() {
+    return {
+      roster: ui.rosterInput.value,
+      fromWheel: ui.rosterInput.dataset.fromWheel === "1",
+      useSuffix: !!ui.useSuffix?.checked,
+      teamCount: ui.teamCount.value,
+      mode: getSelectedMode()
+    };
+  }
+
+  const draft = isLocalQaMode ? null : window.RosterDraft?.connect(STORAGE_KEY, rosterSnapshot);
+
   function saveState() {
-    if (isLocalQaMode) return;
-    try {
-      window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
-        roster: ui.rosterInput.value,
-        useSuffix: !!ui.useSuffix?.checked,
-        teamCount: ui.teamCount.value,
-        mode: getSelectedMode()
-      }));
-    } catch (error) {}
+    draft?.save();
   }
 
   function loadState() {
     if (isLocalQaMode) return;
     try {
-      const raw = window.localStorage.getItem(STORAGE_KEY);
-      if (!raw) return;
-      const saved = JSON.parse(raw);
+      const saved = draft?.initial;
+      if (!saved) return;
       if (saved && typeof saved.roster === "string") ui.rosterInput.value = saved.roster;
+      if (saved.fromWheel) {
+        ui.rosterInput.dataset.fromWheel = "1";
+        ui.rosterInput.addEventListener("input", (event) => {
+          if (event.isTrusted || event.inputType) delete ui.rosterInput.dataset.fromWheel;
+        }, { capture: true, once: true });
+      }
       if (ui.useSuffix && saved) ui.useSuffix.checked = saved.useSuffix === true;
       if (saved && saved.teamCount) ui.teamCount.value = String(saved.teamCount);
       if (saved && saved.mode) setSelectedMode(saved.mode);

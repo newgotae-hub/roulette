@@ -221,7 +221,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
 <body data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -322,7 +322,13 @@
                 </div>
               </div>
               <p id="participants-limit-hint" class="hidden">अधिकतम 15 प्रतिभागी दर्ज कर सकते हैं।</p>
-              <textarea id="input-participants" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="नाम लिखें (नई लाइन, स्पेस, कॉमा, टैब, सेमीकोलन, स्लैश, पाइप समर्थित)"></textarea>
+              <textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="नाम लिखें (नई लाइन, स्पेस, कॉमा, टैब, सेमीकोलन, स्लैश, पाइप समर्थित)"></textarea><!--draft-ui--><div id="draft-box" data-confirm="इस टूल की सहेजी सूची और सेटिंग हटाएँ? अभी स्क्रीन पर दिख रहा डेटा बना रहेगा।" data-restore="सहेजी सूची खोलने से मौजूदा जानकारी बदल जाएगी और इस डिवाइस पर अपने आप सहेजना चालू होगा। आगे बढ़ें?" hidden>
+<label id="draft-label"><input type="checkbox" autocomplete="off" id="draft-remember" aria-describedby="draft-help">इस डिवाइस पर अपने आप सहेजें</label>
+<button type="button" id="draft-open" hidden>सहेजी सूची खोलें</button>
+<button type="button" id="draft-remove" hidden>सहेजी सूची हटाएँ</button>
+<a id="draft-help" href="/hi/privacy/#storage">साझा डिवाइस पर बंद रखें।</a>
+<span id="draft-error" hidden role="alert">ब्राउज़र का स्टोरेज जाँचें। मौजूदा जानकारी स्क्रीन पर है।</span>
+</div><!--/draft-ui-->
             </div>
 
             <div class="px-4 pt-0 pb-1 flex flex-col min-h-0">
@@ -336,7 +342,7 @@
                   <span id="count-results" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">कुल 0</span>
                 </div>
               </div>
-              <textarea id="input-results" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="परिणाम लिखें (जैसे: लाल टीम(3), नीली टीम(4) या लाल टीम, नीली टीम)"></textarea>
+              <textarea id="input-results" autocomplete="off" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="परिणाम लिखें (जैसे: लाल टीम(3), नीली टीम(4) या लाल टीम, नीली टीम)"></textarea>
             </div>
 
             <div id="mismatch-alert" class="hidden px-4 pb-3">
@@ -548,7 +554,7 @@
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
-  <script src="/assets/js/ladder.js?v=draw1"></script>
+  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><script src="/assets/js/ladder.js?v=ef4c3420ec"></script>
   <nav aria-label="संबंधित टूल" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">संबंधित टूल</strong>
     <a href="/hi/" style="margin-right:12px">रूलेट</a>

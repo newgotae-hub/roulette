@@ -1337,7 +1337,7 @@
 
   function syncLangLinks() {
     const toolPathRegex = /^\/(?:(ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)\/)?(roulette|luckydraw|ladder|coinflip|dice)\/?$/i;
-    document.querySelectorAll("a[href]").forEach((a) => {
+    document.querySelectorAll("a[href]:not([hreflang])").forEach((a) => {
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
       const url = new URL(href, window.location.origin);
