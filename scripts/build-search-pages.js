@@ -119,7 +119,8 @@ function build(lang,{titles,copy}) {
     if(i===2||i===3)page=require('./draft-panel').add(page,lang,i===3);
     if(i<=2)page=require('./column-dialog').columnPrompt(page,lang);
     if(i===1)page=version(require('./ticket-dialog').ticketDialog(page,lang));
-    if(i<2)page=require('./record-transfer').transfer(page,lang);
+    if(i===2)page=require('./ladder-panel').add(page,lang);
+    if(i<=2)page=require('./record-transfer').transfer(page,lang);
     if(i===0)page=require('./wheel-file-panel').add(page,lang);
     if(i===4||i===5)page=page.replaceAll('querySelectorAll("a[href]")','querySelectorAll("a[href]:not([hreflang])")');
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');

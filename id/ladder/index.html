@@ -208,7 +208,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=1b341bbf17"><!--/ladplan-style--></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -305,8 +305,8 @@
                   <span id="count-participants" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Total 0</span>
                 </div>
               </div>
-              <p id="participants-limit-hint" class="hidden">Anda dapat memasukkan hingga 15 peserta.</p>
-              <textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Masukkan nama (baris baru, spasi, koma, tab, titik koma, slash, pipe)"></textarea><!--draft-ui--><div id="draft-box" data-confirm="Hapus daftar dan pengaturan yang disimpan alat ini? Isi layar saat ini tetap ada." data-restore="Membuka daftar akan mengganti isian dan mengaktifkan penyimpanan otomatis di perangkat ini. Lanjutkan?" hidden>
+              <p id="participants-limit-hint" class="hidden">Anda dapat memasukkan hingga 40 peserta.</p>
+              <!--ladplan-dup--><p id="lp-dup" role="status" hidden></p><!--/ladplan-dup--><textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Masukkan nama (baris baru, spasi, koma, tab, titik koma, slash, pipe)"></textarea><!--draft-ui--><div id="draft-box" data-confirm="Hapus daftar dan pengaturan yang disimpan alat ini? Isi layar saat ini tetap ada." data-restore="Membuka daftar akan mengganti isian dan mengaktifkan penyimpanan otomatis di perangkat ini. Lanjutkan?" hidden>
 <label id="draft-label"><input type="checkbox" autocomplete="off" id="draft-remember" aria-describedby="draft-help">Simpan otomatis di perangkat ini</label>
 <button type="button" id="draft-open" hidden>Buka daftar tersimpan</button>
 <button type="button" id="draft-remove" hidden>Hapus salinan</button>
@@ -329,7 +329,7 @@
               <textarea id="input-results" autocomplete="off" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Masukkan hasil (contoh: Tim Merah(3), Tim Biru(4) atau Tim Merah, Tim Biru)"></textarea>
             </div>
 
-            <div id="mismatch-alert" class="hidden px-4 pb-3">
+            <!--ladplan-open--><div class="lp-entry"><button type="button" id="lp-open" aria-haspopup="dialog" aria-controls="lp-plan"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg><span>Jumlah per hasil</span><span aria-hidden="true">›</span></button></div><!--/ladplan-open--><div id="mismatch-alert" class="hidden px-4 pb-3">
               <div class="bg-slate-100 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
                 <p id="mismatch-text" class="mb-2">Jumlah peserta dan hasil tidak sama. Perbaiki dengan sekali klik.</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -384,13 +384,13 @@
           <div id="results-panel" class="-mt-px">
             <div id="results-card" class="bg-white rounded-b-2xl rounded-t-none border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-3 border-b border-slate-100 bg-slate-50/60">
-              <h2 id="label-result-title" class="text-xs font-semibold tracking-tight text-slate-700">Hasil Pemetaan</h2>
+              <h2 id="label-result-title" class="text-xs font-semibold tracking-tight text-slate-700">Hasil Pemetaan</h2><!--ladplan-reveal--><button type="button" id="lp-reveal" disabled>Buka semua hasil</button><!--/ladplan-reveal-->
             </div>
             <div id="results-list" class="max-h-52 overflow-y-auto hide-scrollbar p-2 grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div class="col-span-full h-20 flex items-center justify-center text-slate-400">
                 <p id="label-no-results" class="text-xs">Jalankan ladder untuk melihat hasil.</p>
               </div>
-            </div>
+            </div><!--ladplan-export--><div id="lp-actions" hidden><button type="button" id="lp-excel"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button><button type="button" id="lp-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>Cetak</button><button type="button" aria-haspopup="dialog" aria-controls="lp-choose" id="lp-send">Kelola pemenang <svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button></div><!--/ladplan-export-->
           </div>
         </div>
         </div>
@@ -399,7 +399,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Panduan Undian Tangga</h2>
+        <!--ladplan-how--><article class="lp-guide"><h2>Empat hadiah untuk delapan orang</h2><p>Tempel delapan nama dari Excel dan buka “Jumlah per hasil”. Tetapkan satu orang untuk hadiah pertama dan tiga orang untuk hadiah kedua. Empat lainnya tidak mendapatkan hadiah. Buat tangga dan ketuk nama satu per satu atau buka semua jalur yang tersisa sekaligus. Jalurnya tetap sama. Kirim kedua jenis hadiah saja untuk mencatat empat penyerahan. Tambahkan nomor untuk membedakan nama yang sama.</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Panduan Undian Tangga</h2>
         <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Dirancang untuk input cepat dan pelacakan hasil yang jelas.</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
@@ -538,7 +538,26 @@
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
-  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><script src="/assets/js/ladder.js?v=ef4c3420ec"></script>
+  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><!--ladplan-ui--><dialog class="lp-dialog" id="lp-plan" dir="ltr" aria-labelledby="lp-title" data-clarity-mask="true">
+<div class="lp-head"><h2 id="lp-title">Jumlah per hasil</h2><b id="lp-total"></b></div>
+<div class="lp-templates"><button type="button" id="lp-prizes">Contoh hadiah</button><button type="button" id="lp-list">Daftar saat ini</button></div>
+<div class="lp-row lp-heading" aria-hidden="true"><span>Nama hasil</span><span>Jumlah</span></div>
+<div id="lp-rows"></div>
+<button type="button" id="lp-add"><span aria-hidden="true">＋</span> Tambah hasil</button>
+<div class="lp-rest"><label for="lp-rest">Peserta lainnya</label><div class="lp-row"><input type="text" autocomplete="off" dir="auto" id="lp-rest" value="Tanpa hadiah"><output id="lp-left" aria-live="polite"></output></div></div>
+<p id="lp-note" role="status" hidden></p>
+<div class="lp-foot"><button type="button" id="lp-cancel">Batal</button><button type="button" class="lp-main" id="lp-apply">Terapkan</button></div>
+</dialog>
+<dialog class="lp-dialog" id="lp-choose" dir="ltr" aria-labelledby="lp-send-title" data-clarity-mask="true">
+<h2 id="lp-send-title">Kelola pemenang</h2><p>Pilih hadiah yang akan dikirim ke catatan penyerahan. Hanya hasil yang sudah dibuka yang tampil di sini.</p>
+<div id="lp-targets"></div>
+<div class="lp-foot"><button type="button" id="lp-back">Batal</button><button type="button" class="lp-main" id="lp-go">Terapkan <span></span> <svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button></div>
+</dialog>
+<section id="lp-paper" dir="ltr" hidden data-clarity-mask="true"></section>
+<script type="application/json" id="lp-strings">{"open":"Jumlah per hasil","label":"Nama hasil","count":"Jumlah","add":"Tambah hasil","rest":"Peserta lainnya","first":"Hadiah pertama","second":"Hadiah kedua","again":"Tanpa hadiah","prize":"Contoh hadiah","current":"Daftar saat ini","check":"Isi setiap baris dengan nama dan bilangan bulat minimal 1.","same":"Gabungkan hasil yang namanya sama dalam satu baris.","over":"Ada {n} tempat berlebih. Kurangi jumlahnya.","bound":"Masukkan 2 hingga 40 peserta terlebih dahulu.","reveal":"Buka semua hasil","restart":"Hapus hasil yang sudah dibuka dan buat tangga baru?","select":"Pilih hadiah yang akan dikirim ke catatan penyerahan. Hanya hasil yang sudah dibuka yang tampil di sini.","a":"Tim A","b":"Tim B","live":"Lolos","out":"Gugur","del":"Hapus","dups":"Duplikat dihapus · {n}","exportError":"Periksa kolom dan kode. Batas 20.000 catatan."}</script>
+<script src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Kelola pemenang" data-href="/id/guides/winner-records/#records" data-blocked="Izinkan penyimpanan situs untuk memindahkan hasil." data-limit="Periksa kolom dan kode. Batas 20.000 catatan."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=656d73fd89"></script>
   <nav aria-label="Alat terkait" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Alat terkait</strong>
     <a href="/id/" style="margin-right:12px">Roda</a>

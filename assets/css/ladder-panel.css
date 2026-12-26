@@ -1,0 +1,93 @@
+/* The editor and the printed list are separate from the animated ladder. */
+#controls-panel .lp-entry{flex:0 0 auto;min-width:0}
+#ladder-section #lp-open{display:flex;align-items:center;gap:7px;width:100%;font-size:14px;font-weight:650;background:#f3f5f8;border-radius:10px;min-height:38px;padding:8px 11px;color:#26354a;line-height:1.35;text-align:start;overflow-wrap:anywhere}
+#lp-open span:last-child{margin-inline-start:auto;font-size:20px;line-height:1;font-weight:500}
+#lp-open svg,#lp-actions svg,.lp-dialog svg{flex:none}
+html[lang=ar] #lp-open span:last-child,html[lang=ar] :is(#lp-send,#lp-go) svg{transform:scaleX(-1)}
+#lp-dup{margin:0 0 6px;font-size:13px;font-weight:580;color:#964411}
+#ladder-section #lp-reveal,#ladder-section #lp-actions button{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:36px;line-height:1.3;padding:7px 11px;border-radius:9px;font-size:13px;font-weight:635;color:#334159;background:#f1f4f8;overflow-wrap:anywhere}
+#ladder-section #lp-reveal{background:#23334a;color:white}
+#ladder-section #lp-reveal:hover:not(:disabled){background:#384860}
+#ladder-section #lp-actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px;align-items:center}
+#ladder-section #lp-actions[hidden],#lp-dup[hidden],.lp-dialog [hidden],#lp-paper{display:none!important}
+#lp-actions #lp-send{margin-inline-start:auto}
+#ladder-section #lp-open:hover:not(:disabled),#ladder-section #lp-actions button:hover:not(:disabled){background:#e6ebf2}
+#ladder-section #results-list p{overflow-wrap:anywhere}
+#ladder-section #results-card>div:first-child{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#ladder-section #results-card h2{min-width:0;overflow-wrap:anywhere}
+.lp-dialog{position:fixed;inset:0;width:min(464px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 36px);margin:auto;padding:24px 24px 0;border:1px solid #d8dee8;border-radius:22px;background:#fff;color:#192639;box-shadow:0 20px 70px #16203533;overflow:auto;overscroll-behavior:contain;font-size:15px;line-height:1.45;overflow-wrap:anywhere}
+.lp-dialog::backdrop{background:#17213567;backdrop-filter:blur(3px)}
+body:has(.lp-dialog[open]){overflow:hidden}
+.lp-dialog h2,.lp-guide h2{margin:0;font-weight:720;font-size:20px;letter-spacing:-.03em;line-height:1.35}
+.lp-dialog p{margin:12px 0;color:#536276;font-size:14px;line-height:1.55}
+.lp-dialog :is(button,input){min-width:0;max-width:100%;font:inherit}
+.lp-dialog :is(input[type=text],input[type=number]){height:44px;border-radius:10px;border:1px solid #ccd5e1;font-size:16px;line-height:1.25;color:#172235;background:white;padding-inline:11px}
+.lp-dialog :is(button,input):focus-visible{outline:2px solid #6081ab;outline-offset:2px}
+.lp-dialog button{font-size:14px;font-weight:650;line-height:1.35;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:8px 13px;border-radius:10px;border:1px solid #dae1ea;color:#35455e;background:#fff;cursor:pointer;overflow-wrap:anywhere}
+.lp-dialog button:hover:enabled{background:#eff2f7}
+.lp-dialog button:disabled{opacity:.45;cursor:default}
+.lp-dialog .lp-main{background:#18253a;border-color:transparent;color:white}
+.lp-dialog .lp-main:hover:enabled{background:#374861}
+.lp-head,.lp-foot,.lp-templates{display:flex;align-items:center;gap:8px}
+.lp-head{justify-content:space-between}
+.lp-head b{flex:none;font-variant-numeric:tabular-nums;font-size:14px;padding:5px 10px;background:#f2f5f9;border-radius:10px}
+.lp-templates{margin:19px 0 15px;flex-wrap:wrap}
+.lp-templates button{min-height:36px;color:#384964;font-size:13px}
+.lp-row{display:grid;grid-template-columns:minmax(0,1fr) 80px 40px;gap:9px;align-items:center}
+.lp-row button{padding:0;font-size:20px;border:0;font-weight:450;color:#63738a}
+.lp-row input[type=number],.lp-heading span+span,#lp-left{text-align:center;font-variant-numeric:tabular-nums}
+.lp-row button:enabled:hover{color:#9a321a;background:#fff4ef}
+.lp-heading,.lp-rest label{font-size:13px;line-height:1.4;font-weight:670;color:#4b5a70}
+.lp-rest label{display:block}
+#lp-rows{display:grid;gap:8px;margin:7px 0 8px}
+#lp-add{border-color:transparent;text-align:start;padding-inline:4px}
+.lp-rest{border-top:1px solid #e2e8f0;margin-top:12px;padding-top:15px}
+.lp-rest .lp-row{margin-top:7px}
+#lp-left{font-weight:700}
+#lp-rest:disabled{color:#6b7687;background:#f7f9fb}
+#lp-note{color:#9a391b;font-weight:620;margin-bottom:0}
+.lp-foot{position:sticky;bottom:0;justify-content:flex-end;padding:19px 0 20px;margin-top:5px;background:white;z-index:1}
+.lp-foot button{padding-inline:18px;min-height:44px}
+#lp-targets{display:grid;gap:8px}
+#lp-targets label{display:grid;grid-template-columns:20px minmax(0,1fr) auto;gap:3px 10px;border:1px solid #dfe5ee;border-radius:11px;padding:12px;align-items:center;cursor:pointer}
+#lp-targets label:has(input:checked){background:#f5f8fb;border-color:#a7b6ca}
+#lp-targets label>bdi{font-weight:645}
+#lp-targets small{grid-column:2/-1;color:#57677d;font-size:14px}
+#lp-targets input{width:18px;height:18px;accent-color:#23334a;margin:0}
+.lp-guide{margin-bottom:28px;padding-bottom:23px;border-bottom:1px solid #e3e8ef}
+body[data-rp-page=ladder] #guide article.lp-guide{padding:0 0 22px;border-radius:0;background:transparent;border-bottom:1px solid #e3e8ef}
+body[data-rp-page=ladder] #guide .lp-guide :is(h2,p){white-space:normal;overflow-wrap:anywhere}
+body[data-rp-page=ladder] #guide .lp-guide h2{font-size:clamp(18px,4vw,23px)}
+html:not([lang=ko]) #guide article.lp-guide :is(h2,p){word-break:normal}
+.lp-guide p{margin-top:12px;color:#4b5b70;font-size:16px;line-height:1.8}
+html[lang=ko] :is(.lp-guide,.lp-dialog){word-break:keep-all;overflow-wrap:anywhere}
+@media(min-width:1024px){
+  #ladder-section #controls-panel>div{gap:13px}
+  #ladder-section #controls-panel #input-participants{height:128px}
+  #ladder-section #controls-panel #input-results{height:77px}
+}
+@media(max-width:1023px){
+  #controls-panel>div>.lp-entry{grid-column:1/-1}
+  #ladder-section #lp-open{min-height:42px}
+}
+@media(max-width:510px){
+  .lp-dialog{padding:18px 15px 0;border-radius:17px}
+  .lp-row{grid-template-columns:minmax(0,1fr) 64px 34px;gap:5px}
+  .lp-dialog input[type=number]{padding-inline:3px}
+  .lp-templates button{padding-inline:9px}
+  .lp-head h2{font-size:18px}
+  #ladder-section #results-card .rp-draw-actions{flex-wrap:wrap;justify-content:start;margin-inline:0}
+  #ladder-section #lp-actions button{flex:auto}
+  #lp-actions #lp-send{margin-inline-start:0}
+  #ladder-section #lp-reveal{margin-inline-start:auto}
+}
+@media print{
+  html:has(.lp-printing),body.lp-printing{display:block!important;overflow:visible!important;width:auto!important;height:auto!important;min-height:0!important;padding:0!important;margin:0!important;background:white!important}
+  body.lp-printing>:not(#lp-paper){display:none!important}
+  body.lp-printing #lp-paper:not([hidden]){display:block!important;color:#111;font-size:11pt}
+  #lp-paper h1{font-weight:700;font-size:17pt;margin:0}
+  #lp-paper p{margin:3mm 0 5mm}
+  #lp-paper table{width:100%;table-layout:fixed;border-collapse:collapse}
+  #lp-paper th,#lp-paper td{border:1px solid #9aa4af;padding:2mm 3mm;overflow-wrap:anywhere;text-align:start}
+  #lp-paper tr{break-inside:avoid}
+}

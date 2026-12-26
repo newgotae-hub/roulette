@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Keep ladder rosters when choosing presets and set custom prize counts
+
+- Presets now reuse the entered names. The 18 localized editors assign counts for each label, fill the remaining slots, respect literal spreadsheet cells and flag duplicate names. Increased the ladder limit to 40 with disjoint rungs. A reveal uses the existing paths, including after restoring a saved draft.
+- Added an instant reveal, a result-only print layout, an Excel workbook and a prize log picker that starts with the remaining category unchecked. Only revealed matches can be exported. Added a project README with a sample roster, privacy notes, direct tool links and preview checks.
+- Verified 2,730 ladders and 57,330 routes by independently applying each rung, 702 localized allocations, all 18 mobile editors, saved partial results, the 40-person layout and the downloaded Excel file. Checked record transfer, paste, drafts, bracket, raffle, metadata and ad readiness.
+
 ### Print numbered raffle tickets from the draw roster
 
 - Added a localized ticket designer in all 18 languages. It accepts numeric ranges with exclusions and pasted spreadsheet columns. A tear-off stub carries the same code as the receipt. Both A4 and Letter hold ten tickets per sheet.

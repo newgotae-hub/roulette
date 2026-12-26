@@ -208,7 +208,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=1b341bbf17"><!--/ladplan-style--></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -305,8 +305,8 @@
                   <span id="count-participants" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">Totaal 0</span>
                 </div>
               </div>
-              <p id="participants-limit-hint" class="hidden">Je kunt maximaal 15 deelnemers invoeren.</p>
-              <textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Voer namen in (regel, spatie, komma, tab, puntkomma, slash, pipe)"></textarea><!--draft-ui--><div id="draft-box" data-confirm="De opgeslagen lijst en instellingen van dit hulpmiddel wissen? Wat nu op het scherm staat, blijft staan." data-restore="Openen vervangt de huidige invoer en zet automatisch opslaan op dit apparaat aan. Doorgaan?" hidden>
+              <p id="participants-limit-hint" class="hidden">Je kunt maximaal 40 deelnemers invoeren.</p>
+              <!--ladplan-dup--><p id="lp-dup" role="status" hidden></p><!--/ladplan-dup--><textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Voer namen in (regel, spatie, komma, tab, puntkomma, slash, pipe)"></textarea><!--draft-ui--><div id="draft-box" data-confirm="De opgeslagen lijst en instellingen van dit hulpmiddel wissen? Wat nu op het scherm staat, blijft staan." data-restore="Openen vervangt de huidige invoer en zet automatisch opslaan op dit apparaat aan. Doorgaan?" hidden>
 <label id="draft-label"><input type="checkbox" autocomplete="off" id="draft-remember" aria-describedby="draft-help">Automatisch opslaan op dit apparaat</label>
 <button type="button" id="draft-open" hidden>Opgeslagen lijst openen</button>
 <button type="button" id="draft-remove" hidden>Kopie wissen</button>
@@ -329,7 +329,7 @@
               <textarea id="input-results" autocomplete="off" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="Voer uitkomsten in (bijv.: Team Rood(3), Team Blauw(4) of Team Rood, Team Blauw)"></textarea>
             </div>
 
-            <div id="mismatch-alert" class="hidden px-4 pb-3">
+            <!--ladplan-open--><div class="lp-entry"><button type="button" id="lp-open" aria-haspopup="dialog" aria-controls="lp-plan"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg><span>Aantal per uitkomst</span><span aria-hidden="true">›</span></button></div><!--/ladplan-open--><div id="mismatch-alert" class="hidden px-4 pb-3">
               <div class="bg-slate-100 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
                 <p id="mismatch-text" class="mb-2">Aantal deelnemers en uitkomsten komt niet overeen. Corrigeer met één klik.</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -384,13 +384,13 @@
           <div id="results-panel" class="-mt-px">
             <div id="results-card" class="bg-white rounded-b-2xl rounded-t-none border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-3 border-b border-slate-100 bg-slate-50/60">
-              <h2 id="label-result-title" class="text-xs font-semibold tracking-tight text-slate-700">Koppelresultaten</h2>
+              <h2 id="label-result-title" class="text-xs font-semibold tracking-tight text-slate-700">Koppelresultaten</h2><!--ladplan-reveal--><button type="button" id="lp-reveal" disabled>Alles onthullen</button><!--/ladplan-reveal-->
             </div>
             <div id="results-list" class="max-h-52 overflow-y-auto hide-scrollbar p-2 grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div class="col-span-full h-20 flex items-center justify-center text-slate-400">
                 <p id="label-no-results" class="text-xs">Start de ladder om resultaten te zien.</p>
               </div>
-            </div>
+            </div><!--ladplan-export--><div id="lp-actions" hidden><button type="button" id="lp-excel"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button><button type="button" id="lp-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>Afdrukken</button><button type="button" aria-haspopup="dialog" aria-controls="lp-choose" id="lp-send">Winnaars beheren <svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button></div><!--/ladplan-export-->
           </div>
         </div>
         </div>
@@ -399,7 +399,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Handleiding Laddertrekking</h2>
+        <!--ladplan-how--><article class="lp-guide"><h2>Vier prijzen voor acht mensen</h2><p>Plak acht namen uit Excel en open ‘Aantal per uitkomst’. Geef één persoon de eerste prijs en drie personen de tweede. De overige vier krijgen ‘Geen prijs’. Maak de ladder en tik op de namen of onthul alle resterende routes tegelijk. De routes blijven gelijk. Stuur alleen de twee prijzen naar de uitgiftelijst om vier uitreikingen af te vinken. Voeg een nummer toe aan gelijke namen.</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Handleiding Laddertrekking</h2>
         <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Gemaakt voor snelle lijstinvoer en heldere resultaatweergave.</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
@@ -538,7 +538,26 @@
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
-  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><script src="/assets/js/ladder.js?v=ef4c3420ec"></script>
+  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><!--ladplan-ui--><dialog class="lp-dialog" id="lp-plan" dir="ltr" aria-labelledby="lp-title" data-clarity-mask="true">
+<div class="lp-head"><h2 id="lp-title">Aantal per uitkomst</h2><b id="lp-total"></b></div>
+<div class="lp-templates"><button type="button" id="lp-prizes">Voorbeeld met prijzen</button><button type="button" id="lp-list">Huidige lijst</button></div>
+<div class="lp-row lp-heading" aria-hidden="true"><span>Uitkomst</span><span>Aantal</span></div>
+<div id="lp-rows"></div>
+<button type="button" id="lp-add"><span aria-hidden="true">＋</span> Uitkomst toevoegen</button>
+<div class="lp-rest"><label for="lp-rest">Overige deelnemers</label><div class="lp-row"><input type="text" autocomplete="off" dir="auto" id="lp-rest" value="Geen prijs"><output id="lp-left" aria-live="polite"></output></div></div>
+<p id="lp-note" role="status" hidden></p>
+<div class="lp-foot"><button type="button" id="lp-cancel">Annuleren</button><button type="button" class="lp-main" id="lp-apply">Toepassen</button></div>
+</dialog>
+<dialog class="lp-dialog" id="lp-choose" dir="ltr" aria-labelledby="lp-send-title" data-clarity-mask="true">
+<h2 id="lp-send-title">Winnaars beheren</h2><p>Kies de prijzen voor de uitgiftelijst. Je ziet hier alleen de al onthulde resultaten.</p>
+<div id="lp-targets"></div>
+<div class="lp-foot"><button type="button" id="lp-back">Annuleren</button><button type="button" class="lp-main" id="lp-go">Toepassen <span></span> <svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button></div>
+</dialog>
+<section id="lp-paper" dir="ltr" hidden data-clarity-mask="true"></section>
+<script type="application/json" id="lp-strings">{"open":"Aantal per uitkomst","label":"Uitkomst","count":"Aantal","add":"Uitkomst toevoegen","rest":"Overige deelnemers","first":"1e prijs","second":"2e prijs","again":"Geen prijs","prize":"Voorbeeld met prijzen","current":"Huidige lijst","check":"Vul per rij een naam en een geheel getal vanaf 1 in.","same":"Zet uitkomsten met dezelfde naam op één rij.","over":"Er zijn {n} plaatsen te veel. Verlaag een aantal.","bound":"Voer eerst 2 tot 40 deelnemers in.","reveal":"Alles onthullen","restart":"De onthulde resultaten wissen en een nieuwe ladder maken?","select":"Kies de prijzen voor de uitgiftelijst. Je ziet hier alleen de al onthulde resultaten.","a":"Team A","b":"Team B","live":"Door","out":"Af","del":"Verwijderen","dups":"Dubbele items verwijderd · {n}","exportError":"Controleer de codes en kolommen. Maximaal 20.000 regels."}</script>
+<script src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=656d73fd89"></script>
   <nav aria-label="Gerelateerde tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Gerelateerde tools</strong>
     <a href="/nl/" style="margin-right:12px">Namenrad</a>

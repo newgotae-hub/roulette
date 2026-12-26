@@ -208,7 +208,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=1b341bbf17"><!--/ladplan-style--></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -305,8 +305,8 @@
                   <span id="count-participants" class="text-[11px] font-medium text-slate-500 bg-slate-100 px-2 py-0.5 rounded-full">共 0 人</span>
                 </div>
               </div>
-              <p id="participants-limit-hint" class="hidden">最多可输入 15 名参与者。</p>
-              <textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="输入姓名（支持换行、空格、逗号、Tab、分号、斜杠、竖线）"></textarea><!--draft-ui--><div id="draft-box" data-confirm="删除此工具在本机保存的名单和设置吗？当前画面不会改变。" data-restore="打开后将替换当前输入并在本机开启自动保存。继续吗？" hidden>
+              <p id="participants-limit-hint" class="hidden">最多可输入 40 名参与者。</p>
+              <!--ladplan-dup--><p id="lp-dup" role="status" hidden></p><!--/ladplan-dup--><textarea id="input-participants" autocomplete="off" class="w-full h-16 md:h-32 lg:h-36 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="输入姓名（支持换行、空格、逗号、Tab、分号、斜杠、竖线）"></textarea><!--draft-ui--><div id="draft-box" data-confirm="删除此工具在本机保存的名单和设置吗？当前画面不会改变。" data-restore="打开后将替换当前输入并在本机开启自动保存。继续吗？" hidden>
 <label id="draft-label"><input type="checkbox" autocomplete="off" id="draft-remember" aria-describedby="draft-help">在本机自动保存</label>
 <button type="button" id="draft-open" hidden>打开已存名单</button>
 <button type="button" id="draft-remove" hidden>删除已存名单</button>
@@ -329,7 +329,7 @@
               <textarea id="input-results" autocomplete="off" class="w-full h-16 md:h-24 lg:h-28 resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-xs text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-1 focus:ring-slate-900 focus:border-slate-900 transition-colors" placeholder="输入结果（例如：红队(3), 蓝队(4) 或 红队, 蓝队）"></textarea>
             </div>
 
-            <div id="mismatch-alert" class="hidden px-4 pb-3">
+            <!--ladplan-open--><div class="lp-entry"><button type="button" id="lp-open" aria-haspopup="dialog" aria-controls="lp-plan"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg><span>设置各项人数</span><span aria-hidden="true">›</span></button></div><!--/ladplan-open--><div id="mismatch-alert" class="hidden px-4 pb-3">
               <div class="bg-slate-100 border border-slate-200 rounded-lg p-3 text-xs text-slate-600">
                 <p id="mismatch-text" class="mb-2">参与者数量与结果数量不一致，可一键修正。</p>
                 <div class="grid grid-cols-2 gap-2">
@@ -384,13 +384,13 @@
           <div id="results-panel" class="-mt-px">
             <div id="results-card" class="bg-white rounded-b-2xl rounded-t-none border border-slate-200 shadow-sm overflow-hidden">
             <div class="p-3 border-b border-slate-100 bg-slate-50/60">
-              <h2 id="label-result-title" class="text-xs font-semibold tracking-tight text-slate-700">匹配结果</h2>
+              <h2 id="label-result-title" class="text-xs font-semibold tracking-tight text-slate-700">匹配结果</h2><!--ladplan-reveal--><button type="button" id="lp-reveal" disabled>一次揭晓</button><!--/ladplan-reveal-->
             </div>
             <div id="results-list" class="max-h-52 overflow-y-auto hide-scrollbar p-2 grid grid-cols-2 lg:grid-cols-4 gap-2">
               <div class="col-span-full h-20 flex items-center justify-center text-slate-400">
                 <p id="label-no-results" class="text-xs">执行后将在此显示结果。</p>
               </div>
-            </div>
+            </div><!--ladplan-export--><div id="lp-actions" hidden><button type="button" id="lp-excel"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button><button type="button" id="lp-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>打印</button><button type="button" aria-haspopup="dialog" aria-controls="lp-choose" id="lp-send">管理中奖记录 <svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button></div><!--/ladplan-export-->
           </div>
         </div>
         </div>
@@ -399,7 +399,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">梯子抽签指南</h2>
+        <!--ladplan-how--><article class="lp-guide"><h2>8 人抽 4 份奖品</h2><p>从 Excel 粘贴 8 个姓名，打开“设置各项人数”。一等奖设为 1 人，二等奖设为 3 人，其余 4 人显示“未中奖”。生成梯子后可点击姓名逐一查看，也可点“一次揭晓”沿原来的路线显示其余结果。只把一等奖和二等奖发送到领奖记录，就能跟进这 4 人的领奖情况。遇到重名时请加上编号。</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">梯子抽签指南</h2>
         <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">注重输入效率和结果可读性的在线梯子抽签工具。</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
@@ -538,7 +538,26 @@
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
-  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><script src="/assets/js/ladder.js?v=ef4c3420ec"></script>
+  <!--draft-js--><script src="/assets/js/roster-draft.js?v=8025193608"></script><!--/draft-js--><!--ladplan-ui--><dialog class="lp-dialog" id="lp-plan" dir="ltr" aria-labelledby="lp-title" data-clarity-mask="true">
+<div class="lp-head"><h2 id="lp-title">设置各项人数</h2><b id="lp-total"></b></div>
+<div class="lp-templates"><button type="button" id="lp-prizes">奖项示例</button><button type="button" id="lp-list">当前结果</button></div>
+<div class="lp-row lp-heading" aria-hidden="true"><span>结果名称</span><span>人数</span></div>
+<div id="lp-rows"></div>
+<button type="button" id="lp-add"><span aria-hidden="true">＋</span> 添加结果</button>
+<div class="lp-rest"><label for="lp-rest">其余人</label><div class="lp-row"><input type="text" autocomplete="off" dir="auto" id="lp-rest" value="未中奖"><output id="lp-left" aria-live="polite"></output></div></div>
+<p id="lp-note" role="status" hidden></p>
+<div class="lp-foot"><button type="button" id="lp-cancel">取消</button><button type="button" class="lp-main" id="lp-apply">应用</button></div>
+</dialog>
+<dialog class="lp-dialog" id="lp-choose" dir="ltr" aria-labelledby="lp-send-title" data-clarity-mask="true">
+<h2 id="lp-send-title">管理中奖记录</h2><p>请选择要发送到领奖记录的奖项。这里只列出已揭晓的结果。</p>
+<div id="lp-targets"></div>
+<div class="lp-foot"><button type="button" id="lp-back">取消</button><button type="button" class="lp-main" id="lp-go">应用 <span></span> <svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button></div>
+</dialog>
+<section id="lp-paper" dir="ltr" hidden data-clarity-mask="true"></section>
+<script type="application/json" id="lp-strings">{"open":"设置各项人数","label":"结果名称","count":"人数","add":"添加结果","rest":"其余人","first":"一等奖","second":"二等奖","again":"未中奖","prize":"奖项示例","current":"当前结果","check":"请填写结果名称和大于等于 1 的整数。","same":"请将相同名称的结果合并到同一行。","over":"名额比参与者多 {n} 个，请减少人数。","bound":"请先输入 2 至 40 位参与者。","reveal":"一次揭晓","restart":"清除已揭晓的结果并重新生成梯子吗？","select":"请选择要发送到领奖记录的奖项。这里只列出已揭晓的结果。","a":"A 队","b":"B 队","live":"晋级","out":"淘汰","del":"删除","dups":"已去除 {n} 个重复项","exportError":"请检查列和参与码。最多可管理20,000条记录。"}</script>
+<script src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中奖记录" data-href="/zh-cn/guides/winner-records/#records" data-blocked="请允许网站存储数据以传递结果。" data-limit="请检查列和参与码。最多可管理20,000条记录。"></script><!--/record-entry--><script src="/assets/js/ladder.js?v=656d73fd89"></script>
   <nav aria-label="相关工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相关工具</strong>
     <a href="/zh-cn/" style="margin-right:12px">转盘</a>

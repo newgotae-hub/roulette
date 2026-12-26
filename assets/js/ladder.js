@@ -19,7 +19,9 @@
   const VIEW_W = 1000;
   const VIEW_H = 800;
   const STORAGE_KEY = "rlt-ladder-state";
-  const MAX_PARTICIPANTS = 15;
+  const Plan = window.LadderPlan, fields = window.LadderPanel.t;
+  const MAX_PARTICIPANTS = Plan.max;
+  let panel;
   const COMPLEXITY_DEFAULT = "3";
   const SPEED_DEFAULT = "1";
   const PATH_COLORS = [
@@ -32,11 +34,12 @@
     participants: [],
     results: [],
     ladderData: null,
+    remainder: "",
+    times: {},
     completedRoutes: new Set(),
     queue: [],
     playing: false,
     fullscreenHintTimer: null,
-    applyingPreset: false
   };
 
   const ui = {
@@ -310,10 +313,12 @@
     ui.progressText.textContent = count + " / " + total;
     ui.progressText.setAttribute("aria-label", (running ? t("progressRunning") : t("resultTitle")) + " " + ui.progressText.textContent);
     const busy = running || state.queue.length > 0;
+    panel?.update(busy);
     for (const control of [ui.inputParticipants, ui.inputResults, ui.presetTeam, ui.presetSeat, ui.presetClass,
       ui.btnClearParticipants, ui.btnClearResults, ui.btnAutoFill, ui.btnAutoTrim, ui.sliderComplexity, ui.btnGenerate]) {
       if (control) control.disabled = busy;
     }
+    ui.sliderComplexity.disabled = busy || count > 0;
     for (const button of [ui.btnPlayAll, ui.btnPlayAllFooter]) {
       if (button) button.disabled = count >= total || (running && !state.queue.length);
     }
@@ -352,7 +357,7 @@
 
   async function exportResults(format) {
     if (!state.ladderData || !state.completedRoutes.size || state.playing) return;
-    const rows = [...state.completedRoutes].map(i => [state.participants[i], state.results[state.ladderData.routes[i].end]]);
+    const rows = Plan.revealed(state).map(r => [r.name, r.label]);
     const name = "randomly-pick-ladder-" + Date.now();
     if (format === "csv") {
       window.RLTUtils.downloadCsv(name + ".csv", [[t("labelParticipants"), t("labelResults")], ...rows]);
@@ -516,6 +521,8 @@
       .filter(Boolean);
     const tokens = [];
 
+    // A spreadsheet cell is literal, even if a product name ends in (2).
+    if (ui.inputResults.dataset.sheet === "1") return allowDuplicates ? chunks : [...new Set(chunks)];
     for (const chunk of chunks) {
       const pattern = /(.+?)\s*[\(（]\s*(\d+)\s*[\)）]/g;
       let cursor = 0;
@@ -556,30 +563,6 @@
     return out;
   }
 
-  function formatPresetResults(type, results) {
-    const list = Array.isArray(results) ? results : [];
-    if (!list.length) return "";
-
-    if (type === "team") {
-      const mid = Math.ceil(list.length / 2);
-      return `${list.slice(0, mid).join(", ")}\n${list.slice(mid).join(", ")}`;
-    }
-
-    if (type === "seat") {
-      const dead = list.filter((v) => {
-        const k = normalizeLabel(v);
-        return k === "사망" || k === "die" || k === "eliminate" || k === "x" || k === "脱落";
-      });
-      const live = list.filter((v) => {
-        const k = normalizeLabel(v);
-        return k === "생존" || k === "live" || k === "survive" || k === "o" || k === "生存";
-      });
-      if (dead.length && live.length) return `${dead.join(", ")}\n${live.join(", ")}`;
-    }
-
-    return list.join(", ");
-  }
-
   function joinResults(items) {
     return items.join(ui.inputResults.dataset.sheet === "1" ? "\n" : ", ");
   }
@@ -595,31 +578,35 @@
   function updateCounts() {
     const p = parsedParticipants();
     const r = parsedResults();
+    panel?.duplicate(parseLadderEntries(ui.inputParticipants.value, {allowDuplicates: true}).length - p.length);
     ui.countParticipants.textContent = t("countPeople", { n: p.length });
     ui.countResults.textContent = t("countItems", { n: r.length });
-    ui.btnAutoFill.hidden = p.length <= r.length;
-    ui.btnAutoTrim.hidden = p.length >= r.length;
+    ui.btnAutoFill.hidden = p.length <= r.length || p.length > MAX_PARTICIPANTS;
+    ui.btnAutoTrim.hidden = p.length >= r.length || p.length > MAX_PARTICIPANTS;
     if (ui.participantsLimitHint) ui.participantsLimitHint.classList.toggle("hidden", p.length <= MAX_PARTICIPANTS);
     if (state.ladderData && (JSON.stringify(p) !== JSON.stringify(state.participants) ||
         JSON.stringify(r) !== JSON.stringify(state.results))) {
       state.ladderData = null;
       state.participants = [];
       state.results = [];
+      state.times = {};
       state.completedRoutes.clear();
       ui.track.hidden = true;
       ui.ladderEmpty.classList.remove("hidden");
       renderResultsTable();
       setProgress(false);
     }
-    if (state.applyingPreset) return;
-    ui.mismatchAlert.classList.toggle("hidden", !(p.length > 0 && p.length !== r.length));
+    ui.mismatchAlert.classList.toggle("hidden", !(p.length > 0 && p.length <= MAX_PARTICIPANTS && p.length !== r.length));
   }
 
   function autoFillResults() {
     const p = parsedParticipants();
     const r = parsedResults();
     if (p.length <= r.length) return;
+    if (p.length > MAX_PARTICIPANTS) return;
     const out = buildBalancedResults(r, p.length);
+    state.remainder = "";
+    delete ui.inputResults.dataset.example;
     ui.inputResults.value = joinResults(out);
     updateCounts();
     saveState();
@@ -629,12 +616,14 @@
     const p = parsedParticipants();
     const r = parsedResults();
     if (r.length <= p.length) return;
+    delete ui.inputResults.dataset.example;
     ui.inputResults.value = joinResults(r.slice(0, p.length));
     updateCounts();
     saveState();
   }
 
   function clearParticipants() {
+    delete ui.inputParticipants.dataset.example;
     delete ui.inputParticipants.dataset.sheet;
     ui.inputParticipants.value = "";
     updateCounts();
@@ -642,75 +631,36 @@
   }
 
   function clearResults() {
+    state.remainder = "";
+    delete ui.inputResults.dataset.example;
     delete ui.inputResults.dataset.sheet;
     ui.inputResults.value = "";
     updateCounts();
     saveState();
   }
 
+  function mayReplace() {
+    return !state.playing && !state.queue.length &&
+      (!state.completedRoutes.size || window.confirm(fields.restart));
+  }
+
+  function applyPlan(model) {
+    if (!mayReplace()) return false;
+    state.remainder = model.remainder;
+    window.RPickPaste.replace(ui.inputResults, model.names);
+    buildLadder();
+    return true;
+  }
+
   function loadPreset(type) {
-    const data = {
-      class: {
-        ko: {
-          p: ["민준", "서연", "지후", "하린", "도윤", "지우", "예준", "소윤"],
-          r: ["1번", "2번", "3번", "4번", "5번", "6번", "7번", "8번"]
-        },
-        ja: {
-          p: ["太郎", "花子", "健太", "美咲", "翔太", "葵", "大輝", "結衣"],
-          r: ["1番", "2番", "3番", "4番", "5番", "6番", "7番", "8番"]
-        },
-        en: {
-          p: ["Alex", "Emma", "Liam", "Mia", "Noah", "Ava", "Ethan", "Zoe"],
-          r: ["Slot1", "Slot2", "Slot3", "Slot4", "Slot5", "Slot6", "Slot7", "Slot8"]
-        }
-      },
-      team: {
-        ko: {
-          p: ["민수", "서연", "지후", "하린", "도윤", "지우", "예준", "소윤"],
-          r: ["A팀", "A팀", "A팀", "A팀", "B팀", "B팀", "B팀", "B팀"]
-        },
-        ja: {
-          p: ["太郎", "花子", "健太", "美咲", "翔太", "葵", "大輝", "結衣"],
-          r: ["Aチーム", "Aチーム", "Aチーム", "Aチーム", "Bチーム", "Bチーム", "Bチーム", "Bチーム"]
-        },
-        en: {
-          p: ["Alex", "Emma", "Liam", "Mia", "Noah", "Ava", "Ethan", "Zoe"],
-          r: ["Team A", "Team A", "Team A", "Team A", "Team B", "Team B", "Team B", "Team B"]
-        }
-      },
-      seat: {
-        ko: {
-          p: ["민준", "서연", "지후", "하린", "도윤", "지우", "예준", "소윤"],
-          r: ["생존", "사망", "생존", "사망", "생존", "사망", "생존", "사망"]
-        },
-        ja: {
-          p: ["太郎", "花子", "健太", "美咲", "翔太", "葵", "大輝", "結衣"],
-          r: ["生存", "脱落", "生存", "脱落", "生存", "脱落", "生存", "脱落"]
-        },
-        en: {
-          p: ["Alex", "Emma", "Liam", "Mia", "Noah", "Ava", "Ethan", "Zoe"],
-          r: ["Survive", "Eliminate", "Survive", "Eliminate", "Survive", "Eliminate", "Survive", "Eliminate"]
-        }
-      }
-    };
-    const pack = data[type][state.locale] || data[type].en;
-    state.applyingPreset = true;
-    try {
-      if (document.activeElement && typeof document.activeElement.blur === "function") {
-        document.activeElement.blur();
-      }
-      const mobile = window.matchMedia && window.matchMedia("(max-width: 1023px)").matches;
-      delete ui.inputParticipants.dataset.sheet; delete ui.inputResults.dataset.sheet;
-      delete ui.inputParticipants.dataset.example; delete ui.inputResults.dataset.example;
-      ui.inputParticipants.value = mobile ? pack.p.join(", ") : pack.p.join("\n");
-      ui.inputResults.value = formatPresetResults(type, pack.r);
-      buildLadder();
+    const n = parsedParticipants().length;
+    if (!Plan.eligible(n)) {
       updateCounts();
-      saveState();
-    } finally {
-      state.applyingPreset = false;
-      updateCounts();
+      ui.inputParticipants.focus();
+      window.alert(fields.bound);
+      return;
     }
+    applyPlan({names: Plan.preset(type,n,fields), remainder: type === "seat" ? fields.out : ""});
   }
 
   function showExample() {
@@ -767,161 +717,6 @@
 
   function getY(row, maxRows) {
     return (row / maxRows) * VIEW_H;
-  }
-
-  function buildLadderData(participants, results) {
-    const n = participants.length;
-    const comp = Math.max(0, Math.min(6, Number(ui.sliderComplexity.value)));
-    const rows = Math.max(10, n * 2 + comp * 2);
-    const rungs = [];
-    const rungSet = new Set();
-    const rowLoad = Array(rows + 1).fill(0);
-
-    function canPlaceRung(row, col, allowAdjacent) {
-      if (col < 0 || col >= n - 1) return false;
-      if (rungSet.has(`${row}:${col}`)) return false;
-      if (!allowAdjacent && (rungSet.has(`${row}:${col - 1}`) || rungSet.has(`${row}:${col + 1}`))) return false;
-      return true;
-    }
-
-    function placeRung(row, col, allowAdjacent) {
-      if (!canPlaceRung(row, col, allowAdjacent)) return false;
-      rungSet.add(`${row}:${col}`);
-      rungs.push({ row, col });
-      rowLoad[row] += 1;
-      return true;
-    }
-
-    function pickBestRowForCol(col, preferredRow, allowAdjacent) {
-      let bestRow = -1;
-      let bestScore = Number.POSITIVE_INFINITY;
-      const maxOffset = Math.min(7, rows - 1);
-
-      for (let offset = 0; offset <= maxOffset; offset++) {
-        const candidates = offset === 0 ? [preferredRow] : [preferredRow - offset, preferredRow + offset];
-        for (const row of candidates) {
-          if (row < 1 || row >= rows) continue;
-          if (!canPlaceRung(row, col, allowAdjacent)) continue;
-          // Favor rows with lower usage to avoid visual clustering.
-          const score = rowLoad[row] * 9 + Math.abs(row - preferredRow);
-          if (score < bestScore) {
-            bestScore = score;
-            bestRow = row;
-          }
-        }
-      }
-
-      if (bestRow !== -1) return bestRow;
-
-      // Fallback: scan all rows and pick least-loaded valid row.
-      for (let row = 1; row < rows; row++) {
-        if (!canPlaceRung(row, col, allowAdjacent)) continue;
-        const score = rowLoad[row] * 10 + Random.float();
-        if (score < bestScore) {
-          bestScore = score;
-          bestRow = row;
-        }
-      }
-      return bestRow;
-    }
-
-    // Distribute rung counts evenly per edge (col), then spread along rows.
-    const edgeCount = Math.max(1, n - 1);
-    const baseTarget = Math.max(2, Math.round(rows * (0.11 + comp * 0.009)));
-    const targets = Array.from({ length: edgeCount }, () => {
-      const variance = Random.bool() ? 0 : (Random.bool() ? -1 : 1);
-      return Math.max(2, Math.min(rows - 1, baseTarget + variance));
-    });
-
-    for (let col = 0; col < edgeCount; col++) {
-      const target = targets[col];
-      const step = rows / (target + 1);
-      const colPhase = (Random.float() - 0.5) * step * 0.6;
-
-      for (let k = 1; k <= target; k++) {
-        const jitter = (Random.float() - 0.5) * step * 0.2;
-        const preferred = Math.max(1, Math.min(rows - 1, Math.round(step * k + colPhase + jitter)));
-        const row = pickBestRowForCol(col, preferred, false);
-        if (row !== -1) {
-          placeRung(row, col, false);
-          continue;
-        }
-        // Rare fallback when adjacency constraints are too tight.
-        const relaxedRow = pickBestRowForCol(col, preferred, true);
-        if (relaxedRow !== -1) placeRung(relaxedRow, col, true);
-      }
-    }
-
-    function hasHorizontalMove(startCol) {
-      let col = startCol;
-      for (let row = 1; row < rows; row++) {
-        const left = rungSet.has(`${row}:${col - 1}`);
-        const right = rungSet.has(`${row}:${col}`);
-        if (left || right) return true;
-        if (left) col -= 1;
-        else if (right) col += 1;
-      }
-      return false;
-    }
-
-    function forceMoveForStart(startCol) {
-      const candidateCols = [];
-      if (startCol - 1 >= 0) candidateCols.push(startCol - 1);
-      if (startCol <= n - 2) candidateCols.push(startCol);
-
-      const rowsOrder = Array.from({ length: rows - 1 }, (_, i) => i + 1)
-        .sort((a, b) => rowLoad[a] - rowLoad[b] || Math.abs(a - rows / 2) - Math.abs(b - rows / 2));
-
-      for (const row of rowsOrder) {
-        for (const col of candidateCols) {
-          if (placeRung(row, col, false)) return true;
-        }
-      }
-
-      // Fallback: allow placement without adjacency rule when fully blocked.
-      for (const row of rowsOrder) {
-        for (const col of candidateCols) {
-          if (placeRung(row, col, true)) return true;
-        }
-      }
-      return false;
-    }
-
-    // Ensure no route stays perfectly vertical from top to bottom.
-    for (let pass = 0; pass < 3; pass++) {
-      let allMoved = true;
-      for (let startCol = 0; startCol < n; startCol++) {
-        if (hasHorizontalMove(startCol)) continue;
-        allMoved = false;
-        forceMoveForStart(startCol);
-      }
-      if (allMoved) break;
-    }
-
-    rungs.sort((a, b) => (a.row - b.row) || (a.col - b.col));
-    const routes = [];
-
-    for (let i = 0; i < n; i++) {
-      let col = i;
-      const path = [{ row: 0, col }];
-      for (let row = 1; row < rows; row++) {
-        const left = rungSet.has(`${row}:${col - 1}`);
-        const right = rungSet.has(`${row}:${col}`);
-
-        path.push({ row, col });
-        if (left) {
-          col -= 1;
-          path.push({ row, col });
-        } else if (right) {
-          col += 1;
-          path.push({ row, col });
-        }
-      }
-      path.push({ row: rows, col });
-      routes.push({ start: i, end: col, pathNodes: path });
-    }
-
-    return { n, rows, rungs, routes };
   }
 
   function drawBase() {
@@ -989,8 +784,8 @@
 
   function getSemanticColorByLabel(label) {
     const key = normalizeLabel(label);
-    const liveSet = new Set(["생존", "o", "live", "survive", "pass", "win", "당첨"]);
-    const dieSet = new Set(["사망", "x", "die", "eliminate", "fail", "lose", "탈락"]);
+    const liveSet = new Set([normalizeLabel(fields.live), "생존", "o", "live", "survive", "pass", "win", "당첨"]);
+    const dieSet = new Set([normalizeLabel(fields.out), "사망", "x", "die", "eliminate", "fail", "lose", "탈락"]);
     if (liveSet.has(key)) return "#0f766e";
     if (dieSet.has(key)) return "#be123c";
     return null;
@@ -1212,6 +1007,7 @@
     applyMatchColor(index, route.end, color);
 
     state.completedRoutes.add(index);
+    state.times[index] = new Date().toLocaleString(state.locale);
 
     state.playing = false;
     setProgress(false);
@@ -1279,7 +1075,8 @@
     state.queue = [];
     state.playing = false;
 
-    state.ladderData = buildLadderData(participants, results);
+    state.times = {};
+    state.ladderData = Plan.make(participants.length, ui.sliderComplexity.value, Random);
     updateCounts();
 
     ui.ladderEmpty.classList.add("hidden");
@@ -1356,6 +1153,32 @@
     return out;
   }
 
+  function showMatches() {
+    ui.gActive.replaceChildren();
+    drawCompletedStaticPaths();
+    for (const idx of state.completedRoutes) {
+      const route = state.ladderData.routes[idx];
+      const cell = document.getElementById("table-result-" + idx);
+      cell.textContent = state.results[route.end];
+      ui.nodesTop.children[idx].classList.add("done");
+      applyMatchColor(idx,route.end,getLabelColor(state.results[route.end],idx));
+    }
+    setProgress(false);
+  }
+
+  function revealRemaining() {
+    if (state.playing || state.queue.length || !state.ladderData) return;
+    const now = new Date().toLocaleString(state.locale);
+    for (let idx = 0; idx < state.ladderData.n; idx++) {
+      if (state.completedRoutes.has(idx)) continue;
+      state.completedRoutes.add(idx);
+      state.times[idx] = now;
+    }
+    showMatches();
+    saveState();
+    if (window.innerWidth < 1024) ui.resultsCard.scrollIntoView({block: "nearest"});
+  }
+
   function ladderSnapshot() {
     return {
       locale: state.locale,
@@ -1363,6 +1186,8 @@
       exampleResults: ui.inputResults.dataset.example === "1",
       participantCells: ui.inputParticipants.dataset.sheet === "1",
       resultCells: ui.inputResults.dataset.sheet === "1",
+      remainder: state.remainder,
+      times: state.times,
       participantsText: ui.inputParticipants.value,
       resultsText: ui.inputResults.value,
       speed: ui.sliderSpeed.value,
@@ -1401,36 +1226,24 @@
       const results = parsedResults();
 
       const n = participants.length;
-      const routes = saved.ladderData?.routes;
-      if (n === results.length && n >= 2 && n <= MAX_PARTICIPANTS && saved.ladderData?.n === n &&
-          Array.isArray(routes) && routes.length === n &&
-          routes.every((route, i) => route.start === i && Number.isInteger(route.end) && route.end >= 0 && route.end < n && Array.isArray(route.pathNodes)) &&
-          new Set(routes.map(route => route.end)).size === n) {
+      const verified = Plan.restore(saved.ladderData,n);
+      if (typeof saved.remainder === "string" && results.includes(saved.remainder)) state.remainder = saved.remainder;
+      if (n === results.length && verified) {
         state.participants = participants;
         state.results = results.slice(0, participants.length);
         ui.inputResults.value = joinResults(state.results);
-        state.ladderData = saved.ladderData;
+        state.ladderData = verified;
         state.completedRoutes = new Set(Array.isArray(saved.completedRoutes) ? saved.completedRoutes.filter(i => Number.isInteger(i) && i >= 0 && i < n) : []);
 
         ui.ladderEmpty.classList.add("hidden");
         drawBase();
         renderNodes();
         renderResultsTable();
-        drawCompletedStaticPaths();
-
-        state.completedRoutes.forEach((idx) => {
-          const route = state.ladderData.routes[idx];
-          const color = getLabelColor(state.results[route.end], idx);
-          const cell = document.getElementById(`table-result-${idx}`);
-          const row = document.getElementById(`table-row-${idx}`);
-          if (cell && route) {
-            cell.textContent = state.results[route.end] || "?";
-            cell.classList.remove("text-slate-400");
-            cell.classList.add("text-slate-900");
-          }
-          if (row) row.classList.add("bg-slate-50", "border-slate-200");
-          if (route) applyMatchColor(idx, route.end, color);
-        });
+        for (const idx of state.completedRoutes) {
+          const time = saved.times?.[idx];
+          if (typeof time === "string" && time.length <= 120) state.times[idx] = time;
+        }
+        showMatches();
       }
     } catch (e) {
       if (!ui.inputParticipants.value && !ui.inputResults.value) showExample();
@@ -1503,6 +1316,7 @@
       saveState();
     });
     ui.inputResults.addEventListener("input", () => {
+      state.remainder = "";
       updateCounts();
       saveState();
     });
@@ -1511,11 +1325,12 @@
     ui.btnAutoTrim.addEventListener("click", autoTrimResults);
     if (ui.btnClearParticipants) ui.btnClearParticipants.addEventListener("click", clearParticipants);
     if (ui.btnClearResults) ui.btnClearResults.addEventListener("click", clearResults);
-    ui.btnGenerate.addEventListener("click", buildLadder);
+    ui.btnGenerate.addEventListener("click", () => { if (mayReplace()) buildLadder(); });
     ui.btnPlayAll.addEventListener("click", togglePlayAll);
     if (ui.btnPlayAllFooter) ui.btnPlayAllFooter.addEventListener("click", togglePlayAll);
 
     ui.sliderComplexity.addEventListener("input", () => {
+      if (state.completedRoutes.size) return;
       if (ui.sliderComplexity.value === "") ui.sliderComplexity.value = COMPLEXITY_DEFAULT;
       saveState();
       if (state.playing) return;
@@ -1545,9 +1360,15 @@
   }
 
   setupBoard();
+  panel = window.LadderPanel.mount({
+    state, participants: parsedParticipants, results: parsedResults,
+    labels: () => [t("labelParticipants"),t("labelResults")],
+    apply: applyPlan, instant: revealRemaining
+  });
   restoreState();
   bindEvents();
   applyI18n();
   updateCounts();
+  setProgress(false);
   showFullscreenHint();
 })();
