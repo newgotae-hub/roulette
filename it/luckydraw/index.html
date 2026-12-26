@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
   <title id="meta-title">Generatore di numeri casuali | Randomly Pick</title>
-  <meta id="meta-description" name="description" content="Scegli il limite da 1 a 100 e quanti numeri estrarre. Prova con 6 su 45 oppure incolla i numeri dei biglietti." />
+  <meta id="meta-description" name="description" content="Estrai numeri da 1 a 100 o crea biglietti escludendo i numeri mancanti. Puoi incollare da Excel o estrarre 6 numeri su 45." />
   <meta name="keywords" content="Generatore Casuale, random picker, randomly pick" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
   <link rel="canonical" href="https://randomly-pick.com/it/luckydraw/" />
@@ -41,7 +41,7 @@
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/luckydraw/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/luckydraw/">
   <meta id="meta-og-title" property="og:title" content="Generatore di numeri casuali | Randomly Pick" />
-  <meta id="meta-og-description" property="og:description" content="Scegli il limite da 1 a 100 e quanti numeri estrarre. Prova con 6 su 45 oppure incolla i numeri dei biglietti." />
+  <meta id="meta-og-description" property="og:description" content="Estrai numeri da 1 a 100 o crea biglietti escludendo i numeri mancanti. Puoi incollare da Excel o estrarre 6 numeri su 45." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://randomly-pick.com/it/luckydraw/" />
   <meta property="og:site_name" content="Randomly Pick" />
@@ -51,7 +51,7 @@
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
   <meta id="meta-twitter-title" name="twitter:title" content="Generatore di numeri casuali | Randomly Pick" />
-  <meta id="meta-twitter-description" name="twitter:description" content="Scegli il limite da 1 a 100 e quanti numeri estrarre. Prova con 6 su 45 oppure incolla i numeri dei biglietti." />
+  <meta id="meta-twitter-description" name="twitter:description" content="Estrai numeri da 1 a 100 o crea biglietti escludendo i numeri mancanti. Puoi incollare da Excel o estrarre 6 numeri su 45." />
   <meta name="twitter:image" content="https://randomly-pick.com/og/og-it.svg" />
   <style>
     html.i18n-pending body { visibility: hidden; }
@@ -86,7 +86,7 @@
   "name": "Generatore di numeri casuali",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Web",
-  "description": "Scegli il limite da 1 a 100 e quanti numeri estrarre. Prova con 6 su 45 oppure incolla i numeri dei biglietti.",
+  "description": "Estrai numeri da 1 a 100 o crea biglietti escludendo i numeri mancanti. Puoi incollare da Excel o estrarre 6 numeri su 45.",
   "inLanguage": "it-IT",
   "url": "https://randomly-pick.com/it/luckydraw/",
   "offers": {
@@ -339,7 +339,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=584c2229db"><!--/ticket-style--></head>
 <body data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -412,7 +412,7 @@
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="pt-3 pb-2 md:pt-8 md:pb-5 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
       <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Generatore di numeri casuali</h1>
-      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">Scegli il limite da 1 a 100 e quanti numeri estrarre. Prova con 6 su 45 oppure incolla i numeri dei biglietti.</p>
+      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">Estrai numeri da 1 a 100 o crea biglietti escludendo i numeri mancanti. Puoi incollare da Excel o estrarre 6 numeri su 45.</p>
     </section>
 
     <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-6 md:pb-10">
@@ -429,7 +429,7 @@
               <div id="custom-list-hint" class="custom-list-hint hidden">Click Me!</div>
             </div>
 
-            <div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">Crea numeri dei biglietti<span aria-hidden="true">↗</span></button><!--/ticket-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">Totale Sfere (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -441,7 +441,7 @@
             </div>
 
             <div id="tab-custom" class="tab-content flex-col p-4">
-              <textarea id="custom-list" class="w-full h-[190px] min-h-[150px] resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="Inserisci nomi o elementi. Righe, virgole e spazi vengono riconosciuti automaticamente."></textarea>
+              <!--ticket-unique--><p id="ticket-unique" role="status" hidden>Ogni numero conta una volta sola. In gara <b></b></p><!--/ticket-unique--><textarea id="custom-list" class="w-full h-[190px] min-h-[150px] resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="Inserisci nomi o elementi. Righe, virgole e spazi vengono riconosciuti automaticamente."></textarea>
               <div class="mt-3 flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-700" id="label-custom-draw-count">Numero Estrazioni</span>
                 <input type="number" id="input-custom-draw-count" value="1" min="1" class="w-20 bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-sm text-slate-900 text-center focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -526,7 +526,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>Come escludere i biglietti non distribuiti</h2><p>Per i biglietti da <bdi dir="ltr">A-0101</bdi> ad <bdi dir="ltr">A-0120</bdi>, inserisci 0101 e 0120 con il prefisso <bdi dir="ltr">A-</bdi>. Escludi 104 e <bdi dir="ltr">108-110</bdi> per tenere 16 dei 20 biglietti. Dopo due estrazioni ne restano 14. Se ricrei l’elenco, seleziona l’opzione della cronologia per escludere i vincitori precedenti. <bdi dir="ltr">A-0104</bdi> e <bdi dir="ltr">B-0104</bdi> sono distinti.</p></article><!--/ticket-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Posso usare nomi o numeri personalizzati?</summary>
@@ -638,7 +638,27 @@
   <script src="/assets/js/shortcut.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
-  <script src="/assets/js/lotto.js?v=3cb955ab0b"></script>
+  <!--ticket-ui--><dialog id="ticket-dialog" aria-labelledby="ticket-title" data-clarity-mask="true" dir="ltr">
+<h2 id="ticket-title">Crea numeri dei biglietti</h2>
+<p id="ticket-tip">Inserisci numeri o intervalli o incolla da Excel. Includi gli zeri iniziali nel primo numero.</p>
+<div class="ticket-fields">
+<label>Primo numero<input type="text" dir="ltr" id="ticket-first" inputmode="numeric" autocomplete="off" spellcheck="false" value="0101" autofocus></label>
+<label>Ultimo numero<input type="text" dir="ltr" id="ticket-last" inputmode="numeric" autocomplete="off" spellcheck="false" value="0120"></label>
+<label>Prefisso<input type="text" dir="auto" id="ticket-prefix" placeholder="A-" autocomplete="off" spellcheck="false"></label>
+</div>
+<label>Numeri da escludere<textarea id="ticket-skip" rows="2" dir="ltr" autocomplete="off" spellcheck="false" placeholder="104, 108-110"></textarea></label>
+<label id="ticket-check"><input type="checkbox" id="ticket-history">Escludi anche i numeri identici già estratti in questa scheda</label>
+<div id="ticket-preview" role="status" aria-atomic="true">
+<div id="ticket-counts"><span>In gara <b id="ticket-ready"></b></span><span>Esclusi <b id="ticket-omitted"></b></span></div>
+<p id="ticket-sample" dir="ltr"></p>
+<p id="ticket-error" hidden></p>
+</div>
+<p id="ticket-warn" hidden>Sostituisce l’elenco personalizzato e conserva la cronologia.</p>
+<div class="ticket-actions"><button type="button" id="ticket-cancel">Chiudi</button><button type="button" id="ticket-apply">Usa questo elenco</button></div>
+</dialog>
+<script id="ticket-errors" type="application/json">{"finish":"Salta il resto dell’animazione","bounds":"Inserisci interi non negativi fino a 12 cifre in ordine crescente.","limit":"Puoi creare fino a 10.000 biglietti alla volta.","invalid":"Biglietto non valido o fuori intervallo","prefixError":"Inizia con una lettera. Usa fino a 12 lettere, cifre, punti, trattini o trattini bassi.","empty":"Non restano biglietti. Controlla le esclusioni."}</script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<!--/ticket-ui--><script src="/assets/js/lotto.js?v=4c64018d63"></script>
   <nav aria-label="Strumenti correlati" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Strumenti correlati</strong>
     <a href="/it/" style="margin-right:12px">Ruota</a>
@@ -654,7 +674,7 @@
 <div id="rp-sheet-extra"><label for="rp-sheet-prefix">Aggiungi una colonna prima di ogni voce</label><select id="rp-sheet-prefix" data-none="Nessuna"></select></div>
 <label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">La prima riga è un’intestazione</label>
 <label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Sostituisci l’elenco attuale</label>
-<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Anteprima</span><span id="rp-sheet-duplicates" role="status" data-label="Voci ripetute · {n}" hidden></span></div>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Anteprima</span><span id="rp-sheet-duplicates" role="status" data-label="Voci ripetute · {n} · Ogni numero conta una volta sola." hidden></span></div>
 <div id="rp-sheet-values"></div></div>
 <p>I nomi vengono elaborati solo in questo browser.</p>
 <div class="rp-sheet-actions">

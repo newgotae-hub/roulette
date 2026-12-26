@@ -16,7 +16,7 @@
     ],
     "copy": [
       "엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 CSV로 저장할 수 있어요.",
-      "1부터 100까지 원하는 끝 번호와 뽑을 개수를 정하세요. 응모권 번호를 직접 붙여넣거나 로또처럼 45개 중 6개를 뽑을 수도 있어요.",
+      "1부터 100까지 번호를 뽑거나 응모권 범위에서 결번을 빼세요. 엑셀 명단과 로또 6/45도 지원합니다.",
       "1등 한 명과 2등 세 명을 뽑으려면 두 줄에 각각 1과 3을 입력하세요. 마지막 회전 날개를 지나 버스에 먼저 탄 구슬부터 당첨됩니다.",
       "8명을 세 조로 나누려면 가게를 세 곳 만들고 균등 배정을 누르세요. 3명, 3명, 2명으로 나뉘며 가게 이름을 조 이름으로 바꿀 수 있어요.",
       "명단을 붙여넣으면 한 사람당 오리 한 마리가 출발해요. 결승선을 통과한 순서로 발표 순번을 정하고 기록을 초 단위로 비교하세요.",
@@ -41,7 +41,7 @@
     ],
     "copy": [
       "Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the draw history as a CSV file.",
-      "Pick numbers from 1 to 100 or set a smaller upper limit. Draw six from 45 for a raffle, or paste your own ticket numbers into Custom List.",
+      "Draw numbers from 1 to 100 or create a ticket range and skip missing numbers. Paste an Excel list or draw 6 from 45.",
       "Set one first prize and three runner-up spots. Watch the marbles hit the last paddle. The first four through the bus door take the prizes in arrival order.",
       "For eight players, set up three stalls and choose Balance. The stalls take three, three and two players. Rename each stall for the group it represents.",
       "Paste a list to put one duck in the river per person. Use the order across the finish line for speaking turns and compare finish times in the results.",
@@ -66,7 +66,7 @@
     ],
     "copy": [
       "Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をCSVに保存できます。",
-      "1〜100の範囲で上限と抽選数を指定します。45個から6個を引いたり、独自の抽選番号を貼り付けたりできます。",
+      "1〜100の番号を引くほか、抽選券の範囲を指定して欠番を除外できます。Excelの名簿貼り付けや45個から6個の抽選にも対応。",
       "1等1人、2等3人と設定します。回転する羽根を抜けてバスの入口に入った順に、先着4人の当選が決まります。",
       "8人を3組にするには屋台を3つ用意し、均等に分けます。定員は3人、3人、2人。屋台名を班名に変更できます。",
       "名簿を貼り付けると1人に1羽のアヒルが割り当てられます。ゴール順を発表順に使い、着順とタイムを確認できます。",
@@ -91,7 +91,7 @@
     ],
     "copy": [
       "从 Excel 粘贴名单，转动转盘抽取一个名字。可以自动移除已中奖者，并将抽奖记录保存为 CSV 文件。",
-      "在 1 到 100 之间设置号码上限和抽取数量。可以从 45 个号码中抽 6 个，也可以粘贴自己的抽奖号码。",
+      "可在1到100中抽号，也可设定抽奖券范围并排除空号。支持粘贴 Excel 名单和45选6。",
       "把一等奖设为 1 人、二等奖设为 3 人。弹珠穿过旋转挡板后，最先进入车门的四人按进门顺序获奖。",
       "8 人分 3 组时，设置 3 个摊位后选择平均分配，名额分别为 3、3、2。摊位名可以改成组名。",
       "粘贴名单，每人对应一只小鸭。按小鸭过终点的先后排出演讲顺序，还能查看每个人的用时。",
@@ -116,7 +116,7 @@
     ],
     "copy": [
       "貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 CSV 檔。",
-      "在 1 到 100 之間設定號碼上限和抽取數量。可從 45 個號碼抽出 6 個，也能貼上自訂的抽獎券號碼。",
+      "從1到100抽號，或設定抽獎券範圍並排除缺號。支援貼上 Excel 名單和45選6。",
       "設定頭獎 1 人、二獎 3 人。彈珠通過旋轉擋板後，最先進入車門的四人依上車順序得獎。",
       "8 人分成 3 組時，先設 3 個攤位再按平均分配，名額就是 3、3、2。攤位名稱可以改成組名。",
       "貼上名單，每人分到一隻小鴨。依小鴨通過終點的先後決定報告順序，並可比較完賽時間。",
@@ -141,7 +141,7 @@
     ],
     "copy": [
       "Pega nombres de Excel y gira la ruleta para elegir uno. Puedes excluir a los ganadores y guardar el historial en CSV.",
-      "Elige un límite entre 1 y 100 y cuántos números sacar. Prueba con 6 de 45 o pega los números de tus boletos.",
+      "Sortea números del 1 al 100 o genera boletos y excluye los que faltan. También puedes pegar una lista de Excel o sacar 6 de 45.",
       "Reserva una plaza para el primer premio y tres para el segundo premio. Tras pasar la paleta giratoria, las cuatro primeras canicas que suban al autobús ganan por orden de llegada.",
       "Para ocho personas, crea tres puestos y reparte las plazas en 3, 3 y 2. Pon el nombre de cada equipo en su puesto.",
       "Pega la lista y asigna un pato a cada persona. El orden de llegada marca los turnos de exposición. Compara los tiempos en la tabla.",
@@ -166,7 +166,7 @@
     ],
     "copy": [
       "Cole nomes do Excel e gire a roleta para sortear uma pessoa. Remova os ganhadores automaticamente e salve o histórico em CSV.",
-      "Escolha um limite de 1 a 100 e quantos números sortear. Sorteie 6 entre 45 ou cole os números dos seus bilhetes.",
+      "Sorteie de 1 a 100 ou crie bilhetes e exclua os números ausentes. Cole uma lista do Excel ou sorteie 6 de 45.",
       "Reserve uma vaga para o primeiro prêmio e três para o segundo prêmio. Depois da pá giratória, as quatro primeiras bolinhas que entrarem no ônibus ganham pela ordem de chegada.",
       "Para oito pessoas, crie três barracas e distribua as vagas em 3, 3 e 2. Troque o nome de cada barraca pelo nome da equipe.",
       "Cole a lista para colocar um pato por pessoa no rio. Use a ordem de chegada para as apresentações e compare os tempos de cada pato.",
@@ -191,7 +191,7 @@
     ],
     "copy": [
       "Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als CSV speichern.",
-      "Wähle eine Obergrenze von 1 bis 100 und die Anzahl der Ziehungen. Ziehe 6 aus 45 oder füge eigene Losnummern ein.",
+      "Ziehe Zahlen von 1 bis 100 oder erstelle Losnummern mit Lücken. Du kannst auch eine Excel-Liste einfügen oder 6 aus 45 ziehen.",
       "Lege einen ersten und drei zweite Preise fest. Hinter dem letzten Drehkreuz entscheidet die Reihenfolge, in der die ersten vier Kugeln in den Bus rollen.",
       "Lege für acht Personen drei Stände an. Die gleichmäßige Verteilung ergibt 3, 3 und 2 Plätze. Benenne die Stände nach deinen Gruppen.",
       "Füge die Liste ein. Jede Person erhält eine Ente. Die Zielreihenfolge bestimmt, wer wann vorträgt. Vergleiche die Zeiten im Ergebnis.",
@@ -216,7 +216,7 @@
     ],
     "copy": [
       "Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format CSV.",
-      "Fixez la limite entre 1 et 100 et le nombre de numéros à tirer. Tirez 6 numéros sur 45 ou collez vos numéros de tickets.",
+      "Tirez des numéros de 1 à 100 ou créez une série de billets avec des exclusions. Collez une liste Excel ou tirez 6 numéros sur 45.",
       "Prévoyez un premier prix et trois deuxièmes prix. Après la roue à pales, les quatre premières billes à entrer dans le bus gagnent dans leur ordre d’arrivée.",
       "Pour huit personnes, créez trois stands et répartissez les places en 3, 3 et 2. Donnez à chaque stand le nom de son groupe.",
       "Collez la liste pour attribuer un canard à chaque personne. L’ordre d’arrivée donne l’ordre de passage. Comparez les temps dans les résultats.",
@@ -241,7 +241,7 @@
     ],
     "copy": [
       "Excel से नाम चिपकाएँ और एक नाम चुनने के लिए पहिया घुमाएँ। विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।",
-      "1 से 100 तक की ऊपरी सीमा और कितने नंबर निकालने हैं, तय करें। 45 में से 6 नंबर चुनें या अपने टिकट नंबर चिपकाएँ।",
+      "1 से 100 तक नंबर चुनें या टिकट की सीमा बनाकर छूटे नंबर हटाएँ। Excel की सूची पेस्ट करें या 45 में से 6 निकालें।",
       "पहले पुरस्कार के लिए एक और दूसरे के लिए तीन जगह रखें। घूमते पंखे को पार करके बस में पहुँचने वाली पहली चार गेंदों को क्रम से पुरस्कार मिलेंगे।",
       "आठ लोगों के लिए तीन स्टॉल बनाएँ। बराबर बाँटने पर 3, 3 और 2 जगह मिलेंगी। हर स्टॉल को उसकी टीम का नाम दें।",
       "सूची चिपकाएँ। हर व्यक्ति को एक बत्तख मिलेगी। मंज़िल पर पहुँचने के क्रम से प्रस्तुति की बारी तय करें और समय की तुलना करें।",
@@ -266,7 +266,7 @@
     ],
     "copy": [
       "الصق قائمة الأسماء من Excel وأدر العجلة لاختيار اسم. يمكنك استبعاد الفائزين تلقائيًا وحفظ سجل القرعة بصيغة CSV.",
-      "حدد الحد الأعلى من 1 إلى 100 وعدد الأرقام المطلوبة. اسحب 6 أرقام من أصل 45 أو الصق أرقام التذاكر الخاصة بك.",
+      "اسحب أرقامًا من 1 إلى 100 أو أنشئ نطاق تذاكر واستبعد الأرقام الناقصة. يمكنك لصق قائمة من Excel أو سحب 6 من 45.",
       "خصص جائزة أولى واحدة وثلاث جوائز ثانية. بعد تجاوز الحاجز الدوار تفوز أول أربع كرات تدخل الحافلة بترتيب وصولها.",
       "لثمانية أشخاص أنشئ ثلاثة أكشاك ووزع المقاعد بالتساوي لتحصل على 3 و3 و2. سمّ كل كشك باسم فريقه.",
       "الصق القائمة لتحصل على بطة لكل مشارك. يحدد عبور خط النهاية ترتيب العروض ويمكنك مقارنة أوقات الوصول.",
@@ -291,7 +291,7 @@
     ],
     "copy": [
       "Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в CSV.",
-      "Укажите верхнюю границу от 1 до 100 и количество чисел. Выберите 6 из 45 или вставьте свои номера билетов.",
+      "Выберите числа от 1 до 100 или задайте диапазон билетов и пропуски. Можно вставить список из Excel или выбрать 6 из 45.",
       "Задайте одно первое место и три вторых. После вращающейся лопасти призы получают первые четыре шарика в порядке посадки в автобус.",
       "Для восьми участников создайте три киоска. При равномерном распределении получится 3, 3 и 2 места. Назовите киоски по именам команд.",
       "Вставьте список имён. У каждого участника своя утка. Сравните время на финише и используйте порядок прихода для выступлений.",
@@ -316,7 +316,7 @@
     ],
     "copy": [
       "Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam CSV.",
-      "Tentukan batas atas dari 1 hingga 100 dan jumlah angka. Ambil 6 dari 45 atau tempel nomor tiket sendiri.",
+      "Undi angka 1 sampai 100 atau buat rentang tiket dan lewati nomor yang kosong. Tempel daftar Excel atau pilih 6 dari 45.",
       "Atur satu hadiah utama dan tiga hadiah kedua. Setelah melewati baling-baling, empat kelereng pertama yang masuk bus mendapat hadiah sesuai urutan masuk.",
       "Untuk delapan orang, buat tiga kios dan bagi tempat menjadi 3, 3, dan 2. Ganti nama kios sesuai nama kelompok.",
       "Tempel daftar untuk memberi setiap orang satu bebek. Gunakan urutan finis sebagai giliran presentasi dan bandingkan catatan waktunya.",
@@ -341,7 +341,7 @@
     ],
     "copy": [
       "Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları CSV olarak kaydedebilirsiniz.",
-      "Üst sınırı 1 ile 100 arasında belirleyin ve kaç sayı çekileceğini seçin. 45 sayıdan 6 tane çekin veya bilet numaralarını yapıştırın.",
+      "1 ile 100 arasında sayı çekin veya bilet aralığı oluşturup eksik sayıları atlayın. Excel listesi yapıştırın ya da 45’ten 6 sayı seçin.",
       "Bir birincilik ve üç ikincilik ödülü belirleyin. Dönen kanadı geçip otobüse giren ilk dört bilye sırayla ödül alır.",
       "Sekiz kişi için üç tezgâh açın. Dengeli dağılımla 3, 3 ve 2 yer ayrılır. Tezgâhlara grup adlarını verin.",
       "Listeyi yapıştırın. Her kişiye bir ördek düşer. Sunum sırasını bitiş çizgisinden geçişe göre belirleyin ve süreleri karşılaştırın.",
@@ -366,7 +366,7 @@
     ],
     "copy": [
       "Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in CSV.",
-      "Scegli il limite da 1 a 100 e quanti numeri estrarre. Prova con 6 su 45 oppure incolla i numeri dei biglietti.",
+      "Estrai numeri da 1 a 100 o crea biglietti escludendo i numeri mancanti. Puoi incollare da Excel o estrarre 6 numeri su 45.",
       "Imposta un primo premio e tre secondi premi. Dopo la pala rotante, le prime quattro biglie che entrano nel bus vincono in ordine di arrivo.",
       "Per otto persone crea tre bancarelle. La distribuzione uniforme assegna 3, 3 e 2 posti. Rinomina le bancarelle con i nomi dei gruppi.",
       "Incolla la lista per assegnare una paperella a ciascuno. Usa la classifica per i turni di presentazione e confronta i tempi di arrivo.",
@@ -391,7 +391,7 @@
     ],
     "copy": [
       "Dán tên từ Excel rồi quay để chọn một người. Bạn có thể tự động loại người đã trúng và lưu kết quả dưới dạng CSV.",
-      "Chọn giới hạn trên từ 1 đến 100 và số lượng cần rút. Thử lấy 6 số trong 45 số hoặc dán danh sách số vé.",
+      "Bốc số từ 1 đến 100 hoặc tạo dãy vé và bỏ số bị thiếu. Bạn có thể dán danh sách Excel hoặc bốc 6 số trong 45 số.",
       "Đặt một giải nhất và ba giải nhì. Sau khi vượt qua cánh quạt, bốn viên bi lên xe buýt đầu tiên nhận giải theo thứ tự lên xe.",
       "Với tám người, tạo ba quầy và chia đều để có 3, 3 và 2 chỗ. Đặt tên cho từng quầy theo tên nhóm.",
       "Dán danh sách để mỗi người có một chú vịt. Dùng thứ tự về đích làm lượt thuyết trình và so sánh thời gian của từng người.",
@@ -416,7 +416,7 @@
     ],
     "copy": [
       "วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็น CSV ได้",
-      "กำหนดเลขสูงสุดตั้งแต่ 1 ถึง 100 และจำนวนที่ต้องการสุ่ม ลองสุ่ม 6 จาก 45 หมายเลข หรือวางเลขบัตรของคุณ",
+      "สุ่มเลข 1 ถึง 100 หรือสร้างช่วงเลขบัตรและข้ามเลขที่ขาดไป วางรายการจาก Excel หรือสุ่ม 6 จาก 45 ได้",
       "ตั้งรางวัลที่หนึ่ง 1 คน และรางวัลที่สอง 3 คน ลูกแก้วสี่ลูกแรกที่ผ่านใบพัดและเข้าประตูรถจะได้รับรางวัลตามลำดับ",
       "ถ้ามีแปดคน ให้ตั้งสามร้านแล้วแบ่งเท่า ๆ กัน จะได้ 3, 3 และ 2 ที่นั่ง ตั้งชื่อร้านตามกลุ่มได้",
       "วางรายชื่อเพื่อให้แต่ละคนได้เป็ดหนึ่งตัว ใช้ลำดับเข้าเส้นชัยเป็นลำดับนำเสนอและเปรียบเทียบเวลาได้",
@@ -441,7 +441,7 @@
     ],
     "copy": [
       "Plak namen uit Excel en draai aan het rad. Je kunt winnaars automatisch uitsluiten en de uitslag opslaan als CSV.",
-      "Kies een bovengrens van 1 tot 100 en het aantal getallen. Trek 6 uit 45 of plak je eigen lotnummers.",
+      "Trek nummers van 1 tot 100 of maak een reeks loten en sla ontbrekende nummers over. Plak uit Excel of trek 6 uit 45.",
       "Stel één eerste prijs en drie tweede prijzen in. Na de draaiende schoep winnen de eerste vier knikkers in de volgorde waarin ze de bus in rollen.",
       "Maak voor acht personen drie kraampjes. Bij een gelijke verdeling krijgen ze 3, 3 en 2 plaatsen. Geef elk kraampje de naam van een groep.",
       "Plak de lijst zodat iedereen een eend krijgt. Gebruik de finishvolgorde voor spreekbeurten en vergelijk de tijden.",

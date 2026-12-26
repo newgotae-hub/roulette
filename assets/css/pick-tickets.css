@@ -1,0 +1,53 @@
+/* Optional number series in the existing draw controls. */
+#ticket-open{display:flex;align-items:center;justify-content:center;gap:7px;width:100%;min-height:41px;line-height:1.38;margin:13px 0 0;padding:8px 10px;background:#fff;color:#233654;font-size:14px;font-weight:650;border:1px solid #dce3eb;border-radius:11px;text-align:start;overflow-wrap:anywhere}
+#ticket-open:hover:not(:disabled){background:#f4f7fa}
+#ticket-open span{font-size:17px;line-height:1;font-weight:520;color:#55718a}
+#ticket-dialog{box-sizing:border-box;position:fixed;inset:0;margin:auto;padding:24px;width:min(495px,calc(100% - 24px));max-width:100%;height:fit-content;max-height:calc(100dvh - 32px);overflow:auto;overscroll-behavior:contain;border:none;border-radius:22px;background:#fff;color:#142035;font:inherit;box-shadow:0 20px 88px #0f1f3538;line-height:1.5;overflow-wrap:anywhere}
+#ticket-dialog:not([open]),#ticket-dialog [hidden]{display:none}
+#ticket-dialog::backdrop{background:rgb(17 27 43 / .44)}
+#ticket-dialog h2{font-size:21px;line-height:1.4;font-weight:760;letter-spacing:-.03em}
+#ticket-dialog p{font-size:14px;line-height:1.58;margin:0;color:#516077}
+#ticket-dialog #ticket-tip{margin:7px 0 17px}
+#ticket-dialog label{display:block;font-size:14px;line-height:1.35;font-weight:650;text-align:start;min-width:0}
+.ticket-fields{display:grid;grid-template-columns:1fr 1fr .9fr;align-items:end;gap:10px;margin-bottom:15px}
+#ticket-dialog :is(input[type=text],textarea){display:block;background:#f8fafc;border:1px solid #d9e1ec;border-radius:10px;padding:9px 10px;font-size:16px;font-weight:530;width:100%;box-sizing:border-box;margin-top:7px;color:#142035;font-variant-numeric:tabular-nums;text-align:start}
+#ticket-dialog textarea{min-height:68px;resize:vertical}
+#ticket-check{display:flex!important;align-items:flex-start;gap:9px;margin-block:15px;font-weight:560!important}
+#ticket-check input{flex:none;width:18px;height:18px;margin-top:1px;accent-color:#212f44}
+#ticket-check:has(input:disabled){color:#66748a}
+#ticket-preview{background:#f0f4f9;border-radius:12px;padding:12px 14px}
+#ticket-counts{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px 14px;font-size:13px}
+#ticket-counts b{margin-inline-start:4px;font-size:15px;font-weight:750}
+#ticket-dialog #ticket-sample{margin-top:4px;line-height:1.6;font-size:13px;font-variant-numeric:tabular-nums}
+#ticket-dialog #ticket-error{color:#a2291e;font-weight:620}
+#ticket-dialog #ticket-warn{margin-top:9px}
+.ticket-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.7fr);gap:9px;margin-top:18px}
+.ticket-actions button{font-size:15px;line-height:1.4;font-weight:650;min-height:44px;padding:8px;border:1px solid #dde2eb;border-radius:12px}
+#ticket-apply{color:white;background:#172437;border-color:#172437}
+#ticket-apply:disabled{background:#8b94a1;border-color:#8b94a1;cursor:default}
+#ticket-dialog :is(input,textarea,button):focus-visible,#ticket-open:focus-visible{outline:3px solid #44799f;outline-offset:2px}
+body:has(#ticket-dialog[open]){overflow:hidden}
+.ticket-guide{border-bottom:1px solid var(--rp-line,#dde1e7);padding-bottom:20px;margin-bottom:20px}
+.ticket-guide p{margin-top:10px}
+.ticket-guide bdi{font-weight:640;white-space:nowrap}
+@media(max-width:470px){#ticket-dialog{padding:18px}#ticket-dialog h2{font-size:19px}.ticket-fields{grid-template-columns:1fr 1fr;gap:12px}.ticket-fields label:last-child{grid-column:1/-1}#ticket-dialog #ticket-tip{font-size:13px}#ticket-dialog #ticket-check{font-size:13px}}
+
+#lotto-controls-panel #btn-quick-draw{white-space:normal;line-height:1.35;height:auto;overflow-wrap:anywhere}
+#lotto-controls-panel #btn-quick-draw .rp-icon{flex:none}
+#lotto-controls-panel #label-btn-quick{min-width:0;overflow-wrap:anywhere}
+#lotto-controls-panel label:has(#toggle-sound:focus-visible){outline:2px solid #436c95;outline-offset:3px}
+@media(max-width:1023px){
+  .rp-lotto-grid #lotto-controls-panel > div > div:last-child{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr)}
+  #lotto-controls-panel > div > div:last-child :is(label,div,span){min-width:0;overflow-wrap:anywhere}
+  #lotto-controls-panel #label-speed-val{flex:none}
+  #lotto-controls-panel :has(>#toggle-sound){flex:none}
+}
+
+@media(max-width:450px){
+  .rp-lotto-grid #lotto-controls-panel > div > div:last-child {grid-template-columns:1fr;gap:11px}
+  #lotto-controls-panel > div > div:last-child > div:has(#slider-speed){display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+  #lotto-controls-panel > div > div:last-child > div:has(#slider-speed) > div{gap:9px;flex-wrap:wrap}
+  #lotto-controls-panel #slider-speed{flex:1;min-width:90px;margin-top:0}
+}
+#ticket-unique{margin:0 0 7px;font-size:13px;line-height:1.4;color:#805023;text-align:start;overflow-wrap:anywhere}
+#ticket-unique[hidden]{display:none}

@@ -440,7 +440,7 @@
           speed1: 'Langsam',
           speed2: 'Normal',
           speed3: 'Schnell',
-          btnQuick: 'Animation überspringen (Schnellziehung)',
+          btnQuick: 'Schnellziehung',
           btnDraw: 'Ziehung starten',
           statusReady: 'Einstellungen prüfen und Start drücken.',
           statusDrawing: 'Ziehung läuft...',
@@ -1147,6 +1147,59 @@
     return 34;
   }
 
+  function setupTickets(){
+    const byId=id=>document.getElementById('ticket-'+id);
+    const modal=byId('dialog'),open=byId('open'),apply=byId('apply');
+    if(!modal||!open||!window.PickTickets)return;
+    const history=byId('history'),warn=byId('warn'),first=byId('first');
+    const messages=JSON.parse(byId('errors').textContent);
+    const fmt=new Intl.NumberFormat(state.locale).format;
+    let prior=[];
+    function preview(){
+      const data=window.PickTickets.build({
+        start:first.value,end:byId('last').value,prefix:byId('prefix').value,
+        skip:byId('skip').value,previous:history.checked?prior:[]
+      });
+      const {names,error,token}=data;
+      apply.disabled=!!error;
+      byId('counts').hidden=!names;
+      byId('ready').textContent=names?fmt(names.length)+' / '+fmt(data.size):'';
+      byId('omitted').textContent=names?fmt(data.excluded+data.history):'';
+      byId('error').hidden=!error;
+      byId('error').textContent=error?messages[error]+(token?' · '+token:''):'';
+      const show=names?.length>6?[...names.slice(0,3),'…',...names.slice(-2)]:names||[];
+      byId('sample').textContent=show.join(' · ');
+      byId('sample').hidden=!show.length;
+      return error?null:names;
+    }
+    open.addEventListener('click',()=>{
+      if(state.drawing)return;
+      prior=state.history.flatMap(row=>row.results);
+      history.disabled=prior.length===0;
+      history.checked=!history.disabled;
+      warn.hidden=!ui.inpCustomList.value.trim();
+      preview();modal.showModal();first.select();
+    });
+    modal.addEventListener('input',preview);
+    history.addEventListener('change',preview);
+    modal.addEventListener('close',()=>{prior=[]});
+    byId('cancel').addEventListener('click',()=>modal.close());
+    apply.addEventListener('click',()=>{
+      const pool=preview();
+      if(!pool||state.drawing)return;
+      if(window.RPickPaste)window.RPickPaste.replace(ui.inpCustomList,pool);
+      else ui.inpCustomList.value=pool.join('\n');
+      ui.inpCustomList.scrollTop=0;
+      if(state.mode==='custom')preparePool();
+      else switchTab('custom');
+      modal.close();
+      ui.inpDrawCustom.focus();
+      ui.inpDrawCustom.select();
+    });
+    ui.btnTicket=open;
+    ui.skipLabel=messages.finish;
+  }
+
   function setupDraw() {
     const grid = document.getElementById('lotto-controls-panel').parentNode;
     grid.classList.add('rp-lotto-grid');
@@ -1511,9 +1564,12 @@
     state.raf = state.balls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? requestAnimationFrame(loop) : null;
   }
 
-  function pickNextBallId(available, skip) {
+  function pickNextBallId(available) {
     if (!available.length) return null;
-    return Random.choice(available);
+    if(window.PickTickets&&Random.index)return window.PickTickets.take(available,Random.index(available.length));
+    const id=Random.choice(available);
+    available.splice(available.indexOf(id),1);
+    return id;
   }
 
   function initEngine(pool) {
@@ -1524,8 +1580,18 @@
     loop();
   }
 
+  function customPool(){
+    const rows = window.RPickPaste ? RPickPaste.entries(ui.inpCustomList) : parseEntries(ui.inpCustomList.value, {allowDuplicates:true});
+    const unique = Array.from(new Set(rows)),note=document.getElementById('ticket-unique');
+    if(note){
+      note.hidden=rows.length===unique.length;
+      note.querySelector('b').textContent=unique.length+' / '+rows.length;
+    }
+    return unique;
+  }
+
   function syncCustomPoolSmooth() {
-    const nextPool = Array.from(new Set(window.RPickPaste ? RPickPaste.entries(ui.inpCustomList) : parseEntries(ui.inpCustomList.value, { allowDuplicates: false })));
+    const nextPool = customPool();
     const radius = getBallRadius(nextPool.length);
 
     if (!state.balls.length) {
@@ -1566,7 +1632,7 @@
       const total = ui.inpTotal.validity.valid && ui.inpTotal.value !== '' ? Number(ui.inpTotal.value) : 0;
       for (let i = 1; i <= total; i++) state.pool.push(String(i));
     } else {
-      state.pool = Array.from(new Set(window.RPickPaste ? RPickPaste.entries(ui.inpCustomList) : parseEntries(ui.inpCustomList.value, { allowDuplicates: false })));
+      state.pool = customPool();
     }
     state.availableIds = state.pool.map((_, i) => i);
     state.currentResult = [];
@@ -1609,11 +1675,14 @@
       !count ? t('statusErrorNum') :
       left && count > left ? shortage : '';
     ui.remaining.textContent = remaining + ' ' + left + ' / ' + state.pool.length;
-    ui.statusBanner.textContent = state.drawing ? t('statusDrawing') : error || (state.currentResult.length ? t('statusDone') : '');
+    const done = state.currentResult.length ? t('statusDone') : '';
+    ui.statusBanner.textContent = state.drawing ? t('statusDrawing') : [done,error].filter(Boolean).join(' ');
     ui.statusBanner.classList.toggle('rp-draw-error', !state.drawing && !!error);
-    for (const button of [ui.btnDraw, ui.btnDrawMobile, ui.btnQuick]) {
+    for (const button of [ui.btnDraw, ui.btnDrawMobile]) {
       if (button) button.disabled = state.drawing || !left || !!error;
     }
+    ui.btnQuick.disabled=state.drawing?state.quickMode:!left||!!error;
+    document.getElementById('label-btn-quick').textContent=state.drawing&&ui.skipLabel?ui.skipLabel:t('btnQuick');
     for (const button of [ui.btnCopy, ui.btnSortOrder, ui.btnSortAsc]) button.disabled = state.drawing || !state.currentResult.length;
     for (const button of [ui.tabBasicBtn, ui.tabCustomBtn, ui.sliderSpeed]) button.disabled = state.drawing;
   }
@@ -1672,6 +1741,7 @@
     await new Promise((resolve) => {
       const started = performance.now();
       const tick = (now) => {
+        if(state.quickMode){fly.remove();resolve();return}
         const progress = Math.min(1, (now - started) / duration);
         const eased = 1 - Math.pow(1 - progress, 3);
         const sideDrift = Math.sin(Math.PI * eased) * curve;
@@ -1760,6 +1830,7 @@
     ui.inpDrawBasic.disabled = flag;
     ui.inpCustomList.disabled = flag;
     ui.inpDrawCustom.disabled = flag;
+    if (ui.btnTicket) ui.btnTicket.disabled = flag;
     updateAvailability();
   }
 
@@ -1789,6 +1860,7 @@
     }
     skip = skip || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     state.sortMode = 'order';
+    state.quickMode=skip;
     setLocked(true);
     state.currentResult = [];
     renderSlots([]);
@@ -1806,13 +1878,11 @@
 
     for (let i = 0; i < count; i++) {
       if (!available.length) break;
-      const selectedId = pickNextBallId(available, skip);
+      skip=skip||state.quickMode;
+      const selectedId = pickNextBallId(available);
       if (selectedId == null) break;
-      const pickIndex = available.indexOf(selectedId);
       const label = state.pool[selectedId];
       const picked = { id: selectedId, label };
-
-      available.splice(pickIndex, 1);
 
       const ball = state.balls.find((b) => b.id === selectedId);
       if (ball && !skip) {
@@ -1821,7 +1891,8 @@
         await new Promise((r) => setTimeout(r, suctionDelay));
       }
 
-      if (!skip) await animateResultTransfer(picked, speed);
+      if (!skip&&!state.quickMode) await animateResultTransfer(picked, speed);
+      skip=skip||state.quickMode;
 
       state.currentResult.push(picked);
       if (!skip) {
@@ -1931,7 +2002,10 @@
 
     ui.btnDraw.addEventListener('click', () => drawSequence(false));
     if (ui.btnDrawMobile) ui.btnDrawMobile.addEventListener('click', () => drawSequence(false));
-    ui.btnQuick.addEventListener('click', () => drawSequence(true));
+    ui.btnQuick.addEventListener('click', () => {
+      if(state.drawing){state.quickMode=true;ui.btnQuick.disabled=true;return}
+      drawSequence(true);
+    });
     ui.btnReset.addEventListener('click', preparePool);
     if (ui.btnResetMobile) ui.btnResetMobile.addEventListener('click', preparePool);
 
@@ -1963,6 +2037,7 @@
 
   try {
     setupDraw();
+    setupTickets();
     bind();
     applyI18n();
     switchTab(state.mode);

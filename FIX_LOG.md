@@ -8,6 +8,14 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-27
+
+### Support issued ticket ranges in all 18 number pickers
+
+- Preview up to 10,000 tickets with prefixes, leading zeros, missing ranges and optional exact exclusions from this tab. Indicate duplicate Excel rows before and after applying the list.
+- Keep the current draw when skipping the remaining animation. Use linear-time sampling without replacement and fix narrow German controls.
+- Tested 6,000 ranges, every draw path for seven tickets, a 10,000-ticket run, redraws and 18 mobile layouts.
+
 ## 2026-12-26
 
 ### Give each party game its own worked example
