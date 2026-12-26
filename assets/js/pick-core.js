@@ -27,7 +27,8 @@
   tools.push('bingo-card-generator');symbols.push('dices');names.push({"ko":"빙고","en":"Bingo","ja":"ビンゴ","zh-cn":"宾果","zh-tw":"賓果","es":"Bingo","fr":"Bingo","pt-br":"Bingo","de":"Bingo","it":"Bingo","nl":"Bingo","ru":"Бинго","hi":"बिंगो","ar":"بينغو","id":"Bingo","tr":"Bingo","vi":"Bingo","th":"บิงโก"}[lang]);
   tools.push('presentation-order');symbols.push('timer');names.push({"ko":"발표 순서","en":"Talk order","ja":"発表順","zh-cn":"发言顺序","zh-tw":"發表順序","es":"Exposiciones","fr":"Exposés","pt-br":"Apresentações","de":"Vorträge","it":"Presentazioni","nl":"Presentaties","ru":"Выступления","hi":"प्रस्तुति क्रम","ar":"ترتيب العروض","id":"Urutan presentasi","tr":"Sunum sırası","vi":"Lượt trình bày","th":"ลำดับนำเสนอ"}[lang]);
   tools.push('weighted-wheel');symbols.push('loader-pinwheel');names.push({"ko":"확률 룰렛","en":"Weighted wheel","ja":"確率ルーレット","zh-cn":"概率转盘","zh-tw":"機率轉盤","es":"Ruleta con pesos","fr":"Roue pondérée","pt-br":"Roleta com pesos","de":"Gewichtetes Rad","it":"Ruota ponderata","nl":"Gewogen rad","ru":"Колесо с весами","hi":"भार वाला पहिया","ar":"عجلة مرجّحة","id":"Roda berbobot","tr":"Ağırlıklı çark","vi":"Vòng quay có trọng số","th":"วงล้อถ่วงน้ำหนัก"}[lang]);
-  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin','bingo-card-generator','presentation-order','weighted-wheel'];
+  tools.push('classroom-jobs');symbols.push('clipboard-list');names.push({"ko":"당번표","en":"Classroom jobs","ja":"当番表","zh-cn":"值日表","zh-tw":"值日表","es":"Tareas de clase","fr":"Services de classe","de":"Klassendienste","pt-br":"Tarefas da turma","hi":"कक्षा की ड्यूटी","ar":"مهام الصف","ru":"Дежурства","id":"Piket kelas","tr":"Sınıf nöbeti","it":"Incarichi","vi":"Trực nhật","th":"เวรประจำวัน","nl":"Klassendienst"}[lang]);
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin','bingo-card-generator','presentation-order','weighted-wheel','classroom-jobs'];
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';
@@ -62,7 +63,7 @@
   const menuGroups=[
     ['roulette','weighted-wheel','luckydraw','ladder','dice','coinflip'],
     ['team-generator','bracket-maker','round-robin'],
-    ['seating-chart','presentation-order','bingo-card-generator','games','party']
+    ['seating-chart','classroom-jobs','presentation-order','bingo-card-generator','games','party']
   ];
   const moreText=document.createElement('span');
   moreText.textContent=allLabel;more.append(moreText);

@@ -3,13 +3,13 @@ const {esc,prefix}=require('./event-page');
 const format=require('./format-copy.json');
 const topics={
   'which-random-tool-to-use':['weighted','bracket','league','seating','presentation','bingo'],
-  'classroom-random-picker':['seating','presentation','bingo'],
+  'classroom-random-picker':['seating','jobs','presentation','bingo'],
   'balanced-team-generator':['format','bracket','league'],
   'fair-random-draw':['weighted'],
   'event-draw-checklist':['presentation','bingo'],
   'winner-records':['bracket','league']
 };
-const routes={format:'guides/tournament-format',weighted:'weighted-wheel',bracket:'bracket-maker',league:'round-robin',seating:'seating-chart',presentation:'presentation-order',bingo:'bingo-card-generator'};
+const routes={jobs:'classroom-jobs',format:'guides/tournament-format',weighted:'weighted-wheel',bracket:'bracket-maker',league:'round-robin',seating:'seating-chart',presentation:'presentation-order',bingo:'bingo-card-generator'};
 function enhance(html,lang,slug){
   if(slug==='tournament-format')return html;
   const base=prefix(lang),t=format[lang];

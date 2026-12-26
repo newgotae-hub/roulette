@@ -574,7 +574,7 @@ function layout(locale, slug, pageTitle, description, bodyContent) {
   return `<!doctype html>
 <html lang="${locale}"${dirAttr}>
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=9d39859f0c"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(description)}" />
@@ -621,7 +621,7 @@ ${bodyContent}
       </div>
     </div>
   </main>
-  <script src="/assets/js/pick-core.js?v=a716fc9852"></script>
+  <script src="/assets/js/pick-core.js?v=a20636c9f1"></script>
 </body>
 </html>
 `;

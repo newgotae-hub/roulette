@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-26
 
+### Class duty planner in all 18 languages
+
+- Added spreadsheet and team import, editable duty columns, date exclusions, school weeks, a continuing rotation, conflict checks for swaps, per-job counts, single-day display, print, local JSON and CSV. Added links from the class guide, team results and tool menu.
+- Tested 1,572 roster/job combinations across 160,716 schedule prefixes, leap days, carry-over, invalid saves and exchanges. Verified a 24-student, four-job rotation, team transfer, local save/reopen, CSV quoting and narrow screens across all locales.
+
 ### Select the right spreadsheet column in established draw tools
 
 - Kept simple lists and horizontal strips immediate. Tables and labeled columns now have a local, masked preview with header, optional identifier, duplicate count, replacement and cancel controls. The wheel, number picker, both ladder lists and party games choose a sensible initial field by context. Team score import retains its existing rules.

@@ -5,7 +5,7 @@ const { NON_KO_LOCALES } = require('./legal-shared');
 
 const root = path.resolve(__dirname, '..');
 const langs = NON_KO_LOCALES;
-const tools = ['roulette','luckydraw','ladder','team-generator','coinflip','dice','seating-chart','bracket-maker','round-robin','bingo-card-generator','presentation-order','weighted-wheel'];
+const tools = ['roulette','luckydraw','ladder','team-generator','coinflip','dice','seating-chart','bracket-maker','round-robin','bingo-card-generator','presentation-order','weighted-wheel','classroom-jobs'];
 const GAME_SLUGS = [
   'snake',
   'number-merge',
