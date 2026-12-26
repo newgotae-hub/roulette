@@ -414,7 +414,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--></head>
 
 <body data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
@@ -616,7 +616,26 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
+    <!--outcome--><section class="oc-lab" id="outcome-lab" data-kind="dice" aria-labelledby="oc-title" dir="ltr">
+<div class="oc-header"><h2 id="oc-title">คำนวณความน่าจะเป็นของผลรวมลูกเต๋า 6 หน้า</h2>
+<div class="oc-actions"><button type="button" id="oc-use"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg>ใช้จำนวนนี้</button><button type="button" id="oc-export" data-hits="กรณีที่ตรงเงื่อนไข" data-total="กรณีที่เป็นไปได้ทั้งหมด" data-trials="จำนวนครั้งที่ทดลอง"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>ตาราง CSV</button></div></div>
+<div class="oc-main">
+<div class="oc-controls">
+<div class="oc-fields">
+<label><span>จำนวนลูกเต๋า</span><select id="oc-n"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+<label><span>เงื่อนไข</span><select id="oc-op"><option value="eq" selected>เท่ากับ</option><option value="ge">อย่างน้อย</option><option value="le">ไม่เกิน</option></select></label>
+<label><span id="oc-value-label">ผลรวมแต้ม</span><select id="oc-target"><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7" selected>7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option></select></label>
+</div>
+<div class="oc-values" role="status" aria-atomic="true">
+<div class="oc-top"><span>ความน่าจะเป็น</span><strong id="oc-prob" dir="ltr">16.67%</strong></div>
+<div><span>กรณีที่ตรงเงื่อนไข / ทั้งหมด</span><bdi id="oc-ways" dir="ltr">6 / 36</bdi></div>
+<div><span id="oc-observed-label">ผลจริง</span><bdi id="oc-observed" dir="ltr">—</bdi></div>
+</div></div>
+<div class="oc-chart"><div class="oc-key"><span id="oc-label" dir="ltr">ผลรวมแต้ม = 7</span><bdi dir="ltr" id="oc-frac">1 / 6</bdi></div>
+<div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="2 · 2.78%" title="2 · 2.78%" aria-pressed="false" data-value="2"><i style="height:16.666666666666668%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 5.56%" title="3 · 5.56%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button><button type="button" class="oc-bar" aria-label="4 · 8.33%" title="4 · 8.33%" aria-pressed="false" data-value="4"><i style="height:50%"></i><b>4</b></button><button type="button" class="oc-bar" aria-label="5 · 11.11%" title="5 · 11.11%" aria-pressed="false" data-value="5"><i style="height:66.66666666666667%"></i><b>5</b></button><button type="button" class="oc-bar" aria-label="6 · 13.89%" title="6 · 13.89%" aria-pressed="false" data-value="6"><i style="height:83.33333333333333%"></i><b>6</b></button><button type="button" class="oc-bar" aria-label="7 · 16.67%" title="7 · 16.67%" aria-pressed="true" data-value="7"><i style="height:100%"></i><b>7</b></button><button type="button" class="oc-bar" aria-label="8 · 13.89%" title="8 · 13.89%" aria-pressed="false" data-value="8"><i style="height:83.33333333333333%"></i><b>8</b></button><button type="button" class="oc-bar" aria-label="9 · 11.11%" title="9 · 11.11%" aria-pressed="false" data-value="9"><i style="height:66.66666666666667%"></i><b>9</b></button><button type="button" class="oc-bar" aria-label="10 · 8.33%" title="10 · 8.33%" aria-pressed="false" data-value="10"><i style="height:50%"></i><b>10</b></button><button type="button" class="oc-bar" aria-label="11 · 5.56%" title="11 · 5.56%" aria-pressed="false" data-value="11"><i style="height:33.333333333333336%"></i><b>11</b></button><button type="button" class="oc-bar" aria-label="12 · 2.78%" title="12 · 2.78%" aria-pressed="false" data-value="12"><i style="height:16.666666666666668%"></i><b>12</b></button></div></div>
+</div>
+<div class="oc-notes"><p>ทอยลูกเต๋า 6 หน้าสองลูกแล้วได้ผลรวม 7 มีหกวิธี คู่ 1 กับ 6, 2 กับ 5 และ 3 กับ 4 สลับลำดับได้คู่ละสองแบบ จึงเป็น 6 จาก 36 แบบ หรือ 1/6 ส่วนผลรวม 12 ต้องออก 6 ทั้งสองลูกเท่านั้น จึงมีโอกาส 1/36</p><p>เปรียบเทียบเฉพาะรอบในหน้านี้ที่ใช้จำนวนเท่ากัน กดแท่งกราฟเพื่อดูความน่าจะเป็นของค่านั้นโดยตรง ถ้าทดลองไม่กี่ครั้ง สัดส่วนที่ได้อาจต่างจากทฤษฎีมาก</p></div>
+</section><!--/outcome--><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
         <div>
           <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">วิธีใช้งาน</h2>

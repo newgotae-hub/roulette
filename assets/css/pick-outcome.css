@@ -1,0 +1,79 @@
+/* Exact sums and head counts under the existing dice and coin workspaces. */
+.oc-lab{width:var(--rp-width);border:1px solid #dfe5ed;border-radius:20px;background:#fff;margin:3px auto 24px;padding:22px;color:#1a2639;font-size:15px;line-height:1.5;box-shadow:0 3px 7px #24355704}
+.oc-lab *{box-sizing:border-box}
+.oc-lab :where(button,select){font:inherit;color:inherit;cursor:pointer;touch-action:manipulation}
+.oc-lab :where(button,select):focus-visible{outline:3px solid #577391;outline-offset:2px}
+.oc-header,.oc-actions,.oc-actions button,.oc-key,.oc-values>div,.oc-main{display:flex;align-items:center;gap:12px}
+.oc-header,.oc-key,.oc-values>div{justify-content:space-between}
+.oc-header,.oc-actions{flex-wrap:wrap}
+.oc-header{padding-bottom:17px;border-bottom:1px solid #edf1f5}
+.oc-header h2{font-size:21px;font-weight:740;line-height:1.3;letter-spacing:-.035em;margin:0;overflow-wrap:anywhere}
+.oc-actions{gap:7px}
+.oc-actions button,.oc-fields select{min-height:40px;border:1px solid #dce3ea;border-radius:10px;background:white;padding:7px 12px;font-size:14px;line-height:1.35;font-weight:610}
+.oc-actions button{gap:7px;justify-content:center;color:#344a61}
+.oc-actions button:first-child{color:#fff;background:#20324b;border-color:transparent}
+.oc-actions button:enabled:hover{box-shadow:0 0 0 1px #a9b6c5}
+.oc-actions button:disabled{opacity:.55;cursor:default}
+.oc-actions button svg{flex:none}
+.oc-main{gap:clamp(18px,3vw,50px);align-items:stretch;margin-top:21px}
+.oc-controls{width:38%;min-width:352px}
+.oc-fields{display:grid;grid-template-columns:1fr 1.36fr 1fr;gap:9px;align-items:end}
+.oc-fields label{display:grid;min-width:0;gap:5px;color:#526175;font-size:13px;line-height:1.35;font-weight:600;overflow-wrap:anywhere}
+.oc-fields select{width:100%;font-size:15px;padding:7px;color:#203045;height:43px}
+.oc-values{margin-top:12px;border-radius:12px;background:#f4f6f9;padding:15px 17px;font-variant-numeric:tabular-nums}
+.oc-values>div{line-height:1.35;font-size:13px;color:#46566c}
+.oc-values>div+div{margin-top:8px}
+.oc-values bdi{color:#223651;font-size:14px;font-weight:645;text-align:end}
+.oc-values span{overflow-wrap:anywhere}
+.oc-values .oc-top{font-weight:610;font-size:15px}
+#oc-prob{font-size:27px;line-height:1.2;letter-spacing:-.045em;color:#155e51;font-weight:740;white-space:nowrap}
+.oc-chart{min-width:0;flex:1;display:flex;flex-direction:column;gap:10px}
+.oc-key{padding-inline:2px;font-weight:680;color:#263c55;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.oc-key bdi{font-weight:610;color:#4a607c;font-size:14px;text-align:end}
+#oc-graph{min-height:182px;position:relative;flex:1;display:flex;gap:0;align-items:stretch;overflow-x:auto;overflow-y:hidden;scrollbar-width:thin;padding:2px;background:repeating-linear-gradient(to top, transparent 0, transparent calc(25% - 1px),#e9eef4 calc(25% - 1px),#e9eef4 25%) 0 0/100% calc(100% - 30px) no-repeat}
+#oc-graph .oc-bar{background:transparent;position:relative;flex:1 0 32px;border:0;padding:0 3px 29px;display:flex;align-items:flex-end;justify-content:center;color:#526379;font-size:13px;min-width:0;font-variant-numeric:tabular-nums}
+#oc-graph .oc-bar:focus-visible{outline-offset:-3px;border-radius:7px}
+.oc-bar i{display:block;border-radius:5px 5px 2px 2px;background:#cbd7e5;width:100%;max-width:78px;min-height:2px}
+.oc-bar[aria-pressed=true] i{background:#397968}
+#oc-graph .oc-focus{color:#183c35}
+.oc-bar.oc-focus i{background:#145d4c}
+.oc-bar:hover i{box-shadow:0 0 0 2px #758ba4}
+.oc-bar b{position:absolute;bottom:3px;font-weight:550}
+.oc-bar.oc-focus b{font-weight:800}
+.oc-notes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px;border-top:1px solid #edf1f5;padding-top:16px;margin-top:21px}
+.oc-lab:lang(ko){word-break:keep-all;overflow-wrap:anywhere}
+.oc-notes p{font-size:14px;line-height:1.8;color:#47576e;margin:0;overflow-wrap:anywhere}
+@media(max-width:950px){
+ .oc-lab{padding:17px}
+ .oc-controls{min-width:324px}
+ .oc-actions button{min-height:44px}
+ .oc-fields select{font-size:16px}
+}
+@media(max-width:760px){
+ .oc-main{display:grid;grid-template-columns:minmax(0,1fr);margin-top:14px;gap:16px}
+ .oc-lab{padding:15px;border-radius:16px}
+ .oc-header{padding-bottom:13px;align-items:stretch}
+ .oc-header h2{font-size:19px}
+ .oc-actions button{font-size:13px;padding:8px;gap:5px}
+ .oc-actions{gap:6px}
+ .oc-controls{width:100%;min-width:0}
+ .oc-values{padding:13px}
+ #oc-graph{height:180px;flex:none}
+ #oc-graph .oc-bar{flex-basis:29px}
+ .oc-notes{grid-template-columns:1fr;gap:10px;padding-top:13px}
+}
+@media(max-width:460px){
+ .oc-fields{grid-template-columns:1fr 1fr}
+ .oc-fields label:nth-child(2){grid-row:2;grid-column:1/-1}
+ .oc-lab{padding-inline:12px}
+ #oc-graph .oc-bar{flex-basis:24px;padding-inline:2px;font-size:12px}
+ .oc-values bdi{max-width:65%;font-size:13px;overflow-wrap:anywhere}
+ #oc-prob{font-size:24px}
+ .oc-key{font-size:14px;flex-wrap:wrap;gap:5px}
+ .oc-key bdi{font-size:13px}
+}
+@media print{
+ .oc-lab{break-inside:avoid;box-shadow:none}
+ .oc-actions{display:none}
+ .oc-bar i{print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Compare exact dice and coin probabilities with actual rolls
+
+- Added localized probability calculators, example problems and accessible interactive distributions to all 36 existing dice and coin pages. Use exact, lower or upper tails and apply the count back to the live tool.
+- Track observations in memory per count and export numeric trial and outcome columns for spreadsheet use. No participant labels are included.
+- Verified 1,896 probability comparisons and direct enumeration, mobile rendering across all languages, actual throws, count switching and a 21-of-36 CSV round trip.
+
 ### Weighted wheel and probability experiment
 
 - Added a separate weighted wheel in 18 languages with explicit Excel column mapping, editable decimal weights, a slow stop and winner lookup under a fixed pointer. The regular wheel keeps its design and spin behavior.

@@ -444,7 +444,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--></head>
 
 <body data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
@@ -635,7 +635,26 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
+    <!--outcome--><section class="oc-lab" id="outcome-lab" data-kind="coin" aria-labelledby="oc-title" dir="ltr">
+<div class="oc-header"><h2 id="oc-title">Tính xác suất tung đồng xu ra mặt ngửa</h2>
+<div class="oc-actions"><button type="button" id="oc-use"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg>Dùng số lượng này</button><button type="button" id="oc-export" data-hits="Số trường hợp thuận lợi" data-total="Tổng số trường hợp" data-trials="Số lần thử"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Bảng CSV</button></div></div>
+<div class="oc-main">
+<div class="oc-controls">
+<div class="oc-fields">
+<label><span>Số đồng xu</span><select id="oc-n"><option value="1">1</option><option value="2">2</option><option value="3" selected>3</option><option value="4">4</option><option value="5">5</option><option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="9">9</option><option value="10">10</option><option value="11">11</option><option value="12">12</option><option value="13">13</option><option value="14">14</option><option value="15">15</option><option value="16">16</option><option value="17">17</option><option value="18">18</option><option value="19">19</option><option value="20">20</option></select></label>
+<label><span>Điều kiện</span><select id="oc-op"><option value="eq" selected>Đúng bằng</option><option value="ge">Ít nhất</option><option value="le">Nhiều nhất</option></select></label>
+<label><span id="oc-value-label">Số mặt ngửa</span><select id="oc-target"><option value="0">0</option><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option></select></label>
+</div>
+<div class="oc-values" role="status" aria-atomic="true">
+<div class="oc-top"><span>Xác suất lý thuyết</span><strong id="oc-prob" dir="ltr">37,5%</strong></div>
+<div><span>Trường hợp thuận lợi / có thể</span><bdi id="oc-ways" dir="ltr">3 / 8</bdi></div>
+<div><span id="oc-observed-label">Kết quả thực tế</span><bdi id="oc-observed" dir="ltr">—</bdi></div>
+</div></div>
+<div class="oc-chart"><div class="oc-key"><span id="oc-label" dir="ltr">Số mặt ngửa = 2</span><bdi dir="ltr" id="oc-frac">3 / 8</bdi></div>
+<div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="0 · 12,5%" title="0 · 12,5%" aria-pressed="false" data-value="0"><i style="height:33.333333333333336%"></i><b>0</b></button><button type="button" class="oc-bar" aria-label="1 · 37,5%" title="1 · 37,5%" aria-pressed="false" data-value="1"><i style="height:100%"></i><b>1</b></button><button type="button" class="oc-bar" aria-label="2 · 37,5%" title="2 · 37,5%" aria-pressed="true" data-value="2"><i style="height:100%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 12,5%" title="3 · 12,5%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button></div></div>
+</div>
+<div class="oc-notes"><p>Ba đồng xu có tám kết quả khi xét thứ tự. Có ba trường hợp ra đúng hai mặt ngửa. Với ít nhất hai mặt ngửa, tính thêm cả ba mặt ngửa thành bốn trường hợp. Đổi điều kiện để thấy xác suất từ 37,5% lên 50%.</p><p>Chỉ so sánh các lượt trên trang này có cùng số lượng. Chọn một cột để xem xác suất của đúng giá trị đó. Khi thử ít lần, kết quả có thể khác nhiều so với lý thuyết.</p></div>
+</section><!--/outcome--><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
         <div>
           <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Cách dùng</h2>

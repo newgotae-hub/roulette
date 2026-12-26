@@ -116,6 +116,7 @@ function build(lang,{titles,copy}) {
     const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
     let page=version(links(read(dir),lang));
     if(suffix==='team-generator/')page=teamLinks(page,lang);
+    if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
     page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
     if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');
     if(i===4||i===5)page=page.replace(/^ +(?:document.title = t\('title'\)|ui.meta(?:Og|Twitter)Title.setAttribute\('content', t\('[^']+'\)\)|ui.heroTitle.textContent = t\('heroTitle'\));\n/gm,'');
