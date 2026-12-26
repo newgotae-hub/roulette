@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Weighted wheel and probability experiment
+
+- Added a separate weighted wheel in 18 languages with explicit Excel column mapping, editable decimal weights, a slow stop and winner lookup under a fixed pointer. The regular wheel keeps its design and spin behavior.
+- Added per-choice odds for independent spins and an isolated 1,000-spin classroom experiment, plus local snapshots, history with original odds, export and print. Contained the rotating canvas so it cannot widen a narrow page.
+- Verified 49,824 spin endpoints, headers, duplicate names, zero and decimal weights, input validation, a file round trip and 18 mobile layouts. The experiment count totaled 1,000 without adding real drawings.
+
 ### Presentation order and speaker timer
 
 - Added an 18-language speaker schedule with Excel input and direct team import, locked slots, a time budget with changeovers, an enlarged timer, recorded elapsed times, print, CSV and paused local restore.

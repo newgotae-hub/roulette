@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="it" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>Ruota della fortuna con probabilità personalizzate | Randomly Pick</title><meta name="description" content="Assegna un peso a ogni scelta o incolla due colonne da Excel. La ruota mostra il settore e la probabilità di ogni risultato.">
+<link rel="canonical" href="https://randomly-pick.com/it/weighted-wheel/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/weighted-wheel/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/weighted-wheel/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/weighted-wheel/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/weighted-wheel/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/weighted-wheel/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/weighted-wheel/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/weighted-wheel/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/weighted-wheel/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/weighted-wheel/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/weighted-wheel/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/weighted-wheel/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/weighted-wheel/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/weighted-wheel/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/weighted-wheel/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/weighted-wheel/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/weighted-wheel/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/weighted-wheel/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/weighted-wheel/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/weighted-wheel/">
+<meta property="og:title" content="Ruota della fortuna con probabilità personalizzate | Randomly Pick"><meta property="og:description" content="Assegna un peso a ogni scelta o incolla due colonne da Excel. La ruota mostra il settore e la probabilità di ogni risultato.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/it/weighted-wheel/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=06a54bd320">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Ruota della fortuna con probabilità personalizzate","inLanguage":"it","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Assegna un peso a ogni scelta o incolla due colonne da Excel. La ruota mostra il settore e la probabilità di ogni risultato.","url":"https://randomly-pick.com/it/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="weighted-wheel">
+<a class="ev-skip" href="#ev-tool">Ruota della fortuna con probabilità personalizzate</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">Ruota della fortuna con probabilità personalizzate</h1><p id="hero-subtitle">Assegna un peso a ogni scelta o incolla due colonne da Excel. La ruota mostra il settore e la probabilità di ogni risultato.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-panel ww-input" aria-labelledby="ww-heading">
+<div class="ev-line"><h2 id="ww-heading">Scelta<span id="ev-count"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button ev-quiet" id="ww-undo" aria-label="Annulla" title="Annulla"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button ev-quiet" id="ww-clear" aria-label="Svuota" title="Svuota"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ww-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Incolla da Excel</span></button><button type="button" class="ev-button ev-quiet" id="ww-example"><span>Esempio</span></button></div>
+<div class="ww-row ww-captions"><span>Scelta</span><span>Peso</span><span>Probabilità</span></div>
+<div id="ww-rows"></div>
+<p id="ev-validation" role="alert" hidden></p>
+<div class="ww-mutate"><button type="button" class="ev-button ev-quiet" id="ww-add"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#plus"/></svg><span>Aggiungi scelta</span></button><button type="button" class="ev-button ev-quiet" id="ww-same"><span>Imposta tutti a 1</span></button></div>
+<label class="ev-line ww-duration">Durata (s)
+<select id="ww-duration"><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="12">12</option></select></label>
+<button type="button" class="ev-button ev-main" id="ww-small-spin"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#play"/></svg><span>Gira</span></button>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>I nomi vengono elaborati solo in questo browser.</small></div>
+</section>
+<section class="ww-center" aria-label="Ruota ponderata">
+<div class="ww-disc" dir="ltr">
+<div class="ww-clip"><canvas id="ww-wheel" width="1280" height="1280" aria-hidden="true"></canvas></div>
+<svg aria-hidden="true" width="39" height="44" viewBox="0 0 40 44" class="ww-pointer"><path d="M4 1Q2-1 1 4L17 40Q20 45 23 40L39 4Q38-1 34 1L20 7Z"/></svg>
+<button type="button" id="ww-spin" dir="auto">Gira</button>
+</div>
+<output id="ww-status" aria-live="polite"></output>
+</section>
+<section class="ev-panel ww-results" aria-labelledby="ww-heading-results">
+<div class="ev-line"><h2 id="ww-heading-results"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#history"/></svg>
+Cronologia <small id="ww-draws"></small></h2>
+<button type="button" class="ev-button ev-quiet" id="ww-clear-draws" aria-label="Cancella cronologia" title="Cancella cronologia"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<ol id="ww-history" reversed></ol>
+<div class="ev-actions"><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="Apri ruota" title="Apri ruota"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="Salva ruota" title="Salva ruota"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>Stampa</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div>
+</section>
+<section class="ev-panel ww-lab" aria-labelledby="ww-lab-heading">
+<div class="ev-toolbar"><h2 id="ww-lab-heading">Probabilità di uscire almeno una volta</h2><div class="ev-actions">
+<label for="ww-times">Numero di giri</label><select id="ww-times"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select>
+<button type="button" class="ev-button " id="ww-run"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Simula 1.000 giri</span></button></div></div>
+<div class="ww-data" tabindex="0"><table><thead><tr><th scope="col">Scelta</th><th scope="col">Peso</th><th scope="col">Probabilità</th><th scope="col">Probabilità di uscire almeno una volta</th><th scope="col">Uscite</th></tr></thead><tbody id="ww-stats"></tbody></table></div>
+</section>
+<dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Incolla da Excel</h2>
+<textarea id="ww-bulk" dir="auto" aria-label="Incolla da Excel" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
+<label>Colonna delle scelte<select id="ww-name-col"></select></label><label>Colonna dei pesi<select id="ww-weight-col"></select></label>
+<label class="ev-check"><input type="checkbox" id="ww-skip">La prima riga è un’intestazione</label>
+<p id="ww-help" role="status"></p>
+<div class="ev-actions"><button type="button" class="ev-button " id="ww-cancel"><span>Chiudi</span></button><button type="button" class="ev-button ev-main" id="ww-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Applica</span></button></div></dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">Cancellare la cronologia delle estrazioni?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Chiudi</button><button class="ev-button ev-main" value="yes">Applica</button></form>
+</dialog>
+</div>
+<section class="ev-guide" data-adsense-content="weighted-wheel" data-ad-after>
+<div><h2>Peso</h2><p>Assegna 5 parti al quiz, 3 alla lettura e 2 al disegno. In tutto sono 10 parti. Il quiz occupa metà ruota e ha il 50% di probabilità a ogni giro. La somma dei pesi può essere diversa da 100. Con peso zero escludi una scelta per il momento.</p></div>
+<div><h2>Incolla da Excel</h2><p>Copia da Excel le colonne delle scelte e dei pesi. Salta la prima riga se contiene intestazioni. Se hai solo le scelte, imposta tutti i pesi a 1. I nomi uguali mostrano il numero di riga. Quando la ruota si ferma, vince il settore sotto la freccia. La cronologia conserva la probabilità di quel giro.</p></div>
+<div><h2>Probabilità di uscire almeno una volta</h2><p>Con pesi invariati, la probabilità che il quiz non esca in tre giri indipendenti è 0,5 × 0,5 × 0,5, cioè il 12,5%. Quindi ha l’87,5% di probabilità di uscire almeno una volta. La simulazione di 1.000 giri calcola un nuovo conteggio senza cambiare la cronologia.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/it/">Ruota dei nomi</a><a href="/it/luckydraw/">Generatore di numeri casuali</a><a href="/it/bingo-card-generator/">Bingo</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/it/about/">Chi siamo</a><a id="footer-guides" href="/it/guides/">Guide</a><a id="footer-privacy" href="/it/privacy/">Informativa sulla privacy</a><a id="footer-terms" href="/it/terms/">Termini di servizio</a><a id="footer-contact" href="/it/contact/">Contatti</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Incolla da Excel","example":"Esempio","clear":"Svuota","hint":"Un nome per riga","undo":"Annulla","print":"Stampa","column":"Seleziona la colonna dei nomi","skip":"La prima riga è un’intestazione","all":"Tutte le celle","apply":"Applica","cancel":"Chiudi","privacy":"I nomi vengono elaborati solo in questo browser.","nav":"Ruota ponderata","title":"Ruota della fortuna con probabilità personalizzate","intro":"Assegna un peso a ogni scelta o incolla due colonne da Excel. La ruota mostra il settore e la probabilità di ogni risultato.","item":"Scelta","weight":"Peso","chance":"Probabilità","add":"Aggiungi scelta","duration":"Durata (s)","spin":"Gira","spinning":"In movimento","history":"Cronologia","clearHistory":"Cancella cronologia","invalid":"Inserisci un peso da 0 a 10000 con al massimo due decimali.","invalidName":"Usa da 1 a 80 caratteri per scelta.","zero":"Almeno un peso deve essere positivo.","range":"Inserisci da 1 a 200 scelte.","nameCol":"Colonna delle scelte","weightCol":"Colonna dei pesi","same":"Imposta tutti a 1","trials":"Numero di giri","atLeast":"Probabilità di uscire almeno una volta","experiment":"Simula 1.000 giri","observed":"Uscite","winner":"Risultato","save":"Salva ruota","load":"Apri ruota","badFile":"Scegli un file di ruota ponderata salvato qui.","confirm":"Cancellare la cronologia delle estrazioni?","labels":["Quiz","Lettura","Disegno"],"setup":"Assegna 5 parti al quiz, 3 alla lettura e 2 al disegno. In tutto sono 10 parti. Il quiz occupa metà ruota e ha il 50% di probabilità a ogni giro. La somma dei pesi può essere diversa da 100. Con peso zero escludi una scelta per il momento.","fair":"Copia da Excel le colonne delle scelte e dei pesi. Salta la prima riga se contiene intestazioni. Se hai solo le scelte, imposta tutti i pesi a 1. I nomi uguali mostrano il numero di riga. Quando la ruota si ferma, vince il settore sotto la freccia. La cronologia conserva la probabilità di quel giro.","learn":"Con pesi invariati, la probabilità che il quiz non esca in tre giri indipendenti è 0,5 × 0,5 × 0,5, cioè il 12,5%. Quindi ha l’87,5% di probabilità di uscire almeno una volta. La simulazione di 1.000 giri calcola un nuovo conteggio senza cambiare la cronologia."}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=facdc0d0b8"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
+<script src="/assets/js/pick-weighted.js?v=d03131da9e"></script>
+</body></html>

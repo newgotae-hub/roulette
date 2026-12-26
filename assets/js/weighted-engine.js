@@ -1,0 +1,94 @@
+/* Hundredths of a unit are the indivisible ticks. A spin stops on the center of a
+   random tick. Only after motion stops do we read the sector under the fixed pointer. */
+(function(root,factory){
+  if(typeof module==='object'&&module.exports)module.exports=factory();
+  else root.RPWeighted=factory();
+})(typeof window==='object'?window:globalThis,function(){
+  'use strict';
+  const limit=200,maxWeight=10000,maxLength=80,maxHistory=2000;
+  const integer=(n,lo,hi)=>Number.isInteger(n)&&n>=lo&&n<=hi;
+  const fraction=x=>x-Math.floor(x);
+  function ticks(value){
+    const raw=String(value).normalize('NFKC').trim().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632)
+      .replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[,٫]/g,'.').replace(/[٪%]$/,'').trim();
+    const parts=raw.match(/^(?:(\d+)(?:\.(\d{0,2}))?|\.(\d{1,2}))$/);
+    if(!parts)return null;
+    const result=Number(parts[1]||0)*100+Number((parts[2]||parts[3]||'').padEnd(2,'0'));
+    return integer(result,0,maxWeight*100)?result:null;
+  }
+  function compile(rows){
+    const errors=[],items=[];
+    if(!Array.isArray(rows)||!integer(rows.length,1,limit))return {errors:[{key:'range'}],total:0,items};
+    const names=rows.map(r=>r.name.trim()),counts=new Map();
+    for(const name of names)counts.set(name,(counts.get(name)||0)+1);
+    let total=0;
+    rows.forEach(({weight},i)=>{
+      const name=names[i],units=ticks(weight);
+      if(!name||Array.from(name).length>maxLength||/[\r\n\t]/.test(name))errors.push({key:'invalidName',i});
+      if(units===null)errors.push({key:'invalid',i});
+      if(units&&name){
+        const label=counts.get(name)>1?(i+1)+' · '+name:name;
+        items.push({name,label,i,units,start:total,end:total+units});
+        total+=units;
+      }
+    });
+    if(!errors.length&&!total)errors.push({key:'zero'});
+    if(errors.length)return {errors,total:0,items:[]};
+    return {items,total,errors};
+  }
+  function hit(model,k){
+    if(!integer(k,0,model.total-1))throw Error('Outside the wheel');
+    let lo=0,hi=model.items.length-1;
+    while(lo<hi){
+      const mid=(lo+hi)>>1;
+      if(k<model.items[mid].end)hi=mid;else lo=mid+1;
+    }
+    return model.items[lo];
+  }
+  function launch(total,turns,seconds,randomIndex){
+    if(!integer(total,1,limit*maxWeight*100)||!Number.isFinite(turns)||!integer(seconds,1,60))throw Error('Invalid spin');
+    const index=randomIndex(total);
+    if(!integer(index,0,total-1))throw Error('Outside the wheel');
+    const start=fraction(turns);
+    // Distance varies continuously by up to one revolution. With cubic easing
+    // angular speed is proportional to the square of the time still remaining.
+    const distance=Math.ceil(seconds*1.07)+fraction((index+.5)/total-start);
+    return {start,distance,seconds};
+  }
+  function position(spin,time){
+    const p=Math.max(0,Math.min(1,time/spin.seconds));
+    return spin.start+spin.distance*(1-(1-p)**3);
+  }
+  function readPointer(model,turns){
+    return hit(model,Math.floor(fraction(-turns)*model.total));
+  }
+  function chance(units,total,times){
+    if(!integer(total,1,limit*maxWeight*100)||!integer(units,0,total)||!integer(times,1,1000))throw Error('Invalid probability');
+    return units===0?0:units===total?1:-Math.expm1(times*Math.log1p(-units/total));
+  }
+  function experiment(model,n,randomIndex){
+    if(!integer(n,1,10000)||!model.total)throw Error('Invalid experiment');
+    const counts=new Map(model.items.map(({i})=>[i,0]));
+    for(let draw=0;draw<n;draw++){
+      const {i}=hit(model,randomIndex(model.total));counts.set(i,counts.get(i)+1);
+    }
+    return counts;
+  }
+  function importRows(data,nameCol,weightCol,skip){
+    if(!Array.isArray(data)||nameCol===weightCol||nameCol<0)return [];
+    return data.slice(skip?1:0).filter(row=>row[nameCol]?.trim())
+      .map(row=>({name:row[nameCol].trim(),weight:weightCol<0?'1':(row[weightCol]||'').trim()}));
+  }
+  function read(raw){
+    if(!raw||!Array.isArray(raw.rows)||raw.rows.length>limit||!raw.rows.every(r=>r&&typeof r.name==='string'&&typeof r.weight==='string'&&r.weight.length<=64))return null;
+    const rows=raw.rows.map(({name,weight})=>({name,weight}));
+    if(compile(rows).errors.length||![3,5,8,12].includes(raw.duration)||!Array.isArray(raw.history)||raw.history.length>maxHistory)return null;
+    const history=[];
+    for(const r of raw.history){
+      if(!r||typeof r.label!=='string'||!r.label||r.label.length>180||/[\t\n\r]/.test(r.label)||!integer(r.total,1,limit*maxWeight*100)||!integer(r.units,1,Math.min(maxWeight*100,r.total)))return null;
+      history.push({label:r.label,units:r.units,total:r.total});
+    }
+    return {rows,history,duration:raw.duration};
+  }
+  return {limit,maxWeight,maxHistory,ticks,compile,hit,launch,position,readPointer,chance,experiment,importRows,read};
+});

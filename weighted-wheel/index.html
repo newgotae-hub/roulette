@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="ko" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=4f4a3e0bb8"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>확률 룰렛 · 가중치로 돌림판 만들기 | Randomly Pick</title><meta name="description" content="항목마다 비율을 정하세요. 엑셀에서 항목과 가중치 두 열을 붙여넣으면 룰렛 크기와 당첨 확률이 바로 바뀝니다.">
+<link rel="canonical" href="https://randomly-pick.com/weighted-wheel/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/weighted-wheel/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/weighted-wheel/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/weighted-wheel/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/weighted-wheel/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/weighted-wheel/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/weighted-wheel/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/weighted-wheel/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/weighted-wheel/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/weighted-wheel/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/weighted-wheel/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/weighted-wheel/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/weighted-wheel/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/weighted-wheel/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/weighted-wheel/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/weighted-wheel/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/weighted-wheel/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/weighted-wheel/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/weighted-wheel/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/weighted-wheel/">
+<meta property="og:title" content="확률 룰렛 · 가중치로 돌림판 만들기 | Randomly Pick"><meta property="og:description" content="항목마다 비율을 정하세요. 엑셀에서 항목과 가중치 두 열을 붙여넣으면 룰렛 크기와 당첨 확률이 바로 바뀝니다.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/weighted-wheel/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=06a54bd320">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"확률 룰렛 · 가중치로 돌림판 만들기","inLanguage":"ko","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"항목마다 비율을 정하세요. 엑셀에서 항목과 가중치 두 열을 붙여넣으면 룰렛 크기와 당첨 확률이 바로 바뀝니다.","url":"https://randomly-pick.com/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="weighted-wheel">
+<a class="ev-skip" href="#ev-tool">확률 룰렛 · 가중치로 돌림판 만들기</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">확률 룰렛 · 가중치로 돌림판 만들기</h1><p id="hero-subtitle">항목마다 비율을 정하세요. 엑셀에서 항목과 가중치 두 열을 붙여넣으면 룰렛 크기와 당첨 확률이 바로 바뀝니다.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-panel ww-input" aria-labelledby="ww-heading">
+<div class="ev-line"><h2 id="ww-heading">항목<span id="ev-count"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button ev-quiet" id="ww-undo" aria-label="실행 취소" title="실행 취소"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button ev-quiet" id="ww-clear" aria-label="비우기" title="비우기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ww-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>엑셀 붙여넣기</span></button><button type="button" class="ev-button ev-quiet" id="ww-example"><span>예시</span></button></div>
+<div class="ww-row ww-captions"><span>항목</span><span>가중치</span><span>확률</span></div>
+<div id="ww-rows"></div>
+<p id="ev-validation" role="alert" hidden></p>
+<div class="ww-mutate"><button type="button" class="ev-button ev-quiet" id="ww-add"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#plus"/></svg><span>항목 추가</span></button><button type="button" class="ev-button ev-quiet" id="ww-same"><span>모두 1로 설정</span></button></div>
+<label class="ev-line ww-duration">회전 시간(초)
+<select id="ww-duration"><option value="3">3</option><option value="5">5</option><option value="8">8</option><option value="12">12</option></select></label>
+<button type="button" class="ev-button ev-main" id="ww-small-spin"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#play"/></svg><span>돌리기</span></button>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>명단은 이 브라우저에서만 처리해요.</small></div>
+</section>
+<section class="ww-center" aria-label="확률 룰렛">
+<div class="ww-disc" dir="ltr">
+<div class="ww-clip"><canvas id="ww-wheel" width="1280" height="1280" aria-hidden="true"></canvas></div>
+<svg aria-hidden="true" width="39" height="44" viewBox="0 0 40 44" class="ww-pointer"><path d="M4 1Q2-1 1 4L17 40Q20 45 23 40L39 4Q38-1 34 1L20 7Z"/></svg>
+<button type="button" id="ww-spin" dir="auto">돌리기</button>
+</div>
+<output id="ww-status" aria-live="polite"></output>
+</section>
+<section class="ev-panel ww-results" aria-labelledby="ww-heading-results">
+<div class="ev-line"><h2 id="ww-heading-results"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#history"/></svg>
+추첨 기록 <small id="ww-draws"></small></h2>
+<button type="button" class="ev-button ev-quiet" id="ww-clear-draws" aria-label="기록 지우기" title="기록 지우기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<ol id="ww-history" reversed></ol>
+<div class="ev-actions"><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="저장한 룰렛 열기" title="저장한 룰렛 열기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="룰렛 저장" title="룰렛 저장"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>인쇄</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div>
+</section>
+<section class="ev-panel ww-lab" aria-labelledby="ww-lab-heading">
+<div class="ev-toolbar"><h2 id="ww-lab-heading">한 번 이상 뽑힐 확률</h2><div class="ev-actions">
+<label for="ww-times">반복 횟수</label><select id="ww-times"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="50">50</option><option value="100">100</option></select>
+<button type="button" class="ev-button " id="ww-run"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>1,000번 실험</span></button></div></div>
+<div class="ww-data" tabindex="0"><table><thead><tr><th scope="col">항목</th><th scope="col">가중치</th><th scope="col">확률</th><th scope="col">한 번 이상 뽑힐 확률</th><th scope="col">실험 횟수</th></tr></thead><tbody id="ww-stats"></tbody></table></div>
+</section>
+<dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">엑셀 붙여넣기</h2>
+<textarea id="ww-bulk" dir="auto" aria-label="엑셀 붙여넣기" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
+<label>항목 열<select id="ww-name-col"></select></label><label>가중치 열<select id="ww-weight-col"></select></label>
+<label class="ev-check"><input type="checkbox" id="ww-skip">첫 줄은 제목</label>
+<p id="ww-help" role="status"></p>
+<div class="ev-actions"><button type="button" class="ev-button " id="ww-cancel"><span>취소</span></button><button type="button" class="ev-button ev-main" id="ww-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>적용</span></button></div></dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">추첨 기록을 지울까요?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>취소</button><button class="ev-button ev-main" value="yes">적용</button></form>
+</dialog>
+</div>
+<section class="ev-guide" data-adsense-content="weighted-wheel" data-ad-after>
+<div><h2>가중치</h2><p>퀴즈 5, 자유 독서 3, 그림 그리기 2로 두면 전체 가중치는 10입니다. 퀴즈는 10칸 중 5칸과 같은 넓이라 한 번 돌릴 때 뽑힐 확률이 50%예요. 합계를 100에 맞출 필요는 없어요. 가중치를 0으로 바꾸면 항목을 지우지 않고 잠시 뺄 수 있어요.</p></div>
+<div><h2>엑셀 붙여넣기</h2><p>엑셀에서 활동과 가중치 두 열을 복사하세요. 첫 줄에 제목이 있으면 제외하고, 항목만 가져올 때는 모두 1로 설정하세요. 이름이 같으면 줄 번호로 구분해요. 돌림판이 멈출 때 위쪽 화살표 아래의 칸이 당첨됩니다. 추첨 기록에는 그때의 확률을 남깁니다.</p></div>
+<div><h2>한 번 이상 뽑힐 확률</h2><p>같은 설정으로 세 번 돌리면 퀴즈가 한 번도 나오지 않을 확률은 0.5 × 0.5 × 0.5로 12.5%입니다. 따라서 한 번 이상 나올 확률은 87.5%예요. 1,000번 실험은 매번 새로 뽑은 횟수를 보여 줍니다. 실제 추첨 기록은 바뀌지 않아요.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/">룰렛 돌리기 · 랜덤 돌림판 뽑기</a><a href="/luckydraw/">랜덤 번호 추첨기</a><a href="/bingo-card-generator/">빙고</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/about/">소개</a><a id="footer-guides" href="/guides/">가이드</a><a id="footer-privacy" href="/privacy/">개인정보처리방침</a><a id="footer-terms" href="/terms/">이용약관</a><a id="footer-contact" href="/contact/">문의</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"엑셀 붙여넣기","example":"예시","clear":"비우기","hint":"한 줄에 한 명씩 입력하세요.","undo":"실행 취소","print":"인쇄","column":"이름이 있는 열을 선택하세요","skip":"첫 줄은 제목","all":"모든 칸","apply":"적용","cancel":"취소","privacy":"명단은 이 브라우저에서만 처리해요.","nav":"확률 룰렛","title":"확률 룰렛 · 가중치로 돌림판 만들기","intro":"항목마다 비율을 정하세요. 엑셀에서 항목과 가중치 두 열을 붙여넣으면 룰렛 크기와 당첨 확률이 바로 바뀝니다.","item":"항목","weight":"가중치","chance":"확률","add":"항목 추가","duration":"회전 시간(초)","spin":"돌리기","spinning":"돌아가는 중","history":"추첨 기록","clearHistory":"기록 지우기","invalid":"가중치는 0부터 10000까지 소수 둘째 자리 이내로 적으세요.","invalidName":"항목은 1~80자로 적으세요.","zero":"한 항목 이상에 0보다 큰 가중치가 필요해요.","range":"항목을 1~200개 입력하세요.","nameCol":"항목 열","weightCol":"가중치 열","same":"모두 1로 설정","trials":"반복 횟수","atLeast":"한 번 이상 뽑힐 확률","experiment":"1,000번 실험","observed":"실험 횟수","winner":"당첨","save":"룰렛 저장","load":"저장한 룰렛 열기","badFile":"여기서 저장한 확률 룰렛 파일을 선택하세요.","confirm":"추첨 기록을 지울까요?","labels":["퀴즈","자유 독서","그림 그리기"],"setup":"퀴즈 5, 자유 독서 3, 그림 그리기 2로 두면 전체 가중치는 10입니다. 퀴즈는 10칸 중 5칸과 같은 넓이라 한 번 돌릴 때 뽑힐 확률이 50%예요. 합계를 100에 맞출 필요는 없어요. 가중치를 0으로 바꾸면 항목을 지우지 않고 잠시 뺄 수 있어요.","fair":"엑셀에서 활동과 가중치 두 열을 복사하세요. 첫 줄에 제목이 있으면 제외하고, 항목만 가져올 때는 모두 1로 설정하세요. 이름이 같으면 줄 번호로 구분해요. 돌림판이 멈출 때 위쪽 화살표 아래의 칸이 당첨됩니다. 추첨 기록에는 그때의 확률을 남깁니다.","learn":"같은 설정으로 세 번 돌리면 퀴즈가 한 번도 나오지 않을 확률은 0.5 × 0.5 × 0.5로 12.5%입니다. 따라서 한 번 이상 나올 확률은 87.5%예요. 1,000번 실험은 매번 새로 뽑은 횟수를 보여 줍니다. 실제 추첨 기록은 바뀌지 않아요."}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=facdc0d0b8"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
+<script src="/assets/js/pick-weighted.js?v=d03131da9e"></script>
+</body></html>
