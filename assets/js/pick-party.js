@@ -4,6 +4,75 @@
   const {icon,lang}=window.RPick, ko=lang==='ko', paste=window.RPickPaste;
   const T=(k,e)=>ko?k:window.partyT(e), $=id=>document.getElementById('party-'+id);
   const roster=$('names'),canvas=$('canvas'),ctx=canvas.getContext('2d');
+  // Keys stay local to the open page. Transfer only on an explicit action.
+  const report=window.PartyReport,copy=JSON.parse($('report-copy').textContent);
+  const seconds=new Intl.NumberFormat(lang,{style:'unit',unit:'second',unitDisplay:'short',maximumFractionDigits:4,minimumFractionDigits:2});
+  const timeOf=s=>s>0&&s<.0001?'< '+seconds.format(.0001):seconds.format(s);
+  const panel=document.createElement('div'),restore=document.createElement('button');
+  panel.id='party-report';panel.hidden=true;$('finish').before(panel);
+  restore.type='button';restore.id='party-restore';restore.textContent=copy.restore;restore.hidden=true;
+  $('edit').append(restore);
+  let rows=[],rowLabels=null,prior=null,info=null;
+  function detail(node,text){
+    const sub=document.createElement('small');sub.textContent=text;node.append(sub);
+  }
+  function action(title,click){
+    const button=document.createElement('button');button.type='button';button.textContent=title;
+    button.onclick=click;panel.append(button);
+  }
+  function metric(label,value){
+    const p=document.createElement('p'),b=document.createElement('bdi');
+    p.textContent=label+' ';b.textContent=value;p.append(b);panel.append(p);
+  }
+  function send(route){
+    if(!info||playing)return;
+    const {names,teams}=info;
+    try{
+      sessionStorage.setItem('rp:'+route+':teams',JSON.stringify({names,teams,created:Date.now()}));
+    }catch{setStatus(copy.blocked,true);return}
+    location.assign(window.RPick.base+route+'/');
+  }
+  function afterRound(){
+    panel.replaceChildren();
+    if(!info){panel.hidden=true;return}
+    if(mode==='bus'){
+      const {next}=info;
+      if(next.length)metric(copy.left.replace('{n}',next.length),'');
+      if(next.length>=2)action(copy.next,()=>{
+        prior={round,rows:rows.slice(),rowLabels,values:list.slice(),sample:!!roster.dataset.example,busAuto,
+          renamed:renamed.has('bus'),bus:groups.bus.map(g=>({...g}))};
+        rows=next.map(p=>p.row);rowLabels=next.map(p=>p.name);
+        paste.replace(roster,next.map(p=>p.raw));
+        update(true);
+        if(problem())$('quotas').querySelector('input[type="number"]').focus();
+        else $('start').focus();
+      });
+    }else if(mode==='market'){
+      action(copy.bracket,()=>send('bracket-maker'));
+      action(copy.jobs,()=>send('classroom-jobs'));
+    }else{
+      if(mode==='bridge'){
+        const {gained,wet}=info;
+        if(gained){
+          const leaders=info.names.filter((_,i)=>info.change[i].rise===gained);
+          const names=leaders.slice(0,2).map(name=>Array.from(name).length>18?Array.from(name).slice(0,17).join('')+'…':name);
+          metric(copy.rise,'+'+gained+' · '+names.join(', ')+(leaders.length>2?' …':''));
+        }
+        else metric(copy.wet,wet);
+      }else if(mode==='race')metric(copy.gap,timeOf(info.gap));
+      else metric(copy.span,timeOf(info.span));
+      action(copy.useOrder,()=>send('presentation-order'));
+    }
+    panel.hidden=!panel.childElementCount;
+  }
+  restore.onclick=()=>{
+    if(!prior||playing||mode!=='bus')return;
+    const previous=prior;prior=null;
+    rows=previous.rows;rowLabels=previous.rowLabels;groups.bus=previous.bus;busAuto=previous.busAuto;
+    if(previous.renamed)renamed.add('bus');else renamed.delete('bus');
+    paste.replace(roster,previous.values,previous.sample);
+    update(true);round=previous.round;finish(true);$('replay').focus();
+  };
   const modes=Array.from(document.querySelectorAll('[data-game]'));
   const palette=['#9885ff','#ff9573','#ffdb58','#6dddb3','#57aaff','#d49af8','#ff8ab3','#70d6ed'];
   const sample=T('민준 서연 지후 하윤 유진 수아 지민 도윤','Alex Mia Oliver Ella Jamie Noah Emma Liam').split(' ');
@@ -28,7 +97,7 @@
   let marketAuto=true,busAuto=true,shown=-1;
   let ring='escape';
   const survival=()=>mode==='orbit'&&ring==='survival';
-  const ordered=()=>survival()?round.arrivals.slice().reverse():round.arrivals;
+  const ordered=()=>report.ordered(mode,round);
   for(const [key,label] of [['escape',T('먼저 탈출','First out')],['survival',T('최후 생존','Last survivor')],['triple',T('다중 링','Triple ring')]]){
     const b=document.createElement('button');b.type='button';b.dataset.ring=key;b.textContent=label;
     b.onclick=()=>{if(playing||ring===key)return;ring=key;completed.delete('orbit');update()};
@@ -86,7 +155,7 @@
     quotaUI();invalidate();$('quotas').scrollTop=$('quotas').scrollHeight;
   }
   function make(real,previous){
-    const players=list.map((name,id)=>({id,name,color:palette[id%palette.length]}));
+    const players=(rowLabels||report.labels(list,rows)).map((name,id)=>({id,name,row:rows[id],raw:list[id],color:palette[id%palette.length]}));
     // Only starting slots and forces are randomized. The result list starts empty.
     const config=previous||{entries:real?RLTRandom.shuffle(players):players,
       count:mode==='market'?data().length:mode==='bus'?sum():list.length,
@@ -132,19 +201,22 @@
     $('start').disabled=!!problem();
     $('start').innerHTML=icon(playing?'arrow-right':'play',19)+'<span></span>';
     $('start').lastChild.textContent=playing?T('결과 바로 보기','Skip to results'):round?T('새로 뽑기','New draw'):rules[mode][2];
+    restore.hidden=playing||mode!=='bus'||!prior;
     $('progress').hidden=!playing;
     $('replay').disabled=playing;$('export').disabled=!round||playing;
     $('finish').hidden=!round||playing;
   }
   function emptyResults(){
+    info=null;panel.hidden=true;panel.replaceChildren();
     $('results').innerHTML='<div class="party-empty">'+icon('trophy',38)+'<span></span></div>';
     $('results').querySelector('span').textContent=playing?T('첫 도착을 기다리는 중','Waiting for the first finish'):T('아직 결과가 없어요.','No results yet.');
   }
-  function update(){
+  function update(keepRows=false){
     if(playing)return;
     const current=paste.entries(roster);
     const changed=current.length!==list.length||current.some((name,i)=>name!==list[i]);
     if(changed)completed.clear();
+    if(changed&&keepRows!==true){prior=null;rowLabels=null;rows=current.map((_,i)=>i+1)}
     list=current;
     if(changed&&playerCountOK()){
       if(marketAuto){
@@ -174,17 +246,28 @@
   }
   function results(){
     const {arrivals,config}=round;
-    if(mode==='market')return config.teams.map((name,i)=>[name,arrivals.filter(a=>a.lane===i).map(v=>v.entry.name).join(', ')||'—']);
+    if(mode==='market')return report.labels(config.teams).map((name,i)=>[name,arrivals.filter(a=>a.lane===i).map(v=>v.entry.name).join(', ')||'—']);
     const offset=survival()?config.entries.length-arrivals.length:0;
     return ordered().map(({entry,lane},i)=>[mode==='bus'?config.teams[lane]:String(offset+i+1),entry.name]);
   }
   function displayResults(){
     const container=$('results'),pos=container.scrollTop;
     container.replaceChildren();
-    for(const [rank,name] of results()){
+    const order=ordered();
+    for(const [i,[rank,name]] of results().entries()){
       const row=document.createElement('div');row.className='party-row';
       const position=document.createElement('b'),text=document.createElement('span');
-      position.textContent=rank;text.textContent=name;
+      position.textContent=rank;position.dir='auto';text.textContent=name;text.dir='auto';
+      if(mode==='market'){
+        const filled=order.filter(a=>a.lane===i).length;
+        position.textContent+=' · '+filled+'/'+round.config.capacities[i];
+      }else{
+        detail(text,timeOf(order[i].time));
+        if(info?.change){
+          const {half,rise,wet}=info.change[i];
+          detail(text,copy.half+' '+half+(rise?' ('+(rise>0?'+':'')+rise+')':'')+' · '+copy.wet+' '+wet);
+        }
+      }
       row.append(position,text);container.append(row);
     }
     container.scrollTop=pos;
@@ -196,7 +279,8 @@
   let replaying=false;
   function finish(restoring=false){
     cancelAnimationFrame(frame);playing=false;paint(round);
-    completed.set(mode,round);controls();displayResults();$('results').scrollTop=0;
+    info=report.summary(mode,round);
+    completed.set(mode,round);controls();displayResults();afterRound();$('results').scrollTop=0;
     $('sum').textContent=T('총 '+sum()+'명 / 참가자 '+list.length+'명',sum()+' of '+list.length+' participants');
     $('sum').classList.remove('warn');
     setStatus(T('순위를 기록했어요. 다시 보기로 경기를 확인하세요.','Finished. Replay to see the same round.'));
@@ -247,8 +331,11 @@
   function exportRows(){
     const header=[T('순위','Rank'),T('이름','Name'),T('도착 시간(초)','Time (s)')];
     if(groups[mode])header.splice(1,0,T('결과','Group'));
+    header.push(copy.row);
+    if(mode==='bridge')header.push(copy.half,copy.wet);
     return [header,...ordered().map(({entry,time,lane},i)=>{
-      const row=[String(i+1),entry.name,time.toFixed(4)];
+      const row=[String(i+1),entry.raw,time.toFixed(4),entry.row];
+      if(mode==='bridge')row.push(info.change[i].half,info.change[i].wet);
       if(groups[mode])row.splice(1,0,round.config.teams[lane]);return row;
     })];
   }
@@ -264,7 +351,7 @@
 
   $('export').onclick=()=>{
     if(!round||playing)return;
-    const rows=exportRows().map(r=>r.map(v=>'"'+v.replace(/^[=+@\-\t\r]/,"'$&").replaceAll('"','""')+'"').join(',')).join('\r\n');
+    const rows=exportRows().map(r=>r.map(report.encode).join(',')).join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',rows],{type:'text/csv;charset=utf-8'}));a.download='randomly-pick-'+mode+'-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   };
   $('copy').onclick=async()=>{
@@ -282,7 +369,7 @@
   if(!entry)window.addEventListener('hashchange',()=>change(modeKey()));
   $('start').onclick=()=>playing?skip():play();
   $('replay').onclick=()=>play(true);
-  $('speed').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent=speed+'×'};
+  $('speed').onclick=()=>{speed=speed===1?2:speed===2?3:speed===3?0.5:1;$('speed').textContent=speed+'×'};
   $('sound').onclick=()=>{sound=!sound;soundUI();tone(480)};
   $('minus').onclick=()=>resizeGroups(-1);$('plus').onclick=()=>resizeGroups(1);
   $('equal').onclick=()=>{marketAuto=true;balance();quotaUI();invalidate()};
@@ -300,7 +387,8 @@
   // Same-tab language changes keep a user's list off the URL.
   for(const a of document.querySelectorAll('#rp-languages a, .party-modes a, .draw-links a, .rp-header a[href$="/party/"]'))a.addEventListener('click',e=>{
     if(playing && a.closest('.party-modes')){e.preventDefault();return}
-    if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    if(a.origin!==location.origin||!copy.routes.includes(a.pathname.split('/').filter(Boolean).at(-1)))return;
     try{sessionStorage.setItem('rp:party',JSON.stringify({created:Date.now(),ring,speed,sound,busAuto,marketAuto,bus:busAuto&&!renamed.has('bus')?null:groups.bus,market:marketAuto&&!renamed.has('market')?null:groups.market,names:roster.dataset.example?null:list}))}catch{}
   });
   let initial=null;
@@ -310,7 +398,7 @@
       const saved=JSON.parse(value);
       const {names,created,ring:rule}=saved;
       if(Date.now()-created<90000){
-        if([1,2,3].includes(saved.speed)){$('speed').textContent=saved.speed+'×';speed=saved.speed}
+        if([.5,1,2,3].includes(saved.speed)){$('speed').textContent=saved.speed+'×';speed=saved.speed}
         if(typeof saved.sound==='boolean')sound=saved.sound;
         for(const key of ['market','bus']){
           const rows=saved[key];

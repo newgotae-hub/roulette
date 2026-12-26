@@ -52,8 +52,8 @@ function meta(page,title,h1,desc) {
 // Change a URL only when that asset changes. Normalize Git line endings across platforms.
 const versions=new Map();
 function version(page) {
-  return page.replace(/(\/assets\/(?:js\/(?:pick-party|team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-paste|pick-wheel|lotto|team-generator)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+  return page.replace(/(\/assets\/(?:js\/(?:team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-party|party-report|party-bridge|pick-paste|pick-wheel|lotto|team-generator)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -91,7 +91,7 @@ function build(lang,{titles,copy}) {
     const page=preview(read(url));
     write(url,dir==='guides'||dir.startsWith('guides/')?require('./guide-tool-links').enhance(page,lang,dir.split('/')[1]):page);
   }
-  const source=version(require('./column-dialog').columnPrompt(links(preview(read(party)),lang),lang));
+  const source=version(require('./party-report').addReport(require('./column-dialog').columnPrompt(links(preview(read(party)),lang),lang),lang));
   write(party,source);
   Object.entries(routes).forEach(([key,slug],i)=>{
     let page=stripLinks(source).replace(/<head[^>]*>[\s\S]*?<\/head>/,head=>head.replaceAll('/party/', '/'+slug+'/'))

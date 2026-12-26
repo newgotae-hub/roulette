@@ -111,11 +111,16 @@
             b.z = -drop; b.y = floorY + drop;
             b.wet = true; b.speed = 209 + rand() * 61; b.boost = .48;
             leap(b, Math.sqrt(2 * gravity * (drop + 70 + rand() * 35)), -7);
+            b.splashes = (b.splashes || 0) + 1;
             emit(b, 'splash');
           }
         }
       }
       b.y = floorY - b.z;
+      // Observe only the first crossing, even if a paddle later knocks the runner back.
+      if (b.half === undefined && prevX < finish / 2 && b.x >= finish / 2) {
+        b.half = (tick - 1 + (finish / 2 - prevX) / (b.x - prevX)) * dt;
+      }
       if (prevX < finish && b.x >= finish) {
         const f = (finish - prevX) / (b.x - prevX);
         b.crossed = (tick - 1 + f) * dt;

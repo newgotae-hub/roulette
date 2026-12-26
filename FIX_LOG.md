@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Follow up on live results in all five party games
+
+- Show measured finishes, gaps, midpoint changes and falls. Add half speed and repeatable playback. Preserve unique source rows when drawing again without winners, with a restore option.
+- Send market teams to brackets or duty charts and order games to speaking schedules. Keep the 60-person result list scrollable without stretching the stage. Transfer only on the selected same-tab action.
+- Checked 60 runs and replays, 48 before/after bridge runs, numbered duplicate names, team and order transfers, and mobile results across all 18 locales.
+
 ### Group draws, standings and cross-group playoffs
 
 - Created a group-stage planner for 4 to 64 entrants in 18 languages, with team and spreadsheet input, optional seeded or manual placement, shared courts, group filters, score tracking, explicit ties, printable views, CSV and local resume files. The bracket receives the qualifiers, members and next available kickoff.
