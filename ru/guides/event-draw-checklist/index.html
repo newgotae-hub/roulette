@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Чек-лист для розыгрыша на мероприятии | Randomly Pick</title>
-  <meta name="description" content="Перед публичным розыгрышем или трансляцией стоит проверить список участников, видимые правила, экран, способ сохранения результатов и сделать один тестовый прогон." />
+  <title>План розыгрыша призов и список дел | Randomly Pick</title>
+  <meta name="description" content="Укажите число победителей и запасных по каждому призу, чтобы узнать время окончания розыгрыша. Распечатайте план, текст для ведущего и список дел." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ru/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Чек-лист для розыгрыша на мероприятии | Randomly Pick">
-<meta property="og:description" content="Перед публичным розыгрышем или трансляцией стоит проверить список участников, видимые правила, экран, способ сохранения результатов и сделать один тестовый прогон.">
+<meta property="og:title" content="План розыгрыша призов и список дел | Randomly Pick">
+<meta property="og:description" content="Укажите число победителей и запасных по каждому призу, чтобы узнать время окончания розыгрыша. Распечатайте план, текст для ведущего и список дел.">
 <meta property="og:url" content="https://randomly-pick.com/ru/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Руководство 3</p>
-      <h1>Чек-лист для розыгрыша на мероприятии</h1>
+      <h1>План розыгрыша призов и список дел</h1><!--practice-panel--><p class="gp-lead">Укажите число победителей и запасных по каждому призу, чтобы узнать время окончания розыгрыша. Распечатайте план, текст для ведущего и список дел.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">План розыгрыша</h2>
+<div class="gp-actions"><button type="button" id="run-save" >Сохранить всё в Excel</button><button type="button" id="run-print" class="gp-primary">Печать</button></div></div>
+<div class="run-inputs">
+<label>Участники<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>Начало<input id="run-start" type="time" value="14:00" required></label>
+<label>Секунд на вызов<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>Расчёт предполагает один билет на человека и не более одного выигрыша. Включите время на объявление номера и ожидание ответа. Добавьте перерывы и вручение призов отдельно.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>Приз <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Приз A"></label>
+    <label><span>Победители</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>Запасные</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="Удалить 1">×</button>
+  </li><li>
+    <label><span>Приз <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Приз B"></label>
+    <label><span>Победители</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>Запасные</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="Удалить 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >Добавить вариант</button><button type="button" id="run-undo" disabled>Отменить</button></div>
+<details id="run-bulk"><summary>Вставить из Excel</summary>
+<p id="run-bulkinfo">Вставьте до 12 строк из Excel в таком порядке — приз, число победителей и число запасных. После подтверждения новый список заменит текущий.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Вставить из Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="Приз A&#9;1&#9;1&#10;Приз B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">Первая строка — заголовок</label><button type="button" id="run-paste" >Вставить из Excel</button><button type="button" id="run-apply" class="gp-primary">Применить</button></div>
+<p id="run-paste-warning" role="alert" hidden>Проверьте время начала, число участников от 1 до 10 000 и время вызова от 1 до 600 секунд. Для каждого приза нужен хотя бы один победитель. Запасных может не быть.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>Победители</dt><dd id="run-wins">4</dd></div><div><dt>Запасные</dt><dd id="run-alts">3</dd></div><div><dt>Останется после всех вызовов</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">Приз</th><th scope="col">Конец без запасных</th><th scope="col">Конец после вызова всех запасных</th></tr></thead>
+<tbody><tr><th scope="row">Приз A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">Приз B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 обозначает следующий день.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>Текст для ведущего</h3><button type="button" id="run-copy" >Скопировать текст</button></div>
+<p id="run-words" tabindex="0">В розыгрыше участвуют 60 человек. Число победителей — 4. Каждый может выиграть только один раз.
+Если человек не ответит, мы по порядку вызовем запасных для этого приза.
+Приз A · Победители 1 · Запасные 1
+Приз B · Победители 3 · Запасные 2</p>
+<textarea id="run-copybox" aria-label="Текст для ведущего" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">Четыре победителя и три запасных по 20 секунд на вызов займут от 1 минуты 20 секунд до 2 минут 20 секунд. Призов нужно всего четыре.</p>
+<div class="gp-actions"><a href="#run-check">Перед розыгрышем</a><a href="/ru/luckydraw/">Генератор случайных чисел</a><a href="/ru/guides/winner-records/#records">Учёт победителей</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"План розыгрыша призов и список дел","intro":"Укажите число победителей и запасных по каждому призу, чтобы узнать время окончания розыгрыша. Распечатайте план, текст для ведущего и список дел.","setup":"План розыгрыша","seconds":"Секунд на вызов","win":"Победители","alt":"Запасные","no":"Конец без запасных","yes":"Конец после вызова всех запасных","short":"Не хватает участников","hint":"Расчёт предполагает один билет на человека и не более одного выигрыша. Включите время на объявление номера и ожидание ответа. Добавьте перерывы и вручение призов отдельно.","bulk":"Вставьте до 12 строк из Excel в таком порядке — приз, число победителей и число запасных. После подтверждения новый список заменит текущий.","bad":"Проверьте время начала, число участников от 1 до 10 000 и время вызова от 1 до 600 секунд. Для каждого приза нужен хотя бы один победитель. Запасных может не быть.","script":"Текст для ведущего","say":"В розыгрыше участвуют {n} человек. Число победителей — {w}. Каждый может выиграть только один раз.","copy":"Скопировать текст","copied":"Скопировано","example":"Четыре победителя и три запасных по 20 секунд на вызов займут от 1 минуты 20 секунд до 2 минут 20 секунд. Призов нужно всего четыре.","left":"Останется после всех вызовов","wrap":"+1 обозначает следующий день.","altScript":"Если человек не ответит, мы по порядку вызовем запасных для этого приза.","entries":"Участники","start":"Начало","prize":"Приз","remove":"Удалить"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>Перед публичным розыгрышем или трансляцией стоит проверить список участников, видимые правила, экран, способ сохранения результатов и сделать один тестовый прогон.</p>
 
       <h2>Ключевые моменты</h2>
@@ -67,11 +118,11 @@
       <h2>Как применять это в Randomly Pick</h2>
       <p>Держите этот чек-лист под рукой, когда готовите лестницу, giveaway, активность в классе или стрим-событие.</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>Перед розыгрышем</h2><label class="lab-check"><input type="checkbox"><span>Проверить список и время окончания регистрации.</span></label><label class="lab-check"><input type="checkbox"><span>Установить число победителей и запасных по категориям.</span></label><label class="lab-check"><input type="checkbox"><span>Объявить правила повторного выигрыша и переигровки.</span></label><label class="lab-check"><input type="checkbox"><span>Проверить экран и звук на вымышленных данных.</span></label><label class="lab-check"><input type="checkbox"><span>Назначить ответственного за сохранение итогов.</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>Перед розыгрышем</h2><label class="lab-check"><input type="checkbox"><span>Проверить список и время окончания регистрации.</span></label><label class="lab-check"><input type="checkbox"><span>Установить число победителей и запасных по категориям.</span></label><label class="lab-check"><input type="checkbox"><span>Объявить правила повторного выигрыша и переигровки.</span></label><label class="lab-check"><input type="checkbox"><span>Проверить экран и звук на вымышленных данных.</span></label><label class="lab-check"><input type="checkbox"><span>Назначить ответственного за сохранение итогов.</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/ru/presentation-order/">Жеребьёвка порядка выступлений и таймер</a>
-        <a class="btn" href="/ru/bingo-card-generator/">Генератор карточек бинго с розыгрышем</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/ru/luckydraw/">Генератор случайных чисел</a>
+        <a class="btn" href="/ru/pinball-picker/">Розыгрыш с шариками</a><!--/guide-next-->
         <a class="btn" href="/ru/guides/">Список руководств</a>
         <a class="btn" href="/ru/ladder/">Открыть рекомендуемый инструмент</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">Английская версия</a>

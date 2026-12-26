@@ -1,0 +1,60 @@
+#run-check{scroll-margin-top:107px}
+#runplan .run-inputs,#run-items li,#run-counts{display:grid;gap:10px;align-items:end}
+#runplan .run-inputs{grid-template-columns:1fr 1fr 1.1fr;margin-block:14px 4px}
+#runplan :is(.run-inputs,#run-items) label{display:grid;grid-template-columns:minmax(0,1fr);align-content:end;gap:5px}
+#runplan :is(.run-inputs,#run-items) input{display:block;width:100%;min-width:0;height:43px;padding-inline:9px}
+#run-items{list-style:none;padding:0;margin:0 0 13px}
+#run-items li{margin:0;border-top:1px solid var(--gp-line);padding:14px 0 0;grid-template-columns:minmax(0,2fr) 1fr 1fr 36px}
+#run-items li+li{margin-top:12px;border-top:0;padding-top:0}
+#run-items button.run-remove{height:43px;padding:2px;border-color:transparent;background:none;font-size:19px;color:#516078}
+#run-bulk{margin-top:12px}
+#run-bulk summary{min-height:36px}
+#runplan :is(#run-error,#run-paste-warning){font-weight:630;color:#963918}
+#run-counts{grid-template-columns:1fr 1fr 1.45fr;margin:18px 0;padding-block:14px;border-block:1px solid var(--gp-line)}
+#run-counts dt{font-size:14px;color:var(--gp-muted);line-height:1.4}
+#run-counts dd{margin:1px 0 0;font-size:23px;font-weight:730;font-variant-numeric:tabular-nums}
+#run-times{width:100%;border-collapse:collapse;table-layout:fixed;text-align:start;font:inherit}
+#run-times :is(td,th){width:34%;padding:9px 5px;font-size:14px;line-height:1.45;border:none;border-bottom:1px solid var(--gp-line);background:none;text-align:center}
+#run-times th:first-child{width:32%;padding-inline-start:0;text-align:start}
+#run-times thead th{color:var(--gp-muted);font-size:13px;font-weight:600;vertical-align:bottom}
+#run-times td{font-variant-numeric:tabular-nums;white-space:pre-line}
+#run-times tbody tr:last-child td{color:#0e5c54;font-weight:730}
+#run-announcement{margin-top:20px;border-radius:12px;border:1px solid var(--gp-line);background:#fff;padding:15px}
+#run-announcement .gp-bar h3{font-size:16px}
+#run-words{white-space:pre-line;user-select:text;line-height:1.72;margin-bottom:0}
+#runplan .run-more a{display:inline-block;padding-block:9px;font-size:14px;text-underline-offset:4px;text-decoration:underline;color:#213e65;font-weight:640}
+#runplan .run-more .gp-actions{gap:0 19px;margin-top:8px}
+@media(max-width:580px){
+  #runplan .run-inputs{grid-template-columns:1fr 1fr}
+  #runplan .run-inputs label:last-child{grid-column:1/-1}
+  #run-items li{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 34px;gap:9px}
+  #run-items li+li{border-top:1px solid var(--gp-line);padding-top:13px}
+  #run-items li label:first-child{grid-column:1/3}
+  #run-items button.run-remove{grid-row:1;grid-column:3}
+  #run-items li label:nth-child(3){grid-column:2/4}
+  #runplan .gp-bar .gp-actions{width:100%}
+  #runplan .gp-actions label{width:100%}
+  #run-counts{grid-template-columns:1fr 1fr;gap:8px}
+  #run-counts div:last-child{grid-column:1/-1;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+  #run-counts div:last-child dd{font-size:18px}
+  #run-times :is(td,th){font-size:12px;padding:9px 2px}
+  #run-times td{letter-spacing:-.025em}
+}
+@media screen and (max-width:425px){
+  #runplan .run-inputs{grid-template-columns:1fr}
+  #runplan .run-inputs input[type=time]{text-align:start}
+}
+@media print{
+  body.print-runplan{background:#fff!important;padding:0!important}
+  body.print-runplan>:not(main),body.print-runplan main>:not(article),body.print-runplan article>:not(#runplan,#run-check),
+  body.print-runplan #runplan :is(.run-form,.run-more,button,#run-copybox){display:none!important}
+  body.print-runplan :is(main,main article,#runplan,#run-check,#run-announcement){width:100%!important;max-width:100%!important;box-sizing:border-box!important;border:none!important;border-radius:0!important;box-shadow:none!important;background:#fff!important;margin:0!important;padding:0!important}
+  body.print-runplan #runplan .run-inputs,body.print-runplan #run-counts{grid-template-columns:1fr 1fr 1fr}
+  body.print-runplan #runplan .run-inputs label:last-child,body.print-runplan #run-counts div:last-child{grid-column:auto;display:grid}
+  body.print-runplan #runplan .run-inputs input{appearance:none;border:none;padding:0;font-weight:720;height:24px;min-height:0}
+  body.print-runplan #run-times :is(td,th){padding-block:5px}
+  body.print-runplan :is(#run-times tr,#run-announcement,#run-check){break-inside:avoid}
+  body.print-runplan :is(#run-announcement h3,#run-check h2){margin-top:18px!important}
+  body.print-runplan #run-check label{display:flex;gap:8px;font-size:13px;padding:3px 0}
+  body.print-runplan #run-check input{appearance:auto}
+}

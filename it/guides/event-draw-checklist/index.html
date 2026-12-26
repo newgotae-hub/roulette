@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checklist per un sorteggio evento | Randomly Pick</title>
-  <meta name="description" content="Prima di un’estrazione pubblica o di una diretta conviene controllare elenco partecipanti, regole visibili, schermo, piano di registrazione e una prova rapida." />
+  <title>Scaletta dell’estrazione e lista di controllo | Randomly Pick</title>
+  <meta name="description" content="Indica vincitori e riserve per ogni premio per stimare a che ora finirà l’estrazione. Stampa la scaletta insieme al testo da leggere e ai controlli da fare." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/it/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Checklist per un sorteggio evento | Randomly Pick">
-<meta property="og:description" content="Prima di un’estrazione pubblica o di una diretta conviene controllare elenco partecipanti, regole visibili, schermo, piano di registrazione e una prova rapida.">
+<meta property="og:title" content="Scaletta dell’estrazione e lista di controllo | Randomly Pick">
+<meta property="og:description" content="Indica vincitori e riserve per ogni premio per stimare a che ora finirà l’estrazione. Stampa la scaletta insieme al testo da leggere e ai controlli da fare.">
 <meta property="og:url" content="https://randomly-pick.com/it/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guida 3</p>
-      <h1>Checklist per un sorteggio evento</h1>
+      <h1>Scaletta dell’estrazione e lista di controllo</h1><!--practice-panel--><p class="gp-lead">Indica vincitori e riserve per ogni premio per stimare a che ora finirà l’estrazione. Stampa la scaletta insieme al testo da leggere e ai controlli da fare.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">Scaletta dell’estrazione</h2>
+<div class="gp-actions"><button type="button" id="run-save" >Salva tutto in Excel</button><button type="button" id="run-print" class="gp-primary">Stampa</button></div></div>
+<div class="run-inputs">
+<label>Partecipanti<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>Ora di inizio<input id="run-start" type="time" value="14:00" required></label>
+<label>Secondi per chiamata<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>Il calcolo prevede un biglietto a persona e una sola vincita. Includi il tempo per annunciare il numero e attendere la risposta. Aggiungi a parte le pause e la consegna dei premi.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>Premio <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Premio A"></label>
+    <label><span>Vincitori</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>Riserve</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="Elimina 1">×</button>
+  </li><li>
+    <label><span>Premio <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Premio B"></label>
+    <label><span>Vincitori</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>Riserve</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="Elimina 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >Aggiungi scelta</button><button type="button" id="run-undo" disabled>Annulla</button></div>
+<details id="run-bulk"><summary>Incolla da Excel</summary>
+<p id="run-bulkinfo">Incolla fino a 12 righe da Excel con premio, vincitori e riserve, in quest’ordine. Quando confermi sostituisci l’elenco attuale.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Incolla da Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="Premio A&#9;1&#9;1&#10;Premio B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">La prima riga è un’intestazione</label><button type="button" id="run-paste" >Incolla da Excel</button><button type="button" id="run-apply" class="gp-primary">Applica</button></div>
+<p id="run-paste-warning" role="alert" hidden>Controlla l’ora di inizio, i partecipanti da 1 a 10.000 e i secondi per chiamata da 1 a 600. Per ogni premio serve almeno un vincitore. Le riserve sono facoltative.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>Vincitori</dt><dd id="run-wins">4</dd></div><div><dt>Riserve</dt><dd id="run-alts">3</dd></div><div><dt>Partecipanti rimasti dopo tutte le chiamate</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">Premio</th><th scope="col">Fine senza riserve</th><th scope="col">Fine con tutte le riserve</th></tr></thead>
+<tbody><tr><th scope="row">Premio A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">Premio B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 indica il giorno successivo.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>Testo da leggere</h3><button type="button" id="run-copy" >Copia testo</button></div>
+<p id="run-words" tabindex="0">Tra 60 partecipanti estrarremo 4 vincitori. Si può vincere una volta sola.
+Se qualcuno non risponde, chiameremo le riserve per quel premio nell’ordine previsto.
+Premio A · Vincitori 1 · Riserve 1
+Premio B · Vincitori 3 · Riserve 2</p>
+<textarea id="run-copybox" aria-label="Testo da leggere" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">Con quattro vincitori, tre riserve e 20 secondi a chiamata servono da 1 minuto e 20 secondi a 2 minuti e 20 secondi. Bastano quattro premi.</p>
+<div class="gp-actions"><a href="#run-check">Prima del sorteggio</a><a href="/it/luckydraw/">Generatore di numeri casuali</a><a href="/it/guides/winner-records/#records">Gestisci vincitori</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"Scaletta dell’estrazione e lista di controllo","intro":"Indica vincitori e riserve per ogni premio per stimare a che ora finirà l’estrazione. Stampa la scaletta insieme al testo da leggere e ai controlli da fare.","setup":"Scaletta dell’estrazione","seconds":"Secondi per chiamata","win":"Vincitori","alt":"Riserve","no":"Fine senza riserve","yes":"Fine con tutte le riserve","short":"Partecipanti mancanti","hint":"Il calcolo prevede un biglietto a persona e una sola vincita. Includi il tempo per annunciare il numero e attendere la risposta. Aggiungi a parte le pause e la consegna dei premi.","bulk":"Incolla fino a 12 righe da Excel con premio, vincitori e riserve, in quest’ordine. Quando confermi sostituisci l’elenco attuale.","bad":"Controlla l’ora di inizio, i partecipanti da 1 a 10.000 e i secondi per chiamata da 1 a 600. Per ogni premio serve almeno un vincitore. Le riserve sono facoltative.","script":"Testo da leggere","say":"Tra {n} partecipanti estrarremo {w} vincitori. Si può vincere una volta sola.","copy":"Copia testo","copied":"Copiato","example":"Con quattro vincitori, tre riserve e 20 secondi a chiamata servono da 1 minuto e 20 secondi a 2 minuti e 20 secondi. Bastano quattro premi.","left":"Partecipanti rimasti dopo tutte le chiamate","wrap":"+1 indica il giorno successivo.","altScript":"Se qualcuno non risponde, chiameremo le riserve per quel premio nell’ordine previsto.","entries":"Partecipanti","start":"Ora di inizio","prize":"Premio","remove":"Elimina"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>Prima di un’estrazione pubblica o di una diretta conviene controllare elenco partecipanti, regole visibili, schermo, piano di registrazione e una prova rapida.</p>
 
       <h2>Punti chiave</h2>
@@ -67,11 +118,11 @@
       <h2>Come applicarlo in Randomly Pick</h2>
       <p>Tieni aperta questa checklist mentre prepari ladder draw, giveaway, attività scolastiche o eventi in streaming.</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>Prima del sorteggio</h2><label class="lab-check"><input type="checkbox"><span>Controllare elenco finale e orario di chiusura.</span></label><label class="lab-check"><input type="checkbox"><span>Fissare vincitori e riserve per categoria.</span></label><label class="lab-check"><input type="checkbox"><span>Annunciare le regole per vincite multiple e nuove estrazioni.</span></label><label class="lab-check"><input type="checkbox"><span>Provare schermo e audio con dati fittizi.</span></label><label class="lab-check"><input type="checkbox"><span>Decidere chi salverà i risultati.</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>Prima del sorteggio</h2><label class="lab-check"><input type="checkbox"><span>Controllare elenco finale e orario di chiusura.</span></label><label class="lab-check"><input type="checkbox"><span>Fissare vincitori e riserve per categoria.</span></label><label class="lab-check"><input type="checkbox"><span>Annunciare le regole per vincite multiple e nuove estrazioni.</span></label><label class="lab-check"><input type="checkbox"><span>Provare schermo e audio con dati fittizi.</span></label><label class="lab-check"><input type="checkbox"><span>Decidere chi salverà i risultati.</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/it/presentation-order/">Sorteggio dell’ordine di presentazione con timer</a>
-        <a class="btn" href="/it/bingo-card-generator/">Generatore di cartelle per bingo con estrazione</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/it/luckydraw/">Generatore di numeri casuali</a>
+        <a class="btn" href="/it/pinball-picker/">Sorteggio con biglie</a><!--/guide-next-->
         <a class="btn" href="/it/guides/">Elenco guide</a>
         <a class="btn" href="/it/ladder/">Apri lo strumento consigliato</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">Guida inglese</a>

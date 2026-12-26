@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checklist cho quay số sự kiện | Randomly Pick</title>
-  <meta name="description" content="Trước một lượt quay công khai hoặc phát trực tiếp, nên kiểm tra danh sách người tham gia, quy tắc hiển thị, màn hình, cách lưu kết quả và một lần chạy thử." />
+  <title>Lịch bốc thăm trúng thưởng và danh sách kiểm tra | Randomly Pick</title>
+  <meta name="description" content="Nhập số người trúng và số người dự bị cho từng giải để ước tính giờ kết thúc. In lịch, lời dẫn và danh sách kiểm tra cùng lúc." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/vi/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Checklist cho quay số sự kiện | Randomly Pick">
-<meta property="og:description" content="Trước một lượt quay công khai hoặc phát trực tiếp, nên kiểm tra danh sách người tham gia, quy tắc hiển thị, màn hình, cách lưu kết quả và một lần chạy thử.">
+<meta property="og:title" content="Lịch bốc thăm trúng thưởng và danh sách kiểm tra | Randomly Pick">
+<meta property="og:description" content="Nhập số người trúng và số người dự bị cho từng giải để ước tính giờ kết thúc. In lịch, lời dẫn và danh sách kiểm tra cùng lúc.">
 <meta property="og:url" content="https://randomly-pick.com/vi/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Hướng dẫn 3</p>
-      <h1>Checklist cho quay số sự kiện</h1>
+      <h1>Lịch bốc thăm trúng thưởng và danh sách kiểm tra</h1><!--practice-panel--><p class="gp-lead">Nhập số người trúng và số người dự bị cho từng giải để ước tính giờ kết thúc. In lịch, lời dẫn và danh sách kiểm tra cùng lúc.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">Lịch bốc thăm</h2>
+<div class="gp-actions"><button type="button" id="run-save" >Lưu tất cả vào Excel</button><button type="button" id="run-print" class="gp-primary">In</button></div></div>
+<div class="run-inputs">
+<label>Người tham gia<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>Giờ bắt đầu<input id="run-start" type="time" value="14:00" required></label>
+<label>Số giây mỗi lần gọi<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>Mỗi người có một phiếu và chỉ được trúng một lần. Tính cả thời gian đọc số và chờ phản hồi. Dành thời gian riêng cho việc nghỉ và trao giải.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>Phần thưởng <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Phần thưởng A"></label>
+    <label><span>Người trúng</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>Dự bị</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="Xóa 1">×</button>
+  </li><li>
+    <label><span>Phần thưởng <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Phần thưởng B"></label>
+    <label><span>Người trúng</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>Dự bị</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="Xóa 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >Thêm lựa chọn</button><button type="button" id="run-undo" disabled>Hoàn tác</button></div>
+<details id="run-bulk"><summary>Dán từ Excel</summary>
+<p id="run-bulkinfo">Dán tối đa 12 hàng từ Excel theo thứ tự tên giải, số người trúng và số người dự bị. Khi áp dụng, danh sách hiện tại sẽ được thay thế.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Dán từ Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="Phần thưởng A&#9;1&#9;1&#10;Phần thưởng B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">Dòng đầu là tiêu đề</label><button type="button" id="run-paste" >Dán từ Excel</button><button type="button" id="run-apply" class="gp-primary">Áp dụng</button></div>
+<p id="run-paste-warning" role="alert" hidden>Kiểm tra giờ bắt đầu, số người từ 1 đến 10.000 và thời gian mỗi lần gọi từ 1 đến 600 giây. Mỗi giải cần ít nhất một người trúng và có thể không có người dự bị.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>Người trúng</dt><dd id="run-wins">4</dd></div><div><dt>Dự bị</dt><dd id="run-alts">3</dd></div><div><dt>Số người còn lại sau khi gọi hết</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">Phần thưởng</th><th scope="col">Kết thúc nếu không gọi dự bị</th><th scope="col">Kết thúc nếu gọi hết dự bị</th></tr></thead>
+<tbody><tr><th scope="row">Phần thưởng A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">Phần thưởng B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 là ngày hôm sau.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>Lời dẫn</h3><button type="button" id="run-copy" >Sao chép lời dẫn</button></div>
+<p id="run-words" tabindex="0">Chúng ta sẽ chọn 4 người trúng trong số 60 người tham gia. Mỗi người chỉ được trúng một lần.
+Nếu không có phản hồi, chúng ta sẽ gọi lần lượt người dự bị của giải đó.
+Phần thưởng A · Người trúng 1 · Dự bị 1
+Phần thưởng B · Người trúng 3 · Dự bị 2</p>
+<textarea id="run-copybox" aria-label="Lời dẫn" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">Với bốn người trúng và ba người dự bị, mỗi lần gọi 20 giây thì cần từ 1 phút 20 giây đến 2 phút 20 giây. Chỉ cần chuẩn bị bốn phần thưởng.</p>
+<div class="gp-actions"><a href="#run-check">Trước khi bốc thăm</a><a href="/vi/luckydraw/">Tạo số ngẫu nhiên</a><a href="/vi/guides/winner-records/#records">Quản lý người trúng</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"Lịch bốc thăm trúng thưởng và danh sách kiểm tra","intro":"Nhập số người trúng và số người dự bị cho từng giải để ước tính giờ kết thúc. In lịch, lời dẫn và danh sách kiểm tra cùng lúc.","setup":"Lịch bốc thăm","seconds":"Số giây mỗi lần gọi","win":"Người trúng","alt":"Dự bị","no":"Kết thúc nếu không gọi dự bị","yes":"Kết thúc nếu gọi hết dự bị","short":"Số người còn thiếu","hint":"Mỗi người có một phiếu và chỉ được trúng một lần. Tính cả thời gian đọc số và chờ phản hồi. Dành thời gian riêng cho việc nghỉ và trao giải.","bulk":"Dán tối đa 12 hàng từ Excel theo thứ tự tên giải, số người trúng và số người dự bị. Khi áp dụng, danh sách hiện tại sẽ được thay thế.","bad":"Kiểm tra giờ bắt đầu, số người từ 1 đến 10.000 và thời gian mỗi lần gọi từ 1 đến 600 giây. Mỗi giải cần ít nhất một người trúng và có thể không có người dự bị.","script":"Lời dẫn","say":"Chúng ta sẽ chọn {w} người trúng trong số {n} người tham gia. Mỗi người chỉ được trúng một lần.","copy":"Sao chép lời dẫn","copied":"Đã sao chép","example":"Với bốn người trúng và ba người dự bị, mỗi lần gọi 20 giây thì cần từ 1 phút 20 giây đến 2 phút 20 giây. Chỉ cần chuẩn bị bốn phần thưởng.","left":"Số người còn lại sau khi gọi hết","wrap":"+1 là ngày hôm sau.","altScript":"Nếu không có phản hồi, chúng ta sẽ gọi lần lượt người dự bị của giải đó.","entries":"Người tham gia","start":"Giờ bắt đầu","prize":"Phần thưởng","remove":"Xóa"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>Trước một lượt quay công khai hoặc phát trực tiếp, nên kiểm tra danh sách người tham gia, quy tắc hiển thị, màn hình, cách lưu kết quả và một lần chạy thử.</p>
 
       <h2>Điểm chính</h2>
@@ -67,11 +118,11 @@
       <h2>Áp dụng trong Randomly Pick như thế nào</h2>
       <p>Hãy để checklist này mở bên cạnh khi chuẩn bị ladder draw, giveaway, hoạt động lớp học hoặc sự kiện phát trực tiếp.</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>Trước khi bốc thăm</h2><label class="lab-check"><input type="checkbox"><span>Kiểm tra danh sách cuối và giờ chốt.</span></label><label class="lab-check"><input type="checkbox"><span>Chốt số người trúng và dự bị theo hạng giải.</span></label><label class="lab-check"><input type="checkbox"><span>Công bố quy tắc trúng lại và bốc lại.</span></label><label class="lab-check"><input type="checkbox"><span>Thử màn hình và âm thanh bằng dữ liệu giả.</span></label><label class="lab-check"><input type="checkbox"><span>Phân công người lưu kết quả.</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>Trước khi bốc thăm</h2><label class="lab-check"><input type="checkbox"><span>Kiểm tra danh sách cuối và giờ chốt.</span></label><label class="lab-check"><input type="checkbox"><span>Chốt số người trúng và dự bị theo hạng giải.</span></label><label class="lab-check"><input type="checkbox"><span>Công bố quy tắc trúng lại và bốc lại.</span></label><label class="lab-check"><input type="checkbox"><span>Thử màn hình và âm thanh bằng dữ liệu giả.</span></label><label class="lab-check"><input type="checkbox"><span>Phân công người lưu kết quả.</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/vi/presentation-order/">Bốc thăm thứ tự thuyết trình và bấm giờ</a>
-        <a class="btn" href="/vi/bingo-card-generator/">Tạo thẻ bingo và bốc thăm</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/vi/luckydraw/">Tạo số ngẫu nhiên</a>
+        <a class="btn" href="/vi/pinball-picker/">Bốc thăm bằng bi</a><!--/guide-next-->
         <a class="btn" href="/vi/guides/">Danh sách hướng dẫn</a>
         <a class="btn" href="/vi/ladder/">Mở công cụ được gợi ý</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">Bản tiếng Anh</a>

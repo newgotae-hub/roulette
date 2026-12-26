@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checkliste für Event-Ziehungen | Randomly Pick</title>
-  <meta name="description" content="Vor einer öffentlichen Ziehung oder einem Live-Event sollten Teilnehmerliste, sichtbare Regeln, Bildschirmaufbau, Protokollierung und ein kurzer Testlauf geprüft werden." />
+  <title>Zeitplan und Checkliste für die Verlosung | Randomly Pick</title>
+  <meta name="description" content="Trage für jeden Preis die Zahl der Gewinne und Ersatzlose ein. So siehst du, wann die Verlosung endet, und kannst Zeitplan, Moderationstext und Checkliste ausdrucken." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/de/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Checkliste für Event-Ziehungen | Randomly Pick">
-<meta property="og:description" content="Vor einer öffentlichen Ziehung oder einem Live-Event sollten Teilnehmerliste, sichtbare Regeln, Bildschirmaufbau, Protokollierung und ein kurzer Testlauf geprüft werden.">
+<meta property="og:title" content="Zeitplan und Checkliste für die Verlosung | Randomly Pick">
+<meta property="og:description" content="Trage für jeden Preis die Zahl der Gewinne und Ersatzlose ein. So siehst du, wann die Verlosung endet, und kannst Zeitplan, Moderationstext und Checkliste ausdrucken.">
 <meta property="og:url" content="https://randomly-pick.com/de/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guide 3</p>
-      <h1>Checkliste für Event-Ziehungen</h1>
+      <h1>Zeitplan und Checkliste für die Verlosung</h1><!--practice-panel--><p class="gp-lead">Trage für jeden Preis die Zahl der Gewinne und Ersatzlose ein. So siehst du, wann die Verlosung endet, und kannst Zeitplan, Moderationstext und Checkliste ausdrucken.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">Zeitplan der Verlosung</h2>
+<div class="gp-actions"><button type="button" id="run-save" >Alle als Excel speichern</button><button type="button" id="run-print" class="gp-primary">Drucken</button></div></div>
+<div class="run-inputs">
+<label>Teilnehmende<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>Beginn<input id="run-start" type="time" value="14:00" required></label>
+<label>Sekunden pro Aufruf<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>Die Rechnung geht von einem Los pro Person und höchstens einem Gewinn aus. Plane die Wartezeit auf eine Antwort mit ein. Pausen und Preisübergaben kommen extra dazu.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>Preis <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Preis A"></label>
+    <label><span>Gewinne</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>Ersatzlose</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="Löschen 1">×</button>
+  </li><li>
+    <label><span>Preis <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Preis B"></label>
+    <label><span>Gewinne</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>Ersatzlose</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="Löschen 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >Eintrag hinzufügen</button><button type="button" id="run-undo" disabled>Rückgängig</button></div>
+<details id="run-bulk"><summary>Aus Excel einfügen</summary>
+<p id="run-bulkinfo">Füge bis zu 12 Zeilen aus Excel ein, jeweils mit Preis, Gewinnen und Ersatzlosen. Beim Übernehmen wird die bisherige Liste ersetzt.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Aus Excel einfügen" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="Preis A&#9;1&#9;1&#10;Preis B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">Erste Zeile ist eine Überschrift</label><button type="button" id="run-paste" >Aus Excel einfügen</button><button type="button" id="run-apply" class="gp-primary">Übernehmen</button></div>
+<p id="run-paste-warning" role="alert" hidden>Prüfe die Startzeit, 1 bis 10.000 Teilnehmende und 1 bis 600 Sekunden pro Aufruf. Pro Preis ist mindestens ein Gewinn nötig. Ersatzlose sind optional.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>Gewinne</dt><dd id="run-wins">4</dd></div><div><dt>Ersatzlose</dt><dd id="run-alts">3</dd></div><div><dt>Nach allen Aufrufen verbleibende Personen</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">Preis</th><th scope="col">Ende ohne Ersatzlose</th><th scope="col">Ende mit allen Ersatzlosen</th></tr></thead>
+<tbody><tr><th scope="row">Preis A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">Preis B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 steht für den nächsten Tag.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>Moderationstext</h3><button type="button" id="run-copy" >Text kopieren</button></div>
+<p id="run-words" tabindex="0">Unter 60 Teilnehmenden verlosen wir 4 Gewinne. Jede Person kann nur einmal gewinnen.
+Meldet sich jemand nicht, rufen wir die Ersatzlose für diesen Preis der Reihe nach auf.
+Preis A · Gewinne 1 · Ersatzlose 1
+Preis B · Gewinne 3 · Ersatzlose 2</p>
+<textarea id="run-copybox" aria-label="Moderationstext" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">Bei vier Gewinnen, drei Ersatzlosen und 20 Sekunden pro Aufruf dauert die Ziehung zwischen 1 Minute 20 Sekunden und 2 Minuten 20 Sekunden. Du brauchst nur vier Preise.</p>
+<div class="gp-actions"><a href="#run-check">Vor der Verlosung</a><a href="/de/luckydraw/">Zufallszahlengenerator</a><a href="/de/guides/winner-records/#records">Gewinner verwalten</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"Zeitplan und Checkliste für die Verlosung","intro":"Trage für jeden Preis die Zahl der Gewinne und Ersatzlose ein. So siehst du, wann die Verlosung endet, und kannst Zeitplan, Moderationstext und Checkliste ausdrucken.","setup":"Zeitplan der Verlosung","seconds":"Sekunden pro Aufruf","win":"Gewinne","alt":"Ersatzlose","no":"Ende ohne Ersatzlose","yes":"Ende mit allen Ersatzlosen","short":"Fehlende Teilnehmende","hint":"Die Rechnung geht von einem Los pro Person und höchstens einem Gewinn aus. Plane die Wartezeit auf eine Antwort mit ein. Pausen und Preisübergaben kommen extra dazu.","bulk":"Füge bis zu 12 Zeilen aus Excel ein, jeweils mit Preis, Gewinnen und Ersatzlosen. Beim Übernehmen wird die bisherige Liste ersetzt.","bad":"Prüfe die Startzeit, 1 bis 10.000 Teilnehmende und 1 bis 600 Sekunden pro Aufruf. Pro Preis ist mindestens ein Gewinn nötig. Ersatzlose sind optional.","script":"Moderationstext","say":"Unter {n} Teilnehmenden verlosen wir {w} Gewinne. Jede Person kann nur einmal gewinnen.","copy":"Text kopieren","copied":"Kopiert","example":"Bei vier Gewinnen, drei Ersatzlosen und 20 Sekunden pro Aufruf dauert die Ziehung zwischen 1 Minute 20 Sekunden und 2 Minuten 20 Sekunden. Du brauchst nur vier Preise.","left":"Nach allen Aufrufen verbleibende Personen","wrap":"+1 steht für den nächsten Tag.","altScript":"Meldet sich jemand nicht, rufen wir die Ersatzlose für diesen Preis der Reihe nach auf.","entries":"Teilnehmende","start":"Beginn","prize":"Preis","remove":"Löschen"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>Vor einer öffentlichen Ziehung oder einem Live-Event sollten Teilnehmerliste, sichtbare Regeln, Bildschirmaufbau, Protokollierung und ein kurzer Testlauf geprüft werden.</p>
 
       <h2>Wichtige Punkte</h2>
@@ -67,11 +118,11 @@
       <h2>So nutzt du es in Randomly Pick</h2>
       <p>Halte diese Checkliste nebenbei offen, wenn du Ladder Draws, Giveaways, Unterrichtsziehungen oder Streams vorbereitest.</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>Vor der Verlosung</h2><label class="lab-check"><input type="checkbox"><span>Liste und Anmeldeschluss geprüft.</span></label><label class="lab-check"><input type="checkbox"><span>Gewinne und Ersatzplätze je Kategorie festgelegt.</span></label><label class="lab-check"><input type="checkbox"><span>Regeln für Mehrfachgewinne und Neuziehungen erklärt.</span></label><label class="lab-check"><input type="checkbox"><span>Bild und Ton mit Testdaten geprüft.</span></label><label class="lab-check"><input type="checkbox"><span>Verantwortliche Person für das Protokoll bestimmt.</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>Vor der Verlosung</h2><label class="lab-check"><input type="checkbox"><span>Liste und Anmeldeschluss geprüft.</span></label><label class="lab-check"><input type="checkbox"><span>Gewinne und Ersatzplätze je Kategorie festgelegt.</span></label><label class="lab-check"><input type="checkbox"><span>Regeln für Mehrfachgewinne und Neuziehungen erklärt.</span></label><label class="lab-check"><input type="checkbox"><span>Bild und Ton mit Testdaten geprüft.</span></label><label class="lab-check"><input type="checkbox"><span>Verantwortliche Person für das Protokoll bestimmt.</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/de/presentation-order/">Vortragsreihenfolge auslosen mit Timer</a>
-        <a class="btn" href="/de/bingo-card-generator/">Bingokarten erstellen und ziehen</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/de/luckydraw/">Zufallszahlengenerator</a>
+        <a class="btn" href="/de/pinball-picker/">Kugelverlosung</a><!--/guide-next-->
         <a class="btn" href="/de/guides/">Guide-Übersicht</a>
         <a class="btn" href="/de/ladder/">Empfohlenes Tool öffnen</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">Englischer Guide</a>

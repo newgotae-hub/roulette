@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Event Draw Checklist | Randomly Pick</title>
-  <meta name="description" content="A practical checklist for giveaways, live event draws, and classroom random picks before the draw starts." />
+  <title>Raffle schedule and event checklist | Randomly Pick</title>
+  <meta name="description" content="Enter the winners and alternates for each prize to estimate when the draw will finish. Print the schedule, host script and checklist together." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/en/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -40,18 +40,69 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #cbd5e1; border-radius:999px; text-decoration:none; font-weight:700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Event Draw Checklist | Randomly Pick">
-<meta property="og:description" content="A practical checklist for giveaways, live event draws, and classroom random picks before the draw starts.">
+<meta property="og:title" content="Raffle schedule and event checklist | Randomly Pick">
+<meta property="og:description" content="Enter the winners and alternates for each prize to estimate when the draw will finish. Print the schedule, host script and checklist together.">
 <meta property="og:url" content="https://randomly-pick.com/en/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guide 2</p>
-      <h1>Event Draw Checklist</h1>
+      <h1>Raffle schedule and event checklist</h1><!--practice-panel--><p class="gp-lead">Enter the winners and alternates for each prize to estimate when the draw will finish. Print the schedule, host script and checklist together.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">Raffle schedule</h2>
+<div class="gp-actions"><button type="button" id="run-save" >Save all to Excel</button><button type="button" id="run-print" class="gp-primary">Print</button></div></div>
+<div class="run-inputs">
+<label>Entrants<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>Start time<input id="run-start" type="time" value="14:00" required></label>
+<label>Seconds per call<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>Allow one ticket per person and no repeat winners. Include the time to announce a ticket and wait for a response. Add breaks and prize handoffs separately.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>Prize <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Prize A"></label>
+    <label><span>Winners</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>Alternates</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="Delete 1">×</button>
+  </li><li>
+    <label><span>Prize <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Prize B"></label>
+    <label><span>Winners</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>Alternates</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="Delete 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >Add choice</button><button type="button" id="run-undo" disabled>Undo</button></div>
+<details id="run-bulk"><summary>Paste from Excel</summary>
+<p id="run-bulkinfo">Paste up to 12 Excel rows with prize, winners and alternates in that order. Applying the rows replaces the current list.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Paste from Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="Prize A&#9;1&#9;1&#10;Prize B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">First row is a header</label><button type="button" id="run-paste" >Paste from Excel</button><button type="button" id="run-apply" class="gp-primary">Apply</button></div>
+<p id="run-paste-warning" role="alert" hidden>Check the start time, 1–10,000 entrants and 1–600 seconds per call. Each prize needs at least one winner and zero or more alternates.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>Winners</dt><dd id="run-wins">4</dd></div><div><dt>Alternates</dt><dd id="run-alts">3</dd></div><div><dt>Entrants left after all calls</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">Prize</th><th scope="col">Finish without alternates</th><th scope="col">Finish if all are called</th></tr></thead>
+<tbody><tr><th scope="row">Prize A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">Prize B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 means the next day.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>Host script</h3><button type="button" id="run-copy" >Copy script</button></div>
+<p id="run-words" tabindex="0">We’ll draw 4 winners from 60 entrants. Each person can win once.
+If someone does not respond, we’ll call the next alternate for that prize.
+Prize A · Winners 1 · Alternates 1
+Prize B · Winners 3 · Alternates 2</p>
+<textarea id="run-copybox" aria-label="Host script" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">Four winners and three alternates at 20 seconds per call take between 1 minute 20 seconds and 2 minutes 20 seconds. You still need just four prizes.</p>
+<div class="gp-actions"><a href="#run-check">Before going live</a><a href="/en/luckydraw/">Random Number Generator</a><a href="/en/guides/winner-records/#records">Manage winners</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"Raffle schedule and event checklist","intro":"Enter the winners and alternates for each prize to estimate when the draw will finish. Print the schedule, host script and checklist together.","setup":"Raffle schedule","seconds":"Seconds per call","win":"Winners","alt":"Alternates","no":"Finish without alternates","yes":"Finish if all are called","short":"More entrants needed","hint":"Allow one ticket per person and no repeat winners. Include the time to announce a ticket and wait for a response. Add breaks and prize handoffs separately.","bulk":"Paste up to 12 Excel rows with prize, winners and alternates in that order. Applying the rows replaces the current list.","bad":"Check the start time, 1–10,000 entrants and 1–600 seconds per call. Each prize needs at least one winner and zero or more alternates.","script":"Host script","say":"We’ll draw {w} winners from {n} entrants. Each person can win once.","copy":"Copy script","copied":"Copied","example":"Four winners and three alternates at 20 seconds per call take between 1 minute 20 seconds and 2 minutes 20 seconds. You still need just four prizes.","left":"Entrants left after all calls","wrap":"+1 means the next day.","altScript":"If someone does not respond, we’ll call the next alternate for that prize.","entries":"Entrants","start":"Start time","prize":"Prize","remove":"Delete"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>Even when the tool is ready, draw operators often miss the same steps right before launch: incomplete participant lists, duplicate entries, unclear rules, and missing result records. This checklist covers the minimum checks worth making before you press the button.</p>
 
       <h2>1. Participant list review</h2>
@@ -81,9 +132,9 @@
       <h2>5. Run one dry test</h2>
       <p>A single dry run before the real event is one of the cheapest ways to prevent public mistakes. Check that sound levels are reasonable, the participant list is applied correctly, exclusion rules behave as expected, and the result log is working.</p>
 
-      <!-- example --><section class="guide-lab" data-lab="event-draw-checklist"><h2>Before going live</h2><label class="lab-check"><input type="checkbox"><span>Check the final list and closing time.</span></label><label class="lab-check"><input type="checkbox"><span>Set the number of winners and reserves per prize tier.</span></label><label class="lab-check"><input type="checkbox"><span>Announce repeat-win and redraw rules.</span></label><label class="lab-check"><input type="checkbox"><span>Test the screen and sound with dummy entries.</span></label><label class="lab-check"><input type="checkbox"><span>Assign someone to save the results.</span></label><output dir="ltr">0 / 5</output></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
-      <div class="links"><!--guide-next--><a class="btn" href="/en/presentation-order/">Random Presentation Order Generator &amp; Timer</a>
-        <a class="btn" href="/en/bingo-card-generator/">Bingo Card Generator &amp; Caller</a><!--/guide-next-->
+      <!-- example --><section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>Before going live</h2><label class="lab-check"><input type="checkbox"><span>Check the final list and closing time.</span></label><label class="lab-check"><input type="checkbox"><span>Set the number of winners and reserves per prize tier.</span></label><label class="lab-check"><input type="checkbox"><span>Announce repeat-win and redraw rules.</span></label><label class="lab-check"><input type="checkbox"><span>Test the screen and sound with dummy entries.</span></label><label class="lab-check"><input type="checkbox"><span>Assign someone to save the results.</span></label><output dir="ltr">0 / 5</output></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
+      <div class="links"><!--guide-next--><a class="btn" href="/en/luckydraw/">Random Number Generator</a>
+        <a class="btn" href="/en/pinball-picker/">Plinko Name Picker</a><!--/guide-next-->
         <a class="btn" href="/en/guides/">Guide list</a>
         <a class="btn" href="/en/ladder/">Open Ladder Draw</a>
         <a class="btn" href="/en/guides/winner-records/">Next guide</a>

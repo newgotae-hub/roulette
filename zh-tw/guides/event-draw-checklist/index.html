@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>活動抽籤檢查清單 | Randomly Pick</title>
-  <meta name="description" content="公開抽獎或直播前，先檢查參與名單、規則顯示、畫面配置、紀錄方式與一次試跑，可以大幅降低臨場失誤。" />
+  <title>活動抽獎流程表與檢查清單 | Randomly Pick</title>
+  <meta name="description" content="輸入各種獎品的正取和備取人數，估算抽獎結束時間。流程表、主持稿和檢查清單可以一起列印。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/zh-tw/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="活動抽籤檢查清單 | Randomly Pick">
-<meta property="og:description" content="公開抽獎或直播前，先檢查參與名單、規則顯示、畫面配置、紀錄方式與一次試跑，可以大幅降低臨場失誤。">
+<meta property="og:title" content="活動抽獎流程表與檢查清單 | Randomly Pick">
+<meta property="og:description" content="輸入各種獎品的正取和備取人數，估算抽獎結束時間。流程表、主持稿和檢查清單可以一起列印。">
 <meta property="og:url" content="https://randomly-pick.com/zh-tw/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">指南 3</p>
-      <h1>活動抽籤檢查清單</h1>
+      <h1>活動抽獎流程表與檢查清單</h1><!--practice-panel--><p class="gp-lead">輸入各種獎品的正取和備取人數，估算抽獎結束時間。流程表、主持稿和檢查清單可以一起列印。</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">抽獎流程表</h2>
+<div class="gp-actions"><button type="button" id="run-save" >全部儲存為 Excel</button><button type="button" id="run-print" class="gp-primary">列印</button></div></div>
+<div class="run-inputs">
+<label>參加人數<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>開始時間<input id="run-start" type="time" value="14:00" required></label>
+<label>每人唱名時間（秒）<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>以每人一張抽獎券、不重複中獎計算。唱名時間包含等待回應的時間，休息和頒獎時間另計。</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>獎品 <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="獎品 A"></label>
+    <label><span>正取人數</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>備取人數</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="刪除 1">×</button>
+  </li><li>
+    <label><span>獎品 <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="獎品 B"></label>
+    <label><span>正取人數</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>備取人數</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="刪除 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >新增選項</button><button type="button" id="run-undo" disabled>復原</button></div>
+<details id="run-bulk"><summary>貼上 Excel 名單</summary>
+<p id="run-bulkinfo">從 Excel 依獎品名稱、正取人數、備取人數的順序貼上，最多 12 列。套用後會取代目前的清單。</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="貼上 Excel 名單" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="獎品 A&#9;1&#9;1&#10;獎品 B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">第一列是標題</label><button type="button" id="run-paste" >貼上 Excel 名單</button><button type="button" id="run-apply" class="gp-primary">套用</button></div>
+<p id="run-paste-warning" role="alert" hidden>請檢查開始時間、參加人數（1 至 10,000）與每人時間（1 至 600 秒）。每種獎品至少要有 1 名正取，備取可為 0 人。</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>正取人數</dt><dd id="run-wins">4</dd></div><div><dt>備取人數</dt><dd id="run-alts">3</dd></div><div><dt>含備取唱名後剩餘人數</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">獎品</th><th scope="col">未唱名備取時結束</th><th scope="col">唱名全部備取時結束</th></tr></thead>
+<tbody><tr><th scope="row">獎品 A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">獎品 B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 代表隔天。</p>
+<div id="run-announcement"><div class="gp-bar"><h3>主持稿</h3><button type="button" id="run-copy" >複製主持稿</button></div>
+<p id="run-words" tabindex="0">我們將從 60 位參加者中抽出 4 位得獎者。每人限中獎一次。
+若唱名後無人回應，將依序通知該獎品的備取者。
+獎品 A · 正取人數 1 · 備取人數 1
+獎品 B · 正取人數 3 · 備取人數 2</p>
+<textarea id="run-copybox" aria-label="主持稿" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">例如，正取 4 人、備取 3 人，每人唱名 20 秒，需時 1 分 20 秒到 2 分 20 秒。只需準備 4 份獎品。</p>
+<div class="gp-actions"><a href="#run-check">開始前的檢查表</a><a href="/zh-tw/luckydraw/">亂數產生器</a><a href="/zh-tw/guides/winner-records/#records">管理中獎紀錄</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"活動抽獎流程表與檢查清單","intro":"輸入各種獎品的正取和備取人數，估算抽獎結束時間。流程表、主持稿和檢查清單可以一起列印。","setup":"抽獎流程表","seconds":"每人唱名時間（秒）","win":"正取人數","alt":"備取人數","no":"未唱名備取時結束","yes":"唱名全部備取時結束","short":"尚缺人數","hint":"以每人一張抽獎券、不重複中獎計算。唱名時間包含等待回應的時間，休息和頒獎時間另計。","bulk":"從 Excel 依獎品名稱、正取人數、備取人數的順序貼上，最多 12 列。套用後會取代目前的清單。","bad":"請檢查開始時間、參加人數（1 至 10,000）與每人時間（1 至 600 秒）。每種獎品至少要有 1 名正取，備取可為 0 人。","script":"主持稿","say":"我們將從 {n} 位參加者中抽出 {w} 位得獎者。每人限中獎一次。","copy":"複製主持稿","copied":"已複製","example":"例如，正取 4 人、備取 3 人，每人唱名 20 秒，需時 1 分 20 秒到 2 分 20 秒。只需準備 4 份獎品。","left":"含備取唱名後剩餘人數","wrap":"+1 代表隔天。","altScript":"若唱名後無人回應，將依序通知該獎品的備取者。","entries":"參加人數","start":"開始時間","prize":"獎品","remove":"刪除"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>公開抽獎或直播前，先檢查參與名單、規則顯示、畫面配置、紀錄方式與一次試跑，可以大幅降低臨場失誤。</p>
 
       <h2>檢查重點</h2>
@@ -67,11 +118,11 @@
       <h2>在 Randomly Pick 中怎麼用</h2>
       <p>在準備梯子抽籤、贈品抽獎、課堂點名或直播活動時，把這份清單放在旁邊逐項確認。</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>開始前的檢查表</h2><label class="lab-check"><input type="checkbox"><span>已核對最終名單與截止時間。</span></label><label class="lab-check"><input type="checkbox"><span>已決定各獎項的正取和備取人數。</span></label><label class="lab-check"><input type="checkbox"><span>已公布重複中獎和重抽規則。</span></label><label class="lab-check"><input type="checkbox"><span>已用模擬名單測試畫面與音量。</span></label><label class="lab-check"><input type="checkbox"><span>已指定儲存結果的負責人。</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>開始前的檢查表</h2><label class="lab-check"><input type="checkbox"><span>已核對最終名單與截止時間。</span></label><label class="lab-check"><input type="checkbox"><span>已決定各獎項的正取和備取人數。</span></label><label class="lab-check"><input type="checkbox"><span>已公布重複中獎和重抽規則。</span></label><label class="lab-check"><input type="checkbox"><span>已用模擬名單測試畫面與音量。</span></label><label class="lab-check"><input type="checkbox"><span>已指定儲存結果的負責人。</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/zh-tw/presentation-order/">隨機排定發表順序與簡報計時器</a>
-        <a class="btn" href="/zh-tw/bingo-card-generator/">賓果卡產生器與隨機抽取</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/zh-tw/luckydraw/">亂數產生器</a>
+        <a class="btn" href="/zh-tw/pinball-picker/">彈珠抽獎</a><!--/guide-next-->
         <a class="btn" href="/zh-tw/guides/">指南列表</a>
         <a class="btn" href="/zh-tw/ladder/">開啟推薦工具</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">英文原版</a>

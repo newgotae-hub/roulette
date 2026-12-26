@@ -23,7 +23,7 @@ function enhance(html,lang,slug){
         <p>${esc(t.intro)}</p>
         <a class="btn" href="${base}${routes.format}/">${action}</a>
       </article>`;
-    return strip.replace('<section class="grid">',s=>s+marker(card));
+    return require('./guide-practice').enhance(strip.replace('<section class="grid">',s=>s+marker(card)),lang,'');
   }
   if(!topics[slug])return html;
   const links=topics[slug].map(k=>{

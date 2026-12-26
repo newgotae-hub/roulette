@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>活动抽签检查清单 | Randomly Pick</title>
-  <meta name="description" content="公开抽奖或直播前，先检查参与名单、规则显示、画面布局、记录方式和一次试跑，能大幅减少临场失误。" />
+  <title>活动抽奖流程表与核对清单 | Randomly Pick</title>
+  <meta name="description" content="输入每种奖品的中奖人数和候补人数，估算抽奖结束时间。流程表、主持词和核对清单可以一起打印。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/zh-cn/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="活动抽签检查清单 | Randomly Pick">
-<meta property="og:description" content="公开抽奖或直播前，先检查参与名单、规则显示、画面布局、记录方式和一次试跑，能大幅减少临场失误。">
+<meta property="og:title" content="活动抽奖流程表与核对清单 | Randomly Pick">
+<meta property="og:description" content="输入每种奖品的中奖人数和候补人数，估算抽奖结束时间。流程表、主持词和核对清单可以一起打印。">
 <meta property="og:url" content="https://randomly-pick.com/zh-cn/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">指南 3</p>
-      <h1>活动抽签检查清单</h1>
+      <h1>活动抽奖流程表与核对清单</h1><!--practice-panel--><p class="gp-lead">输入每种奖品的中奖人数和候补人数，估算抽奖结束时间。流程表、主持词和核对清单可以一起打印。</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">抽奖流程表</h2>
+<div class="gp-actions"><button type="button" id="run-save" >全部保存到 Excel</button><button type="button" id="run-print" class="gp-primary">打印</button></div></div>
+<div class="run-inputs">
+<label>参与人数<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>开始时间<input id="run-start" type="time" value="14:00" required></label>
+<label>每人叫号时间（秒）<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>按每人一张券、不能重复中奖计算。叫号时间应包括等待回应的时间。休息和发奖时间另计。</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>奖品 <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="奖品 A"></label>
+    <label><span>中奖人数</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>候补人数</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="删除 1">×</button>
+  </li><li>
+    <label><span>奖品 <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="奖品 B"></label>
+    <label><span>中奖人数</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>候补人数</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="删除 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >添加选项</button><button type="button" id="run-undo" disabled>撤销</button></div>
+<details id="run-bulk"><summary>粘贴 Excel 名单</summary>
+<p id="run-bulkinfo">从 Excel 按奖品名称、中奖人数、候补人数的顺序粘贴，最多 12 行。应用后会替换当前列表。</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="粘贴 Excel 名单" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="奖品 A&#9;1&#9;1&#10;奖品 B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">第一行是标题</label><button type="button" id="run-paste" >粘贴 Excel 名单</button><button type="button" id="run-apply" class="gp-primary">应用</button></div>
+<p id="run-paste-warning" role="alert" hidden>请检查开始时间、参与人数（1 至 10,000）和每人用时（1 至 600 秒）。每种奖品至少 1 人中奖，候补可为 0 人。</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>中奖人数</dt><dd id="run-wins">4</dd></div><div><dt>候补人数</dt><dd id="run-alts">3</dd></div><div><dt>含候补叫号后剩余人数</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">奖品</th><th scope="col">不叫候补时结束</th><th scope="col">叫完全部候补时结束</th></tr></thead>
+<tbody><tr><th scope="row">奖品 A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">奖品 B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 表示次日。</p>
+<div id="run-announcement"><div class="gp-bar"><h3>主持词</h3><button type="button" id="run-copy" >复制主持词</button></div>
+<p id="run-words" tabindex="0">我们将从 60 位参与者中抽出 4 位中奖者。每人只能中奖一次。
+如果无人回应，我们会按顺序叫该奖品的候补者。
+奖品 A · 中奖人数 1 · 候补人数 1
+奖品 B · 中奖人数 3 · 候补人数 2</p>
+<textarea id="run-copybox" aria-label="主持词" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">例如，4 位中奖者和 3 位候补者，每人叫号 20 秒，共需 1 分 20 秒至 2 分 20 秒。实际只需准备 4 份奖品。</p>
+<div class="gp-actions"><a href="#run-check">开始前的核对表</a><a href="/zh-cn/luckydraw/">随机数生成器</a><a href="/zh-cn/guides/winner-records/#records">管理中奖记录</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"活动抽奖流程表与核对清单","intro":"输入每种奖品的中奖人数和候补人数，估算抽奖结束时间。流程表、主持词和核对清单可以一起打印。","setup":"抽奖流程表","seconds":"每人叫号时间（秒）","win":"中奖人数","alt":"候补人数","no":"不叫候补时结束","yes":"叫完全部候补时结束","short":"还缺人数","hint":"按每人一张券、不能重复中奖计算。叫号时间应包括等待回应的时间。休息和发奖时间另计。","bulk":"从 Excel 按奖品名称、中奖人数、候补人数的顺序粘贴，最多 12 行。应用后会替换当前列表。","bad":"请检查开始时间、参与人数（1 至 10,000）和每人用时（1 至 600 秒）。每种奖品至少 1 人中奖，候补可为 0 人。","script":"主持词","say":"我们将从 {n} 位参与者中抽出 {w} 位中奖者。每人只能中奖一次。","copy":"复制主持词","copied":"已复制","example":"例如，4 位中奖者和 3 位候补者，每人叫号 20 秒，共需 1 分 20 秒至 2 分 20 秒。实际只需准备 4 份奖品。","left":"含候补叫号后剩余人数","wrap":"+1 表示次日。","altScript":"如果无人回应，我们会按顺序叫该奖品的候补者。","entries":"参与人数","start":"开始时间","prize":"奖品","remove":"删除"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>公开抽奖或直播前，先检查参与名单、规则显示、画面布局、记录方式和一次试跑，能大幅减少临场失误。</p>
 
       <h2>检查重点</h2>
@@ -67,11 +118,11 @@
       <h2>在 Randomly Pick 中怎么用</h2>
       <p>在搭建梯子抽签、赠品抽奖、课堂点名或直播活动时，把这份清单放在旁边逐项确认。</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>开始前的核对表</h2><label class="lab-check"><input type="checkbox"><span>已核对最终名单和截止时间。</span></label><label class="lab-check"><input type="checkbox"><span>已确定各奖项的获奖和候补人数。</span></label><label class="lab-check"><input type="checkbox"><span>已公布重复中奖和重抽规则。</span></label><label class="lab-check"><input type="checkbox"><span>已用模拟名单测试屏幕和音量。</span></label><label class="lab-check"><input type="checkbox"><span>已指定保存结果的负责人。</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>开始前的核对表</h2><label class="lab-check"><input type="checkbox"><span>已核对最终名单和截止时间。</span></label><label class="lab-check"><input type="checkbox"><span>已确定各奖项的获奖和候补人数。</span></label><label class="lab-check"><input type="checkbox"><span>已公布重复中奖和重抽规则。</span></label><label class="lab-check"><input type="checkbox"><span>已用模拟名单测试屏幕和音量。</span></label><label class="lab-check"><input type="checkbox"><span>已指定保存结果的负责人。</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/zh-cn/presentation-order/">随机安排发言顺序和演讲计时器</a>
-        <a class="btn" href="/zh-cn/bingo-card-generator/">宾果卡生成器与随机抽取</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/zh-cn/luckydraw/">随机数生成器</a>
+        <a class="btn" href="/zh-cn/pinball-picker/">弹珠抽奖</a><!--/guide-next-->
         <a class="btn" href="/zh-cn/guides/">指南列表</a>
         <a class="btn" href="/zh-cn/ladder/">打开推荐工具</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">英文原版</a>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checklist voor lotingen bij evenementen | Randomly Pick</title>
-  <meta name="description" content="Voor een publieke trekking of livestream is het slim om deelnemerslijst, zichtbare regels, schermopstelling, opslagplan en één korte test vooraf te controleren." />
+  <title>Tijdschema en checklist voor een loterij | Randomly Pick</title>
+  <meta name="description" content="Vul per prijs het aantal winnaars en reserves in om de eindtijd te schatten. Druk het tijdschema, de presentatietekst en de checklist samen af." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/nl/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Checklist voor lotingen bij evenementen | Randomly Pick">
-<meta property="og:description" content="Voor een publieke trekking of livestream is het slim om deelnemerslijst, zichtbare regels, schermopstelling, opslagplan en één korte test vooraf te controleren.">
+<meta property="og:title" content="Tijdschema en checklist voor een loterij | Randomly Pick">
+<meta property="og:description" content="Vul per prijs het aantal winnaars en reserves in om de eindtijd te schatten. Druk het tijdschema, de presentatietekst en de checklist samen af.">
 <meta property="og:url" content="https://randomly-pick.com/nl/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Gids 3</p>
-      <h1>Checklist voor lotingen bij evenementen</h1>
+      <h1>Tijdschema en checklist voor een loterij</h1><!--practice-panel--><p class="gp-lead">Vul per prijs het aantal winnaars en reserves in om de eindtijd te schatten. Druk het tijdschema, de presentatietekst en de checklist samen af.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">Tijdschema voor de trekking</h2>
+<div class="gp-actions"><button type="button" id="run-save" >Alles in Excel opslaan</button><button type="button" id="run-print" class="gp-primary">Afdrukken</button></div></div>
+<div class="run-inputs">
+<label>Deelnemers<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>Begintijd<input id="run-start" type="time" value="14:00" required></label>
+<label>Seconden per oproep<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>De berekening gaat uit van één lot per persoon en maximaal één prijs. Tel de tijd voor het omroepen en wachten op antwoord mee. Plan pauzes en de prijsuitreiking apart.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>Prijs <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Prijs A"></label>
+    <label><span>Winnaars</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>Reserves</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="Verwijderen 1">×</button>
+  </li><li>
+    <label><span>Prijs <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Prijs B"></label>
+    <label><span>Winnaars</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>Reserves</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="Verwijderen 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >Keuze toevoegen</button><button type="button" id="run-undo" disabled>Ongedaan maken</button></div>
+<details id="run-bulk"><summary>Plakken uit Excel</summary>
+<p id="run-bulkinfo">Plak maximaal 12 Excel-rijen met achtereenvolgens prijs, winnaars en reserves. Bij toepassen vervang je de huidige lijst.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Plakken uit Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="Prijs A&#9;1&#9;1&#10;Prijs B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">De eerste rij is een koptekst</label><button type="button" id="run-paste" >Plakken uit Excel</button><button type="button" id="run-apply" class="gp-primary">Toepassen</button></div>
+<p id="run-paste-warning" role="alert" hidden>Controleer de begintijd, 1 tot 10.000 deelnemers en 1 tot 600 seconden per oproep. Voor elke prijs is minstens één winnaar nodig. Reserves zijn optioneel.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>Winnaars</dt><dd id="run-wins">4</dd></div><div><dt>Reserves</dt><dd id="run-alts">3</dd></div><div><dt>Resterende deelnemers na alle oproepen</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">Prijs</th><th scope="col">Einde zonder reserves</th><th scope="col">Einde met alle reserves</th></tr></thead>
+<tbody><tr><th scope="row">Prijs A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">Prijs B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 betekent de volgende dag.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>Tekst voor de presentator</h3><button type="button" id="run-copy" >Tekst kopiëren</button></div>
+<p id="run-words" tabindex="0">We trekken 4 winnaars uit 60 deelnemers. Iedereen kan één keer winnen.
+Als iemand niet reageert, roepen we de reserves voor die prijs op volgorde op.
+Prijs A · Winnaars 1 · Reserves 1
+Prijs B · Winnaars 3 · Reserves 2</p>
+<textarea id="run-copybox" aria-label="Tekst voor de presentator" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">Bij vier winnaars, drie reserves en 20 seconden per oproep duurt de trekking 1 minuut 20 seconden tot 2 minuten 20 seconden. Je hebt maar vier prijzen nodig.</p>
+<div class="gp-actions"><a href="#run-check">Vóór de trekking</a><a href="/nl/luckydraw/">Willekeurige getallen</a><a href="/nl/guides/winner-records/#records">Winnaars beheren</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"Tijdschema en checklist voor een loterij","intro":"Vul per prijs het aantal winnaars en reserves in om de eindtijd te schatten. Druk het tijdschema, de presentatietekst en de checklist samen af.","setup":"Tijdschema voor de trekking","seconds":"Seconden per oproep","win":"Winnaars","alt":"Reserves","no":"Einde zonder reserves","yes":"Einde met alle reserves","short":"Deelnemers tekort","hint":"De berekening gaat uit van één lot per persoon en maximaal één prijs. Tel de tijd voor het omroepen en wachten op antwoord mee. Plan pauzes en de prijsuitreiking apart.","bulk":"Plak maximaal 12 Excel-rijen met achtereenvolgens prijs, winnaars en reserves. Bij toepassen vervang je de huidige lijst.","bad":"Controleer de begintijd, 1 tot 10.000 deelnemers en 1 tot 600 seconden per oproep. Voor elke prijs is minstens één winnaar nodig. Reserves zijn optioneel.","script":"Tekst voor de presentator","say":"We trekken {w} winnaars uit {n} deelnemers. Iedereen kan één keer winnen.","copy":"Tekst kopiëren","copied":"Gekopieerd","example":"Bij vier winnaars, drie reserves en 20 seconden per oproep duurt de trekking 1 minuut 20 seconden tot 2 minuten 20 seconden. Je hebt maar vier prijzen nodig.","left":"Resterende deelnemers na alle oproepen","wrap":"+1 betekent de volgende dag.","altScript":"Als iemand niet reageert, roepen we de reserves voor die prijs op volgorde op.","entries":"Deelnemers","start":"Begintijd","prize":"Prijs","remove":"Verwijderen"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>Voor een publieke trekking of livestream is het slim om deelnemerslijst, zichtbare regels, schermopstelling, opslagplan en één korte test vooraf te controleren.</p>
 
       <h2>Belangrijke punten</h2>
@@ -67,11 +118,11 @@
       <h2>Hoe je dit toepast in Randomly Pick</h2>
       <p>Houd deze checklist open terwijl je ladder draws, giveaways, klasactiviteiten of stream-events voorbereidt.</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>Vóór de trekking</h2><label class="lab-check"><input type="checkbox"><span>Definitieve lijst en sluitingstijd gecontroleerd.</span></label><label class="lab-check"><input type="checkbox"><span>Aantal winnaars en reserves per categorie bepaald.</span></label><label class="lab-check"><input type="checkbox"><span>Regels voor meermaals winnen en opnieuw trekken bekendgemaakt.</span></label><label class="lab-check"><input type="checkbox"><span>Beeld en geluid getest met fictieve gegevens.</span></label><label class="lab-check"><input type="checkbox"><span>Iemand aangewezen om de uitslag op te slaan.</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>Vóór de trekking</h2><label class="lab-check"><input type="checkbox"><span>Definitieve lijst en sluitingstijd gecontroleerd.</span></label><label class="lab-check"><input type="checkbox"><span>Aantal winnaars en reserves per categorie bepaald.</span></label><label class="lab-check"><input type="checkbox"><span>Regels voor meermaals winnen en opnieuw trekken bekendgemaakt.</span></label><label class="lab-check"><input type="checkbox"><span>Beeld en geluid getest met fictieve gegevens.</span></label><label class="lab-check"><input type="checkbox"><span>Iemand aangewezen om de uitslag op te slaan.</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/nl/presentation-order/">Presentatievolgorde loten met timer</a>
-        <a class="btn" href="/nl/bingo-card-generator/">Bingokaarten maken en nummers trekken</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/nl/luckydraw/">Willekeurige getallen</a>
+        <a class="btn" href="/nl/pinball-picker/">Knikkerloting</a><!--/guide-next-->
         <a class="btn" href="/nl/guides/">Gidsoverzicht</a>
         <a class="btn" href="/nl/ladder/">Aanbevolen tool openen</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">Engelse gids</a>

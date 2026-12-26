@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-27
 
+### Turn the raffle checklist into a printable schedule
+
+- Add prize tiers, alternate counts, a localized host script and earliest/latest finish times with midnight rollover. Support Excel paste, edits, undo, XLSX export and a print view including the existing checks.
+- Link the planning and collection tools through the guides directory in all 18 languages. Tested 4,320 timing cases, a real exported workbook, shortages and narrow screens.
+
 ### Add a prize collection tracker to 18 winner record guides
 
 - Transfer draw rounds, exact ticket codes and available prizes from the wheel, number picker and Last Bus in the same tab. Keep repeated entries, filter claims, undo edits and export all rows as a local text-only XLSX workbook.

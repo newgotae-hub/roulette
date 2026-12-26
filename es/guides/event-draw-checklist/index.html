@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Checklist para sorteos de eventos | Randomly Pick</title>
-  <meta name="description" content="Antes de un sorteo público o en directo conviene revisar participantes, reglas visibles, pantalla, método de registro y una prueba rápida." />
+  <title>Cronograma del sorteo y lista de control | Randomly Pick</title>
+  <meta name="description" content="Indica cuántos ganadores y suplentes habrá por premio para estimar la hora de fin. Imprime el cronograma, el guion y la lista de control juntos." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/es/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Checklist para sorteos de eventos | Randomly Pick">
-<meta property="og:description" content="Antes de un sorteo público o en directo conviene revisar participantes, reglas visibles, pantalla, método de registro y una prueba rápida.">
+<meta property="og:title" content="Cronograma del sorteo y lista de control | Randomly Pick">
+<meta property="og:description" content="Indica cuántos ganadores y suplentes habrá por premio para estimar la hora de fin. Imprime el cronograma, el guion y la lista de control juntos.">
 <meta property="og:url" content="https://randomly-pick.com/es/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guía 3</p>
-      <h1>Checklist para sorteos de eventos</h1>
+      <h1>Cronograma del sorteo y lista de control</h1><!--practice-panel--><p class="gp-lead">Indica cuántos ganadores y suplentes habrá por premio para estimar la hora de fin. Imprime el cronograma, el guion y la lista de control juntos.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">Cronograma del sorteo</h2>
+<div class="gp-actions"><button type="button" id="run-save" >Guardar todo en Excel</button><button type="button" id="run-print" class="gp-primary">Imprimir</button></div></div>
+<div class="run-inputs">
+<label>Participantes<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>Hora de inicio<input id="run-start" type="time" value="14:00" required></label>
+<label>Segundos por llamada<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>Se calcula con un boleto por persona y sin repetir ganadores. Cuenta el tiempo de anunciar el número y esperar respuesta. Añade por separado las pausas y la entrega de premios.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>Premio <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Premio A"></label>
+    <label><span>Ganadores</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>Suplentes</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="Eliminar 1">×</button>
+  </li><li>
+    <label><span>Premio <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="Premio B"></label>
+    <label><span>Ganadores</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>Suplentes</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="Eliminar 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >Añadir opción</button><button type="button" id="run-undo" disabled>Deshacer</button></div>
+<details id="run-bulk"><summary>Pegar desde Excel</summary>
+<p id="run-bulkinfo">Pega hasta 12 filas de Excel en este orden, premio, ganadores y suplentes. Al aplicar se reemplaza la lista actual.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Pegar desde Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="Premio A&#9;1&#9;1&#10;Premio B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">La primera fila es un encabezado</label><button type="button" id="run-paste" >Pegar desde Excel</button><button type="button" id="run-apply" class="gp-primary">Aplicar</button></div>
+<p id="run-paste-warning" role="alert" hidden>Revisa la hora de inicio, de 1 a 10.000 participantes y de 1 a 600 segundos por llamada. Cada premio debe tener al menos un ganador y puede tener cero suplentes.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>Ganadores</dt><dd id="run-wins">4</dd></div><div><dt>Suplentes</dt><dd id="run-alts">3</dd></div><div><dt>Participantes restantes al llamar a todos</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">Premio</th><th scope="col">Fin sin suplentes</th><th scope="col">Fin si se llama a todos</th></tr></thead>
+<tbody><tr><th scope="row">Premio A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">Premio B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 indica el día siguiente.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>Guion para presentar</h3><button type="button" id="run-copy" >Copiar guion</button></div>
+<p id="run-words" tabindex="0">Entre 60 participantes habrá 4 ganadores. Cada persona puede ganar una sola vez.
+Si alguien no responde, llamaremos por orden a los suplentes de ese premio.
+Premio A · Ganadores 1 · Suplentes 1
+Premio B · Ganadores 3 · Suplentes 2</p>
+<textarea id="run-copybox" aria-label="Guion para presentar" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">Con cuatro ganadores, tres suplentes y 20 segundos por llamada, el sorteo dura entre 1 min 20 s y 2 min 20 s. Solo hacen falta cuatro premios.</p>
+<div class="gp-actions"><a href="#run-check">Antes de empezar</a><a href="/es/luckydraw/">Generador de números aleatorios</a><a href="/es/guides/winner-records/#records">Gestionar ganadores</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"Cronograma del sorteo y lista de control","intro":"Indica cuántos ganadores y suplentes habrá por premio para estimar la hora de fin. Imprime el cronograma, el guion y la lista de control juntos.","setup":"Cronograma del sorteo","seconds":"Segundos por llamada","win":"Ganadores","alt":"Suplentes","no":"Fin sin suplentes","yes":"Fin si se llama a todos","short":"Participantes que faltan","hint":"Se calcula con un boleto por persona y sin repetir ganadores. Cuenta el tiempo de anunciar el número y esperar respuesta. Añade por separado las pausas y la entrega de premios.","bulk":"Pega hasta 12 filas de Excel en este orden, premio, ganadores y suplentes. Al aplicar se reemplaza la lista actual.","bad":"Revisa la hora de inicio, de 1 a 10.000 participantes y de 1 a 600 segundos por llamada. Cada premio debe tener al menos un ganador y puede tener cero suplentes.","script":"Guion para presentar","say":"Entre {n} participantes habrá {w} ganadores. Cada persona puede ganar una sola vez.","copy":"Copiar guion","copied":"Copiado","example":"Con cuatro ganadores, tres suplentes y 20 segundos por llamada, el sorteo dura entre 1 min 20 s y 2 min 20 s. Solo hacen falta cuatro premios.","left":"Participantes restantes al llamar a todos","wrap":"+1 indica el día siguiente.","altScript":"Si alguien no responde, llamaremos por orden a los suplentes de ese premio.","entries":"Participantes","start":"Hora de inicio","prize":"Premio","remove":"Eliminar"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>Antes de un sorteo público o en directo conviene revisar participantes, reglas visibles, pantalla, método de registro y una prueba rápida.</p>
 
       <h2>Puntos clave</h2>
@@ -67,11 +118,11 @@
       <h2>Cómo aplicarlo en Randomly Pick</h2>
       <p>Mantén esta lista abierta mientras preparas sorteos en ladder, giveaways, clases o eventos en streaming.</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>Antes de empezar</h2><label class="lab-check"><input type="checkbox"><span>Verifiqué la lista y la hora de cierre.</span></label><label class="lab-check"><input type="checkbox"><span>Fijé titulares y suplentes por categoría.</span></label><label class="lab-check"><input type="checkbox"><span>Anuncié cuándo se puede repetir premio o sorteo.</span></label><label class="lab-check"><input type="checkbox"><span>Probé imagen y sonido con datos ficticios.</span></label><label class="lab-check"><input type="checkbox"><span>Asigné a alguien para guardar los resultados.</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>Antes de empezar</h2><label class="lab-check"><input type="checkbox"><span>Verifiqué la lista y la hora de cierre.</span></label><label class="lab-check"><input type="checkbox"><span>Fijé titulares y suplentes por categoría.</span></label><label class="lab-check"><input type="checkbox"><span>Anuncié cuándo se puede repetir premio o sorteo.</span></label><label class="lab-check"><input type="checkbox"><span>Probé imagen y sonido con datos ficticios.</span></label><label class="lab-check"><input type="checkbox"><span>Asigné a alguien para guardar los resultados.</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/es/presentation-order/">Sorteo de turnos de exposición con temporizador</a>
-        <a class="btn" href="/es/bingo-card-generator/">Generador de cartones de bingo y sorteo</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/es/luckydraw/">Generador de números aleatorios</a>
+        <a class="btn" href="/es/pinball-picker/">Sorteo de canicas</a><!--/guide-next-->
         <a class="btn" href="/es/guides/">Lista de guías</a>
         <a class="btn" href="/es/ladder/">Abrir herramienta recomendada</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">Guía en inglés</a>

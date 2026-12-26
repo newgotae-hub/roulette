@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>इवेंट ड्रॉ चेकलिस्ट | Randomly Pick</title>
-  <meta name="description" content="सार्वजनिक ड्रॉ या लाइव इवेंट से पहले प्रतिभागी सूची, नियम दृश्यता, स्क्रीन सेटअप, रिकॉर्डिंग विधि और एक टेस्ट रन देख लेना चाहिए।" />
+  <title>इनाम के ड्रॉ का कार्यक्रम और जाँच सूची | Randomly Pick</title>
+  <meta name="description" content="हर इनाम के लिए विजेताओं और वैकल्पिक विजेताओं की संख्या भरकर ड्रॉ खत्म होने का समय जानें। कार्यक्रम, घोषणा और जाँच सूची एक साथ प्रिंट करें।" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/hi/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="इवेंट ड्रॉ चेकलिस्ट | Randomly Pick">
-<meta property="og:description" content="सार्वजनिक ड्रॉ या लाइव इवेंट से पहले प्रतिभागी सूची, नियम दृश्यता, स्क्रीन सेटअप, रिकॉर्डिंग विधि और एक टेस्ट रन देख लेना चाहिए।">
+<meta property="og:title" content="इनाम के ड्रॉ का कार्यक्रम और जाँच सूची | Randomly Pick">
+<meta property="og:description" content="हर इनाम के लिए विजेताओं और वैकल्पिक विजेताओं की संख्या भरकर ड्रॉ खत्म होने का समय जानें। कार्यक्रम, घोषणा और जाँच सूची एक साथ प्रिंट करें।">
 <meta property="og:url" content="https://randomly-pick.com/hi/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">गाइड 3</p>
-      <h1>इवेंट ड्रॉ चेकलिस्ट</h1>
+      <h1>इनाम के ड्रॉ का कार्यक्रम और जाँच सूची</h1><!--practice-panel--><p class="gp-lead">हर इनाम के लिए विजेताओं और वैकल्पिक विजेताओं की संख्या भरकर ड्रॉ खत्म होने का समय जानें। कार्यक्रम, घोषणा और जाँच सूची एक साथ प्रिंट करें।</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">ड्रॉ का कार्यक्रम</h2>
+<div class="gp-actions"><button type="button" id="run-save" >सब Excel में सहेजें</button><button type="button" id="run-print" class="gp-primary">प्रिंट करें</button></div></div>
+<div class="run-inputs">
+<label>प्रतिभागी<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>शुरुआत<input id="run-start" type="time" value="14:00" required></label>
+<label>हर नाम पुकारने का समय (सेकंड)<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>गणना में हर व्यक्ति का एक टिकट है और वह एक ही बार जीत सकता है। नंबर पुकारने और जवाब का इंतज़ार करने का समय शामिल करें। विराम और इनाम बाँटने का समय अलग रखें।</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>पुरस्कार <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="पुरस्कार A"></label>
+    <label><span>विजेता</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>वैकल्पिक विजेता</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="हटाएँ 1">×</button>
+  </li><li>
+    <label><span>पुरस्कार <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="पुरस्कार B"></label>
+    <label><span>विजेता</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>वैकल्पिक विजेता</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="हटाएँ 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >विकल्प जोड़ें</button><button type="button" id="run-undo" disabled>पूर्ववत करें</button></div>
+<details id="run-bulk"><summary>Excel से पेस्ट करें</summary>
+<p id="run-bulkinfo">Excel से इनाम, विजेताओं की संख्या और वैकल्पिक विजेताओं की संख्या के क्रम में 12 पंक्तियों तक पेस्ट करें। लागू करने पर मौजूदा सूची बदल जाएगी।</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="Excel से पेस्ट करें" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="पुरस्कार A&#9;1&#9;1&#10;पुरस्कार B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">पहली पंक्ति में शीर्षक हैं</label><button type="button" id="run-paste" >Excel से पेस्ट करें</button><button type="button" id="run-apply" class="gp-primary">लागू करें</button></div>
+<p id="run-paste-warning" role="alert" hidden>शुरू होने का समय जाँचें। प्रतिभागी 1 से 10,000 और हर कॉल का समय 1 से 600 सेकंड होना चाहिए। हर इनाम के लिए कम से कम एक विजेता चाहिए। विकल्प शून्य हो सकते हैं।</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>विजेता</dt><dd id="run-wins">4</dd></div><div><dt>वैकल्पिक विजेता</dt><dd id="run-alts">3</dd></div><div><dt>सभी को बुलाने के बाद बचे प्रतिभागी</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">पुरस्कार</th><th scope="col">बिना विकल्प के समाप्ति</th><th scope="col">सभी को बुलाने पर समाप्ति</th></tr></thead>
+<tbody><tr><th scope="row">पुरस्कार A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">पुरस्कार B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 का मतलब अगला दिन है।</p>
+<div id="run-announcement"><div class="gp-bar"><h3>संचालक की घोषणा</h3><button type="button" id="run-copy" >घोषणा कॉपी करें</button></div>
+<p id="run-words" tabindex="0">हम 60 प्रतिभागियों में से 4 विजेता चुनेंगे। हर व्यक्ति एक ही बार जीत सकता है।
+जवाब न मिलने पर उसी इनाम की वैकल्पिक सूची से क्रम में नाम पुकारे जाएँगे।
+पुरस्कार A · विजेता 1 · वैकल्पिक विजेता 1
+पुरस्कार B · विजेता 3 · वैकल्पिक विजेता 2</p>
+<textarea id="run-copybox" aria-label="संचालक की घोषणा" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">चार विजेता और तीन वैकल्पिक विजेता हों तो 20 सेकंड प्रति नाम के हिसाब से 1 मिनट 20 सेकंड से 2 मिनट 20 सेकंड लगेंगे। इनाम सिर्फ़ चार चाहिए।</p>
+<div class="gp-actions"><a href="#run-check">शुरुआत से पहले जाँचें</a><a href="/hi/luckydraw/">रैंडम नंबर जनरेटर</a><a href="/hi/guides/winner-records/#records">विजेताओं का रिकॉर्ड</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"इनाम के ड्रॉ का कार्यक्रम और जाँच सूची","intro":"हर इनाम के लिए विजेताओं और वैकल्पिक विजेताओं की संख्या भरकर ड्रॉ खत्म होने का समय जानें। कार्यक्रम, घोषणा और जाँच सूची एक साथ प्रिंट करें।","setup":"ड्रॉ का कार्यक्रम","seconds":"हर नाम पुकारने का समय (सेकंड)","win":"विजेता","alt":"वैकल्पिक विजेता","no":"बिना विकल्प के समाप्ति","yes":"सभी को बुलाने पर समाप्ति","short":"इतने और प्रतिभागी चाहिए","hint":"गणना में हर व्यक्ति का एक टिकट है और वह एक ही बार जीत सकता है। नंबर पुकारने और जवाब का इंतज़ार करने का समय शामिल करें। विराम और इनाम बाँटने का समय अलग रखें।","bulk":"Excel से इनाम, विजेताओं की संख्या और वैकल्पिक विजेताओं की संख्या के क्रम में 12 पंक्तियों तक पेस्ट करें। लागू करने पर मौजूदा सूची बदल जाएगी।","bad":"शुरू होने का समय जाँचें। प्रतिभागी 1 से 10,000 और हर कॉल का समय 1 से 600 सेकंड होना चाहिए। हर इनाम के लिए कम से कम एक विजेता चाहिए। विकल्प शून्य हो सकते हैं।","script":"संचालक की घोषणा","say":"हम {n} प्रतिभागियों में से {w} विजेता चुनेंगे। हर व्यक्ति एक ही बार जीत सकता है।","copy":"घोषणा कॉपी करें","copied":"कॉपी हो गई","example":"चार विजेता और तीन वैकल्पिक विजेता हों तो 20 सेकंड प्रति नाम के हिसाब से 1 मिनट 20 सेकंड से 2 मिनट 20 सेकंड लगेंगे। इनाम सिर्फ़ चार चाहिए।","left":"सभी को बुलाने के बाद बचे प्रतिभागी","wrap":"+1 का मतलब अगला दिन है।","altScript":"जवाब न मिलने पर उसी इनाम की वैकल्पिक सूची से क्रम में नाम पुकारे जाएँगे।","entries":"प्रतिभागी","start":"शुरुआत","prize":"पुरस्कार","remove":"हटाएँ"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>सार्वजनिक ड्रॉ या लाइव इवेंट से पहले प्रतिभागी सूची, नियम दृश्यता, स्क्रीन सेटअप, रिकॉर्डिंग विधि और एक टेस्ट रन देख लेना चाहिए।</p>
 
       <h2>मुख्य बिंदु</h2>
@@ -67,11 +118,11 @@
       <h2>Randomly Pick में इसे कैसे लागू करें</h2>
       <p>लैडर ड्रॉ, गिवअवे, कक्षा गतिविधि या स्ट्रीम इवेंट तैयार करते समय यह चेकलिस्ट साथ रखें।</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>शुरुआत से पहले जाँचें</h2><label class="lab-check"><input type="checkbox"><span>अंतिम सूची और समय सीमा जाँची।</span></label><label class="lab-check"><input type="checkbox"><span>हर श्रेणी के विजेताओं और वैकल्पिक नामों की संख्या तय की।</span></label><label class="lab-check"><input type="checkbox"><span>दोबारा जीतने और फिर से ड्रॉ करने के नियम बताए।</span></label><label class="lab-check"><input type="checkbox"><span>नमूना सूची से स्क्रीन और आवाज़ जाँची।</span></label><label class="lab-check"><input type="checkbox"><span>नतीजे सहेजने की ज़िम्मेदारी सौंपी।</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>शुरुआत से पहले जाँचें</h2><label class="lab-check"><input type="checkbox"><span>अंतिम सूची और समय सीमा जाँची।</span></label><label class="lab-check"><input type="checkbox"><span>हर श्रेणी के विजेताओं और वैकल्पिक नामों की संख्या तय की।</span></label><label class="lab-check"><input type="checkbox"><span>दोबारा जीतने और फिर से ड्रॉ करने के नियम बताए।</span></label><label class="lab-check"><input type="checkbox"><span>नमूना सूची से स्क्रीन और आवाज़ जाँची।</span></label><label class="lab-check"><input type="checkbox"><span>नतीजे सहेजने की ज़िम्मेदारी सौंपी।</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/hi/presentation-order/">प्रस्तुति का क्रम चुनें और टाइमर चलाएँ</a>
-        <a class="btn" href="/hi/bingo-card-generator/">बिंगो कार्ड बनाएँ और पर्ची निकालें</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/hi/luckydraw/">रैंडम नंबर जनरेटर</a>
+        <a class="btn" href="/hi/pinball-picker/">गोलियों से ड्रॉ</a><!--/guide-next-->
         <a class="btn" href="/hi/guides/">गाइड सूची</a>
         <a class="btn" href="/hi/ladder/">सुझाया गया टूल खोलें</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">अंग्रेज़ी गाइड</a>

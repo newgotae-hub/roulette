@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>قائمة فحص لسحب الفعاليات | Randomly Pick</title>
-  <meta name="description" content="قبل أي سحب علني أو بث مباشر، يجدر بك مراجعة قائمة المشاركين، وإظهار القواعد، وتجهيز الشاشة، وخطة الحفظ، وتنفيذ تجربة سريعة." />
+  <title>جدول سحب الجوائز وقائمة التحقق | Randomly Pick</title>
+  <meta name="description" content="أدخل عدد الفائزين والاحتياطيين لكل جائزة لتقدير موعد انتهاء السحب. يمكنك طباعة الجدول ونص التقديم وقائمة التحقق معًا." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ar/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="قائمة فحص لسحب الفعاليات | Randomly Pick">
-<meta property="og:description" content="قبل أي سحب علني أو بث مباشر، يجدر بك مراجعة قائمة المشاركين، وإظهار القواعد، وتجهيز الشاشة، وخطة الحفظ، وتنفيذ تجربة سريعة.">
+<meta property="og:title" content="جدول سحب الجوائز وقائمة التحقق | Randomly Pick">
+<meta property="og:description" content="أدخل عدد الفائزين والاحتياطيين لكل جائزة لتقدير موعد انتهاء السحب. يمكنك طباعة الجدول ونص التقديم وقائمة التحقق معًا.">
 <meta property="og:url" content="https://randomly-pick.com/ar/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">دليل 3</p>
-      <h1>قائمة فحص لسحب الفعاليات</h1>
+      <h1>جدول سحب الجوائز وقائمة التحقق</h1><!--practice-panel--><p class="gp-lead">أدخل عدد الفائزين والاحتياطيين لكل جائزة لتقدير موعد انتهاء السحب. يمكنك طباعة الجدول ونص التقديم وقائمة التحقق معًا.</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">جدول السحب</h2>
+<div class="gp-actions"><button type="button" id="run-save" >حفظ الكل في Excel</button><button type="button" id="run-print" class="gp-primary">طباعة</button></div></div>
+<div class="run-inputs">
+<label>المشاركون<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>وقت البدء<input id="run-start" type="time" value="14:00" required></label>
+<label>مدة النداء بالثواني<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>يعتمد الحساب على تذكرة واحدة لكل شخص وفوز واحد على الأكثر. احسب وقت إعلان الرقم وانتظار الرد، وأضف وقت الاستراحات وتسليم الجوائز على حدة.</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>الجائزة <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="الجائزة A"></label>
+    <label><span>الفائزون</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>الاحتياطيون</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="حذف 1">×</button>
+  </li><li>
+    <label><span>الجائزة <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="الجائزة B"></label>
+    <label><span>الفائزون</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>الاحتياطيون</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="حذف 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >إضافة خيار</button><button type="button" id="run-undo" disabled>تراجع</button></div>
+<details id="run-bulk"><summary>لصق من Excel</summary>
+<p id="run-bulkinfo">الصق حتى 12 صفًا من Excel بترتيب اسم الجائزة وعدد الفائزين وعدد الاحتياطيين. سيؤدي التطبيق إلى استبدال القائمة الحالية.</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="لصق من Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="الجائزة A&#9;1&#9;1&#10;الجائزة B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">الصف الأول للعناوين</label><button type="button" id="run-paste" >لصق من Excel</button><button type="button" id="run-apply" class="gp-primary">تطبيق</button></div>
+<p id="run-paste-warning" role="alert" hidden>تحقق من وقت البدء، وعدد المشاركين من 1 إلى 10,000 ومدة النداء من 1 إلى 600 ثانية. تحتاج كل جائزة إلى فائز واحد على الأقل، ويمكن أن يكون عدد الاحتياطيين صفرًا.</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>الفائزون</dt><dd id="run-wins">4</dd></div><div><dt>الاحتياطيون</dt><dd id="run-alts">3</dd></div><div><dt>المتبقون بعد نداء الجميع</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">الجائزة</th><th scope="col">النهاية دون احتياطيين</th><th scope="col">النهاية بعد نداء الجميع</th></tr></thead>
+<tbody><tr><th scope="row">الجائزة A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">الجائزة B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>تشير ‎+1 إلى اليوم التالي.</p>
+<div id="run-announcement"><div class="gp-bar"><h3>نص التقديم</h3><button type="button" id="run-copy" >نسخ النص</button></div>
+<p id="run-words" tabindex="0">سنختار 4 من الفائزين من بين 60 من المشاركين. لا يفوز الشخص إلا مرة واحدة.
+إذا لم يرد الفائز، سننادي الاحتياطيين بالترتيب المخصص لتلك الجائزة.
+الجائزة A · الفائزون 1 · الاحتياطيون 1
+الجائزة B · الفائزون 3 · الاحتياطيون 2</p>
+<textarea id="run-copybox" aria-label="نص التقديم" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">مع أربعة فائزين وثلاثة احتياطيين و20 ثانية لكل نداء، يستغرق السحب من دقيقة و20 ثانية إلى دقيقتين و20 ثانية. تحتاج إلى أربع جوائز فقط.</p>
+<div class="gp-actions"><a href="#run-check">قبل السحب</a><a href="/ar/luckydraw/">مولد أرقام عشوائية</a><a href="/ar/guides/winner-records/#records">إدارة الفائزين</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"جدول سحب الجوائز وقائمة التحقق","intro":"أدخل عدد الفائزين والاحتياطيين لكل جائزة لتقدير موعد انتهاء السحب. يمكنك طباعة الجدول ونص التقديم وقائمة التحقق معًا.","setup":"جدول السحب","seconds":"مدة النداء بالثواني","win":"الفائزون","alt":"الاحتياطيون","no":"النهاية دون احتياطيين","yes":"النهاية بعد نداء الجميع","short":"عدد المشاركين المطلوب إضافتهم","hint":"يعتمد الحساب على تذكرة واحدة لكل شخص وفوز واحد على الأكثر. احسب وقت إعلان الرقم وانتظار الرد، وأضف وقت الاستراحات وتسليم الجوائز على حدة.","bulk":"الصق حتى 12 صفًا من Excel بترتيب اسم الجائزة وعدد الفائزين وعدد الاحتياطيين. سيؤدي التطبيق إلى استبدال القائمة الحالية.","bad":"تحقق من وقت البدء، وعدد المشاركين من 1 إلى 10,000 ومدة النداء من 1 إلى 600 ثانية. تحتاج كل جائزة إلى فائز واحد على الأقل، ويمكن أن يكون عدد الاحتياطيين صفرًا.","script":"نص التقديم","say":"سنختار {w} من الفائزين من بين {n} من المشاركين. لا يفوز الشخص إلا مرة واحدة.","copy":"نسخ النص","copied":"تم النسخ","example":"مع أربعة فائزين وثلاثة احتياطيين و20 ثانية لكل نداء، يستغرق السحب من دقيقة و20 ثانية إلى دقيقتين و20 ثانية. تحتاج إلى أربع جوائز فقط.","left":"المتبقون بعد نداء الجميع","wrap":"تشير ‎+1 إلى اليوم التالي.","altScript":"إذا لم يرد الفائز، سننادي الاحتياطيين بالترتيب المخصص لتلك الجائزة.","entries":"المشاركون","start":"وقت البدء","prize":"الجائزة","remove":"حذف"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>قبل أي سحب علني أو بث مباشر، يجدر بك مراجعة قائمة المشاركين، وإظهار القواعد، وتجهيز الشاشة، وخطة الحفظ، وتنفيذ تجربة سريعة.</p>
 
       <h2>نقاط مهمة</h2>
@@ -67,11 +118,11 @@
       <h2>كيفية تطبيق ذلك في Randomly Pick</h2>
       <p>أبقِ هذه القائمة أمامك أثناء تجهيز سحب السلم أو الجوائز أو أنشطة الصف أو الفعاليات المباشرة.</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>قبل السحب</h2><label class="lab-check"><input type="checkbox"><span>راجعت القائمة النهائية وموعد الإغلاق.</span></label><label class="lab-check"><input type="checkbox"><span>حددت عدد الفائزين والبدلاء في كل فئة.</span></label><label class="lab-check"><input type="checkbox"><span>أعلنت قواعد تكرار الفوز وإعادة السحب.</span></label><label class="lab-check"><input type="checkbox"><span>اختبرت الشاشة والصوت ببيانات وهمية.</span></label><label class="lab-check"><input type="checkbox"><span>حددت المسؤول عن حفظ النتائج.</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>قبل السحب</h2><label class="lab-check"><input type="checkbox"><span>راجعت القائمة النهائية وموعد الإغلاق.</span></label><label class="lab-check"><input type="checkbox"><span>حددت عدد الفائزين والبدلاء في كل فئة.</span></label><label class="lab-check"><input type="checkbox"><span>أعلنت قواعد تكرار الفوز وإعادة السحب.</span></label><label class="lab-check"><input type="checkbox"><span>اختبرت الشاشة والصوت ببيانات وهمية.</span></label><label class="lab-check"><input type="checkbox"><span>حددت المسؤول عن حفظ النتائج.</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/ar/presentation-order/">قرعة ترتيب العروض مع مؤقت لكل متحدث</a>
-        <a class="btn" href="/ar/bingo-card-generator/">إنشاء بطاقات بينغو وإجراء السحب</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/ar/luckydraw/">مولد أرقام عشوائية</a>
+        <a class="btn" href="/ar/pinball-picker/">قرعة الكرات</a><!--/guide-next-->
         <a class="btn" href="/ar/guides/">قائمة الأدلة</a>
         <a class="btn" href="/ar/ladder/">فتح الأداة المقترحة</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">الدليل الإنجليزي</a>

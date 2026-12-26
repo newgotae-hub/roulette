@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>เช็กลิสต์ก่อนสุ่มในงานอีเวนต์ | Randomly Pick</title>
-  <meta name="description" content="ก่อนการสุ่มสาธารณะหรือการถ่ายทอดสด ควรตรวจสอบรายชื่อผู้เข้าร่วม กติกาที่มองเห็น การจัดหน้าจอ วิธีบันทึกผล และการทดสอบสั้น ๆ หนึ่งครั้ง" />
+  <title>กำหนดการจับรางวัลและรายการตรวจสอบ | Randomly Pick</title>
+  <meta name="description" content="ระบุจำนวนผู้ชนะและตัวสำรองของแต่ละรางวัลเพื่อประมาณเวลาสิ้นสุด พิมพ์กำหนดการ บทพิธีกร และรายการตรวจสอบพร้อมกันได้" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/th/guides/event-draw-checklist/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/event-draw-checklist/" />
@@ -43,18 +43,69 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="เช็กลิสต์ก่อนสุ่มในงานอีเวนต์ | Randomly Pick">
-<meta property="og:description" content="ก่อนการสุ่มสาธารณะหรือการถ่ายทอดสด ควรตรวจสอบรายชื่อผู้เข้าร่วม กติกาที่มองเห็น การจัดหน้าจอ วิธีบันทึกผล และการทดสอบสั้น ๆ หนึ่งครั้ง">
+<meta property="og:title" content="กำหนดการจับรางวัลและรายการตรวจสอบ | Randomly Pick">
+<meta property="og:description" content="ระบุจำนวนผู้ชนะและตัวสำรองของแต่ละรางวัลเพื่อประมาณเวลาสิ้นสุด พิมพ์กำหนดการ บทพิธีกร และรายการตรวจสอบพร้อมกันได้">
 <meta property="og:url" content="https://randomly-pick.com/th/guides/event-draw-checklist/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/raffle-schedule.css?v=13e53703e5"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">คู่มือ 3</p>
-      <h1>เช็กลิสต์ก่อนสุ่มในงานอีเวนต์</h1>
+      <h1>กำหนดการจับรางวัลและรายการตรวจสอบ</h1><!--practice-panel--><p class="gp-lead">ระบุจำนวนผู้ชนะและตัวสำรองของแต่ละรางวัลเพื่อประมาณเวลาสิ้นสุด พิมพ์กำหนดการ บทพิธีกร และรายการตรวจสอบพร้อมกันได้</p>
+<section id="runplan" class="gp-box" data-clarity-mask="true" aria-labelledby="run-title">
+<div class="gp-bar"><h2 id="run-title">กำหนดการจับรางวัล</h2>
+<div class="gp-actions"><button type="button" id="run-save" >บันทึกทั้งหมดเป็น Excel</button><button type="button" id="run-print" class="gp-primary">พิมพ์</button></div></div>
+<div class="run-inputs">
+<label>ผู้เข้าร่วม<input id="run-entries" type="number" min="1" max="10000" value="60" inputmode="numeric" required></label>
+<label>เวลาเริ่ม<input id="run-start" type="time" value="14:00" required></label>
+<label>เวลาต่อการเรียกหนึ่งคน (วินาที)<input id="run-seconds" type="number" min="1" max="600" value="20" inputmode="numeric" required></label>
+</div>
+<p>คำนวณจากบัตรหนึ่งใบต่อคนและรับรางวัลได้คนละครั้ง รวมเวลาประกาศหมายเลขและรอคำตอบด้วย เผื่อเวลาพักและมอบรางวัลแยกต่างหาก</p>
+<div class="run-form">
+<ol id="run-items"><li>
+    <label><span>รางวัล <b>1</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="รางวัล A"></label>
+    <label><span>ผู้ชนะ</span><input type="number" min="1" max="10000" required inputmode="numeric" value="1"></label>
+    <label><span>ตัวสำรอง</span><input type="number" min="0" max="10000" required inputmode="numeric" value="1"></label>
+    <button class="run-remove" type="button" aria-label="ลบ 1">×</button>
+  </li><li>
+    <label><span>รางวัล <b>2</b></span><input type="text" dir="auto" maxlength="120" autocomplete="off" spellcheck="false" required value="รางวัล B"></label>
+    <label><span>ผู้ชนะ</span><input type="number" min="1" max="10000" required inputmode="numeric" value="3"></label>
+    <label><span>ตัวสำรอง</span><input type="number" min="0" max="10000" required inputmode="numeric" value="2"></label>
+    <button class="run-remove" type="button" aria-label="ลบ 2">×</button>
+  </li></ol>
+<div class="gp-actions"><button type="button" id="run-add" >เพิ่มตัวเลือก</button><button type="button" id="run-undo" disabled>ย้อนกลับ</button></div>
+<details id="run-bulk"><summary>วางจาก Excel</summary>
+<p id="run-bulkinfo">วางข้อมูลจาก Excel ได้สูงสุด 12 แถว เรียงตามชื่อรางวัล จำนวนผู้ชนะ และจำนวนตัวสำรอง เมื่อใช้ข้อมูลนี้จะแทนที่รายการเดิม</p>
+<textarea rows="3" id="run-sheet" dir="auto" aria-label="วางจาก Excel" aria-describedby="run-bulkinfo" spellcheck="false" placeholder="รางวัล A&#9;1&#9;1&#10;รางวัล B&#9;3&#9;2"></textarea>
+<div class="gp-actions"><label><input type="checkbox" id="run-header">แถวแรกเป็นหัวตาราง</label><button type="button" id="run-paste" >วางจาก Excel</button><button type="button" id="run-apply" class="gp-primary">ตกลง</button></div>
+<p id="run-paste-warning" role="alert" hidden>ตรวจสอบเวลาเริ่ม ผู้เข้าร่วม 1–10,000 คน และเวลาเรียก 1–600 วินาทีต่อคน แต่ละรางวัลต้องมีผู้ชนะอย่างน้อยหนึ่งคน ส่วนตัวสำรองเป็นศูนย์ได้</p></details>
+</div>
+<p id="run-error" role="alert" hidden></p>
+<div id="run-result">
+<dl id="run-counts" aria-live="polite"><div><dt>ผู้ชนะ</dt><dd id="run-wins">4</dd></div><div><dt>ตัวสำรอง</dt><dd id="run-alts">3</dd></div><div><dt>จำนวนคนที่เหลือเมื่อเรียกครบ</dt><dd id="run-remaining">53</dd></div></dl>
+<table id="run-times">
+<thead><tr><th scope="col">รางวัล</th><th scope="col">จบโดยไม่เรียกตัวสำรอง</th><th scope="col">จบเมื่อเรียกตัวสำรองครบ</th></tr></thead>
+<tbody><tr><th scope="row">รางวัล A</th><td dir="ltr">14:00:20</td><td dir="ltr">14:00:40</td></tr><tr><th scope="row">รางวัล B</th><td dir="ltr">14:01:20</td><td dir="ltr">14:02:20</td></tr></tbody></table>
+<p id="run-wrap" hidden>+1 หมายถึงวันถัดไป</p>
+<div id="run-announcement"><div class="gp-bar"><h3>บทพิธีกร</h3><button type="button" id="run-copy" >คัดลอกบท</button></div>
+<p id="run-words" tabindex="0">เราจะจับรางวัลให้ผู้ชนะ 4 คนจากผู้เข้าร่วม 60 คน แต่ละคนรับรางวัลได้ครั้งเดียว
+หากไม่มีผู้ตอบรับ เราจะเรียกตัวสำรองของรางวัลนั้นตามลำดับ
+รางวัล A · ผู้ชนะ 1 · ตัวสำรอง 1
+รางวัล B · ผู้ชนะ 3 · ตัวสำรอง 2</p>
+<textarea id="run-copybox" aria-label="บทพิธีกร" rows="4" readonly hidden></textarea></div>
+</div>
+<aside class="run-more">
+<p class="gp-tip">หากมีผู้ชนะสี่คนและตัวสำรองสามคน ใช้เวลาเรียกคนละ 20 วินาที จะใช้เวลาตั้งแต่ 1 นาที 20 วินาทีถึง 2 นาที 20 วินาที เตรียมรางวัลเพียงสี่ชิ้นก็พอ</p>
+<div class="gp-actions"><a href="#run-check">ตรวจสอบก่อนเริ่ม</a><a href="/th/luckydraw/">สุ่มตัวเลข</a><a href="/th/guides/winner-records/#records">จัดการผู้ชนะ</a></div>
+</aside></section>
+<script type="application/json" id="run-copytext">{"title":"กำหนดการจับรางวัลและรายการตรวจสอบ","intro":"ระบุจำนวนผู้ชนะและตัวสำรองของแต่ละรางวัลเพื่อประมาณเวลาสิ้นสุด พิมพ์กำหนดการ บทพิธีกร และรายการตรวจสอบพร้อมกันได้","setup":"กำหนดการจับรางวัล","seconds":"เวลาต่อการเรียกหนึ่งคน (วินาที)","win":"ผู้ชนะ","alt":"ตัวสำรอง","no":"จบโดยไม่เรียกตัวสำรอง","yes":"จบเมื่อเรียกตัวสำรองครบ","short":"จำนวนผู้เข้าร่วมที่ยังขาด","hint":"คำนวณจากบัตรหนึ่งใบต่อคนและรับรางวัลได้คนละครั้ง รวมเวลาประกาศหมายเลขและรอคำตอบด้วย เผื่อเวลาพักและมอบรางวัลแยกต่างหาก","bulk":"วางข้อมูลจาก Excel ได้สูงสุด 12 แถว เรียงตามชื่อรางวัล จำนวนผู้ชนะ และจำนวนตัวสำรอง เมื่อใช้ข้อมูลนี้จะแทนที่รายการเดิม","bad":"ตรวจสอบเวลาเริ่ม ผู้เข้าร่วม 1–10,000 คน และเวลาเรียก 1–600 วินาทีต่อคน แต่ละรางวัลต้องมีผู้ชนะอย่างน้อยหนึ่งคน ส่วนตัวสำรองเป็นศูนย์ได้","script":"บทพิธีกร","say":"เราจะจับรางวัลให้ผู้ชนะ {w} คนจากผู้เข้าร่วม {n} คน แต่ละคนรับรางวัลได้ครั้งเดียว","copy":"คัดลอกบท","copied":"คัดลอกแล้ว","example":"หากมีผู้ชนะสี่คนและตัวสำรองสามคน ใช้เวลาเรียกคนละ 20 วินาที จะใช้เวลาตั้งแต่ 1 นาที 20 วินาทีถึง 2 นาที 20 วินาที เตรียมรางวัลเพียงสี่ชิ้นก็พอ","left":"จำนวนคนที่เหลือเมื่อเรียกครบ","wrap":"+1 หมายถึงวันถัดไป","altScript":"หากไม่มีผู้ตอบรับ เราจะเรียกตัวสำรองของรางวัลนั้นตามลำดับ","entries":"ผู้เข้าร่วม","start":"เวลาเริ่ม","prize":"รางวัล","remove":"ลบ"}</script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script defer src="/assets/js/raffle-schedule.js?v=58183b4ae3"></script>
+<script defer src="/assets/js/pick-runplan.js?v=510f521ef4"></script><!--/practice-panel-->
       <p>ก่อนการสุ่มสาธารณะหรือการถ่ายทอดสด ควรตรวจสอบรายชื่อผู้เข้าร่วม กติกาที่มองเห็น การจัดหน้าจอ วิธีบันทึกผล และการทดสอบสั้น ๆ หนึ่งครั้ง</p>
 
       <h2>ประเด็นสำคัญ</h2>
@@ -67,11 +118,11 @@
       <h2>วิธีนำไปใช้ใน Randomly Pick</h2>
       <p>เปิดเช็กลิสต์นี้ไว้ข้าง ๆ ระหว่างเตรียม ladder draw กิจกรรมแจกของ ห้องเรียน หรือไลฟ์สตรีม</p>
 
-      <section class="guide-lab" data-lab="event-draw-checklist"><h2>ตรวจสอบก่อนเริ่ม</h2><label class="lab-check"><input type="checkbox"><span>ตรวจรายชื่อสุดท้ายและเวลาปิดรับ</span></label><label class="lab-check"><input type="checkbox"><span>กำหนดจำนวนผู้ชนะและตัวสำรองแต่ละระดับ</span></label><label class="lab-check"><input type="checkbox"><span>แจ้งกติกาการชนะซ้ำและจับใหม่</span></label><label class="lab-check"><input type="checkbox"><span>ทดสอบภาพและเสียงด้วยรายชื่อสมมติ</span></label><label class="lab-check"><input type="checkbox"><span>กำหนดผู้บันทึกผล</span></label><output dir="ltr">0 / 5</output></section>
+      <section class="guide-lab" data-lab="event-draw-checklist" id="run-check"><h2>ตรวจสอบก่อนเริ่ม</h2><label class="lab-check"><input type="checkbox"><span>ตรวจรายชื่อสุดท้ายและเวลาปิดรับ</span></label><label class="lab-check"><input type="checkbox"><span>กำหนดจำนวนผู้ชนะและตัวสำรองแต่ละระดับ</span></label><label class="lab-check"><input type="checkbox"><span>แจ้งกติกาการชนะซ้ำและจับใหม่</span></label><label class="lab-check"><input type="checkbox"><span>ทดสอบภาพและเสียงด้วยรายชื่อสมมติ</span></label><label class="lab-check"><input type="checkbox"><span>กำหนดผู้บันทึกผล</span></label><output dir="ltr">0 / 5</output></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
-      <div class="links"><!--guide-next--><a class="btn" href="/th/presentation-order/">สุ่มลำดับการนำเสนอพร้อมนาฬิกาจับเวลา</a>
-        <a class="btn" href="/th/bingo-card-generator/">สร้างการ์ดบิงโกและสุ่มคำหรือตัวเลข</a><!--/guide-next-->
+      <div class="links"><!--guide-next--><a class="btn" href="/th/luckydraw/">สุ่มตัวเลข</a>
+        <a class="btn" href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><!--/guide-next-->
         <a class="btn" href="/th/guides/">รายการคู่มือ</a>
         <a class="btn" href="/th/ladder/">เปิดเครื่องมือที่แนะนำ</a>
         <a class="btn" href="/en/guides/event-draw-checklist/">คู่มืออังกฤษ</a>

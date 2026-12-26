@@ -1,13 +1,36 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),{esc,asset,prefix}=require('./event-page');
-const tools={'winner-records':require('./record-guide')};
+const tools={'winner-records':require('./record-guide'),'event-draw-checklist':require('./runplan-guide')};
+function index(html,lang){
+  return html.replace(/<article class="card">[\s\S]*?<\/article>/g,card=>{
+    const slug=card.match(/href="\/(?:[a-z-]+\/)?guides\/([a-z-]+)\/"/)?.[1];
+    if(!Object.hasOwn(tools,slug))return card;
+    const {title,intro}=tools[slug].copy[lang];
+    return card.replace(/<h2>[\s\S]*?<\/h2>/,()=>'<h2>'+esc(title)+'</h2>')
+      .replace(/<p>[\s\S]*?<\/p>/,()=>'<p>'+esc(intro)+'</p>');
+  });
+}
+function next(html,lang,topic){
+  const titles=require('./search-copy.json')[lang].titles;
+  const routes={
+    'winner-records':[['guides/event-draw-checklist/',tools['event-draw-checklist'].copy[lang].title],['pinball-picker/',titles[7]]],
+    'event-draw-checklist':[['luckydraw/',titles[1]],['pinball-picker/',titles[7]]]
+  };
+  if(!Object.hasOwn(routes,topic))return html;
+  const links=routes[topic].map(([slug,title])=>'<a class="btn" href="'+prefix(lang)+slug+'">'+esc(title)+'</a>');
+  return html.replace(/<!--guide-next-->[\s\S]*?<!--\/guide-next-->/,()=>'<!--guide-next-->'+links.join('\n        ')+'<!--/guide-next-->');
+}
 function enhance(html,lang,topic){
+  if(!topic)return index(html,lang);
+  html=next(html,lang,topic);
   if(!Object.hasOwn(tools,topic))return html;
-  const {guide,copy}=tools[topic];
+  const {guide,copy,prepare,style}=tools[topic];
+  if(prepare)html=prepare(html);
   const title=esc(copy[lang].title),description=esc(copy[lang].intro);
   const clean=html.replace(/<!--practice-(\w+)-->[\s\S]*?<!--\/practice-\1-->/g,'');
   const section='<!--practice-panel-->'+guide(lang)+'<!--/practice-panel-->';
-  const styles='<!--practice-style--><link rel="stylesheet" href="'+asset('/assets/css/guide-practice.css')+'"><!--/practice-style-->';
+  const styles='<!--practice-style-->'+['guide-practice',style].filter(Boolean)
+    .map(name=>'<link rel="stylesheet" href="'+asset('/assets/css/'+name+'.css')+'">').join('')+'<!--/practice-style-->';
   const page=clean.replace(/<title>[^<]*<\/title>/,()=>'<title>'+title+' | Randomly Pick</title>')
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g,(_,lead)=>lead+description+'"')
     .replace(/(<meta property="og:title" content=")[^"]*"/g,(_,lead)=>lead+title+' | Randomly Pick"')
@@ -20,7 +43,7 @@ function enhance(html,lang,topic){
 if(require.main===module){
   let changed=0,tested=0;
   for(const lang of require('./legal-shared').ALL_LOCALES){
-    for(const topic of Object.keys(tools)){
+    for(const topic of ['',...Object.keys(tools)]){
       const file=path.join(__dirname,'..',prefix(lang),'guides',topic,'index.html');
       const html=fs.readFileSync(file,'utf8').replace(/\r\n/g,'\n');
       const page=enhance(html,lang,topic);
