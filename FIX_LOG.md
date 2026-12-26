@@ -8,6 +8,12 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-26
+
+### Bing Webmaster Tools
+
+- Added the site ownership meta tag to the root homepage while preserving the Naver verification tag.
+
 ## 2026-12-24
 
 ### Search language and returning visitors
