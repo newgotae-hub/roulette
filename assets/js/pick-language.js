@@ -68,10 +68,10 @@
   }
 
   // Only load after resolving the final language. Older tools already include gtag.
-  if (url.hostname === 'randomly-pick.com' && /^(?:party|games|seating-chart|bracket-maker|round-robin|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(suffix)) {
+  if (url.hostname === 'randomly-pick.com' && /^(?:party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(suffix)) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event2';
+    analytics.src = '/assets/js/pick-analytics.js?v=event3';
     document.head.appendChild(analytics);
   }
 

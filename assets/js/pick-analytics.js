@@ -9,7 +9,7 @@
   const lang = document.documentElement.lang;
   const prefix = lang === 'ko' ? '/' : '/' + lang + '/';
   const route = location.pathname.slice(prefix.length).replace(/index\.html$/, '');
-  const match = /^(pinball-picker|random-group-game|duck-race|random-order|circle-escape|party|seating-chart|bracket-maker|round-robin|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
+  const match = /^(pinball-picker|random-group-game|duck-race|random-order|circle-escape|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
   if (!match || !location.pathname.startsWith(prefix)) return;
   const page = match[1];
   const tagUrl = 'https://www.googletagmanager.com/gtag/js?id=' + id;

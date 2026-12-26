@@ -24,7 +24,8 @@
   tools.push('seating-chart');symbols.push('rows-3');names.push({"ko":"자리 배치","en":"Seating","ja":"席替え","zh-cn":"排座位","zh-tw":"排座位","es":"Asientos","pt-br":"Lugares","de":"Sitzplan","fr":"Places","it":"Posti","nl":"Zitplan","ar":"المقاعد","hi":"बैठक क्रम","ru":"Рассадка","id":"Denah kelas","tr":"Oturma planı","vi":"Xếp chỗ","th":"จัดที่นั่ง"}[lang]);
   tools.push('bracket-maker');symbols.push('trophy');names.push({"ko":"대진표","en":"Bracket","ja":"対戦表","zh-cn":"对阵表","zh-tw":"對戰表","es":"Torneo","pt-br":"Chaves","fr":"Tournoi","de":"Turnier","it":"Torneo","nl":"Toernooi","ru":"Турнир","ar":"البطولة","hi":"टूर्नामेंट","id":"Bagan","tr":"Turnuva","vi":"Sơ đồ đấu","th":"สายแข่ง"}[lang]);
   tools.push('round-robin');symbols.push('rows-3');names.push({"ko":"리그전","en":"League","ja":"リーグ戦","zh-cn":"循环赛","zh-tw":"循環賽","es":"Liga","fr":"Championnat","pt-br":"Liga","de":"Liga","it":"Girone","nl":"Competitie","ru":"Лига","ar":"الدوري","hi":"लीग","id":"Liga","tr":"Lig","vi":"Vòng tròn","th":"ลีก"}[lang]);
-  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin'];
+  tools.push('bingo-card-generator');symbols.push('dices');names.push({"ko":"빙고","en":"Bingo","ja":"ビンゴ","zh-cn":"宾果","zh-tw":"賓果","es":"Bingo","fr":"Bingo","pt-br":"Bingo","de":"Bingo","it":"Bingo","nl":"Bingo","ru":"Бинго","hi":"बिंगो","ar":"بينغو","id":"Bingo","tr":"Bingo","vi":"Bingo","th":"บิงโก"}[lang]);
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin','bingo-card-generator'];
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';

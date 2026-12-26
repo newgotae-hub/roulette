@@ -53,7 +53,7 @@ for(const [lang,t] of Object.entries(copy)){
 <section class="seat-guide" data-adsense-content="seating-chart" data-ad-after>
 ${t.guide.map((p,i)=>`<div><h2>${[t.paste,t.shuffle,t.print][i]}</h2><p>${p}</p></div>`).join('\n')}
 </section>
-<nav class="draw-links" aria-label="Randomly Pick">${['','team-generator/','ladder/','pinball-picker/','bracket-maker/'].map((route,i)=>`<a href="${base+route}">${esc(i===4?require('./bracket-copy.json')[lang].title:search[lang].titles[[0,3,2,7][i]])}</a>`).join('')}</nav>
+<nav class="draw-links" aria-label="Randomly Pick">${['','team-generator/','ladder/','pinball-picker/','bracket-maker/','bingo-card-generator/'].map((route,i)=>`<a href="${base+route}">${esc(i===5?require('./bingo-copy.json')[lang].title:i===4?require('./bracket-copy.json')[lang].title:search[lang].titles[[0,3,2,7][i]])}</a>`).join('')}</nav>
 </main>${src.match(/<footer[\s\S]*?<\/footer>/)[0]}
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js"></script>

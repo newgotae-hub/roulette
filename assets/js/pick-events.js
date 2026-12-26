@@ -77,14 +77,14 @@
   }
 
   const header=/^(이름|성명|팀\s*(?:명|이름)|선수명|학교명|참가자|name|full name|player|team|team name|participant|名前|氏名|チーム名|選手名|姓名|名字|队名|隊名|團隊|队伍|nombre|equipo|nome|squadra|time|equipe|nom|équipe|mannschaft|teamname|naam|имя|команда|الاسم|اسم|الفريق|اسم الفريق|नाम|टीम|टीम का नाम|nama|nama tim|tim|ad soyad|ad|takım|takım adı|họ và tên|tên|tên đội|ชื่อ|ชื่อทีม|ชื่อ-นามสกุล)$/iu;
-  function clipboard(box,replace){
+  function clipboard(box,replace,{grid=false}={}){
     const dlg=$('ev-columns'),select=$('ev-column'),skip=$('ev-skip-row'),paste=$('ev-paste');
     let data=[];
     function apply(raw){
       const rows=RPickPaste.rows(raw).filter(row=>row.some(Boolean));
       if(!rows.length)return;
       const width=rows.reduce((size,row)=>Math.max(size,row.length),1);
-      const found=rows[0].findIndex(cell=>header.test(cell));
+      const found=grid?-1:rows[0].findIndex(cell=>header.test(cell));
       if(width===1){
         replace(rows.slice(found===0&&rows.length>1?1:0).flat());
         return;
@@ -100,7 +100,7 @@
       choices.append(new Option(t.all,'all'));
       select.replaceChildren(choices);
       const likely=(data[1]||data[0]).findIndex(x=>/\p{L}/u.test(x));
-      select.value=String(found>=0?found:likely>=0?likely:data[0].findIndex(Boolean));
+      select.value=grid?'all':String(found>=0?found:likely>=0?likely:data[0].findIndex(Boolean));
       skip.checked=found>=0&&rows.length>1;
       function preview(){
         const subset=data.slice(skip.checked?1:0);

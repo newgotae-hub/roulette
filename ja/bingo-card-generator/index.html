@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ja" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=906ea5ca97"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>ビンゴカード作成と抽選 | Randomly Pick</title><meta name="description" content="数字やExcelから貼り付けた単語で、配置の違うカードを作成して印刷できます。抽選のたびに完成した列と当たりのカードが分かります。">
+<link rel="canonical" href="https://randomly-pick.com/ja/bingo-card-generator/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/bingo-card-generator/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/bingo-card-generator/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/bingo-card-generator/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/bingo-card-generator/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/bingo-card-generator/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/bingo-card-generator/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/bingo-card-generator/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/bingo-card-generator/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/bingo-card-generator/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/bingo-card-generator/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/bingo-card-generator/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/bingo-card-generator/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/bingo-card-generator/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/bingo-card-generator/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/bingo-card-generator/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/bingo-card-generator/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/bingo-card-generator/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/bingo-card-generator/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/bingo-card-generator/">
+<meta property="og:title" content="ビンゴカード作成と抽選 | Randomly Pick"><meta property="og:description" content="数字やExcelから貼り付けた単語で、配置の違うカードを作成して印刷できます。抽選のたびに完成した列と当たりのカードが分かります。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/ja/bingo-card-generator/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-bingo.css?v=d7cd208117">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"ビンゴカード作成と抽選","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"数字やExcelから貼り付けた単語で、配置の違うカードを作成して印刷できます。抽選のたびに完成した列と当たりのカードが分かります。","url":"https://randomly-pick.com/ja/bingo-card-generator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="bingo-card-generator">
+<a class="ev-skip" href="#ev-tool">ビンゴカード作成と抽選</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">ビンゴカード作成と抽選</h1><p id="hero-subtitle">数字やExcelから貼り付けた単語で、配置の違うカードを作成して印刷できます。抽選のたびに完成した列と当たりのカードが分かります。</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-panel ev-roster bg-settings" aria-label="カードを作成">
+<div class="ev-choice" role="group" aria-label="ビンゴ"><button type="button" class="ev-button " id="bg-numbers"><span>数字</span></button><button type="button" class="ev-button " id="bg-words"><span>単語</span></button></div>
+<div id="bg-custom" hidden>
+<div class="ev-line"><h2><label for="ev-roster">単語</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="クリア" title="クリア"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Excelから貼り付け</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>動物の例</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation"></textarea>
+<p id="bg-repeats" role="status" hidden></p>
+</div>
+<label class="bg-field" id="bg-pool">数字の範囲<select id="bg-max" dir="ltr"><option value="25">1 – 25</option><option value="50">1 – 50</option><option value="75">1 – 75</option><option value="90">1 – 90</option></select></label>
+<div class="bg-options">
+<label>マス数<select id="bg-size" dir="ltr"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select></label>
+<label>カード枚数<input id="bg-count" type="number" min="1" max="60" inputmode="numeric" required></label>
+<label>必要な列数<select id="bg-goal"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+<label>名前<input id="bg-title" dir="auto" placeholder="BINGO" autocomplete="off" maxlength="48"></label>
+</div>
+<label class="ev-check"><input id="bg-free" type="checkbox">中央をフリーにする</label>
+<p id="ev-validation" role="alert" hidden></p>
+<button type="button" class="ev-button ev-main" id="bg-create"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>カードを作成</span></button>
+<button type="button" class="ev-button ev-quiet" id="bg-revert"><span>キャンセル</span></button>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>名簿はこのブラウザ内で処理します。</small></div>
+</section>
+<section class="ev-panel bg-table" aria-label="ビンゴ">
+<div class="ev-toolbar">
+<div class="ev-actions"><button type="button" class="ev-button" id="bg-prev" aria-label="−1"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg></button>
+<select id="bg-card" aria-label="カード"></select>
+<button type="button" class="ev-button" id="bg-forward" aria-label="+1"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg></button></div>
+<div class="ev-actions"><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="保存したビンゴを開く" title="保存したビンゴを開く"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="ビンゴを保存" title="ビンゴを保存"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>印刷</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div>
+</div>
+<div class="bg-play" id="bg-play">
+<div class="bg-paper"><div class="ev-line"><h2 id="bg-heading" dir="auto"></h2><span id="bg-lines"></span></div>
+<div id="bg-grid"></div></div>
+<div class="bg-caller">
+<div class="ev-line"><h2>抽選済み</h2><span id="bg-progress"></span></div>
+<output id="bg-call" dir="auto" aria-live="polite"></output>
+<button type="button" class="ev-button ev-main" id="bg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#play"/></svg><span>次を引く</span></button>
+<div class="ev-actions"><button type="button" class="ev-button " id="bg-undo" aria-label="元に戻す" title="元に戻す"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="bg-reset"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#history"/></svg><span>やり直す</span></button></div>
+<div id="bg-history"></div>
+<div class="ev-line"><h2><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg>ビンゴ達成</h2><strong id="bg-total" aria-live="polite"></strong></div>
+<div id="bg-winners"></div>
+</div>
+</div>
+<details id="bg-list"><summary>全項目</summary><div id="bg-items"></div></details>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">列を1つ選ぶか、すべてのセルを選んでください</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> 先頭行は見出し</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>キャンセル</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>適用</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">作り直すとカードの配置が変わり、抽選履歴が消えます。続けますか？</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>キャンセル</button><button class="ev-button ev-main" value="yes">適用</button></form>
+</dialog>
+<div class="ev-print" id="bg-print"></div>
+</div>
+<section class="ev-guide" data-adsense-content="bingo-card-generator" data-ad-after>
+<div><h2>単語</h2><p>25人のクラスなら、Excelから練習したい単語を30個コピーしてみましょう。中央がフリーの5×5カードには24個ずつ入ります。同じ単語は一つと数えるので、印刷前に単語数を確認してください。</p></div>
+<div><h2>次を引く</h2><p>「次を引く」で同じ項目が再び出ることはありません。自分で読み上げた場合は全項目から選択します。縦、横、両方の対角線が対象です。同時にビンゴになったカードもすべて表示されます。番号を押して完成した列を確認しましょう。</p></div>
+<div><h2>印刷</h2><p>カードの枚数を人数に合わせて作成し、印刷します。次の授業でも同じ用紙を使うならビンゴファイルを保存してください。「やり直す」は抽選履歴だけを消します。新しく作成すると配置が変わります。</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/team-generator/">ランダムチーム分け</a><a href="/ja/">ルーレット抽選・二択ルーレット</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/ja/about/">サイト紹介</a><a id="footer-guides" href="/ja/guides/">ガイド</a><a id="footer-privacy" href="/ja/privacy/">プライバシーポリシー</a><a id="footer-terms" href="/ja/terms/">利用規約</a><a id="footer-contact" href="/ja/contact/">お問い合わせ</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Excelから貼り付け","example":"動物の例","clear":"クリア","hint":"1行に1人ずつ入力","undo":"元に戻す","print":"印刷","column":"列を1つ選ぶか、すべてのセルを選んでください","skip":"先頭行は見出し","all":"すべてのセル","apply":"適用","cancel":"キャンセル","privacy":"名簿はこのブラウザ内で処理します。","nav":"ビンゴ","title":"ビンゴカード作成と抽選","intro":"数字やExcelから貼り付けた単語で、配置の違うカードを作成して印刷できます。抽選のたびに完成した列と当たりのカードが分かります。","numbers":"数字","words":"単語","size":"マス数","count":"カード枚数","max":"数字の範囲","free":"中央をフリーにする","goal":"必要な列数","create":"カードを作成","card":"カード {n}","name":"名前","next":"次を引く","calls":"抽選済み","allItems":"全項目","reset":"やり直す","matched":"ビンゴ達成","lines":"{n}列","repeats":"重複を{n}件除外","need":"異なる単語を{n}〜500個入力してください。","invalid":"1項目は36文字以内で入力してください。","confirm":"作り直すとカードの配置が変わり、抽選履歴が消えます。続けますか？","confirmReset":"カードはそのままで抽選履歴だけを消しますか？","save":"ビンゴを保存","load":"保存したビンゴを開く","badFile":"このツールで保存したビンゴファイルを選んでください。","settings":"25人のクラスなら、Excelから練習したい単語を30個コピーしてみましょう。中央がフリーの5×5カードには24個ずつ入ります。同じ単語は一つと数えるので、印刷前に単語数を確認してください。","playing":"「次を引く」で同じ項目が再び出ることはありません。自分で読み上げた場合は全項目から選択します。縦、横、両方の対角線が対象です。同時にビンゴになったカードもすべて表示されます。番号を押して完成した列を確認しましょう。","printing":"カードの枚数を人数に合わせて作成し、印刷します。次の授業でも同じ用紙を使うならビンゴファイルを保存してください。「やり直す」は抽選履歴だけを消します。新しく作成すると配置が変わります。","animals":["トラ","ライオン","ゾウ","キリン","ペンギン","クマ","パンダ","ウサギ","ネコ","イヌ","キツネ","シカ","リス","カメ","ワニ","クジラ","イルカ","サメ","タコ","カワウソ","カエル","チョウ","ハチ","フクロウ","オウム","ワシ","アヒル","ウマ","ヒツジ","シマウマ"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=9c9221443c"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/bingo-engine.js?v=0ca38bf66b"></script>
+<script src="/assets/js/pick-bingo.js?v=f011bf8c69"></script>
+</body></html>

@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ko" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=906ea5ca97"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>빙고판 만들기 · 숫자와 단어 빙고 | Randomly Pick</title><meta name="description" content="엑셀 단어 목록이나 숫자로 서로 다른 빙고판을 만들고 인쇄하세요. 하나씩 뽑으면 완성된 줄과 당첨 카드를 확인할 수 있어요.">
+<link rel="canonical" href="https://randomly-pick.com/bingo-card-generator/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/bingo-card-generator/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/bingo-card-generator/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/bingo-card-generator/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/bingo-card-generator/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/bingo-card-generator/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/bingo-card-generator/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/bingo-card-generator/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/bingo-card-generator/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/bingo-card-generator/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/bingo-card-generator/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/bingo-card-generator/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/bingo-card-generator/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/bingo-card-generator/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/bingo-card-generator/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/bingo-card-generator/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/bingo-card-generator/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/bingo-card-generator/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/bingo-card-generator/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/bingo-card-generator/">
+<meta property="og:title" content="빙고판 만들기 · 숫자와 단어 빙고 | Randomly Pick"><meta property="og:description" content="엑셀 단어 목록이나 숫자로 서로 다른 빙고판을 만들고 인쇄하세요. 하나씩 뽑으면 완성된 줄과 당첨 카드를 확인할 수 있어요.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/bingo-card-generator/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-bingo.css?v=d7cd208117">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"빙고판 만들기 · 숫자와 단어 빙고","inLanguage":"ko","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"엑셀 단어 목록이나 숫자로 서로 다른 빙고판을 만들고 인쇄하세요. 하나씩 뽑으면 완성된 줄과 당첨 카드를 확인할 수 있어요.","url":"https://randomly-pick.com/bingo-card-generator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="bingo-card-generator">
+<a class="ev-skip" href="#ev-tool">빙고판 만들기 · 숫자와 단어 빙고</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">빙고판 만들기 · 숫자와 단어 빙고</h1><p id="hero-subtitle">엑셀 단어 목록이나 숫자로 서로 다른 빙고판을 만들고 인쇄하세요. 하나씩 뽑으면 완성된 줄과 당첨 카드를 확인할 수 있어요.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-panel ev-roster bg-settings" aria-label="빙고판 만들기">
+<div class="ev-choice" role="group" aria-label="빙고"><button type="button" class="ev-button " id="bg-numbers"><span>숫자</span></button><button type="button" class="ev-button " id="bg-words"><span>단어</span></button></div>
+<div id="bg-custom" hidden>
+<div class="ev-line"><h2><label for="ev-roster">단어</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="비우기" title="비우기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>엑셀 붙여넣기</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>동물 예시</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation"></textarea>
+<p id="bg-repeats" role="status" hidden></p>
+</div>
+<label class="bg-field" id="bg-pool">숫자 범위<select id="bg-max" dir="ltr"><option value="25">1 – 25</option><option value="50">1 – 50</option><option value="75">1 – 75</option><option value="90">1 – 90</option></select></label>
+<div class="bg-options">
+<label>칸 수<select id="bg-size" dir="ltr"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select></label>
+<label>카드 수<input id="bg-count" type="number" min="1" max="60" inputmode="numeric" required></label>
+<label>목표 줄 수<select id="bg-goal"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+<label>이름<input id="bg-title" dir="auto" placeholder="BINGO" autocomplete="off" maxlength="48"></label>
+</div>
+<label class="ev-check"><input id="bg-free" type="checkbox">가운데 자유 칸</label>
+<p id="ev-validation" role="alert" hidden></p>
+<button type="button" class="ev-button ev-main" id="bg-create"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>빙고판 만들기</span></button>
+<button type="button" class="ev-button ev-quiet" id="bg-revert"><span>취소</span></button>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>명단은 이 브라우저에서만 처리해요.</small></div>
+</section>
+<section class="ev-panel bg-table" aria-label="빙고">
+<div class="ev-toolbar">
+<div class="ev-actions"><button type="button" class="ev-button" id="bg-prev" aria-label="−1"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg></button>
+<select id="bg-card" aria-label="카드"></select>
+<button type="button" class="ev-button" id="bg-forward" aria-label="+1"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg></button></div>
+<div class="ev-actions"><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="저장한 빙고 열기" title="저장한 빙고 열기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="빙고 파일 저장" title="빙고 파일 저장"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>인쇄</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div>
+</div>
+<div class="bg-play" id="bg-play">
+<div class="bg-paper"><div class="ev-line"><h2 id="bg-heading" dir="auto"></h2><span id="bg-lines"></span></div>
+<div id="bg-grid"></div></div>
+<div class="bg-caller">
+<div class="ev-line"><h2>뽑은 항목</h2><span id="bg-progress"></span></div>
+<output id="bg-call" dir="auto" aria-live="polite"></output>
+<button type="button" class="ev-button ev-main" id="bg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#play"/></svg><span>하나 뽑기</span></button>
+<div class="ev-actions"><button type="button" class="ev-button " id="bg-undo" aria-label="실행 취소" title="실행 취소"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="bg-reset"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#history"/></svg><span>다시 시작</span></button></div>
+<div id="bg-history"></div>
+<div class="ev-line"><h2><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg>빙고 달성</h2><strong id="bg-total" aria-live="polite"></strong></div>
+<div id="bg-winners"></div>
+</div>
+</div>
+<details id="bg-list"><summary>전체 항목</summary><div id="bg-items"></div></details>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">사용할 열이나 모든 칸을 선택하세요</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> 첫 줄은 제목</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>취소</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>적용</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">새로 만들면 카드 배치와 뽑은 기록이 바뀝니다. 계속할까요?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>취소</button><button class="ev-button ev-main" value="yes">적용</button></form>
+</dialog>
+<div class="ev-print" id="bg-print"></div>
+</div>
+<section class="ev-guide" data-adsense-content="bingo-card-generator" data-ad-after>
+<div><h2>단어</h2><p>25명이 하는 영어 수업이라면 단어를 30개 골라 엑셀에서 복사하세요. 5×5에 가운데 자유 칸을 쓰면 카드마다 24개가 들어갑니다. 같은 단어를 두 번 넣어도 한 번만 세므로 인쇄 전에 단어 수를 확인하세요.</p></div>
+<div><h2>하나 뽑기</h2><p>‘하나 뽑기’를 누르면 같은 항목은 다시 나오지 않아요. 직접 부른 단어는 전체 항목에서 누르세요. 가로, 세로, 양쪽 대각선을 세며 같은 차례에 여러 장이 목표를 채우면 모두 표시합니다. 카드 번호를 눌러 맞은 줄을 확인하세요.</p></div>
+<div><h2>인쇄</h2><p>카드 수를 학생 수로 맞춘 뒤 빙고판을 만들고 인쇄하세요. 인쇄한 판을 다음 수업에도 쓰려면 빙고 파일을 저장하세요. 새로 만들면 배치가 바뀌므로 같은 카드로 다시 할 때는 다시 시작을 누르세요.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/seating-chart/">교실 자리 배치표</a><a href="/team-generator/">랜덤 팀 나누기</a><a href="/">룰렛 돌리기 · 랜덤 돌림판 뽑기</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/about/">소개</a><a id="footer-guides" href="/guides/">가이드</a><a id="footer-privacy" href="/privacy/">개인정보처리방침</a><a id="footer-terms" href="/terms/">이용약관</a><a id="footer-contact" href="/contact/">문의</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"엑셀 붙여넣기","example":"동물 예시","clear":"비우기","hint":"한 줄에 한 명씩 입력하세요.","undo":"실행 취소","print":"인쇄","column":"사용할 열이나 모든 칸을 선택하세요","skip":"첫 줄은 제목","all":"모든 칸","apply":"적용","cancel":"취소","privacy":"명단은 이 브라우저에서만 처리해요.","nav":"빙고","title":"빙고판 만들기 · 숫자와 단어 빙고","intro":"엑셀 단어 목록이나 숫자로 서로 다른 빙고판을 만들고 인쇄하세요. 하나씩 뽑으면 완성된 줄과 당첨 카드를 확인할 수 있어요.","numbers":"숫자","words":"단어","size":"칸 수","count":"카드 수","max":"숫자 범위","free":"가운데 자유 칸","goal":"목표 줄 수","create":"빙고판 만들기","card":"카드 {n}","name":"이름","next":"하나 뽑기","calls":"뽑은 항목","allItems":"전체 항목","reset":"다시 시작","matched":"빙고 달성","lines":"{n}줄","repeats":"중복 제외 {n}개","need":"서로 다른 단어를 {n}~500개 입력하세요.","invalid":"한 칸에 들어갈 단어는 36자 이내로 적어 주세요.","confirm":"새로 만들면 카드 배치와 뽑은 기록이 바뀝니다. 계속할까요?","confirmReset":"카드는 그대로 두고 뽑은 기록만 지울까요?","save":"빙고 파일 저장","load":"저장한 빙고 열기","badFile":"이 도구에서 저장한 빙고 파일을 선택하세요.","settings":"25명이 하는 영어 수업이라면 단어를 30개 골라 엑셀에서 복사하세요. 5×5에 가운데 자유 칸을 쓰면 카드마다 24개가 들어갑니다. 같은 단어를 두 번 넣어도 한 번만 세므로 인쇄 전에 단어 수를 확인하세요.","playing":"‘하나 뽑기’를 누르면 같은 항목은 다시 나오지 않아요. 직접 부른 단어는 전체 항목에서 누르세요. 가로, 세로, 양쪽 대각선을 세며 같은 차례에 여러 장이 목표를 채우면 모두 표시합니다. 카드 번호를 눌러 맞은 줄을 확인하세요.","printing":"카드 수를 학생 수로 맞춘 뒤 빙고판을 만들고 인쇄하세요. 인쇄한 판을 다음 수업에도 쓰려면 빙고 파일을 저장하세요. 새로 만들면 배치가 바뀌므로 같은 카드로 다시 할 때는 다시 시작을 누르세요.","animals":["호랑이","사자","코끼리","기린","펭귄","곰","판다","토끼","고양이","강아지","여우","사슴","다람쥐","거북이","악어","고래","돌고래","상어","문어","수달","개구리","나비","꿀벌","부엉이","앵무새","독수리","오리","말","양","얼룩말"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=9c9221443c"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/bingo-engine.js?v=0ca38bf66b"></script>
+<script src="/assets/js/pick-bingo.js?v=f011bf8c69"></script>
+</body></html>

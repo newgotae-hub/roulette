@@ -1,0 +1,83 @@
+.bg-settings{gap:15px}
+.bg-field,.bg-options label{display:grid;align-items:end;gap:6px;color:var(--ev-sub);font-size:13px;font-weight:610;overflow-wrap:anywhere}
+.bg-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:end;gap:13px}
+.bg-settings input:not([type=checkbox]),.bg-settings select{width:100%;height:42px;background:#fff;font-size:16px;font-weight:550;padding:6px 10px;border-radius:10px;color:var(--ev-ink);border:1px solid var(--ev-border)}
+.bg-settings .ev-check{max-width:100%}
+#bg-custom .ev-source{margin:5px 0 9px}
+#bg-custom #ev-roster{height:140px;display:block;line-height:1.45}
+#bg-repeats{margin-top:4px;color:var(--ev-sub);font-size:13px}
+.bg-table{scroll-margin-block-start:82px;container-type:inline-size}
+.bg-table .ev-toolbar{padding-block-end:15px;border-block-end:1px solid #ebeff4}
+.bg-table h2{font-size:16px}
+#bg-prev svg,[dir=rtl] #bg-forward svg{transform:rotate(180deg)}
+[dir=rtl] #bg-prev svg{transform:none}
+#bg-card{flex:auto;font-variant-numeric:tabular-nums}
+.bg-play{display:grid;grid-template-columns:minmax(0,1.42fr) minmax(0,1fr);align-items:start;gap:clamp(14px,3cqi,30px);padding:20px 0}
+.bg-paper{width:100%;max-width:490px;justify-self:center;min-width:0}
+.bg-paper .ev-line{padding:0 1px 11px;color:var(--ev-ink)}
+#bg-heading{font-size:18px;overflow-wrap:anywhere;letter-spacing:.03em}
+#bg-lines,#bg-progress,#bg-total{font-size:13px;color:var(--ev-sub);font-variant-numeric:tabular-nums;font-weight:600}
+#bg-grid{container-type:inline-size}
+.bg-sheet{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:clamp(3px,1.25cqi,7px);--size:clamp(18px,7.7cqi,38px);--word:clamp(13px,4.35cqi,20px)}
+.bg-letter{background:var(--ev-ink);color:#fff;font-size:clamp(16px,4.7cqi,21px);font-weight:750;padding:5px 0;border-radius:8px;text-align:center}
+.bg-square{border:1px solid #dbe2eb;min-width:0;min-height:0;aspect-ratio:1;border-radius:clamp(8px,2.8cqi,14px);background:#fafbfd;display:grid;place-items:center;text-align:center;color:#172840;font-weight:680;font-variant-numeric:tabular-nums;font-size:var(--size);letter-spacing:-.035em;line-height:1.18}
+.bg-square.bg-word{padding:2px;font-size:calc(var(--word) * var(--weight));overflow-wrap:anywhere;letter-spacing:-.015em;line-height:1.12}
+@media screen{
+  .bg-text-grid .bg-square{aspect-ratio:auto;min-height:calc(94cqi / var(--n));padding-block:4px}
+  .bg-text-grid .bg-word{font-size:max(12px,calc(var(--word) * var(--weight)));line-height:1.27}
+}
+.bg-hit{border-color:#a1cabe;background:#e1f4ee;color:#125d4e}
+.bg-star{color:#ab6b13;background:#fff5db;border-color:#efdbaf}
+.bg-full{color:white;background:#116759;border-color:#116759}
+.bg-caller{display:grid;align-content:start;min-width:0;gap:12px;background:var(--ev-tint);border-radius:16px;padding:clamp(12px,2.15cqi,21px)}
+.bg-caller .ev-actions{display:grid;grid-template-columns:auto minmax(0,1fr)}
+#bg-call{display:grid;align-content:center;text-align:center;min-height:clamp(75px,14cqi,130px);font-size:clamp(36px,6.8cqi,64px);line-height:1.12;font-weight:720;letter-spacing:-.036em;overflow-wrap:anywhere}
+#bg-call.bg-long{font-size:clamp(23px,4.5cqi,38px)}
+#bg-reset{min-width:0;padding-inline:7px}
+#bg-undo,#bg-reset{min-height:44px}
+#bg-history,#bg-winners,#bg-items{display:flex;flex-wrap:wrap;gap:6px;max-height:175px;overflow:auto}
+#bg-history{border-block-end:1px solid var(--ev-border);padding-bottom:14px;color:var(--ev-sub);font-size:14px;gap:6px 12px;overflow-wrap:anywhere}
+#bg-history:empty{padding-bottom:2px}
+#bg-list{padding-top:12px;border-top:1px solid #ebeff4}
+#bg-list summary{cursor:pointer;font-weight:650;color:#425470;padding:5px 2px}
+#bg-items{margin-top:10px;max-height:320px}
+#bg-items button,#bg-winners button{font-weight:610;background:#fff;border:1px solid var(--ev-border);border-radius:9px;min-height:40px;min-width:min(40px,100%);padding:5px 9px;font-size:14px;overflow-wrap:anywhere}
+#bg-winners button{color:var(--ev-win)}
+#bg-items button[aria-pressed=true],#bg-winners button[aria-pressed=true]{color:white;background:var(--ev-win);border-color:transparent}
+.bg-pending :is(.bg-play,#bg-list){opacity:.46}
+@container(max-width:565px){
+  .bg-play{grid-template-columns:minmax(0,1fr);gap:18px;padding:15px 0}
+  .bg-caller{width:100%;max-width:490px;justify-self:center}
+  .bg-table .ev-toolbar{align-items:stretch;flex-direction:column;gap:8px}
+  .bg-table .ev-files{justify-content:space-between}
+  #bg-call{min-height:52px}
+}
+@media(max-width:820px){
+  .bg-settings{gap:10px}
+  .bg-settings .ev-choice{grid-column:1/-1}
+  .bg-options{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+  .bg-settings #bg-pool{grid-template-columns:auto minmax(0,1fr);align-items:center}
+  #bg-custom #ev-roster{height:92px}
+  .bg-settings .ev-check{width:100%}
+}
+@media(max-width:485px){
+  .bg-options{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .bg-settings input:not([type=checkbox]),.bg-settings select{height:40px}
+  .bg-table .ev-files .ev-button{padding-inline:7px}
+}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body[data-rp-page] main>[data-rp-heading],.ev-app>.bg-table{display:none!important}
+  #bg-print{display:block;width:100%}
+  .bg-page{display:block;break-inside:avoid;height:133mm;margin:0;padding:3mm 0;border:0;box-shadow:none}
+  .bg-page:nth-child(odd){border-bottom:1px dashed #999}
+  .bg-page:nth-child(even):not(:last-child){break-after:page}
+  .bg-page header{display:flex;gap:3mm;align-items:center;justify-content:space-between;line-height:1.15;font-weight:650;font-size:11pt;height:12mm}
+  .bg-page header bdi{overflow-wrap:anywhere;max-width:45%}
+  .bg-page header span{font-size:10pt;white-space:nowrap}
+  .bg-page .bg-sheet{--size:22pt;--word:13pt;gap:0;border:solid #333;border-width:.3mm 0 0 .3mm}
+  .bg-page .bg-sheet span{border:solid #333;border-width:0 .3mm .3mm 0;border-radius:0;color:#000;background:white;aspect-ratio:auto}
+  .bg-page .bg-square{height:calc(102mm / var(--n))}
+  .bg-page .bg-word{line-height:1.1;font-size:calc(12pt * var(--weight))}
+  .bg-page .bg-letter{font-size:15pt;height:9mm;padding:0}
+}

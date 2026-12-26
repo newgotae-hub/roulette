@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="zh-tw" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=906ea5ca97"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>賓果卡產生器與隨機抽取 | Randomly Pick</title><meta name="description" content="用數字或從 Excel 貼上的詞語製作不同的賓果卡並列印。每次抽取後都能查看連線和獲勝卡片。">
+<link rel="canonical" href="https://randomly-pick.com/zh-tw/bingo-card-generator/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/bingo-card-generator/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/bingo-card-generator/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/bingo-card-generator/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/bingo-card-generator/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/bingo-card-generator/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/bingo-card-generator/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/bingo-card-generator/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/bingo-card-generator/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/bingo-card-generator/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/bingo-card-generator/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/bingo-card-generator/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/bingo-card-generator/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/bingo-card-generator/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/bingo-card-generator/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/bingo-card-generator/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/bingo-card-generator/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/bingo-card-generator/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/bingo-card-generator/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/bingo-card-generator/">
+<meta property="og:title" content="賓果卡產生器與隨機抽取 | Randomly Pick"><meta property="og:description" content="用數字或從 Excel 貼上的詞語製作不同的賓果卡並列印。每次抽取後都能查看連線和獲勝卡片。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/zh-tw/bingo-card-generator/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=fde71e20cf">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-bingo.css?v=d7cd208117">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"賓果卡產生器與隨機抽取","inLanguage":"zh-tw","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"用數字或從 Excel 貼上的詞語製作不同的賓果卡並列印。每次抽取後都能查看連線和獲勝卡片。","url":"https://randomly-pick.com/zh-tw/bingo-card-generator/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="bingo-card-generator">
+<a class="ev-skip" href="#ev-tool">賓果卡產生器與隨機抽取</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">賓果卡產生器與隨機抽取</h1><p id="hero-subtitle">用數字或從 Excel 貼上的詞語製作不同的賓果卡並列印。每次抽取後都能查看連線和獲勝卡片。</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-panel ev-roster bg-settings" aria-label="產生賓果卡">
+<div class="ev-choice" role="group" aria-label="賓果"><button type="button" class="ev-button " id="bg-numbers"><span>數字</span></button><button type="button" class="ev-button " id="bg-words"><span>詞語</span></button></div>
+<div id="bg-custom" hidden>
+<div class="ev-line"><h2><label for="ev-roster">詞語</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="清空" title="清空"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>貼上 Excel 名單</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>動物範例</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation"></textarea>
+<p id="bg-repeats" role="status" hidden></p>
+</div>
+<label class="bg-field" id="bg-pool">數字範圍<select id="bg-max" dir="ltr"><option value="25">1 – 25</option><option value="50">1 – 50</option><option value="75">1 – 75</option><option value="90">1 – 90</option></select></label>
+<div class="bg-options">
+<label>方格<select id="bg-size" dir="ltr"><option value="3">3 × 3</option><option value="4">4 × 4</option><option value="5">5 × 5</option></select></label>
+<label>卡片數<input id="bg-count" type="number" min="1" max="60" inputmode="numeric" required></label>
+<label>獲勝所需連線<select id="bg-goal"><option value="1">1</option><option value="2">2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option></select></label>
+<label>姓名<input id="bg-title" dir="auto" placeholder="BINGO" autocomplete="off" maxlength="48"></label>
+</div>
+<label class="ev-check"><input id="bg-free" type="checkbox">中央自由格</label>
+<p id="ev-validation" role="alert" hidden></p>
+<button type="button" class="ev-button ev-main" id="bg-create"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>產生賓果卡</span></button>
+<button type="button" class="ev-button ev-quiet" id="bg-revert"><span>取消</span></button>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>名單只在目前的瀏覽器內處理。</small></div>
+</section>
+<section class="ev-panel bg-table" aria-label="賓果">
+<div class="ev-toolbar">
+<div class="ev-actions"><button type="button" class="ev-button" id="bg-prev" aria-label="−1"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg></button>
+<select id="bg-card" aria-label="卡片"></select>
+<button type="button" class="ev-button" id="bg-forward" aria-label="+1"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg></button></div>
+<div class="ev-actions"><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="開啟已儲存的賓果檔案" title="開啟已儲存的賓果檔案"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="儲存賓果檔案" title="儲存賓果檔案"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>列印</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div>
+</div>
+<div class="bg-play" id="bg-play">
+<div class="bg-paper"><div class="ev-line"><h2 id="bg-heading" dir="auto"></h2><span id="bg-lines"></span></div>
+<div id="bg-grid"></div></div>
+<div class="bg-caller">
+<div class="ev-line"><h2>已抽出</h2><span id="bg-progress"></span></div>
+<output id="bg-call" dir="auto" aria-live="polite"></output>
+<button type="button" class="ev-button ev-main" id="bg-next"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#play"/></svg><span>抽下一個</span></button>
+<div class="ev-actions"><button type="button" class="ev-button " id="bg-undo" aria-label="復原" title="復原"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="bg-reset"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#history"/></svg><span>重新開始</span></button></div>
+<div id="bg-history"></div>
+<div class="ev-line"><h2><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg>獲勝卡片</h2><strong id="bg-total" aria-live="polite"></strong></div>
+<div id="bg-winners"></div>
+</div>
+</div>
+<details id="bg-list"><summary>全部項目</summary><div id="bg-items"></div></details>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">選擇一欄或所有儲存格</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> 第一列是標題</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>取消</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>套用</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">重新產生會更換卡片排列並清空抽取紀錄。要繼續嗎？</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>取消</button><button class="ev-button ev-main" value="yes">套用</button></form>
+</dialog>
+<div class="ev-print" id="bg-print"></div>
+</div>
+<section class="ev-guide" data-adsense-content="bingo-card-generator" data-ad-after>
+<div><h2>詞語</h2><p>為 25 人的班級做詞彙練習時，可以先從 Excel 複製 30 個單字。使用中央自由格的 5×5 賓果卡每張會放入其中的 24 個。同一個單字出現多次也只算一個，列印前請先確認移除重複項目後的數量。</p></div>
+<div><h2>抽下一個</h2><p>按下抽下一個時不會重複抽出相同項目。若老師自行念出單字，也能從全部項目中逐一點選。橫列、直行和兩條對角線都會計入。多張卡片同時達標時會一併顯示，點選卡號就能確認連線。</p></div>
+<div><h2>列印</h2><p>將卡片數設為學生人數，產生後再列印。如果下次上課要沿用紙本卡片，記得先儲存賓果檔案。重新開始只會清空抽取紀錄，不會變動卡片排列。重新產生卡片才會改變排列。</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/zh-tw/seating-chart/">教室隨機排座位與座位表產生器</a><a href="/zh-tw/team-generator/">隨機分隊</a><a href="/zh-tw/">線上抽籤轉盤</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/zh-tw/about/">關於</a><a id="footer-guides" href="/zh-tw/guides/">指南</a><a id="footer-privacy" href="/zh-tw/privacy/">隱私權政策</a><a id="footer-terms" href="/zh-tw/terms/">使用條款</a><a id="footer-contact" href="/zh-tw/contact/">聯絡我們</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"貼上 Excel 名單","example":"動物範例","clear":"清空","hint":"每行輸入一個姓名","undo":"復原","print":"列印","column":"選擇一欄或所有儲存格","skip":"第一列是標題","all":"所有儲存格","apply":"套用","cancel":"取消","privacy":"名單只在目前的瀏覽器內處理。","nav":"賓果","title":"賓果卡產生器與隨機抽取","intro":"用數字或從 Excel 貼上的詞語製作不同的賓果卡並列印。每次抽取後都能查看連線和獲勝卡片。","numbers":"數字","words":"詞語","size":"方格","count":"卡片數","max":"數字範圍","free":"中央自由格","goal":"獲勝所需連線","create":"產生賓果卡","card":"卡片 {n}","name":"姓名","next":"抽下一個","calls":"已抽出","allItems":"全部項目","reset":"重新開始","matched":"獲勝卡片","lines":"{n} 條線","repeats":"已移除 {n} 個重複項目","need":"請輸入 {n} 至 500 個不同的詞語。","invalid":"每個項目最多 36 個字元。","confirm":"重新產生會更換卡片排列並清空抽取紀錄。要繼續嗎？","confirmReset":"保留卡片，只清空抽取紀錄嗎？","save":"儲存賓果檔案","load":"開啟已儲存的賓果檔案","badFile":"請選擇使用本工具儲存的賓果檔案。","settings":"為 25 人的班級做詞彙練習時，可以先從 Excel 複製 30 個單字。使用中央自由格的 5×5 賓果卡每張會放入其中的 24 個。同一個單字出現多次也只算一個，列印前請先確認移除重複項目後的數量。","playing":"按下抽下一個時不會重複抽出相同項目。若老師自行念出單字，也能從全部項目中逐一點選。橫列、直行和兩條對角線都會計入。多張卡片同時達標時會一併顯示，點選卡號就能確認連線。","printing":"將卡片數設為學生人數，產生後再列印。如果下次上課要沿用紙本卡片，記得先儲存賓果檔案。重新開始只會清空抽取紀錄，不會變動卡片排列。重新產生卡片才會改變排列。","animals":["老虎","獅子","大象","長頸鹿","企鵝","熊","貓熊","兔子","貓","狗","狐狸","鹿","松鼠","烏龜","鱷魚","鯨魚","海豚","鯊魚","章魚","水獺","青蛙","蝴蝶","蜜蜂","貓頭鷹","鸚鵡","老鷹","鴨子","馬","羊","斑馬"]}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=9c9221443c"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/bingo-engine.js?v=0ca38bf66b"></script>
+<script src="/assets/js/pick-bingo.js?v=f011bf8c69"></script>
+</body></html>

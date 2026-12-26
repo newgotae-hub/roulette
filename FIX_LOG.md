@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-26
 
+### Bingo cards and caller
+
+- Added 18 localized bingo pages with Excel word grids, 30-word animal examples, number ranges, custom sizes, free centers, line targets and caller controls. Print two unmarked cards per A4 sheet or keep a local game file for another session.
+- Checked 2,400 cards for repeated layouts, legal ranges, line counts and state restoration. Tested a 25-card class with duplicate words, multiple winners, undo and save/reopen in the browser. Reviewed 18 mobile layouts and adapted long words to taller cells.
+
 ### Round robin and playoff draw
 
 - Published localized single- and double-round-robin schedules, venue times, standings and a seeded transfer to the knockout bracket. Require an explicit selection for a shared qualification cutoff.

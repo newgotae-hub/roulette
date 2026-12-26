@@ -26,6 +26,7 @@ function links(page,lang) {
   anchors.push('<a href="'+base+'seating-chart/">'+esc(require('./seating-copy.json')[lang].title)+'</a>');
   anchors.push('<a href="'+base+'bracket-maker/">'+esc(require('./bracket-copy.json')[lang].title)+'</a>');
   anchors.push('<a href="'+base+'round-robin/">'+esc(require('./league-copy.json')[lang].nav)+'</a>');
+  anchors.push('<a href="'+base+'bingo-card-generator/">'+esc(require('./bingo-copy.json')[lang].nav)+'</a>');
   const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
   page=stripLinks(page);
   if(!page.includes('href="/assets/css/draw-links.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');
