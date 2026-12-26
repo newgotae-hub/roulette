@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>كيف تدير سحبًا عشوائيًا عادلًا | Randomly Pick</title>
-  <meta name="description" content="الإحساس بالعدالة لا يأتي من الزر وحده، بل من تثبيت القائمة مسبقًا، وإعلان قواعد الاستبعاد، والاحتفاظ بسجل يمكن الرجوع إليه لاحقًا." />
+  <title>حاسبة فرص الفوز وقواعد السحب العادل | Randomly Pick</title>
+  <meta name="description" content="هل لديك عدة تذاكر؟ قارن فرصة الفوز مرة واحدة على الأقل وعدد السحوبات اللازمة لبلوغ النسبة المطلوبة عند إعادة التذكرة أو استبعادها." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ar/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="كيف تدير سحبًا عشوائيًا عادلًا | Randomly Pick">
-<meta property="og:description" content="الإحساس بالعدالة لا يأتي من الزر وحده، بل من تثبيت القائمة مسبقًا، وإعلان قواعد الاستبعاد، والاحتفاظ بسجل يمكن الرجوع إليه لاحقًا.">
+<meta property="og:title" content="حاسبة فرص الفوز وقواعد السحب العادل | Randomly Pick">
+<meta property="og:description" content="هل لديك عدة تذاكر؟ قارن فرصة الفوز مرة واحدة على الأقل وعدد السحوبات اللازمة لبلوغ النسبة المطلوبة عند إعادة التذكرة أو استبعادها.">
 <meta property="og:url" content="https://randomly-pick.com/ar/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">دليل 2</p>
-      <h1>كيف تدير سحبًا عشوائيًا عادلًا</h1>
+      <h1>حاسبة فرص الفوز وقواعد السحب العادل</h1><!--practice-panel--><p class="gp-lead">هل لديك عدة تذاكر؟ قارن فرصة الفوز مرة واحدة على الأقل وعدد السحوبات اللازمة لبلوغ النسبة المطلوبة عند إعادة التذكرة أو استبعادها.</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">فوز واحد على الأقل</h2><button id="odds-demo" type="button">مثال</button></div>
+<div id="odds-fields"><label>إجمالي التذاكر<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>تذاكرك<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>عدد السحوبات<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>أدخل أعدادًا صحيحة. إجمالي التذاكر من 1 إلى 10,000 وتذاكرك من 1 إلى الإجمالي، وعدد السحوبات من 1 إلى 100,000.</p>
+<div id="odds-result">
+<label id="odds-target"><span>النسبة المطلوبة للفوز مرة على الأقل</span><select id="odds-goal"><option value="50">50‎%‎</option><option value="80">80‎%‎</option><option value="90">90‎%‎</option><option value="95">95‎%‎</option><option value="99">99‎%‎</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">استبعاد التذكرة</th><th scope="col">إعادة التذكرة</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">فوز واحد على الأقل</th><td><bdi dir="ltr" data-odds="removed.any">53.33‎%‎</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48.8‎%‎</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">لا فوز</th><td><bdi dir="ltr" data-odds="removed.zero">46.67‎%‎</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51.2‎%‎</bdi></td></tr><tr class="odds-one"><th scope="row">فوز واحد بالضبط</th><td><bdi dir="ltr" data-odds="removed.one">46.67‎%‎</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38.4‎%‎</bdi></td></tr><tr class="odds-two"><th scope="row">فوزان أو أكثر</th><td><bdi dir="ltr" data-odds="removed.two">6.67‎%‎</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10.4‎%‎</bdi></td></tr><tr class="odds-mean"><th scope="row">متوسط مرات الفوز</th><td><bdi dir="ltr" data-odds="removed.mean">0.6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0.6</bdi></td></tr><tr class="odds-draws"><th scope="row">أقل عدد من السحوبات لبلوغها</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>عند استبعاد التذكرة لا يمكن أن يتجاوز عدد السحوبات إجمالي التذاكر.</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>لكل تذكرة الفرصة نفسها. لا ينطبق الحساب إذا استُبعدت جميع تذاكر الفائز.</p>
+<details id="odds-explanation"><summary>مثال · 2 / 10</summary><p>إذا كنت تملك تذكرتين من أصل 10 وأُجريت 3 سحوبات، ففرصة الفوز مرة على الأقل نحو 53.33% عند استبعاد التذكرة و48.8% عند إعادتها.</p><p>اطرح احتمال عدم الفوز في السحوبات الثلاثة من 1. عند الاستبعاد نحسب <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> وعند الإعادة نحسب <bdi dir="ltr">1 − (8/10)³</bdi>. متوسط مرات الفوز في الحالتين 0.6.</p></details>
+<div class="odds-links"><a href="/ar/weighted-wheel/">عجلة مرجّحة ↗</a><a href="/ar/luckydraw/">مولد أرقام عشوائية ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">كيف تحدد قواعد سحب عادلة؟</h2><!--/practice-panel-->
       <p>الإحساس بالعدالة لا يأتي من الزر وحده، بل من تثبيت القائمة مسبقًا، وإعلان قواعد الاستبعاد، والاحتفاظ بسجل يمكن الرجوع إليه لاحقًا.</p>
 
       <h2>نقاط مهمة</h2>

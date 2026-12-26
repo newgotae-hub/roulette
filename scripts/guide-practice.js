@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),{esc,asset,prefix}=require('./event-page');
-const tools={'winner-records':require('./record-guide'),'event-draw-checklist':require('./runplan-guide'),'balanced-team-generator':require('./balance-guide')};
+const tools={'fair-random-draw':require('./fair-guide'),'winner-records':require('./record-guide'),'event-draw-checklist':require('./runplan-guide'),'balanced-team-generator':require('./balance-guide')};
 function index(html,lang){
   return html.replace(/<article class="card">[\s\S]*?<\/article>/g,card=>{
     const slug=card.match(/href="\/(?:[a-z-]+\/)?guides\/([a-z-]+)\/"/)?.[1];

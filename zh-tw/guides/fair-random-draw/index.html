@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>如何進行公平的隨機抽籤 | Randomly Pick</title>
-  <meta name="description" content="公平感通常來自名單先鎖定、排除規則先公告、結果可留存，而不是只來自按鈕本身。" />
+  <title>抽獎中獎機率計算機與公平抽獎規則 | Randomly Pick</title>
+  <meta name="description" content="有好幾張抽獎券，至少中一次的機率是多少？比較抽出的券放回與不放回時的中獎機率，以及達到目標機率要抽幾次。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/zh-tw/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="如何進行公平的隨機抽籤 | Randomly Pick">
-<meta property="og:description" content="公平感通常來自名單先鎖定、排除規則先公告、結果可留存，而不是只來自按鈕本身。">
+<meta property="og:title" content="抽獎中獎機率計算機與公平抽獎規則 | Randomly Pick">
+<meta property="og:description" content="有好幾張抽獎券，至少中一次的機率是多少？比較抽出的券放回與不放回時的中獎機率，以及達到目標機率要抽幾次。">
 <meta property="og:url" content="https://randomly-pick.com/zh-tw/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">指南 2</p>
-      <h1>如何進行公平的隨機抽籤</h1>
+      <h1>抽獎中獎機率計算機與公平抽獎規則</h1><!--practice-panel--><p class="gp-lead">有好幾張抽獎券，至少中一次的機率是多少？比較抽出的券放回與不放回時的中獎機率，以及達到目標機率要抽幾次。</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">至少中一次</h2><button id="odds-demo" type="button">範例</button></div>
+<div id="odds-fields"><label>抽獎券總張數<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>我的張數<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>抽獎次數<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>請輸入整數。總數為 1 到 10,000 張，自己的張數為 1 到總數，抽獎次數為 1 到 100,000 次。</p>
+<div id="odds-result">
+<label id="odds-target"><span>至少中一次的目標機率</span><select id="odds-goal"><option value="50">50%</option><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">抽出後不放回</th><th scope="col">抽出後放回</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">至少中一次</th><td><bdi dir="ltr" data-odds="removed.any">53.33%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48.8%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">未中獎</th><td><bdi dir="ltr" data-odds="removed.zero">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51.2%</bdi></td></tr><tr class="odds-one"><th scope="row">剛好中一次</th><td><bdi dir="ltr" data-odds="removed.one">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38.4%</bdi></td></tr><tr class="odds-two"><th scope="row">中兩次以上</th><td><bdi dir="ltr" data-odds="removed.two">6.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10.4%</bdi></td></tr><tr class="odds-mean"><th scope="row">平均中獎次數</th><td><bdi dir="ltr" data-odds="removed.mean">0.6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0.6</bdi></td></tr><tr class="odds-draws"><th scope="row">達到目標的最少抽獎次數</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>不放回時，抽獎次數不能超過抽獎券總張數。</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>假設每張券被抽到的機率相同。若中獎後移除該人持有的所有抽獎券，則不適用。</p>
+<details id="odds-explanation"><summary>範例 · 2 / 10</summary><p>10 張券中有 2 張是你的，一共抽 3 次。至少中一次的機率在不放回時約為 53.33%，放回時為 48.8%。</p><p>用 1 減掉 3 次都沒中的機率。不放回時為 <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>，放回時為 <bdi dir="ltr">1 − (8/10)³</bdi>。兩種方式平均都中 0.6 次。</p></details>
+<div class="odds-links"><a href="/zh-tw/weighted-wheel/">機率轉盤 ↗</a><a href="/zh-tw/luckydraw/">亂數產生器 ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">如何訂定公平的抽獎規則</h2><!--/practice-panel-->
       <p>公平感通常來自名單先鎖定、排除規則先公告、結果可留存，而不是只來自按鈕本身。</p>
 
       <h2>檢查重點</h2>

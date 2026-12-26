@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>How to Run a Fair Random Draw | Randomly Pick</title>
-  <meta name="description" content="Guide to running a fair random draw with confirmed participant lists, clear exclusion rules, and visible result records." />
+  <title>Raffle odds calculator and fair draw rules | Randomly Pick</title>
+  <meta name="description" content="Have more than one raffle ticket? Compare the chance of winning at least once and the draws needed to reach a target, with and without replacing tickets." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/en/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -40,18 +40,38 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #cbd5e1; border-radius:999px; text-decoration:none; font-weight:700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="How to Run a Fair Random Draw | Randomly Pick">
-<meta property="og:description" content="Guide to running a fair random draw with confirmed participant lists, clear exclusion rules, and visible result records.">
+<meta property="og:title" content="Raffle odds calculator and fair draw rules | Randomly Pick">
+<meta property="og:description" content="Have more than one raffle ticket? Compare the chance of winning at least once and the draws needed to reach a target, with and without replacing tickets.">
 <meta property="og:url" content="https://randomly-pick.com/en/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guide 1</p>
-      <h1>How to Run a Fair Random Draw</h1>
+      <h1>Raffle odds calculator and fair draw rules</h1><!--practice-panel--><p class="gp-lead">Have more than one raffle ticket? Compare the chance of winning at least once and the draws needed to reach a target, with and without replacing tickets.</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">At least one win</h2><button id="odds-demo" type="button">Example</button></div>
+<div id="odds-fields"><label>Total tickets<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Your tickets<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Draws<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>Enter whole numbers. Use 1–10,000 tickets, 1 to the total for your tickets, and 1–100,000 draws.</p>
+<div id="odds-result">
+<label id="odds-target"><span>Target chance of at least one win</span><select id="odds-goal"><option value="50">50%</option><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">Remove drawn ticket</th><th scope="col">Return drawn ticket</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">At least one win</th><td><bdi dir="ltr" data-odds="removed.any">53.33%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48.8%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">No wins</th><td><bdi dir="ltr" data-odds="removed.zero">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51.2%</bdi></td></tr><tr class="odds-one"><th scope="row">Exactly one win</th><td><bdi dir="ltr" data-odds="removed.one">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38.4%</bdi></td></tr><tr class="odds-two"><th scope="row">Two or more wins</th><td><bdi dir="ltr" data-odds="removed.two">6.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10.4%</bdi></td></tr><tr class="odds-mean"><th scope="row">Average wins</th><td><bdi dir="ltr" data-odds="removed.mean">0.6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0.6</bdi></td></tr><tr class="odds-draws"><th scope="row">Minimum draws to reach target</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>Without replacement, draws cannot exceed the number of tickets.</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>Each ticket has the same chance. These results do not apply if you remove all tickets held by a winner.</p>
+<details id="odds-explanation"><summary>Example · 2 / 10</summary><p>If 2 of 10 tickets are yours and there are three draws, the chance of winning at least once is about 53.33% without replacement and 48.8% with replacement.</p><p>Subtract the chance of three misses from 1. Removing drawn tickets gives <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Returning them gives <bdi dir="ltr">1 − (8/10)³</bdi>. Both average 0.6 wins.</p></details>
+<div class="odds-links"><a href="/en/weighted-wheel/">Weighted wheel ↗</a><a href="/en/luckydraw/">Random Number Generator ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">How to set fair draw rules</h2><!--/practice-panel-->
       <p>A random draw only feels fair when participants can understand the process. People notice the setup before they believe the result. They want to know who was included, what the exclusion rules are, whether duplicates were checked, and when a redraw is allowed. That is why preparation matters as much as the spin itself.</p>
 
       <h2>1. Lock the participant list first</h2>

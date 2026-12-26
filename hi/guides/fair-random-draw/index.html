@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>निष्पक्ष रैंडम ड्रॉ कैसे चलाएँ | Randomly Pick</title>
-  <meta name="description" content="निष्पक्षता की भावना केवल बटन से नहीं, बल्कि पहले से तय सूची, घोषित बहिष्करण नियम और बाद में दिखाए जा सकने वाले रिकॉर्ड से बनती है।" />
+  <title>ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम | Randomly Pick</title>
+  <meta name="description" content="आपके पास कई टिकट हैं? टिकट वापस रखने और अलग करने पर कम से कम एक बार जीतने की संभावना और लक्ष्य तक पहुँचने के लिए ज़रूरी ड्रॉ की संख्या की तुलना करें।" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/hi/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="निष्पक्ष रैंडम ड्रॉ कैसे चलाएँ | Randomly Pick">
-<meta property="og:description" content="निष्पक्षता की भावना केवल बटन से नहीं, बल्कि पहले से तय सूची, घोषित बहिष्करण नियम और बाद में दिखाए जा सकने वाले रिकॉर्ड से बनती है।">
+<meta property="og:title" content="ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम | Randomly Pick">
+<meta property="og:description" content="आपके पास कई टिकट हैं? टिकट वापस रखने और अलग करने पर कम से कम एक बार जीतने की संभावना और लक्ष्य तक पहुँचने के लिए ज़रूरी ड्रॉ की संख्या की तुलना करें।">
 <meta property="og:url" content="https://randomly-pick.com/hi/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">गाइड 2</p>
-      <h1>निष्पक्ष रैंडम ड्रॉ कैसे चलाएँ</h1>
+      <h1>ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम</h1><!--practice-panel--><p class="gp-lead">आपके पास कई टिकट हैं? टिकट वापस रखने और अलग करने पर कम से कम एक बार जीतने की संभावना और लक्ष्य तक पहुँचने के लिए ज़रूरी ड्रॉ की संख्या की तुलना करें।</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">कम से कम एक जीत</h2><button id="odds-demo" type="button">उदाहरण</button></div>
+<div id="odds-fields"><label>कुल टिकट<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>आपके टिकट<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>ड्रॉ की संख्या<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>पूर्ण संख्याएँ लिखें। कुल टिकट 1 से 10,000, आपके टिकट 1 से कुल संख्या तक और ड्रॉ 1 से 1,00,000 तक हो सकते हैं।</p>
+<div id="odds-result">
+<label id="odds-target"><span>कम से कम एक बार जीतने की इच्छित संभावना</span><select id="odds-goal"><option value="50">50%</option><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">टिकट अलग रखें</th><th scope="col">टिकट वापस रखें</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">कम से कम एक जीत</th><td><bdi dir="ltr" data-odds="removed.any">53.33%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48.8%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">कोई जीत नहीं</th><td><bdi dir="ltr" data-odds="removed.zero">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51.2%</bdi></td></tr><tr class="odds-one"><th scope="row">ठीक एक जीत</th><td><bdi dir="ltr" data-odds="removed.one">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38.4%</bdi></td></tr><tr class="odds-two"><th scope="row">दो या अधिक जीत</th><td><bdi dir="ltr" data-odds="removed.two">6.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10.4%</bdi></td></tr><tr class="odds-mean"><th scope="row">जीत की औसत संख्या</th><td><bdi dir="ltr" data-odds="removed.mean">0.6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0.6</bdi></td></tr><tr class="odds-draws"><th scope="row">लक्ष्य के लिए न्यूनतम ड्रॉ</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>टिकट वापस न रखने पर ड्रॉ की संख्या कुल टिकटों से ज़्यादा नहीं हो सकती।</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>हर टिकट के चुने जाने की संभावना बराबर है। अगर विजेता के सभी टिकट हटा दिए जाते हैं, तो यह गणना लागू नहीं होती।</p>
+<details id="odds-explanation"><summary>उदाहरण · 2 / 10</summary><p>अगर 10 में से 2 टिकट आपके हैं और 3 ड्रॉ होते हैं, तो कम से कम एक बार जीतने की संभावना टिकट अलग रखने पर लगभग 53.33% और वापस रखने पर 48.8% है।</p><p>तीनों बार हारने की संभावना को 1 से घटाएँ। टिकट अलग रखने पर <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> और वापस रखने पर <bdi dir="ltr">1 − (8/10)³</bdi> मिलता है। दोनों में जीत की औसत संख्या 0.6 है।</p></details>
+<div class="odds-links"><a href="/hi/weighted-wheel/">भार वाला पहिया ↗</a><a href="/hi/luckydraw/">रैंडम नंबर जनरेटर ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">ड्रॉ के निष्पक्ष नियम कैसे तय करें</h2><!--/practice-panel-->
       <p>निष्पक्षता की भावना केवल बटन से नहीं, बल्कि पहले से तय सूची, घोषित बहिष्करण नियम और बाद में दिखाए जा सकने वाले रिकॉर्ड से बनती है।</p>
 
       <h2>मुख्य बिंदु</h2>

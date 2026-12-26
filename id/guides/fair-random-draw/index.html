@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cara menjalankan undian acak yang adil | Randomly Pick</title>
-  <meta name="description" content="Kesan adil biasanya datang dari daftar yang sudah dikunci, aturan pengecualian yang diumumkan, dan catatan yang bisa ditunjukkan kembali, bukan dari tombolnya saja." />
+  <title>Kalkulator peluang menang dan aturan undian yang adil | Randomly Pick</title>
+  <meta name="description" content="Punya beberapa kupon? Bandingkan peluang menang setidaknya sekali dan jumlah pengundian untuk mencapai target jika kupon dikembalikan atau disisihkan." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/id/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Cara menjalankan undian acak yang adil | Randomly Pick">
-<meta property="og:description" content="Kesan adil biasanya datang dari daftar yang sudah dikunci, aturan pengecualian yang diumumkan, dan catatan yang bisa ditunjukkan kembali, bukan dari tombolnya saja.">
+<meta property="og:title" content="Kalkulator peluang menang dan aturan undian yang adil | Randomly Pick">
+<meta property="og:description" content="Punya beberapa kupon? Bandingkan peluang menang setidaknya sekali dan jumlah pengundian untuk mencapai target jika kupon dikembalikan atau disisihkan.">
 <meta property="og:url" content="https://randomly-pick.com/id/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Panduan 2</p>
-      <h1>Cara menjalankan undian acak yang adil</h1>
+      <h1>Kalkulator peluang menang dan aturan undian yang adil</h1><!--practice-panel--><p class="gp-lead">Punya beberapa kupon? Bandingkan peluang menang setidaknya sekali dan jumlah pengundian untuk mencapai target jika kupon dikembalikan atau disisihkan.</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">Menang minimal sekali</h2><button id="odds-demo" type="button">Contoh</button></div>
+<div id="odds-fields"><label>Total kupon<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Kupon Anda<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Jumlah pengundian<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>Masukkan bilangan bulat. Total kupon 1–10.000, kupon Anda 1 sampai jumlah total, dan pengundian 1–100.000 kali.</p>
+<div id="odds-result">
+<label id="odds-target"><span>Target peluang menang setidaknya sekali</span><select id="odds-goal"><option value="50">50%</option><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">Sisihkan kupon</th><th scope="col">Kembalikan kupon</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">Menang minimal sekali</th><td><bdi dir="ltr" data-odds="removed.any">53,33%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48,8%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">Tidak menang</th><td><bdi dir="ltr" data-odds="removed.zero">46,67%</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51,2%</bdi></td></tr><tr class="odds-one"><th scope="row">Menang tepat sekali</th><td><bdi dir="ltr" data-odds="removed.one">46,67%</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38,4%</bdi></td></tr><tr class="odds-two"><th scope="row">Menang dua kali atau lebih</th><td><bdi dir="ltr" data-odds="removed.two">6,67%</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10,4%</bdi></td></tr><tr class="odds-mean"><th scope="row">Rata-rata kemenangan</th><td><bdi dir="ltr" data-odds="removed.mean">0,6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0,6</bdi></td></tr><tr class="odds-draws"><th scope="row">Jumlah pengundian minimum untuk mencapai target</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>Jika kupon disisihkan, jumlah pengundian tidak bisa melebihi jumlah kupon.</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>Setiap kupon punya peluang yang sama. Hitungan ini tidak berlaku jika semua kupon milik pemenang disisihkan.</p>
+<details id="odds-explanation"><summary>Contoh · 2 / 10</summary><p>Jika 2 dari 10 kupon adalah milik Anda dan diadakan 3 kali pengundian, peluang menang setidaknya sekali sekitar 53,33% jika kupon disisihkan dan 48,8% jika dikembalikan.</p><p>Kurangi 1 dengan peluang gagal tiga kali. Jika kupon disisihkan, hitung <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Jika dikembalikan, hitung <bdi dir="ltr">1 − (8/10)³</bdi>. Keduanya menghasilkan rata-rata 0,6 kemenangan.</p></details>
+<div class="odds-links"><a href="/id/weighted-wheel/">Roda berbobot ↗</a><a href="/id/luckydraw/">Pengacak angka ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">Cara menentukan aturan undian yang adil</h2><!--/practice-panel-->
       <p>Kesan adil biasanya datang dari daftar yang sudah dikunci, aturan pengecualian yang diumumkan, dan catatan yang bisa ditunjukkan kembali, bukan dari tombolnya saja.</p>
 
       <h2>Poin penting</h2>

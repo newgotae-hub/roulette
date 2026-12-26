@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Como conduzir um sorteio aleatório justo | Randomly Pick</title>
-  <meta name="description" content="A percepção de justiça depende mais de lista travada, regras de exclusão anunciadas e registros verificáveis do que do botão em si." />
+  <title>Calculadora de chances em rifas e regras para um sorteio justo | Randomly Pick</title>
+  <meta name="description" content="Tem vários bilhetes? Compare a chance de ganhar pelo menos uma vez e quantos sorteios são necessários para atingir a meta, com e sem reposição dos bilhetes." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/pt-br/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Como conduzir um sorteio aleatório justo | Randomly Pick">
-<meta property="og:description" content="A percepção de justiça depende mais de lista travada, regras de exclusão anunciadas e registros verificáveis do que do botão em si.">
+<meta property="og:title" content="Calculadora de chances em rifas e regras para um sorteio justo | Randomly Pick">
+<meta property="og:description" content="Tem vários bilhetes? Compare a chance de ganhar pelo menos uma vez e quantos sorteios são necessários para atingir a meta, com e sem reposição dos bilhetes.">
 <meta property="og:url" content="https://randomly-pick.com/pt-br/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guia 2</p>
-      <h1>Como conduzir um sorteio aleatório justo</h1>
+      <h1>Calculadora de chances em rifas e regras para um sorteio justo</h1><!--practice-panel--><p class="gp-lead">Tem vários bilhetes? Compare a chance de ganhar pelo menos uma vez e quantos sorteios são necessários para atingir a meta, com e sem reposição dos bilhetes.</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">Pelo menos um prêmio</h2><button id="odds-demo" type="button">Exemplo</button></div>
+<div id="odds-fields"><label>Total de bilhetes<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Seus bilhetes<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Sorteios<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>Use números inteiros. Informe de 1 a 10.000 bilhetes, de 1 até o total para os seus e de 1 a 100.000 sorteios.</p>
+<div id="odds-result">
+<label id="odds-target"><span>Chance desejada de ganhar pelo menos uma vez</span><select id="odds-goal"><option value="50">50%</option><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">Retirar o bilhete</th><th scope="col">Devolver o bilhete</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">Pelo menos um prêmio</th><td><bdi dir="ltr" data-odds="removed.any">53,33%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48,8%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">Nenhum prêmio</th><td><bdi dir="ltr" data-odds="removed.zero">46,67%</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51,2%</bdi></td></tr><tr class="odds-one"><th scope="row">Um único prêmio</th><td><bdi dir="ltr" data-odds="removed.one">46,67%</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38,4%</bdi></td></tr><tr class="odds-two"><th scope="row">Dois ou mais prêmios</th><td><bdi dir="ltr" data-odds="removed.two">6,67%</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10,4%</bdi></td></tr><tr class="odds-mean"><th scope="row">Média de prêmios</th><td><bdi dir="ltr" data-odds="removed.mean">0,6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0,6</bdi></td></tr><tr class="odds-draws"><th scope="row">Mínimo de sorteios para atingir a meta</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>Sem reposição, o número de sorteios não pode passar do total de bilhetes.</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>Cada bilhete tem a mesma chance. O cálculo não vale se todos os bilhetes do ganhador forem retirados.</p>
+<details id="odds-explanation"><summary>Exemplo · 2 / 10</summary><p>Com 2 de 10 bilhetes e 3 sorteios, a chance de ganhar pelo menos uma vez é de cerca de 53,33% sem reposição e 48,8% com reposição.</p><p>Subtraia de 1 a chance de não ganhar nas três vezes. Sem reposição, use <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Com reposição, use <bdi dir="ltr">1 − (8/10)³</bdi>. A média é de 0,6 prêmio nos dois casos.</p></details>
+<div class="odds-links"><a href="/pt-br/weighted-wheel/">Roleta com pesos ↗</a><a href="/pt-br/luckydraw/">Sorteador de números ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">Como definir regras justas para o sorteio</h2><!--/practice-panel-->
       <p>A percepção de justiça depende mais de lista travada, regras de exclusão anunciadas e registros verificáveis do que do botão em si.</p>
 
       <h2>Pontos principais</h2>

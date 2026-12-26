@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Wie man eine faire Zufallsziehung durchführt | Randomly Pick</title>
-  <meta name="description" content="Fairness entsteht meist durch eine fixierte Liste, vorab erklärte Ausschlussregeln und nachprüfbare Aufzeichnungen, nicht durch den Button allein." />
+  <title>Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen | Randomly Pick</title>
+  <meta name="description" content="Sie haben mehrere Lose? Vergleichen Sie die Chance auf mindestens einen Gewinn und die nötige Zahl der Ziehungen für Ihr Ziel, mit und ohne Zurücklegen." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/de/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Wie man eine faire Zufallsziehung durchführt | Randomly Pick">
-<meta property="og:description" content="Fairness entsteht meist durch eine fixierte Liste, vorab erklärte Ausschlussregeln und nachprüfbare Aufzeichnungen, nicht durch den Button allein.">
+<meta property="og:title" content="Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen | Randomly Pick">
+<meta property="og:description" content="Sie haben mehrere Lose? Vergleichen Sie die Chance auf mindestens einen Gewinn und die nötige Zahl der Ziehungen für Ihr Ziel, mit und ohne Zurücklegen.">
 <meta property="og:url" content="https://randomly-pick.com/de/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guide 2</p>
-      <h1>Wie man eine faire Zufallsziehung durchführt</h1>
+      <h1>Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen</h1><!--practice-panel--><p class="gp-lead">Sie haben mehrere Lose? Vergleichen Sie die Chance auf mindestens einen Gewinn und die nötige Zahl der Ziehungen für Ihr Ziel, mit und ohne Zurücklegen.</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">Mindestens ein Gewinn</h2><button id="odds-demo" type="button">Beispiel</button></div>
+<div id="odds-fields"><label>Lose insgesamt<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Ihre Lose<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Ziehungen<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>Geben Sie ganze Zahlen ein. Insgesamt 1 bis 10.000 Lose, davon mindestens eines für Sie, und 1 bis 100.000 Ziehungen.</p>
+<div id="odds-result">
+<label id="odds-target"><span>Gewünschte Chance auf mindestens einen Gewinn</span><select id="odds-goal"><option value="50">50 %</option><option value="80">80 %</option><option value="90">90 %</option><option value="95">95 %</option><option value="99">99 %</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">Ohne Zurücklegen</th><th scope="col">Mit Zurücklegen</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">Mindestens ein Gewinn</th><td><bdi dir="ltr" data-odds="removed.any">53,33 %</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48,8 %</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">Kein Gewinn</th><td><bdi dir="ltr" data-odds="removed.zero">46,67 %</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51,2 %</bdi></td></tr><tr class="odds-one"><th scope="row">Genau ein Gewinn</th><td><bdi dir="ltr" data-odds="removed.one">46,67 %</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38,4 %</bdi></td></tr><tr class="odds-two"><th scope="row">Zwei oder mehr Gewinne</th><td><bdi dir="ltr" data-odds="removed.two">6,67 %</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10,4 %</bdi></td></tr><tr class="odds-mean"><th scope="row">Gewinne im Mittel</th><td><bdi dir="ltr" data-odds="removed.mean">0,6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0,6</bdi></td></tr><tr class="odds-draws"><th scope="row">Nötige Ziehungen bis zum Ziel</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>Ohne Zurücklegen sind höchstens so viele Ziehungen wie Lose möglich.</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>Jedes Los hat die gleiche Chance. Werden bei einem Gewinn alle Lose der Person entfernt, gilt die Rechnung nicht.</p>
+<details id="odds-explanation"><summary>Beispiel · 2 / 10</summary><p>Gehören Ihnen 2 von 10 Losen, liegt die Chance auf mindestens einen Gewinn bei 3 Ziehungen ohne Zurücklegen bei rund 53,33 % und mit Zurücklegen bei 48,8 %.</p><p>Ziehen Sie die Wahrscheinlichkeit für drei Nieten von 1 ab. Ohne Zurücklegen ergibt sich <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, mit Zurücklegen <bdi dir="ltr">1 − (8/10)³</bdi>. Beide Varianten liefern im Mittel 0,6 Gewinne.</p></details>
+<div class="odds-links"><a href="/de/weighted-wheel/">Gewichtetes Rad ↗</a><a href="/de/luckydraw/">Zufallszahlengenerator ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">Faire Regeln für eine Verlosung festlegen</h2><!--/practice-panel-->
       <p>Fairness entsteht meist durch eine fixierte Liste, vorab erklärte Ausschlussregeln und nachprüfbare Aufzeichnungen, nicht durch den Button allein.</p>
 
       <h2>Wichtige Punkte</h2>

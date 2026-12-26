@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>公平なランダム抽選を進める方法 | Randomly Pick</title>
-  <meta name="description" content="公平さはボタンそのものより、参加者リストの確定、除外ルールの事前告知、後で示せる記録の有無で判断されます。" />
+  <title>抽選の当選確率計算と公平なくじ引きの進め方 | Randomly Pick</title>
+  <meta name="description" content="抽選券を複数持っているとき、1回以上当たる確率は？ 引いた券を戻す場合と戻さない場合で、目標の確率に達する抽選回数も比べられます。" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ja/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="公平なランダム抽選を進める方法 | Randomly Pick">
-<meta property="og:description" content="公平さはボタンそのものより、参加者リストの確定、除外ルールの事前告知、後で示せる記録の有無で判断されます。">
+<meta property="og:title" content="抽選の当選確率計算と公平なくじ引きの進め方 | Randomly Pick">
+<meta property="og:description" content="抽選券を複数持っているとき、1回以上当たる確率は？ 引いた券を戻す場合と戻さない場合で、目標の確率に達する抽選回数も比べられます。">
 <meta property="og:url" content="https://randomly-pick.com/ja/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">ガイド 2</p>
-      <h1>公平なランダム抽選を進める方法</h1>
+      <h1>抽選の当選確率計算と公平なくじ引きの進め方</h1><!--practice-panel--><p class="gp-lead">抽選券を複数持っているとき、1回以上当たる確率は？ 引いた券を戻す場合と戻さない場合で、目標の確率に達する抽選回数も比べられます。</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">1回以上当たる</h2><button id="odds-demo" type="button">例</button></div>
+<div id="odds-fields"><label>抽選券の総数<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>自分の券の枚数<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>抽選回数<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>総数は1～10,000枚、自分の券は1枚以上で総数以内、抽選回数は1～100,000回の整数で入力してください。</p>
+<div id="odds-result">
+<label id="odds-target"><span>1回以上当たる目標確率</span><select id="odds-goal"><option value="50">50%</option><option value="80">80%</option><option value="90">90%</option><option value="95">95%</option><option value="99">99%</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">引いた券を除く</th><th scope="col">引いた券を戻す</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">1回以上当たる</th><td><bdi dir="ltr" data-odds="removed.any">53.33%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">48.8%</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">当たりなし</th><td><bdi dir="ltr" data-odds="removed.zero">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">51.2%</bdi></td></tr><tr class="odds-one"><th scope="row">ちょうど1回当たる</th><td><bdi dir="ltr" data-odds="removed.one">46.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.one">38.4%</bdi></td></tr><tr class="odds-two"><th scope="row">2回以上当たる</th><td><bdi dir="ltr" data-odds="removed.two">6.67%</bdi></td><td><bdi dir="ltr" data-odds="returned.two">10.4%</bdi></td></tr><tr class="odds-mean"><th scope="row">平均当選回数</th><td><bdi dir="ltr" data-odds="removed.mean">0.6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0.6</bdi></td></tr><tr class="odds-draws"><th scope="row">目標に達する最少抽選回数</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>券を戻さない場合、抽選回数は券の総数を超えられません。</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>どの券も同じ確率で引かれると仮定します。当選者の券をすべて除く場合には使えません。</p>
+<details id="odds-explanation"><summary>例 · 2 / 10</summary><p>10枚中2枚が自分の券で、3回引くとします。1回以上当たる確率は、券を戻さないと約53.33%、戻すと48.8%です。</p><p>1から3回とも外れる確率を引きます。戻さない場合は <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>、戻す場合は <bdi dir="ltr">1 − (8/10)³</bdi>。どちらも平均当選回数は0.6回です。</p></details>
+<div class="odds-links"><a href="/ja/weighted-wheel/">確率ルーレット ↗</a><a href="/ja/luckydraw/">乱数生成・番号抽選 ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">公平な抽選ルールの決め方</h2><!--/practice-panel-->
       <p>公平さはボタンそのものより、参加者リストの確定、除外ルールの事前告知、後で示せる記録の有無で判断されます。</p>
 
       <h2>確認ポイント</h2>

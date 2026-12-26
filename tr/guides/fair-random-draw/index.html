@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Adil bir rastgele çekiliş nasıl yapılır | Randomly Pick</title>
-  <meta name="description" content="Adillik hissi tek başına düğmeden değil; önceden sabitlenen listeden, duyurulan dışlama kurallarından ve sonradan gösterilebilen kayıtlardan gelir." />
+  <title>Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları | Randomly Pick</title>
+  <meta name="description" content="Birden çok biletiniz mi var? Çekilen bilet geri konduğunda veya ayrıldığında en az bir kez kazanma olasılığını ve hedef için gereken çekim sayısını karşılaştırın." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/tr/guides/fair-random-draw/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/fair-random-draw/" />
@@ -43,18 +43,38 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Adil bir rastgele çekiliş nasıl yapılır | Randomly Pick">
-<meta property="og:description" content="Adillik hissi tek başına düğmeden değil; önceden sabitlenen listeden, duyurulan dışlama kurallarından ve sonradan gösterilebilen kayıtlardan gelir.">
+<meta property="og:title" content="Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları | Randomly Pick">
+<meta property="og:description" content="Birden çok biletiniz mi var? Çekilen bilet geri konduğunda veya ayrıldığında en az bir kez kazanma olasılığını ve hedef için gereken çekim sayısını karşılaştırın.">
 <meta property="og:url" content="https://randomly-pick.com/tr/guides/fair-random-draw/">
-</head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Rehber 2</p>
-      <h1>Adil bir rastgele çekiliş nasıl yapılır</h1>
+      <h1>Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları</h1><!--practice-panel--><p class="gp-lead">Birden çok biletiniz mi var? Çekilen bilet geri konduğunda veya ayrıldığında en az bir kez kazanma olasılığını ve hedef için gereken çekim sayısını karşılaştırın.</p>
+<section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
+<div class="gp-bar"><h2 id="odds-heading">En az bir kez kazanma</h2><button id="odds-demo" type="button">Örnek</button></div>
+<div id="odds-fields"><label>Toplam bilet<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Biletleriniz<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Çekim sayısı<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
+<p id="odds-invalid" role="alert" hidden>Tam sayı girin. Toplam bilet sayısı 1–10.000, sizin bilet sayınız 1 ile toplam arasında, çekim sayısı 1–100.000 olmalıdır.</p>
+<div id="odds-result">
+<label id="odds-target"><span>En az bir kez kazanmak için hedef olasılık</span><select id="odds-goal"><option value="50">%50</option><option value="80">%80</option><option value="90">%90</option><option value="95">%95</option><option value="99">%99</option></select></label>
+<div class="odds-table"><table aria-labelledby="odds-heading">
+<thead><tr><td></td><th scope="col">Bileti ayır</th><th scope="col">Bileti geri koy</th></tr></thead>
+<tbody><tr class="odds-any"><th scope="row">En az bir kez kazanma</th><td><bdi dir="ltr" data-odds="removed.any">%53,33</bdi><span aria-hidden="true" class="odds-rail"><span style="width:53.333333333333336%"></span></span></td><td><bdi dir="ltr" data-odds="returned.any">%48,8</bdi><span aria-hidden="true" class="odds-rail"><span style="width:48.800000000000004%"></span></span></td></tr><tr class="odds-zero"><th scope="row">Hiç kazanmama</th><td><bdi dir="ltr" data-odds="removed.zero">%46,67</bdi></td><td><bdi dir="ltr" data-odds="returned.zero">%51,2</bdi></td></tr><tr class="odds-one"><th scope="row">Tam bir kez kazanma</th><td><bdi dir="ltr" data-odds="removed.one">%46,67</bdi></td><td><bdi dir="ltr" data-odds="returned.one">%38,4</bdi></td></tr><tr class="odds-two"><th scope="row">İki veya daha çok kazanma</th><td><bdi dir="ltr" data-odds="removed.two">%6,67</bdi></td><td><bdi dir="ltr" data-odds="returned.two">%10,4</bdi></td></tr><tr class="odds-mean"><th scope="row">Ortalama kazanç sayısı</th><td><bdi dir="ltr" data-odds="removed.mean">0,6</bdi></td><td><bdi dir="ltr" data-odds="returned.mean">0,6</bdi></td></tr><tr class="odds-draws"><th scope="row">Hedefe ulaşmak için gereken en az çekim</th><td><bdi dir="ltr" data-odds="removed.draws">3</bdi></td><td><bdi dir="ltr" data-odds="returned.draws">4</bdi></td></tr></tbody>
+</table></div>
+<p id="odds-excess" hidden>Biletler ayrılıyorsa çekim sayısı toplam bilet sayısını geçemez.</p>
+<output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
+</div>
+<p>Her biletin şansı eşittir. Kazananın tüm biletleri çıkarılırsa bu hesap geçerli olmaz.</p>
+<details id="odds-explanation"><summary>Örnek · 2 / 10</summary><p>10 biletin 2’si sizinse 3 çekimde en az bir kez kazanma olasılığı, çekilen bilet ayrılırsa yaklaşık %53,33, geri konursa %48,8’dir.</p><p>Üç çekimi de kaybetme olasılığını 1’den çıkarın. Bilet ayrılırsa <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, geri konursa <bdi dir="ltr">1 − (8/10)³</bdi> elde edilir. Her iki durumda da ortalama 0,6 kez kazanılır.</p></details>
+<div class="odds-links"><a href="/tr/weighted-wheel/">Ağırlıklı çark ↗</a><a href="/tr/luckydraw/">Rastgele sayı üretici ↗</a></div>
+</section>
+<script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
+<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<h2 class="odds-guide">Adil çekiliş kuralları nasıl belirlenir?</h2><!--/practice-panel-->
       <p>Adillik hissi tek başına düğmeden değil; önceden sabitlenen listeden, duyurulan dışlama kurallarından ve sonradan gösterilebilen kayıtlardan gelir.</p>
 
       <h2>Önemli noktalar</h2>

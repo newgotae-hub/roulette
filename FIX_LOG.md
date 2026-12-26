@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Compare raffle odds for multiple tickets
+
+- Added a ticket calculator and example to all 18 versions of the fair draw guide. Show at least one, zero, one and multiple wins, the mean and minimum draws for a chosen probability under two ticket rules. Whole-winner exclusion is explicitly outside the model.
+- Preserved the one-ticket exercise. Added localized links, guide cards and initial HTML results. Very rare and very likely outcomes stay distinct from impossibility and certainty.
+- Checked 23,408 small combinations against independent formulas and 880 boundary cases. Reviewed 18 mobile layouts at 320px, empty and excessive input, thresholds, and a 0.01% boundary in the browser.
+
 ### Keep QA traffic out of production statistics
 
 - Consolidated the legacy Google tags into the production-only language loader. The same 630 localized tool and game pages retain GA4. QA, local visits, GPC and unresolved language redirects no longer run those tags.
