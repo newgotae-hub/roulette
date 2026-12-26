@@ -25,7 +25,8 @@
   tools.push('bracket-maker');symbols.push('trophy');names.push({"ko":"대진표","en":"Bracket","ja":"対戦表","zh-cn":"对阵表","zh-tw":"對戰表","es":"Torneo","pt-br":"Chaves","fr":"Tournoi","de":"Turnier","it":"Torneo","nl":"Toernooi","ru":"Турнир","ar":"البطولة","hi":"टूर्नामेंट","id":"Bagan","tr":"Turnuva","vi":"Sơ đồ đấu","th":"สายแข่ง"}[lang]);
   tools.push('round-robin');symbols.push('rows-3');names.push({"ko":"리그전","en":"League","ja":"リーグ戦","zh-cn":"循环赛","zh-tw":"循環賽","es":"Liga","fr":"Championnat","pt-br":"Liga","de":"Liga","it":"Girone","nl":"Competitie","ru":"Лига","ar":"الدوري","hi":"लीग","id":"Liga","tr":"Lig","vi":"Vòng tròn","th":"ลีก"}[lang]);
   tools.push('bingo-card-generator');symbols.push('dices');names.push({"ko":"빙고","en":"Bingo","ja":"ビンゴ","zh-cn":"宾果","zh-tw":"賓果","es":"Bingo","fr":"Bingo","pt-br":"Bingo","de":"Bingo","it":"Bingo","nl":"Bingo","ru":"Бинго","hi":"बिंगो","ar":"بينغو","id":"Bingo","tr":"Bingo","vi":"Bingo","th":"บิงโก"}[lang]);
-  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin','bingo-card-generator'];
+  tools.push('presentation-order');symbols.push('timer');names.push({"ko":"발표 순서","en":"Talk order","ja":"発表順","zh-cn":"发言顺序","zh-tw":"發表順序","es":"Exposiciones","fr":"Exposés","pt-br":"Apresentações","de":"Vorträge","it":"Presentazioni","nl":"Presentaties","ru":"Выступления","hi":"प्रस्तुति क्रम","ar":"ترتيب العروض","id":"Urutan presentasi","tr":"Sunum sırası","vi":"Lượt trình bày","th":"ลำดับนำเสนอ"}[lang]);
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin','bingo-card-generator','presentation-order'];
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';

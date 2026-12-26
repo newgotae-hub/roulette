@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Presentation order and speaker timer
+
+- Added an 18-language speaker schedule with Excel input and direct team import, locked slots, a time budget with changeovers, an enlarged timer, recorded elapsed times, print, CSV and paused local restore.
+- Fixed ambiguous trailing numbers in Team Generator. Preserve names such as Group 07 by default and offer an explicit checkbox for space-separated ratings. Keep TSV ratings, headings, and explicit separators.
+- Checked 4,000 schedules, parser fixtures, timed turns and overtime, double undo, file restore, class and team transfers, and all 18 small-screen layouts. Verified that all 16 distinct names survived both transfers.
+
 ### Bingo cards and caller
 
 - Added 18 localized bingo pages with Excel word grids, 30-word animal examples, number ranges, custom sizes, free centers, line targets and caller controls. Print two unmarked cards per A4 sheet or keep a local game file for another session.

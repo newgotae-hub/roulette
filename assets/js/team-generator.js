@@ -126,6 +126,7 @@
   }
 
   const ui = {
+    useSuffix: document.getElementById("team-use-suffix"),
     fullscreenToggle: document.getElementById("fullscreen-toggle"),
     fullscreenIcon: document.getElementById("fullscreen-icon"),
     fullscreenLabel: document.getElementById("fullscreen-label"),
@@ -252,12 +253,16 @@
     return Number.isFinite(parsed) ? parsed : null;
   }
 
-  function parseRosterLine(line) {
-    const matched = String(line || "").match(/^(.*?)(?:\s*(?:,|\/|\|)\s*|\s+)(-?\d+(?:[.,]\d+)?)$/);
+  function parseRosterLine(line, scoreHeader) {
+    const matched = String(line || "").match(/^(.*?)(\s*(?:,|\/|\|)\s*|\s+)(-?\d+(?:[.,]\d+)?)$/);
     if (matched) {
+      // A space is part of names like "Group 07". Keep explicit separators and Excel columns.
+      const ambiguous = !scoreHeader && !matched[2].trim();
+      const useScore = !ambiguous || !!ui.useSuffix?.checked;
       return {
-        name: matched[1].trim(),
-        score: parseScoreToken(matched[2])
+        ambiguous,
+        name: useScore ? matched[1].trim() : line.trim(),
+        score: useScore ? parseScoreToken(matched[3]) : null
       };
     }
 
@@ -290,7 +295,8 @@
     const nameColumn = namedHeader ? columns.indexOf("name") : -1;
     const scoreColumn = namedHeader ? columns.indexOf("score") : -1;
     const titles = first.length === 1 ? first[0].split(/[\s,|/]+/).map(columnType) : [];
-    const namesOnlyHeader = first.length === 1 && /^(?:names?|이름|성명|학생명)$/i.test(first[0]);
+    const namesOnlyHeader = rows.length > 1 && first.length === 1 && columns[0] === "name";
+    let ambiguous = false;
     const headerSkipped = namedHeader || namesOnlyHeader || (titles.includes("name") && titles.includes("score"));
     if (headerSkipped) rows.shift();
 
@@ -313,7 +319,8 @@
 
     rows.forEach(row => {
       if (row.length === 1 && !namedHeader) {
-        const parsed = namesOnlyHeader ? { name: row[0], score: null } : parseRosterLine(row[0]);
+        const parsed = namesOnlyHeader ? { name: row[0], score: null } : parseRosterLine(row[0], headerSkipped);
+        if (parsed.ambiguous) ambiguous = true;
         add(parsed.name, parsed.score);
       } else if (nameColumn < 0 && !numbered && !scored) {
         row.forEach(cell => add(cell));
@@ -347,6 +354,7 @@
       players: normalizedPlayers,
       scoredCount,
       missingCount,
+      ambiguous,
       headerSkipped,
       imputedScore
     };
@@ -963,6 +971,7 @@
 
   function refreshPreview() {
     state.parsed = parseRoster(ui.rosterInput.value);
+    if (ui.useSuffix) ui.useSuffix.parentElement.hidden = !state.parsed.ambiguous;
     const requestedTeamCount = Math.floor(Number(ui.teamCount.value) || 2);
     const effectiveTeamCount = normalizeTeamCount(requestedTeamCount, state.parsed.players.length);
     const requestedMode = getSelectedMode();
@@ -994,6 +1003,7 @@
     try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify({
         roster: ui.rosterInput.value,
+        useSuffix: !!ui.useSuffix?.checked,
         teamCount: ui.teamCount.value,
         mode: getSelectedMode()
       }));
@@ -1007,6 +1017,7 @@
       if (!raw) return;
       const saved = JSON.parse(raw);
       if (saved && typeof saved.roster === "string") ui.rosterInput.value = saved.roster;
+      if (ui.useSuffix && saved) ui.useSuffix.checked = saved.useSuffix === true;
       if (saved && saved.teamCount) ui.teamCount.value = String(saved.teamCount);
       if (saved && saved.mode) setSelectedMode(saved.mode);
     } catch (error) {}
@@ -1228,9 +1239,9 @@
 
   // Transfer the current draw, excluding all input scores and match scores.
   // Save only on an intentional same-tab trip to the selected destination.
-  function openTournament(event) {
+  function openTeamTool(event) {
     if (!state.result || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"]');
+    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"],a[href$="/presentation-order/"]');
     if (!link || link.origin !== location.origin || (link.target && link.target !== '_self')) return;
     const route = link.pathname.split('/').filter(Boolean).pop();
     const entry = {
@@ -1248,11 +1259,16 @@
   }
 
   function bindEvents() {
-    document.addEventListener('click', openTournament);
+    document.addEventListener('click', openTeamTool);
     if (!isLocalQaMode && ui.fullscreenToggle) ui.fullscreenToggle.addEventListener("click", toggleFullscreen);
     if (!isLocalQaMode) document.addEventListener("fullscreenchange", syncFullscreenLayout);
 
-    ui.rosterInput.addEventListener("input", () => {
+    ui.useSuffix?.addEventListener("change", () => {
+      invalidateResult();
+      refreshPreview();
+    });
+    ui.rosterInput.addEventListener("input", (event) => {
+      if (ui.useSuffix && (!ui.rosterInput.value || event.inputType === "insertFromPaste")) ui.useSuffix.checked = false;
       invalidateResult();
       refreshPreview();
     });
