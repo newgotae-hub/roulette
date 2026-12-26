@@ -1,0 +1,80 @@
+'use strict';
+// Execute the real routing + GA snippets against every sitemap URL without sending hits.
+const fs = require('node:fs');
+const path = require('node:path');
+const vm = require('node:vm');
+const assert = require('node:assert/strict');
+const read = file => fs.readFileSync(path.join(__dirname, '..', file), 'utf8');
+const js = name => new vm.Script(read('assets/js/' + name + '.js'), {filename: name});
+const route = js('pick-language'), analytics = js('pick-analytics');
+const id = 'G-9415RVEK2W';
+function visit(url, lang, opts = {}) {
+  const scripts = [], listeners = {};
+  const document = {
+    documentElement: {lang, getAttribute: () => null},
+    head: {appendChild: element => scripts.push(element.src)},
+    referrer: 'https://example.org/private?name=PRIVATE',
+    createElement: () => ({}),
+    querySelector: selector => scripts.some(src => selector.includes(src)),
+    addEventListener: (name, fn) => {listeners[name] = fn;},
+    removeEventListener: name => {delete listeners[name];}
+  };
+  const context = vm.createContext({
+    document, URL, location: new URL(url), navigator: {languages:[lang], ...opts},
+    performance: {getEntriesByType: () => []}
+  });
+  context.window = context;
+  context.location.replace = () => {context.redirected = true;};
+  route.runInContext(context);
+  if (scripts.includes('/assets/js/pick-analytics.js')) {
+    analytics.runInContext(context);
+    analytics.runInContext(context);
+  }
+  return {scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
+}
+let games = 0, teams = 0, legacy = 0, other = 0;
+const xml = read('sitemap-main.xml') + read('sitemap-locales.xml');
+for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
+  const file = new URL(url).pathname.slice(1) + 'index.html';
+  const html = read(file);
+  const lang = html.match(/<html lang="([^"]+)"/)[1];
+  const page = file.replace(/index\.html$/, '').slice(lang === 'ko' ? 0 : lang.length + 1);
+  const {scripts, queue, listeners} = visit(url + '?name=PRIVATE#PRIVATE', lang);
+  if (!/^(games|party|team-generator)\//.test(page)) {
+    assert.equal(scripts.length, 0, file);
+    if (html.includes(id)) legacy++; else other++;
+    continue;
+  }
+  assert(html.includes('/assets/js/pick-language.js'), file);
+  assert(!html.includes(id), 'Duplicate GA tag: ' + file);
+  assert.equal(scripts.filter(s => s.endsWith(id)).length, 1, file);
+  assert.equal(queue.length, 2, file);
+  assert.equal(queue[1][0], 'config');
+  assert.equal(queue[1][1], id);
+  assert.equal(queue[1][2].page_location, url);
+  if (page === 'party/') {
+    for (const mode of ['bus','market','orbit','bridge','race','PRIVATE']) {
+      for (const action of ['start','complete','replay','PRIVATE']) {
+        listeners['rp:round']({detail:{mode,action,name:'PRIVATE',result:'PRIVATE'}});
+      }
+    }
+    assert.equal(queue.length, 17);
+  } else if (page !== 'games/' && page.startsWith('games/')) {
+    assert(/<main class="[^"]*pg-main/.test(html),file);
+    const click = {type:'click',isTrusted:true,target:{closest: selector => selector.startsWith('main')}};
+    listeners.click({...click,isTrusted:false});
+    listeners.click(click);
+    listeners.click?.(click);
+    assert.equal(queue.length, 3);
+    assert.equal(queue[2][1], 'game_interaction');
+  }
+  assert(!JSON.stringify(queue).includes('PRIVATE'));
+  if (page === 'team-generator/') teams++; else games++;
+}
+assert.deepEqual([games,teams,legacy,other],[288,18,90,198]);
+const prod = 'https://randomly-pick.com/party/';
+assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
+assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);
+const redirect = visit(prod + '?lang=en','ko');
+assert(redirect.redirected && !redirect.queue.length);
+console.log({games,teams,legacy,other});

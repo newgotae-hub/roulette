@@ -188,6 +188,11 @@
     }
     container.scrollTop=pos;
   }
+  // Publish only the mode key. Never expose the roster, prizes, results or seed.
+  function trackRound(action){
+    document.dispatchEvent(new CustomEvent('rp:round',{detail:{action,mode}}));
+  }
+  let replaying=false;
   function finish(restoring=false){
     cancelAnimationFrame(frame);playing=false;paint(round);
     completed.set(mode,round);controls();displayResults();$('results').scrollTop=0;
@@ -195,6 +200,7 @@
     $('sum').classList.remove('warn');
     setStatus(T('순위를 기록했어요. 다시 보기로 경기를 확인하세요.','Finished. Replay to see the same round.'));
     if(restoring)return;
+    if(!replaying)trackRound('complete');
     [523,659,784,1047].forEach((f,i)=>tone(f,i*.095));
     if(innerWidth<=950)$('output').scrollIntoView({block:'nearest',behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
     if(modeKey()!==mode)history.replaceState(null,'','#'+mode);
@@ -225,6 +231,8 @@
     round=make(true,replay?round.config:null);completed.delete(mode);shown=0;
     playing=true;remaining=0;last=performance.now();$('progress').value=0;
     controls();emptyResults();paint(round);
+    replaying=replay;
+    trackRound(replay?'replay':'start');
     setStatus(T('경기 중 · 도착하는 순간 결과가 기록돼요.','Live · Results appear as players finish.'));
     tone(392);tone(523,.1);
     if(innerWidth<=950)canvas.scrollIntoView({block:'start'});

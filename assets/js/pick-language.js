@@ -67,6 +67,14 @@
     history.replaceState(history.state, '', url.href);
   }
 
+  // Only load after resolving the final language. Older tools already include gtag.
+  if (url.hostname === 'randomly-pick.com' && /^(?:party|games|team-generator)\//.test(suffix)) {
+    const analytics = document.createElement('script');
+    analytics.async = true;
+    analytics.src = '/assets/js/pick-analytics.js';
+    document.head.appendChild(analytics);
+  }
+
   function remember(lang) {
     try { localStorage.setItem('rlt-lang', lang); } catch {}
     try { sessionStorage.removeItem('rp:language-hint'); } catch {}

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Game analytics
+
+- Added GA4 after language resolution for all game and team pages. Existing wheel, number, ladder, coin and dice tags are unchanged.
+- Count the first mini-game interaction per page and party starts, completions and replays. Only fixed action and game identifiers enter these events. Strip query strings, fragments and referring paths from configured page information.
+- Run `node scripts/check-game-analytics.js` to check all 594 sitemap routes without sending data. The physics regression suite also passed 96 rounds.
+
 ### Bing Webmaster Tools
 
 - Added the site ownership meta tag to the root homepage while preserving the Naver verification tag.
