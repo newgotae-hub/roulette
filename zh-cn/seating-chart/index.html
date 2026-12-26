@@ -24,11 +24,11 @@
 <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/seating-chart/">
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/seating-chart/">
 <meta property="og:title" content="教室随机排座位与座位表生成器 | Randomly Pick"><meta property="og:description" content="粘贴 Excel 名单，指定固定座位和需要留空的位置，再随机安排其他同学。"><meta property="og:url" content="https://randomly-pick.com/zh-cn/seating-chart/"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-seating.css?v=93efea1f2f">
+<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-seating.css?v=a0c4aa2df6">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"教室随机排座位与座位表生成器","inLanguage":"zh-cn","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"粘贴 Excel 名单，指定固定座位和需要留空的位置，再随机安排其他同学。","url":"https://randomly-pick.com/zh-cn/seating-chart/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-</head><body data-rp-page="seating-chart"><main>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-rp-page="seating-chart"><main>
 <section data-rp-heading><h1 id="hero-title">教室随机排座位与座位表生成器</h1><p id="hero-subtitle">粘贴 Excel 名单，指定固定座位和需要留空的位置，再随机安排其他同学。</p></section>
 <div class="seat-app" data-clarity-mask="true">
 <section class="roster seat-card">
@@ -37,6 +37,11 @@
 <textarea id="roster" dir="auto" autocomplete="off" spellcheck="false" placeholder="每行输入一个姓名" aria-describedby="hint"></textarea>
 <p id="hint">每行输入一个姓名</p>
 <div class="size"><div class="step"><label for="rows">行数</label><div><button data-step="rows" data-d="-1" aria-label="行数 −">−</button><input type="number" inputmode="numeric" id="rows" min="1" max="12" value="4"><button data-step="rows" data-d="1" aria-label="行数 +">+</button></div></div><div class="step"><label for="cols">列数</label><div><button data-step="cols" data-d="-1" aria-label="列数 −">−</button><input type="number" inputmode="numeric" id="cols" min="1" max="10" value="6"><button data-step="cols" data-d="1" aria-label="列数 +">+</button></div></div></div>
+<label class="seat-check"><input id="numbers" type="checkbox">用名单序号代替姓名显示和导出</label>
+<details class="seat-files"><summary>保存和打开座位表</summary>
+<div><button id="open-chart">打开座位表</button><button id="save-chart">连同名单保存</button><button id="save-room">保存空教室模板</button></div>
+<input type="file" hidden id="chart-file" accept=".json,application/json"><p id="file-error" role="alert" hidden></p>
+</details>
 <small><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg>姓名只在当前浏览器内处理。</small>
 </section>
 <section class="plan seat-card">
@@ -45,21 +50,38 @@
 <p id="tip" role="status"></p>
 <div class="room"><div class="board">黑板</div><div class="view"><div id="desks" dir="ltr"></div></div></div>
 <p id="waiting" role="alert" hidden></p>
-<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="csv"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>CSV</button><button id="print"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>打印</button><button id="shuffle"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg>随机排座</button></div></div>
+<div class="seat-rules"><label class="seat-check"><input id="move" type="checkbox">避开上次的座位</label><label class="seat-check"><input id="apart" type="checkbox">避开上次的同桌或邻座</label></div>
+<p id="mix-error" role="alert" hidden></p>
+<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="xlsx"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button><button id="csv">CSV</button><button id="print"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>打印</button><button id="shuffle"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg>随机排座</button></div></div>
 </section>
-<dialog id="columns" aria-labelledby="choose"><h2 id="choose">请选择姓名所在列</h2><select aria-labelledby="choose" id="column"></select>
-<label><input type="checkbox" id="skip"> 第一行是标题</label><div class="tools"><button id="cancel">取消</button><button id="apply">应用</button></div></dialog>
 </div>
 <section class="seat-guide" data-adsense-content="seating-chart" data-ad-after>
 <div><h2>粘贴 Excel 名单</h2><p>从 Excel 复制学生名单并粘贴。如果选中的表格同时含有学号、姓名和成绩，请只选择姓名列，并检查第一行是否为标题。空白单元格会被跳过。两个同名的学生会分别占一个座位，建议在姓名后加上不同的编号。</p></div>
 <div><h2>随机排座</h2><p>班上有24位同学时，可以先设为4行6列。如果想空出靠门的座位，请先增加一行，再把那个位置设为留空。需要坐在前排的同学可以先和前排同学交换位置，再固定座位。重新随机排座时固定的同学不会移动。</p></div>
-<div><h2>打印</h2><p>将黑板转到下方，可以看到老师站在讲台上面对学生时的视角。座位号和相邻关系保持不变。打印前请确认每位同学都有座位。关闭页面前可以下载 CSV 文件，或在打印窗口选择另存为 PDF。文件包含学生姓名，请妥善保管。</p></div>
+<div><h2>打印</h2><p>将黑板转到下方，可以看到老师站在讲台上面对学生时的视角。座位号和相邻关系保持不变。打印前请确认每位同学都有座位。关闭页面前可以下载 CSV 文件，或在打印窗口选择另存为 PDF。</p></div>
+<div><h2>避开上次的座位</h2><p>以屏幕上的座位表为准。避开原座位时，除固定座位的学生外，每个人都要换座。邻座只算同一排紧挨着的左右两人，隔着过道不算。</p></div>
+<div><h2>Excel · CSV</h2><p>Excel 第一张表按屏幕上的黑板方向排列，第二张表按名单顺序列出座位号、行和列。只显示编号时，屏幕、打印件、Excel 和 CSV 都会隐藏姓名。编号按名单顺序生成，跳过空行。</p></div>
+<div><h2>保存和打开座位表</h2><p>下个月同一个班再换座时，可以打开含名单和固定座位的 JSON 文件，请由老师妥善保管。多个班共用一间教室时，可以保存空教室模板，保留行列、过道和黑板方向，再粘贴新名单。</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/zh-cn/">随机转盘抽奖</a><a href="/zh-cn/team-generator/">随机分队</a><a href="/zh-cn/ladder/">爬梯子抽签</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a><a href="/zh-cn/bingo-card-generator/">宾果卡生成器与随机抽取</a></nav>
 </main><footer class="party-footer"><a id="footer-about" href="/zh-cn/about/">关于</a><a id="footer-guides" href="/zh-cn/guides/">指南</a><a id="footer-privacy" href="/zh-cn/privacy/">隐私政策</a><a id="footer-terms" href="/zh-cn/terms/">使用条款</a><a id="footer-contact" href="/zh-cn/contact/">联系我们</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
 <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-<script type="application/json" id="seat-copy">{"nav":"排座位","title":"教室随机排座位与座位表生成器","intro":"粘贴 Excel 名单，指定固定座位和需要留空的位置，再随机安排其他同学。","roster":"学生名单","paste":"粘贴 Excel 名单","example":"示例名单","clear":"清空","hint":"每行输入一个姓名","rows":"行数","cols":"列数","board":"黑板","flip":"切换黑板方向","swap":"交换座位","lock":"固定座位","block":"留空","undo":"撤销","shuffle":"随机排座","print":"打印","seat":"座位","empty":"空位","waiting":"缺少座位","column":"请选择姓名所在列","skip":"第一行是标题","all":"所有单元格","apply":"应用","cancel":"取消","privacy":"姓名只在当前浏览器内处理。","swapTip":"依次选择两个座位即可交换。","lockTip":"点击座位固定学生，再点一次解除固定。","blockTip":"点击座位将它留空，再点一次恢复使用。","names":["明轩","欣怡","子涵","思源","雨桐","浩然","佳宁","晨曦","沐阳","若溪","志远","晓彤","伟杰","安琪","文博","嘉欣","凯文","静怡","俊熙","婉清","宇航","一诺","可欣","星辰"],"guide":["从 Excel 复制学生名单并粘贴。如果选中的表格同时含有学号、姓名和成绩，请只选择姓名列，并检查第一行是否为标题。空白单元格会被跳过。两个同名的学生会分别占一个座位，建议在姓名后加上不同的编号。","班上有24位同学时，可以先设为4行6列。如果想空出靠门的座位，请先增加一行，再把那个位置设为留空。需要坐在前排的同学可以先和前排同学交换位置，再固定座位。重新随机排座时固定的同学不会移动。","将黑板转到下方，可以看到老师站在讲台上面对学生时的视角。座位号和相邻关系保持不变。打印前请确认每位同学都有座位。关闭页面前可以下载 CSV 文件，或在打印窗口选择另存为 PDF。文件包含学生姓名，请妥善保管。"]}</script>
-<script src="/assets/js/pick-seating.js?v=08c02f8db3"></script>
-</body></html>
+<script type="application/json" id="seat-copy">{"nav":"排座位","title":"教室随机排座位与座位表生成器","intro":"粘贴 Excel 名单，指定固定座位和需要留空的位置，再随机安排其他同学。","roster":"学生名单","paste":"粘贴 Excel 名单","example":"示例名单","clear":"清空","hint":"每行输入一个姓名","rows":"行数","cols":"列数","board":"黑板","flip":"切换黑板方向","swap":"交换座位","lock":"固定座位","block":"留空","undo":"撤销","shuffle":"随机排座","print":"打印","seat":"座位","empty":"空位","waiting":"缺少座位","column":"请选择姓名所在列","skip":"第一行是标题","all":"所有单元格","apply":"应用","cancel":"取消","privacy":"姓名只在当前浏览器内处理。","swapTip":"依次选择两个座位即可交换。","lockTip":"点击座位固定学生，再点一次解除固定。","blockTip":"点击座位将它留空，再点一次恢复使用。","names":["明轩","欣怡","子涵","思源","雨桐","浩然","佳宁","晨曦","沐阳","若溪","志远","晓彤","伟杰","安琪","文博","嘉欣","凯文","静怡","俊熙","婉清","宇航","一诺","可欣","星辰"],"guide":["从 Excel 复制学生名单并粘贴。如果选中的表格同时含有学号、姓名和成绩，请只选择姓名列，并检查第一行是否为标题。空白单元格会被跳过。两个同名的学生会分别占一个座位，建议在姓名后加上不同的编号。","班上有24位同学时，可以先设为4行6列。如果想空出靠门的座位，请先增加一行，再把那个位置设为留空。需要坐在前排的同学可以先和前排同学交换位置，再固定座位。重新随机排座时固定的同学不会移动。","将黑板转到下方，可以看到老师站在讲台上面对学生时的视角。座位号和相邻关系保持不变。打印前请确认每位同学都有座位。关闭页面前可以下载 CSV 文件，或在打印窗口选择另存为 PDF。"],"move":"避开上次的座位","apart":"避开上次的同桌或邻座","noFit":"未找到符合条件的排法，座位表保持不变。请解锁相邻的座位，或取消一项条件。","files":"保存和打开座位表","save":"连同名单保存","layout":"保存空教室模板","load":"打开座位表","badFile":"请选择在这里保存的座位表文件。当前座位表未更改。","tipMove":"以屏幕上的座位表为准。避开原座位时，除固定座位的学生外，每个人都要换座。邻座只算同一排紧挨着的左右两人，隔着过道不算。","tipBook":"Excel 第一张表按屏幕上的黑板方向排列，第二张表按名单顺序列出座位号、行和列。只显示编号时，屏幕、打印件、Excel 和 CSV 都会隐藏姓名。编号按名单顺序生成，跳过空行。","tipFile":"下个月同一个班再换座时，可以打开含名单和固定座位的 JSON 文件，请由老师妥善保管。多个班共用一间教室时，可以保存空教室模板，保留行列、过道和黑板方向，再粘贴新名单。","numbers":"用名单序号代替姓名显示和导出","name":"姓名","fail":"无法保存文件，请检查名称长度和浏览器下载设置。"}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/seat-plan.js?v=aeeafd054a"></script>
+<script src="/assets/js/pick-seating.js?v=759b735a7e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">粘贴 Excel 名单</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">导入列</label><select id="rp-sheet-primary" data-all="所有单元格"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">在每项前添加一列</label><select id="rp-sheet-prefix" data-none="无"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">第一行是标题</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">替换当前列表</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>预览</span><span id="rp-sheet-duplicates" role="status" data-label="重复项 {n} 个" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>姓名只在当前浏览器内处理。</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">取消</button>
+<button type="button" id="rp-sheet-apply" data-label="应用">应用</button></div>
+</dialog><!--/sheet-choice--></body></html>

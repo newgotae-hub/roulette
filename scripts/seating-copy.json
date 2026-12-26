@@ -57,9 +57,9 @@
       "홍지우"
     ],
     "guide": [
-      "엑셀에서 학생 이름을 복사해 붙여넣으세요. 번호나 점수 열까지 복사했다면 이름 열만 선택하고 첫 줄에 제목이 있는지 확인하세요. 빈칸은 건너뛰고, 같은 이름은 두 명으로 셉니다. 동명이인은 김민준 A와 김민준 B처럼 구분해 주세요.",
+      "엑셀에서 학생 이름을 복사해 붙여넣으세요. 번호나 점수 열까지 복사했다면 이름 열만 선택하고 첫 줄에 제목이 있는지 확인하세요. 빈칸은 건너뛰고, 같은 이름은 두 명으로 셉니다. 동명이인 옆에는 명단 번호를 붙여요. 학번이 필요하면 앞에 붙일 열에서 학번을 고르세요.",
       "24명이라면 4행 6열로 시작하세요. 문 옆 한 자리를 비우려면 먼저 행을 하나 늘리세요. 자리 교환으로 앞자리에 앉아야 하는 학생을 옮긴 뒤 자리 고정을 누르고 그 좌석을 선택하면 다음에 섞어도 그 학생은 그대로 남습니다.",
-      "칠판을 아래로 돌리면 교탁에서 학생들을 바라보는 방향이 됩니다. 좌석 번호와 짝은 바뀌지 않아요. 인쇄 전에 남은 학생이 없는지 확인하세요. 창을 닫기 전 CSV로 저장하거나 인쇄 메뉴에서 PDF로 저장할 수 있습니다. 저장한 파일에는 이름이 포함되므로 공유 범위를 확인하세요."
+      "칠판을 아래로 돌리면 교탁에서 학생들을 바라보는 방향이 됩니다. 좌석 번호와 짝은 바뀌지 않아요. 인쇄 전에 남은 학생이 없는지 확인하세요. 창을 닫기 전 CSV로 저장하거나 인쇄 메뉴에서 PDF로 저장할 수 있습니다."
     ]
   },
   "en": {
@@ -122,7 +122,7 @@
     "guide": [
       "Copy the names from Excel. If you copied numbers and grades too, choose just the name column and check whether the first row is a header. Blank cells are skipped. Give students who share a name different initials so you can tell them apart.",
       "For 24 students, start with four rows of six desks. Add another row before blocking a desk by the door. Swap a student into a front desk and lock that seat before shuffling. Locked students keep their places.",
-      "Flip the board to see the room from the teacher’s desk. The view turns around without changing seat numbers. Check that everyone has a seat. Before closing this tab, download the CSV or choose Save as PDF in the print dialog. The file contains names."
+      "Flip the board to see the room from the teacher’s desk. The view turns around without changing seat numbers. Check that everyone has a seat. Before closing this tab, download the CSV or choose Save as PDF in the print dialog."
     ]
   },
   "ja": {
@@ -185,7 +185,7 @@
     "guide": [
       "Excelから名前をコピーして貼り付けます。出席番号や点数も一緒にコピーした場合は名前の列だけを選び、先頭行が見出しかどうか確認してください。空白のセルは飛ばします。同姓同名の人は名前に番号を付けると区別できます。",
       "24人ならまず4行6列で試しましょう。出入口の近くを空けるなら、先に1行増やします。前の席が必要な人は、席を交換してから固定すると、何度席替えをしても同じ席に残ります。",
-      "黒板を下にすると教卓から教室を見た向きになります。座席番号や隣の人は変わりません。全員の席が決まったら、タブを閉じる前にCSVで保存するか、印刷画面でPDFを選んでください。保存したファイルには氏名が含まれます。"
+      "黒板を下にすると教卓から教室を見た向きになります。座席番号や隣の人は変わりません。全員の席が決まったら、タブを閉じる前にCSVで保存するか、印刷画面でPDFを選んでください。"
     ]
   },
   "zh-cn": {
@@ -248,7 +248,7 @@
     "guide": [
       "从 Excel 复制学生名单并粘贴。如果选中的表格同时含有学号、姓名和成绩，请只选择姓名列，并检查第一行是否为标题。空白单元格会被跳过。两个同名的学生会分别占一个座位，建议在姓名后加上不同的编号。",
       "班上有24位同学时，可以先设为4行6列。如果想空出靠门的座位，请先增加一行，再把那个位置设为留空。需要坐在前排的同学可以先和前排同学交换位置，再固定座位。重新随机排座时固定的同学不会移动。",
-      "将黑板转到下方，可以看到老师站在讲台上面对学生时的视角。座位号和相邻关系保持不变。打印前请确认每位同学都有座位。关闭页面前可以下载 CSV 文件，或在打印窗口选择另存为 PDF。文件包含学生姓名，请妥善保管。"
+      "将黑板转到下方，可以看到老师站在讲台上面对学生时的视角。座位号和相邻关系保持不变。打印前请确认每位同学都有座位。关闭页面前可以下载 CSV 文件，或在打印窗口选择另存为 PDF。"
     ]
   },
   "zh-tw": {
@@ -311,7 +311,7 @@
     "guide": [
       "從 Excel 複製學生名單並貼上。如果選取的表格包含座號、姓名和成績，請只選取姓名欄，並確認第一列是否為標題。系統會略過空白儲存格。兩位同名的學生會各占一個座位，建議在姓名後加上不同的編號。",
       "班上有24位同學時，可以先排成4排，每排6人。如果想保留靠門的空位，請先增加一排，再將那個座位設為留空。需要坐前排的同學可以先和前排同學交換位置，再固定座位。重新排座時，固定的同學會留在原位。",
-      "把黑板轉到下方，就能看到老師站在講臺上面對學生的視角。座位編號與相鄰關係都不會改變。列印前請確認所有同學都有座位。關閉分頁前可下載 CSV 檔，或在列印視窗中選擇另存為 PDF。檔案含有姓名，請留意分享對象。"
+      "把黑板轉到下方，就能看到老師站在講臺上面對學生的視角。座位編號與相鄰關係都不會改變。列印前請確認所有同學都有座位。關閉分頁前可下載 CSV 檔，或在列印視窗中選擇另存為 PDF。"
     ]
   },
   "es": {
@@ -374,7 +374,7 @@
     "guide": [
       "Copia la lista de Excel. Si también copiaste números y notas, selecciona solo la columna de nombres y revisa el encabezado. Se omiten las celdas vacías. Añade una inicial para distinguir los nombres repetidos.",
       "Para 24 estudiantes, prueba con cuatro filas de seis. Añade una fila antes de bloquear el asiento de la puerta. Cambia de sitio a quien necesite la primera fila y fija su asiento para mantenerlo en el próximo sorteo.",
-      "Gira el plano para verlo desde la mesa del profesor. Los números de asiento se conservan. Comprueba que todos tengan sitio y guarda un CSV o imprime en PDF antes de cerrar la pestaña. El archivo incluye nombres."
+      "Gira el plano para verlo desde la mesa del profesor. Los números de asiento se conservan. Comprueba que todos tengan sitio y guarda un CSV o imprime en PDF antes de cerrar la pestaña."
     ]
   },
   "pt-br": {
@@ -437,7 +437,7 @@
     "guide": [
       "Copie a lista do Excel. Se também copiou números e notas, escolha apenas a coluna de nomes e confira a primeira linha. As células vazias são ignoradas. Use uma inicial para distinguir alunos com o mesmo nome.",
       "Para 24 alunos, comece com quatro fileiras de seis. Adicione uma fileira antes de bloquear a carteira perto da porta. Mova quem precisa ficar na frente e fixe o lugar para mantê-lo nos próximos sorteios.",
-      "Gire o mapa para ver a sala da mesa do professor. Os números dos lugares continuam iguais. Confira se todos têm lugar antes de baixar o CSV ou imprimir em PDF. O arquivo contém os nomes da turma."
+      "Gire o mapa para ver a sala da mesa do professor. Os números dos lugares continuam iguais. Confira se todos têm lugar antes de baixar o CSV ou imprimir em PDF."
     ]
   },
   "de": {
@@ -500,7 +500,7 @@
     "guide": [
       "Die Klassenliste aus Excel kopieren und einfügen. Bei mehreren Spalten nur die Namen auswählen und die Kopfzeile prüfen. Leere Zellen werden übersprungen. Bei gleichen Vornamen hilft der Anfangsbuchstabe des Nachnamens.",
       "Für 24 Kinder eignen sich vier Reihen mit je sechs Plätzen. Vor dem Sperren des Platzes an der Tür eine Reihe hinzufügen. Wer vorne sitzen soll, kann zuerst den Platz tauschen. Fixierte Plätze bleiben beim Auslosen erhalten.",
-      "Die gedrehte Ansicht zeigt den Raum vom Lehrerpult aus. Die Platznummern bleiben gleich. Vor dem Schließen die Belegung prüfen und den Plan als CSV herunterladen oder als PDF drucken. Die Datei enthält Namen."
+      "Die gedrehte Ansicht zeigt den Raum vom Lehrerpult aus. Die Platznummern bleiben gleich. Vor dem Schließen die Belegung prüfen und den Plan als CSV herunterladen oder als PDF drucken."
     ]
   },
   "fr": {
@@ -563,7 +563,7 @@
     "guide": [
       "Copiez la liste depuis Excel. Si elle contient aussi des numéros et des notes, choisissez uniquement la colonne des noms et vérifiez la première ligne. Les cellules vides sont ignorées. Ajoutez une initiale pour distinguer les homonymes.",
       "Pour 24 élèves, prévoyez quatre rangées de six places. Ajoutez une rangée avant de bloquer la place près de la porte. Placez les élèves qui doivent être devant, puis fixez leur place avant le tirage.",
-      "Retournez le plan pour voir la classe depuis le bureau. Les numéros restent identiques. Vérifiez que chaque élève a une place et téléchargez le CSV ou imprimez en PDF avant de fermer la page. Le fichier contient les noms."
+      "Retournez le plan pour voir la classe depuis le bureau. Les numéros restent identiques. Vérifiez que chaque élève a une place et téléchargez le CSV ou imprimez en PDF avant de fermer la page."
     ]
   },
   "it": {
@@ -626,7 +626,7 @@
     "guide": [
       "Copia l’elenco da Excel. Se hai copiato anche numeri e voti, seleziona solo la colonna dei nomi e verifica la prima riga. Le celle vuote vengono ignorate. Per gli omonimi aggiungi l’iniziale del cognome.",
       "Per 24 alunni inizia con quattro file di sei posti. Aggiungi una fila prima di bloccare il banco accanto alla porta. Sposta chi deve stare davanti e fissa il suo posto prima di sorteggiare gli altri.",
-      "Ruota la pianta per vedere la classe dalla cattedra. I numeri dei posti non cambiano. Verifica che tutti abbiano un posto e salva il CSV o stampa in PDF prima di chiudere la pagina. Il file contiene i nomi."
+      "Ruota la pianta per vedere la classe dalla cattedra. I numeri dei posti non cambiano. Verifica che tutti abbiano un posto e salva il CSV o stampa in PDF prima di chiudere la pagina."
     ]
   },
   "nl": {
@@ -689,7 +689,7 @@
     "guide": [
       "Kopieer de namen uit Excel. Heb je ook nummers en cijfers gekopieerd, kies dan alleen de kolom met namen en controleer de eerste rij. Lege cellen tellen niet mee. Gebruik bij gelijke namen een extra initiaal.",
       "Begin voor 24 leerlingen met vier rijen van zes. Voeg een rij toe voordat je een plek bij de deur blokkeert. Wissel een leerling naar voren en zet de plaats vast. Bij een nieuwe loting blijft die leerling zitten.",
-      "Draai de plattegrond om de klas vanaf het bureau te zien. De nummers blijven gelijk. Controleer of iedereen een plaats heeft en download de CSV of druk af als PDF. Het bestand bevat de namen."
+      "Draai de plattegrond om de klas vanaf het bureau te zien. De nummers blijven gelijk. Controleer of iedereen een plaats heeft en download de CSV of druk af als PDF."
     ]
   },
   "ar": {
@@ -752,7 +752,7 @@
     "guide": [
       "انسخ القائمة من Excel. إذا نسخت الأرقام والعلامات أيضًا فاختر عمود الأسماء فقط وتحقق من وجود عنوان في الصف الأول. يتم تجاهل الخلايا الفارغة. أضف حرفًا من اسم العائلة إذا تشابه اسمان.",
       "لصف فيه 24 طالبًا ابدأ بأربعة صفوف من ستة مقاعد. أضف صفًا قبل ترك المقعد المجاور للباب فارغًا. انقل من يحتاج للجلوس في الأمام ثم ثبّت مقعده ليبقى في مكانه عند إعادة التوزيع.",
-      "أدر المخطط لرؤية الصف من مكتب المعلم. لا تتغير أرقام المقاعد. تأكد من وجود مقعد لكل طالب ثم نزّل ملف CSV أو احفظ المخطط بصيغة PDF من قائمة الطباعة قبل إغلاق الصفحة. يحتوي الملف على الأسماء."
+      "أدر المخطط لرؤية الصف من مكتب المعلم. لا تتغير أرقام المقاعد. تأكد من وجود مقعد لكل طالب ثم نزّل ملف CSV أو احفظ المخطط بصيغة PDF من قائمة الطباعة قبل إغلاق الصفحة."
     ]
   },
   "hi": {
@@ -815,7 +815,7 @@
     "guide": [
       "Excel से सूची कॉपी करें। यदि सूची में अंक और क्रमांक भी हैं तो सिर्फ़ नाम वाला कॉलम चुनें। पहली पंक्ति में शीर्षक हो तो उसे छोड़ दें। खाली सेल नहीं गिने जाते। एक जैसे नाम होने पर उपनाम का पहला अक्षर जोड़ें।",
       "24 बच्चों के लिए छह सीटों की चार पंक्तियाँ रखें। दरवाज़े के पास एक सीट खाली रखने से पहले एक पंक्ति बढ़ाएँ। सामने बैठने वाले बच्चे को पहले वहाँ ले जाएँ और सीट तय कर दें। दोबारा बाँटने पर वह सीट नहीं बदलेगी।",
-      "शिक्षक की मेज़ से कक्षा देखने के लिए दिशा बदलें। सीट नंबर वही रहेंगे। सभी को सीट मिलने के बाद पेज बंद करने से पहले CSV डाउनलोड करें या प्रिंट से PDF बनाएँ। फ़ाइल में बच्चों के नाम हैं।"
+      "शिक्षक की मेज़ से कक्षा देखने के लिए दिशा बदलें। सीट नंबर वही रहेंगे। सभी को सीट मिलने के बाद पेज बंद करने से पहले CSV डाउनलोड करें या प्रिंट से PDF बनाएँ।"
     ]
   },
   "ru": {
@@ -878,7 +878,7 @@
     "guide": [
       "Скопируйте список из Excel. Если в нём есть номера и оценки, выберите только столбец с именами и проверьте первую строку. Пустые ячейки пропускаются. К одинаковым именам добавьте первую букву фамилии.",
       "Для 24 учеников подойдут четыре ряда по шесть мест. Прежде чем исключить место у двери, добавьте ряд. Пересадите нужного ученика вперёд и закрепите место. При новой рассадке он останется на месте.",
-      "Разверните схему, чтобы увидеть класс со стороны учителя. Номера мест сохранятся. Проверьте, что все рассажены, и скачайте CSV или сохраните PDF через меню печати. Файл содержит имена."
+      "Разверните схему, чтобы увидеть класс со стороны учителя. Номера мест сохранятся. Проверьте, что все рассажены, и скачайте CSV или сохраните PDF через меню печати."
     ]
   },
   "id": {
@@ -941,7 +941,7 @@
     "guide": [
       "Salin daftar dari Excel. Jika nomor dan nilai ikut tersalin, pilih kolom nama saja dan periksa judul di baris pertama. Sel kosong dilewati. Tambahkan inisial untuk membedakan siswa dengan nama sama.",
       "Untuk 24 siswa, gunakan empat baris berisi enam kursi. Tambahkan satu baris sebelum mengosongkan kursi di dekat pintu. Pindahkan siswa yang perlu duduk di depan lalu kunci kursinya agar tidak berpindah saat diacak.",
-      "Putar denah untuk melihat kelas dari meja guru. Nomor kursi tidak berubah. Pastikan semua mendapat tempat sebelum menutup halaman. Unduh CSV atau simpan PDF dari menu cetak. Berkas berisi nama siswa."
+      "Putar denah untuk melihat kelas dari meja guru. Nomor kursi tidak berubah. Pastikan semua mendapat tempat sebelum menutup halaman. Unduh CSV atau simpan PDF dari menu cetak."
     ]
   },
   "tr": {
@@ -1004,7 +1004,7 @@
     "guide": [
       "Listeyi Excel’den kopyalayın. Numara ve notlar da varsa yalnızca isim sütununu seçin ve ilk satırı kontrol edin. Boş hücreler atlanır. Aynı isimdeki öğrencileri ayırmak için soyadlarının ilk harfini ekleyin.",
       "24 öğrenci için altışar kişilik dört satırla başlayın. Kapının yanını boş bırakmadan önce bir satır ekleyin. Önde oturması gereken öğrenciyi öne alın ve yerini sabitleyin. Karıştırınca sabit yerler değişmez.",
-      "Planı çevirerek sınıfa öğretmen masasından bakın. Koltuk numaraları aynı kalır. Herkese yer olduğunu kontrol edin. Sayfayı kapatmadan önce CSV indirin veya yazdırma menüsünden PDF kaydedin. Dosya isimleri içerir."
+      "Planı çevirerek sınıfa öğretmen masasından bakın. Koltuk numaraları aynı kalır. Herkese yer olduğunu kontrol edin. Sayfayı kapatmadan önce CSV indirin veya yazdırma menüsünden PDF kaydedin."
     ]
   },
   "vi": {
@@ -1067,7 +1067,7 @@
     "guide": [
       "Sao chép danh sách từ Excel. Nếu có cả số thứ tự và điểm, chỉ chọn cột họ tên và kiểm tra dòng tiêu đề. Các ô trống sẽ được bỏ qua. Thêm chữ cái đầu của họ để phân biệt hai bạn trùng tên.",
       "Với 24 học sinh, hãy thử bốn hàng, mỗi hàng sáu chỗ. Thêm một hàng trước khi để trống chỗ gần cửa. Chuyển bạn cần ngồi phía trước lên đầu lớp rồi cố định chỗ để lần xếp sau bạn ấy không bị đổi chỗ.",
-      "Xoay sơ đồ để nhìn lớp từ bàn giáo viên. Số chỗ không đổi. Kiểm tra xem mọi người đã có chỗ chưa rồi tải CSV hoặc lưu PDF từ menu in trước khi đóng trang. Tệp có chứa tên học sinh."
+      "Xoay sơ đồ để nhìn lớp từ bàn giáo viên. Số chỗ không đổi. Kiểm tra xem mọi người đã có chỗ chưa rồi tải CSV hoặc lưu PDF từ menu in trước khi đóng trang."
     ]
   },
   "th": {
@@ -1130,7 +1130,7 @@
     "guide": [
       "คัดลอกรายชื่อจาก Excel หากมีเลขที่และคะแนนติดมาด้วย ให้เลือกเฉพาะคอลัมน์ชื่อและตรวจสอบหัวตาราง ระบบจะข้ามเซลล์ว่าง ถ้าชื่อซ้ำกันให้เพิ่มอักษรตัวแรกของนามสกุลเพื่อแยกนักเรียนแต่ละคน",
       "หากมีนักเรียน 24 คน ให้เริ่มด้วยสี่แถว แถวละหกที่นั่ง เพิ่มหนึ่งแถวก่อนเว้นที่ข้างประตู ย้ายนักเรียนที่ต้องนั่งด้านหน้าแล้วล็อกที่นั่งไว้ เมื่อสุ่มใหม่ นักเรียนคนนั้นจะอยู่ที่เดิม",
-      "หมุนผังเพื่อดูห้องจากโต๊ะครู หมายเลขที่นั่งจะไม่เปลี่ยน ตรวจสอบว่าทุกคนมีที่นั่งแล้วดาวน์โหลด CSV หรือบันทึกเป็น PDF จากเมนูพิมพ์ก่อนปิดหน้า ไฟล์มีรายชื่อนักเรียน"
+      "หมุนผังเพื่อดูห้องจากโต๊ะครู หมายเลขที่นั่งจะไม่เปลี่ยน ตรวจสอบว่าทุกคนมีที่นั่งแล้วดาวน์โหลด CSV หรือบันทึกเป็น PDF จากเมนูพิมพ์ก่อนปิดหน้า"
     ]
   }
 }

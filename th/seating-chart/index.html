@@ -24,11 +24,11 @@
 <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/seating-chart/">
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/seating-chart/">
 <meta property="og:title" content="สุ่มที่นั่งและจัดผังห้องเรียน | Randomly Pick"><meta property="og:description" content="วางรายชื่อจาก Excel ล็อกที่นั่งที่ต้องการ แล้วสุ่มที่นั่งที่เหลือ"><meta property="og:url" content="https://randomly-pick.com/th/seating-chart/"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-seating.css?v=93efea1f2f">
+<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-seating.css?v=a0c4aa2df6">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"สุ่มที่นั่งและจัดผังห้องเรียน","inLanguage":"th","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"วางรายชื่อจาก Excel ล็อกที่นั่งที่ต้องการ แล้วสุ่มที่นั่งที่เหลือ","url":"https://randomly-pick.com/th/seating-chart/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-</head><body data-rp-page="seating-chart"><main>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-rp-page="seating-chart"><main>
 <section data-rp-heading><h1 id="hero-title">สุ่มที่นั่งและจัดผังห้องเรียน</h1><p id="hero-subtitle">วางรายชื่อจาก Excel ล็อกที่นั่งที่ต้องการ แล้วสุ่มที่นั่งที่เหลือ</p></section>
 <div class="seat-app" data-clarity-mask="true">
 <section class="roster seat-card">
@@ -37,6 +37,11 @@
 <textarea id="roster" dir="auto" autocomplete="off" spellcheck="false" placeholder="หนึ่งชื่อต่อบรรทัด" aria-describedby="hint"></textarea>
 <p id="hint">หนึ่งชื่อต่อบรรทัด</p>
 <div class="size"><div class="step"><label for="rows">แถว</label><div><button data-step="rows" data-d="-1" aria-label="แถว −">−</button><input type="number" inputmode="numeric" id="rows" min="1" max="12" value="4"><button data-step="rows" data-d="1" aria-label="แถว +">+</button></div></div><div class="step"><label for="cols">คอลัมน์</label><div><button data-step="cols" data-d="-1" aria-label="คอลัมน์ −">−</button><input type="number" inputmode="numeric" id="cols" min="1" max="10" value="6"><button data-step="cols" data-d="1" aria-label="คอลัมน์ +">+</button></div></div></div>
+<label class="seat-check"><input id="numbers" type="checkbox">แสดงและส่งออกเลขลำดับแทนชื่อ</label>
+<details class="seat-files"><summary>ไฟล์ผังที่นั่ง</summary>
+<div><button id="open-chart">เปิดผัง</button><button id="save-chart">บันทึกพร้อมรายชื่อ</button><button id="save-room">บันทึกผังห้องว่าง</button></div>
+<input type="file" hidden id="chart-file" accept=".json,application/json"><p id="file-error" role="alert" hidden></p>
+</details>
 <small><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg>ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น</small>
 </section>
 <section class="plan seat-card">
@@ -45,21 +50,38 @@
 <p id="tip" role="status"></p>
 <div class="room"><div class="board">กระดาน</div><div class="view"><div id="desks" dir="ltr"></div></div></div>
 <p id="waiting" role="alert" hidden></p>
-<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="csv"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>CSV</button><button id="print"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>พิมพ์</button><button id="shuffle"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg>สุ่มที่นั่ง</button></div></div>
+<div class="seat-rules"><label class="seat-check"><input id="move" type="checkbox">ไม่ซ้ำที่นั่งเดิม</label><label class="seat-check"><input id="apart" type="checkbox">เปลี่ยนเพื่อนที่นั่งข้างกัน</label></div>
+<p id="mix-error" role="alert" hidden></p>
+<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="xlsx"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button><button id="csv">CSV</button><button id="print"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>พิมพ์</button><button id="shuffle"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg>สุ่มที่นั่ง</button></div></div>
 </section>
-<dialog id="columns" aria-labelledby="choose"><h2 id="choose">เลือกคอลัมน์ชื่อ</h2><select aria-labelledby="choose" id="column"></select>
-<label><input type="checkbox" id="skip"> แถวแรกเป็นหัวตาราง</label><div class="tools"><button id="cancel">ยกเลิก</button><button id="apply">ตกลง</button></div></dialog>
 </div>
 <section class="seat-guide" data-adsense-content="seating-chart" data-ad-after>
 <div><h2>วางจาก Excel</h2><p>คัดลอกรายชื่อจาก Excel หากมีเลขที่และคะแนนติดมาด้วย ให้เลือกเฉพาะคอลัมน์ชื่อและตรวจสอบหัวตาราง ระบบจะข้ามเซลล์ว่าง ถ้าชื่อซ้ำกันให้เพิ่มอักษรตัวแรกของนามสกุลเพื่อแยกนักเรียนแต่ละคน</p></div>
 <div><h2>สุ่มที่นั่ง</h2><p>หากมีนักเรียน 24 คน ให้เริ่มด้วยสี่แถว แถวละหกที่นั่ง เพิ่มหนึ่งแถวก่อนเว้นที่ข้างประตู ย้ายนักเรียนที่ต้องนั่งด้านหน้าแล้วล็อกที่นั่งไว้ เมื่อสุ่มใหม่ นักเรียนคนนั้นจะอยู่ที่เดิม</p></div>
-<div><h2>พิมพ์</h2><p>หมุนผังเพื่อดูห้องจากโต๊ะครู หมายเลขที่นั่งจะไม่เปลี่ยน ตรวจสอบว่าทุกคนมีที่นั่งแล้วดาวน์โหลด CSV หรือบันทึกเป็น PDF จากเมนูพิมพ์ก่อนปิดหน้า ไฟล์มีรายชื่อนักเรียน</p></div>
+<div><h2>พิมพ์</h2><p>หมุนผังเพื่อดูห้องจากโต๊ะครู หมายเลขที่นั่งจะไม่เปลี่ยน ตรวจสอบว่าทุกคนมีที่นั่งแล้วดาวน์โหลด CSV หรือบันทึกเป็น PDF จากเมนูพิมพ์ก่อนปิดหน้า</p></div>
+<div><h2>ไม่ซ้ำที่นั่งเดิม</h2><p>ใช้ผังบนหน้าจอเป็นจุดเริ่มต้น เงื่อนไขแรกจะย้ายทุกคนยกเว้นคนที่ล็อกที่นั่งไว้ เพื่อนข้างกันหมายถึงคนที่นั่งติดกันทางซ้ายหรือขวาในแถวเดียวกัน ถ้ามีทางเดินคั่นจะไม่นับ</p></div>
+<div><h2>Excel · CSV</h2><p>แผ่นงานแรกใน Excel จัดตามทิศของกระดานบนหน้าจอ แผ่นที่สองแสดงเลขที่นั่ง แถว และคอลัมน์ตามลำดับรายชื่อ โหมดตัวเลขจะซ่อนชื่อบนหน้าจอ งานพิมพ์ Excel และ CSV โดยไม่นับบรรทัดว่าง</p></div>
+<div><h2>ไฟล์ผังที่นั่ง</h2><p>ถ้าจะใช้กับชั้นเดิมเดือนหน้า ให้เก็บไฟล์ JSON ที่มีชื่อและที่นั่งที่ล็อกไว้เป็นการส่วนตัว สำหรับชั้นอื่นให้บันทึกผังห้องว่างพร้อมแถว คอลัมน์ ทางเดิน และตำแหน่งกระดาน แล้ววางรายชื่อใหม่</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/th/">วงล้อสุ่มชื่อ</a><a href="/th/team-generator/">สุ่มแบ่งทีม</a><a href="/th/ladder/">จับฉลากบันได</a><a href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/bingo-card-generator/">สร้างการ์ดบิงโกและสุ่มคำหรือตัวเลข</a></nav>
 </main><footer class="party-footer"><a id="footer-about" href="/th/about/">เกี่ยวกับ</a><a id="footer-guides" href="/th/guides/">คู่มือ</a><a id="footer-privacy" href="/th/privacy/">นโยบายความเป็นส่วนตัว</a><a id="footer-terms" href="/th/terms/">ข้อกำหนดการใช้งาน</a><a id="footer-contact" href="/th/contact/">ติดต่อ</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
 <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-<script type="application/json" id="seat-copy">{"nav":"จัดที่นั่ง","title":"สุ่มที่นั่งและจัดผังห้องเรียน","intro":"วางรายชื่อจาก Excel ล็อกที่นั่งที่ต้องการ แล้วสุ่มที่นั่งที่เหลือ","roster":"รายชื่อนักเรียน","paste":"วางจาก Excel","example":"ตัวอย่าง","clear":"ล้าง","hint":"หนึ่งชื่อต่อบรรทัด","rows":"แถว","cols":"คอลัมน์","board":"กระดาน","flip":"หมุนผัง","swap":"สลับ","lock":"ล็อก","block":"เว้นว่าง","undo":"ย้อนกลับ","shuffle":"สุ่มที่นั่ง","print":"พิมพ์","seat":"ที่นั่ง","empty":"ว่าง","waiting":"จำนวนที่นั่งที่ขาด","column":"เลือกคอลัมน์ชื่อ","skip":"แถวแรกเป็นหัวตาราง","all":"ทุกเซลล์","apply":"ตกลง","cancel":"ยกเลิก","privacy":"ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น","swapTip":"เลือกสองที่นั่งเพื่อสลับกัน","lockTip":"แตะที่นั่งเพื่อล็อกหรือปลดล็อก","blockTip":"แตะเพื่อเว้นที่ว่างหรือนำกลับมาใช้","names":["กานต์","แพรว","ต้น","น้ำ","ฟ้า","ดาว","มายด์","บีม","ปอ","พลอย","กาย","ฝน","เมย์","โอม","ไผ่","พิม","นัท","แก้ว","ป่าน","เจ","มุก","วิน","ไอซ์","ข้าว"],"guide":["คัดลอกรายชื่อจาก Excel หากมีเลขที่และคะแนนติดมาด้วย ให้เลือกเฉพาะคอลัมน์ชื่อและตรวจสอบหัวตาราง ระบบจะข้ามเซลล์ว่าง ถ้าชื่อซ้ำกันให้เพิ่มอักษรตัวแรกของนามสกุลเพื่อแยกนักเรียนแต่ละคน","หากมีนักเรียน 24 คน ให้เริ่มด้วยสี่แถว แถวละหกที่นั่ง เพิ่มหนึ่งแถวก่อนเว้นที่ข้างประตู ย้ายนักเรียนที่ต้องนั่งด้านหน้าแล้วล็อกที่นั่งไว้ เมื่อสุ่มใหม่ นักเรียนคนนั้นจะอยู่ที่เดิม","หมุนผังเพื่อดูห้องจากโต๊ะครู หมายเลขที่นั่งจะไม่เปลี่ยน ตรวจสอบว่าทุกคนมีที่นั่งแล้วดาวน์โหลด CSV หรือบันทึกเป็น PDF จากเมนูพิมพ์ก่อนปิดหน้า ไฟล์มีรายชื่อนักเรียน"]}</script>
-<script src="/assets/js/pick-seating.js?v=08c02f8db3"></script>
-</body></html>
+<script type="application/json" id="seat-copy">{"nav":"จัดที่นั่ง","title":"สุ่มที่นั่งและจัดผังห้องเรียน","intro":"วางรายชื่อจาก Excel ล็อกที่นั่งที่ต้องการ แล้วสุ่มที่นั่งที่เหลือ","roster":"รายชื่อนักเรียน","paste":"วางจาก Excel","example":"ตัวอย่าง","clear":"ล้าง","hint":"หนึ่งชื่อต่อบรรทัด","rows":"แถว","cols":"คอลัมน์","board":"กระดาน","flip":"หมุนผัง","swap":"สลับ","lock":"ล็อก","block":"เว้นว่าง","undo":"ย้อนกลับ","shuffle":"สุ่มที่นั่ง","print":"พิมพ์","seat":"ที่นั่ง","empty":"ว่าง","waiting":"จำนวนที่นั่งที่ขาด","column":"เลือกคอลัมน์ชื่อ","skip":"แถวแรกเป็นหัวตาราง","all":"ทุกเซลล์","apply":"ตกลง","cancel":"ยกเลิก","privacy":"ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น","swapTip":"เลือกสองที่นั่งเพื่อสลับกัน","lockTip":"แตะที่นั่งเพื่อล็อกหรือปลดล็อก","blockTip":"แตะเพื่อเว้นที่ว่างหรือนำกลับมาใช้","names":["กานต์","แพรว","ต้น","น้ำ","ฟ้า","ดาว","มายด์","บีม","ปอ","พลอย","กาย","ฝน","เมย์","โอม","ไผ่","พิม","นัท","แก้ว","ป่าน","เจ","มุก","วิน","ไอซ์","ข้าว"],"guide":["คัดลอกรายชื่อจาก Excel หากมีเลขที่และคะแนนติดมาด้วย ให้เลือกเฉพาะคอลัมน์ชื่อและตรวจสอบหัวตาราง ระบบจะข้ามเซลล์ว่าง ถ้าชื่อซ้ำกันให้เพิ่มอักษรตัวแรกของนามสกุลเพื่อแยกนักเรียนแต่ละคน","หากมีนักเรียน 24 คน ให้เริ่มด้วยสี่แถว แถวละหกที่นั่ง เพิ่มหนึ่งแถวก่อนเว้นที่ข้างประตู ย้ายนักเรียนที่ต้องนั่งด้านหน้าแล้วล็อกที่นั่งไว้ เมื่อสุ่มใหม่ นักเรียนคนนั้นจะอยู่ที่เดิม","หมุนผังเพื่อดูห้องจากโต๊ะครู หมายเลขที่นั่งจะไม่เปลี่ยน ตรวจสอบว่าทุกคนมีที่นั่งแล้วดาวน์โหลด CSV หรือบันทึกเป็น PDF จากเมนูพิมพ์ก่อนปิดหน้า"],"move":"ไม่ซ้ำที่นั่งเดิม","apart":"เปลี่ยนเพื่อนที่นั่งข้างกัน","noFit":"ยังหาผังที่ตรงตามเงื่อนไขไม่ได้ จึงคงผังเดิมไว้ ลองปลดล็อกที่นั่งติดกันหรือปิดเงื่อนไขข้อหนึ่ง","files":"ไฟล์ผังที่นั่ง","save":"บันทึกพร้อมรายชื่อ","layout":"บันทึกผังห้องว่าง","load":"เปิดผัง","badFile":"เลือกไฟล์ผังที่บันทึกจากหน้านี้ ผังปัจจุบันยังเหมือนเดิม","tipMove":"ใช้ผังบนหน้าจอเป็นจุดเริ่มต้น เงื่อนไขแรกจะย้ายทุกคนยกเว้นคนที่ล็อกที่นั่งไว้ เพื่อนข้างกันหมายถึงคนที่นั่งติดกันทางซ้ายหรือขวาในแถวเดียวกัน ถ้ามีทางเดินคั่นจะไม่นับ","tipBook":"แผ่นงานแรกใน Excel จัดตามทิศของกระดานบนหน้าจอ แผ่นที่สองแสดงเลขที่นั่ง แถว และคอลัมน์ตามลำดับรายชื่อ โหมดตัวเลขจะซ่อนชื่อบนหน้าจอ งานพิมพ์ Excel และ CSV โดยไม่นับบรรทัดว่าง","tipFile":"ถ้าจะใช้กับชั้นเดิมเดือนหน้า ให้เก็บไฟล์ JSON ที่มีชื่อและที่นั่งที่ล็อกไว้เป็นการส่วนตัว สำหรับชั้นอื่นให้บันทึกผังห้องว่างพร้อมแถว คอลัมน์ ทางเดิน และตำแหน่งกระดาน แล้ววางรายชื่อใหม่","numbers":"แสดงและส่งออกเลขลำดับแทนชื่อ","name":"ชื่อ","fail":"บันทึกไฟล์ไม่ได้ โปรดตรวจความยาวของชื่อและการตั้งค่าดาวน์โหลด"}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/seat-plan.js?v=aeeafd054a"></script>
+<script src="/assets/js/pick-seating.js?v=759b735a7e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">วางจาก Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">คอลัมน์ที่จะนำเข้า</label><select id="rp-sheet-primary" data-all="ทุกเซลล์"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">เพิ่มคอลัมน์นำหน้าแต่ละรายการ</label><select id="rp-sheet-prefix" data-none="ไม่มี"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">แถวแรกเป็นหัวตาราง</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">แทนที่รายชื่อเดิม</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>ตัวอย่าง</span><span id="rp-sheet-duplicates" role="status" data-label="รายการซ้ำ {n} รายการ" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">ยกเลิก</button>
+<button type="button" id="rp-sheet-apply" data-label="ตกลง">ตกลง</button></div>
+</dialog><!--/sheet-choice--></body></html>

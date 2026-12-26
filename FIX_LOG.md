@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Carry a classroom seating chart across lessons without uploading the roster
+
+- Added optional rules to move every unlocked student and avoid repeat horizontal neighbors. Each rule uses the visible chart, including occupied and empty desks. If the bounded search finds no solution it keeps the current plan, explains the conflict and does not log a shuffle.
+- Added private chart files and name-free room templates with validation, roster numbers, namesake labels, Excel column and ID selection, and a two-sheet workbook with a chart and a sortable list. Kept CSV and print. Number mode hides the input and names in both exports and print, disables named file downloads and stays on across language changes.
+- Updated all 18 versions and guide text. Verified 24,358 shuffles including 22,928 comparisons with an independent small-room enumerator, 738 file round trips, 72 workbook combinations and existing worksheet consumers. Tested the six-column mobile layout at 320 px in every language. Opened both real XLSX downloads and checked the CSV, anonymous export, invalid-file recovery, fixed places and language switching.
+
 ### Count the first completed tool action without reading the result
 
 - Added one GA4 tool_result milestone per document to the 15 existing analytics-enabled tools. Count a finished draw, a published ladder route, a generated assignment, a bracket or schedule action, or ticket export or transfer. A tool visit, loading a saved draft, opening an input and clicking the two team sample shortcuts do not produce this event on their own. The event is an action indicator, not a completed tournament or proof of a successful print.

@@ -47,7 +47,7 @@
       .replaceAll('"','&quot;').replaceAll('\r','&#13;');
   }
   const letter=i=>String.fromCharCode(65+i);
-  function write({columns,rows,widths=[],rtl=false,numericColumns=[]}){
+  function worksheet({columns,rows,widths=[],rtl=false,numericColumns=[],grid=false}){
     const numeric=new Set(numericColumns);
     if(!columns.length||columns.length>26||rows.length>1048575)throw new RangeError('Workbook dimensions');
     const range='A1:'+letter(columns.length-1)+(rows.length+1);
@@ -59,14 +59,27 @@
         if(isNumber)return tag+' t="n"><v>'+row[i]+'</v></c>';
         return tag+' t="inlineStr"><is><t xml:space="preserve">'+xml(row[i])+'</t></is></c>';
       });
-      return '<row r="'+(index+1)+'"'+(index===0?' ht="29" customHeight="1"':'')+'>'+cells.join('')+'</row>';
+      return '<row r="'+(index+1)+'"'+(index===0?' ht="29" customHeight="1"':grid?' ht="46" customHeight="1"':'')+'>'+cells.join('')+'</row>';
     };
     const cols=columns.map((_,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(72,Math.max(10,Number(widths[i])||24))+'" customWidth="1"/>').join('');
-    const sheet='<worksheet xmlns="'+main+'"><dimension ref="'+range+'"/><sheetViews><sheetView workbookViewId="0" showGridLines="0" rightToLeft="'+Number(!!rtl)+'">'+
+    const props=grid?'<sheetPr><pageSetUpPr fitToPage="1"/></sheetPr>':'';
+    return '<worksheet xmlns="'+main+'">'+props+'<dimension ref="'+range+'"/><sheetViews><sheetView workbookViewId="0" showGridLines="0" rightToLeft="'+Number(!!rtl)+'">'+
       '<pane ySplit="1" topLeftCell="A2" activePane="bottomLeft" state="frozen"/><selection pane="bottomLeft" activeCell="A2" sqref="A2"/>'+
       '</sheetView></sheetViews><sheetFormatPr defaultRowHeight="21"/><cols>'+cols+'</cols><sheetData>'+
-      [columns,...rows].map(render).join('')+'</sheetData><autoFilter ref="'+range+'"/>'+
-      '<pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup orientation="landscape"/></worksheet>';
+      [columns,...rows].map(render).join('')+'</sheetData>'+(grid?'':'<autoFilter ref="'+range+'"/>')+
+      '<pageMargins left="0.3" right="0.3" top="0.5" bottom="0.5" header="0.2" footer="0.2"/><pageSetup orientation="landscape"'+(grid?' fitToWidth="1" fitToHeight="1"':'')+'/></worksheet>';
+  }
+  function write(data){
+    const sheets=data.sheets||[data],used=new Set();
+    if(!Array.isArray(sheets)||!sheets.length||sheets.length>100)throw new RangeError('Workbook sheet count');
+    const names=sheets.map(({sheetName},i)=>{
+      const base=String(sheetName||'Randomly Pick').replace(/[\\\/\[\]*?:\u0000-\u001f]/g,' ').trim()
+        .slice(0,31).replace(/[\uD800-\uDBFF]$/,'').replace(/^'+|'+$/g,'').trim();
+      let name=base||'Sheet '+(i+1);
+      for(let n=1;used.has(name.toLowerCase());n++)name='Sheet '+(i+1)+'-'+n;
+      used.add(name.toLowerCase());
+      return '<sheet name="'+xml(name)+'" sheetId="'+(i+1)+'" r:id="rId'+(i+1)+'"/>';
+    });
     const rel=(id,type,target)=>'<Relationship Id="rId'+id+'" Type="'+rels+'/'+type+'" Target="'+target+'"/>';
     const relationships=rows=>'<Relationships xmlns="'+root+'package/2006/relationships">'+rows+'</Relationships>';
     const solid=color=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+color+'"/><bgColor indexed="64"/></patternFill></fill>';
@@ -81,12 +94,12 @@
     const override=(file,kind)=>'<Override PartName="/xl/'+file+'.xml" ContentType="'+types+'.'+kind+'+xml"/>';
     const content='<Types xmlns="'+root+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+
       '<Default Extension="xml" ContentType="application/xml"/>'+override('workbook','sheet.main')+override('styles','styles')+
-      override('worksheets/sheet1','worksheet')+'</Types>';
+      sheets.map((_,i)=>override('worksheets/sheet'+(i+1),'worksheet')).join('')+'</Types>';
     return archive([
       ['[Content_Types].xml',content],['_rels/.rels',relationships(rel(1,'officeDocument','xl/workbook.xml'))],
-      ['xl/workbook.xml','<workbook xmlns="'+main+'" xmlns:r="'+rels+'"><sheets><sheet name="Randomly Pick" sheetId="1" r:id="rId1"/></sheets></workbook>'],
-      ['xl/_rels/workbook.xml.rels',relationships(rel(1,'worksheet','worksheets/sheet1.xml')+rel(2,'styles','styles.xml'))],
-      ['xl/styles.xml',styles],['xl/worksheets/sheet1.xml',sheet]
+      ['xl/workbook.xml','<workbook xmlns="'+main+'" xmlns:r="'+rels+'"><sheets>'+names.join('')+'</sheets></workbook>'],
+      ['xl/_rels/workbook.xml.rels',relationships(sheets.map((_,i)=>rel(i+1,'worksheet','worksheets/sheet'+(i+1)+'.xml')).join('')+rel(sheets.length+1,'styles','styles.xml'))],
+      ['xl/styles.xml',styles],...sheets.map((sheet,i)=>['xl/worksheets/sheet'+(i+1)+'.xml',worksheet(sheet)])
     ]);
   }
   function download(data,filename){

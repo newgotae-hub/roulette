@@ -13,7 +13,9 @@ const paths={
   flip:'M7 20V4L3 8 M17 4v16l4-4'
 };
 const icon=id=>'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(paths[id]?'<path d="'+paths[id]+'"/>':'<use href="/assets/rp-icons.svg#'+id+'"/>')+'</svg>';
-for(const [lang,t] of Object.entries(copy)){
+for(const [lang,baseCopy] of Object.entries(copy)){
+  const t={...baseCopy,...require('./seat-plan-copy.json')[lang],numbers:require('./partner-copy.json')[lang].private,
+    name:require('./balance-copy.json')[lang].name,fail:require('./team-editor-copy.json')[lang].fail};
   const base=lang==='ko'?'/':'/'+lang+'/',dir=base+'seating-chart/';
   const src=read(base+'party/index.html').replace(/<!--sheet-deps-->[\s\S]*?<!--\/sheet-deps-->/g,'');
   const title=esc(t.title)+' | Randomly Pick';
@@ -26,7 +28,7 @@ for(const [lang,t] of Object.entries(copy)){
     applicationCategory:'EducationalApplication',operatingSystem:'Any',description:t.intro,
     url:'https://randomly-pick.com'+dir,offers:{'@type':'Offer',price:'0',priceCurrency:'USD'}};
   const step=k=>`<div class="step"><label for="${k}">${t[k]}</label><div><button data-step="${k}" data-d="-1" aria-label="${t[k]} −">−</button><input type="number" inputmode="numeric" id="${k}" min="1" max="${k==='rows'?12:10}" value="${k==='rows'?4:6}"><button data-step="${k}" data-d="1" aria-label="${t[k]} +">+</button></div></div>`;
-  const html=`${head}
+  let html=`${head}
 <script type="application/ld+json">${JSON.stringify(schema)}</script>
 </head><body data-rp-page="seating-chart"><main${lang==='ar'?' dir="rtl"':''}>
 <section data-rp-heading><h1 id="hero-title">${t.title}</h1><p id="hero-subtitle">${t.intro}</p></section>
@@ -37,6 +39,11 @@ for(const [lang,t] of Object.entries(copy)){
 <textarea id="roster" dir="auto" autocomplete="off" spellcheck="false" placeholder="${esc(t.hint)}" aria-describedby="hint"></textarea>
 <p id="hint">${t.hint}</p>
 <div class="size">${step('rows')}${step('cols')}</div>
+<label class="seat-check"><input id="numbers" type="checkbox">${esc(t.numbers)}</label>
+<details class="seat-files"><summary>${esc(t.files)}</summary>
+<div><button id="open-chart">${esc(t.load)}</button><button id="save-chart">${esc(t.save)}</button><button id="save-room">${esc(t.layout)}</button></div>
+<input type="file" hidden id="chart-file" accept=".json,application/json"><p id="file-error" role="alert" hidden></p>
+</details>
 <small>${icon('lock')}${t.privacy}</small>
 </section>
 <section class="plan seat-card">
@@ -45,13 +52,14 @@ for(const [lang,t] of Object.entries(copy)){
 <p id="tip" role="status"></p>
 <div class="room"><div class="board">${t.board}</div><div class="view"><div id="desks" dir="ltr"></div></div></div>
 <p id="waiting" role="alert" hidden></p>
-<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="csv">${icon('download')}CSV</button><button id="print">${icon('print')}${t.print}</button><button id="shuffle">${icon('shuffle')}${t.shuffle}</button></div></div>
+<div class="seat-rules">${['move','apart'].map(id=>`<label class="seat-check"><input id="${id}" type="checkbox">${esc(t[id])}</label>`).join('')}</div>
+<p id="mix-error" role="alert" hidden></p>
+<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="xlsx">${icon('download')}Excel</button><button id="csv">CSV</button><button id="print">${icon('print')}${t.print}</button><button id="shuffle">${icon('shuffle')}${t.shuffle}</button></div></div>
 </section>
-<dialog id="columns" aria-labelledby="choose"><h2 id="choose">${t.column}</h2><select aria-labelledby="choose" id="column"></select>
-<label><input type="checkbox" id="skip"> ${t.skip}</label><div class="tools"><button id="cancel">${t.cancel}</button><button id="apply">${t.apply}</button></div></dialog>
 </div>
 <section class="seat-guide" data-adsense-content="seating-chart" data-ad-after>
 ${t.guide.map((p,i)=>`<div><h2>${[t.paste,t.shuffle,t.print][i]}</h2><p>${p}</p></div>`).join('\n')}
+${[[t.move,t.tipMove],['Excel · CSV',t.tipBook],[t.files,t.tipFile]].map(([title,p])=>`<div><h2>${esc(title)}</h2><p>${esc(p)}</p></div>`).join('\n')}
 </section>
 <nav class="draw-links" aria-label="Randomly Pick">${['','team-generator/','ladder/','pinball-picker/','bracket-maker/','bingo-card-generator/'].map((route,i)=>`<a href="${base+route}">${esc(i===5?require('./bingo-copy.json')[lang].title:i===4?require('./bracket-copy.json')[lang].title:search[lang].titles[[0,3,2,7][i]])}</a>`).join('')}</nav>
 </main>${src.match(/<footer[\s\S]*?<\/footer>/)[0]}
@@ -59,9 +67,12 @@ ${t.guide.map((p,i)=>`<div><h2>${[t.paste,t.shuffle,t.print][i]}</h2><p>${p}</p>
 <script src="${asset('/assets/js/pick-paste.js')}"></script>
 <script src="${asset('/assets/js/pick-core.js')}"></script>
 <script type="application/json" id="seat-copy">${JSON.stringify(t).replaceAll('<','\\u003c')}</script>
+<script src="${asset('/assets/js/pick-workbook.js')}"></script>
+<script src="${asset('/assets/js/seat-plan.js')}"></script>
 <script src="${asset('/assets/js/pick-seating.js')}"></script>
 </body></html>
 `;
+  html=require('./column-dialog').columnPrompt(html,lang);
   const file=dir+'index.html';
   if(fs.existsSync(path.join(root,file)) && read(file)===html)continue;
   if(process.argv.includes('--check'))throw Error('Regenerate '+dir);

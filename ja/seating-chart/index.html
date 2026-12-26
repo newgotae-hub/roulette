@@ -24,11 +24,11 @@
 <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/seating-chart/">
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/seating-chart/">
 <meta property="og:title" content="教室の席替え・座席表作成 | Randomly Pick"><meta property="og:description" content="Excelの名簿を貼り付け、固定する席と空けておく席を決めてから席替えできます。"><meta property="og:url" content="https://randomly-pick.com/ja/seating-chart/"><meta property="og:type" content="website">
-<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-seating.css?v=93efea1f2f">
+<link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-seating.css?v=a0c4aa2df6">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"教室の席替え・座席表作成","inLanguage":"ja","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Excelの名簿を貼り付け、固定する席と空けておく席を決めてから席替えできます。","url":"https://randomly-pick.com/ja/seating-chart/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-</head><body data-rp-page="seating-chart"><main>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-rp-page="seating-chart"><main>
 <section data-rp-heading><h1 id="hero-title">教室の席替え・座席表作成</h1><p id="hero-subtitle">Excelの名簿を貼り付け、固定する席と空けておく席を決めてから席替えできます。</p></section>
 <div class="seat-app" data-clarity-mask="true">
 <section class="roster seat-card">
@@ -37,6 +37,11 @@
 <textarea id="roster" dir="auto" autocomplete="off" spellcheck="false" placeholder="1行に1人ずつ入力" aria-describedby="hint"></textarea>
 <p id="hint">1行に1人ずつ入力</p>
 <div class="size"><div class="step"><label for="rows">行</label><div><button data-step="rows" data-d="-1" aria-label="行 −">−</button><input type="number" inputmode="numeric" id="rows" min="1" max="12" value="4"><button data-step="rows" data-d="1" aria-label="行 +">+</button></div></div><div class="step"><label for="cols">列</label><div><button data-step="cols" data-d="-1" aria-label="列 −">−</button><input type="number" inputmode="numeric" id="cols" min="1" max="10" value="6"><button data-step="cols" data-d="1" aria-label="列 +">+</button></div></div></div>
+<label class="seat-check"><input id="numbers" type="checkbox">氏名の代わりに名簿番号で表示・保存</label>
+<details class="seat-files"><summary>座席表の保存・読み込み</summary>
+<div><button id="open-chart">座席表を開く</button><button id="save-chart">名簿を含めて保存</button><button id="save-room">空の教室を保存</button></div>
+<input type="file" hidden id="chart-file" accept=".json,application/json"><p id="file-error" role="alert" hidden></p>
+</details>
 <small><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg>名簿はこのブラウザ内で処理します。</small>
 </section>
 <section class="plan seat-card">
@@ -45,21 +50,38 @@
 <p id="tip" role="status"></p>
 <div class="room"><div class="board">黒板</div><div class="view"><div id="desks" dir="ltr"></div></div></div>
 <p id="waiting" role="alert" hidden></p>
-<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="csv"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>CSV</button><button id="print"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>印刷</button><button id="shuffle"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg>席替えする</button></div></div>
+<div class="seat-rules"><label class="seat-check"><input id="move" type="checkbox">前回と同じ席を避ける</label><label class="seat-check"><input id="apart" type="checkbox">前回と同じ隣の人を避ける</label></div>
+<p id="mix-error" role="alert" hidden></p>
+<div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="xlsx"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button><button id="csv">CSV</button><button id="print"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>印刷</button><button id="shuffle"><svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg>席替えする</button></div></div>
 </section>
-<dialog id="columns" aria-labelledby="choose"><h2 id="choose">名前の列を選択</h2><select aria-labelledby="choose" id="column"></select>
-<label><input type="checkbox" id="skip"> 先頭行は見出し</label><div class="tools"><button id="cancel">キャンセル</button><button id="apply">適用</button></div></dialog>
 </div>
 <section class="seat-guide" data-adsense-content="seating-chart" data-ad-after>
 <div><h2>Excelから貼り付け</h2><p>Excelから名前をコピーして貼り付けます。出席番号や点数も一緒にコピーした場合は名前の列だけを選び、先頭行が見出しかどうか確認してください。空白のセルは飛ばします。同姓同名の人は名前に番号を付けると区別できます。</p></div>
 <div><h2>席替えする</h2><p>24人ならまず4行6列で試しましょう。出入口の近くを空けるなら、先に1行増やします。前の席が必要な人は、席を交換してから固定すると、何度席替えをしても同じ席に残ります。</p></div>
-<div><h2>印刷</h2><p>黒板を下にすると教卓から教室を見た向きになります。座席番号や隣の人は変わりません。全員の席が決まったら、タブを閉じる前にCSVで保存するか、印刷画面でPDFを選んでください。保存したファイルには氏名が含まれます。</p></div>
+<div><h2>印刷</h2><p>黒板を下にすると教卓から教室を見た向きになります。座席番号や隣の人は変わりません。全員の席が決まったら、タブを閉じる前にCSVで保存するか、印刷画面でPDFを選んでください。</p></div>
+<div><h2>前回と同じ席を避ける</h2><p>画面の座席表を基準にします。同じ席を避ける設定では、固定した人以外は全員移動します。隣の人とは同じ列のすぐ左か右にいる人です。間に通路があれば隣とはみなしません。</p></div>
+<div><h2>Excel · CSV</h2><p>Excelの1枚目は黒板の向きに合わせた座席表です。2枚目には名簿順に座席番号と行・列を記載します。番号表示では画面、印刷、Excel、CSVの氏名を隠します。空行を除いた名簿順の番号です。</p></div>
+<div><h2>座席表の保存・読み込み</h2><p>来月も同じクラスで使う場合は名簿と固定席を含むJSONファイルを保存し、先生の手元で保管してください。別のクラスでは行・列、通路、黒板の位置を残した空の教室に新しい名簿を貼り付けます。</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/ja/">ルーレット抽選・二択ルーレット</a><a href="/ja/team-generator/">ランダムチーム分け</a><a href="/ja/ladder/">あみだくじ</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/bingo-card-generator/">ビンゴカード作成と抽選</a></nav>
 </main><footer class="party-footer"><a id="footer-about" href="/ja/about/">サイト紹介</a><a id="footer-guides" href="/ja/guides/">ガイド</a><a id="footer-privacy" href="/ja/privacy/">プライバシーポリシー</a><a id="footer-terms" href="/ja/terms/">利用規約</a><a id="footer-contact" href="/ja/contact/">お問い合わせ</a></footer>
 <script src="/assets/js/random.js"></script>
 <script src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
 <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-<script type="application/json" id="seat-copy">{"nav":"席替え","title":"教室の席替え・座席表作成","intro":"Excelの名簿を貼り付け、固定する席と空けておく席を決めてから席替えできます。","roster":"名簿","paste":"Excelから貼り付け","example":"入力例","clear":"クリア","hint":"1行に1人ずつ入力","rows":"行","cols":"列","board":"黒板","flip":"黒板の向きを変える","swap":"席を交換","lock":"席を固定","block":"空席にする","undo":"元に戻す","shuffle":"席替えする","print":"印刷","seat":"座席","empty":"空席","waiting":"不足する席数","column":"名前の列を選択","skip":"先頭行は見出し","all":"すべてのセル","apply":"適用","cancel":"キャンセル","privacy":"名簿はこのブラウザ内で処理します。","swapTip":"交換する2席を順番に選びます。","lockTip":"固定する席を選びます。もう一度押すと解除できます。","blockTip":"使わない席を選びます。もう一度押すと使えるようになります。","names":["蓮","凛","陽翔","結菜","湊","紬","樹","葵","颯太","莉子","大和","杏","直樹","美咲","悠真","芽衣","海斗","さくら","健太","花","陽菜","陸","結衣","翔"],"guide":["Excelから名前をコピーして貼り付けます。出席番号や点数も一緒にコピーした場合は名前の列だけを選び、先頭行が見出しかどうか確認してください。空白のセルは飛ばします。同姓同名の人は名前に番号を付けると区別できます。","24人ならまず4行6列で試しましょう。出入口の近くを空けるなら、先に1行増やします。前の席が必要な人は、席を交換してから固定すると、何度席替えをしても同じ席に残ります。","黒板を下にすると教卓から教室を見た向きになります。座席番号や隣の人は変わりません。全員の席が決まったら、タブを閉じる前にCSVで保存するか、印刷画面でPDFを選んでください。保存したファイルには氏名が含まれます。"]}</script>
-<script src="/assets/js/pick-seating.js?v=08c02f8db3"></script>
-</body></html>
+<script type="application/json" id="seat-copy">{"nav":"席替え","title":"教室の席替え・座席表作成","intro":"Excelの名簿を貼り付け、固定する席と空けておく席を決めてから席替えできます。","roster":"名簿","paste":"Excelから貼り付け","example":"入力例","clear":"クリア","hint":"1行に1人ずつ入力","rows":"行","cols":"列","board":"黒板","flip":"黒板の向きを変える","swap":"席を交換","lock":"席を固定","block":"空席にする","undo":"元に戻す","shuffle":"席替えする","print":"印刷","seat":"座席","empty":"空席","waiting":"不足する席数","column":"名前の列を選択","skip":"先頭行は見出し","all":"すべてのセル","apply":"適用","cancel":"キャンセル","privacy":"名簿はこのブラウザ内で処理します。","swapTip":"交換する2席を順番に選びます。","lockTip":"固定する席を選びます。もう一度押すと解除できます。","blockTip":"使わない席を選びます。もう一度押すと使えるようになります。","names":["蓮","凛","陽翔","結菜","湊","紬","樹","葵","颯太","莉子","大和","杏","直樹","美咲","悠真","芽衣","海斗","さくら","健太","花","陽菜","陸","結衣","翔"],"guide":["Excelから名前をコピーして貼り付けます。出席番号や点数も一緒にコピーした場合は名前の列だけを選び、先頭行が見出しかどうか確認してください。空白のセルは飛ばします。同姓同名の人は名前に番号を付けると区別できます。","24人ならまず4行6列で試しましょう。出入口の近くを空けるなら、先に1行増やします。前の席が必要な人は、席を交換してから固定すると、何度席替えをしても同じ席に残ります。","黒板を下にすると教卓から教室を見た向きになります。座席番号や隣の人は変わりません。全員の席が決まったら、タブを閉じる前にCSVで保存するか、印刷画面でPDFを選んでください。"],"move":"前回と同じ席を避ける","apart":"前回と同じ隣の人を避ける","noFit":"条件に合う配置が見つからず、元のままです。隣同士の席の固定を外すか、条件を一つ減らしてください。","files":"座席表の保存・読み込み","save":"名簿を含めて保存","layout":"空の教室を保存","load":"座席表を開く","badFile":"ここで保存した座席表を選んでください。現在の配置は変わっていません。","tipMove":"画面の座席表を基準にします。同じ席を避ける設定では、固定した人以外は全員移動します。隣の人とは同じ列のすぐ左か右にいる人です。間に通路があれば隣とはみなしません。","tipBook":"Excelの1枚目は黒板の向きに合わせた座席表です。2枚目には名簿順に座席番号と行・列を記載します。番号表示では画面、印刷、Excel、CSVの氏名を隠します。空行を除いた名簿順の番号です。","tipFile":"来月も同じクラスで使う場合は名簿と固定席を含むJSONファイルを保存し、先生の手元で保管してください。別のクラスでは行・列、通路、黒板の位置を残した空の教室に新しい名簿を貼り付けます。","numbers":"氏名の代わりに名簿番号で表示・保存","name":"名前","fail":"保存できませんでした。名前の長さとブラウザーのダウンロード設定を確認してください。"}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/seat-plan.js?v=aeeafd054a"></script>
+<script src="/assets/js/pick-seating.js?v=759b735a7e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excelから貼り付け</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">取り込む列</label><select id="rp-sheet-primary" data-all="すべてのセル"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">先頭に付ける列</label><select id="rp-sheet-prefix" data-none="なし"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">先頭行は見出し</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">今のリストを置き換える</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>プレビュー</span><span id="rp-sheet-duplicates" role="status" data-label="重複 {n} 件" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>名簿はこのブラウザ内で処理します。</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">キャンセル</button>
+<button type="button" id="rp-sheet-apply" data-label="適用">適用</button></div>
+</dialog><!--/sheet-choice--></body></html>
