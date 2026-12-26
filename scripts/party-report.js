@@ -2,7 +2,9 @@
 const copy=require('./party-report-copy.json');
 const routes=['party',...Object.values(require('./draw-routes.json'))];
 function addReport(html,lang){
-  const config={...copy[lang],bracket:require('./bracket-copy.json')[lang].send,
+  html=require('./marble-panel').panel(html,lang);
+  const {desc,title,mini,...course}=require('./marble-copy.json')[lang];
+  const config={...copy[lang],course,fail:require('./team-editor-copy.json')[lang].fail,bracket:require('./bracket-copy.json')[lang].send,
     jobs:require('./jobs-copy.json')[lang].send,routes};
   const meta='<script id="party-report-copy" type="application/json">'+JSON.stringify(config).replaceAll('<','\\u003c')+'</script>';
   if(!copy[lang]||!html.includes('/assets/js/pick-party.js'))throw Error('Missing party controls '+lang);

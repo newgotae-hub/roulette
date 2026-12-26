@@ -8,7 +8,7 @@ const window={};
 vm.runInNewContext(read('assets/js/pick-paste.js'),{window,document:{documentElement:{lang:'ko'}}});
 const {rows}=window.RPickPaste;
 const data=[[1,'004','09:48','책 & 카드',1],[1,'=A1+2','09:48','<x>',2],[2,'004','09:50','B',0]];
-const opts={},sources=['','luckydraw/','ladder/','party/','pinball-picker/','random-group-game/','duck-race/','random-order/','circle-escape/'];
+const opts={},sources=['','luckydraw/','ladder/','party/','pinball-picker/','random-group-game/','duck-race/','random-order/','circle-escape/','marble-race/'];
 for(const lang of locales){
   const home=prefix(lang),path=home+'guides/winner-records/',page=read('.'+path+'index.html');
   const copy=opts[lang]=JSON.parse(page.match(/id="rec-copy">(.+?)<\/script>/)[1]);

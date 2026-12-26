@@ -165,7 +165,7 @@ body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:24px}
 #party-option{padding:12px 9px}.quota-title{flex-wrap:wrap}
 }
 @media(max-width:950px){
-.party-modes{width:100%;gap:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+.party-modes{width:100%;gap:6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
 .party-modes :is(button,a){padding:6px 1px;font-size:13px;flex-direction:column;text-align:center;gap:3px;min-width:0}
 .party-modes :is(button,a) svg{height:28px;width:29px}
 #party-quotas input{font-size:16px}
@@ -187,7 +187,7 @@ body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:24px}
 .quota-title{flex-wrap:wrap}
 #party-start{line-height:1.2;padding:6px 8px}
 @media(min-width:951px){
-html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));top:60px;transform:translate(-50%,-50%)}
+html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));top:60px;transform:translate(-50%,-50%)}
 html:not(:lang(ko)) .party-modes :is(button,a){font-size:14px;line-height:1.2;padding:6px;gap:6px}
 html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] .rp-head-copy{max-width:13%}
 html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:clamp(15px,1.5vw,22px);overflow-wrap:anywhere;line-height:1.18}
@@ -241,4 +241,48 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
   .party-exercise>div,.party-exercise[data-exercise=orbit]>div{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px 10px}
   .party-exercise[data-exercise=orbit] label,.exercise-result{grid-column:1/-1}
   .party-exercise :is(input,select,output){padding-inline:8px}
+}
+
+/* Six games fit in one line on a projector and two short rows on phones. */
+.party-downloads{display:inline-flex;gap:5px;flex:0 0 auto;align-items:center;flex-wrap:wrap}
+#party-output .party-heading{flex-wrap:wrap;gap:8px}
+.party-downloads :is(#party-excel,#party-export){justify-content:center;padding:6px 9px;min-height:34px;gap:4px;font-size:13px;line-height:1.2;border-radius:9px;border:1px solid #dce3ec;display:inline-flex;align-items:center;color:#41516c;background:#fff;font-weight:650}
+.party-downloads #party-excel{color:#225744;border-color:#ccdcd4}
+.party-downloads button:enabled:hover{background:#edf4f7!important}
+.party-downloads #party-export svg{display:none}
+#party-watch[hidden]{display:none!important}
+#party-watch{display:flex;align-items:center;justify-content:center;margin:10px auto 0;gap:12px;max-width:100%;min-width:0;flex-wrap:wrap;color:#354c62;font-size:14px;font-weight:600;line-height:1.4}
+#party-follow{border:1px solid #cfd9e3;border-radius:10px;padding:6px 11px;background:#fff;min-width:0;max-width:100%;width:215px;height:38px;font:inherit;text-overflow:ellipsis;color:#1b344e;direction:inherit}
+#party-status{overflow-wrap:anywhere}
+[data-mode=marble] #party-all{display:none}
+[data-mode=marble] #party-results .party-row{padding-block:9px}
+[data-mode=marble] #party-canvas{scroll-margin-top:5px}
+@media(min-width:951px){
+  .party-modes,html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1130px}
+  .party-modes :is(button,a){gap:6px;line-height:1.24;padding-inline:7px;overflow-wrap:anywhere}
+  .party-modes :is(button,a) svg{width:29px;height:29px}
+  .party-modes small{font-size:12px}
+  [data-mode=marble] :is(.party-frame,.party-actions){width:min(100%,max(484px,calc((var(--pc-height) - 132px)*1.25)))}
+  html:lang(ko) .party-modes span{word-break:keep-all;overflow-wrap:normal}
+  html:lang(ko) body:not([data-entry]) .party-modes :is(button,a)[data-game=race]{padding-inline:4px;font-size:13px;gap:4px}
+}
+@media(min-width:951px) and (max-width:1240px){
+  .party-modes :is(button,a),html:not(:lang(ko)) .party-modes :is(button,a){font-size:13px;padding-inline:5px;gap:4px}
+  .party-modes :is(button,a) svg{width:22px;height:22px}
+  .party-modes small{display:none}
+}
+@media(min-width:681px) and (max-width:950px){
+  .party-modes{grid-template-columns:repeat(6,minmax(0,1fr))}
+}
+@media(max-width:680px){
+  .party-modes,html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+  .party-modes :is(button,a),html:not(:lang(ko)) .party-modes :is(button,a){display:flex;flex-direction:row;align-items:center;justify-content:center;min-height:46px;gap:5px;font-size:13px;line-height:1.23;padding:5px;white-space:normal}
+  .party-modes :is(button,a) svg{width:24px;height:24px}
+  .party-modes small{display:none}
+  #party-watch{gap:6px 9px;font-size:13px}
+  #party-follow{height:40px;width:min(100%,194px)}
+}
+@media(max-width:360px){
+  .party-modes :is(button,a),html:not(:lang(ko)) .party-modes :is(button,a){font-size:12px;min-height:48px;padding-inline:3px}
+  .party-modes :is(button,a) svg{width:19px;height:19px}
 }

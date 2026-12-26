@@ -28,7 +28,7 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event9')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event10')) {
     analytics.runInContext(context);
     analytics.runInContext(context);
   }
@@ -43,7 +43,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const page = file.replace(/index\.html$/, '').slice(lang === 'ko' ? 0 : lang.length + 1);
   const {scripts, queue, listeners} = visit(url + '?name=PRIVATE#PRIVATE', lang);
   const old = /^(?:(?:luckydraw|ladder|coinflip|dice)\/)?$/.test(page);
-  if (!old && !/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(page)) {
+  if (!old && !/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(page)) {
     assert.equal(scripts.length, 0, file);
     assert(!html.includes(id),file);
     other++;
@@ -56,13 +56,13 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert.equal(queue[1][0], 'config');
   assert.equal(queue[1][1], id);
   assert.equal(queue[1][2].page_location, url);
-  if (/^(party|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\/$/.test(page)) {
-    for (const mode of ['bus','market','orbit','bridge','race','PRIVATE']) {
+  if (/^(party|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\/$/.test(page)) {
+    for (const mode of ['bus','market','orbit','bridge','race','marble','PRIVATE']) {
       for (const action of ['start','complete','replay','PRIVATE']) {
         listeners['rp:round']({detail:{mode,action,name:'PRIVATE',result:'PRIVATE'}});
       }
     }
-    assert.equal(queue.length, 17);
+    assert.equal(queue.length, 20);
   } else if (page !== 'games/' && page.startsWith('games/')) {
     assert(/<main class="[^"]*pg-main/.test(html),file);
     const click = {type:'click',isTrusted:true,target:{closest: selector => selector.startsWith('main')}};
@@ -127,7 +127,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   if(old)legacy++;
   else if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else if (page === 'round-robin/') leagues++; else if (page === 'bingo-card-generator/') bingo++; else if (page === 'presentation-order/') talks++; else if (page === 'weighted-wheel/') weighted++; else if (page === 'classroom-jobs/') jobs++; else if (page === 'group-stage/') pools++; else if (page === 'raffle-tickets/') raffles++; else games++;
 }
-assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,legacy,other],[378,18,18,18,18,18,18,18,18,18,18,90,216]);
+assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,legacy,other],[396,18,18,18,18,18,18,18,18,18,18,90,216]);
 const prod = 'https://randomly-pick.com/party/';
 assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
 assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);

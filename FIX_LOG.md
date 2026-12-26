@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Time a marble race on a downhill snow course
+
+- Added an original 2–60 player race at /marble-race/ and in the game switcher. Rotating arms, glancing hits from snowballs and ice bumpers change trajectories. Older sections gradually open and the final gate stays active. Only actual interpolated crossings at 120 simulation steps per second produce a rank. Neither the camera nor a replay chooses a winner.
+- Added split times, changes in rank, hit counts, participant tracking and a worked split-time example in all 18 languages. Kept spreadsheet column selection, transfer to presentation order, shared QR links, consent settings and replay behavior. Added native Excel output alongside CSV to all six draw games. Updated their menus and setup guides.
+- Tested 200 seeded races with 4,640 arrivals, including 15 replays with camera changes. All six games passed 72 runs and 72 replays. Checked mobile layout in all 18 languages, direct spreadsheet downloads, namesakes, camera switching and real transfer to a speaking schedule. Decoded 810 local QR destinations for the updated sitemap.
+
 ### Carry a classroom seating chart across lessons without uploading the roster
 
 - Added optional rules to move every unlocked student and avoid repeat horizontal neighbors. Each rule uses the visible chart, including occupied and empty desks. If the bounded search finds no solution it keeps the current plan, explains the conflict and does not log a shuffle.

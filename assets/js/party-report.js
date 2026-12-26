@@ -25,16 +25,19 @@
       return {names:labels(config.teams),teams};
     }
     const report={names:ranking.map(a=>a.entry.name),teams:null};
-    if(mode==='bridge'){
+    if(mode==='bridge'||mode==='marble'){
       const midway=round.bodies.slice().sort((a,b)=>a.half-b.half);
-      const runners=new Map(midway.map((b,i)=>[b.entry.id,{half:i+1,wet:b.splashes||0}]));
+      const runners=new Map(midway.map((b,i)=>[b.entry.id,mode==='marble'
+        ?{half:i+1,split:b.half,snow:b.snow}
+        :{half:i+1,wet:b.splashes||0}]));
       let gained=0;
       const change=ranking.map(({entry},i)=>{
         const data=runners.get(entry.id),rise=data.half-(i+1);
         gained=Math.max(gained,rise);
         return {...data,rise};
       });
-      return {...report,change,gained,wet:change.reduce((n,d)=>n+d.wet,0)};
+      const key=mode==='marble'?'snow':'wet';
+      return {...report,change,gained,[key]:change.reduce((n,d)=>n+d[key],0)};
     }
     const gap=Math.abs(ranking[1].time-ranking[0].time);
     const span=arrivals.at(-1).time-arrivals[0].time;
@@ -45,5 +48,12 @@
     if(/^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/u.test(s))s="'"+s;
     return '"'+s.replaceAll('"','""')+'"';
   }
-  return {labels,ordered,summary,encode};
+  function workbook(rows,grouped,rtl){
+    const [columns,...results]=rows;
+    const start=grouped?3:2;
+    const numericColumns=[0,...columns.map((v,i)=>i).slice(start)];
+    return {columns,rtl,numericColumns,widths:columns.map((v,i)=>i===0?12:i<start?33:24),
+      rows:results.map(row=>row.map((value,i)=>numericColumns.includes(i)?Number(value):value))};
+  }
+  return {labels,ordered,summary,encode,workbook};
 });

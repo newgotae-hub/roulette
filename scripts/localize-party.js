@@ -121,7 +121,7 @@ function attachAds(html,lang){
 }
 const {links:drawLinks,stripLinks}=require('./build-search-pages');
 function source(lang){
-  return stripLinks(fs.readFileSync(file(lang),'utf8')).replace(/\r\n/g,'\n').replace(' data-third-party="ads"','')
+  return require('./marble-panel').clean(stripLinks(fs.readFileSync(file(lang),'utf8'))).replace(/\r\n/g,'\n').replace(' data-third-party="ads"','')
     .replace(publisherMeta+'\n','').replace(loader+'\n','')
     .replace(/<section class="party-notes"[^>]*>[\s\S]*?<\/section>(?:\s*<div class="party-reading">[\s\S]*?<\/div>)?/,'<!--party-guide-->')
     .replace(/<footer class="party-footer">.*?<\/footer>/,'');

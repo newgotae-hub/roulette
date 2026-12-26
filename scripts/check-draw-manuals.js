@@ -33,6 +33,9 @@ for(const lang of locales){
   for(const [a,b,sec] of [['12.1482','12,1571',.0089],['12,1571','12.1570',.0001],['٤٫٥','٠٫٥',4],[0,0,0],[45,0,45]]){
     assert.equal(result('race',[a,b],lang),format.format(sec));trials++;
   }
+  assert.equal(result('marble',['14','10'],lang),null);
+  assert.equal(result('marble',['8.7425','14.1309'],lang),result('race',['0','5.3884'],lang));
+  trials+=2;
   assert.equal(result('orbit',[0],lang),'A → B → C');
   assert.equal(result('orbit',[1],lang),'C → B → A');
   trials+=2;

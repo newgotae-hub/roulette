@@ -55,13 +55,14 @@
       action(copy.bracket,()=>send('bracket-maker'));
       action(copy.jobs,()=>send('classroom-jobs'));
     }else{
-      if(mode==='bridge'){
+      if(mode==='bridge'||mode==='marble'){
         const {gained,wet}=info;
         if(gained){
           const leaders=info.names.filter((_,i)=>info.change[i].rise===gained);
           const names=leaders.slice(0,2).map(name=>Array.from(name).length>18?Array.from(name).slice(0,17).join('')+'…':name);
           metric(copy.rise,'+'+gained+' · '+names.join(', ')+(leaders.length>2?' …':''));
         }
+        else if(mode==='marble')metric(copy.course.snow,info.snow);
         else metric(copy.wet,wet);
       }else if(mode==='race')metric(copy.gap,timeOf(info.gap));
       else metric(copy.span,timeOf(info.span));
@@ -82,6 +83,7 @@
   const sample=T('민준 서연 지후 하윤 유진 수아 지민 도윤','Alex Mia Oliver Ella Jamie Noah Emma Liam').split(' ');
   const shops=T(['떡볶이','순대','튀김','어묵','호떡'],['Tteokbokki','Sundae','Tempura','Fish cake','Hotteok']);
   const rules={
+    marble:['',T('도착 순서','Finish order'),T('레이스 시작','Start the race'),copy.course.help],
     bus:[T('결과 설정','Prizes'),T('탑승 명단','Passengers'),T('막차 출발','Start the bus'),T('정한 인원만큼 버스에 타면 추첨이 끝나요.','The draw ends when the seats fill up.')],
     market:[T('가게 설정','Stalls'),T('팀별 명단','Teams'),T('야시장 열기','Open the market'),T('같은 가게에 들어간 사람들이 한 팀이에요.','People at the same stall are a team.')],
     bridge:['',T('도착 순서','Finish order'),T('다리 건너기','Cross the bridge'),T('물에 빠져도 다시 뛰어올라 역전할 수 있어요.','A splash can lead to a comeback.')],
@@ -107,6 +109,39 @@
     b.onclick=()=>{if(playing||ring===key)return;ring=key;completed.delete('orbit');update()};
     $('rules').append(b);
   }
+  const watch=document.createElement('label'),select=document.createElement('select');
+  watch.id='party-watch';watch.hidden=true;
+  const watchText=document.createElement('span');watchText.textContent=copy.course.watch;
+  select.id='party-follow';select.setAttribute('aria-label',copy.course.watch);
+  watch.append(watchText,select);$('status').before(watch);
+  function cameraMenu(){
+    watch.hidden=mode!=='marble';
+    if(watch.hidden)return;
+    const previous=Number(select.value);
+    const options=[new Option(copy.course.auto,'-1')];
+    if(playerCountOK()){
+      list.forEach((name,id)=>options.push(new Option((rows[id]??id+1)+' · '+name,String(id))));
+    }
+    select.replaceChildren(...options);
+    select.value=String(previous>=0&&previous<options.length-1&&select.dataset.filled?previous:-1);
+    select.dataset.filled='1';
+  }
+  select.onchange=()=>{
+    const obj=round||preview;
+    if(mode!=='marble'||!obj)return;
+    obj.follow=Number(select.value);
+    if(!playing)paint(obj);
+  };
+  const downloads=document.createElement('div'),excel=document.createElement('button');
+  downloads.className='party-downloads';
+  excel.type='button';excel.id='party-excel';excel.disabled=true;excel.textContent='Excel';
+  $('export').before(downloads);downloads.append(excel,$('export'));
+  excel.onclick=()=>{
+    if(!round||playing||!round.done)return;
+    try{
+      PickWorkbook.download(report.workbook(exportRows(),!!groups[mode],lang==='ar'),'randomly-pick-'+mode);
+    }catch{setStatus(copy.fail,true)}
+  };
   const playerCountOK=()=>list.length>=2&&list.length<=60;
   const data=()=>groups[mode]||[];
   const sum=()=>data().reduce((a,g)=>a+g.n,0);
@@ -164,9 +199,10 @@
     const config=previous||{entries:real?RLTRandom.shuffle(players):players,
       count:mode==='market'?data().length:mode==='bus'?sum():list.length,
       teams:data().map(g=>g.name.trim()),capacities:data().map(g=>g.n),
-      lang,ring,seed:real?RLTRandom.uint32():82};
+      lang,ring,course:copy.course,seed:real?RLTRandom.uint32():82};
     const simulation=window.PartyGames[mode](config);
     simulation.config=config;
+    if(mode==='marble')simulation.follow=Number(select.value);
     return simulation;
   }
 
@@ -207,7 +243,7 @@
     $('start').lastChild.textContent=playing?T('결과 바로 보기','Skip to results'):round?T('새로 뽑기','New draw'):rules[mode][2];
     restore.hidden=playing||mode!=='bus'||!prior;
     $('progress').hidden=!playing;
-    $('replay').disabled=playing;$('export').disabled=!round||playing;
+    $('replay').disabled=playing;excel.disabled=$('export').disabled=!round||playing;
     $('finish').hidden=!round||playing;
   }
   function emptyResults(){
@@ -235,8 +271,11 @@
     $('example').hidden=!!list.length;
     $('result-title').textContent=survival()?T('생존 순위','Survival order'):rules[mode][1];
     if(!entry)for(const btn of modes)btn.setAttribute('aria-pressed',String(btn.dataset.game===mode));
-    canvas.setAttribute('aria-label',modes.find(b=>b.dataset.game===mode).textContent);
-    document.body.dataset.mode=mode;quotaUI();
+    const title=modes.find(b=>b.dataset.game===mode).querySelector('span');
+    canvas.setAttribute('aria-label',[title.firstChild.textContent,title.querySelector('small')?.textContent].filter(Boolean).join(' · '));
+    document.body.dataset.mode=mode;
+    if(changed)select.value='-1';
+    cameraMenu();quotaUI();
     if(completed.has(mode)){round=completed.get(mode);finish(true);return}
     invalidate();
   }
@@ -268,8 +307,9 @@
       }else{
         detail(text,timeOf(order[i].time));
         if(info?.change){
-          const {half,rise,wet}=info.change[i];
-          detail(text,copy.half+' '+half+(rise?' ('+(rise>0?'+':'')+rise+')':'')+' · '+copy.wet+' '+wet);
+          const {half,rise,wet,snow,split}=info.change[i];
+          detail(text,copy.half+' '+half+(rise?' ('+(rise>0?'+':'')+rise+')':'')+' · '+(mode==='marble'?copy.course.snow+' '+snow:copy.wet+' '+wet));
+          if(mode==='marble')detail(text,copy.course.second+' '+timeOf(order[i].time-split));
         }
       }
       row.append(position,text);container.append(row);
@@ -337,9 +377,14 @@
     if(groups[mode])header.splice(1,0,T('결과','Group'));
     header.push(copy.row);
     if(mode==='bridge')header.push(copy.half,copy.wet);
+    if(mode==='marble')header.push(copy.half,copy.course.mid+' (s)',copy.course.second+' (s)',copy.course.snow);
     return [header,...ordered().map(({entry,time,lane},i)=>{
       const row=[String(i+1),entry.raw,time.toFixed(4),entry.row];
       if(mode==='bridge')row.push(info.change[i].half,info.change[i].wet);
+      if(mode==='marble'){
+        const {half,split,snow}=info.change[i];
+        row.push(half,split.toFixed(4),(time-split).toFixed(4),snow);
+      }
       if(groups[mode])row.splice(1,0,round.config.teams[lane]);return row;
     })];
   }
@@ -347,6 +392,8 @@
     const obj=round||preview;
     return JSON.stringify({mode,ring,playing,coordinateSystem:'origin upper left, +x right, +y down, 800x640',
       time:obj?.time,progress:obj?.progress,hits:obj?.hits,
+      course:mode==='marble'&&obj?{cameraTop:obj.camera,followId:obj.follow,finishY:obj.end,halfwayY:obj.mid,
+        ...obj.obstacles(),velocity:obj.bodies.map(b=>[b.entry.id,b.vx,b.vy,b.snow])}:undefined,
       arrivals:obj?.arrivals.map(v=>[v.entry.id,v.time,v.lane]),
       bodies:obj?.bodies?.map(v=>[v.entry?.id,v.x,v.y])});
   };

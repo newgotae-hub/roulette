@@ -4,16 +4,21 @@ const {specs,result}=require('../assets/js/party-example');
 const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 function exercise(mode,lang,labels){
   const {fields,caption}=specs[mode];
+  const timed=mode==='race'||mode==='marble';
+  if(mode==='marble'){
+    const c=require('./marble-copy.json')[lang];
+    labels[6]=c.mid;labels[7]=c.finish;labels[8]=c.second;
+  }
   const text=i=>esc(labels[i]);
   const inputs=fields.map(([key,n,min,max],i)=>{
     const id='example-'+i;
-    const view=mode==='race'?new Intl.NumberFormat(lang,{maximumFractionDigits:4,useGrouping:false}).format(n):n;
-    const suffix=mode==='race'?' (s)':'';
+    const view=timed?new Intl.NumberFormat(lang,{maximumFractionDigits:4,useGrouping:false}).format(n):n;
+    const suffix=timed?' (s)':'';
     const range=mode==='orbit'?'':` <span dir="ltr">${min}–${max}</span>`;
     const control=mode==='orbit'
       ?`<select id="${id}"><option value="0">${text(13)}</option><option value="1">${text(14)}</option></select>`
-      :`<input type="${mode==='race'?'text':'number'}" value="${esc(view)}" id="${id}" autocomplete="off" `+
-        (mode==='race'?'maxlength="8" inputmode="decimal"':`min="${min}" max="${max}" inputmode="numeric"`)+'>';
+      :`<input type="${timed?'text':'number'}" value="${esc(view)}" id="${id}" autocomplete="off" `+
+        (timed?'maxlength="8" inputmode="decimal"':`min="${min}" max="${max}" inputmode="numeric"`)+'>';
     return `<label for="${id}"><strong>${text(key)}${suffix}${range}</strong>${control}</label>`;
   });
   const value=result(mode,fields.map(f=>f[1]),lang);
