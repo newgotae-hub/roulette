@@ -26,7 +26,7 @@
 <meta property="og:title" content="झंडों की दौड़ · घेरे से बचें | Randomly Pick"><meta property="og:description" content="झंडे वाली गेंद पूरी तरह घेरे से बाहर निकलनी चाहिए। पहले निकलने या आखिरी तक टिकने का नियम चुनें। तीन घेरों वाले खेल में तीन रास्ते पार करें।"><meta property="og:url" content="https://randomly-pick.com/hi/circle-escape/"><meta property="og:type" content="website">
 <link rel="icon" href="/assets/rp-mark.svg"><link rel="stylesheet" href="/assets/css/pick-base.css"><link rel="stylesheet" href="/assets/css/pick-font.css"><link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6"><link rel="stylesheet" href="/assets/css/pick-party.css?v=f9eab8ad46">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-</head><body data-entry="orbit" data-rp-page="party"><main>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-entry="orbit" data-rp-page="party"><main>
 <section data-rp-heading><h1 id="hero-title">झंडों की दौड़</h1></section>
 <div class="party-modes" role="group" aria-label="खेल चुनें"><a data-game="bus" href="/hi/pinball-picker/"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#263453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 29v4h5v-4m16 0v4h5v-4" fill="#333950"/><rect x="3" y="6" width="34" height="23" rx="6" fill="#ffbb3f"/><rect x="7" y="10" width="26" height="11" rx="3" fill="#c7edff"/><path d="M20 11v10M8 25h3m18 0h3"/><path d="M16 25h8"/></svg><span>आखिरी बस<small>विजेता चुनें</small></span></a>
 <a data-game="market" href="/hi/random-group-game/"><svg aria-hidden="true" viewBox="0 0 40 40" fill="none" stroke="#263453" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 14v18h28V14" fill="#ffd978"/><path fill="#fff3ed" d="M7 6h26l4 9a4.2 4.2 0 0 1-8.5 0 4.25 4.25 0 0 1-8.5 0 4.25 4.25 0 0 1-8.5 0A4.25 4.25 0 0 1 3 15Z"/><path d="M7 6h7l-2.5 9A4.25 4.25 0 0 1 3 15Zm13 0h6l2.5 9a4.25 4.25 0 0 1-8.5 0Z" fill="#ff7970"/><path d="M12 32V22h9v10m5-8h4"/></svg><span>रात का बाज़ार<small>टीमें बनाएँ</small></span></a>
@@ -57,7 +57,7 @@
 </section>
 <div class="party-reading"><a href="/hi/guides/classroom-random-picker/">कक्षा में ड्रॉ</a><a href="/hi/guides/winner-records/">नतीजों का रिकॉर्ड</a><a href="/hi/">पहिए पर लौटें</a><a href="/hi/games/">छोटे खेल</a></div></main><footer class="party-footer"><a id="footer-about" href="/hi/about/">हमारे बारे में</a><a id="footer-guides" href="/hi/guides/">गाइड</a><a id="footer-privacy" href="/hi/privacy/">गोपनीयता नीति</a><a id="footer-terms" href="/hi/terms/">उपयोग की शर्तें</a><a id="footer-contact" href="/hi/contact/">संपर्क</a></footer>
 <script src="/assets/js/random.js"></script>
-<script src="/assets/js/pick-paste.js"></script>
+<script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
 <script src="/assets/js/pick-core.js?v=a716fc9852"></script>
 <script src="/assets/js/party-i18n.js"></script>
 <script src="/assets/js/party-flags.js"></script>
@@ -68,4 +68,16 @@
 <script src="/assets/js/party-bridge.js"></script>
 <script src="/assets/js/party-orbit.js"></script>
 <script src="/assets/js/pick-party.js?v=draw1"></script>
-</body></html>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excel से पेस्ट करें</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">कॉलम चुनें</label><select id="rp-sheet-primary" data-all="सभी सेल"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">हर नाम के पहले एक कॉलम जोड़ें</label><select id="rp-sheet-prefix" data-none="कोई नहीं"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">पहली पंक्ति में शीर्षक हैं</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">मौजूदा सूची बदलें</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>झलक</span><span id="rp-sheet-duplicates" role="status" data-label="दोहराई गई प्रविष्टियाँ {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>नाम सिर्फ़ इसी ब्राउज़र में संसाधित होते हैं।</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">रद्द करें</button>
+<button type="button" id="rp-sheet-apply" data-label="लागू करें">लागू करें</button></div>
+</dialog><!--/sheet-choice--></body></html>

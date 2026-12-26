@@ -55,7 +55,7 @@
       notice.textContent=lang==='ko'?'입력칸에 Ctrl+V 또는 길게 눌러 붙여넣기':label+' · Ctrl+V / ⌘V';
       clearTimeout(timer);timer=setTimeout(()=>notice.hidden=true,4200);
     }
-    function apply(raw,fromExcel=false,action=false){
+    function apply(raw,fromExcel=false,action=false,selected=null){
       if(!raw?.trim()||el.disabled||el.readOnly)return false;
       const sheet=fromExcel||/[\t\r\n]/.test(raw);
       const old=el.value;
@@ -63,7 +63,11 @@
       let first=all?0:action?old.length:el.selectionStart,last=all?old.length:action?old.length:el.selectionEnd;
       let block=raw.replace(/\r\n?/g,'\n').replace(/\n+$/,'');
       if(mode!=='team'&&sheet){
-        const cells=rows(raw).flat().filter(Boolean);
+        const matrix=selected?null:rows(raw);
+        if(matrix&&window.RPickColumns?.offer(el,matrix,(values,replaceAll)=>{
+          apply(values.join('\n'),true,action&&!replaceAll,values);
+        },all))return true;
+        const cells=selected||matrix.flat().filter(Boolean);
         if(!cells.length)return false;
         block=cells.join('\n');
         if(mode==='list'&&!all&&el.dataset.sheet!=='1'&&!/[\n\t]/.test(old)&&first===old.length){

@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-26
 
+### Select the right spreadsheet column in established draw tools
+
+- Kept simple lists and horizontal strips immediate. Tables and labeled columns now have a local, masked preview with header, optional identifier, duplicate count, replacement and cancel controls. The wheel, number picker, both ladder lists and party games choose a sensible initial field by context. Team score import retains its existing rules.
+- Added locale-aware dialog generation, versioned the paste assets and covered all 162 destinations in a static check. Tested actual pastes with leading zeros, a missing name, duplicate entries, spaces and commas, prizes, labels, cancellation and mobile layout in all 18 languages.
+
 ### A practical tournament-format guide with live estimates
 
 - Published an original worked guide in all 18 languages. It compares time, games, rounds, minimum courts and the longest slot that fits a given booking, then opens the chosen schedule with numbered sample teams. Spreadsheet replacement keeps the league settings.

@@ -1,0 +1,26 @@
+/* Isolate the spreadsheet dialog from each older tool's button styles. */
+#rp-sheet-dialog{box-sizing:border-box;margin:auto;position:fixed;inset:0;width:min(446px,calc(100vw - 28px));max-width:none;max-height:min(88vh,calc(100dvh - 36px));border:1px solid #dbe1e9;background:#fff;color:#1b273b;line-height:1.48;font:inherit;font-size:15px;border-radius:20px;padding:22px;overflow:auto;overscroll-behavior:contain;box-shadow:0 16px 74px #111c2e24;overflow-wrap:anywhere}
+#rp-sheet-dialog[open]{display:block}
+#rp-sheet-dialog:not([open]),#rp-sheet-dialog [hidden]{display:none!important}
+#rp-sheet-dialog::backdrop{background:#121c304f;backdrop-filter:blur(3px)}
+#rp-sheet-dialog h2{font-size:20px;line-height:1.45;letter-spacing:-.035em;color:inherit;font-weight:730;padding:0;margin:0 0 13px}
+#rp-sheet-dialog label{color:#304058;font-size:14px;line-height:1.45;font-weight:590;cursor:pointer;text-align:start}
+#rp-sheet-dialog select{display:block;box-sizing:border-box;appearance:auto;color:#192a40;max-width:100%;border:1px solid #cfd6e1;border-radius:10px;width:100%;text-overflow:ellipsis;font-size:16px;min-height:44px;padding:7px 9px;margin:5px 0 12px;background:#fff}
+#rp-sheet-dialog .rp-sheet-check{display:flex;min-height:38px;align-items:center;gap:9px}
+#rp-sheet-dialog .rp-sheet-check input{flex:none;width:18px;height:18px;appearance:auto;accent-color:#233650;margin:0;cursor:pointer}
+#rp-sheet-preview{padding:12px 15px;border-radius:12px;background:#f4f6f9;margin-top:10px}
+#rp-sheet-values{display:grid;gap:3px;grid-template-columns:minmax(0,1fr);margin-top:6px;font-size:15px;font-weight:590}
+#rp-sheet-values bdi{display:block;max-width:100%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;text-align:match-parent}
+#rp-sheet-dialog .rp-sheet-label{display:flex;gap:3px 12px;flex-wrap:wrap;align-items:baseline;justify-content:space-between;font-size:13px;color:#4e5e76;font-weight:590}
+#rp-sheet-duplicates{color:#874519}
+#rp-sheet-dialog p{color:#52637d;font-size:13px;line-height:1.55;margin:10px 0 0}
+#rp-sheet-dialog .rp-sheet-actions{display:flex;align-items:stretch;justify-content:flex-end;gap:9px;padding-top:18px}
+#rp-sheet-dialog button{width:auto;min-width:0;flex:0 1 auto;box-sizing:border-box;background:#fff;font-size:15px;line-height:1.4;display:inline-flex;justify-content:center;align-items:center;min-height:44px;padding:9px 18px;border:1px solid #dce2ea;border-radius:11px;color:#22334c;font-weight:630;cursor:pointer;overflow-wrap:anywhere;white-space:normal;box-shadow:none}
+#rp-sheet-dialog #rp-sheet-apply{color:#fff;background:#202d44;border-color:transparent}
+#rp-sheet-dialog #rp-sheet-apply:disabled{opacity:.46;cursor:default}
+#rp-sheet-dialog :is(select,button,input):focus-visible{outline:2px solid #4b6984;outline-offset:2px}
+@media(max-width:520px){
+ #rp-sheet-dialog{padding:16px;border-radius:16px}
+ #rp-sheet-dialog .rp-sheet-actions button{padding:9px 13px;flex:1}
+ #rp-sheet-dialog .rp-sheet-check{min-height:42px}
+}

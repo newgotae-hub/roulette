@@ -51,7 +51,7 @@ function meta(page,title,h1,desc) {
 const versions=new Map();
 function version(page) {
   return page.replace(/(\/assets\/(?:js\/(?:pick-party|team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-wheel|lotto|team-generator)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-paste|pick-wheel|lotto|team-generator)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -89,7 +89,7 @@ function build(lang,{titles,copy}) {
     const page=preview(read(url));
     write(url,dir==='guides'||dir.startsWith('guides/')?require('./guide-tool-links').enhance(page,lang,dir.split('/')[1]):page);
   }
-  const source=version(links(preview(read(party)),lang));
+  const source=version(require('./column-dialog').columnPrompt(links(preview(read(party)),lang),lang));
   write(party,source);
   Object.entries(routes).forEach(([key,slug],i)=>{
     let page=stripLinks(source).replace(/<head[^>]*>[\s\S]*?<\/head>/,head=>head.replaceAll('/party/', '/'+slug+'/'))
@@ -117,6 +117,7 @@ function build(lang,{titles,copy}) {
     const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
     let page=version(links(read(dir),lang));
     if(suffix==='team-generator/')page=teamLinks(page,lang);
+    if(i<=2)page=require('./column-dialog').columnPrompt(page,lang);
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
     page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
     if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');

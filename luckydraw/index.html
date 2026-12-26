@@ -368,7 +368,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
 <body data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -673,12 +673,24 @@
     앱처럼 추가
   </button>
 
-  <script src="/assets/js/pick-paste.js"></script>
+  <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
   <script src="/assets/js/utils.js"></script>
   <script src="/assets/js/shortcut.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
   <script src="/assets/js/lotto.js?v=3cb955ab0b"></script>
   <script src="/assets/js/pick-core.js?v=a716fc9852"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">엑셀 붙여넣기</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">가져올 열</label><select id="rp-sheet-primary" data-all="모든 칸"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">앞에 붙일 열</label><select id="rp-sheet-prefix" data-none="선택 안 함"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">첫 줄은 제목</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">기존 명단 바꾸기</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>미리보기</span><span id="rp-sheet-duplicates" role="status" data-label="중복 항목 {n}개" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>명단은 이 브라우저에서만 처리해요.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">취소</button>
+<button type="button" id="rp-sheet-apply" data-label="적용">적용</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

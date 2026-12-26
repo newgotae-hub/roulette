@@ -143,7 +143,7 @@ for (const lang of locales.slice(2)) {
 const check = process.argv.includes('--check');
 let changed=0;
 for (const [lang,original] of pages) {
-  const html=drawLinks(attachAds(original,lang),lang);
+  const html=require('./column-dialog').columnPrompt(drawLinks(attachAds(original,lang),lang),lang);
   const target = file(lang);
   if (fs.existsSync(target) && fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n') === html) continue;
   changed++;

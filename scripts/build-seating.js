@@ -15,7 +15,7 @@ const paths={
 const icon=id=>'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(paths[id]?'<path d="'+paths[id]+'"/>':'<use href="/assets/rp-icons.svg#'+id+'"/>')+'</svg>';
 for(const [lang,t] of Object.entries(copy)){
   const base=lang==='ko'?'/':'/'+lang+'/',dir=base+'seating-chart/';
-  const src=read(base+'party/index.html');
+  const src=read(base+'party/index.html').replace(/<!--sheet-deps-->[\s\S]*?<!--\/sheet-deps-->/g,'');
   const title=esc(t.title)+' | Randomly Pick';
   const head=src.split('</head>')[0].replaceAll('/party/', '/seating-chart/')
     .replace(/<title>.*?<\/title>/,'<title>'+title+'</title>')
@@ -56,7 +56,7 @@ ${t.guide.map((p,i)=>`<div><h2>${[t.paste,t.shuffle,t.print][i]}</h2><p>${p}</p>
 <nav class="draw-links" aria-label="Randomly Pick">${['','team-generator/','ladder/','pinball-picker/','bracket-maker/','bingo-card-generator/'].map((route,i)=>`<a href="${base+route}">${esc(i===5?require('./bingo-copy.json')[lang].title:i===4?require('./bracket-copy.json')[lang].title:search[lang].titles[[0,3,2,7][i]])}</a>`).join('')}</nav>
 </main>${src.match(/<footer[\s\S]*?<\/footer>/)[0]}
 <script src="/assets/js/random.js"></script>
-<script src="/assets/js/pick-paste.js"></script>
+<script src="${asset('/assets/js/pick-paste.js')}"></script>
 <script src="${asset('/assets/js/pick-core.js')}"></script>
 <script type="application/json" id="seat-copy">${JSON.stringify(t).replaceAll('<','\\u003c')}</script>
 <script src="${asset('/assets/js/pick-seating.js')}"></script>

@@ -339,7 +339,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
 <body data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
   <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -633,7 +633,7 @@
 
   <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
 
-  <script src="/assets/js/pick-paste.js"></script>
+  <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
   <script src="/assets/js/utils.js"></script>
   <script src="/assets/js/shortcut.js"></script>
   <script src="/assets/js/random.js"></script>
@@ -648,5 +648,17 @@
     <a href="/es/dice/">Dados</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=a716fc9852"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Pegar desde Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Columna para importar</label><select id="rp-sheet-primary" data-all="Todas las celdas"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Añadir una columna delante</label><select id="rp-sheet-prefix" data-none="Ninguna"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">La primera fila es un encabezado</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Reemplazar la lista actual</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Vista previa</span><span id="rp-sheet-duplicates" role="status" data-label="Repeticiones · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Los nombres se procesan solo en este navegador.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Cancelar</button>
+<button type="button" id="rp-sheet-apply" data-label="Aplicar">Aplicar</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>
