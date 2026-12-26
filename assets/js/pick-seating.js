@@ -111,6 +111,7 @@
   $('flip').onclick=()=>{save();flipped=!flipped;selected=null;render()};
   $('shuffle').onclick=()=>{
     save();selected=null;update(true);
+    if(students.size&&!waiting.length)document.dispatchEvent(new Event('rp:tool-result'));
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
       grid.querySelectorAll('.desk:not(.fixed,.blocked) bdi').forEach((el,i)=>el.animate?.(
         [{opacity:0,transform:'translateY(-5px)'},{opacity:1,transform:'none'}],{duration:235,delay:i%24*12,fill:'both'}));

@@ -28,13 +28,13 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event8')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event9')) {
     analytics.runInContext(context);
     analytics.runInContext(context);
   }
-  return {scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
+  return {context, scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
 }
-let games = 0, teams = 0, seating = 0, brackets = 0, leagues = 0, bingo = 0, talks = 0, weighted = 0, jobs = 0, pools = 0, raffles = 0, legacy = 0, other = 0;
+let milestones = 0, games = 0, teams = 0, seating = 0, brackets = 0, leagues = 0, bingo = 0, talks = 0, weighted = 0, jobs = 0, pools = 0, raffles = 0, legacy = 0, other = 0;
 const xml = read('sitemap-main.xml') + read('sitemap-locales.xml');
 for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const file = new URL(url).pathname.slice(1) + 'index.html';
@@ -71,6 +71,43 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     listeners.click?.(click);
     assert.equal(queue.length, 3);
     assert.equal(queue[2][1], 'game_interaction');
+  } else if (page!=='games/') {
+    const signal=page==='coinflip/'?'rp:coin-result':page==='dice/'?'rp:dice-result':'rp:tool-result';
+    const group=page?page.slice(0,-1):'wheel';
+    assert.equal(typeof listeners[signal],'function',file);
+    // This signal is only a milestone. An event object must never be inspected.
+    const poison=new Proxy({},{get(){throw Error('Result payload exposed '+file)}});
+    const declined=visit(url,lang,{unmasked:true});
+    declined.context['ga-disable-'+id]=true;
+    declined.listeners[signal](poison);
+    assert.equal(declined.queue.length,2);
+    for(let i=0;i<5;i++)listeners[signal](poison);
+    assert.equal(queue.length,3,file);
+    const a=queue[2];
+    assert.deepEqual([a[0],a[1]],['event','tool_result']);
+    assert.equal(a.length,3);
+    assert.deepEqual({...a[2]},{send_to:id,content_group:group});
+    assert.equal(visit(url,lang,{globalPrivacyControl:true}).scripts.length,0);
+    assert.equal(visit(url+'?qa=1',lang).scripts.length,0);
+    assert.equal(visit(url+'?qa_headless=1',lang).scripts.length,0);
+    assert.equal(visit(url.replace('https://randomly-pick.com','http://127.0.0.1:48871'),lang).scripts.length,0);
+    const tool=page||'wheel/';
+    if(['coinflip/','dice/'].includes(page)){
+      assert.ok(html.includes("CustomEvent('"+signal+"'"),file);
+    }else{
+      const module={
+        'wheel/':'pick-wheel','team-generator/':'team-generator','luckydraw/':'lotto','ladder/':'ladder',
+        'seating-chart/':'pick-seating','bracket-maker/':'pick-bracket','round-robin/':'pick-league','group-stage/':'pick-pools',
+        'presentation-order/':'pick-presentation','bingo-card-generator/':'pick-bingo','weighted-wheel/':'pick-weighted',
+        'classroom-jobs/':'pick-jobs','raffle-tickets/':'pick-raffle'
+      }[tool];
+      assert(module,file);
+      assert(html.includes('/assets/js/'+module+'.js'),file);
+      const src=read('assets/js/'+module+'.js');
+      assert.ok(src.includes("new Event('rp:tool-result')"),module);
+      assert.equal(src.match(/rp:tool-result/g).length,src.split("new Event('rp:tool-result')").length-1);
+    }
+    milestones++;
   }
   assert(!JSON.stringify(queue).includes('PRIVATE'));
   assert(!html.includes('GTM-P4JDC9CR')&&!html.includes('googletagmanager.com/gtag/'),file);
@@ -96,8 +133,14 @@ assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
 assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);
 const redirect = visit(prod + '?lang=en','ko');
 assert(redirect.redirected && !redirect.queue.length);
-console.log({games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,legacy,other});
+assert.equal(milestones,270);
+console.log({milestones,games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,legacy,other});
 
+for(const locale of require('./legal-shared').ALL_LOCALES){
+  const page=read((locale==='ko'?'':locale+'/')+'privacy/index.html').replace(/\r\n/g,'\n');
+  const message=require('./clarity-notice').notice(locale);
+  assert.equal(page.split(message).length,2,'Missing milestone notice '+locale);
+}
 const home='https://randomly-pick.com/';
 for(const languages of [['en-US'],['ja-JP'],['de'],['ko'],[]]){
   const fresh=visit(home,'ko',{languages,direct:true});

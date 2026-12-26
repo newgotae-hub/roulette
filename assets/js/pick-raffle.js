@@ -105,6 +105,7 @@
         rows:names.map((id,i)=>[id,1+Math.floor(i/sheet.perSheet),$('title').value.trim()||t.sample,$('note').value.trim()]),
         widths:[31,14,35,35],rtl:lang==='ar'
       },'randomly-pick-tickets-'+Date.now());
+      document.dispatchEvent(new Event('rp:tool-result'));
     }catch{fail(t.failure)}
   };
   $('pdf').onclick=async()=>{
@@ -126,6 +127,7 @@
       const a=make('a');
       a.download='randomly-pick-'+paper+'-'+part.start+'-'+part.end+'-'+Date.now()+'.pdf';
       a.href=URL.createObjectURL(blob);a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+      document.dispatchEvent(new Event('rp:tool-result'));
     }catch{fail(t.failure)}
     finally{lock(false)}
   };
@@ -133,6 +135,7 @@
     if(!names.length||busy)return;
     try{
       if(!sheet.transfer(names,sheet.keys.out,sessionStorage,Date.now()))throw Error('transfer');
+      document.dispatchEvent(new Event('rp:tool-result'));
       location.assign(base+'luckydraw/');
     }catch{fail(t.blocked)}
   };

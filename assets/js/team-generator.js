@@ -973,7 +973,7 @@
     } catch (error) {}
   }
 
-  function generateTeams() {
+  function generateTeams(action) {
     if (state.result && (state.exchanged || state.memberScoreInputs.some(set => set.some(score => score.trim()))) &&
       !window.confirm(editorText.reroll)) return;
     state.parsed = parseRoster(ui.rosterInput.value);
@@ -1005,6 +1005,7 @@
     renderTeams(state.result);
     updateActionState();
     saveState();
+    if (action?.currentTarget === ui.generateBtn || action?.currentTarget === ui.rerollBtn) document.dispatchEvent(new Event('rp:tool-result'));
   }
 
   function buildPlainText(result) {

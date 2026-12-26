@@ -1007,6 +1007,7 @@
     applyMatchColor(index, route.end, color);
 
     state.completedRoutes.add(index);
+    document.dispatchEvent(new Event('rp:tool-result'));
     state.times[index] = new Date().toLocaleString(state.locale);
 
     state.playing = false;
@@ -1176,6 +1177,7 @@
     }
     showMatches();
     saveState();
+    if (state.completedRoutes.size) document.dispatchEvent(new Event('rp:tool-result'));
     if (window.innerWidth < 1024) ui.resultsCard.scrollIntoView({block: "nearest"});
   }
 

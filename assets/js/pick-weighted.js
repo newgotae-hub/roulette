@@ -182,6 +182,7 @@
       history.push(r);
       announce(t.winner+' · '+probability(r),r.label);
       historyTable();lock(false);
+      document.dispatchEvent(new Event('rp:tool-result'));
     }
     requestAnimationFrame(frame);
   }

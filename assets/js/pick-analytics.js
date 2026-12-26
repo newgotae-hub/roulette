@@ -39,6 +39,19 @@
   });
   document.head.appendChild(script);
 
+  // A completed action, at most once per document. Never read the event,
+  // its detail, the target, a form control, clipboard contents or file names.
+  if (/^(wheel|luckydraw|ladder|team-generator|coinflip|dice|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets)$/.test(page)) {
+    const signal = page === 'coinflip' ? 'rp:coin-result' : page === 'dice' ? 'rp:dice-result' : 'rp:tool-result';
+    let counted = false;
+    document.addEventListener(signal, () => {
+      if (counted || navigator.globalPrivacyControl || window['ga-disable-' + id] ||
+          window.__TEAM_GENERATOR_LOCAL_QA__ || document.documentElement.getAttribute('data-team-generator-qa') === 'true') return;
+      counted = true;
+      tag('event', 'tool_result', {send_to: id, content_group: page});
+    });
+  }
+
   // The existing manager container runs on the six original tools only.
   // Start it after the statically masked body is parsed. Do not expose URLs
   // with search terms or fragments to session-recording tags.

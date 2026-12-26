@@ -165,6 +165,7 @@
   });
   function changeOrder(mix){
     checkpoint();state=P.rearrange(state,mix);state.example=false;delete roster.box.dataset.example;display();
+    document.dispatchEvent(new Event('rp:tool-result'));
     if(matchMedia('(max-width:820px)').matches)panel.scrollIntoView({block:'start'});
   }
   $('pt-shuffle').onclick=()=>changeOrder(RLTRandom.shuffle);
@@ -179,6 +180,7 @@
   };
   $('pt-done').onclick=()=>{
     checkpoint();pause();state=P.finish(state);display();
+    document.dispatchEvent(new Event('rp:tool-result'));
     const current=body.querySelector('.pt-selected'),table=$('pt-board');
     if(current){
       const a=current.getBoundingClientRect(),b=table.getBoundingClientRect();

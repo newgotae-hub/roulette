@@ -62,6 +62,7 @@
       if(mode==='draw')state.order=RLTRandom.shuffle(state.order);
       state.mode=mode;state.results={};
       refresh(true);
+      if(board)document.dispatchEvent(new Event('rp:tool-result'));
       if(matchMedia('(max-width:820px)').matches)$('bracket').scrollIntoView({block:'start'});
     });
   }
@@ -97,6 +98,7 @@
     checkpoint();
     state.results=B.record(board,m.number,choice,score);
     refresh();
+    if(choice!==null)document.dispatchEvent(new Event('rp:tool-result'));
     if(state.timed){$('fixture-'+m.number)?.querySelector('button')?.focus({preventScroll:true});return}
     const target=$('match-'+m.number);
     target?.querySelector(choice==null?'.br-edit':'.br-won')?.focus({preventScroll:true});

@@ -109,6 +109,7 @@
   function draw(id){
     history.push(deck.called);if(history.length>500)history.shift();
     deck=B.toggle(deck,id);used=true;renderCalls();
+    if(deck.called.length)document.dispatchEvent(new Event('rp:tool-result'));
   }
   function start(next,load){
     deck=next;
@@ -130,6 +131,7 @@
     $('ev-confirm-text').textContent=t.confirm;
     E.confirmChange(used,()=>{
       start(B.create(c,pool.tokens,random.shuffle),false);
+      document.dispatchEvent(new Event('rp:tool-result'));
       used=true;
       if(matchMedia('(max-width:820px)').matches)panel.scrollIntoView({block:'start'});
     });

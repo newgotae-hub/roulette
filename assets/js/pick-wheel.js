@@ -274,6 +274,7 @@
 
       if(auto)award.dataset.remove='1';else delete award.dataset.remove;
       chime([523,659,784,1047]);award.showModal();draw();burst();
+    document.dispatchEvent(new Event('rp:tool-result'));
     }
   }
   function endAward(){

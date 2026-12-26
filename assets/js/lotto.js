@@ -1940,6 +1940,7 @@
 
     setLocked(false);
     renderSlots(state.currentResult);
+    if (state.currentResult.length) document.dispatchEvent(new Event('rp:tool-result'));
   }
 
   function exportCsv() {

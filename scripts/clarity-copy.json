@@ -1,74 +1,92 @@
 {
   "ko": {
     "notice": "일부 도구는 클릭과 스크롤 등 화면 사용 흐름을 살펴보기 위해 Microsoft Clarity를 사용할 수 있습니다. 세션 재생 화면에 글자가 드러나지 않도록 도구 화면에 마스킹을 적용합니다. 브라우저에서 전역 개인정보 보호 제어(GPC)를 보내면 이 사이트는 Google Analytics와 Clarity를 불러오지 않습니다.",
-    "link": "Microsoft 개인정보처리방침"
+    "link": "Microsoft 개인정보처리방침",
+    "result": "일부 도구에서는 추첨이나 배정 등 주요 작업을 마쳤는지 페이지를 열 때마다 한 번씩만 집계합니다. 이 통계에는 도구 종류와 완료 여부만 추가하며 이름, 명단, 점수, 당첨 결과나 파일 내용은 넣지 않습니다."
   },
   "en": {
     "notice": "Some tools may use Microsoft Clarity to review clicks and scrolling in session replays. We mask text in the tool interface. When a browser sends Global Privacy Control (GPC), this site does not load Google Analytics or Clarity.",
-    "link": "Microsoft Privacy Statement"
+    "link": "Microsoft Privacy Statement",
+    "result": "For some tools we count the first completed action, such as a draw or an assignment, once per page load. This event adds only the tool type and completion signal. It excludes names, lists, scores, draw results and file contents."
   },
   "ja": {
     "notice": "一部のツールでは、クリックやスクロールをセッション再生で確認するため Microsoft Clarity を使用する場合があります。ツール画面の文字にはマスキングを設定しています。ブラウザから Global Privacy Control（GPC）が送られた場合、Google Analytics と Clarity を読み込みません。",
-    "link": "Microsoft のプライバシーに関する声明"
+    "link": "Microsoft のプライバシーに関する声明",
+    "result": "一部のツールでは抽選や割り当てなどの完了を、ページを開くたびに1回だけ集計します。この集計に追加するのはツールの種類と完了したことだけです。氏名、名簿、点数、当選結果、ファイルの内容は含みません。"
   },
   "zh-cn": {
     "notice": "部分工具可能使用 Microsoft Clarity，通过会话回放了解点击和滚动情况。工具界面的文字已设置遮罩。浏览器发出全球隐私控制（GPC）信号时，本站不会加载 Google Analytics 或 Clarity。",
-    "link": "Microsoft 隐私声明"
+    "link": "Microsoft 隐私声明",
+    "result": "部分工具会在每次打开页面时统计首次完成的操作，例如抽奖或分组。该事件只添加工具类型和完成标记，不包括姓名、名单、分数、抽奖结果或文件内容。"
   },
   "zh-tw": {
     "notice": "部分工具可能使用 Microsoft Clarity，透過工作階段重播了解點擊及捲動情形。工具畫面的文字已設定遮罩。瀏覽器送出全域隱私權控制（GPC）訊號時，本站不會載入 Google Analytics 或 Clarity。",
-    "link": "Microsoft 隱私權聲明"
+    "link": "Microsoft 隱私權聲明",
+    "result": "部分工具會在每次開啟頁面時統計首次完成的操作，例如抽獎或分組。這項事件只加入工具類型和完成標記，不包含姓名、名單、分數、抽獎結果或檔案內容。"
   },
   "es": {
     "notice": "Algunas herramientas pueden usar Microsoft Clarity para revisar clics y desplazamientos en las grabaciones de sesión. Ocultamos el texto de la interfaz en esas grabaciones. Si el navegador envía la señal Global Privacy Control (GPC), el sitio no carga Google Analytics ni Clarity.",
-    "link": "Declaración de privacidad de Microsoft"
+    "link": "Declaración de privacidad de Microsoft",
+    "result": "En algunas herramientas contamos la primera acción completada, como un sorteo o una asignación, una vez por carga de página. El evento solo añade el tipo de herramienta y la señal de finalización. No incluye nombres, listas, puntuaciones, resultados ni contenido de archivos."
   },
   "fr": {
     "notice": "Certains outils peuvent utiliser Microsoft Clarity pour revoir les clics et le défilement des sessions. Nous masquons le texte de l’interface dans ces enregistrements. Si le navigateur envoie le signal Global Privacy Control (GPC), le site ne charge ni Google Analytics ni Clarity.",
-    "link": "Déclaration de confidentialité Microsoft"
+    "link": "Déclaration de confidentialité Microsoft",
+    "result": "Pour certains outils, nous comptons la première opération terminée, comme un tirage ou une répartition, une fois par chargement de page. Cet événement ajoute uniquement le type d’outil et le signal de fin. Il ne contient aucun nom, liste, score, résultat ou contenu de fichier."
   },
   "pt-br": {
     "notice": "Algumas ferramentas podem usar o Microsoft Clarity para rever cliques e rolagens nas gravações de sessão. Mascaramos o texto da interface nessas gravações. Quando o navegador envia o sinal Global Privacy Control (GPC), o site não carrega o Google Analytics nem o Clarity.",
-    "link": "Declaração de Privacidade da Microsoft"
+    "link": "Declaração de Privacidade da Microsoft",
+    "result": "Em algumas ferramentas, contamos a primeira ação concluída, como um sorteio ou uma divisão de equipes, uma vez por carregamento da página. O evento acrescenta apenas o tipo de ferramenta e o sinal de conclusão. Não inclui nomes, listas, pontuações, resultados nem conteúdo de arquivos."
   },
   "de": {
     "notice": "Einige Werkzeuge können Microsoft Clarity nutzen, um Klicks und Scrollbewegungen in Sitzungsaufzeichnungen nachzuvollziehen. Texte in der Bedienoberfläche werden maskiert. Bei einem Global-Privacy-Control-Signal (GPC) des Browsers lädt diese Website weder Google Analytics noch Clarity.",
-    "link": "Microsoft-Datenschutzerklärung"
+    "link": "Microsoft-Datenschutzerklärung",
+    "result": "Bei einigen Werkzeugen zählen wir pro Seitenaufruf die erste abgeschlossene Aktion, etwa eine Ziehung oder Zuteilung. Dieses Ereignis ergänzt nur die Art des Werkzeugs und die Abschlussmeldung. Namen, Listen, Punkte, Ergebnisse und Dateiinhalte sind darin nicht enthalten."
   },
   "it": {
     "notice": "Alcuni strumenti possono usare Microsoft Clarity per esaminare clic e scorrimenti nelle registrazioni delle sessioni. Mascheriamo il testo dell’interfaccia. Se il browser trasmette il segnale Global Privacy Control (GPC), il sito non carica Google Analytics né Clarity.",
-    "link": "Informativa sulla privacy di Microsoft"
+    "link": "Informativa sulla privacy di Microsoft",
+    "result": "Per alcuni strumenti contiamo la prima operazione completata, come un’estrazione o un’assegnazione, una volta per caricamento della pagina. L’evento aggiunge solo il tipo di strumento e la conferma del completamento. Non include nomi, elenchi, punteggi, risultati o contenuti dei file."
   },
   "nl": {
     "notice": "Sommige hulpmiddelen kunnen Microsoft Clarity gebruiken om klikken en scrollen in sessieopnamen te bekijken. We maskeren tekst in de interface. Als de browser het signaal Global Privacy Control (GPC) stuurt, laadt de site Google Analytics en Clarity niet.",
-    "link": "Privacyverklaring van Microsoft"
+    "link": "Privacyverklaring van Microsoft",
+    "result": "Bij sommige hulpmiddelen tellen we per geladen pagina de eerste voltooide actie, zoals een loting of indeling. Deze gebeurtenis voegt alleen het type hulpmiddel en een voltooiingssignaal toe. Namen, lijsten, scores, uitslagen en bestandsinhoud vallen hierbuiten."
   },
   "ru": {
     "notice": "Некоторые инструменты могут использовать Microsoft Clarity для просмотра нажатий и прокрутки в записях сеансов. Текст в интерфейсе скрывается маской. Если браузер отправляет сигнал Global Privacy Control (GPC), сайт не загружает Google Analytics и Clarity.",
-    "link": "Заявление о конфиденциальности Microsoft"
+    "link": "Заявление о конфиденциальности Microsoft",
+    "result": "Для некоторых инструментов мы учитываем первое выполненное действие, например жеребьёвку или распределение, один раз за загрузку страницы. Событие добавляет только тип инструмента и отметку о выполнении. Имена, списки, баллы, результаты и содержимое файлов в него не входят."
   },
   "hi": {
     "notice": "कुछ टूल सत्र की रिकॉर्डिंग में क्लिक और स्क्रॉल देखने के लिए Microsoft Clarity का इस्तेमाल कर सकते हैं। टूल के इंटरफ़ेस का टेक्स्ट रिकॉर्डिंग में छिपाया जाता है। ब्राउज़र से Global Privacy Control (GPC) संकेत मिलने पर साइट Google Analytics और Clarity को लोड नहीं करती।",
-    "link": "Microsoft गोपनीयता कथन"
+    "link": "Microsoft गोपनीयता कथन",
+    "result": "कुछ टूल में पेज लोड होने पर हम ड्रॉ या बँटवारे जैसा पहला पूरा हुआ काम केवल एक बार गिनते हैं। इस इवेंट में सिर्फ़ टूल का प्रकार और काम पूरा होने का संकेत जोड़ा जाता है। इसमें नाम, सूचियाँ, अंक, ड्रॉ के नतीजे या फ़ाइल की सामग्री शामिल नहीं होती।"
   },
   "ar": {
     "notice": "قد تستخدم بعض الأدوات Microsoft Clarity لمراجعة النقر والتمرير في تسجيلات الجلسات. نطبّق إخفاء النصوص على واجهة الأداة. عندما يرسل المتصفح إشارة التحكّم العالمي في الخصوصية (GPC)، لا يحمّل الموقع Google Analytics أو Clarity.",
-    "link": "بيان خصوصية Microsoft"
+    "link": "بيان خصوصية Microsoft",
+    "result": "في بعض الأدوات نحصي أول عملية مكتملة، مثل السحب أو التوزيع، مرة واحدة عند كل تحميل للصفحة. لا يضيف هذا الحدث سوى نوع الأداة وإشارة الإكمال ولا يتضمن أسماء أو قوائم أو نقاطًا أو نتائج السحب أو محتويات الملفات."
   },
   "id": {
     "notice": "Beberapa alat dapat memakai Microsoft Clarity untuk meninjau klik dan pengguliran dalam rekaman sesi. Kami menyamarkan teks antarmuka alat pada rekaman. Jika browser mengirim sinyal Global Privacy Control (GPC), situs tidak memuat Google Analytics atau Clarity.",
-    "link": "Pernyataan Privasi Microsoft"
+    "link": "Pernyataan Privasi Microsoft",
+    "result": "Pada beberapa alat, kami menghitung tindakan pertama yang selesai, seperti undian atau pembagian, satu kali setiap halaman dimuat. Peristiwa ini hanya menambahkan jenis alat dan tanda selesai. Nama, daftar, skor, hasil undian, dan isi berkas tidak disertakan."
   },
   "tr": {
     "notice": "Bazı araçlar oturum kayıtlarında tıklama ve kaydırma hareketlerini incelemek için Microsoft Clarity kullanabilir. Araç arayüzündeki metinleri maskeliyoruz. Tarayıcı Global Privacy Control (GPC) sinyali gönderdiğinde site Google Analytics veya Clarity yüklemez.",
-    "link": "Microsoft Gizlilik Bildirimi"
+    "link": "Microsoft Gizlilik Bildirimi",
+    "result": "Bazı araçlarda çekiliş veya dağıtım gibi tamamlanan ilk işlemi her sayfa yüklemesinde bir kez sayarız. Bu etkinlik yalnızca araç türünü ve tamamlanma bilgisini ekler. Adlar, listeler, puanlar, çekiliş sonuçları ve dosya içerikleri buna dahil değildir."
   },
   "vi": {
     "notice": "Một số công cụ có thể dùng Microsoft Clarity để xem lại thao tác nhấp và cuộn trong bản ghi phiên. Chúng tôi che văn bản trên giao diện công cụ. Khi trình duyệt gửi tín hiệu Global Privacy Control (GPC), trang không tải Google Analytics hay Clarity.",
-    "link": "Điều khoản về quyền riêng tư của Microsoft"
+    "link": "Điều khoản về quyền riêng tư của Microsoft",
+    "result": "Với một số công cụ, chúng tôi tính thao tác hoàn tất đầu tiên như bốc thăm hay phân nhóm một lần cho mỗi lượt tải trang. Sự kiện này chỉ thêm loại công cụ và tín hiệu hoàn tất. Tên, danh sách, điểm số, kết quả và nội dung tệp không được đưa vào sự kiện."
   },
   "th": {
     "notice": "เครื่องมือบางรายการอาจใช้ Microsoft Clarity เพื่อดูการคลิกและการเลื่อนหน้าจอจากการบันทึกเซสชัน เราตั้งค่าให้ปิดบังข้อความบนหน้าจอเครื่องมือ เมื่อเบราว์เซอร์ส่งสัญญาณ Global Privacy Control (GPC) เว็บไซต์จะไม่โหลด Google Analytics หรือ Clarity",
-    "link": "คำชี้แจงสิทธิส่วนบุคคลของ Microsoft"
+    "link": "คำชี้แจงสิทธิส่วนบุคคลของ Microsoft",
+    "result": "ในเครื่องมือบางรายการ เรานับการทำงานที่สำเร็จครั้งแรก เช่น การจับรางวัลหรือจัดกลุ่ม เพียงครั้งเดียวต่อการโหลดหน้า เหตุการณ์นี้เพิ่มเฉพาะประเภทเครื่องมือและสัญญาณว่าทำงานเสร็จ โดยไม่รวมชื่อ รายชื่อ คะแนน ผลการจับรางวัล หรือเนื้อหาไฟล์"
   }
 }

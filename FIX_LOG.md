@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Count the first completed tool action without reading the result
+
+- Added one GA4 tool_result milestone per document to the 15 existing analytics-enabled tools. Count a finished draw, a published ladder route, a generated assignment, a bracket or schedule action, or ticket export or transfer. A tool visit, loading a saved draft, opening an input and clicking the two team sample shortcuts do not produce this event on their own. The event is an action indicator, not a completed tournament or proof of a successful print.
+- Retained existing analytics scope, opt-outs and game event names. The new handler uses the public tool identifier only and never reads event data, inputs or results. Explained it on all 18 privacy pages.
+- Verified all sitemap routes with stubbed tags. Across 270 localized tool pages, five repeated signals produced one event. Throwing event payloads, URL queries, referrers, GPC, local tests and opt-out settings were checked without sending synthetic traffic.
+
 ### Printable classroom and event QR posters in the guide hub
 
 - Added editable classroom, raffle, sports and game posters with four practical examples on the existing guide hubs. Choose one to four destinations, change the heading, switch languages, preview the layout and save a PNG or a single A4 or US Letter PDF.

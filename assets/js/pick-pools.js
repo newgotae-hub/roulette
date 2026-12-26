@@ -61,6 +61,7 @@
     change(()=>{
       state={...state,groups:k,order:P.distribute(state.names.length,k,mode,RLTRandom.shuffle),mode,values:{},choices:{}};
       tab=0;only=-1;render();reveal();
+      if(draw)document.dispatchEvent(new Event('rp:tool-result'));
     });
   }
   count.onchange=()=>arrange(state.mode==='seed'?'seed':'list',Number(count.value));
@@ -164,6 +165,7 @@
     else delete state.values[m.key];
     delete state.choices[P.key(m.g,1)];delete state.choices[P.key(m.g,2)];
     input.closest('.lg-match').classList.toggle('lg-done',P.complete(pair));
+    if(P.complete(pair))document.dispatchEvent(new Event('rp:tool-result'));
     stats=P.summary(draw,state);status();
   }
   function fixture(m){

@@ -264,6 +264,7 @@
     E.confirmChange(!!state.changes.length,()=>{
       const order=J.range(state.names.length);
       remember();load({...state,order:shuffle?RLTRandom.shuffle(order):order,offset:0,changes:[]});
+      if(plan)document.dispatchEvent(new Event('rp:tool-result'));
       reveal();
     });
   }
@@ -271,7 +272,7 @@
   $('jb-shuffle').onclick=()=>rearrange(true);
   $('jb-advance').onclick=()=>{
     const next=J.advance(state);
-    if(next){remember();current=0;load(next);reveal()}
+    if(next){remember();current=0;load(next);reveal();document.dispatchEvent(new Event('rp:tool-result'));}
   };
   $('ev-print').setAttribute('aria-label',t.print);
   $('ev-print').title=t.print;

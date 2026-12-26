@@ -88,6 +88,7 @@
   $('league-draw').onclick=()=>change(()=>{
     checkpoint();state.order=RLTRandom.shuffle(state.order);state.values={};
     onTable=false;render();
+    if(draw)document.dispatchEvent(new Event('rp:tool-result'));
     if(matchMedia('(max-width:820px)').matches)$('league').scrollIntoView({block:'start'});
   });
   function setOption(field,value){
@@ -122,6 +123,7 @@
     input.closest('.lg-match').classList.toggle('lg-done',!!scoreOf(raw));
     input.parentNode.querySelector('.lg-paper').textContent=raw.map(s=>s||'–').join(' : ');
     table();
+    if(scoreOf(raw))document.dispatchEvent(new Event('rp:tool-result'));
   }
   function buildRow(m){
     const row=make('div','lg-match'),time=make('div','lg-time'),center=make('div','lg-score');
