@@ -70,10 +70,10 @@
   // Only load after resolving the final language. Local testing never requests production tags.
   if (url.hostname === 'randomly-pick.com' && !navigator.globalPrivacyControl &&
       url.searchParams.get('qa')!=='1' && url.searchParams.get('qa_headless')!=='1' &&
-      (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(suffix))) {
+      (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(suffix))) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event7a';
+    analytics.src = '/assets/js/pick-analytics.js?v=event8';
     document.head.appendChild(analytics);
   }
 

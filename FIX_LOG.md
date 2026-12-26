@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Print numbered raffle tickets from the draw roster
+
+- Added a localized ticket designer in all 18 languages. It accepts numeric ranges with exclusions and pasted spreadsheet columns. A tear-off stub carries the same code as the receipt. Both A4 and Letter hold ten tickets per sheet.
+- Kept rendering in the browser, limited each PDF to 1,000 tickets and made the full Excel list and the full draw handoff explicit. The number picker opens the designer in a separate tab without replacing an active drawing.
+- Checked 410,290 ticket placements, 520 storage transfers, 18 mobile layouts, printable multilingual samples, a 100-page PDF with both copies of each of 1,000 codes and the text cells in a downloaded spreadsheet. Validated 864 localized pages and the ad-enabled page checks.
+
 ### Save a wheel list or resume an event on another device
 
 - Added a secondary Save or open action below the original wheel. Export the active list or include previous winners in a local JSON file. Preview counts before replacing data. Restored settings do not override local sound, choose a future result, or change spin timing.

@@ -3,6 +3,8 @@ const copy=require('./ticket-copy.json'),seating=require('./seating-copy.json');
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 function ticketDialog(page,lang){
   const c=copy[lang],w=key=>esc(c[key]);
+  const {asset,prefix}=require('./event-page');
+  const paper=require('./raffle-copy.json')[lang];
   const keep=Object.fromEntries(['finish','bounds','limit','invalid','prefixError','empty'].map(key=>[key,c[key]]));
   const wrap=(name,body)=>`<!--ticket-${name}-->${body}<!--/ticket-${name}-->`;
   const launch=wrap('start',`<button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">${w('open')}<span aria-hidden="true">↗</span></button>`);
@@ -22,11 +24,13 @@ function ticketDialog(page,lang){
 <p id="ticket-sample" dir="ltr"></p>
 <p id="ticket-error" hidden></p>
 </div>
+<button type="button" id="ticket-print" data-target="${prefix(lang)}raffle-tickets/" data-error="${esc(paper.failure)}">${esc(paper.open)} ↗</button>
 <p id="ticket-warn" hidden>${w('warn')}</p>
 <div class="ticket-actions"><button type="button" id="ticket-cancel">${esc(seating[lang].cancel)}</button><button type="button" id="ticket-apply">${w('apply')}</button></div>
 </dialog>
 <script id="ticket-errors" type="application/json">${JSON.stringify(keep).replaceAll('<','\\u003c')}</script>
 <script src="/assets/js/ticket-range.js"></script>
+<script src="${asset('/assets/js/raffle-sheet.js')}"></script>
 `);
   const result=page.replace(/<!--ticket-(\w+)-->[\s\S]*?<!--\/ticket-\1-->/g,'')
     .replace('</head>',()=>wrap('style','<link rel="stylesheet" href="/assets/css/pick-tickets.css">')+'</head>')

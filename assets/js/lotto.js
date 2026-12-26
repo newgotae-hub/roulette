@@ -1151,7 +1151,7 @@
     const byId=id=>document.getElementById('ticket-'+id);
     const modal=byId('dialog'),open=byId('open'),apply=byId('apply');
     if(!modal||!open||!window.PickTickets)return;
-    const history=byId('history'),warn=byId('warn'),first=byId('first');
+    const history=byId('history'),warn=byId('warn'),first=byId('first'),paper=byId('print');
     const messages=JSON.parse(byId('errors').textContent);
     const fmt=new Intl.NumberFormat(state.locale).format;
     let prior=[];
@@ -1162,6 +1162,7 @@
       });
       const {names,error,token}=data;
       apply.disabled=!!error;
+      if(paper)paper.disabled=!!error;
       byId('counts').hidden=!names;
       byId('ready').textContent=names?fmt(names.length)+' / '+fmt(data.size):'';
       byId('omitted').textContent=names?fmt(data.excluded+data.history):'';
@@ -1184,6 +1185,24 @@
     history.addEventListener('change',preview);
     modal.addEventListener('close',()=>{prior=[]});
     byId('cancel').addEventListener('click',()=>modal.close());
+    // Creating a sheet never navigates away from an active winner history.
+    if(paper&&window.PickSheet)paper.addEventListener('click',()=>{
+      const names=preview();
+      if(!names||state.drawing)return;
+      let child;
+      try{
+        const url=new URL(paper.dataset.target,location.origin);
+        if(url.origin!==location.origin)throw Error('target');
+        child=window.open('about:blank','_blank');
+        if(!child)throw Error('popup');
+        child.opener=null;
+        if(!PickSheet.transfer(names,PickSheet.keys.incoming,child.sessionStorage,Date.now()))throw Error('handoff');
+        child.location.replace(url.href);
+      }catch{
+        if(child)child.close();
+        byId('error').textContent=paper.dataset.error;byId('error').hidden=false;
+      }
+    });
     apply.addEventListener('click',()=>{
       const pool=preview();
       if(!pool||state.drawing)return;
@@ -2043,7 +2062,15 @@
     setupTickets();
     bind();
     applyI18n();
-    switchTab(state.mode);
+    let transferred=null;
+    try{
+      if(window.PickSheet)transferred=PickSheet.receive(PickSheet.keys.out,sessionStorage,Date.now());
+    }catch{}
+    if(transferred){
+      RPickPaste.replace(ui.inpCustomList,transferred);
+      ui.inpDrawCustom.value='1';
+      switchTab('custom');
+    }else switchTab(state.mode);
     showFullscreenHint();
   } catch (error) {
     console.error('[lotto] initialization failed:', error);

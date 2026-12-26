@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ja" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=18a75eed86"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>抽選券の作成・半券付き連番チケットをPDFで印刷 | Randomly Pick</title><meta name="description" content="連番またはExcelから貼り付けた番号で抽選券を作れます。切り取り線の両側に同じ番号が入ったPDFを保存できます。">
+<link rel="canonical" href="https://randomly-pick.com/ja/raffle-tickets/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/raffle-tickets/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/raffle-tickets/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/raffle-tickets/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/raffle-tickets/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/raffle-tickets/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/raffle-tickets/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/raffle-tickets/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/raffle-tickets/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/raffle-tickets/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/raffle-tickets/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/raffle-tickets/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/raffle-tickets/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/raffle-tickets/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/raffle-tickets/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/raffle-tickets/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/raffle-tickets/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/raffle-tickets/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/raffle-tickets/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/raffle-tickets/">
+<meta property="og:title" content="抽選券の作成・半券付き連番チケットをPDFで印刷 | Randomly Pick"><meta property="og:description" content="連番またはExcelから貼り付けた番号で抽選券を作れます。切り取り線の両側に同じ番号が入ったPDFを保存できます。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/ja/raffle-tickets/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-raffle.css?v=629fd49d6a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"抽選券の作成・半券付き連番チケットをPDFで印刷","inLanguage":"ja","applicationCategory":"DesignApplication","operatingSystem":"Any","description":"連番またはExcelから貼り付けた番号で抽選券を作れます。切り取り線の両側に同じ番号が入ったPDFを保存できます。","url":"https://randomly-pick.com/ja/raffle-tickets/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-rp-page="raffle-tickets">
+<a class="ev-skip" href="#ev-tool">抽選券の作成・半券付き連番チケットをPDFで印刷</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">抽選券の作成・半券付き連番チケットをPDFで印刷</h1><p id="hero-subtitle">連番またはExcelから貼り付けた番号で抽選券を作れます。切り取り線の両側に同じ番号が入ったPDFを保存できます。</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-panel ev-roster rt-form" aria-label="抽選券作成">
+<div class="ev-choice" role="group" aria-label="抽選番号"><button type="button" class="ev-button " id="rt-range"><span>連番</span></button><button type="button" class="ev-button " id="rt-codes"><span>Excelの番号</span></button></div>
+<div id="rt-range-fields">
+<div class="rt-pair"><label><span>開始番号</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-start" value="0001" inputmode="numeric" maxlength="16"></label><label><span>終了番号</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-end" value="0030" inputmode="numeric" maxlength="16"></label></div>
+<label><span>接頭辞</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-prefix" value="A-" maxlength="24"></label>
+<label><span>除外する番号</span><textarea id="rt-skip" rows="2" autocomplete="off" dir="auto" spellcheck="false" placeholder="4, 18-20"></textarea></label>
+</div>
+<div id="rt-paste-fields" hidden>
+<div class="ev-line"><label for="custom-list">抽選番号</label><button type="button" class="ev-button ev-quiet" id="rt-clear" aria-label="クリア" title="クリア"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div id="rt-paste"></div>
+<textarea id="custom-list" rows="6" autocomplete="off" dir="auto" spellcheck="false" placeholder="A-0001&#10;A-0002&#10;B-0001"></textarea>
+<p>同じ番号は1枚として数えます。</p></div>
+<div class="rt-art">
+<label><span>イベント名</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-title" maxlength="40" placeholder="お楽しみ抽選会"></label>
+<label><span>日時・会場など</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-note" maxlength="36"></label>
+<div class="rt-pair">
+<label><span>用紙</span><select id="rt-paper"><option>A4</option><option>Letter</option></select></label>
+<fieldset><legend>印刷色</legend><div id="rt-colors"><button type="button" aria-label="印刷色 · 青緑" title="青緑" data-tone="0" aria-pressed="true"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button><button type="button" aria-label="印刷色 · 青" title="青" data-tone="1" aria-pressed="false"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button><button type="button" aria-label="印刷色 · えんじ" title="えんじ" data-tone="2" aria-pressed="false"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button><button type="button" aria-label="印刷色 · 濃いグレー" title="濃いグレー" data-tone="3" aria-pressed="false"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button></div></fieldset>
+</div>
+</div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>名簿はこのブラウザ内で処理します。</small></div>
+</section>
+<section class="ev-panel rt-body" aria-labelledby="rt-label">
+<div class="rt-overview">
+<div class="ev-line rt-top"><h2 id="rt-label">プレビュー</h2>
+<p id="rt-stats" aria-live="polite" aria-atomic="true">抽選対象 <b id="rt-count"></b> <span id="rt-omit" hidden>除外 <b></b></span></p></div>
+<div id="rt-show"><canvas id="rt-card" role="img" width="1080" height="552"></canvas><p id="rt-invalid" role="alert" hidden></p></div>
+</div>
+<div class="rt-options">
+<div class="rt-final">
+<label id="rt-batch" hidden><span>PDFに含める通し順</span><select id="rt-part"></select></label>
+<div class="ev-actions">
+<button type="button" class="ev-button ev-main" id="rt-pdf"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>PDF</span></button><button type="button" class="ev-button " id="rt-xlsx"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Excel</span></button>
+<button type="button" class="ev-button " id="rt-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>この番号で抽選</span></button>
+</div>
+<p id="rt-busy" role="status" hidden></p><p id="rt-error" role="alert" hidden></p>
+</div>
+<div id="rt-nav" class="ev-line">
+<label>ページ <input type="number" inputmode="numeric" min="1" value="1" id="rt-page"> / <b id="rt-pages"></b></label>
+<div class="ev-actions"><button type="button" class="ev-button " id="rt-prev"><span>前へ</span></button><button type="button" class="ev-button " id="rt-next"><span>次へ</span></button></div></div>
+<div id="rt-slots" dir="ltr" role="group" aria-label="抽選番号"></div>
+</div></section>
+</div>
+<section class="ev-guide" data-adsense-content="raffle-tickets" data-ad-after>
+<div><h2>イベントで抽選番号が重ならないようにするには</h2><p>午前はA-、午後はB-を先頭に付けます。0001から0030で4と18-20を除くと26枚です。表に名前があれば番号の列だけを選びます。先頭の0を残すにはExcelで列の形式を文字列にしてください。</p></div>
+<div><h2>用紙 · A4 / Letter</h2><p>A4またはLetter用紙に10枚ずつ並び、26枚なら3ページ目は6枚です。まず実際のサイズで1ページ試し刷りします。外枠で切り、両側の番号を確認し、点線で分けて大きい方を参加者に渡します。1,000枚を超える場合はPDFを分割して保存できます。</p></div>
+<div><h2>この番号で抽選</h2><p>印刷前にExcelでも保存しておきましょう。未配布の番号を除いてから抽選画面に送ると、現在の一覧全体が移ります。一部しか印刷していない場合は、配布した番号だけをExcelから貼り付けます。賞品の受け渡しは当選者の管理画面で記録できます。</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/ja/luckydraw/">乱数生成・番号抽選</a><a href="/ja/guides/winner-records/#records">当選者名簿と景品の受取管理表</a><a href="/ja/guides/fair-random-draw/#odds">抽選の当選確率計算と公平なくじ引きの進め方</a><a href="/ja/guides/event-draw-checklist/#runplan">景品抽選の進行表と当日チェックリスト</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/ja/about/">サイト紹介</a><a id="footer-guides" href="/ja/guides/">ガイド</a><a id="footer-privacy" href="/ja/privacy/">プライバシーポリシー</a><a id="footer-terms" href="/ja/terms/">利用規約</a><a id="footer-contact" href="/ja/contact/">お問い合わせ</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Excelから貼り付け","example":"入力例","clear":"クリア","hint":"1行に1人ずつ入力","undo":"元に戻す","print":"印刷","column":"名前の列を選択","skip":"先頭行は見出し","all":"すべてのセル","apply":"適用","cancel":"キャンセル","privacy":"名簿はこのブラウザ内で処理します。","nav":"抽選券作成","title":"抽選券の作成・半券付き連番チケットをPDFで印刷","intro":"連番またはExcelから貼り付けた番号で抽選券を作れます。切り取り線の両側に同じ番号が入ったPDFを保存できます。","range":"連番","codes":"Excelの番号","event":"イベント名","note":"日時・会場など","sample":"お楽しみ抽選会","keep":"お客様控え","draw":"抽選用","ticket":"抽選番号","paper":"用紙","ink":"印刷色","page":"ページ","part":"PDFに含める通し順","toDraw":"この番号で抽選","open":"新しいタブで抽選券を作成","noIDs":"1行に1つずつ番号を入力するか、Excelから貼り付けてください。","invalidIDs":"番号は1つ24文字以内、最大10,000件です。空欄と重複は除きます。","failure":"保存できませんでした。番号とブラウザの設定を確認してください。","how":"イベントで抽選番号が重ならないようにするには","exampleIDs":"午前はA-、午後はB-を先頭に付けます。0001から0030で4と18-20を除くと26枚です。表に名前があれば番号の列だけを選びます。先頭の0を残すにはExcelで列の形式を文字列にしてください。","printHelp":"A4またはLetter用紙に10枚ずつ並び、26枚なら3ページ目は6枚です。まず実際のサイズで1ページ試し刷りします。外枠で切り、両側の番号を確認し、点線で分けて大きい方を参加者に渡します。1,000枚を超える場合はPDFを分割して保存できます。","handoff":"印刷前にExcelでも保存しておきましょう。未配布の番号を除いてから抽選画面に送ると、現在の一覧全体が移ります。一部しか印刷していない場合は、配布した番号だけをExcelから貼り付けます。賞品の受け渡しは当選者の管理画面で記録できます。","tones":["青緑","青","えんじ","濃いグレー"],"ids":{"open":"抽選券の番号を作成","first":"開始番号","last":"終了番号","prefix":"接頭辞","skip":"除外する番号","tip":"番号や範囲を入力するか、Excelから貼り付けます。先頭の0は開始番号に含めてください。","previous":"このタブの当選履歴と一致する番号も除外","omitted":"除外","ready":"抽選対象","apply":"直接入力に反映","warn":"入力済みのリストを置き換えます。抽選履歴は残ります。","bounds":"0以上の12桁以内の整数を小さい順に入力してください。","limit":"一度に作成できるのは10,000枚までです。","prefixError":"文字で始め、文字、数字、ピリオド、ハイフン、下線を12文字以内で入力してください。","invalid":"範囲外または無効な番号","empty":"対象が残っていません。除外番号を確認してください。","how":"配っていない抽選券を除く方法","example":"抽選券がA-0101からA-0120なら、開始を0101、終了を0120、接頭辞をA-にします。未配布の104と108-110を除けば20枚中16枚が残り、2枚引くと次回は14枚です。リストを作り直すときは当選履歴の除外を選択してください。A-0104とB-0104は別の券です。","intro":"1〜100の番号を引くほか、抽選券の範囲を指定して欠番を除外できます。Excelの名簿貼り付けや45個から6個の抽選にも対応。","finish":"残りの演出をスキップ","unique":"同じ番号は1枚として数えます。"},"preview":"プレビュー","blocked":"結果を移すにはサイトのデータ保存を許可してください。","next":"次へ","prev":"前へ"}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
+<script src="/assets/js/ticket-paper.js?v=af449c0799"></script>
+<script src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script src="/assets/js/pick-raffle.js?v=6c9d594c13"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excelから貼り付け</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">取り込む列</label><select id="rp-sheet-primary" data-all="すべてのセル"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">先頭に付ける列</label><select id="rp-sheet-prefix" data-none="なし"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">先頭行は見出し</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">今のリストを置き換える</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>プレビュー</span><span id="rp-sheet-duplicates" role="status" data-label="重複 {n} 件" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>名簿はこのブラウザ内で処理します。</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">キャンセル</button>
+<button type="button" id="rp-sheet-apply" data-label="適用">適用</button></div>
+</dialog><!--/sheet-choice--></body></html>

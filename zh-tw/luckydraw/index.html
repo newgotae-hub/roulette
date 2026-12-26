@@ -2,7 +2,7 @@
 <html lang="zh-tw" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
+  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=618c1ac9c0"><!--/ticket-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -595,7 +595,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽籤遊戲"><a href="/zh-tw/party/">抽籤遊戲</a><a href="/zh-tw/pinball-picker/">彈珠抽獎</a><a href="/zh-tw/random-group-game/">隨機分組遊戲</a><a href="/zh-tw/duck-race/">小鴨競賽</a><a href="/zh-tw/random-order/">隨機排序</a><a href="/zh-tw/circle-escape/">國旗球逃出圓環</a><a href="/zh-tw/seating-chart/">教室隨機排座位與座位表產生器</a><a href="/zh-tw/bracket-maker/">淘汰賽對戰表產生器</a><a href="/zh-tw/round-robin/">循環賽</a><a href="/zh-tw/bingo-card-generator/">賓果</a><a href="/zh-tw/presentation-order/">發表順序</a><a href="/zh-tw/weighted-wheel/">機率轉盤</a><a href="/zh-tw/classroom-jobs/">值日表</a><a href="/zh-tw/group-stage/">分組賽</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="抽籤遊戲"><a href="/zh-tw/party/">抽籤遊戲</a><a href="/zh-tw/pinball-picker/">彈珠抽獎</a><a href="/zh-tw/random-group-game/">隨機分組遊戲</a><a href="/zh-tw/duck-race/">小鴨競賽</a><a href="/zh-tw/random-order/">隨機排序</a><a href="/zh-tw/circle-escape/">國旗球逃出圓環</a><a href="/zh-tw/seating-chart/">教室隨機排座位與座位表產生器</a><a href="/zh-tw/bracket-maker/">淘汰賽對戰表產生器</a><a href="/zh-tw/round-robin/">循環賽</a><a href="/zh-tw/bingo-card-generator/">賓果</a><a href="/zh-tw/presentation-order/">發表順序</a><a href="/zh-tw/weighted-wheel/">機率轉盤</a><a href="/zh-tw/classroom-jobs/">值日表</a><a href="/zh-tw/group-stage/">分組賽</a><a href="/zh-tw/raffle-tickets/">製作抽獎券</a></nav><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -637,12 +637,14 @@
 <p id="ticket-sample" dir="ltr"></p>
 <p id="ticket-error" hidden></p>
 </div>
+<button type="button" id="ticket-print" data-target="/zh-tw/raffle-tickets/" data-error="無法儲存。請檢查編號和瀏覽器設定後再試。">在新分頁製作抽獎券 ↗</button>
 <p id="ticket-warn" hidden>將覆蓋原有的自訂名單，保留抽獎紀錄。</p>
 <div class="ticket-actions"><button type="button" id="ticket-cancel">取消</button><button type="button" id="ticket-apply">套用這份名單</button></div>
 </dialog>
 <script id="ticket-errors" type="application/json">{"finish":"略過剩餘動畫","bounds":"請由小到大輸入不超過12位的非負整數。","limit":"每次最多建立10,000張抽獎券。","invalid":"號碼有誤或超出範圍","prefixError":"請以文字開頭，最多12個字元，可用文字、數字、點、連字號和底線。","empty":"沒有剩餘的抽獎券，請確認排除號碼。"}</script>
 <script src="/assets/js/ticket-range.js?v=c996409f81"></script>
-<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中獎紀錄" data-href="/zh-tw/guides/winner-records/#records" data-blocked="請允許網站儲存資料以傳送結果。" data-limit="請確認欄位與代碼。最多可管理20,000筆紀錄。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=e63f9acbbf"></script>
+<script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
+<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中獎紀錄" data-href="/zh-tw/guides/winner-records/#records" data-blocked="請允許網站儲存資料以傳送結果。" data-limit="請確認欄位與代碼。最多可管理20,000筆紀錄。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=9f1be5a50c"></script>
   <nav aria-label="相關工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相關工具</strong>
     <a href="/zh-tw/" style="margin-right:12px">轉盤</a>
@@ -651,7 +653,7 @@
     <a href="/zh-tw/coinflip/" style="margin-right:12px">擲硬幣</a>
     <a href="/zh-tw/dice/">擲骰子</a>
   </nav>
-  <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
+  <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">貼上 Excel 名單</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">匯入欄位</label><select id="rp-sheet-primary" data-all="所有儲存格"></select></div>

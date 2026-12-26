@@ -2,7 +2,7 @@
 <html lang="ar" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
+  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=618c1ac9c0"><!--/ticket-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -595,7 +595,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="ألعاب القرعة"><a href="/ar/party/">ألعاب القرعة</a><a href="/ar/pinball-picker/">قرعة الكرات</a><a href="/ar/random-group-game/">توزيع المجموعات</a><a href="/ar/duck-race/">سباق البط</a><a href="/ar/random-order/">ترتيب الأسماء عشوائيًا</a><a href="/ar/circle-escape/">سباق الأعلام</a><a href="/ar/seating-chart/">توزيع مقاعد الطلاب في الصف</a><a href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a><a href="/ar/round-robin/">الدوري</a><a href="/ar/bingo-card-generator/">بينغو</a><a href="/ar/presentation-order/">ترتيب العروض</a><a href="/ar/weighted-wheel/">عجلة مرجّحة</a><a href="/ar/classroom-jobs/">مهام الصف</a><a href="/ar/group-stage/">دور المجموعات</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="ألعاب القرعة"><a href="/ar/party/">ألعاب القرعة</a><a href="/ar/pinball-picker/">قرعة الكرات</a><a href="/ar/random-group-game/">توزيع المجموعات</a><a href="/ar/duck-race/">سباق البط</a><a href="/ar/random-order/">ترتيب الأسماء عشوائيًا</a><a href="/ar/circle-escape/">سباق الأعلام</a><a href="/ar/seating-chart/">توزيع مقاعد الطلاب في الصف</a><a href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a><a href="/ar/round-robin/">الدوري</a><a href="/ar/bingo-card-generator/">بينغو</a><a href="/ar/presentation-order/">ترتيب العروض</a><a href="/ar/weighted-wheel/">عجلة مرجّحة</a><a href="/ar/classroom-jobs/">مهام الصف</a><a href="/ar/group-stage/">دور المجموعات</a><a href="/ar/raffle-tickets/">إنشاء تذاكر</a></nav><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -637,12 +637,14 @@
 <p id="ticket-sample" dir="ltr"></p>
 <p id="ticket-error" hidden></p>
 </div>
+<button type="button" id="ticket-print" data-target="/ar/raffle-tickets/" data-error="تعذّر الحفظ. راجع الرموز وإعدادات المتصفح ثم أعد المحاولة.">أنشئ التذاكر في علامة تبويب جديدة ↗</button>
 <p id="ticket-warn" hidden>ستُستبدل القائمة المخصصة مع الاحتفاظ بسجل السحب.</p>
 <div class="ticket-actions"><button type="button" id="ticket-cancel">إلغاء</button><button type="button" id="ticket-apply">استخدام القائمة</button></div>
 </dialog>
 <script id="ticket-errors" type="application/json">{"finish":"تخطي بقية الحركة","bounds":"أدخل أعدادًا صحيحة تبدأ من صفر بحد أقصى 12 خانة وبترتيب تصاعدي.","limit":"يمكنك إنشاء 10,000 تذكرة في المرة الواحدة.","invalid":"رقم غير صالح أو خارج النطاق","prefixError":"ابدأ بحرف واستخدم حتى 12 حرفًا أو رقمًا أو نقطة أو شرطة أو شرطة سفلية.","empty":"لم تتبقَّ تذاكر. راجع الأرقام المستبعدة."}</script>
 <script src="/assets/js/ticket-range.js?v=c996409f81"></script>
-<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="إدارة الفائزين" data-href="/ar/guides/winner-records/#records" data-blocked="اسمح للموقع بتخزين البيانات لنقل النتائج." data-limit="راجع الأعمدة والرموز. الحد الأقصى 20,000 سجل."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=e63f9acbbf"></script>
+<script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
+<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="إدارة الفائزين" data-href="/ar/guides/winner-records/#records" data-blocked="اسمح للموقع بتخزين البيانات لنقل النتائج." data-limit="راجع الأعمدة والرموز. الحد الأقصى 20,000 سجل."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=9f1be5a50c"></script>
   <nav aria-label="أدوات ذات صلة" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">أدوات ذات صلة</strong>
     <a href="/ar/" style="margin-right:12px">العجلة</a>
@@ -651,7 +653,7 @@
     <a href="/ar/coinflip/" style="margin-right:12px">العملة</a>
     <a href="/ar/dice/">النرد</a>
   </nav>
-  <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
+  <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="rtl">
 <h2 id="rp-sheet-title">لصق من Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">العمود المطلوب</label><select id="rp-sheet-primary" data-all="كل الخلايا"></select></div>

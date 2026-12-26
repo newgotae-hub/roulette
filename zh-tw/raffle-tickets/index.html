@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-tw" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=18a75eed86"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>抽獎券製作工具 · 列印附存根的連號 PDF | Randomly Pick</title><meta name="description" content="輸入起訖號碼或從 Excel 貼上編號，製作附裁切線的抽獎券。下載的 PDF 會在正聯與存根印上相同號碼。">
+<link rel="canonical" href="https://randomly-pick.com/zh-tw/raffle-tickets/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/raffle-tickets/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/raffle-tickets/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/raffle-tickets/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/raffle-tickets/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/raffle-tickets/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/raffle-tickets/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/raffle-tickets/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/raffle-tickets/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/raffle-tickets/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/raffle-tickets/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/raffle-tickets/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/raffle-tickets/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/raffle-tickets/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/raffle-tickets/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/raffle-tickets/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/raffle-tickets/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/raffle-tickets/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/raffle-tickets/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/raffle-tickets/">
+<meta property="og:title" content="抽獎券製作工具 · 列印附存根的連號 PDF | Randomly Pick"><meta property="og:description" content="輸入起訖號碼或從 Excel 貼上編號，製作附裁切線的抽獎券。下載的 PDF 會在正聯與存根印上相同號碼。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/zh-tw/raffle-tickets/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-raffle.css?v=629fd49d6a">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"抽獎券製作工具 · 列印附存根的連號 PDF","inLanguage":"zh-tw","applicationCategory":"DesignApplication","operatingSystem":"Any","description":"輸入起訖號碼或從 Excel 貼上編號，製作附裁切線的抽獎券。下載的 PDF 會在正聯與存根印上相同號碼。","url":"https://randomly-pick.com/zh-tw/raffle-tickets/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head><body data-rp-page="raffle-tickets">
+<a class="ev-skip" href="#ev-tool">抽獎券製作工具 · 列印附存根的連號 PDF</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">抽獎券製作工具 · 列印附存根的連號 PDF</h1><p id="hero-subtitle">輸入起訖號碼或從 Excel 貼上編號，製作附裁切線的抽獎券。下載的 PDF 會在正聯與存根印上相同號碼。</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-panel ev-roster rt-form" aria-label="製作抽獎券">
+<div class="ev-choice" role="group" aria-label="抽獎券號碼"><button type="button" class="ev-button " id="rt-range"><span>連續編號</span></button><button type="button" class="ev-button " id="rt-codes"><span>Excel 編號</span></button></div>
+<div id="rt-range-fields">
+<div class="rt-pair"><label><span>起始號碼</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-start" value="0001" inputmode="numeric" maxlength="16"></label><label><span>結束號碼</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-end" value="0030" inputmode="numeric" maxlength="16"></label></div>
+<label><span>前綴</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-prefix" value="A-" maxlength="24"></label>
+<label><span>排除號碼</span><textarea id="rt-skip" rows="2" autocomplete="off" dir="auto" spellcheck="false" placeholder="4, 18-20"></textarea></label>
+</div>
+<div id="rt-paste-fields" hidden>
+<div class="ev-line"><label for="custom-list">抽獎券號碼</label><button type="button" class="ev-button ev-quiet" id="rt-clear" aria-label="清空" title="清空"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div id="rt-paste"></div>
+<textarea id="custom-list" rows="6" autocomplete="off" dir="auto" spellcheck="false" placeholder="A-0001&#10;A-0002&#10;B-0001"></textarea>
+<p>相同號碼只算一張。</p></div>
+<div class="rt-art">
+<label><span>活動名稱</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-title" maxlength="40" placeholder="幸運抽獎"></label>
+<label><span>日期或地點</span><input type="text" autocomplete="off" spellcheck="false" dir="auto" id="rt-note" maxlength="36"></label>
+<div class="rt-pair">
+<label><span>紙張</span><select id="rt-paper"><option>A4</option><option>Letter</option></select></label>
+<fieldset><legend>印刷顏色</legend><div id="rt-colors"><button type="button" aria-label="印刷顏色 · 深青色" title="深青色" data-tone="0" aria-pressed="true"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button><button type="button" aria-label="印刷顏色 · 藍色" title="藍色" data-tone="1" aria-pressed="false"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button><button type="button" aria-label="印刷顏色 · 酒紅色" title="酒紅色" data-tone="2" aria-pressed="false"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button><button type="button" aria-label="印刷顏色 · 深灰色" title="深灰色" data-tone="3" aria-pressed="false"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg></button></div></fieldset>
+</div>
+</div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>名單只在目前的瀏覽器內處理。</small></div>
+</section>
+<section class="ev-panel rt-body" aria-labelledby="rt-label">
+<div class="rt-overview">
+<div class="ev-line rt-top"><h2 id="rt-label">預覽</h2>
+<p id="rt-stats" aria-live="polite" aria-atomic="true">可抽取 <b id="rt-count"></b> <span id="rt-omit" hidden>已排除 <b></b></span></p></div>
+<div id="rt-show"><canvas id="rt-card" role="img" width="1080" height="552"></canvas><p id="rt-invalid" role="alert" hidden></p></div>
+</div>
+<div class="rt-options">
+<div class="rt-final">
+<label id="rt-batch" hidden><span>本份 PDF 的票券序號</span><select id="rt-part"></select></label>
+<div class="ev-actions">
+<button type="button" class="ev-button ev-main" id="rt-pdf"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>PDF</span></button><button type="button" class="ev-button " id="rt-xlsx"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Excel</span></button>
+<button type="button" class="ev-button " id="rt-send"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>用這些號碼抽獎</span></button>
+</div>
+<p id="rt-busy" role="status" hidden></p><p id="rt-error" role="alert" hidden></p>
+</div>
+<div id="rt-nav" class="ev-line">
+<label>頁碼 <input type="number" inputmode="numeric" min="1" value="1" id="rt-page"> / <b id="rt-pages"></b></label>
+<div class="ev-actions"><button type="button" class="ev-button " id="rt-prev"><span>上一頁</span></button><button type="button" class="ev-button " id="rt-next"><span>下一頁</span></button></div></div>
+<div id="rt-slots" dir="ltr" role="group" aria-label="抽獎券號碼"></div>
+</div></section>
+</div>
+<section class="ev-guide" data-adsense-content="raffle-tickets" data-ad-after>
+<div><h2>活動當天如何避免抽獎券重號</h2><p>上午場加上前綴 A-，下午場加 B-。從 0001 到 0030 排除 4 和 18-20 後可製作 26 張。表格裡若有姓名，只選編號欄才不會印出姓名。要保留開頭的 0，先將 Excel 中該欄設為文字。</p></div>
+<div><h2>紙張 · A4 / Letter</h2><p>A4 或 Letter 紙每頁可排 10 張，26 張券的第 3 頁有 6 張。先用實際大小試印一頁。沿外框裁切，核對兩聯的號碼，再沿虛線分開，將較大的一聯交給參加者。超過 1,000 張時可分批儲存 PDF。</p></div>
+<div><h2>用這些號碼抽獎</h2><p>列印前先另存一份 Excel。排除未發出的號碼，再把目前完整清單送到抽獎工具。若只印了部分票券，請從 Excel 重新貼上實際發出的號碼。可在中獎紀錄管理中登記領獎情形。</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/zh-tw/luckydraw/">亂數產生器</a><a href="/zh-tw/guides/winner-records/#records">中獎名單與獎品領取確認表</a><a href="/zh-tw/guides/fair-random-draw/#odds">抽獎中獎機率計算機與公平抽獎規則</a><a href="/zh-tw/guides/event-draw-checklist/#runplan">活動抽獎流程表與檢查清單</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/zh-tw/about/">關於</a><a id="footer-guides" href="/zh-tw/guides/">指南</a><a id="footer-privacy" href="/zh-tw/privacy/">隱私權政策</a><a id="footer-terms" href="/zh-tw/terms/">使用條款</a><a id="footer-contact" href="/zh-tw/contact/">聯絡我們</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"貼上 Excel 名單","example":"範例名單","clear":"清空","hint":"每行輸入一個姓名","undo":"復原","print":"列印","column":"請選擇姓名所在欄位","skip":"第一列是標題","all":"所有儲存格","apply":"套用","cancel":"取消","privacy":"名單只在目前的瀏覽器內處理。","nav":"製作抽獎券","title":"抽獎券製作工具 · 列印附存根的連號 PDF","intro":"輸入起訖號碼或從 Excel 貼上編號，製作附裁切線的抽獎券。下載的 PDF 會在正聯與存根印上相同號碼。","range":"連續編號","codes":"Excel 編號","event":"活動名稱","note":"日期或地點","sample":"幸運抽獎","keep":"參加者留存","draw":"抽獎聯","ticket":"抽獎券號碼","paper":"紙張","ink":"印刷顏色","page":"頁碼","part":"本份 PDF 的票券序號","toDraw":"用這些號碼抽獎","open":"在新分頁製作抽獎券","noIDs":"每行輸入一個編號，或從 Excel 貼上。","invalidIDs":"最多輸入 10,000 個編號，每個限 24 個字元。會略過空白及重複項目。","failure":"無法儲存。請檢查編號和瀏覽器設定後再試。","how":"活動當天如何避免抽獎券重號","exampleIDs":"上午場加上前綴 A-，下午場加 B-。從 0001 到 0030 排除 4 和 18-20 後可製作 26 張。表格裡若有姓名，只選編號欄才不會印出姓名。要保留開頭的 0，先將 Excel 中該欄設為文字。","printHelp":"A4 或 Letter 紙每頁可排 10 張，26 張券的第 3 頁有 6 張。先用實際大小試印一頁。沿外框裁切，核對兩聯的號碼，再沿虛線分開，將較大的一聯交給參加者。超過 1,000 張時可分批儲存 PDF。","handoff":"列印前先另存一份 Excel。排除未發出的號碼，再把目前完整清單送到抽獎工具。若只印了部分票券，請從 Excel 重新貼上實際發出的號碼。可在中獎紀錄管理中登記領獎情形。","tones":["深青色","藍色","酒紅色","深灰色"],"ids":{"open":"建立抽獎券號碼","first":"起始號碼","last":"結束號碼","prefix":"前綴","skip":"排除號碼","tip":"輸入號碼、區間或從 Excel 貼上。要保留開頭的零，請在起始號碼輸入零。","previous":"一併排除與此分頁中獎紀錄完全相符的號碼","omitted":"已排除","ready":"可抽取","apply":"套用這份名單","warn":"將覆蓋原有的自訂名單，保留抽獎紀錄。","bounds":"請由小到大輸入不超過12位的非負整數。","limit":"每次最多建立10,000張抽獎券。","prefixError":"請以文字開頭，最多12個字元，可用文字、數字、點、連字號和底線。","invalid":"號碼有誤或超出範圍","empty":"沒有剩餘的抽獎券，請確認排除號碼。","how":"如何排除沒發出去的抽獎券","example":"如果抽獎券是A-0101到A-0120，起始填0101，結束填0120，前綴填A-。排除未發出的104和108-110，20張中會剩16張。抽出2張後下一輪剩14張。重建名單時可以勾選排除中獎紀錄。A-0104和B-0104是兩張不同的券。","intro":"從1到100抽號，或設定抽獎券範圍並排除缺號。支援貼上 Excel 名單和45選6。","finish":"略過剩餘動畫","unique":"相同號碼只算一張。"},"preview":"預覽","blocked":"請允許網站儲存資料以傳送結果。","next":"下一頁","prev":"上一頁"}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
+<script src="/assets/js/pick-events.js?v=58b39948c9"></script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
+<script src="/assets/js/ticket-paper.js?v=af449c0799"></script>
+<script src="/assets/js/pick-workbook.js?v=ff5195c9cd"></script>
+<script src="/assets/js/pick-raffle.js?v=6c9d594c13"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">貼上 Excel 名單</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">匯入欄位</label><select id="rp-sheet-primary" data-all="所有儲存格"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">在每筆資料前加上欄位</label><select id="rp-sheet-prefix" data-none="無"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">第一列是標題</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">取代目前的清單</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>預覽</span><span id="rp-sheet-duplicates" role="status" data-label="重複項目 {n} 筆" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>名單只在目前的瀏覽器內處理。</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">取消</button>
+<button type="button" id="rp-sheet-apply" data-label="套用">套用</button></div>
+</dialog><!--/sheet-choice--></body></html>

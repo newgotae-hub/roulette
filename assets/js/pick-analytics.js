@@ -9,7 +9,7 @@
   const lang = document.documentElement.lang;
   const prefix = lang === 'ko' ? '/' : '/' + lang + '/';
   const route = location.pathname.slice(prefix.length).replace(/index\.html$/, '');
-  const match = /^(luckydraw|ladder|coinflip|dice|pinball-picker|random-group-game|duck-race|random-order|circle-escape|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
+  const match = /^(luckydraw|ladder|coinflip|dice|pinball-picker|random-group-game|duck-race|random-order|circle-escape|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
   if ((!match && route !== '') || !location.pathname.startsWith(prefix)) return;
   const page = match?.[1] || 'wheel';
   const query = new URL(location.href).searchParams;

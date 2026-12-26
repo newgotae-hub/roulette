@@ -31,6 +31,7 @@ function links(page,lang) {
   anchors.push('<a href="'+base+'weighted-wheel/">'+esc(require('./weighted-copy.json')[lang].nav)+'</a>');
   anchors.push('<a href="'+base+'classroom-jobs/">'+esc(require('./jobs-copy.json')[lang].nav)+'</a>');
   anchors.push('<a href="'+base+'group-stage/">'+esc(require('./pools-copy.json')[lang].nav)+'</a>');
+  anchors.push('<a href="'+base+'raffle-tickets/">'+esc(require('./raffle-copy.json')[lang].nav)+'</a>');
   const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
   page=stripLinks(page);
   if(!page.includes('href="/assets/css/draw-links.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');

@@ -33,7 +33,7 @@ A.deepEqual(C.select(C.inspect(rows('1\tA\n2\t<img>\n')), '1'),['A','<img>']);
 const available=require('./draw-routes.json');
 for(const lang of ALL_LOCALES){
   const b=lang==='ko'?'':lang+'/';
-  for(const key of ['', 'luckydraw','ladder','party',...Object.values(available)]){
+  for(const key of ['', 'luckydraw','raffle-tickets','ladder','party',...Object.values(available)]){
     const page=fs.readFileSync(b+(key?key+'/':'')+'index.html','utf8');
     const match=page.match(/<!--sheet-choice-->([\s\S]*?)<!--\/sheet-choice-->/)?.[1];
     A.ok(match?.includes(require('./column-copy.json')[lang].source),lang+' '+key);

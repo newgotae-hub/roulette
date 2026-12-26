@@ -2,7 +2,7 @@
 <html lang="ko" data-third-party="ads">
 <head>
     <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
+  <meta charset="UTF-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
@@ -355,7 +355,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=618c1ac9c0"><!--/ticket-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -633,7 +633,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a></nav><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -677,13 +677,15 @@
 <p id="ticket-sample" dir="ltr"></p>
 <p id="ticket-error" hidden></p>
 </div>
+<button type="button" id="ticket-print" data-target="/raffle-tickets/" data-error="저장하지 못했어요. 번호와 브라우저 설정을 확인한 뒤 다시 시도하세요.">새 탭에서 응모권 만들기 ↗</button>
 <p id="ticket-warn" hidden>기존 직접 입력 목록을 교체합니다. 추첨 기록은 유지됩니다.</p>
 <div class="ticket-actions"><button type="button" id="ticket-cancel">취소</button><button type="button" id="ticket-apply">직접 입력에 적용</button></div>
 </dialog>
 <script id="ticket-errors" type="application/json">{"finish":"남은 애니메이션 건너뛰기","bounds":"0 이상의 정수를 작은 수부터 입력하세요. 최대 12자리까지 가능합니다.","limit":"한 번에 최대 10,000장까지 만들 수 있어요.","invalid":"범위를 벗어나거나 잘못 적은 번호","prefixError":"문자로 시작해 주세요. 글자, 숫자, 점, 하이픈, 밑줄을 12자까지 쓸 수 있어요.","empty":"남은 응모권이 없어요. 제외할 번호를 확인하세요."}</script>
 <script src="/assets/js/ticket-range.js?v=c996409f81"></script>
-<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="당첨 기록 관리" data-href="/guides/winner-records/#records" data-blocked="다른 도구로 옮기려면 사이트 저장을 허용해 주세요." data-limit="입력 열과 코드를 확인하세요. 최대 20,000건까지 관리할 수 있어요."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=e63f9acbbf"></script>
-  <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
+<script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
+<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="당첨 기록 관리" data-href="/guides/winner-records/#records" data-blocked="다른 도구로 옮기려면 사이트 저장을 허용해 주세요." data-limit="입력 열과 코드를 확인하세요. 최대 20,000건까지 관리할 수 있어요."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=9f1be5a50c"></script>
+  <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">엑셀 붙여넣기</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">가져올 열</label><select id="rp-sheet-primary" data-all="모든 칸"></select></div>
