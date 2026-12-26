@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
 
-  <title>擲硬幣 | 正反面隨機選擇器</title>
+  <title>線上擲硬幣 | Randomly Pick</title>
   <meta id="meta-description" name="description" content="一次可同時擲 1-20 枚硬幣，立即顯示正反面結果並保留歷史紀錄，適合抽籤與快速決策。" />
   <meta name="keywords" content="擲硬幣, random picker, randomly pick" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -42,7 +42,7 @@
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/coinflip/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/coinflip/">
 
-  <meta id="meta-og-title" property="og:title" content="擲硬幣 | 正反面隨機選擇器" />
+  <meta id="meta-og-title" property="og:title" content="線上擲硬幣 | Randomly Pick" />
   <meta id="meta-og-description" property="og:description" content="支援1-20枚硬幣同時擲出並保存歷史。" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://randomly-pick.com/zh-tw/coinflip/" />
@@ -52,7 +52,7 @@
   <meta property="og:locale" content="zh_TW" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="meta-twitter-title" name="twitter:title" content="擲硬幣 | 正反面隨機選擇器" />
+  <meta id="meta-twitter-title" name="twitter:title" content="線上擲硬幣 | Randomly Pick" />
   <meta id="meta-twitter-description" name="twitter:description" content="一次擲出1-20枚硬幣。" />
   <meta name="twitter:image" content="https://randomly-pick.com/og/og-zh-tw.svg" />
 
@@ -107,22 +107,22 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "擲硬幣",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Web",
-    "description": "一次可同時擲 1-20 枚硬幣，立即顯示正反面結果並保留歷史紀錄，適合抽籤與快速決策。",
-    "inLanguage": "zh-TW",
-    "url": "https://randomly-pick.com/zh-tw/coinflip/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "線上擲硬幣",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "一次可同時擲 1-20 枚硬幣，立即顯示正反面結果並保留歷史紀錄，適合抽籤與快速決策。",
+  "inLanguage": "zh-TW",
+  "url": "https://randomly-pick.com/zh-tw/coinflip/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
   <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
@@ -444,7 +444,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
   <link rel="stylesheet" href="/assets/css/pick-tools.css">
-</head>
+<link rel="stylesheet" href="/assets/css/draw-links.css"></head>
 
 <body data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
@@ -509,7 +509,7 @@
 
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="coin-hero pt-10 pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-      <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">擲硬幣（正面 / 反面）</h1>
+      <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">線上擲硬幣</h1>
       <p id="hero-subtitle" class="text-base md:text-lg text-slate-500 font-normal">一次可擲 1 到 20 枚硬幣，適合快速決定、課堂活動、抽籤與遊戲開局。</p>
     </section>
 
@@ -724,7 +724,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  </main>
+  <!--draw-links--><nav class="draw-links" aria-label="抽籤遊戲"><a href="/zh-tw/party/">抽籤遊戲</a><a href="/zh-tw/pinball-picker/">彈珠抽獎</a><a href="/zh-tw/random-group-game/">隨機分組遊戲</a><a href="/zh-tw/duck-race/">小鴨競賽</a><a href="/zh-tw/random-order/">隨機排序</a><a href="/zh-tw/circle-escape/">國旗球逃出圓環</a></nav><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -2223,11 +2223,8 @@
 
       function applyI18n() {
         document.documentElement.lang = state.locale;
-        document.title = t('title');
         ui.metaDescription.setAttribute('content', t('metaDescription'));
-        ui.metaOgTitle.setAttribute('content', t('metaOgTitle'));
         ui.metaOgDescription.setAttribute('content', t('metaOgDescription'));
-        ui.metaTwitterTitle.setAttribute('content', t('metaTwitterTitle'));
         ui.metaTwitterDescription.setAttribute('content', t('metaTwitterDescription'));
 
         ui.navSpin.textContent = t('navSpin');
@@ -2245,7 +2242,6 @@
         ui.langCurrentFlag.src = getLocaleFlagUrl(state.locale);
         ui.langCurrentFlag.alt = (localeNames[state.locale] && localeNames[state.locale].en) || state.locale;
 
-        ui.heroTitle.textContent = t('heroTitle');
         ui.heroSubtitle.textContent = t('heroSubtitle');
         ui.controlsTitle.textContent = t('controlsTitle');
         ui.assetStatus.textContent = state.assets.ready ? t('assetReady') : t('assetLoading');
@@ -2966,7 +2962,7 @@
     <a href="/zh-tw/coinflip/" style="margin-right:12px">擲硬幣</a>
     <a href="/zh-tw/dice/">擲骰子</a>
   </nav>
-  <script src="/assets/js/pick-core.js"></script>
+  <script src="/assets/js/pick-core.js?v=draw1"></script>
   <script src="/assets/js/pick-tools.js"></script>
 </body>
 </html>

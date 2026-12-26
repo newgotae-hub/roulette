@@ -50,10 +50,6 @@
   if(title){
     const head=document.createElement('div');head.className='rp-head-copy';
     head.append(...title.childNodes);title.append(head);
-    if(lang==='ko'&&page!=='roulette'){
-      const titles={luckydraw:'로또 번호 추첨',ladder:'사다리타기',coinflip:'동전 던지기',dice:'주사위 굴리기'};
-      if(titles[page]&&byId('hero-title'))byId('hero-title').textContent=titles[page];
-    }
     const actions=document.createElement('div');actions.className='rp-head-actions';
     const full=document.createElement('button');full.id='rp-full'; full.className='rp-plain';
     const fullscreenText={"ko":["전체화면","전체화면 해제"],"en":["Fullscreen","Exit fullscreen"],"ja":["全画面","全画面を終了"],"zh-cn":["全屏","退出全屏"],"zh-tw":["全螢幕","離開全螢幕"],"es":["Pantalla completa","Salir de pantalla completa"],"fr":["Plein écran","Quitter le plein écran"],"de":["Vollbild","Vollbild beenden"],"pt-br":["Tela cheia","Sair da tela cheia"],"hi":["फुलस्क्रीन","फुलस्क्रीन बंद करें"],"ar":["ملء الشاشة","إنهاء ملء الشاشة"],"ru":["Полный экран","Выйти из полного экрана"],"id":["Layar penuh","Keluar layar penuh"],"tr":["Tam ekran","Tam ekrandan çık"],"it":["Schermo intero","Esci da schermo intero"],"vi":["Toàn màn hình","Thoát toàn màn hình"],"th":["เต็มหน้าจอ","ออกจากเต็มหน้าจอ"],"nl":["Volledig scherm","Volledig scherm afsluiten"]}[lang];

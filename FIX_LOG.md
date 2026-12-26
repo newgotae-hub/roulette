@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Search and independent party draws
+
+- Added five standalone physics draws per locale with linked controls, roster handoff, translated examples, alternate URLs, sitemap coverage and privacy-filtered analytics. The original hub still supports hash navigation.
+- Updated the titles and headings of seven tools in 18 languages, aligned wheel and number introductions with their controls, and preserved the custom list title. Added a site icon and social preview for previously missing pages.
+- Run `node scripts/build-search-pages.js` after localization, then regenerate sitemaps. Verify with `node scripts/build-search-pages.js --check`, `node scripts/check-game-analytics.js` and `bash scripts/seo-report.sh --strict`.
+
 ### Game analytics
 
 - Added GA4 after language resolution for all game and team pages. Existing wheel, number, ladder, coin and dice tags are unchanged.

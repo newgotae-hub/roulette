@@ -515,12 +515,9 @@
   function apply() {
     document.documentElement.lang = state.locale;
     document.documentElement.dir = data.dir || 'ltr';
-    document.title = data.seoTitle;
     const metaIds = {
       'meta-description': 'seoDesc',
-      'meta-og-title': 'seoOgTitle',
       'meta-og-description': 'seoOgDesc',
-      'meta-twitter-title': 'seoTwitterTitle',
       'meta-twitter-description': 'seoTwitterDesc'
     };
     Object.entries(metaIds).forEach(([id, key]) => {
@@ -530,7 +527,7 @@
     setText('nav-spin', 'navSpin'); setText('nav-lotto', 'navLotto'); setText('nav-ladder', 'navLadder'); setText('nav-team', 'navTeam'); setText('nav-coin', 'navCoin'); setText('nav-dice', 'navDice');
     setText('mnav-spin', 'mnavSpin'); setText('mnav-lotto', 'mnavLotto'); setText('mnav-ladder', 'mnavLadder'); setText('mnav-team', 'mnavTeam'); setText('mnav-coin', 'mnavCoin'); setText('mnav-dice', 'mnavDice');
     setText('lang-button-label', 'langButton');
-    setText('hero-badge', 'heroBadge'); setText('hero-title', 'heroTitle'); setText('hero-body', 'heroBody');
+    setText('hero-badge', 'heroBadge'); setText('hero-body', 'heroBody');
     setText('chip-teams', 'chipTeams'); setText('chip-missing', 'chipMissing'); setText('chip-gap', 'chipGap');
     setText('stat-input-label', 'statInputLabel'); setText('stat-input-value', 'statInputValue'); setText('stat-input-note', 'statInputNote');
     setText('stat-mode-label', 'statModeLabel'); setText('stat-mode-value', 'statModeValue'); setText('stat-mode-note', 'statModeNote');

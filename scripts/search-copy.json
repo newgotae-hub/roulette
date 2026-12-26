@@ -1,0 +1,452 @@
+{
+  "ko": {
+    "titles": [
+      "룰렛 돌리기 · 랜덤 돌림판 뽑기",
+      "랜덤 번호 추첨기",
+      "사다리타기 게임",
+      "랜덤 팀 나누기",
+      "동전 던지기",
+      "주사위 굴리기",
+      "미니게임 모음",
+      "핀볼 추첨기",
+      "랜덤 조 편성 게임",
+      "오리 경주",
+      "랜덤 순서 정하기",
+      "국기 원 탈출"
+    ],
+    "copy": [
+      "엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 CSV로 저장할 수 있어요.",
+      "1부터 100까지 원하는 끝 번호와 뽑을 개수를 정하세요. 응모권 번호를 직접 붙여넣거나 로또처럼 45개 중 6개를 뽑을 수도 있어요.",
+      "1등 한 명과 2등 세 명을 뽑으려면 두 줄에 각각 1과 3을 입력하세요. 마지막 회전 날개를 지나 버스에 먼저 탄 구슬부터 당첨됩니다.",
+      "8명을 세 조로 나누려면 가게를 세 곳 만들고 균등 배정을 누르세요. 3명, 3명, 2명으로 나뉘며 가게 이름을 조 이름으로 바꿀 수 있어요.",
+      "명단을 붙여넣으면 한 사람당 오리 한 마리가 출발해요. 결승선을 통과한 순서로 발표 순번을 정하고 기록을 초 단위로 비교하세요.",
+      "한 줄에 한 명씩 입력하세요. 흔들다리에서 떨어져도 다시 달릴 수 있어요. 마지막 참가자가 도착하면 결승 순서대로 발표 명단을 저장하세요.",
+      "먼저 탈출은 국기 공이 고리 밖으로 완전히 나간 순서로 순위를 매겨요. 최후 생존은 마지막까지 남은 공이 1등이고 다중 링은 세 겹을 통과해야 해요."
+    ]
+  },
+  "en": {
+    "titles": [
+      "Wheel of Names – Random Name Picker",
+      "Random Number Generator",
+      "Online Ladder Draw",
+      "Random Team Generator",
+      "Flip a Coin",
+      "Online Dice Roller",
+      "Free Mini Games",
+      "Plinko Name Picker",
+      "Random Group Generator",
+      "Duck Race",
+      "Random Order Generator",
+      "Flag Circle Escape"
+    ],
+    "copy": [
+      "Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the draw history as a CSV file.",
+      "Pick numbers from 1 to 100 or set a smaller upper limit. Draw six from 45 for a raffle, or paste your own ticket numbers into Custom List.",
+      "Set one first prize and three runner-up spots. Watch the marbles hit the last paddle. The first four through the bus door take the prizes in arrival order.",
+      "For eight players, set up three stalls and choose Balance. The stalls take three, three and two players. Rename each stall for the group it represents.",
+      "Paste a list to put one duck in the river per person. Use the order across the finish line for speaking turns and compare finish times in the results.",
+      "Enter one name per line. A fall from the bridge costs time, but runners can recover. Save the full speaking order once the last runner finishes.",
+      "A flag must clear the outer rim completely. Choose First out for the fastest escape, Last survivor for the last flag inside, or Triple ring for three moving gaps."
+    ]
+  },
+  "ja": {
+    "titles": [
+      "ルーレット抽選・二択ルーレット",
+      "乱数生成・番号抽選",
+      "あみだくじ",
+      "ランダムチーム分け",
+      "コイントス",
+      "サイコロを振る",
+      "無料ミニゲーム",
+      "ピンボール抽選",
+      "ランダムグループ分け",
+      "アヒルレース",
+      "発表順決め",
+      "国旗の脱出レース"
+    ],
+    "copy": [
+      "Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をCSVに保存できます。",
+      "1〜100の範囲で上限と抽選数を指定します。45個から6個を引いたり、独自の抽選番号を貼り付けたりできます。",
+      "1等1人、2等3人と設定します。回転する羽根を抜けてバスの入口に入った順に、先着4人の当選が決まります。",
+      "8人を3組にするには屋台を3つ用意し、均等に分けます。定員は3人、3人、2人。屋台名を班名に変更できます。",
+      "名簿を貼り付けると1人に1羽のアヒルが割り当てられます。ゴール順を発表順に使い、着順とタイムを確認できます。",
+      "1行に1人ずつ入力します。橋から落ちても復帰できるので逆転のチャンスがあります。全員が渡ったら発表順を保存しましょう。",
+      "国旗の球が完全に輪の外に出ると記録されます。先に出た順、最後まで残った順、3つの輪を抜ける競争から選べます。"
+    ]
+  },
+  "zh-cn": {
+    "titles": [
+      "随机转盘抽奖",
+      "随机数生成器",
+      "爬梯子抽签",
+      "随机分队",
+      "在线抛硬币",
+      "在线掷骰子",
+      "在线小游戏",
+      "弹珠抽奖",
+      "随机分组游戏",
+      "小鸭赛跑",
+      "随机排序",
+      "国旗球逃出圆环"
+    ],
+    "copy": [
+      "从 Excel 粘贴名单，转动转盘抽取一个名字。可以自动移除已中奖者，并将抽奖记录保存为 CSV 文件。",
+      "在 1 到 100 之间设置号码上限和抽取数量。可以从 45 个号码中抽 6 个，也可以粘贴自己的抽奖号码。",
+      "把一等奖设为 1 人、二等奖设为 3 人。弹珠穿过旋转挡板后，最先进入车门的四人按进门顺序获奖。",
+      "8 人分 3 组时，设置 3 个摊位后选择平均分配，名额分别为 3、3、2。摊位名可以改成组名。",
+      "粘贴名单，每人对应一只小鸭。按小鸭过终点的先后排出演讲顺序，还能查看每个人的用时。",
+      "每行输入一个名字。选手掉下摇桥后可以重新上桥追赶。等最后一人过终点，再保存完整的出场顺序。",
+      "国旗球完全飞出外圈才算成功。可以选最先逃出、最后留在圈内获胜，或挑战穿过三层移动缺口。"
+    ]
+  },
+  "zh-tw": {
+    "titles": [
+      "線上抽籤轉盤",
+      "亂數產生器",
+      "爬梯子抽籤",
+      "隨機分隊",
+      "線上擲硬幣",
+      "線上擲骰子",
+      "線上小遊戲",
+      "彈珠抽獎",
+      "隨機分組遊戲",
+      "小鴨競賽",
+      "隨機排序",
+      "國旗球逃出圓環"
+    ],
+    "copy": [
+      "貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 CSV 檔。",
+      "在 1 到 100 之間設定號碼上限和抽取數量。可從 45 個號碼抽出 6 個，也能貼上自訂的抽獎券號碼。",
+      "設定頭獎 1 人、二獎 3 人。彈珠通過旋轉擋板後，最先進入車門的四人依上車順序得獎。",
+      "8 人分成 3 組時，先設 3 個攤位再按平均分配，名額就是 3、3、2。攤位名稱可以改成組名。",
+      "貼上名單，每人分到一隻小鴨。依小鴨通過終點的先後決定報告順序，並可比較完賽時間。",
+      "每行輸入一個名字。掉下搖橋還能回到橋上追趕。等最後一位抵達終點，再儲存完整的出場順序。",
+      "國旗球完全飛出外圈才會記錄名次。可選最先逃出、最後留在圈內獲勝，或挑戰穿越三層移動缺口。"
+    ]
+  },
+  "es": {
+    "titles": [
+      "Ruleta aleatoria de nombres",
+      "Generador de números aleatorios",
+      "Sorteo de escaleras",
+      "Generador de equipos aleatorios",
+      "Cara o cruz",
+      "Dados virtuales",
+      "Minijuegos gratis",
+      "Sorteo de canicas",
+      "Grupos aleatorios",
+      "Carrera de patos",
+      "Orden aleatorio",
+      "Escape de banderas"
+    ],
+    "copy": [
+      "Pega nombres de Excel y gira la ruleta para elegir uno. Puedes excluir a los ganadores y guardar el historial en CSV.",
+      "Elige un límite entre 1 y 100 y cuántos números sacar. Prueba con 6 de 45 o pega los números de tus boletos.",
+      "Configura un primer premio y tres segundos. Tras pasar la paleta giratoria, las cuatro primeras canicas que suban al autobús ganan por orden de llegada.",
+      "Para ocho personas, crea tres puestos y reparte las plazas en 3, 3 y 2. Pon el nombre de cada equipo en su puesto.",
+      "Pega la lista y asigna un pato a cada persona. El orden de llegada marca los turnos de exposición. Compara los tiempos en la tabla.",
+      "Escribe un nombre por línea. Quien cae del puente puede volver a la carrera. Guarda el orden cuando llegue la última persona.",
+      "La bandera debe salir por completo del aro. Gana la primera en salir o la última en quedarse, según el modo. El reto triple tiene tres aberturas móviles."
+    ]
+  },
+  "pt-br": {
+    "titles": [
+      "Roleta de nomes para sorteio",
+      "Sorteador de números",
+      "Sorteio de escadas",
+      "Sorteador de times",
+      "Cara ou coroa",
+      "Dados online",
+      "Minijogos grátis",
+      "Sorteio com bolinhas",
+      "Sorteio de grupos",
+      "Corrida de patos",
+      "Ordem aleatória",
+      "Fuga das bandeiras"
+    ],
+    "copy": [
+      "Cole nomes do Excel e gire a roleta para sortear uma pessoa. Remova os ganhadores automaticamente e salve o histórico em CSV.",
+      "Escolha um limite de 1 a 100 e quantos números sortear. Sorteie 6 entre 45 ou cole os números dos seus bilhetes.",
+      "Defina um primeiro prêmio e três segundos. Depois da pá giratória, as quatro primeiras bolinhas que entrarem no ônibus ganham pela ordem de chegada.",
+      "Para oito pessoas, crie três barracas e distribua as vagas em 3, 3 e 2. Troque o nome de cada barraca pelo nome da equipe.",
+      "Cole a lista para colocar um pato por pessoa no rio. Use a ordem de chegada para as apresentações e compare os tempos de cada pato.",
+      "Digite um nome por linha. Quem cai da ponte pode voltar à corrida. Salve a ordem de apresentação quando todos chegarem.",
+      "A bola com a bandeira precisa sair inteira do aro. Escolha a primeira a sair ou a última a ficar. No modo triplo, há três aberturas móveis."
+    ]
+  },
+  "de": {
+    "titles": [
+      "Glücksrad mit Namen",
+      "Zufallszahlengenerator",
+      "Leiterspiel zur Auslosung",
+      "Zufällige Teams bilden",
+      "Münze werfen",
+      "Online würfeln",
+      "Kostenlose Minispiele",
+      "Kugelverlosung",
+      "Gruppen auslosen",
+      "Entenrennen",
+      "Reihenfolge auslosen",
+      "Flaggen im Ring"
+    ],
+    "copy": [
+      "Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als CSV speichern.",
+      "Wähle eine Obergrenze von 1 bis 100 und die Anzahl der Ziehungen. Ziehe 6 aus 45 oder füge eigene Losnummern ein.",
+      "Lege einen ersten und drei zweite Preise fest. Hinter dem letzten Drehkreuz entscheidet die Reihenfolge, in der die ersten vier Kugeln in den Bus rollen.",
+      "Lege für acht Personen drei Stände an. Die gleichmäßige Verteilung ergibt 3, 3 und 2 Plätze. Benenne die Stände nach deinen Gruppen.",
+      "Füge die Liste ein. Jede Person erhält eine Ente. Die Zielreihenfolge bestimmt, wer wann vorträgt. Vergleiche die Zeiten im Ergebnis.",
+      "Gib pro Zeile einen Namen ein. Wer von der Brücke fällt, kann wieder aufholen. Speichere die Reihenfolge nach dem letzten Zieleinlauf.",
+      "Der Flaggenball muss den Ring ganz verlassen. Je nach Modus gewinnt der erste Ausbruch oder der letzte Ball im Ring. Im Dreifachmodus gibt es drei Öffnungen."
+    ]
+  },
+  "fr": {
+    "titles": [
+      "Roue des noms pour tirage au sort",
+      "Générateur de nombres aléatoires",
+      "Tirage au sort par échelles",
+      "Équipes aléatoires",
+      "Pile ou face",
+      "Lancer de dés en ligne",
+      "Mini-jeux gratuits",
+      "Tirage de billes",
+      "Groupes aléatoires",
+      "Course de canards",
+      "Ordre de passage",
+      "Course de drapeaux"
+    ],
+    "copy": [
+      "Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format CSV.",
+      "Fixez la limite entre 1 et 100 et le nombre de numéros à tirer. Tirez 6 numéros sur 45 ou collez vos numéros de tickets.",
+      "Prévoyez un premier prix et trois deuxièmes prix. Après la roue à pales, les quatre premières billes à entrer dans le bus gagnent dans leur ordre d’arrivée.",
+      "Pour huit personnes, créez trois stands et répartissez les places en 3, 3 et 2. Donnez à chaque stand le nom de son groupe.",
+      "Collez la liste pour attribuer un canard à chaque personne. L’ordre d’arrivée donne l’ordre de passage. Comparez les temps dans les résultats.",
+      "Saisissez un nom par ligne. Après une chute du pont, on peut revenir dans la course. Enregistrez la liste une fois tout le monde arrivé.",
+      "La bille doit sortir entièrement du cercle. Faites gagner la première à sortir ou la dernière à rester. En mode triple, il faut franchir trois ouvertures mobiles."
+    ]
+  },
+  "hi": {
+    "titles": [
+      "नाम चुनने का पहिया",
+      "रैंडम नंबर जनरेटर",
+      "सीढ़ी से पर्ची निकालें",
+      "टीम बनाएँ",
+      "सिक्का उछालें",
+      "पासा फेंकें",
+      "मुफ़्त मिनी गेम",
+      "गोलियों से ड्रॉ",
+      "समूह बनाएँ",
+      "बत्तखों की दौड़",
+      "प्रस्तुति का क्रम",
+      "झंडों की दौड़"
+    ],
+    "copy": [
+      "Excel से नाम चिपकाएँ और एक नाम चुनने के लिए पहिया घुमाएँ। विजेताओं को अपने आप हटाएँ और नतीजे CSV में सहेजें।",
+      "1 से 100 तक की ऊपरी सीमा और कितने नंबर निकालने हैं, तय करें। 45 में से 6 नंबर चुनें या अपने टिकट नंबर चिपकाएँ।",
+      "पहले पुरस्कार के लिए एक और दूसरे के लिए तीन जगह रखें। घूमते पंखे को पार करके बस में पहुँचने वाली पहली चार गोलियों को क्रम से पुरस्कार मिलेंगे।",
+      "आठ लोगों के लिए तीन स्टॉल बनाएँ। बराबर बाँटने पर 3, 3 और 2 जगह मिलेंगी। हर स्टॉल को उसकी टीम का नाम दें।",
+      "सूची चिपकाएँ। हर व्यक्ति को एक बत्तख मिलेगी। मंज़िल पर पहुँचने के क्रम से प्रस्तुति की बारी तय करें और समय की तुलना करें।",
+      "हर पंक्ति में एक नाम लिखें। पुल से गिरने पर भी खिलाड़ी लौट सकता है। सभी के पहुँचने पर प्रस्तुति का क्रम सहेजें।",
+      "झंडे वाली गेंद पूरी तरह घेरे से बाहर निकलनी चाहिए। पहले निकलने या आखिरी तक टिकने का नियम चुनें। तीन घेरों वाले खेल में तीन रास्ते पार करें।"
+    ]
+  },
+  "ar": {
+    "titles": [
+      "عجلة الحظ لاختيار الأسماء",
+      "مولد أرقام عشوائية",
+      "قرعة السلم",
+      "تقسيم الفرق عشوائيًا",
+      "رمي عملة معدنية",
+      "رمي النرد",
+      "ألعاب قصيرة مجانية",
+      "قرعة الكرات",
+      "توزيع المجموعات",
+      "سباق البط",
+      "ترتيب الأسماء عشوائيًا",
+      "سباق الأعلام"
+    ],
+    "copy": [
+      "الصق قائمة الأسماء من Excel وأدر العجلة لاختيار اسم. يمكنك استبعاد الفائزين تلقائيًا وحفظ سجل القرعة بصيغة CSV.",
+      "حدد الحد الأعلى من 1 إلى 100 وعدد الأرقام المطلوبة. اسحب 6 أرقام من أصل 45 أو الصق أرقام التذاكر الخاصة بك.",
+      "خصص جائزة أولى واحدة وثلاث جوائز ثانية. بعد تجاوز الحاجز الدوار تفوز أول أربع كرات تدخل الحافلة بترتيب وصولها.",
+      "لثمانية أشخاص أنشئ ثلاثة أكشاك ووزع المقاعد بالتساوي لتحصل على 3 و3 و2. سمّ كل كشك باسم فريقه.",
+      "الصق القائمة لتحصل على بطة لكل مشارك. يحدد عبور خط النهاية ترتيب العروض ويمكنك مقارنة أوقات الوصول.",
+      "اكتب اسمًا في كل سطر. يمكن لمن يسقط من الجسر العودة إلى السباق. احفظ ترتيب المشاركين بعد وصول آخر متسابق.",
+      "يجب أن تخرج كرة العلم بالكامل من الحلقة. اختر فوز أول كرة تخرج أو آخر كرة تبقى. في الوضع الثلاثي تعبر الكرة ثلاث فتحات متحركة."
+    ]
+  },
+  "ru": {
+    "titles": [
+      "Колесо фортуны с именами",
+      "Генератор случайных чисел",
+      "Жеребьёвка по лестнице",
+      "Разделить на команды",
+      "Подбросить монету",
+      "Бросить кубики",
+      "Бесплатные мини-игры",
+      "Розыгрыш с шариками",
+      "Случайные группы",
+      "Утиные гонки",
+      "Порядок выступлений",
+      "Гонка флагов"
+    ],
+    "copy": [
+      "Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в CSV.",
+      "Укажите верхнюю границу от 1 до 100 и количество чисел. Выберите 6 из 45 или вставьте свои номера билетов.",
+      "Задайте одно первое место и три вторых. После вращающейся лопасти призы получают первые четыре шарика в порядке посадки в автобус.",
+      "Для восьми участников создайте три киоска. При равномерном распределении получится 3, 3 и 2 места. Назовите киоски по именам команд.",
+      "Вставьте список имён. У каждого участника своя утка. Сравните время на финише и используйте порядок прихода для выступлений.",
+      "Введите по имени в строке. После падения с моста можно вернуться в гонку. Сохраните порядок выступлений после финиша последнего участника.",
+      "Шар с флагом должен полностью выйти из кольца. Побеждает первый вышедший или последний оставшийся. В тройном режиме нужно пройти три подвижных проёма."
+    ]
+  },
+  "id": {
+    "titles": [
+      "Roda putar untuk acak nama",
+      "Pengacak angka",
+      "Undian tangga",
+      "Pembagi tim acak",
+      "Lempar koin",
+      "Lempar dadu online",
+      "Gim mini gratis",
+      "Undian kelereng",
+      "Acak kelompok",
+      "Balap bebek",
+      "Acak urutan",
+      "Balap bendera"
+    ],
+    "copy": [
+      "Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam CSV.",
+      "Tentukan batas atas dari 1 hingga 100 dan jumlah angka. Ambil 6 dari 45 atau tempel nomor tiket sendiri.",
+      "Atur satu hadiah utama dan tiga hadiah kedua. Setelah melewati baling-baling, empat kelereng pertama yang masuk bus mendapat hadiah sesuai urutan masuk.",
+      "Untuk delapan orang, buat tiga kios dan bagi tempat menjadi 3, 3, dan 2. Ganti nama kios sesuai nama kelompok.",
+      "Tempel daftar untuk memberi setiap orang satu bebek. Gunakan urutan finis sebagai giliran presentasi dan bandingkan catatan waktunya.",
+      "Tulis satu nama per baris. Peserta yang jatuh dari jembatan bisa kembali berlomba. Simpan urutan setelah peserta terakhir tiba.",
+      "Bola bendera harus keluar sepenuhnya. Pilih yang keluar pertama atau bertahan terakhir sebagai pemenang. Mode tiga cincin memiliki tiga celah bergerak."
+    ]
+  },
+  "tr": {
+    "titles": [
+      "İsim çekilişi için çark çevir",
+      "Rastgele sayı üretici",
+      "Merdiven kurası",
+      "Rastgele takım oluştur",
+      "Yazı tura",
+      "Zar at",
+      "Ücretsiz mini oyunlar",
+      "Bilye çekilişi",
+      "Rastgele grup oluştur",
+      "Ördek yarışı",
+      "Rastgele sıralama",
+      "Bayrak yarışı"
+    ],
+    "copy": [
+      "Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları CSV olarak kaydedebilirsiniz.",
+      "Üst sınırı 1 ile 100 arasında belirleyin ve kaç sayı çekileceğini seçin. 45 sayıdan 6 tane çekin veya bilet numaralarını yapıştırın.",
+      "Bir birincilik ve üç ikincilik ödülü belirleyin. Dönen kanadı geçip otobüse giren ilk dört bilye sırayla ödül alır.",
+      "Sekiz kişi için üç tezgâh açın. Dengeli dağılımla 3, 3 ve 2 yer ayrılır. Tezgâhlara grup adlarını verin.",
+      "Listeyi yapıştırın. Her kişiye bir ördek düşer. Sunum sırasını bitiş çizgisinden geçişe göre belirleyin ve süreleri karşılaştırın.",
+      "Her satıra bir isim yazın. Köprüden düşenler yarışa geri dönebilir. Son kişi bitirdiğinde sunum sırasını kaydedin.",
+      "Bayraklı top çemberden tamamen çıkmalı. İlk çıkan veya son kalan kazanabilir. Üçlü modda hareketli üç açıklıktan geçmek gerekir."
+    ]
+  },
+  "it": {
+    "titles": [
+      "Ruota dei nomi",
+      "Generatore di numeri casuali",
+      "Sorteggio con scale",
+      "Squadre casuali",
+      "Testa o croce online",
+      "Dadi online",
+      "Minigiochi gratis",
+      "Sorteggio con biglie",
+      "Gruppi casuali",
+      "Gara di paperelle",
+      "Ordine casuale",
+      "Corsa delle bandiere"
+    ],
+    "copy": [
+      "Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in CSV.",
+      "Scegli il limite da 1 a 100 e quanti numeri estrarre. Prova con 6 su 45 oppure incolla i numeri dei biglietti.",
+      "Imposta un primo premio e tre secondi premi. Dopo la pala rotante, le prime quattro biglie che entrano nel bus vincono in ordine di arrivo.",
+      "Per otto persone crea tre bancarelle. La distribuzione uniforme assegna 3, 3 e 2 posti. Rinomina le bancarelle con i nomi dei gruppi.",
+      "Incolla la lista per assegnare una paperella a ciascuno. Usa la classifica per i turni di presentazione e confronta i tempi di arrivo.",
+      "Scrivi un nome per riga. Chi cade dal ponte può rientrare in gara. Salva la scaletta quando anche l’ultimo ha tagliato il traguardo.",
+      "La biglia con la bandiera deve uscire del tutto. Può vincere la prima a uscire o l’ultima a restare. In modalità tripla ci sono tre aperture mobili."
+    ]
+  },
+  "vi": {
+    "titles": [
+      "Vòng quay may mắn theo tên",
+      "Tạo số ngẫu nhiên",
+      "Bốc thăm cầu thang",
+      "Chia đội ngẫu nhiên",
+      "Tung đồng xu",
+      "Gieo xúc xắc",
+      "Trò chơi miễn phí",
+      "Bốc thăm bằng bi",
+      "Chia nhóm ngẫu nhiên",
+      "Đua vịt",
+      "Xếp thứ tự ngẫu nhiên",
+      "Đua cờ thoát vòng"
+    ],
+    "copy": [
+      "Dán tên từ Excel rồi quay để chọn một người. Bạn có thể tự động loại người đã trúng và lưu kết quả dưới dạng CSV.",
+      "Chọn giới hạn trên từ 1 đến 100 và số lượng cần rút. Thử lấy 6 số trong 45 số hoặc dán danh sách số vé.",
+      "Đặt một giải nhất và ba giải nhì. Sau khi vượt qua cánh quạt, bốn viên bi lên xe buýt đầu tiên nhận giải theo thứ tự lên xe.",
+      "Với tám người, tạo ba quầy và chia đều để có 3, 3 và 2 chỗ. Đặt tên cho từng quầy theo tên nhóm.",
+      "Dán danh sách để mỗi người có một chú vịt. Dùng thứ tự về đích làm lượt thuyết trình và so sánh thời gian của từng người.",
+      "Nhập mỗi dòng một tên. Người rơi khỏi cầu có thể quay lại đường đua. Lưu thứ tự sau khi người cuối cùng về đích.",
+      "Bóng có cờ phải ra hẳn khỏi vòng. Chọn người thoát đầu tiên hoặc trụ lại cuối cùng. Chế độ ba vòng có ba khe di chuyển."
+    ]
+  },
+  "th": {
+    "titles": [
+      "วงล้อสุ่มชื่อ",
+      "สุ่มตัวเลข",
+      "จับฉลากบันได",
+      "สุ่มแบ่งทีม",
+      "โยนเหรียญ",
+      "ทอยลูกเต๋า",
+      "มินิเกมฟรี",
+      "จับฉลากลูกแก้ว",
+      "สุ่มแบ่งกลุ่ม",
+      "แข่งเป็ด",
+      "สุ่มลำดับ",
+      "แข่งธงหนีวงแหวน"
+    ],
+    "copy": [
+      "วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็น CSV ได้",
+      "กำหนดเลขสูงสุดตั้งแต่ 1 ถึง 100 และจำนวนที่ต้องการสุ่ม ลองสุ่ม 6 จาก 45 หมายเลข หรือวางเลขบัตรของคุณ",
+      "ตั้งรางวัลที่หนึ่ง 1 คน และรางวัลที่สอง 3 คน ลูกแก้วสี่ลูกแรกที่ผ่านใบพัดและเข้าประตูรถจะได้รับรางวัลตามลำดับ",
+      "ถ้ามีแปดคน ให้ตั้งสามร้านแล้วแบ่งเท่า ๆ กัน จะได้ 3, 3 และ 2 ที่นั่ง ตั้งชื่อร้านตามกลุ่มได้",
+      "วางรายชื่อเพื่อให้แต่ละคนได้เป็ดหนึ่งตัว ใช้ลำดับเข้าเส้นชัยเป็นลำดับนำเสนอและเปรียบเทียบเวลาได้",
+      "ใส่ชื่อบรรทัดละหนึ่งคน ผู้ที่ตกสะพานกลับมาแข่งต่อได้ บันทึกลำดับเมื่อคนสุดท้ายถึงเส้นชัย",
+      "ลูกบอลธงต้องออกจากวงทั้งหมด เลือกให้ลูกแรกที่ออกหรือลูกสุดท้ายที่อยู่ในวงชนะ โหมดสามวงต้องผ่านช่องเปิดที่เคลื่อนที่สามช่อง"
+    ]
+  },
+  "nl": {
+    "titles": [
+      "Rad van fortuin met namen",
+      "Willekeurige getallen",
+      "Ladderloting",
+      "Teams maken",
+      "Kop of munt",
+      "Online dobbelsteen gooien",
+      "Gratis minigames",
+      "Knikkerloting",
+      "Groepen loten",
+      "Eendenrace",
+      "Volgorde loten",
+      "Vlaggenrace"
+    ],
+    "copy": [
+      "Plak namen uit Excel en draai aan het rad. Je kunt winnaars automatisch uitsluiten en de uitslag opslaan als CSV.",
+      "Kies een bovengrens van 1 tot 100 en het aantal getallen. Trek 6 uit 45 of plak je eigen lotnummers.",
+      "Stel één eerste prijs en drie tweede prijzen in. Na de draaiende schoep winnen de eerste vier knikkers in de volgorde waarin ze de bus in rollen.",
+      "Maak voor acht personen drie kraampjes. Bij een gelijke verdeling krijgen ze 3, 3 en 2 plaatsen. Geef elk kraampje de naam van een groep.",
+      "Plak de lijst zodat iedereen een eend krijgt. Gebruik de finishvolgorde voor spreekbeurten en vergelijk de tijden.",
+      "Typ één naam per regel. Wie van de brug valt, kan terugkomen. Sla de spreekvolgorde op zodra ook de laatste deelnemer binnen is.",
+      "De bal met de vlag moet helemaal uit de ring. Laat de eerste ontsnapper of de laatste overblijver winnen. Bij drie ringen zijn er drie bewegende openingen."
+    ]
+  }
+}

@@ -16,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick</title>
-    <meta id="meta-description" name="description" content="从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。">
+    <title>随机转盘抽奖 | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="从 Excel 粘贴名单，转动转盘抽取一个名字。可以自动移除已中奖者，并将抽奖记录保存为 CSV 文件。">
     <meta name="keywords" content="姓名转盘, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/zh-cn/">
@@ -40,8 +40,8 @@
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
-    <meta id="meta-og-title" property="og:title" content="随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick">
-    <meta id="meta-og-description" property="og:description" content="从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。">
+    <meta id="meta-og-title" property="og:title" content="随机转盘抽奖 | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="从 Excel 粘贴名单，转动转盘抽取一个名字。可以自动移除已中奖者，并将抽奖记录保存为 CSV 文件。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/zh-cn/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -50,8 +50,8 @@
     <meta property="og:locale" content="zh_CN">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick">
-    <meta id="meta-twitter-description" name="twitter:description" content="从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。">
+    <meta id="meta-twitter-title" name="twitter:title" content="随机转盘抽奖 | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="从 Excel 粘贴名单，转动转盘抽取一个名字。可以自动移除已中奖者，并将抽奖记录保存为 CSV 文件。">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-zh-cn.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
@@ -78,22 +78,22 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "转盘抽签",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Web",
-    "description": "从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。",
-    "inLanguage": "zh-CN",
-    "url": "https://randomly-pick.com/zh-cn/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "随机转盘抽奖",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "从 Excel 粘贴名单，转动转盘抽取一个名字。可以自动移除已中奖者，并将抽奖记录保存为 CSV 文件。",
+  "inLanguage": "zh-CN",
+  "url": "https://randomly-pick.com/zh-cn/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
 
@@ -208,7 +208,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=4e61cbb8c4">
-</head>
+<link rel="stylesheet" href="/assets/css/draw-links.css"></head>
 <body data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -282,8 +282,8 @@
 
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">随机抽奖转盘</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">粘贴名单后立即开始抽选，适合活动与课堂。</p>
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">随机转盘抽奖</h1>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">从 Excel 粘贴名单，转动转盘抽取一个名字。可以自动移除已中奖者，并将抽奖记录保存为 CSV 文件。</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
@@ -432,7 +432,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  </main>
+  <!--draw-links--><nav class="draw-links" aria-label="抽签游戏"><a href="/zh-cn/party/">抽签游戏</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/random-group-game/">随机分组游戏</a><a href="/zh-cn/duck-race/">小鸭赛跑</a><a href="/zh-cn/random-order/">随机排序</a><a href="/zh-cn/circle-escape/">国旗球逃出圆环</a></nav><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -467,7 +467,7 @@
     <a href="/zh-cn/dice/">掷骰子</a>
   </nav>
   <script src="/assets/js/pick-paste.js"></script>
-  <script src="/assets/js/pick-core.js"></script>
+  <script src="/assets/js/pick-core.js?v=draw1"></script>
   <script src="/assets/js/pick-wheel.js?v=a3b2705eb8"></script>
 </body>
 </html>

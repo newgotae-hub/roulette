@@ -119,8 +119,9 @@ function attachAds(html,lang){
     .replace('<head>','<head>\n'+publisherMeta+'\n'+loader)
     .replace('</main>', '</main>'+footer);
 }
+const {links:drawLinks,stripLinks}=require('./build-search-pages');
 function source(lang){
-  return fs.readFileSync(file(lang),'utf8').replace(/\r\n/g,'\n').replace(' data-third-party="ads"','')
+  return stripLinks(fs.readFileSync(file(lang),'utf8')).replace(/\r\n/g,'\n').replace(' data-third-party="ads"','')
     .replace(publisherMeta+'\n','').replace(loader+'\n','')
     .replace(/<section class="party-notes"[^>]*>[\s\S]*?<\/section>(?:\s*<div class="party-reading">[\s\S]*?<\/div>)?/,'<!--party-guide-->')
     .replace(/<footer class="party-footer">.*?<\/footer>/,'');
@@ -142,7 +143,7 @@ for (const lang of locales.slice(2)) {
 const check = process.argv.includes('--check');
 let changed=0;
 for (const [lang,original] of pages) {
-  const html=attachAds(original,lang);
+  const html=drawLinks(attachAds(original,lang),lang);
   const target = file(lang);
   if (fs.existsSync(target) && fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n') === html) continue;
   changed++;

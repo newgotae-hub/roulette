@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
 
-  <title>Münzwurf | Kopf oder Zahl</title>
+  <title>Münze werfen | Randomly Pick</title>
   <meta id="meta-description" name="description" content="Wirf 1 bis 20 Münzen gleichzeitig, speichere den Verlauf und exportiere Ergebnisse als CSV." />
   <meta name="keywords" content="Münzwurf, random picker, randomly pick" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -42,7 +42,7 @@
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/coinflip/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/coinflip/">
 
-  <meta id="meta-og-title" property="og:title" content="Münzwurf | Kopf oder Zahl" />
+  <meta id="meta-og-title" property="og:title" content="Münze werfen | Randomly Pick" />
   <meta id="meta-og-description" property="og:description" content="Wirf bis zu 20 Münzen gleichzeitig und speichere den Verlauf." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://randomly-pick.com/de/coinflip/" />
@@ -52,7 +52,7 @@
   <meta property="og:locale" content="de_DE" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="meta-twitter-title" name="twitter:title" content="Münzwurf | Kopf oder Zahl" />
+  <meta id="meta-twitter-title" name="twitter:title" content="Münze werfen | Randomly Pick" />
   <meta id="meta-twitter-description" name="twitter:description" content="Wirf 1-20 Münzen mit einem Klick." />
   <meta name="twitter:image" content="https://randomly-pick.com/og/og-de.svg" />
 
@@ -107,22 +107,22 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Münzwurf",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Web",
-    "description": "Wirf 1 bis 20 Münzen gleichzeitig, speichere den Verlauf und exportiere Ergebnisse als CSV.",
-    "inLanguage": "de-DE",
-    "url": "https://randomly-pick.com/de/coinflip/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Münze werfen",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "Wirf 1 bis 20 Münzen gleichzeitig, speichere den Verlauf und exportiere Ergebnisse als CSV.",
+  "inLanguage": "de-DE",
+  "url": "https://randomly-pick.com/de/coinflip/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
   <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
@@ -444,7 +444,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
   <link rel="stylesheet" href="/assets/css/pick-tools.css">
-</head>
+<link rel="stylesheet" href="/assets/css/draw-links.css"></head>
 
 <body data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
@@ -724,7 +724,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  </main>
+  <!--draw-links--><nav class="draw-links" aria-label="Losspiele"><a href="/de/party/">Losspiele</a><a href="/de/pinball-picker/">Kugelverlosung</a><a href="/de/random-group-game/">Gruppen auslosen</a><a href="/de/duck-race/">Entenrennen</a><a href="/de/random-order/">Reihenfolge auslosen</a><a href="/de/circle-escape/">Flaggen im Ring</a></nav><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -2223,11 +2223,8 @@
 
       function applyI18n() {
         document.documentElement.lang = state.locale;
-        document.title = t('title');
         ui.metaDescription.setAttribute('content', t('metaDescription'));
-        ui.metaOgTitle.setAttribute('content', t('metaOgTitle'));
         ui.metaOgDescription.setAttribute('content', t('metaOgDescription'));
-        ui.metaTwitterTitle.setAttribute('content', t('metaTwitterTitle'));
         ui.metaTwitterDescription.setAttribute('content', t('metaTwitterDescription'));
 
         ui.navSpin.textContent = t('navSpin');
@@ -2245,7 +2242,6 @@
         ui.langCurrentFlag.src = getLocaleFlagUrl(state.locale);
         ui.langCurrentFlag.alt = (localeNames[state.locale] && localeNames[state.locale].en) || state.locale;
 
-        ui.heroTitle.textContent = t('heroTitle');
         ui.heroSubtitle.textContent = t('heroSubtitle');
         ui.controlsTitle.textContent = t('controlsTitle');
         ui.assetStatus.textContent = state.assets.ready ? t('assetReady') : t('assetLoading');
@@ -2966,7 +2962,7 @@
     <a href="/de/coinflip/" style="margin-right:12px">Münzwurf</a>
     <a href="/de/dice/">Würfel</a>
   </nav>
-  <script src="/assets/js/pick-core.js"></script>
+  <script src="/assets/js/pick-core.js?v=draw1"></script>
   <script src="/assets/js/pick-tools.js"></script>
 </body>
 </html>

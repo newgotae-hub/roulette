@@ -22,7 +22,7 @@ const GAME_SLUGS = [
   'sudoku-mini',
   'word-swipe'
 ];
-const gamePages = ['games', 'party'].concat(GAME_SLUGS.map((slug) => `games/${slug}`));
+const gamePages = ['games', 'party', ...Object.values(require('./draw-routes.json'))].concat(GAME_SLUGS.map((slug) => `games/${slug}`));
 const legalPages = ['privacy','terms','contact','about'];
 const guidePages = [
   'guides',

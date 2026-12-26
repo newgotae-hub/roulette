@@ -16,8 +16,8 @@
     <link rel="dns-prefetch" href="https://www.googletagmanager.com">
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
-    <title>Vòng quay tên ngẫu nhiên trực tuyến | Randomly Pick</title>
-    <meta id="meta-description" name="description" content="Dán danh sách từ Excel rồi quay để chọn người trúng. Cho phép tên trùng, tự động loại người đã trúng và tải lịch sử bốc thăm dưới dạng CSV.">
+    <title>Vòng quay may mắn theo tên | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Dán tên từ Excel rồi quay để chọn một người. Bạn có thể tự động loại người đã trúng và lưu kết quả dưới dạng CSV.">
     <meta name="keywords" content="Vòng Quay Tên, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/vi/">
@@ -40,8 +40,8 @@
     <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/">
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
-    <meta id="meta-og-title" property="og:title" content="Vòng quay tên ngẫu nhiên trực tuyến | Randomly Pick">
-    <meta id="meta-og-description" property="og:description" content="Dán danh sách từ Excel rồi quay để chọn người trúng. Cho phép tên trùng, tự động loại người đã trúng và tải lịch sử bốc thăm dưới dạng CSV.">
+    <meta id="meta-og-title" property="og:title" content="Vòng quay may mắn theo tên | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Dán tên từ Excel rồi quay để chọn một người. Bạn có thể tự động loại người đã trúng và lưu kết quả dưới dạng CSV.">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/vi/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -50,8 +50,8 @@
     <meta property="og:locale" content="vi_VN">
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
-    <meta id="meta-twitter-title" name="twitter:title" content="Vòng quay tên ngẫu nhiên trực tuyến | Randomly Pick">
-    <meta id="meta-twitter-description" name="twitter:description" content="Dán danh sách từ Excel rồi quay để chọn người trúng. Cho phép tên trùng, tự động loại người đã trúng và tải lịch sử bốc thăm dưới dạng CSV.">
+    <meta id="meta-twitter-title" name="twitter:title" content="Vòng quay may mắn theo tên | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Dán tên từ Excel rồi quay để chọn một người. Bạn có thể tự động loại người đã trúng và lưu kết quả dưới dạng CSV.">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-vi.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
@@ -78,22 +78,22 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Vòng quay tên",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Web",
-    "description": "Dán danh sách từ Excel rồi quay để chọn người trúng. Cho phép tên trùng, tự động loại người đã trúng và tải lịch sử bốc thăm dưới dạng CSV.",
-    "inLanguage": "vi-VN",
-    "url": "https://randomly-pick.com/vi/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Vòng quay may mắn theo tên",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "Dán tên từ Excel rồi quay để chọn một người. Bạn có thể tự động loại người đã trúng và lưu kết quả dưới dạng CSV.",
+  "inLanguage": "vi-VN",
+  "url": "https://randomly-pick.com/vi/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
 
@@ -208,7 +208,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=4e61cbb8c4">
-</head>
+<link rel="stylesheet" href="/assets/css/draw-links.css"></head>
 <body data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
     <!-- Google Tag Manager (noscript) -->
     <noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-P4JDC9CR"
@@ -282,8 +282,8 @@
 
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Vòng Quay Bốc Thăm</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Dán danh sách, quay vòng và chọn người thắng chỉ trong vài giây.</p>
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Vòng quay may mắn theo tên</h1>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Dán tên từ Excel rồi quay để chọn một người. Bạn có thể tự động loại người đã trúng và lưu kết quả dưới dạng CSV.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
@@ -432,7 +432,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  </main>
+  <!--draw-links--><nav class="draw-links" aria-label="Trò chơi bốc thăm"><a href="/vi/party/">Trò chơi bốc thăm</a><a href="/vi/pinball-picker/">Bốc thăm bằng bi</a><a href="/vi/random-group-game/">Chia nhóm ngẫu nhiên</a><a href="/vi/duck-race/">Đua vịt</a><a href="/vi/random-order/">Xếp thứ tự ngẫu nhiên</a><a href="/vi/circle-escape/">Đua cờ thoát vòng</a></nav><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -467,7 +467,7 @@
     <a href="/vi/dice/">Xúc xắc</a>
   </nav>
   <script src="/assets/js/pick-paste.js"></script>
-  <script src="/assets/js/pick-core.js"></script>
+  <script src="/assets/js/pick-core.js?v=draw1"></script>
   <script src="/assets/js/pick-wheel.js?v=a3b2705eb8"></script>
 </body>
 </html>

@@ -17,7 +17,7 @@
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
 
-  <title>Tirar Dados | Dado Aleatorio Online</title>
+  <title>Dados virtuales | Randomly Pick</title>
   <meta id="meta-description" name="description" content="Lanza de 1 a 12 dados al mismo tiempo, guarda resultados y exporta en CSV." />
   <meta name="keywords" content="Tirar Dados, random picker, randomly pick" />
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
@@ -42,7 +42,7 @@
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/dice/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/dice/">
 
-  <meta id="meta-og-title" property="og:title" content="Tirar Dados | Dado Aleatorio Online" />
+  <meta id="meta-og-title" property="og:title" content="Dados virtuales | Randomly Pick" />
   <meta id="meta-og-description" property="og:description" content="Lanza hasta 12 dados a la vez y guarda el historial." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://randomly-pick.com/es/dice/" />
@@ -52,7 +52,7 @@
   <meta property="og:locale" content="es_ES" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary_large_image" />
-  <meta id="meta-twitter-title" name="twitter:title" content="Tirar Dados | Dado Aleatorio Online" />
+  <meta id="meta-twitter-title" name="twitter:title" content="Dados virtuales | Randomly Pick" />
   <meta id="meta-twitter-description" name="twitter:description" content="Lanzamiento múltiple de dados 3D en un clic." />
   <meta name="twitter:image" content="https://randomly-pick.com/og/og-es.svg" />
 
@@ -107,22 +107,22 @@
   </script>
 
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Tirar dados",
-    "applicationCategory": "GameApplication",
-    "operatingSystem": "Web",
-    "description": "Lanza de 1 a 12 dados al mismo tiempo, guarda resultados y exporta en CSV.",
-    "inLanguage": "es-ES",
-    "url": "https://randomly-pick.com/es/dice/",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    }
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Dados virtuales",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "Lanza de 1 a 12 dados al mismo tiempo, guarda resultados y exporta en CSV.",
+  "inLanguage": "es-ES",
+  "url": "https://randomly-pick.com/es/dice/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
   }
-  </script>
+}
+</script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
   <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
@@ -414,7 +414,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css">
   <link rel="stylesheet" href="/assets/css/pick-tools.css">
-</head>
+<link rel="stylesheet" href="/assets/css/draw-links.css"></head>
 
 <body data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
   <!-- Google Tag Manager (noscript) -->
@@ -479,7 +479,7 @@
 
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="dice-hero pt-10 pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
-      <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Tirar dados</h1>
+      <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Dados virtuales</h1>
       <p id="hero-subtitle" class="text-base md:text-lg text-slate-500 font-normal">Tira de 1 a 12 dados a la vez para juegos de mesa, clases, sorteos simples y comprobaciones rápidas al azar.</p>
     </section>
 
@@ -705,7 +705,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  </main>
+  <!--draw-links--><nav class="draw-links" aria-label="Juegos de sorteo"><a href="/es/party/">Juegos de sorteo</a><a href="/es/pinball-picker/">Sorteo de canicas</a><a href="/es/random-group-game/">Grupos aleatorios</a><a href="/es/duck-race/">Carrera de patos</a><a href="/es/random-order/">Orden aleatorio</a><a href="/es/circle-escape/">Escape de banderas</a></nav><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -2199,11 +2199,8 @@
 
       function applyI18n() {
         document.documentElement.lang = state.locale;
-        document.title = t('title');
         ui.metaDescription.setAttribute('content', t('metaDescription'));
-        ui.metaOgTitle.setAttribute('content', t('metaOgTitle'));
         ui.metaOgDescription.setAttribute('content', t('metaOgDescription'));
-        ui.metaTwitterTitle.setAttribute('content', t('metaTwitterTitle'));
         ui.metaTwitterDescription.setAttribute('content', t('metaTwitterDescription'));
 
         ui.navSpin.textContent = t('navSpin');
@@ -2221,7 +2218,6 @@
         ui.langCurrentFlag.src = getLocaleFlagUrl(state.locale);
         ui.langCurrentFlag.alt = (localeNames[state.locale] && localeNames[state.locale].en) || state.locale;
 
-        ui.heroTitle.textContent = t('heroTitle');
         ui.heroSubtitle.textContent = t('heroSubtitle');
         ui.controlsTitle.textContent = t('controlsTitle');
         ui.assetStatus.textContent = state.assets.ready ? t('assetReady') : t('assetLoading');
@@ -2811,7 +2807,7 @@
     <a href="/es/coinflip/" style="margin-right:12px">Moneda</a>
     <a href="/es/dice/">Dados</a>
   </nav>
-  <script src="/assets/js/pick-core.js"></script>
+  <script src="/assets/js/pick-core.js?v=draw1"></script>
   <script src="/assets/js/pick-tools.js"></script>
 </body>
 </html>

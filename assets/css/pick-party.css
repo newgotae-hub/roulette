@@ -3,12 +3,12 @@ body[data-rp-page=party] main{width:var(--rp-width);margin:auto;position:relativ
 body[data-rp-page=party] main>[data-rp-heading]{height:120px;width:100%;padding:0}
 body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:32px}
 .party-modes{display:flex;gap:9px;position:absolute;left:50%;top:26px;transform:translateX(-50%);width:53%;max-width:670px}
-.party-modes button{border:1px solid #dce1ef;background:white;border-radius:16px;display:flex;gap:12px;padding:11px 15px;flex:auto;align-items:center;justify-content:center;font-weight:760;font-size:16px;line-height:1.4;white-space:nowrap;color:#273453;text-align:start;min-height:68px}
-.party-modes button:hover{border-color:#928af7}
-.party-modes button[aria-pressed=true]{color:#4338cf;border-color:#6960ef;background:#f0efff;box-shadow:0 0 0 1px #6960ef}
-.party-modes button svg{flex:none;width:38px;height:38px}
+.party-modes :is(button,a){border:1px solid #dce1ef;background:white;border-radius:16px;display:flex;gap:12px;padding:11px 15px;flex:auto;align-items:center;justify-content:center;font-weight:760;font-size:16px;line-height:1.4;white-space:nowrap;color:#273453;text-align:start;min-height:68px}
+.party-modes :is(button,a):hover{border-color:#928af7}
+.party-modes :is(button,a):is([aria-pressed=true],[aria-current=page]){color:#4338cf;border-color:#6960ef;background:#f0efff;box-shadow:0 0 0 1px #6960ef}
+.party-modes :is(button,a) svg{flex:none;width:38px;height:38px}
 .party-modes small{font-size:12.5px;font-weight:570;color:#69738e;margin-top:2px;display:block}
-.party-modes [aria-pressed=true] small{color:#5851af}
+.party-modes :is([aria-pressed=true],[aria-current=page]) small{color:#5851af}
 .party-layout{display:grid;gap:18px;grid-template-columns:minmax(258px,1fr) minmax(0,2.36fr) minmax(238px,1fr);align-items:stretch}
 .party-card,.party-arena{min-width:0}
 .party-card{border:1px solid var(--rp-line);background:white;border-radius:21px;display:flex;flex-direction:column;overflow:hidden;box-shadow:0 3px 15px #283d6405}
@@ -101,18 +101,18 @@ body[data-rp-page] .party-layout .warn{color:#ab3124!important}
   .party-reading{gap:12px 18px;margin-top:26px}
 }
 @media(min-width:951px) and (max-width:1160px){
-.party-layout{gap:12px;grid-template-columns:225px minmax(0,1fr) 220px}.party-modes{width:57%}.party-modes button{font-size:14px;gap:7px;padding:9px}.party-modes button svg{width:30px}.party-heading{padding-inline:12px}.party-heading h2{font-size:15px}.party-heading h2>svg{display:none}
+.party-layout{gap:12px;grid-template-columns:225px minmax(0,1fr) 220px}.party-modes{width:57%}.party-modes :is(button,a){font-size:14px;gap:7px;padding:9px}.party-modes :is(button,a) svg{width:30px}.party-heading{padding-inline:12px}.party-heading h2{font-size:15px}.party-heading h2>svg{display:none}
 }
 @media(min-width:951px) and (max-height:795px){
-body[data-rp-page=party] main>[data-rp-heading]{height:93px}.party-modes{top:14px}.party-modes button{min-height:63px;padding-block:8px}
+body[data-rp-page=party] main>[data-rp-heading]{height:93px}.party-modes{top:14px}.party-modes :is(button,a){min-height:63px;padding-block:8px}
 }
 @media(max-width:950px){
 body[data-rp-page=party]{--rp-width:min(700px,calc(100% - 32px))}
 body[data-rp-page=party] main>[data-rp-heading]{height:68px}
 body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:25px}
 .party-modes{position:static;transform:none;width:100%;max-width:none;gap:6px;margin-bottom:13px}
-.party-modes button{padding:8px 4px;font-size:14px;gap:5px;min-height:60px;white-space:normal;flex:1;line-height:1.25;word-break:keep-all}
-.party-modes button svg{width:28px;height:30px}.party-modes small{font-size:12px}
+.party-modes :is(button,a){padding:8px 4px;font-size:14px;gap:5px;min-height:60px;white-space:normal;flex:1;line-height:1.25;word-break:keep-all}
+.party-modes :is(button,a) svg{width:28px;height:30px}.party-modes small{font-size:12px}
 .party-layout{grid-template-columns:1fr 1fr;gap:14px}
 .party-arena{grid-area:1/1/2/-1}
 #party-input{grid-area:2/1}#party-output{grid-area:2/2}
@@ -130,13 +130,13 @@ body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:25px}
 .party-layout:has(#party-finish:not([hidden])) #party-input{grid-area:3/1}
 #party-results{max-height:320px;min-height:100px;flex:auto;height:auto}
 .party-empty{min-height:110px}
-.party-modes button{font-size:13px;flex-direction:column;text-align:center;border-radius:12px;gap:2px;min-height:81px}
+.party-modes :is(button,a){font-size:13px;flex-direction:column;text-align:center;border-radius:12px;gap:2px;min-height:81px}
 .party-modes small{font-size:11.5px}.party-modes svg{display:block}
 .party-heading{min-height:50px;padding-block:8px}
 #party-names{height:119px}#party-edit{padding-block:10px}
 #party-option{padding:11px 16px}
 }
-@media(max-width:370px){.party-modes button{font-size:12px}.party-modes small{font-size:11px}}
+@media(max-width:370px){.party-modes :is(button,a){font-size:12px}.party-modes small{font-size:11px}}
 @media(prefers-reduced-motion:reduce){#party-start{transition:none}}
 /* Group names and capacities are editable before a round. */
 #party-option{display:block;padding:12px 15px}
@@ -156,44 +156,44 @@ body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:25px}
 #party-input #party-names{height:130px}
 #party-edit{min-height:207px}
 .party-modes{width:72%;max-width:945px}
-.party-modes button{gap:8px;padding-inline:9px;font-size:15px}
-.party-modes button svg{width:32px;height:32px}
+.party-modes :is(button,a){gap:8px;padding-inline:9px;font-size:15px}
+.party-modes :is(button,a) svg{width:32px;height:32px}
 @media(min-width:951px) and (max-width:1200px){
-.party-modes{width:70%}.party-modes button{gap:3px;padding-inline:4px;font-size:13px}
-.party-modes button svg{width:23px;height:23px}
+.party-modes{width:70%}.party-modes :is(button,a){gap:3px;padding-inline:4px;font-size:13px}
+.party-modes :is(button,a) svg{width:23px;height:23px}
 body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:24px}
 #party-option{padding:12px 9px}.quota-title{flex-wrap:wrap}
 }
 @media(max-width:950px){
 .party-modes{width:100%;gap:6px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
-.party-modes button{padding:6px 1px;font-size:13px;flex-direction:column;text-align:center;gap:3px;min-width:0}
-.party-modes button svg{height:28px;width:29px}
+.party-modes :is(button,a){padding:6px 1px;font-size:13px;flex-direction:column;text-align:center;gap:3px;min-width:0}
+.party-modes :is(button,a) svg{height:28px;width:29px}
 #party-quotas input{font-size:16px}
 }
 @media(max-width:610px){
-.party-modes button{font-size:12.5px;min-height:70px}
+.party-modes :is(button,a){font-size:12.5px;min-height:70px}
 .party-modes small{display:none}
 #party-input #party-names{height:115px}
 }
-@media(max-width:380px){.party-modes button{font-size:11.5px}}
+@media(max-width:380px){.party-modes :is(button,a){font-size:11.5px}}
 #party-rules{display:grid;gap:7px;padding:14px 16px;background:#f8f9ff;border-top:1px solid var(--rp-line)}
 #party-rules[hidden]{display:none}
 #party-rules button{font-size:14px;min-height:42px;font-weight:650;text-align:start;padding:7px 13px;display:flex;align-items:center;gap:10px;border:1px solid var(--rp-line);background:white;border-radius:11px;color:#3a4766}
 #party-rules button:before{content:"";flex:none;width:14px;height:14px;border:1px solid #a5aaca;border-radius:50%}
 #party-rules button[aria-pressed=true]{border-color:#675fec;background:#efeeff;color:#4136ce}
 #party-rules button[aria-pressed=true]:before{background:white;border:4px solid #594deb}
-.party-modes button,.party-modes span,.party-heading h2{min-width:0;white-space:normal;overflow-wrap:anywhere}
+.party-modes :is(button,a),.party-modes span,.party-heading h2{min-width:0;white-space:normal;overflow-wrap:anywhere}
 .party-heading svg,.party-actions svg{flex:none}
 .quota-title{flex-wrap:wrap}
 #party-start{line-height:1.2;padding:6px 8px}
 @media(min-width:951px){
 html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));top:60px;transform:translate(-50%,-50%)}
-html:not(:lang(ko)) .party-modes button{font-size:14px;line-height:1.2;padding:6px;gap:6px}
+html:not(:lang(ko)) .party-modes :is(button,a){font-size:14px;line-height:1.2;padding:6px;gap:6px}
 html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] .rp-head-copy{max-width:13%}
 html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:clamp(15px,1.5vw,22px);overflow-wrap:anywhere;line-height:1.18}
 }
 @media(min-width:951px) and (max-width:1150px){html:not(:lang(ko)) .party-modes small{display:none}}
-@media(max-width:610px){html:not(:lang(ko)) .party-modes button{font-size:11.5px}}
+@media(max-width:610px){html:not(:lang(ko)) .party-modes :is(button,a){font-size:11.5px}}
 
 @media(min-width:951px){body[data-rp-page=party] .rp-head-actions{max-width:13%}body[data-rp-page=party] #rp-full{white-space:normal;line-height:1.22;overflow-wrap:anywhere}#rp-full svg{flex:none}}
 

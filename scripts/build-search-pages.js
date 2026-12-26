@@ -1,0 +1,98 @@
+// Run after localization. Use --check in CI to catch stale game or metadata changes.
+const fs = require('node:fs');
+const path = require('node:path');
+const content = require('./search-copy.json');
+const routes = require('./draw-routes.json');
+const tools = ['', 'luckydraw/', 'ladder/', 'team-generator/', 'coinflip/', 'dice/', 'games/'];
+const root = path.join(__dirname,'..');
+const esc = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
+const directory = lang => lang==='ko' ? '/' : '/'+lang+'/';
+const file = dir => path.join(root,dir,'index.html');
+const read = dir => fs.readFileSync(file(dir),'utf8').replace(/\r\n/g,'\n');
+function write(dir, html) {
+  if(fs.existsSync(file(dir)) && read(dir)===html)return;
+  if(process.argv.includes('--check'))throw Error('Regenerate '+dir);
+  fs.mkdirSync(path.dirname(file(dir)),{recursive:true});
+  fs.writeFileSync(file(dir),html);
+}
+function stripLinks(page) {
+  return page.replace(/<!--draw-links-->[\s\S]*?<!--\/draw-links-->/g,'');
+}
+function links(page,lang) {
+  const base=directory(lang);
+  const names=content[lang].titles;
+  const heading=read(base+'party/').match(/<h1[^>]*>([^<]+)/)[1];
+  const anchors=Object.values(routes).map((slug,i)=>'<a href="'+base+slug+'/">'+esc(names[7+i])+'</a>');
+  const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
+  page=stripLinks(page);
+  if(!page.includes('href="/assets/css/draw-links.css"'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');
+  return page.replace('</main>',block+'</main>');
+}
+function meta(page,title,h1,desc) {
+  return page.replace(/(<title\b[^>]*>)[^<]*(<\/title>)/, '$1'+esc(title)+'$2')
+    .replace(/(<h1\b[^>]*>)[\s\S]*?(<\/h1>)/,'$1'+esc(h1)+'$2')
+    .replace(/(<meta [^>]*(?:property|name)="((?:og:|twitter:)?(?:title|description))" content=")([^"]*)"/g,
+      (m,start,key,old)=>start+(key.endsWith('title')?esc(title):desc?esc(desc):old)+'"')
+    .replace(/(<script type="application\/ld\+json">)([\s\S]*?)(<\/script>)/g,(all,start,json,end)=>{
+      const app=JSON.parse(json);
+      if(app['@type']!=='SoftwareApplication')return all;
+      app.name=h1;
+      if(desc)app.description=desc;
+      return start+'\n'+JSON.stringify(app,null,2)+'\n'+end;
+    });
+}
+function version(page) {
+  return page.replace(/(\/assets\/(?:js\/(?:pick-party|pick-core|lotto|team-generator-i18n|ladder)\.js|css\/pick-party\.css))(?:\?v=[^"]*)?"/g,'$1?v=draw1"');
+}
+function preview(html) {
+  if(html.includes('property="og:image"'))return html;
+  const tags=['<meta property="og:image" content="https://randomly-pick.com/og/rp.png">'];
+  for(const [key,pattern] of [['title',/<title[^>]*>([^<]+)</],['description',/name="description" content="([^"]+)"/],['url',/rel="canonical" href="([^"]+)"/]]){
+    const value=html.match(pattern)?.[1];
+    if(value && !html.includes('property="og:'+key+'"'))tags.push('<meta property="og:'+key+'" content="'+value+'">');
+  }
+  return html.replace('</head>',tags.join('\n')+'\n</head>');
+}
+function build(lang,{titles,copy}) {
+  const base=directory(lang);
+  const party=base+'party/';
+  for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){
+    const url=base+dir+'/';
+    write(url,preview(read(url)));
+  }
+  const source=version(links(preview(read(party)),lang));
+  write(party,source);
+  Object.entries(routes).forEach(([key,slug],i)=>{
+    let page=stripLinks(source).replace(/<head[^>]*>[\s\S]*?<\/head>/,head=>head.replaceAll('/party/', '/'+slug+'/').replace('pick-language.js"','pick-language.js?v=draw1"'))
+      .replace('<body ','<body data-entry="'+key+'" ');
+    const name=page.match(new RegExp('data-game="'+key+'"[^>]*>[\\s\\S]*?<span>([^<]+)'))[1];
+    const label=titles[7+i];
+    const title=label+(name===label?'':' · '+name)+' | Randomly Pick';
+    page=meta(page,title,label,copy[2+i])
+      .replace(/<button type="button" data-game="(\w+)" aria-pressed="\w+">([\s\S]*?)<\/button>/g,
+        (_,mode,inside)=>'<a data-game="'+mode+'" href="'+base+routes[mode]+'/"'+(key===mode?' aria-current="page"':'')+'>'+inside+'</a>')
+      .replace(/(<h2 id="party-guide-title"[^>]*>[^<]+<\/h2>)/,'$1<p class="draw-tip">'+esc(copy[2+i])+'</p>');
+    if(!page.includes('class="draw-tip"') || (page.match(/<a data-game=/g)||[]).length!==5)throw Error(lang+slug);
+    // Put the instructions for this game before examples for related games.
+    if(['race','bridge','orbit'].includes(key)){
+      page=page.replace(/(<div class="party-classroom">[\s\S]*?)(<div class="party-explain">[\s\S]*?<\/div>)/,'$2$1');
+    } else if(key==='market'){
+      page=page.replace(/(<div class="party-classroom">)(<div><h3>[\s\S]*?<\/dl><\/div>)(<div><h3>[\s\S]*?<\/dl><p>[\s\S]*?<\/p><\/div>)/,'$1$3$2');
+    }
+    write(base+slug+'/',page);
+  });
+  const ko=['룰렛 돌리기 · 랜덤 돌림판 뽑기','랜덤 번호 추첨기 · 무작위 번호 뽑기와 로또 6/45','사다리타기 게임 · 엑셀 명단으로 사다리 뽑기','랜덤 팀 나누기 · 점수로 균형 맞추기','동전 던지기 · 앞면 뒷면 코인 토스','주사위 굴리기 · 3D 주사위 1~12개','무료 미니게임 모음'];
+  tools.forEach((suffix,i)=>{
+    const dir=base+suffix;
+    const name=titles[i];
+    const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
+    let page=version(links(read(dir),lang));
+    page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
+    if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');
+    if(i===4||i===5)page=page.replace(/^ +(?:document.title = t\('title'\)|ui.meta(?:Og|Twitter)Title.setAttribute\('content', t\('[^']+'\)\)|ui.heroTitle.textContent = t\('heroTitle'\));\n/gm,'');
+    write(dir,page);
+  });
+}
+module.exports={links,stripLinks,preview};
+if(require.main===module)for(const [lang,words] of Object.entries(content))build(lang,words);
+

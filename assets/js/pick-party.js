@@ -19,8 +19,9 @@
     bus:[{name:T('1등','1st'),n:1},{name:T('2등','2nd'),n:3}],
     market:shops.slice(0,3).map(name=>({name,n:1}))
   };
-  const completed=new Map();
-  const modeKey=()=>Object.hasOwn(rules,location.hash.slice(1))?location.hash.slice(1):'bus';
+  const completed=new Map(), renamed=new Set();
+  const entry=document.body.dataset.entry;
+  const modeKey=()=>entry||(Object.hasOwn(rules,location.hash.slice(1))?location.hash.slice(1):'bus');
   for(const [key,symbol] of [['clear','trash-2'],['export','download']])$(key).insertAdjacentHTML('afterbegin',icon(symbol,15));
   $('input').querySelector('h2').insertAdjacentHTML('afterbegin',icon('users-round',18));
   let mode=modeKey(),list=[],round=null,preview=null,playing=false,speed=1,frame=0,remaining=0,last=0,audio=null,sound=true,copyTimer;
@@ -65,7 +66,7 @@
       num.type='number';num.min=1;num.max=60;num.value=g.n;
       num.setAttribute('aria-label',T('인원 ','Capacity ')+(i+1));
       unit.textContent=T('명','');
-      name.oninput=()=>{g.name=name.value;invalidate()};
+      name.oninput=()=>{renamed.add(mode);g.name=name.value;invalidate()};
       num.oninput=()=>{
         g.n=Number(num.value);
         if(mode==='market')marketAuto=false;else busAuto=false;
@@ -157,7 +158,7 @@
     $('hint').classList.toggle('warn',!playerCountOK()&&list.length>0);
     $('example').hidden=!!list.length;
     $('result-title').textContent=survival()?T('생존 순위','Survival order'):rules[mode][1];
-    for(const btn of modes)btn.setAttribute('aria-pressed',String(btn.dataset.game===mode));
+    if(!entry)for(const btn of modes)btn.setAttribute('aria-pressed',String(btn.dataset.game===mode));
     canvas.setAttribute('aria-label',modes.find(b=>b.dataset.game===mode).textContent);
     document.body.dataset.mode=mode;quotaUI();
     if(completed.has(mode)){round=completed.get(mode);finish(true);return}
@@ -277,8 +278,8 @@
       getSelection().removeAllRanges();getSelection().addRange(range);setStatus(T('선택한 결과를 Ctrl+C로 복사하세요.','Press Ctrl+C to copy the selection.'));
     }
   };
-  for(const b of modes)b.onclick=()=>change(b.dataset.game);
-  window.addEventListener('hashchange',()=>change(modeKey()));
+  if(!entry)for(const b of modes)b.onclick=()=>change(b.dataset.game);
+  if(!entry)window.addEventListener('hashchange',()=>change(modeKey()));
   $('start').onclick=()=>playing?skip():play();
   $('replay').onclick=()=>play(true);
   $('speed').onclick=()=>{speed=speed===1?2:speed===2?3:1;$('speed').textContent=speed+'×'};
@@ -297,15 +298,28 @@
   });
   roster.addEventListener('input',update);
   // Same-tab language changes keep a user's list off the URL.
-  for(const a of document.querySelectorAll('#rp-languages a'))a.addEventListener('click',e=>{
+  for(const a of document.querySelectorAll('#rp-languages a, .party-modes a, .draw-links a, .rp-header a[href$="/party/"]'))a.addEventListener('click',e=>{
+    if(playing && a.closest('.party-modes')){e.preventDefault();return}
     if(e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
-    try{sessionStorage.setItem('rp:party',JSON.stringify({created:Date.now(),ring,names:roster.dataset.example?null:list}))}catch{}
+    try{sessionStorage.setItem('rp:party',JSON.stringify({created:Date.now(),ring,speed,sound,busAuto,marketAuto,bus:busAuto&&!renamed.has('bus')?null:groups.bus,market:marketAuto&&!renamed.has('market')?null:groups.market,names:roster.dataset.example?null:list}))}catch{}
   });
   let initial=null;
   try{
     const value=sessionStorage.getItem('rp:party');sessionStorage.removeItem('rp:party');
     if(value){
-      const {names,created,ring:rule}=JSON.parse(value);
+      const saved=JSON.parse(value);
+      const {names,created,ring:rule}=saved;
+      if(Date.now()-created<90000){
+        if([1,2,3].includes(saved.speed)){$('speed').textContent=saved.speed+'×';speed=saved.speed}
+        if(typeof saved.sound==='boolean')sound=saved.sound;
+        for(const key of ['market','bus']){
+          const rows=saved[key];
+          if(!Array.isArray(rows)||!rows.length||rows.length>(key==='market'?5:60))continue;
+          if(!rows.every(g=>typeof g?.name==='string'&&Number.isInteger(g.n)&&g.n>0&&g.n<=60))continue;
+          groups[key]=rows;renamed.add(key);
+          if(key==='market')marketAuto=saved.marketAuto===true;else busAuto=saved.busAuto===true&&rows.length===2;
+        }
+      }
       if(Date.now()-created<90000&&['escape','triple','survival'].includes(rule))ring=rule;
       if(Date.now()-created<90000&&Array.isArray(names)&&names.every(x=>typeof x==='string'))initial=names;
     }

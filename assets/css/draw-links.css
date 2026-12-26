@@ -1,0 +1,12 @@
+.draw-links{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:center;gap:.4rem 1rem;margin:1.8rem auto;max-width:1100px;padding:1rem 0;border-block-start:1px solid #dce1ef;font:500 15px/1.5 system-ui,sans-serif}
+.draw-links a{padding:.4rem .15rem;color:#414d73;text-decoration:underline;text-decoration-color:#c2cae1;text-underline-offset:4px}
+.draw-links a:first-child{color:#423bb2;font-weight:750}
+.draw-links a:is(:focus-visible,:hover){color:#423bb2;text-decoration-color:currentColor}
+html[lang] body[data-rp-page=party][data-entry] main>[data-rp-heading]{height:auto;padding-block:18px}
+html[lang] body[data-rp-page=party][data-entry] main>[data-rp-heading] .rp-head-copy{max-width:100%}
+html[lang] body[data-rp-page=party][data-entry] main>[data-rp-heading] #hero-title{font-size:clamp(22px,2.2vw,32px);line-height:1.25}
+body[data-entry] .party-modes{position:static;transform:none;width:100%;max-width:none;margin:0 0 14px;display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+body[data-entry] .party-modes a{min-width:0;text-decoration:none;white-space:normal;overflow-wrap:anywhere}
+body[data-entry] .party-modes a span{min-width:0}
+body[data-entry] .draw-tip{max-width:75ch;line-height:1.65;margin:12px 0 20px}
+@media(max-width:760px){body[data-entry] .party-modes a{padding:7px 3px;flex-direction:column;font-size:12px;gap:3px;text-align:center}body[data-entry] .party-modes small{display:none}}

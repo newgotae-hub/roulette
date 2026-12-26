@@ -378,12 +378,7 @@
 
   function applyI18n() {
     document.documentElement.lang = state.locale;
-    document.title = t("seoTitle");
-    ui.metaDescription.setAttribute("content", t("seoDesc"));
-    ui.metaOgTitle.setAttribute("content", t("seoOgTitle"));
-    ui.metaOgDescription.setAttribute("content", t("seoOgDesc"));
-    ui.metaTwitterTitle.setAttribute("content", t("seoTwitterTitle"));
-    ui.metaTwitterDescription.setAttribute("content", t("seoTwitterDesc"));
+
 
     ui.navSpin.textContent = t("navSpin");
     ui.navLotto.textContent = t("navLotto");
@@ -391,7 +386,6 @@
     if (ui.navCoin) ui.navCoin.textContent = t("navCoin");
     if (ui.navDice) ui.navDice.textContent = t("navDice");
     ui.fullscreenHintText.textContent = t("fullscreenHint");
-    ui.heroTitle.textContent = t("heroTitle");
     ui.heroSub.textContent = t("heroSub");
     ui.guideTitle.textContent = t("guideTitle");
     ui.guideSubtitle.textContent = t("guideSubtitle");

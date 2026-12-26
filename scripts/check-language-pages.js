@@ -24,7 +24,7 @@ for (const suffix of routes) {
     const fail = reason => errors.push(file+' '+reason);
     if (!head.includes('<html lang="'+lang+'"')) fail('document language');
     if (!/<title\b[^>]*>[^<]+<\/title>/.test(head) || !/name="description" content="[^"]+"/.test(head)) fail('title or description');
-    if ((head.match(/src="\/assets\/js\/pick-language.js"/g)||[]).length!==1) fail('language script');
+    if ((head.match(/src="\/assets\/js\/pick-language\.js(?:\?v=[\w-]+)?"/g)||[]).length!==1) fail('language script');
     for (const match of head.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
       const item = JSON.parse(match[1]);
       if (item['@type'] === 'SoftwareApplication' && !item.description?.trim()) fail('empty app description');

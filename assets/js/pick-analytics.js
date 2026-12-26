@@ -9,7 +9,7 @@
   const lang = document.documentElement.lang;
   const prefix = lang === 'ko' ? '/' : '/' + lang + '/';
   const route = location.pathname.slice(prefix.length).replace(/index\.html$/, '');
-  const match = /^(party|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
+  const match = /^(pinball-picker|random-group-game|duck-race|random-order|circle-escape|party|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
   if (!match || !location.pathname.startsWith(prefix)) return;
   const page = match[1];
   const tagUrl = 'https://www.googletagmanager.com/gtag/js?id=' + id;
@@ -37,7 +37,7 @@
   });
   document.head.appendChild(script);
 
-  if (page === 'party') {
+  if (/^(party|pinball-picker|random-group-game|duck-race|random-order|circle-escape)$/.test(page)) {
     const modes = ['bus', 'market', 'bridge', 'orbit', 'race'];
     document.addEventListener('rp:round', ({detail}) => {
       if (!modes.includes(detail?.mode) || !['start', 'complete', 'replay'].includes(detail.action)) return;

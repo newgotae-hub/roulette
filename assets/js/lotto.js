@@ -1306,14 +1306,10 @@
     if (el) el.textContent = t(key);
   }
 
+  const numberHeading = document.getElementById('hero-title').textContent;
   function applyI18n() {
     document.documentElement.lang = state.locale;
-    document.title = t('title');
-    document.getElementById('meta-description').content = t('desc');
-    document.getElementById('meta-og-title').content = t('ogTitle');
-    document.getElementById('meta-og-description').content = t('ogDesc');
-    document.getElementById('meta-twitter-title').content = t('twTitle');
-    document.getElementById('meta-twitter-description').content = t('twDesc');
+
 
     setText('nav-spin', 'navSpin');
     setText('nav-lotto', 'navLotto');
@@ -1321,8 +1317,6 @@
     setText('nav-coin', 'navCoin');
     setText('nav-dice', 'navDice');
     setText('nav-guide', 'navGuide');
-    setText('hero-title', 'heroTitle');
-    setText('hero-subtitle', 'heroSubtitle');
     setText('tab-btn-basic', 'tabBasic');
     setText('tab-btn-custom', 'tabCustom');
     setText('label-total-balls', 'labelTotalBalls');
@@ -1386,7 +1380,7 @@
   function applyModeHeading() {
     const titleEl = document.getElementById('hero-title');
     if (!titleEl) return;
-    titleEl.textContent = state.mode === 'custom' ? t('heroTitleCustom') : t('heroTitle');
+    titleEl.textContent = state.mode === 'custom' ? t('heroTitleCustom') : numberHeading;
   }
 
   function updateCustomHint() {

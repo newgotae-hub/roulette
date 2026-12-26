@@ -26,7 +26,7 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = () => {context.redirected = true;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=draw1')) {
     analytics.runInContext(context);
     analytics.runInContext(context);
   }
@@ -40,7 +40,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const lang = html.match(/<html lang="([^"]+)"/)[1];
   const page = file.replace(/index\.html$/, '').slice(lang === 'ko' ? 0 : lang.length + 1);
   const {scripts, queue, listeners} = visit(url + '?name=PRIVATE#PRIVATE', lang);
-  if (!/^(games|party|team-generator)\//.test(page)) {
+  if (!/^(games|party|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(page)) {
     assert.equal(scripts.length, 0, file);
     if (html.includes(id)) legacy++; else other++;
     continue;
@@ -52,7 +52,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert.equal(queue[1][0], 'config');
   assert.equal(queue[1][1], id);
   assert.equal(queue[1][2].page_location, url);
-  if (page === 'party/') {
+  if (/^(party|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\/$/.test(page)) {
     for (const mode of ['bus','market','orbit','bridge','race','PRIVATE']) {
       for (const action of ['start','complete','replay','PRIVATE']) {
         listeners['rp:round']({detail:{mode,action,name:'PRIVATE',result:'PRIVATE'}});
@@ -71,7 +71,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   assert(!JSON.stringify(queue).includes('PRIVATE'));
   if (page === 'team-generator/') teams++; else games++;
 }
-assert.deepEqual([games,teams,legacy,other],[288,18,90,198]);
+assert.deepEqual([games,teams,legacy,other],[378,18,90,198]);
 const prod = 'https://randomly-pick.com/party/';
 assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
 assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);

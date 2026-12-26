@@ -742,7 +742,7 @@ for (const locale of LOCALES) {
   for (const slug of LEGAL_PAGES) {
     const file = filesystemPath(locale, slug);
     ensureDir(file);
-    fs.writeFileSync(file, renderers[slug](locale), 'utf8');
+    fs.writeFileSync(file, require('./build-search-pages').preview(renderers[slug](locale)), 'utf8');
   }
 }
 
