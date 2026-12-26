@@ -71,5 +71,38 @@
     }
     return entries;
   }
-  return {limit,firstRound,build,record};
+  const defaultPlan=Object.freeze({courts:2,start:540,minutes:15,rest:0,solo:false});
+  const within=(v,min,max)=>Number.isInteger(v)&&min<=v&&v<=max;
+  function validPlan(plan){
+    return !!plan&&within(plan.courts,1,16)&&within(plan.start,0,1439)&&
+      within(plan.minutes,1,360)&&within(plan.rest,0,180)&&typeof plan.solo==='boolean';
+  }
+  // Reserve full slots, including changeovers. No team can be called twice at
+  // the same time, even before the participants in later rounds are known.
+  function schedule(board,plan=defaultPlan){
+    if(!validPlan(plan))throw RangeError('Invalid time or court count');
+    const {courts,start,minutes,rest,solo}=plan;
+    const rows=[];
+    let slots=0,end=start;
+    for(const [depth,round] of board.rounds.entries()){
+      if(depth)end+=rest;
+      const live=round.filter(m=>!m.bye);
+      const medals=!!board.third&&live[0]===board.final;
+      if(medals)live.unshift(board.third);
+      const capacity=medals&&solo?1:courts;
+      for(let i=0;i<live.length;i++){
+        const slot=Math.floor(i/capacity);
+        rows.push({match:live[i],court:i%capacity+1,start:end+slot*minutes,slot:slots+slot});
+      }
+      const waves=Math.ceil(live.length/capacity);
+      slots+=waves;
+      end+=waves*minutes;
+    }
+    return {rows,end,slots};
+  }
+  function time(value){
+    const two=n=>String(n).padStart(2,'0');
+    return two(Math.floor(value/60)%24)+':'+two(value%60)+(value>=1440?' (+'+Math.floor(value/1440)+')':'');
+  }
+  return {limit,firstRound,build,record,defaultPlan,validPlan,schedule,time};
 });

@@ -34,7 +34,7 @@
 <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-bracket.css?v=4bdfa149e8">
+<link rel="stylesheet" href="/assets/css/pick-bracket.css?v=66428f3cfd">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"토너먼트 대진표 만들기","inLanguage":"ko","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"엑셀 명단이나 팀 나누기 결과로 대진표를 만드세요. 승자를 누르면 다음 라운드로 올라갑니다.","url":"https://randomly-pick.com/bracket-maker/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head><body data-rp-page="bracket-maker">
 <a class="ev-skip" href="#ev-tool">토너먼트 대진표 만들기</a>
@@ -63,7 +63,25 @@
 <div class="ev-toolbar"><h2 id="ev-progress"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
 <div class="ev-actions"><button type="button" class="ev-button " id="undo" aria-label="실행 취소" title="실행 취소"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="reset" aria-label="결과 지우기" title="결과 지우기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="저장한 대진표 열기" title="저장한 대진표 열기"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="대진표 파일 저장" title="대진표 파일 저장"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>인쇄</span></button></div>
 <input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="br-navigation">
+<div class="ev-choice" role="group" aria-label="토너먼트 대진표 만들기">
+<button type="button" class="ev-button " id="br-tree-mode"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>대진표</span></button><button type="button" class="ev-button " id="br-time-mode"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>경기 시간표</span></button>
+</div>
 <div class="draw-info"><p id="draw-tip">승자를 누르거나 연필로 점수를 입력하세요.</p><span id="draw-meta"></span></div>
+<div id="br-end" role="status" hidden>종료 예정 <bdi id="br-end-time" dir="ltr"></bdi></div>
+</div>
+<div id="br-timing" hidden>
+<div class="br-fields">
+<label>경기장 수<input type="number" inputmode="numeric" id="br-courts" min="1" max="16" step="1" required></label>
+<label>시작 시각<input type="time" id="br-start" required></label>
+<label>경기 간격(분)<input type="number" inputmode="numeric" id="br-minutes" min="1" max="360" step="1" required></label>
+<label>라운드 사이 휴식(분)<input type="number" inputmode="numeric" id="br-rest" min="0" max="180" step="1" required></label>
+</div>
+<label class="ev-check" hidden id="br-standalone"><input id="br-solo" type="checkbox">3·4위전이 끝난 뒤 결승 시작</label>
+<p id="br-invalid" hidden role="alert">시작 시각을 정하고 경기장은 1~16개, 경기 간격은 1~360분, 휴식은 0~180분으로 입력하세요.</p>
+<p class="br-note" id="br-rule">경기 간격에는 교대 시간도 포함하세요. 부전승은 시간을 차지하지 않으며, 각 라운드의 마지막 경기가 끝나야 다음 라운드를 시작합니다.</p>
+<div class="br-fixtures" role="region" tabindex="0" aria-label="경기 시간표"></div>
+</div>
 <div class="br-view" tabindex="0" role="region" aria-label="토너먼트 대진표 만들기" dir="ltr"><div id="tree"></div></div>
 <div class="ev-line br-footer">
 <select id="round-picker" aria-label="경기"></select>
@@ -96,15 +114,16 @@
 <div><h2>부전승</h2><p>6팀이 참가하면 8칸짜리 대진표에서 두 팀이 부전승으로 준결승에 올라갑니다. 1라운드 두 경기와 준결승 두 경기, 결승 한 경기를 치르면 우승이 정해져요. 3·4위전을 열면 한 경기가 늘어납니다.</p></div>
 <div><h2>시드 순서</h2><p>순위가 있다면 1위부터 적고 시드 순서를 선택하세요. 8팀 대회에서는 1위와 8위, 4위와 5위가 같은 쪽에서 시작합니다. 팀 나누기에서 넘어온 팀 번호는 실력 순위가 아니므로 순위가 없다면 대진을 섞으세요.</p></div>
 <div><h2>점수 입력</h2><p>승자를 잘못 눌렀다면 실행 취소를 누르세요. 준결승 승자를 바꾸면 상대가 달라진 결승과 3·4위전 기록도 지워집니다. 나중에 이어 하려면 대진표 파일을 저장하고, 게시용은 인쇄 메뉴에서 PDF를 선택하세요.</p></div>
+<div><h2>경기 시간표</h2><p>8팀이 경기장 두 곳에서 교대까지 15분씩 뛰면 8강은 두 번에 나눠 30분, 준결승과 결승은 각각 15분이 걸립니다. 오전 9시 시작에 라운드 사이 5분씩 쉬면 10시 10분에 끝나요. 결승을 단독으로 열고 3·4위전도 치르면 10시 25분에 끝납니다.</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/round-robin/">리그전 대진표와 순위표 만들기</a><a href="/team-generator/">랜덤 팀 나누기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/">룰렛 돌리기 · 랜덤 돌림판 뽑기</a></nav>
 </main>
 <footer class="ev-footer"><a id="footer-about" href="/about/">소개</a><a id="footer-guides" href="/guides/">가이드</a><a id="footer-privacy" href="/privacy/">개인정보처리방침</a><a id="footer-terms" href="/terms/">이용약관</a><a id="footer-contact" href="/contact/">문의</a></footer>
-<script type="application/json" id="ev-copy">{"paste":"엑셀 붙여넣기","example":"예시 명단","clear":"비우기","hint":"한 줄에 한 명씩 입력하세요.","undo":"실행 취소","print":"인쇄","column":"이름이 있는 열을 선택하세요","skip":"첫 줄은 제목","all":"모든 칸","apply":"적용","cancel":"취소","privacy":"명단은 이 브라우저에서만 처리해요.","nav":"대진표","title":"토너먼트 대진표 만들기","intro":"엑셀 명단이나 팀 나누기 결과로 대진표를 만드세요. 승자를 누르면 다음 라운드로 올라갑니다.","roster":"참가 명단","teamLink":"팀 나누기","send":"대진표 만들기","members":"팀별 명단","draw":"대진 섞기","original":"입력 순서","seed":"시드 순서","bronze":"3·4위전","matches":"경기","match":"{n}경기","round":"{n}강","quarters":"8강","semis":"준결승","final":"결승","winner":"승자","champion":"우승","bye":"부전승","score":"점수 입력","reset":"결과 지우기","next":"다음 경기","tip":"승자를 누르거나 연필로 점수를 입력하세요.","range":"2~128명 또는 팀을 한 줄에 하나씩 입력하세요.","confirm":"지금까지 기록한 경기 결과를 지우고 새로 시작할까요?","tie":"동점이면 승부를 가린 뒤 승자를 선택하세요.","scoreError":"양쪽 점수에 0부터 9999까지의 정수를 넣어 주세요.","storageError":"팀을 옮기려면 브라우저의 사이트 저장을 허용하세요.","save":"대진표 파일 저장","load":"저장한 대진표 열기","badFile":"이 도구에서 저장한 대진표 파일을 선택하세요.","exampleTeams":["백호","청룡","돌고래","독수리","늑대","불사조","반달곰","매"],"how":"6팀이 참가하면 8칸짜리 대진표에서 두 팀이 부전승으로 준결승에 올라갑니다. 1라운드 두 경기와 준결승 두 경기, 결승 한 경기를 치르면 우승이 정해져요. 3·4위전을 열면 한 경기가 늘어납니다.","seeds":"순위가 있다면 1위부터 적고 시드 순서를 선택하세요. 8팀 대회에서는 1위와 8위, 4위와 5위가 같은 쪽에서 시작합니다. 팀 나누기에서 넘어온 팀 번호는 실력 순위가 아니므로 순위가 없다면 대진을 섞으세요.","record":"승자를 잘못 눌렀다면 실행 취소를 누르세요. 준결승 승자를 바꾸면 상대가 달라진 결승과 3·4위전 기록도 지워집니다. 나중에 이어 하려면 대진표 파일을 저장하고, 게시용은 인쇄 메뉴에서 PDF를 선택하세요."}</script>
+<script type="application/json" id="ev-copy">{"paste":"엑셀 붙여넣기","example":"예시 명단","clear":"비우기","hint":"한 줄에 한 명씩 입력하세요.","undo":"실행 취소","print":"인쇄","column":"이름이 있는 열을 선택하세요","skip":"첫 줄은 제목","all":"모든 칸","apply":"적용","cancel":"취소","privacy":"명단은 이 브라우저에서만 처리해요.","nav":"대진표","title":"토너먼트 대진표 만들기","intro":"엑셀 명단이나 팀 나누기 결과로 대진표를 만드세요. 승자를 누르면 다음 라운드로 올라갑니다.","roster":"참가 명단","teamLink":"팀 나누기","send":"대진표 만들기","members":"팀별 명단","draw":"대진 섞기","original":"입력 순서","seed":"시드 순서","bronze":"3·4위전","matches":"경기","match":"{n}경기","round":"{n}강","quarters":"8강","semis":"준결승","final":"결승","winner":"승자","champion":"우승","bye":"부전승","score":"점수 입력","reset":"결과 지우기","next":"다음 경기","tip":"승자를 누르거나 연필로 점수를 입력하세요.","range":"2~128명 또는 팀을 한 줄에 하나씩 입력하세요.","confirm":"지금까지 기록한 경기 결과를 지우고 새로 시작할까요?","tie":"동점이면 승부를 가린 뒤 승자를 선택하세요.","scoreError":"양쪽 점수에 0부터 9999까지의 정수를 넣어 주세요.","storageError":"팀을 옮기려면 브라우저의 사이트 저장을 허용하세요.","save":"대진표 파일 저장","load":"저장한 대진표 열기","badFile":"이 도구에서 저장한 대진표 파일을 선택하세요.","exampleTeams":["백호","청룡","돌고래","독수리","늑대","불사조","반달곰","매"],"how":"6팀이 참가하면 8칸짜리 대진표에서 두 팀이 부전승으로 준결승에 올라갑니다. 1라운드 두 경기와 준결승 두 경기, 결승 한 경기를 치르면 우승이 정해져요. 3·4위전을 열면 한 경기가 늘어납니다.","seeds":"순위가 있다면 1위부터 적고 시드 순서를 선택하세요. 8팀 대회에서는 1위와 8위, 4위와 5위가 같은 쪽에서 시작합니다. 팀 나누기에서 넘어온 팀 번호는 실력 순위가 아니므로 순위가 없다면 대진을 섞으세요.","record":"승자를 잘못 눌렀다면 실행 취소를 누르세요. 준결승 승자를 바꾸면 상대가 달라진 결승과 3·4위전 기록도 지워집니다. 나중에 이어 하려면 대진표 파일을 저장하고, 게시용은 인쇄 메뉴에서 PDF를 선택하세요.","court":"경기장 {n}","courts":"경기장 수","start":"시작 시각","end":"종료 예정","interval":"경기 간격(분)","timetable":"경기 시간표","rest":"라운드 사이 휴식(분)","solo":"3·4위전이 끝난 뒤 결승 시작","loser":"패자","rule":"경기 간격에는 교대 시간도 포함하세요. 부전승은 시간을 차지하지 않으며, 각 라운드의 마지막 경기가 끝나야 다음 라운드를 시작합니다.","examplePlan":"8팀이 경기장 두 곳에서 교대까지 15분씩 뛰면 8강은 두 번에 나눠 30분, 준결승과 결승은 각각 15분이 걸립니다. 오전 9시 시작에 라운드 사이 5분씩 쉬면 10시 10분에 끝나요. 결승을 단독으로 열고 3·4위전도 치르면 10시 25분에 끝납니다.","invalidPlan":"시작 시각을 정하고 경기장은 1~16개, 경기 간격은 1~360분, 휴식은 0~180분으로 입력하세요."}</script>
 <script src="/assets/js/random.js?v=f5b04def19"></script>
 <script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
 <script src="/assets/js/pick-core.js?v=a716fc9852"></script>
 <script src="/assets/js/pick-events.js?v=58b39948c9"></script>
-<script src="/assets/js/bracket-engine.js?v=2026e78577"></script>
-<script src="/assets/js/pick-bracket.js?v=07f561c2b0"></script>
+<script src="/assets/js/bracket-engine.js?v=dc5c7c71c5"></script>
+<script src="/assets/js/pick-bracket.js?v=66a6d9b915"></script>
 </body></html>

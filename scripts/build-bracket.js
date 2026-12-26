@@ -1,5 +1,11 @@
 const {generate,icon,button,esc,columns,confirmDialog,roster,fileControls,guideSections}=require('./event-page');
-const copy=require('./bracket-copy.json');
+const bracket=require('./bracket-copy.json'),league=require('./league-copy.json');
+const plans=require('./bracket-schedule-copy.json');
+const copy={};
+for(const [lang,labels] of Object.entries(bracket)){
+  const {court,courts,start,end,interval,timetable}=league[lang];
+  copy[lang]={...labels,court,courts,start,end,interval,timetable:lang==='ko'?'경기 시간표':timetable,...plans[lang]};
+}
 generate({
   slug:'bracket-maker', copy,css:['pick-bracket'],scripts:['bracket-engine','pick-bracket'],
   view(ctx){
@@ -15,7 +21,25 @@ ${button('draw',t.draw,'shuffle',false,'ev-main')}
 <section id="bracket" class="ev-panel" aria-labelledby="ev-progress">
 <div class="ev-toolbar"><h2 id="ev-progress">${icon('trophy',20)}<span aria-live="polite"></span></h2>
 <div class="ev-actions">${button('undo',t.undo,'rotate-ccw',true)}${button('reset',t.reset,'trash-2',true)}${fileControls(t)}</div></div>
+<div class="br-navigation">
+<div class="ev-choice" role="group" aria-label="${esc(t.title)}">
+${button('br-tree-mode',t.nav,'trophy')}${button('br-time-mode',t.timetable,'timer')}
+</div>
 <div class="draw-info"><p id="draw-tip">${esc(t.tip)}</p><span id="draw-meta"></span></div>
+<div id="br-end" role="status" hidden>${esc(t.end)} <bdi id="br-end-time" dir="ltr"></bdi></div>
+</div>
+<div id="br-timing" hidden>
+<div class="br-fields">
+<label>${esc(t.courts)}<input type="number" inputmode="numeric" id="br-courts" min="1" max="16" step="1" required></label>
+<label>${esc(t.start)}<input type="time" id="br-start" required></label>
+<label>${esc(t.interval)}<input type="number" inputmode="numeric" id="br-minutes" min="1" max="360" step="1" required></label>
+<label>${esc(t.rest)}<input type="number" inputmode="numeric" id="br-rest" min="0" max="180" step="1" required></label>
+</div>
+<label class="ev-check" hidden id="br-standalone"><input id="br-solo" type="checkbox">${esc(t.solo)}</label>
+<p id="br-invalid" hidden role="alert">${esc(t.invalidPlan)}</p>
+<p class="br-note" id="br-rule">${esc(t.rule)}</p>
+<div class="br-fixtures" role="region" tabindex="0" aria-label="${esc(t.timetable)}"></div>
+</div>
 <div class="br-view" tabindex="0" role="region" aria-label="${esc(t.title)}" dir="ltr"><div id="tree"></div></div>
 <div class="ev-line br-footer">
 <select id="round-picker" aria-label="${esc(t.matches)}"></select>
@@ -36,6 +60,6 @@ ${[0,1].map(i=>`<label class="ev-check"><input type="radio" name="choice" value=
 </form>
 </dialog>`;
   },
-  guide:({t})=>guideSections([[t.bye,t.how],[t.seed,t.seeds],[t.score,t.record]]),
+  guide:({t})=>guideSections([[t.bye,t.how],[t.seed,t.seeds],[t.score,t.record],[t.timetable,t.examplePlan]]),
   related:({lang,teams,home,seats})=>[['round-robin/',require('./league-copy.json')[lang].title],['team-generator/',teams],['seating-chart/',seats],['',home]]
 });

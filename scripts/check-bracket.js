@@ -54,3 +54,41 @@ assert.equal(build([0,1],false,false,record(two,1,0,[2,2])).champion,0);
 assert.equal(build([0,1],false,false,record(two,1,1,[2,2])).champion,1);
 assert.equal(build([0,1],false,false,{1:{a:0,b:1,choice:1,score:[200,1]}}).champion,null);
 console.log('Single elimination:',runs,'complete tournaments from 2 to',limit,'with byes, scores, reversals and bronze.');
+
+const {defaultPlan,validPlan,schedule,time}=require('../assets/js/bracket-engine');
+const sample={...defaultPlan,rest:5};
+assert.equal(time(schedule(build(range(8)),sample).end),'10:10');
+assert.equal(time(schedule(build(range(8),false,true),sample).end),'10:10');
+assert.equal(time(schedule(build(range(8),false,true),{...sample,solo:true}).end),'10:25');
+assert.equal(time(schedule(build(range(6)),defaultPlan).end),'09:45');
+assert.equal(time(schedule(two,{...sample,start:1439}).end),'00:14 (+1)');
+assert.equal(time(2900),'00:20 (+2)');
+for(const field of [{minutes:0},{minutes:361},{courts:0},{courts:17},{start:1440},{start:-1},{rest:181},{rest:-1},{solo:1},{minutes:1.5}]){
+  assert(!validPlan({...defaultPlan,...field}));
+  assert.throws(()=>schedule(two,{...defaultPlan,...field}));
+}
+let scheduled=0;
+for(let n=2;n<=limit;n++)for(const bronze of [true,false]){
+  const board=build(range(n),true,bronze);
+  for(let courts=1;courts<=16;courts++)for(const solo of [true,false]){
+    const {rows,end,slots}=schedule(board,{...sample,courts,solo});
+    assert.equal(rows.length,board.count);
+    assert.equal(new Set(rows.map(r=>r.match.number)).size,rows.length);
+    assert.equal(new Set(rows.map(r=>[r.start,r.court].join('/'))).size,rows.length);
+    let prev=-1,depth=0;
+    for(const {match,court,start} of rows){
+      assert(!match.bye&&court>=1&&court<=courts);
+      assert(start>=prev);
+      if(match.depth!==depth){
+        assert(start>=prev+sample.minutes+sample.rest);
+        depth++;
+      }
+      prev=start;
+    }
+    if(board.third)assert.equal(rows.at(-1).start-rows.at(-2).start,courts===1||solo?sample.minutes:0);
+    assert.equal(end,prev+sample.minutes);
+    assert.equal(end,sample.start+slots*sample.minutes+sample.rest*(board.rounds.length-1));
+    scheduled++;
+  }
+}
+console.log('Bracket schedules:',scheduled,'plans with rest, byes, medal matches, courts and rollover.');

@@ -1,0 +1,146 @@
+{
+  "ko": {
+    "rest": "라운드 사이 휴식(분)",
+    "solo": "3·4위전이 끝난 뒤 결승 시작",
+    "loser": "패자",
+    "rule": "경기 간격에는 교대 시간도 포함하세요. 부전승은 시간을 차지하지 않으며, 각 라운드의 마지막 경기가 끝나야 다음 라운드를 시작합니다.",
+    "examplePlan": "8팀이 경기장 두 곳에서 교대까지 15분씩 뛰면 8강은 두 번에 나눠 30분, 준결승과 결승은 각각 15분이 걸립니다. 오전 9시 시작에 라운드 사이 5분씩 쉬면 10시 10분에 끝나요. 결승을 단독으로 열고 3·4위전도 치르면 10시 25분에 끝납니다.",
+    "invalidPlan": "시작 시각을 정하고 경기장은 1~16개, 경기 간격은 1~360분, 휴식은 0~180분으로 입력하세요."
+  },
+  "en": {
+    "rest": "Break between rounds (min)",
+    "solo": "Start the final after the third-place match",
+    "loser": "Loser",
+    "rule": "Include changeovers in each slot. Byes take no time. Wait for every match in a round to finish before starting the next round.",
+    "examplePlan": "With eight teams on two courts and 15-minute slots, the quarterfinals take two slots, or 30 minutes. The semifinals and final take 15 minutes each. A 9:00 start with two five-minute breaks ends at 10:10. Play a third-place match before a standalone final and the event ends at 10:25.",
+    "invalidPlan": "Set a start time, 1–16 courts, 1–360 minutes per slot and 0–180 minutes between rounds."
+  },
+  "ja": {
+    "rest": "ラウンド間の休憩（分）",
+    "solo": "3位決定戦の後に決勝を行う",
+    "loser": "敗者",
+    "rule": "入れ替え時間も試合間隔に含めます。不戦勝には時間を割かず、各ラウンドの全試合が終わってから次に進みます。",
+    "examplePlan": "8チームでコート2面、入れ替え込みで1試合15分なら、準々決勝は2回に分けて30分、準決勝と決勝はそれぞれ15分です。9時開始でラウンド間に5分ずつ休むと10時10分に終了します。決勝の前に3位決定戦を行う場合は10時25分です。",
+    "invalidPlan": "開始時刻を選び、コート数は1～16、試合間隔は1～360分、休憩は0～180分で入力してください。"
+  },
+  "zh-cn": {
+    "rest": "轮间休息（分钟）",
+    "solo": "季军赛结束后再开始决赛",
+    "loser": "负者",
+    "rule": "每场比赛的时段应包括换场时间。轮空不占时间，每轮的所有比赛结束后才开始下一轮。",
+    "examplePlan": "8 支队伍用两块场地比赛，每场含换场共 15 分钟。四分之一决赛分两批，共 30 分钟，半决赛和决赛各 15 分钟。9 点开赛，轮间各休息 5 分钟，10:10 结束。如果先打季军赛，再单独打决赛，则在 10:25 结束。",
+    "invalidPlan": "请选择开始时间，场地数为 1 至 16，每场 1 至 360 分钟，轮间休息 0 至 180 分钟。"
+  },
+  "zh-tw": {
+    "rest": "輪次間休息（分鐘）",
+    "solo": "季軍賽結束後再進行決賽",
+    "loser": "敗方",
+    "rule": "每場的時段要包含換場時間。輪空不占時間，每輪的所有比賽結束後才會開始下一輪。",
+    "examplePlan": "8 支隊伍用兩面場地，每場含換場共 15 分鐘。八強賽分兩批打完，需 30 分鐘，準決賽和決賽各 15 分鐘。9 點開賽，輪次間各休息 5 分鐘，10:10 結束。若先打季軍賽，再單獨進行決賽，則在 10:25 結束。",
+    "invalidPlan": "請選擇開始時間，場地數為 1 至 16，每場 1 至 360 分鐘，輪次間休息 0 至 180 分鐘。"
+  },
+  "es": {
+    "rest": "Pausa entre rondas (min)",
+    "solo": "Jugar la final después del tercer puesto",
+    "loser": "Perdedor",
+    "rule": "Incluye el cambio de equipos en cada turno. Los pases directos no ocupan tiempo. Una ronda comienza cuando terminan todos los partidos de la anterior.",
+    "examplePlan": "Con ocho equipos, dos canchas y turnos de 15 minutos, los cuartos se juegan en dos tandas de 15. Las semifinales y la final duran 15 minutos cada una. Si empiezas a las 9:00 y descansas cinco minutos entre rondas, terminas a las 10:10. Si antes de la final se juega por el tercer puesto, terminas a las 10:25.",
+    "invalidPlan": "Elige una hora de inicio, de 1 a 16 canchas, de 1 a 360 minutos por turno y de 0 a 180 minutos de pausa."
+  },
+  "fr": {
+    "rest": "Pause entre les tours (min)",
+    "solo": "Jouer la finale après la petite finale",
+    "loser": "Perdant",
+    "rule": "Prévoyez le changement d’équipes dans chaque créneau. Une exemption ne prend pas de temps. Le tour suivant commence quand tous les matchs du tour en cours sont terminés.",
+    "examplePlan": "Avec huit équipes, deux terrains et des créneaux de 15 minutes, les quarts prennent 30 minutes en deux séries. Il faut ensuite 15 minutes pour les demies et 15 pour la finale. Début à 9 h, cinq minutes de pause entre les tours, fin à 10 h 10. Si la petite finale précède la finale, la journée se termine à 10 h 25.",
+    "invalidPlan": "Indiquez l’heure de début, 1 à 16 terrains, 1 à 360 minutes par créneau et 0 à 180 minutes de pause."
+  },
+  "pt-br": {
+    "rest": "Pausa entre rodadas (min)",
+    "solo": "Começar a final após a disputa do terceiro lugar",
+    "loser": "Perdedor",
+    "rule": "Inclua a troca de equipes no tempo de cada jogo. Folgas não ocupam horário. Uma rodada começa depois de todos os jogos da rodada anterior.",
+    "examplePlan": "Com oito equipes, duas quadras e intervalos de 15 minutos, as quartas de final levam 30 minutos em duas etapas. As semifinais e a final levam 15 minutos cada. Se o torneio começar às 9h e houver cinco minutos de pausa entre rodadas, termina às 10h10. Se a disputa do terceiro lugar vier antes da final, termina às 10h25.",
+    "invalidPlan": "Defina o início, de 1 a 16 quadras, de 1 a 360 minutos por jogo e de 0 a 180 minutos de pausa."
+  },
+  "de": {
+    "rest": "Pause zwischen den Runden (Min.)",
+    "solo": "Finale erst nach dem Spiel um Platz drei",
+    "loser": "Verlierer",
+    "rule": "Plane den Wechsel in jedes Zeitfenster ein. Freilose benötigen keine Spielzeit. Eine neue Runde beginnt erst, wenn alle Spiele der vorigen Runde beendet sind.",
+    "examplePlan": "Acht Teams auf zwei Feldern spielen das Viertelfinale in zwei Blöcken à 15 Minuten. Halbfinale und Finale brauchen je 15 Minuten. Start um 9:00 Uhr und zwei Pausen von je fünf Minuten ergeben ein Ende um 10:10 Uhr. Findet vor dem Finale noch das Spiel um Platz drei statt, endet das Turnier um 10:25 Uhr.",
+    "invalidPlan": "Bitte Startzeit, 1 bis 16 Felder, 1 bis 360 Minuten pro Spiel und 0 bis 180 Minuten Pause angeben."
+  },
+  "it": {
+    "rest": "Pausa tra i turni (min)",
+    "solo": "Inizia la finale dopo la partita per il terzo posto",
+    "loser": "Perdente",
+    "rule": "Includi il cambio di squadra nel tempo di ogni partita. I passaggi diretti non occupano tempo. Ogni turno inizia quando si sono concluse tutte le partite del precedente.",
+    "examplePlan": "Con otto squadre, due campi e partite da 15 minuti, i quarti si giocano in due gruppi per un totale di 30 minuti. Servono poi 15 minuti per le semifinali e 15 per la finale. Iniziando alle 9:00 con due pause da cinque minuti si finisce alle 10:10. Con la finale per il terzo posto prima della finalissima, si finisce alle 10:25.",
+    "invalidPlan": "Imposta l’orario di inizio, da 1 a 16 campi, da 1 a 360 minuti a partita e da 0 a 180 minuti di pausa."
+  },
+  "nl": {
+    "rest": "Pauze tussen rondes (min)",
+    "solo": "Speel de finale na de wedstrijd om de derde plaats",
+    "loser": "Verliezer",
+    "rule": "Reken de wisseltijd mee in elk tijdvak. Een vrijstelling kost geen tijd. De volgende ronde begint pas als alle wedstrijden van de vorige ronde klaar zijn.",
+    "examplePlan": "Acht teams spelen op twee velden de kwartfinales in twee blokken van 15 minuten. De halve finales en de finale duren elk 15 minuten. Bij een start om 9.00 uur en twee pauzes van vijf minuten is het om 10.10 uur afgelopen. Speel je eerst nog om de derde plaats, dan eindigt het toernooi om 10.25 uur.",
+    "invalidPlan": "Kies een starttijd, 1 tot 16 velden, 1 tot 360 minuten per tijdvak en 0 tot 180 minuten pauze."
+  },
+  "ru": {
+    "rest": "Перерыв между раундами (мин)",
+    "solo": "Сначала матч за третье место, затем финал",
+    "loser": "Проигравший",
+    "rule": "Включите время смены команд в интервал матча. Выход без игры времени не занимает. Следующий раунд начинается после всех матчей предыдущего.",
+    "examplePlan": "Восемь команд на двух площадках играют четвертьфиналы в две смены по 15 минут. Полуфиналы и финал занимают ещё по 15 минут. При старте в 9:00 и двух перерывах по пять минут турнир закончится в 10:10. Если провести матч за третье место перед финалом, игра закончится в 10:25.",
+    "invalidPlan": "Укажите время начала, от 1 до 16 площадок, от 1 до 360 минут на матч и от 0 до 180 минут на перерыв."
+  },
+  "ar": {
+    "rest": "الاستراحة بين الأدوار (دقيقة)",
+    "solo": "بدء النهائي بعد مباراة المركز الثالث",
+    "loser": "الخاسر",
+    "rule": "احسب وقت تبديل الفرق ضمن مدة كل مباراة. لا يُحجز وقت للتأهل المباشر. يبدأ كل دور بعد انتهاء جميع مباريات الدور السابق.",
+    "examplePlan": "إذا لعبت ثمانية فرق على ملعبين وكانت مدة كل مباراة 15 دقيقة، يستغرق ربع النهائي 30 دقيقة على دفعتين، ثم 15 دقيقة لنصف النهائي ومثلها للنهائي. إذا بدأت الساعة 9:00 واستَرَحت خمس دقائق بين الأدوار فستنتهي الساعة 10:10، أو 10:25 إذا لعبت مباراة المركز الثالث قبل النهائي.",
+    "invalidPlan": "حدّد وقت البدء واختر من 1 إلى 16 ملعبًا، ومن 1 إلى 360 دقيقة لكل مباراة ومن 0 إلى 180 دقيقة للاستراحة."
+  },
+  "hi": {
+    "rest": "दौर के बीच विराम (मिनट)",
+    "solo": "तीसरे स्थान के मैच के बाद फ़ाइनल शुरू करें",
+    "loser": "हारने वाली टीम",
+    "rule": "हर मैच के समय में टीम बदलने का समय भी जोड़ें। बाई के लिए समय नहीं लगता। एक दौर के सभी मैच पूरे होने के बाद ही अगला दौर शुरू होता है।",
+    "examplePlan": "आठ टीमें दो मैदानों पर 15 मिनट के मैच खेलें तो क्वार्टर फ़ाइनल के दो बैच में 30 मिनट लगते हैं। सेमीफ़ाइनल और फ़ाइनल में 15-15 मिनट लगते हैं। सुबह 9 बजे शुरू करके दौर के बीच पाँच-पाँच मिनट के दो विराम लें तो खेल 10:10 पर ख़त्म होगा। फ़ाइनल से पहले तीसरे स्थान का मैच भी हो तो 10:25 बजेंगे।",
+    "invalidPlan": "शुरू होने का समय चुनें। मैदान 1 से 16, हर मैच का समय 1 से 360 मिनट और विराम 0 से 180 मिनट रखें।"
+  },
+  "id": {
+    "rest": "Jeda antarbabak (menit)",
+    "solo": "Mulai final setelah perebutan tempat ketiga",
+    "loser": "Yang kalah",
+    "rule": "Masukkan waktu pergantian tim dalam setiap slot. Tim yang lolos otomatis tidak memakai slot. Babak baru dimulai setelah semua pertandingan babak sebelumnya selesai.",
+    "examplePlan": "Delapan tim di dua lapangan membutuhkan dua sesi 15 menit untuk perempat final. Semifinal dan final masing-masing memakan waktu 15 menit. Jika mulai pukul 09.00 dengan dua jeda lima menit, acara selesai pukul 10.10. Jika perebutan tempat ketiga digelar sebelum final, acara selesai pukul 10.25.",
+    "invalidPlan": "Pilih waktu mulai, 1–16 lapangan, durasi 1–360 menit per slot dan jeda 0–180 menit."
+  },
+  "tr": {
+    "rest": "Turlar arası mola (dk.)",
+    "solo": "Finali üçüncülük maçından sonra başlat",
+    "loser": "Kaybeden",
+    "rule": "Her maç süresine takım değişimini de ekleyin. Bay geçen takımlar için süre ayrılmaz. Yeni tur, önceki turun tüm maçları bitince başlar.",
+    "examplePlan": "Sekiz takım ve iki sahayla çeyrek final 15’er dakikalık iki bölümde biter. Yarı final ve final 15’er dakika sürer. Saat 09.00’da başlayıp turlar arasında beşer dakika mola verirseniz turnuva 10.10’da biter. Üçüncülük maçını finalden önce oynatırsanız bitiş saati 10.25 olur.",
+    "invalidPlan": "Başlangıç saatini seçin. Saha sayısı 1–16, maç süresi 1–360 dakika ve mola 0–180 dakika olmalı."
+  },
+  "vi": {
+    "rest": "Nghỉ giữa các vòng (phút)",
+    "solo": "Thi đấu chung kết sau trận tranh hạng ba",
+    "loser": "Đội thua",
+    "rule": "Tính cả thời gian đổi đội vào mỗi lượt. Đội được miễn đấu không chiếm sân. Vòng tiếp theo chỉ bắt đầu khi tất cả các trận của vòng trước đã kết thúc.",
+    "examplePlan": "Với tám đội, hai sân và 15 phút mỗi lượt, vòng tứ kết cần hai lượt, tổng cộng 30 phút. Bán kết và chung kết mỗi vòng cần 15 phút. Bắt đầu lúc 9:00 và nghỉ năm phút giữa các vòng thì kết thúc lúc 10:10. Nếu thi đấu tranh hạng ba trước chung kết, giải kết thúc lúc 10:25.",
+    "invalidPlan": "Chọn giờ bắt đầu, 1–16 sân, mỗi lượt 1–360 phút và nghỉ 0–180 phút giữa các vòng."
+  },
+  "th": {
+    "rest": "พักระหว่างรอบ (นาที)",
+    "solo": "เริ่มรอบชิงหลังแข่งชิงที่สามเสร็จ",
+    "loser": "ผู้แพ้",
+    "rule": "รวมเวลาเปลี่ยนทีมในแต่ละช่วงด้วย ทีมที่ผ่านเข้ารอบโดยไม่ต้องแข่งจะไม่ใช้เวลาในตาราง รอบถัดไปจะเริ่มเมื่อแข่งครบทุกคู่ในรอบก่อนหน้า",
+    "examplePlan": "ถ้ามี 8 ทีม 2 สนาม และใช้ช่วงละ 15 นาที รอบ 8 ทีมจะแข่งสองชุดรวม 30 นาที รอบรองชนะเลิศและรอบชิงใช้รอบละ 15 นาที ถ้าเริ่ม 9:00 น. และพักระหว่างรอบครั้งละ 5 นาที จะจบเวลา 10:10 น. ถ้าแข่งชิงที่สามก่อนรอบชิง จะจบเวลา 10:25 น.",
+    "invalidPlan": "เลือกเวลาเริ่ม จำนวนสนาม 1–16 สนาม ช่วงละ 1–360 นาที และพักระหว่างรอบ 0–180 นาที"
+  }
+}

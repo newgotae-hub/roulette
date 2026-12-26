@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-26
 
+### Add an editable court schedule to the knockout bracket
+
+- Switch between the live bracket and a timed match list. Set the start, courts, changeover-inclusive intervals and rest. Skip byes and optionally play bronze first. Enter scores from either view, keep settings on language changes and continue using older saved files.
+- The active view controls CSV and printing. Verified 8,128 schedules, translated mobile rendering, saved state, language changes and previous-format input. Chrome print preview showed all eight sample matches on one page and all 128 large-event matches over seven pages with repeated headers and next-day times.
+
 ### Keep key tabs visible and group the complete directory
 
 - Preserve impression order, current tool and full labels on desktop as fonts and available width change. Mobile retains swipe navigation and the active tab. The tools button opens localized groups for draws, tournaments and the classroom, with keyboard and right-to-left handling.
