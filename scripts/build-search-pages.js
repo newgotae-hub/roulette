@@ -44,8 +44,8 @@ function meta(page,title,h1,desc) {
 // Change a URL only when that asset changes. Normalize Git line endings across platforms.
 const versions=new Map();
 function version(page) {
-  return page.replace(/(\/assets\/(?:js\/(?:pick-party|pick-core|team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
-    .replace(/(\/assets\/(?:js\/(?:pick-wheel|lotto)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+  return page.replace(/(\/assets\/(?:js\/(?:pick-party|team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-wheel|lotto)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -72,7 +72,7 @@ function build(lang,{titles,copy}) {
   const source=version(links(preview(read(party)),lang));
   write(party,source);
   Object.entries(routes).forEach(([key,slug],i)=>{
-    let page=stripLinks(source).replace(/<head[^>]*>[\s\S]*?<\/head>/,head=>head.replaceAll('/party/', '/'+slug+'/').replace('pick-language.js"','pick-language.js?v=draw1"'))
+    let page=stripLinks(source).replace(/<head[^>]*>[\s\S]*?<\/head>/,head=>head.replaceAll('/party/', '/'+slug+'/'))
       .replace('<body ','<body data-entry="'+key+'" ');
     const name=page.match(new RegExp('data-game="'+key+'"[^>]*>[\\s\\S]*?<span>([^<]+)'))[1];
     const label=titles[7+i];

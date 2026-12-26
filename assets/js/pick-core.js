@@ -19,9 +19,13 @@
   const names=labels[lang].split('|');
   const partyNames={ko:'뽑기 게임',en:'Party draws',ja:'抽選ゲーム','zh-cn':'抽奖游戏','zh-tw':'抽獎遊戲',es:'Sorteos',fr:'Tirages',de:'Losspiele','pt-br':'Sorteios',hi:'ड्रॉ गेम',ar:'ألعاب السحب',ru:'Розыгрыши',id:'Undian',tr:'Çekilişler',it:'Estrazioni',vi:'Bốc thăm',th:'เกมจับฉลาก',nl:'Lotingen'};
   tools.splice(2,0,'party');symbols.splice(2,0,'party-popper');names.splice(2,0,partyNames[lang]);
+  // Naver impressions, 30 days through 2026-12-24. Keep names in their
+  // original order for tools that use them outside the header.
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party'];
+  const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';
-  header.innerHTML='<div class="rp-width rp-bar"><a class="rp-brand" href="'+base+'"><img alt="" width="36" height="36" src="/assets/rp-mark.svg">Randomly Pick</a><nav class="rp-main-nav" aria-label="'+(names.join(', '))+'">'+tools.map((tool,i)=>{
+  header.innerHTML='<div class="rp-width rp-bar"><a class="rp-brand" href="'+base+'"><img alt="" width="36" height="36" src="/assets/rp-mark.svg">Randomly Pick</a><nav class="rp-main-nav" aria-label="'+tabs.map(({index})=>names[index]).join(', ')+'">'+tabs.map(({tool,index:i})=>{
     const href=base+(i?tool+'/':'');
     return '<a href="'+href+'"'+(page===tool?' aria-current="page"':'')+'>'+icon(symbols[i],18)+'<span>'+names[i]+'</span></a>';
   }).join('')+'</nav><div class="rp-actions"><button id="rp-language" aria-haspopup="true" aria-expanded="false" aria-controls="rp-languages">'+icon('globe',18)+'<span>'+langs[lang]+'</span>'+icon('chevron-down',15)+'</button><div hidden id="rp-languages"></div></div></div>';

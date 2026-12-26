@@ -10,6 +10,14 @@ How to use it:
 
 ## 2026-12-26
 
+### Korean home and language discovery
+
+- The Korean root could render the English URL on a fresh visit. Offer a language switch instead of redirecting based on browser locale. Keep deliberate preferences, explicit language parameters and localized URLs. Added routing regression checks and refreshed script references.
+
+### Navigation by search impressions
+
+- Reordered the shared tool tabs across locales by the last 30 days of Naver impressions through Dec 24. The game library now comes before party draws in both headers. Kept existing URL, label and roster handoff mappings.
+
 ### Quiet tool surfaces and legible wheel
 
 - Restored a neutral wheel with a dark center, larger labels and a lighter dial. Keep the four optional color palettes and remember the palette number only. Preserve the slow finish and Excel paste workflow.

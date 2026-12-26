@@ -51,9 +51,9 @@
   // whenever a referring page, query, fragment or history entry is present.
   const direct = !document.referrer && !url.search && !url.hash &&
     navigation?.type === 'navigate' && current === 'ko';
-  const home = url.pathname === '/';
-  const auto = direct && (home || saved);
-  const next = query || (auto ? preferred : current);
+  // A browser locale is a suggestion, not consent to leave the Korean URL.
+  // Only honor a previously selected language on a direct visit.
+  const next = query || (direct && saved ? saved : current);
   if (next !== current || url.hostname === 'www.randomly-pick.com') {
     const to = target(next);
     // Keep the Korean choice explicit for a referrer-free redirect to '/'.

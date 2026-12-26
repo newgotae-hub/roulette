@@ -13,7 +13,7 @@ function visit(url, lang, opts = {}) {
   const document = {
     documentElement: {lang, getAttribute: () => null},
     head: {appendChild: element => scripts.push(element.src)},
-    referrer: 'https://example.org/private?name=PRIVATE',
+    referrer: opts.direct ? '' : 'https://example.org/private?name=PRIVATE',
     createElement: () => ({}),
     querySelector: selector => scripts.some(src => selector.includes(src)),
     addEventListener: (name, fn) => {listeners[name] = fn;},
@@ -21,10 +21,11 @@ function visit(url, lang, opts = {}) {
   };
   const context = vm.createContext({
     document, URL, location: new URL(url), navigator: {languages:[lang], ...opts},
-    performance: {getEntriesByType: () => []}
+    localStorage: {getItem: key => key === 'rlt-lang' ? opts.saved : null},
+    performance: {getEntriesByType: () => [{type:'navigate'}]}
   });
   context.window = context;
-  context.location.replace = () => {context.redirected = true;};
+  context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
   if (scripts.includes('/assets/js/pick-analytics.js?v=draw1')) {
     analytics.runInContext(context);
@@ -78,3 +79,14 @@ assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);
 const redirect = visit(prod + '?lang=en','ko');
 assert(redirect.redirected && !redirect.queue.length);
 console.log({games,teams,legacy,other});
+
+const home='https://randomly-pick.com/';
+for(const languages of [['en-US'],['ja-JP'],['de'],['ko'],[]]){
+  const fresh=visit(home,'ko',{languages,direct:true});
+  assert(!fresh.redirected,'Browser language must not redirect the Korean home');
+  if(languages[0]!=='ko')assert(fresh.listeners.DOMContentLoaded,'Offer language choice');
+}
+assert.equal(visit(home,'ko',{direct:true,saved:'en'}).redirected,home+'en/');
+assert(!visit(home,'ko',{saved:'en'}).redirected);
+assert(!visit(home+'ja/','ja',{direct:true,saved:'en'}).redirected);
+assert.equal(visit(home+'?lang=fr','ko',{direct:true,saved:'en'}).redirected,home+'fr/');
