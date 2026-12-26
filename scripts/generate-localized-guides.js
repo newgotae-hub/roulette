@@ -1332,7 +1332,7 @@ ${alternates('')}
       <a class="btn" href="/${locale}/contact/">${escHtml(labels.contact)}</a>
     </section>
   </main>
-  <script src="/assets/js/pick-core.js?v=facdc0d0b8"></script>
+  <script src="/assets/js/pick-core.js?v=a716fc9852"></script>
 </body>
 </html>
 `;
@@ -1400,7 +1400,7 @@ ${alternates(slug)}
       </div>
     </article>
   </main>
-  <script src="/assets/js/pick-core.js?v=facdc0d0b8"></script>
+  <script src="/assets/js/pick-core.js?v=a716fc9852"></script>
 </body>
 </html>
 `;

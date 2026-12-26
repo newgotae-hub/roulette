@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-26
 
+### Keep key tabs visible and group the complete directory
+
+- Preserve impression order, current tool and full labels on desktop as fonts and available width change. Mobile retains swipe navigation and the active tab. The tools button opens localized groups for draws, tournaments and the classroom, with keyboard and right-to-left handling.
+- Added a directory check covering every localized menu destination. Verified the 14 links, open menu and current indicator at 320 px and 951 px in 18 languages, and sent 12 spreadsheet names to four teams and then a bracket using the new menu.
+
 ### Compare exact dice and coin probabilities with actual rolls
 
 - Added localized probability calculators, example problems and accessible interactive distributions to all 36 existing dice and coin pages. Use exact, lower or upper tails and apply the count back to the live tool.

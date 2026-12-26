@@ -31,7 +31,8 @@
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';
-  header.innerHTML='<div class="rp-width rp-bar"><a class="rp-brand" href="'+base+'"><img alt="" width="36" height="36" src="/assets/rp-mark.svg">Randomly Pick</a><nav class="rp-main-nav" aria-label="'+tabs.map(({index})=>names[index]).join(', ')+'">'+tabs.map(({tool,index:i})=>{
+  if(lang==='ar')header.dir='rtl';
+  header.innerHTML='<div class="rp-width rp-bar"><a dir="ltr" class="rp-brand" href="'+base+'"><img alt="" width="36" height="36" src="/assets/rp-mark.svg">Randomly Pick</a><nav class="rp-main-nav" aria-label="'+tabs.map(({index})=>names[index]).join(', ')+'">'+tabs.map(({tool,index:i})=>{
     const href=base+(i?tool+'/':'');
     return '<a href="'+href+'"'+(page===tool?' aria-current="page"':'')+'>'+icon(symbols[i],18)+'<span>'+names[i]+'</span></a>';
   }).join('')+'</nav><div class="rp-actions"><button id="rp-language" aria-haspopup="true" aria-expanded="false" aria-controls="rp-languages">'+icon('globe',18)+'<span>'+langs[lang]+'</span>'+icon('chevron-down',15)+'</button><div hidden id="rp-languages"></div></div></div>';
@@ -57,12 +58,30 @@
   more.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7" rx="1.6"/><rect x="14" y="3" width="7" height="7" rx="1.6"/><rect x="3" y="14" width="7" height="7" rx="1.6"/><rect x="14" y="14" width="7" height="7" rx="1.6"/></svg>';
   panel.id='rp-toolbox';panel.hidden=true;panel.setAttribute('aria-label',allLabel);
   if(lang==='ar')panel.dir='rtl';
-  const caption=document.createElement('strong');caption.textContent=allLabel;panel.append(caption);
-  for(const link of header.querySelectorAll('.rp-main-nav a'))panel.append(link.cloneNode(true));
+  const groupNames={"ko":["추첨과 확률","팀과 대회","교실과 게임"],"en":["Draws and odds","Teams and tournaments","Classroom and games"],"ja":["抽選と確率","チームと大会","授業とゲーム"],"zh-cn":["抽签与概率","分组与比赛","课堂与游戏"],"zh-tw":["抽籤與機率","分組與比賽","課堂與遊戲"],"es":["Sorteos y probabilidad","Equipos y torneos","Aula y juegos"],"fr":["Tirages et probabilités","Équipes et tournois","Classe et jeux"],"pt-br":["Sorteios e probabilidades","Equipes e torneios","Aulas e jogos"],"de":["Zufall und Chancen","Teams und Turniere","Unterricht und Spiele"],"it":["Estrazioni e probabilità","Squadre e tornei","Classe e giochi"],"nl":["Loten en kansen","Teams en toernooien","Klas en spellen"],"ru":["Жребий и вероятность","Команды и турниры","Уроки и игры"],"hi":["ड्रॉ और प्रायिकता","टीम और टूर्नामेंट","कक्षा और खेल"],"ar":["السحب والاحتمالات","الفرق والبطولات","الفصل والألعاب"],"id":["Undian dan peluang","Tim dan turnamen","Kelas dan permainan"],"tr":["Çekiliş ve olasılık","Takımlar ve turnuvalar","Sınıf ve oyunlar"],"vi":["Bốc thăm và xác suất","Đội và giải đấu","Lớp học và trò chơi"],"th":["การสุ่มและความน่าจะเป็น","ทีมและการแข่งขัน","ห้องเรียนและเกม"]}[lang];
+  const menuGroups=[
+    ['roulette','weighted-wheel','luckydraw','ladder','dice','coinflip'],
+    ['team-generator','bracket-maker','round-robin'],
+    ['seating-chart','presentation-order','bingo-card-generator','games','party']
+  ];
+  const moreText=document.createElement('span');
+  moreText.textContent=allLabel;more.append(moreText);
+  const nav=header.querySelector('.rp-main-nav'),links=Array.from(nav.children);
+  nav.setAttribute('aria-label',allLabel);
+  menuGroups.forEach((slugs,i)=>{
+    const list=document.createElement('div'),heading=document.createElement('strong');
+    heading.id='rp-group-'+i;
+    heading.textContent=groupNames[i];
+    list.setAttribute('role','group');
+    list.setAttribute('aria-labelledby',heading.id);
+    list.append(heading);
+    for(const slug of slugs)list.append(links[order.indexOf(slug)].cloneNode(true));
+    panel.append(list);
+  });
   toggler.before(more,panel);
-  function toolbox(show){panel.hidden=!show;more.setAttribute('aria-expanded',String(show))}
+  function toolbox(show){if(show)toggle(false);panel.hidden=!show;more.setAttribute('aria-expanded',String(show))}
   function toggle(show){if(show)toolbox(false);popup.hidden=!show;toggler.setAttribute('aria-expanded',String(show))}
-  more.addEventListener('click',()=>{toggle(false);toolbox(panel.hidden)});
+  more.addEventListener('click',()=>toolbox(panel.hidden));
   document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!more.contains(e.target))toolbox(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden){toolbox(false);more.focus()}});
   more.parentElement.addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget))toolbox(false)});
@@ -70,8 +89,53 @@
   document.addEventListener('click',e=>{if(!header.querySelector('.rp-actions').contains(e.target))toggle(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden){toggle(false);toggler.focus()}});
   header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))toggle(false)});
-  const nav=header.querySelector('nav'),current=nav.querySelector('[aria-current]');
-  if(current)nav.scrollLeft=Math.max(0,current.offsetLeft-(nav.clientWidth-current.offsetWidth)/2);
+  // Keep the established exposure order. Only collapse complete links, reserving
+  // room for the current page. Every link remains in the categorized toolbox.
+  const bar=nav.parentElement,brand=bar.querySelector('.rp-brand'),actions=more.parentElement;
+  const current=nav.querySelector('[aria-current]'),wide=matchMedia('(min-width:951px)');
+  function centerCurrent(){
+    if(!current)return;
+    const box=nav.getBoundingClientRect(),item=current.getBoundingClientRect();
+    nav.scrollLeft+=item.left-box.left+(item.width-box.width)/2;
+  }
+  function fitNavigation(){
+    const focused=nav.contains(document.activeElement)?document.activeElement:null;
+    for(const link of links)link.hidden=false;
+    if(!wide.matches){
+      centerCurrent();
+      return;
+    }
+    const gap=parseFloat(getComputedStyle(nav).columnGap)||0;
+    const available=bar.clientWidth-brand.getBoundingClientRect().width-actions.getBoundingClientRect().width
+      -2*(parseFloat(getComputedStyle(bar).columnGap)||0)-2;
+    const widths=links.map(link=>link.getBoundingClientRect().width);
+    let left=available-(current?widths[links.indexOf(current)]:-gap),full=false;
+    for(let i=0;i<links.length;i++){
+      if(links[i]===current)continue;
+      const cost=widths[i]+gap;
+      full=full||cost>left;
+      links[i].hidden=full;
+      if(!full)left-=cost;
+    }
+    nav.scrollLeft=0;
+    if(focused?.hidden)more.focus({preventScroll:true});
+  }
+  fitNavigation();
+  let frame;
+  function queueFit(){cancelAnimationFrame(frame);frame=requestAnimationFrame(fitNavigation)}
+  if('ResizeObserver' in window){
+    const resize=new ResizeObserver(queueFit);
+    for(const item of [bar,brand,actions])resize.observe(item);
+  }
+  window.addEventListener('resize',queueFit,{passive:true});
+  document.fonts?.ready.then(queueFit);
+  document.fonts?.addEventListener?.('loadingdone',queueFit);
+  for(const [button,list,show] of [[more,panel,toolbox],[toggler,popup,toggle]]){
+    button.addEventListener('keydown',e=>{
+      if(e.key!=='ArrowDown')return;
+      e.preventDefault();show(true);list.querySelector('a')?.focus();
+    });
+  }
   document.querySelectorAll('main>section:not([data-rp-heading]):not(#guide):not([data-adsense-content]):not(#guide-section)').forEach(el=>el.setAttribute('data-clarity-mask','true'));
   const title=document.querySelector('[data-rp-heading]');
   if(title){
