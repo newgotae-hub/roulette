@@ -17,6 +17,8 @@
 
   const STORAGE_KEY = "rlt-team-generator-state-v1";
   const MAX_TEAM_COUNT = 12;
+  const Plan = window.TeamPlan, editorText = window.TeamEditor.t;
+  let editor;
   const DEFAULT_SAMPLE_RANDOM = [
     "김민수",
     "박지수",
@@ -160,6 +162,8 @@
     toastTimer: null,
     fullscreenHintTimer: null,
     scoreEditorOpen: false,
+    aliases: [],
+    exchanged: false,
     memberScoreInputs: []
   };
 
@@ -216,6 +220,10 @@
   }
 
   function formatTeamLabel(index) {
+    return state.aliases[index] || defaultTeamLabel(index);
+  }
+
+  function defaultTeamLabel(index) {
     return t("cardTitle", { index: index + 1 });
   }
 
@@ -239,7 +247,7 @@
   }
 
   function parseScoreToken(raw) {
-    const value = String(raw || "").trim().replace(/[%]/g, "");
+    const value = String(raw ?? "").trim().replace(/[%]/g, "");
     if (!value) return null;
     let normalized = value.replace(/\s+/g, "");
     if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(normalized)) {
@@ -250,7 +258,7 @@
       normalized = normalized.replace(/,/g, "");
     }
     const parsed = Number(normalized);
-    return Number.isFinite(parsed) ? parsed : null;
+    return normalized && Number.isFinite(parsed) && Math.abs(parsed) <= Number.MAX_SAFE_INTEGER ? parsed : null;
   }
 
   function parseRosterLine(line, scoreHeader) {
@@ -382,16 +390,6 @@
     return Array.from({ length: teamCount }, (_, index) => base + (index < extra ? 1 : 0));
   }
 
-  function teamObjective(total, target) {
-    const scale = Math.max(1, Math.abs(target));
-    const diff = total - target;
-    return (diff * diff) / scale;
-  }
-
-  function calcObjective(teams, targets) {
-    return teams.reduce((sum, team, index) => sum + teamObjective(team.total, targets[index]), 0);
-  }
-
   function createTeams(capacities) {
     return capacities.map((capacity, index) => ({
       id: index,
@@ -436,110 +434,25 @@
     return finalizeTeams(teams, players.some((player) => player.hasScore));
   }
 
-  function chooseBalancedTeam(teams, player, targets, averageScore) {
-    const candidates = Random.shuffle(teams.filter((team) => team.members.length < team.capacity));
-    let bestTeam = candidates[0];
-    let bestPenalty = Infinity;
-
-    candidates.forEach((team) => {
-      const nextCount = team.members.length + 1;
-      const nextTotal = team.total + player.score;
-      const remainingCount = team.capacity - nextCount;
-      const target = targets[team.id];
-      const remainingTarget = target - nextTotal;
-      const futurePenalty = remainingCount > 0
-        ? Math.abs((remainingTarget / remainingCount) - averageScore)
-        : 0;
-      const penalty = (teamObjective(nextTotal, target) * 2.4)
-        + (futurePenalty * 0.9)
-        + ((nextCount / team.capacity) * 0.02);
-
-      if (penalty < bestPenalty - 1e-9) {
-        bestPenalty = penalty;
-        bestTeam = team;
-      }
-    });
-
-    return bestTeam;
-  }
-
-  function optimizeBalancedTeams(teams, targets) {
-    const playerCount = teams.reduce((sum, team) => sum + team.members.length, 0);
-    const maxPasses = playerCount > 90 ? 8 : 20;
-
-    for (let pass = 0; pass < maxPasses; pass += 1) {
-      let bestMove = null;
-      let bestGain = 0;
-
-      for (let leftIndex = 0; leftIndex < teams.length; leftIndex += 1) {
-        for (let rightIndex = leftIndex + 1; rightIndex < teams.length; rightIndex += 1) {
-          const leftTeam = teams[leftIndex];
-          const rightTeam = teams[rightIndex];
-          const basePairScore = teamObjective(leftTeam.total, targets[leftIndex]) + teamObjective(rightTeam.total, targets[rightIndex]);
-
-          for (let a = 0; a < leftTeam.members.length; a += 1) {
-            for (let b = 0; b < rightTeam.members.length; b += 1) {
-              const leftPlayer = leftTeam.members[a];
-              const rightPlayer = rightTeam.members[b];
-              const nextLeftTotal = leftTeam.total - leftPlayer.score + rightPlayer.score;
-              const nextRightTotal = rightTeam.total - rightPlayer.score + leftPlayer.score;
-              const nextPairScore = teamObjective(nextLeftTotal, targets[leftIndex]) + teamObjective(nextRightTotal, targets[rightIndex]);
-              const gain = basePairScore - nextPairScore;
-
-              if (gain > bestGain + 1e-9) {
-                bestGain = gain;
-                bestMove = { leftIndex, rightIndex, a, b, nextLeftTotal, nextRightTotal };
-              }
-            }
-          }
-        }
-      }
-
-      if (!bestMove) break;
-
-      const leftTeam = teams[bestMove.leftIndex];
-      const rightTeam = teams[bestMove.rightIndex];
-      const leftPlayer = leftTeam.members[bestMove.a];
-      leftTeam.members[bestMove.a] = rightTeam.members[bestMove.b];
-      rightTeam.members[bestMove.b] = leftPlayer;
-      leftTeam.total = bestMove.nextLeftTotal;
-      rightTeam.total = bestMove.nextRightTotal;
-    }
-  }
-
-  function buildBalancedCandidate(players, capacities, targets) {
-    const teams = createTeams(capacities);
-    const averageScore = players.reduce((sum, player) => sum + player.score, 0) / Math.max(1, players.length);
-    const ordered = players
-      .map((player) => ({ player, tie: Random.float() }))
-      .sort((left, right) => right.player.score - left.player.score || left.tie - right.tie)
-      .map((entry) => entry.player);
-
-    ordered.forEach((player) => {
-      const targetTeam = chooseBalancedTeam(teams, player, targets, averageScore);
-      targetTeam.members.push(player);
-      targetTeam.total += player.score;
-    });
-
-    optimizeBalancedTeams(teams, targets);
-    return {
-      teams,
-      objective: calcObjective(teams, targets)
-    };
-  }
-
   function assignBalancedTeams(players, capacities) {
-    const totalScore = players.reduce((sum, player) => sum + player.score, 0);
-    const targets = capacities.map((capacity) => totalScore * (capacity / Math.max(1, players.length)));
-    const iterations = Math.min(200, Math.max(48, players.length * 6));
-    let best = null;
+    return finalizeTeams(Plan.balanced(players, capacities, Random), true);
+  }
 
-    for (let i = 0; i < iterations; i += 1) {
-      const candidate = buildBalancedCandidate(players, capacities, targets);
-      if (!best || candidate.objective < best.objective) best = candidate;
-    }
-
-    return finalizeTeams(best ? best.teams : createTeams(capacities), true);
+  function applyChanges(groups, aliases, exchanged) {
+    const current = state.result;
+    if (!current) return false;
+    const teams = Plan.resolve(groups, current.parsed.players, current.capacities);
+    if (!teams) return false;
+    const scores = Plan.scoreMap(current.teams, state.memberScoreInputs);
+    state.aliases = aliases;
+    state.exchanged = state.exchanged || exchanged;
+    state.result = buildResult(current.parsed, teams, current.requestedMode, current.effectiveMode, current.capacities);
+    state.result.generatedAt = current.generatedAt;
+    state.memberScoreInputs = Plan.relocate(teams, scores);
+    renderSummary(state.result);
+    renderTeams(state.result);
+    updateActionState();
+    return true;
   }
 
   function buildResult(parsed, teams, requestedMode, effectiveMode, capacities) {
@@ -822,14 +735,7 @@
         statMeta.className = `mt-1 min-h-[1rem] whitespace-nowrap text-[11px] leading-4 text-slate-300${view.meta ? "" : " opacity-0"}`;
       }
 
-      team.members.forEach((_, memberIndex) => {
-        const input = ui.teamGrid.querySelector(`[data-member-score-input="${index}-${memberIndex}"]`);
-        if (!input) return;
-        const nextValue = state.memberScoreInputs[index][memberIndex];
-        if (document.activeElement !== input && input.value !== nextValue) {
-          input.value = nextValue;
-        }
-      });
+      // Score fields are already current. Avoid rescanning every card for every input event.
     });
   }
 
@@ -919,7 +825,7 @@
           <div class="flex items-start justify-between gap-4">
             <div>
               <p class="text-xs font-semibold uppercase tracking-[0.24em] text-slate-400">${t("cardEyebrow", { index: index + 1 })}</p>
-              <h3 class="mt-1 text-xl font-semibold tracking-tight text-slate-900">${t("cardTitle", { index: index + 1 })}</h3>
+              <h3 class="mt-1 text-xl font-semibold tracking-tight text-slate-900">${escapeHtml(formatTeamLabel(index))}</h3>
               <p class="mt-1 text-sm text-slate-500">${t("cardAssigned", { count: team.members.length })}</p>
               ${winnerPillHtml}
             </div>
@@ -942,9 +848,12 @@
     ui.rerollBtn.disabled = !canGenerate;
     ui.copyBtn.disabled = !state.result;
     ui.exportBtn.disabled = !state.result;
+    editor?.refresh();
     const next = document.getElementById('team-next');
     if (next) {
       next.hidden = !state.result;
+      const pool = next.querySelector('a[href$="/group-stage/"]');
+      if (pool) pool.hidden = !state.result || state.result.teams.length < 4;
       const check = next.querySelector('a[href$="#balance"]');
       if (check) check.hidden = !state.result || state.result.teams.reduce((n, team) => n + team.members.length, 0) > 300;
     }
@@ -966,6 +875,8 @@
 
   function invalidateResult() {
     state.result = null;
+    state.aliases = [];
+    state.exchanged = false;
     state.scoreEditorOpen = false;
     state.memberScoreInputs = [];
     renderSummary(null);
@@ -1012,7 +923,29 @@
     };
   }
 
-  const draft = isLocalQaMode ? null : window.RosterDraft?.connect(STORAGE_KEY, rosterSnapshot);
+  // Preserve live results only while switching languages. Autosave keeps its
+  // original scope of input roster and settings, without post-match scores.
+  const draft = isLocalQaMode ? null : window.RosterDraft?.connect(STORAGE_KEY, rosterSnapshot,
+    () => ({ ...rosterSnapshot(), current: Plan.capture(state.result, state.aliases, state.memberScoreInputs, state.exchanged) }));
+
+  function restoreTeams() {
+    const saved = draft?.initial?.current;
+    if (!saved || state.parsed.players.length < 2) return;
+    const n = normalizeTeamCount(ui.teamCount.value, state.parsed.players.length);
+    const capacities = computeCapacities(state.parsed.players.length, n);
+    const value = Plan.read(saved, state.parsed.players, capacities, capacities.map((_,i)=>defaultTeamLabel(i)));
+    if (!value) return;
+    const mode = getSelectedMode();
+    const effective = mode === "balanced" && !state.parsed.scoredCount ? "random" : mode;
+    state.result = buildResult(state.parsed, value.teams, mode, effective, capacities);
+    state.result.generatedAt = value.created;
+    state.aliases = value.names;
+    state.exchanged = value.exchanged;
+    state.memberScoreInputs = value.values;
+    renderSummary(state.result);
+    renderTeams(state.result);
+    updateActionState();
+  }
 
   function saveState() {
     draft?.save();
@@ -1037,6 +970,8 @@
   }
 
   function generateTeams() {
+    if (state.result && (state.exchanged || state.memberScoreInputs.some(set => set.some(score => score.trim()))) &&
+      !window.confirm(editorText.reroll)) return;
     state.parsed = parseRoster(ui.rosterInput.value);
     const requestedTeamCount = Math.floor(Number(ui.teamCount.value) || 2);
 
@@ -1058,6 +993,8 @@
       : assignRandomTeams(state.parsed.players, capacities);
 
     state.result = buildResult(state.parsed, teams, requestedMode, effectiveMode, capacities);
+    if (state.aliases.length !== teams.length) state.aliases = teams.map(() => "");
+    state.exchanged = false;
     state.scoreEditorOpen = keepScoreEditorOpen;
     resetMemberScoreInputs(state.result);
     renderSummary(state.result);
@@ -1076,6 +1013,7 @@
       `${t("plainGeneratedAt")}: ${result.generatedAt}`
     ];
 
+    if (state.exchanged) lines.push(editorText.edited);
     if (scoreboard.mode === "winner") {
       const winnerTeamStat = scoreboard.teamStats[scoreboard.winnerIndices[0]];
       lines.push(`${t("plainWinnerLabel")}: ${formatTeamLabel(scoreboard.winnerIndices[0])} (${t("plainTeamAverageLabel")}: ${formatScoreText(scoreboard.topAverage)}, ${t("plainTeamTotalLabel")}: ${formatScoreText(winnerTeamStat.total)})`);
@@ -1091,11 +1029,15 @@
         : "";
       const teamStat = scoreboard.teamStats[index];
       lines.push("");
-      lines.push(t("plainTeamHeader", {
-        index: index + 1,
-        members: formatMemberCount(team.members.length),
-        scorePart
-      }));
+      if (state.aliases[index]) {
+        lines.push([formatTeamLabel(index), formatMemberCount(team.members.length), scorePart.trim()].filter(Boolean).join(" · "));
+      } else {
+        lines.push(t("plainTeamHeader", {
+          index: index + 1,
+          members: formatMemberCount(team.members.length),
+          scorePart
+        }));
+      }
       if (teamStat && teamStat.enteredCount > 0) {
         lines.push(`${t("plainScoreProgressLabel")}: ${teamStat.enteredCount}/${team.members.length}`);
         lines.push(`${t("plainTeamAverageLabel")}: ${formatScoreText(teamStat.average)}`);
@@ -1116,12 +1058,6 @@
     return lines.join("\n");
   }
 
-  function csvEscape(value) {
-    const text = String(value == null ? "" : value);
-    if (!/[,"\n]/.test(text)) return text;
-    return `"${text.replace(/"/g, "\"\"")}"`;
-  }
-
   function exportCsv() {
     if (!state.result) return;
     const scoreboard = computeScoreboard(state.result);
@@ -1134,13 +1070,13 @@
       team.members.forEach((member, memberIndex) => {
         rows.push([
           index + 1,
-          `${index + 1}팀`,
+          formatTeamLabel(index),
           member.name,
           member.score,
           member.hasScore ? "yes" : "no",
           team.members.length,
           team.total,
-          state.result.effectiveMode,
+          state.exchanged ? "manual" : state.result.effectiveMode,
           state.result.generatedAt,
           teamStat.memberValues[memberIndex] === null ? "" : teamStat.memberValues[memberIndex],
           teamStat.average === null ? "" : teamStat.average,
@@ -1149,7 +1085,7 @@
         ]);
       });
     });
-    const csv = rows.map((row) => row.map(csvEscape).join(",")).join("\n");
+    const csv = rows.map((row) => row.map(Plan.csvField).join(",")).join("\n");
     downloadText(`team-generator-${Date.now()}.csv`, `\uFEFF${csv}`, "text/csv;charset=utf-8");
     showToast(t("toastCsvSaved"));
   }
@@ -1436,11 +1372,17 @@
 
   function init() {
     ensureScoreUi();
+    editor = window.TeamEditor.mount({
+      state, apply: applyChanges, teamLabel: formatTeamLabel, defaultLabel: defaultTeamLabel,
+      countLabel: formatMemberCount, teamCount: formatTeamCount, scoreLabel: formatScoreText,
+      scoreboard: computeScoreboard, toast: showToast
+    });
     loadState();
     renderSummary(null);
     renderTeams(null);
     bindEvents();
     refreshPreview();
+    restoreTeams();
     syncFullscreenLayout();
     showFullscreenHint();
     applyLocalQaCase();

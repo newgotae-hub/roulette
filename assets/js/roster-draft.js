@@ -60,7 +60,7 @@
        data.value&&typeof data.value==='object'&&!Array.isArray(data.value))return data.value;
     return null;
   }
-  function connect(key,read){
+  function connect(key,read,readForLocale=read){
     const byId=id=>document.getElementById('draft-'+id);
     const box=byId('box'),toggle=byId('remember'),open=byId('open'),remove=byId('remove'),err=byId('error');
     if(!box||!toggle)return;
@@ -108,7 +108,7 @@
       const link=e.target.closest?.('#rp-languages a[hreflang]');
       if(!link||link.origin!==location.origin||link.target&&link.target!=='_self')return;
       try{
-        const value=read();
+        const value=readForLocale();
         if(!value)return;
         sessionStorage.setItem(temp,JSON.stringify({time:Date.now(),value}));
       }catch{}

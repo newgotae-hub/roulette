@@ -120,6 +120,7 @@ function build(lang,{titles,copy}) {
     if(i<=2)page=require('./column-dialog').columnPrompt(page,lang);
     if(i===1)page=version(require('./ticket-dialog').ticketDialog(page,lang));
     if(i===2)page=require('./ladder-panel').add(page,lang);
+    if(i===3)page=require('./team-editor').add(page,lang);
     if(i<=2)page=require('./record-transfer').transfer(page,lang);
     if(i===0)page=require('./wheel-file-panel').add(page,lang);
     if(i===4||i===5)page=page.replaceAll('querySelectorAll("a[href]")','querySelectorAll("a[href]:not([hreflang])")');

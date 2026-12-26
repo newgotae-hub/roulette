@@ -47,12 +47,18 @@
       .replaceAll('"','&quot;').replaceAll('\r','&#13;');
   }
   const letter=i=>String.fromCharCode(65+i);
-  function write({columns,rows,widths=[],rtl=false}){
+  function write({columns,rows,widths=[],rtl=false,numericColumns=[]}){
+    const numeric=new Set(numericColumns);
     if(!columns.length||columns.length>26||rows.length>1048575)throw new RangeError('Workbook dimensions');
     const range='A1:'+letter(columns.length-1)+(rows.length+1);
     const render=(row,index)=>{
       const style=index===0?1:index%2?2:3;
-      const cells=columns.map((_,i)=>'<c r="'+letter(i)+(index+1)+'" s="'+style+'" t="inlineStr"><is><t xml:space="preserve">'+xml(row[i])+'</t></is></c>');
+      const cells=columns.map((_,i)=>{
+        const isNumber=index&&numeric.has(i)&&Number.isFinite(row[i]);
+        const tag='<c r="'+letter(i)+(index+1)+'" s="'+(isNumber?style+2:style)+'"';
+        if(isNumber)return tag+' t="n"><v>'+row[i]+'</v></c>';
+        return tag+' t="inlineStr"><is><t xml:space="preserve">'+xml(row[i])+'</t></is></c>';
+      });
       return '<row r="'+(index+1)+'"'+(index===0?' ht="29" customHeight="1"':'')+'>'+cells.join('')+'</row>';
     };
     const cols=columns.map((_,i)=>'<col min="'+(i+1)+'" max="'+(i+1)+'" width="'+Math.min(72,Math.max(10,Number(widths[i])||24))+'" customWidth="1"/>').join('');
@@ -64,13 +70,13 @@
     const rel=(id,type,target)=>'<Relationship Id="rId'+id+'" Type="'+rels+'/'+type+'" Target="'+target+'"/>';
     const relationships=rows=>'<Relationships xmlns="'+root+'package/2006/relationships">'+rows+'</Relationships>';
     const solid=color=>'<fill><patternFill patternType="solid"><fgColor rgb="FF'+color+'"/><bgColor indexed="64"/></patternFill></fill>';
-    const style=(font,fill)=>'<xf numFmtId="49" fontId="'+font+'" fillId="'+fill+'" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1" applyNumberFormat="1"><alignment vertical="center" wrapText="1"/></xf>';
+    const style=(font,fill,format=49)=>'<xf numFmtId="'+format+'" fontId="'+font+'" fillId="'+fill+'" borderId="0" xfId="0" applyFont="1" applyFill="1" applyAlignment="1" applyNumberFormat="1"><alignment vertical="center" wrapText="1"/></xf>';
     const base='<xf numFmtId="0" fontId="0" fillId="0" borderId="0"/>';
     const styles='<styleSheet xmlns="'+main+'"><fonts count="2"><font><sz val="11"/><color rgb="FF18283F"/><name val="Calibri"/></font>'+
       '<font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font></fonts>'+
       '<fills count="4"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill>'+
       solid('223853')+solid('F1F5F9')+'</fills><borders count="1"><border><left/><right/><top/><bottom/><diagonal/></border></borders>'+
-      '<cellStyleXfs count="1">'+base+'</cellStyleXfs><cellXfs count="4">'+base+style(1,2)+style(0,0)+style(0,3)+'</cellXfs>'+
+      '<cellStyleXfs count="1">'+base+'</cellStyleXfs><cellXfs count="6">'+base+style(1,2)+style(0,0)+style(0,3)+style(0,0,0)+style(0,3,0)+'</cellXfs>'+
       '<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>';
     const override=(file,kind)=>'<Override PartName="/xl/'+file+'.xml" ContentType="'+types+'.'+kind+'+xml"/>';
     const content='<Types xmlns="'+root+'package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'+

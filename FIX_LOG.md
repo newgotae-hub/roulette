@@ -10,6 +10,13 @@ How to use it:
 
 ## 2026-12-27
 
+### Edit team assignments and export a roster in 18 languages
+
+- Organizers can name teams and exchange two players with undo, before confirming. Match scores follow player IDs, including on a language switch in the same tab. Updated names reach tournament tools. The group-stage link requires four teams.
+- Replaced the old rating heuristic with bounded, size-aware starts and a two-pointer exchange search. The goal is to reduce differences in average ratings, without promising an optimum.
+- Added a print and .xlsx preview. Scores are opt-in. Missing ratings stay blank in the workbook. Numeric cells are opt-in per column, while names stay text. CSV labels use the actual team name and protect formula-like text.
+- Checked 1,092 synthetic rosters, all 18 mobile editors, a language change followed by a bracket handoff, public and scored Excel downloads and CSV. Ran the existing tool, SEO, analytics and ad-readiness checks.
+
 ### Keep ladder rosters when choosing presets and set custom prize counts
 
 - Presets now reuse the entered names. The 18 localized editors assign counts for each label, fill the remaining slots, respect literal spreadsheet cells and flag duplicate names. Increased the ladder limit to 40 with disjoint rungs. A reveal uses the existing paths, including after restoring a saved draft.

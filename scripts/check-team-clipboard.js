@@ -23,6 +23,7 @@ assert.deepEqual(list('Nombre\nAna 3\nJosé 4',true),[['Ana 3',null],['José 4',
 assert.deepEqual(list('Lee / 90\nFran,89\nAri|78'),[['Lee',90],['Fran',89],['Ari',78]]);
 assert.deepEqual(list('A 1\tB 2\nC 3\tD 4'),[['A 1',null],['B 2',null],['C 3',null],['D 4',null]]);
 assert.deepEqual(list('A 1\nB / 2',true,true),[['A 1',null],['B / 2',null]]);
+assert.deepEqual(list('Name\tScore\nA\t1e308\nB\t0\nC\t,\nD\t-2,5'),[['A',null],['B',0],['C',null],['D',-2.5]]);
 assert.equal(parsed('Sample 01').ambiguous,true);
 assert.equal(parsed('Sample\t01').ambiguous,false);
 console.log('Team import: literal numbers, explicit ratings, spaced ratings, TSV headers, cells, wheel and score-only rows passed.');
