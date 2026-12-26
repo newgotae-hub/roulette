@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Save a wheel list or resume an event on another device
+
+- Added a secondary Save or open action below the original wheel. Export the active list or include previous winners in a local JSON file. Preview counts before replacing data. Restored settings do not override local sound, choose a future result, or change spin timing.
+- Carry the current list, settings, mute flag and winner log through explicit same-tab language changes once for up to 90 seconds. No automatic long-term storage of names. Added guidance and warnings in 18 languages.
+- Checked 360 settings combinations, file limits, 10,000 entries, expired handoffs, all 18 mobile dialogs and the existing Excel checks. A browser round trip with duplicate IDs, spaces, slashes, automatic exclusion and a language change preserved the remaining entries and history. An invalid file and cancelling the preview both left the initial list intact.
+
 ### Fix first-paint translations on lottery and ladder pages
 
 - Render mobile and accessible lottery reset text, both automatic ladder buttons, the participant count and progress in the selected language before scripts run. Reused the existing runtime dictionaries. Rewrote a mixed-script sentence in the Korean classroom guide.

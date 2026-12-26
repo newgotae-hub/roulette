@@ -194,7 +194,7 @@
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
-  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=cd4a4b66bd">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -288,7 +288,7 @@
                         <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">3. Resultaten opslaan</h3>
                         <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">Exporteer winnaarshistorie met volgorde en tijdstip als CSV.</p>
                     </article>
-                </div>
+                </div><!--wheel-file-help--><section class="rpf-help"><h3>Een lijst opnieuw gebruiken of de trekking hervatten</h3><p>Sla voor de eerste draai alleen de lijst op via Opslaan of openen. Neem bij een pauze ook de winnaars op. Uitgesloten namen blijven weg. Het bestand herstelt dubbele namen, automatisch verwijderen, draaitijd en kleuren. De geluidsinstelling blijft hetzelfde.</p></section><!--/wheel-file-help-->
                 <div class="mt-8">
                     <h3 id="faq-title" class="text-base font-semibold text-slate-900">FAQ</h3>
                     <details class="mt-3 rounded-lg border border-slate-200 p-3">
@@ -452,7 +452,28 @@
   </nav>
   <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
   <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
-  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/pick-wheel.js?v=4bba1626e7"></script>
+  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
+<button type="button" id="rpf-toggle" aria-haspopup="dialog" aria-controls="rpf-dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Opslaan of openen</span></button>
+<dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="Als je van taal wisselt, kunnen je lijst en geschiedenis verloren gaan. Doorgaan?">
+<div class="rp-dialog-top"><h2 id="rpf-title">Opslaan of openen</h2><button type="button" class="rp-close" id="rpf-close" aria-label="Annuleren"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="rpf-controls">
+<dl class="rpf-counts"><div><dt>Deelnemers</dt><dd id="rpf-count"></dd></div><div><dt>Winnaarsgeschiedenis</dt><dd id="rpf-wins"></dd></div></dl>
+<button type="button" id="rpf-roster" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Alleen huidige lijst opslaan</span></button>
+<button type="button" id="rpf-all" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Lijst en winnaars opslaan</span></button>
+<p>Het JSON-bestand op je apparaat bevat namen. Het kan worden bewerkt en is geen bewijs van de uitslag.</p>
+<button type="button" id="rpf-browse" class="rp-primary"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Radbestand openen</span></button>
+<input id="rpf-file" type="file" hidden accept=".json,application/json">
+</div>
+<div id="rpf-preview" hidden>
+<dl class="rpf-counts"><div><dt>Deelnemers</dt><dd id="rpf-next-count"></dd></div><div><dt>Winnaarsgeschiedenis</dt><dd id="rpf-next-wins"></dd></div></dl>
+<div id="rpf-sample" data-clarity-mask="true"></div>
+<p id="rpf-warning">Dit vervangt je lijst en geschiedenis. Een bestand met alleen een lijst wist eerdere uitslagen.</p>
+<button type="button" id="rpf-apply" class="rp-primary" aria-describedby="rpf-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Doorgaan met dit bestand</span></button>
+<button type="button" id="rpf-cancel" ><span>Annuleren</span></button>
+</div>
+<p id="rpf-error" role="alert" hidden data-invalid="Kies een JSON-bestand dat met dit rad is opgeslagen. Je lijst en geschiedenis zijn ongewijzigd." data-limit="Maximaal 4 MB, 10.000 vermeldingen en 10.000 uitslagen. Kort lange vermeldingen in."></p>
+</dialog>
+</template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><script src="/assets/js/pick-wheel.js?v=bc3e85e7ac"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Plakken uit Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Te importeren kolom</label><select id="rp-sheet-primary" data-all="Alle cellen"></select></div>

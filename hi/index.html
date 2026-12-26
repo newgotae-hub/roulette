@@ -194,7 +194,7 @@
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
-  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=cd4a4b66bd">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -288,7 +288,7 @@
                         <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">3. परिणाम देखें</h3>
                         <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">नीचे रिज़ल्ट कार्ड में हर प्रतिभागी का अंतिम परिणाम देखें।</p>
                     </article>
-                </div>
+                </div><!--wheel-file-help--><section class="rpf-help"><h3>सूची दोबारा इस्तेमाल करें या ड्रॉ आगे बढ़ाएँ</h3><p>पहली बार घुमाने से पहले ‘सेव करें या खोलें’ से सिर्फ़ सूची सेव करें। विराम के समय विजेता भी सेव करें। हटाए गए नाम बाहर ही रहेंगे। दोहराव, अपने आप हटाने, घूमने के समय और रंगों की सेटिंग लौट आएगी। आवाज़ की मौजूदा सेटिंग नहीं बदलेगी।</p></section><!--/wheel-file-help-->
                 <div class="mt-8">
                     <h3 id="faq-title" class="text-base font-semibold text-slate-900">अक्सर पूछे जाने वाले सवाल</h3>
                     <details class="mt-3 rounded-lg border border-slate-200 p-3">
@@ -452,7 +452,28 @@
   </nav>
   <script src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
   <script src="/assets/js/pick-core.js?v=f590a171d9"></script>
-  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/pick-wheel.js?v=4bba1626e7"></script>
+  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
+<button type="button" id="rpf-toggle" aria-haspopup="dialog" aria-controls="rpf-dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>सेव करें या खोलें</span></button>
+<dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="भाषा बदलने पर सूची और इतिहास मिट सकते हैं। जारी रखें?">
+<div class="rp-dialog-top"><h2 id="rpf-title">सेव करें या खोलें</h2><button type="button" class="rp-close" id="rpf-close" aria-label="रद्द करें"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="rpf-controls">
+<dl class="rpf-counts"><div><dt>प्रतिभागी सूची</dt><dd id="rpf-count"></dd></div><div><dt>विजेता इतिहास</dt><dd id="rpf-wins"></dd></div></dl>
+<button type="button" id="rpf-roster" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>सिर्फ़ मौजूदा सूची सेव करें</span></button>
+<button type="button" id="rpf-all" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>सूची और विजेता सेव करें</span></button>
+<p>डिवाइस पर सेव होने वाली JSON फ़ाइल में नाम होते हैं। इसे बदला जा सकता है, इसलिए यह ड्रॉ का प्रमाण नहीं है।</p>
+<button type="button" id="rpf-browse" class="rp-primary"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>व्हील की फ़ाइल खोलें</span></button>
+<input id="rpf-file" type="file" hidden accept=".json,application/json">
+</div>
+<div id="rpf-preview" hidden>
+<dl class="rpf-counts"><div><dt>प्रतिभागी सूची</dt><dd id="rpf-next-count"></dd></div><div><dt>विजेता इतिहास</dt><dd id="rpf-next-wins"></dd></div></dl>
+<div id="rpf-sample" data-clarity-mask="true"></div>
+<p id="rpf-warning">यह फ़ाइल मौजूदा सूची और इतिहास की जगह लेगी। सिर्फ़ सूची वाली फ़ाइल से पुराने नतीजे हट जाएँगे।</p>
+<button type="button" id="rpf-apply" class="rp-primary" aria-describedby="rpf-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>इस फ़ाइल से जारी रखें</span></button>
+<button type="button" id="rpf-cancel" ><span>रद्द करें</span></button>
+</div>
+<p id="rpf-error" role="alert" hidden data-invalid="इसी व्हील से सेव की गई JSON फ़ाइल चुनें। आपकी सूची और इतिहास नहीं बदले हैं।" data-limit="अधिकतम 4 MB, 10,000 प्रविष्टियाँ और 10,000 नतीजे। बहुत लंबी प्रविष्टियाँ छोटी करें।"></p>
+</dialog>
+</template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><script src="/assets/js/pick-wheel.js?v=bc3e85e7ac"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Excel से पेस्ट करें</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">कॉलम चुनें</label><select id="rp-sheet-primary" data-all="सभी सेल"></select></div>

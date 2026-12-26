@@ -159,3 +159,39 @@ body[data-rp-page=roulette] [data-rp-heading] #hero-subtitle{max-width:76ch;marg
 :is(#history-card,#lotto-results-panel) .rp-record-link{box-sizing:border-box;flex:none;display:block;align-self:stretch;margin:9px 12px 12px;width:calc(100% - 24px);font-size:14px;font-weight:650;line-height:1.4;min-height:40px;padding:8px 10px;border:1px solid #d2dbe7;border-radius:11px;color:#1c304d;background:#f8fafc;overflow-wrap:anywhere;text-align:center}
 :is(#history-card,#lotto-results-panel) .rp-record-link[hidden]{display:none}
 :is(#history-card,#lotto-results-panel) .rp-record-link:not(:disabled):hover{background:#e9eff6}
+
+/* Local list files are intentionally separate from drawing and the CSV log. */
+#rp-bridge{flex-wrap:wrap}
+#rp-bridge #rpf-toggle{gap:7px}
+#rpf-dialog{overflow:auto;max-height:calc(100dvh - 30px);text-align:start;overflow-wrap:anywhere;box-sizing:border-box}
+#rpf-dialog [hidden]{display:none!important}
+#rpf-dialog :is(#rpf-preview,#rpf-controls)>button{display:flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;font-size:15px;line-height:1.35;font-weight:640;min-height:46px;width:100%;padding:11px 14px;margin-top:9px}
+#rpf-dialog button:not(.rp-primary,.rp-close){border:1px solid #dce3ec;color:#243448;background:#fff}
+#rpf-dialog button:disabled{opacity:.46;cursor:default}
+#rpf-dialog button:hover:not(:disabled){filter:brightness(.955)}
+#rpf-dialog svg{flex:none}
+#rpf-dialog :is(p,dt){line-height:1.6;color:#54617a;font-size:14px}
+#rpf-dialog p{margin:12px 0 16px}
+#rpf-dialog #rpf-error{margin-bottom:0;font-weight:580;color:#943b22}
+#rpf-dialog .rpf-counts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:14px 0 18px;background:#f5f7fa;border-radius:13px;padding:14px 17px}
+#rpf-dialog .rpf-counts div{display:flex;flex-direction:column;justify-content:space-between}
+#rpf-dialog dd{margin:3px 0 0;font-size:21px;font-weight:730;font-variant-numeric:tabular-nums}
+#rpf-sample{display:flex;flex-wrap:wrap;align-items:center;gap:6px}
+#rpf-sample bdi{white-space:nowrap;overflow:hidden;max-width:100%;text-overflow:ellipsis;font-size:14px;font-weight:600;background:#f0f4f9;padding:5px 9px;border-radius:7px}
+#guide .rpf-help{margin-top:22px}
+#guide .rpf-help h3{font-size:16px;font-weight:680;color:#172236}
+#guide .rpf-help p{font-size:15px;line-height:1.7;color:#495b73;margin-top:8px}
+html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
+@media(max-width:470px){
+  #rpf-dialog{padding:18px}
+  #rpf-dialog .rp-dialog-top h2{font-size:19px}
+  #rpf-dialog .rpf-counts{padding:10px 13px}
+  #rpf-dialog .rp-close{flex:none}
+  #rp-bridge button{padding-inline:4px;text-wrap:balance;max-width:100%}
+}
+@media(max-width:400px){
+  #rpf-dialog .rpf-counts{grid-template-columns:minmax(0,1fr);gap:5px}
+  #rpf-dialog .rpf-counts div{flex-direction:row;align-items:center;gap:8px}
+  #rpf-dialog .rpf-counts dt{min-width:0}
+  #rpf-dialog .rpf-counts dd{font-size:18px;margin:0;flex:none}
+}

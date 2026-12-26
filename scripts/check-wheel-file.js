@@ -1,0 +1,64 @@
+'use strict';
+const fs=require('node:fs'),assert=require('node:assert/strict');
+const {pack,unpack,validate,languageCopy,TTL,MAX_BYTES,KEY}=require('../assets/js/wheel-file');
+const {ALL_LOCALES:langs}=require('./legal-shared'),{prefix,asset,esc}=require('./event-page');
+const strings=require('./wheel-file-copy.json');
+const names=['001','김 민준','A, B','A / B','B & C','01','001','Élise','أحمد','=SUM(1,2)','צ','🦉','<img src=x>'];
+const times=langs.map(lang=>new Date(1000000).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
+const history=times.map((time,i)=>({time,name:names[i%names.length]}));
+const storage={getItem:k=>k===KEY?storage.v:null,removeItem:k=>{assert.equal(k,KEY);delete storage.v}};
+let runs=0;
+for(const seconds of [2,3,4,5,6,7,8,9,10])for(const duplicates of [true,false]){
+  for(const exclude of [true,false])for(let palette=0;palette<5;palette++){
+    const settings={seconds,duplicates,exclude,palette};
+    for(const include of [true,false]){
+      const raw=pack({settings,names,history},include),file=unpack(raw);
+      assert.ok(raw);
+      assert.deepEqual(file.names,names);assert.deepEqual(file.settings,settings);
+      assert.deepEqual(file.history,include?history:[]);
+      assert.equal(pack(file,include),raw);runs++;
+    }
+  }
+}
+const settings={seconds:4,duplicates:true,exclude:true,palette:2};
+const data={settings,names,history};
+const raw=pack(data,true),init=unpack(raw);
+assert.deepEqual(unpack('\uFEFF'+raw),init);
+for(const patch of [{version:2},{type:'different'},{names:null},{history:'string'},
+    {names:['']},{names:['\tBad']},{names:[37]},{names:['x'.repeat(1025)]},{names:new Array(10001).fill('A')},
+    {settings:null},{settings:{...settings,duplicates:'false'}},{settings:{...settings,exclude:0}},
+    {settings:{...settings,palette:5}},{settings:{...settings,seconds:1.2}},
+    {settings:{...settings,seconds:11}},{history:[{name:'a',time:'\r'}]},
+    {names:[],history:[]},{history:[null]}]){
+  assert.equal(unpack(JSON.stringify({...init,...patch})),null);
+}
+for(const x of [null,undefined,[],{},'{}','[1]','none','x'.repeat(MAX_BYTES+1)])assert.equal(unpack(x),null);
+assert.equal(pack({settings,names:[],history},false),null);
+assert.deepEqual(unpack(pack({settings,names:[],history},true)).history,history);
+assert.equal(pack({settings,names:Array(5000).fill('한'.repeat(410)),history},false),null);
+const wide=Array.from({length:10000},(_,i)=>'😀'+String(i).padStart(5,'0'));
+assert.deepEqual(unpack(pack({settings,names:wide,history},true)).names,wide);
+assert.deepEqual(validate({...init,chosen:0,angle:43,winner:'001',settings:{...settings,seed:7}}),init);
+for(const lang of langs){
+  const t=strings[lang],base=prefix(lang);
+  const html=fs.readFileSync('.'+base+'index.html','utf8');
+  assert.deepEqual(Object.keys(t),Object.keys(strings.ko));
+  for(const text of Object.values(t))assert.ok(html.includes(esc(text)),lang+' '+text);
+  for(const key of ['rpf-dialog','rpf-toggle','wheel-file-ui'])assert.equal(html.split('id="'+key+'"').length,2);
+  for(const file of ['css/pick-wheel.css','js/wheel-file.js','js/pick-wheel.js'])assert.ok(html.includes(asset('/assets/'+file)));
+  assert.ok(html.indexOf('js/wheel-file.js')<html.indexOf('js/pick-wheel.js'));
+  for(const at of [0,TTL,TTL+1,-1]){
+    storage.v=JSON.stringify({locale:lang,json:raw,saved:100});
+    assert.deepEqual(languageCopy(storage,lang,100+at),at>=0&&at<=TTL?init:null);
+    assert.equal(languageCopy(storage,lang,100+at),null);
+  }
+  storage.v=JSON.stringify({locale:lang,json:raw,saved:100,sound:false});
+  const handoff=languageCopy(storage,lang,101);
+  assert.equal(handoff.sound,false);assert.equal(pack(handoff,true),raw);
+  assert.equal(unpack(JSON.stringify({...init,sound:true})).sound,undefined);
+  storage.v=JSON.stringify({locale:lang,json:null,saved:100,sound:false});
+  assert.deepEqual(languageCopy(storage,lang,101),{sound:false});
+  storage.v=JSON.stringify({locale:'invalid',json:raw,saved:100});
+  assert.equal(languageCopy(storage,lang,100),null);assert.equal(storage.v,undefined);
+}
+console.log('Wheel session files',{runs,langs:langs.length,large:wide.length});

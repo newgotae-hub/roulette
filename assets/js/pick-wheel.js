@@ -59,6 +59,7 @@
   const spinLabel=$('spin-button').querySelector('span'), readyLabel=spinLabel.textContent;
   const canvas=$('wheel'),ctx=canvas.getContext('2d'), award=$('rp-award');
   const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false,previous:-1};
+  let filePanel;
   const sample=L[0].split(' ');
   const renderString=(value,key,repl)=>value.replace('{'+key+'}',()=>String(repl));
   const paste=window.RPickPaste;
@@ -213,6 +214,7 @@
   }
   function lock(busy){
     state.busy=busy;
+    filePanel?.lock(busy);
     if(records)records.disabled=busy;
     spinLabel.textContent=busy?'…':readyLabel;
     for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;
@@ -291,6 +293,22 @@
     const key=el.id.replace(/-([a-z])/g,(_,s)=>s.toUpperCase());if(copy[key])el.textContent=copy[key];
   }
   history();setList([]);delete text.dataset.sheet;
+  filePanel=window.RPWheelFile?.mount({
+    lang,closeLabel:L[8],
+    locked:()=>state.busy||award.open,
+    read:()=>({names:state.raw,history:state.history,sound:sound.checked,example:state.example,settings:{
+      duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
+    }}),
+    apply:({settings,names,history:past,sound:soundOn,example=false})=>{
+      if(state.busy||award.open)return;
+      if(typeof soundOn==='boolean')sound.checked=soundOn;
+      if(!names)return;
+      dup.checked=settings.duplicates;exclude.checked=settings.exclude;
+      $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
+      state.palette=settings.palette;state.history=past;state.previous=-1;
+      setList(names,example);history();
+    }
+  });
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});
 })();
