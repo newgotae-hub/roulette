@@ -10,6 +10,13 @@ How to use it:
 
 ## 2026-12-27
 
+### Classroom partner rotations without repeat meetings
+
+- The existing classroom guide now builds a plan for 2 to 200 people. Paste Excel columns or pass the original list from the team generator. Ratings and match scores stay behind. The previous classroom example remains available.
+- A rotating observer or a three-person group covers odd attendance. Each trio reserves three distinct pairs. Extending a plan retains earlier partners. Show one round, one person's schedule or list numbers only, with a presentation timer.
+- Excel and print use the chosen scope. A schedule over 500 data rows starts with the current round selected. A deliberate language switch can carry the current plan once in the same tab for 90 seconds.
+- Verified 398 size and rule combinations, 34,948 rounds and 2,343,196 distinct connections within plans. Tested 18 narrow layouts, team import, the timer, an extended plan, and four workbook downloads including round 199 for 200 people. Ran the existing tool, SEO, analytics and ad-readiness checks.
+
 ### Edit team assignments and export a roster in 18 languages
 
 - Organizers can name teams and exchange two players with undo, before confirming. Match scores follow player IDs, including on a language switch in the same tab. Updated names reach tournament tools. The group-stage link requires four teams.

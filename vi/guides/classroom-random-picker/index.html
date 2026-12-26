@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Cách dùng công cụ chọn ngẫu nhiên trong lớp học | Randomly Pick</title>
-  <meta name="description" content="Trong lớp học, công cụ ngẫu nhiên hiệu quả nhất khi học sinh hiểu quy tắc, tiết học không bị chậm nhịp và không phải lúc nào cũng gọi trúng cùng một nhóm." />
+  <title>Ghép cặp ngẫu nhiên không trùng trong lớp | Randomly Pick</title>
+  <meta name="description" content="Dán danh sách từ Excel để mỗi vòng đều có bạn mới. Nếu sĩ số lẻ, hãy luân phiên một người quan sát hoặc tạo một nhóm ba người mỗi vòng." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/vi/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -43,18 +43,63 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Cách dùng công cụ chọn ngẫu nhiên trong lớp học | Randomly Pick">
-<meta property="og:description" content="Trong lớp học, công cụ ngẫu nhiên hiệu quả nhất khi học sinh hiểu quy tắc, tiết học không bị chậm nhịp và không phải lúc nào cũng gọi trúng cùng một nhóm.">
+<meta property="og:title" content="Ghép cặp ngẫu nhiên không trùng trong lớp | Randomly Pick">
+<meta property="og:description" content="Dán danh sách từ Excel để mỗi vòng đều có bạn mới. Nếu sĩ số lẻ, hãy luân phiên một người quan sát hoặc tạo một nhóm ba người mỗi vòng.">
 <meta property="og:url" content="https://randomly-pick.com/vi/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Hướng dẫn 5</p>
-      <h1>Cách dùng công cụ chọn ngẫu nhiên trong lớp học</h1>
+      <h1>Ghép cặp ngẫu nhiên không trùng trong lớp</h1><!--practice-panel--><p class="gp-lead">Dán danh sách từ Excel để mỗi vòng đều có bạn mới. Nếu sĩ số lẻ, hãy luân phiên một người quan sát hoặc tạo một nhóm ba người mỗi vòng.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">Đổi bạn</h2>
+<a href="/vi/team-generator/">Chia đội ↗</a></div>
+<details id="pr-edit" open>
+<summary>Danh sách lớp <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">Nhập từ 2 đến 200 tên, mỗi dòng một người. Dùng số thứ tự để phân biệt người trùng tên. Giữ nguyên danh sách và quy tắc để thêm vòng mà không đổi các cặp trước. Nếu xáo lại, các cặp cũ có thể xuất hiện.</p>
+<textarea id="pr-names" rows="4" aria-label="Danh sách lớp" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">Mẫu</button><button type="button" id="pr-clear">Xóa</button></div>
+<div class="pr-setup"><label for="pr-count">Số vòng <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">Khi sĩ số lẻ
+<select id="pr-odd"><option value="observer">Một người quan sát</option><option value="trio">Một nhóm ba người</option></select></label></div>
+<p id="pr-five" hidden>Năm người chia thành một nhóm ba và một cặp. Nhóm ba tiếp theo chắc chắn có hai người từng ở cùng nhóm. Hãy chọn người quan sát nếu muốn chơi nhiều vòng.</p>
+<div class="gp-actions"><span>Tên chỉ được xử lý trên trình duyệt này.</span><button type="button" id="pr-cancel" hidden>Hủy</button><button type="button" id="pr-build" class="gp-primary">Lập bảng ghép cặp</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>Số vòng<b id="pr-total">0</b></span><span>Số cặp khác nhau<b id="pr-unique">0</b></span><span>Số cặp lặp lại<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">Hiển thị và xuất số thứ tự thay cho tên</label>
+<button type="button" id="pr-large" aria-pressed="false">Phóng to</button></div>
+<div class="pr-filter"><label for="pr-who">Xem theo từng người</label><select id="pr-who"><option value="">Cả lớp</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="Vòng trước" title="Vòng trước"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="Vòng"></select><button type="button" id="pr-next" aria-label="Vòng sau" title="Vòng sau"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">Thời gian trò chuyện (phút)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">Bắt đầu</button><button type="button" id="pr-reset" title="Đặt lại đồng hồ" aria-label="Đặt lại đồng hồ"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">Chỉ xuất và in vòng hiện tại</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">Xáo lại</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>In</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">Tệp Excel và bản in gồm mọi vòng của người đã chọn. Chọn cả lớp để có danh sách đầy đủ.</p>
+</div>
+</section>
+<section class="pr-example"><h2>Ba vòng với 11 người</h2><p>Với 11 học sinh, mỗi vòng có thể lập bốn cặp và một nhóm ba. Nhóm ba tạo thành ba cặp nên ba vòng có tổng cộng 21 cặp khác nhau. Nếu có người quan sát, mỗi vòng năm cặp trò chuyện và ba bạn lần lượt quan sát, mỗi bạn một lần. Hãy nhờ người quan sát chuẩn bị một câu hỏi cho vòng sau.</p></section>
+<script type="application/json" id="pr-copy">{"title":"Ghép cặp ngẫu nhiên không trùng trong lớp","build":"Lập bảng ghép cặp","rounds":"Số vòng","round":"Vòng {n}","odd":"Khi sĩ số lẻ","observer":"Một người quan sát","trio":"Một nhóm ba người","group":"Nhóm {n}","whole":"Cả lớp","person":"Xem theo từng người","private":"Hiển thị và xuất số thứ tự thay cho tên","unique":"Số cặp khác nhau","repeat":"Số cặp lặp lại","partners":"Số người đã gặp","more":"Vòng sau","less":"Vòng trước","time":"Thời gian trò chuyện (phút)","again":"Xáo lại","confirm":"Thay các cặp hiện tại và bắt đầu lại?","five":"Năm người chia thành một nhóm ba và một cặp. Nhóm ba tiếp theo chắc chắn có hai người từng ở cùng nhóm. Hãy chọn người quan sát nếu muốn chơi nhiều vòng.","output":"Tệp Excel và bản in gồm mọi vòng của người đã chọn. Chọn cả lớp để có danh sách đầy đủ.","method":"Nhập từ 2 đến 200 tên, mỗi dòng một người. Dùng số thứ tự để phân biệt người trùng tên. Giữ nguyên danh sách và quy tắc để thêm vòng mà không đổi các cặp trước. Nếu xáo lại, các cặp cũ có thể xuất hiện.","nav":"Đổi bạn","reset":"Đặt lại đồng hồ","roundLabel":"Vòng","invalid":"Kiểm tra số người và số vòng.","timeEnd":"Hết giờ.","groupLabel":"Nhóm","current":"Chỉ xuất và in vòng hiện tại","rowCount":"Số hàng · {n}","name":"Tên","number":"Số thứ tự trong danh sách","fail":"Không lưu được tệp. Hãy kiểm tra độ dài tên và cài đặt tải xuống.","go":"Bắt đầu","pause":"Tạm dừng","large":"Phóng to","close":"Đóng"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>Trong lớp học, công cụ ngẫu nhiên hiệu quả nhất khi học sinh hiểu quy tắc, tiết học không bị chậm nhịp và không phải lúc nào cũng gọi trúng cùng một nhóm.</p>
 
       <h2>Điểm chính</h2>
@@ -84,5 +129,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Dán từ Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Cột cần nhập</label><select id="rp-sheet-primary" data-all="Tất cả các ô"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Thêm cột trước mỗi mục</label><select id="rp-sheet-prefix" data-none="Không chọn"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">Dòng đầu là tiêu đề</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Thay thế danh sách hiện tại</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Xem trước</span><span id="rp-sheet-duplicates" role="status" data-label="Mục trùng lặp · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Tên chỉ được xử lý trên trình duyệt này.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Hủy</button>
+<button type="button" id="rp-sheet-apply" data-label="Áp dụng">Áp dụng</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

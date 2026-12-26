@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Hoe je willekeurige selectietools in de klas gebruikt | Randomly Pick</title>
-  <meta name="description" content="In de klas werkt een willekeurige tool het best wanneer leerlingen de regel begrijpen, het tempo van de les intact blijft en niet steeds dezelfde leerlingen aan de beurt komen." />
+  <title>Willekeurige duo’s maken in de klas | Randomly Pick</title>
+  <meta name="description" content="Plak een Excel-lijst en wissel elke ronde van partner zonder herhalingen. Bij een oneven aantal observeert steeds iemand anders of maak je één drietal." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/nl/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -43,18 +43,63 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Hoe je willekeurige selectietools in de klas gebruikt | Randomly Pick">
-<meta property="og:description" content="In de klas werkt een willekeurige tool het best wanneer leerlingen de regel begrijpen, het tempo van de les intact blijft en niet steeds dezelfde leerlingen aan de beurt komen.">
+<meta property="og:title" content="Willekeurige duo’s maken in de klas | Randomly Pick">
+<meta property="og:description" content="Plak een Excel-lijst en wissel elke ronde van partner zonder herhalingen. Bij een oneven aantal observeert steeds iemand anders of maak je één drietal.">
 <meta property="og:url" content="https://randomly-pick.com/nl/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Gids 5</p>
-      <h1>Hoe je willekeurige selectietools in de klas gebruikt</h1>
+      <h1>Willekeurige duo’s maken in de klas</h1><!--practice-panel--><p class="gp-lead">Plak een Excel-lijst en wissel elke ronde van partner zonder herhalingen. Bij een oneven aantal observeert steeds iemand anders of maak je één drietal.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">Van partner wisselen</h2>
+<a href="/nl/team-generator/">Teams indelen ↗</a></div>
+<details id="pr-edit" open>
+<summary>Klassenlijst <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">Voer 2 tot 200 namen in, één per regel. Lijstnummers houden gelijke namen uit elkaar. Houd de lijst en de regel gelijk om rondes toe te voegen zonder eerdere duo’s te veranderen. Na opnieuw mengen kan een duo terugkomen.</p>
+<textarea id="pr-names" rows="4" aria-label="Klassenlijst" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">Voorbeeld</button><button type="button" id="pr-clear">Wissen</button></div>
+<div class="pr-setup"><label for="pr-count">Aantal rondes <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">Oneven aantal
+<select id="pr-odd"><option value="observer">Eén observator</option><option value="trio">Eén drietal</option></select></label></div>
+<p id="pr-five" hidden>Met vijf personen vorm je één drietal en één duo. In een nieuw drietal zouden twee mensen opnieuw samen zitten. Kies een observator voor meer rondes.</p>
+<div class="gp-actions"><span>De namen worden alleen in deze browser verwerkt.</span><button type="button" id="pr-cancel" hidden>Annuleren</button><button type="button" id="pr-build" class="gp-primary">Partnerschema maken</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>Aantal rondes<b id="pr-total">0</b></span><span>Verschillende duo’s<b id="pr-unique">0</b></span><span>Herhaalde duo’s<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">Lijstnummers tonen en exporteren in plaats van namen</label>
+<button type="button" id="pr-large" aria-pressed="false">Groot weergeven</button></div>
+<div class="pr-filter"><label for="pr-who">Bekijk per persoon</label><select id="pr-who"><option value="">Hele klas</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="Vorige ronde" title="Vorige ronde"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="Ronde"></select><button type="button" id="pr-next" aria-label="Volgende ronde" title="Volgende ronde"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">Gesprekstijd (min)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">Start</button><button type="button" id="pr-reset" title="Timer opnieuw instellen" aria-label="Timer opnieuw instellen"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">Alleen de huidige ronde exporteren en afdrukken</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">Opnieuw mengen</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>Afdrukken</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">Excel en de afdruk bevatten alle rondes van de gekozen persoon. Kies de hele klas voor het volledige schema.</p>
+</div>
+</section>
+<section class="pr-example"><h2>Drie rondes met 11 personen</h2><p>Met 11 leerlingen maak je per ronde vier duo’s en een drietal. Het drietal levert drie combinaties op. Dat zijn 21 verschillende duo’s in drie rondes. Met een observator praten telkens vijf duo’s en observeren drie verschillende leerlingen elk één keer. Laat de observator een vraag voor de volgende ronde bedenken.</p></section>
+<script type="application/json" id="pr-copy">{"title":"Willekeurige duo’s maken in de klas","build":"Partnerschema maken","rounds":"Aantal rondes","round":"Ronde {n}","odd":"Oneven aantal","observer":"Eén observator","trio":"Eén drietal","group":"Groep {n}","whole":"Hele klas","person":"Bekijk per persoon","private":"Lijstnummers tonen en exporteren in plaats van namen","unique":"Verschillende duo’s","repeat":"Herhaalde duo’s","partners":"Gesprekspartners","more":"Volgende ronde","less":"Vorige ronde","time":"Gesprekstijd (min)","again":"Opnieuw mengen","confirm":"De huidige indeling vervangen en opnieuw beginnen?","five":"Met vijf personen vorm je één drietal en één duo. In een nieuw drietal zouden twee mensen opnieuw samen zitten. Kies een observator voor meer rondes.","output":"Excel en de afdruk bevatten alle rondes van de gekozen persoon. Kies de hele klas voor het volledige schema.","method":"Voer 2 tot 200 namen in, één per regel. Lijstnummers houden gelijke namen uit elkaar. Houd de lijst en de regel gelijk om rondes toe te voegen zonder eerdere duo’s te veranderen. Na opnieuw mengen kan een duo terugkomen.","nav":"Van partner wisselen","reset":"Timer opnieuw instellen","roundLabel":"Ronde","invalid":"Controleer het aantal personen en rondes.","timeEnd":"De tijd is om.","groupLabel":"Groep","current":"Alleen de huidige ronde exporteren en afdrukken","rowCount":"Aantal rijen · {n}","name":"Naam","number":"Plek in de lijst","fail":"Opslaan mislukt. Controleer de lengte van de namen en de downloadinstellingen.","go":"Start","pause":"Pauze","large":"Groot weergeven","close":"Sluiten"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>In de klas werkt een willekeurige tool het best wanneer leerlingen de regel begrijpen, het tempo van de les intact blijft en niet steeds dezelfde leerlingen aan de beurt komen.</p>
 
       <h2>Belangrijke punten</h2>
@@ -84,5 +129,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Plakken uit Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Te importeren kolom</label><select id="rp-sheet-primary" data-all="Alle cellen"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Kolom voor elke naam zetten</label><select id="rp-sheet-prefix" data-none="Geen"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">De eerste rij is een koptekst</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Huidige lijst vervangen</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Voorbeeld</span><span id="rp-sheet-duplicates" role="status" data-label="Herhalingen · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>De namen worden alleen in deze browser verwerkt.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Annuleren</button>
+<button type="button" id="rp-sheet-apply" data-label="Toepassen">Toepassen</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Sınıfta rastgele seçiciler nasıl kullanılır | Randomly Pick</title>
-  <meta name="description" content="Sınıfta rastgele araç, öğrenciler kuralı anladığında, ders temposu bozulmadığında ve sürekli aynı öğrenciler seçilmediğinde en iyi sonucu verir." />
+  <title>Sınıf için tekrarsız rastgele eşleştirme | Randomly Pick</title>
+  <meta name="description" content="Excel listenizi yapıştırın ve her turda yeni eşler oluşturun. Sayı tekse sırayla bir gözlemci belirleyebilir veya bir grubu üç kişilik yapabilirsiniz." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/tr/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -43,18 +43,63 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Sınıfta rastgele seçiciler nasıl kullanılır | Randomly Pick">
-<meta property="og:description" content="Sınıfta rastgele araç, öğrenciler kuralı anladığında, ders temposu bozulmadığında ve sürekli aynı öğrenciler seçilmediğinde en iyi sonucu verir.">
+<meta property="og:title" content="Sınıf için tekrarsız rastgele eşleştirme | Randomly Pick">
+<meta property="og:description" content="Excel listenizi yapıştırın ve her turda yeni eşler oluşturun. Sayı tekse sırayla bir gözlemci belirleyebilir veya bir grubu üç kişilik yapabilirsiniz.">
 <meta property="og:url" content="https://randomly-pick.com/tr/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Rehber 5</p>
-      <h1>Sınıfta rastgele seçiciler nasıl kullanılır</h1>
+      <h1>Sınıf için tekrarsız rastgele eşleştirme</h1><!--practice-panel--><p class="gp-lead">Excel listenizi yapıştırın ve her turda yeni eşler oluşturun. Sayı tekse sırayla bir gözlemci belirleyebilir veya bir grubu üç kişilik yapabilirsiniz.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">Eş değiştir</h2>
+<a href="/tr/team-generator/">Takım oluştur ↗</a></div>
+<details id="pr-edit" open>
+<summary>Sınıf listesi <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">Her satıra bir kişi gelecek şekilde 2–200 ad girin. Aynı adları liste numaraları ayırır. Liste ve kural aynı kalırsa tur eklediğinizde önceki eşleşmeler korunur. Yeniden karıştırınca eski bir eşleşme tekrarlanabilir.</p>
+<textarea id="pr-names" rows="4" aria-label="Sınıf listesi" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">Örnek</button><button type="button" id="pr-clear">Temizle</button></div>
+<div class="pr-setup"><label for="pr-count">Tur sayısı <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">Kişi sayısı tekse
+<select id="pr-odd"><option value="observer">Bir gözlemci</option><option value="trio">Üç kişilik bir grup</option></select></label></div>
+<p id="pr-five" hidden>Beş kişi bir üçlü ve bir ikili oluşturur. Sonraki üçlüde aynı gruptan iki kişi tekrar bir araya gelir. Birden fazla tur için gözlemciyi seçin.</p>
+<div class="gp-actions"><span>İsimler yalnızca bu tarayıcıda işlenir.</span><button type="button" id="pr-cancel" hidden>İptal</button><button type="button" id="pr-build" class="gp-primary">Eşleşme çizelgesi oluştur</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>Tur sayısı<b id="pr-total">0</b></span><span>Farklı ikililer<b id="pr-unique">0</b></span><span>Tekrarlanan ikililer<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">Adlar yerine liste numaralarını göster ve dışa aktar</label>
+<button type="button" id="pr-large" aria-pressed="false">Büyüt</button></div>
+<div class="pr-filter"><label for="pr-who">Kişiye göre göster</label><select id="pr-who"><option value="">Tüm sınıf</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="Önceki tur" title="Önceki tur"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="Tur"></select><button type="button" id="pr-next" aria-label="Sonraki tur" title="Sonraki tur"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">Konuşma süresi (dk.)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">Başlat</button><button type="button" id="pr-reset" title="Zamanlayıcıyı sıfırla" aria-label="Zamanlayıcıyı sıfırla"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">Yalnızca bu turu dışa aktar ve yazdır</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">Yeniden karıştır</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>Yazdır</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">Excel dosyası ve çıktı, seçtiğiniz kişinin tüm turlarını içerir. Herkesi dahil etmek için tüm sınıfı seçin.</p>
+</div>
+</section>
+<section class="pr-example"><h2>11 kişiyle üç tur</h2><p>11 öğrenci her turda dört ikili ve bir üçlü oluşturabilir. Üçlüde üç farklı ikili vardır. Böylece üç turda 21 farklı ikili oluşur. Gözlemci seçerseniz her turda beş ikili konuşur ve üç farklı öğrenci birer kez gözlem yapar. Her gözlemciden sonraki tur için bir soru hazırlamasını isteyin.</p></section>
+<script type="application/json" id="pr-copy">{"title":"Sınıf için tekrarsız rastgele eşleştirme","build":"Eşleşme çizelgesi oluştur","rounds":"Tur sayısı","round":"{n}. tur","odd":"Kişi sayısı tekse","observer":"Bir gözlemci","trio":"Üç kişilik bir grup","group":"{n}. grup","whole":"Tüm sınıf","person":"Kişiye göre göster","private":"Adlar yerine liste numaralarını göster ve dışa aktar","unique":"Farklı ikililer","repeat":"Tekrarlanan ikililer","partners":"Görüştüğü kişi sayısı","more":"Sonraki tur","less":"Önceki tur","time":"Konuşma süresi (dk.)","again":"Yeniden karıştır","confirm":"Mevcut eşleşmeler değişsin ve etkinlik yeniden başlasın mı?","five":"Beş kişi bir üçlü ve bir ikili oluşturur. Sonraki üçlüde aynı gruptan iki kişi tekrar bir araya gelir. Birden fazla tur için gözlemciyi seçin.","output":"Excel dosyası ve çıktı, seçtiğiniz kişinin tüm turlarını içerir. Herkesi dahil etmek için tüm sınıfı seçin.","method":"Her satıra bir kişi gelecek şekilde 2–200 ad girin. Aynı adları liste numaraları ayırır. Liste ve kural aynı kalırsa tur eklediğinizde önceki eşleşmeler korunur. Yeniden karıştırınca eski bir eşleşme tekrarlanabilir.","nav":"Eş değiştir","reset":"Zamanlayıcıyı sıfırla","roundLabel":"Tur","invalid":"Katılımcı ve tur sayısını kontrol edin.","timeEnd":"Süre doldu.","groupLabel":"Grup","current":"Yalnızca bu turu dışa aktar ve yazdır","rowCount":"Satır sayısı · {n}","name":"Ad","number":"Liste sırası","fail":"Dosya kaydedilemedi. Ad uzunluklarını ve indirme ayarlarını kontrol edin.","go":"Başlat","pause":"Duraklat","large":"Büyüt","close":"Kapat"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>Sınıfta rastgele araç, öğrenciler kuralı anladığında, ders temposu bozulmadığında ve sürekli aynı öğrenciler seçilmediğinde en iyi sonucu verir.</p>
 
       <h2>Önemli noktalar</h2>
@@ -84,5 +129,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excel’den yapıştır</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">İçe aktarılacak sütun</label><select id="rp-sheet-primary" data-all="Tüm hücreler"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Her kaydın önüne sütun ekle</label><select id="rp-sheet-prefix" data-none="Yok"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">İlk satır başlık</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Mevcut listeyi değiştir</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Önizleme</span><span id="rp-sheet-duplicates" role="status" data-label="Tekrar sayısı · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>İsimler yalnızca bu tarayıcıda işlenir.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">İptal</button>
+<button type="button" id="rp-sheet-apply" data-label="Uygula">Uygula</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

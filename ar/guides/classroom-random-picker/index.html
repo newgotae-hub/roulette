@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>استخدام أدوات الاختيار العشوائي في الصف | Randomly Pick</title>
-  <meta name="description" content="في الصف، تعمل الأداة العشوائية بشكل أفضل عندما يفهم الطلاب القاعدة، ويستمر إيقاع الدرس، ولا يتم اختيار المجموعة نفسها كل مرة." />
+  <title>تكوين ثنائيات عشوائية في الصف دون تكرار | Randomly Pick</title>
+  <meta name="description" content="ألصق قائمة من Excel لتغيير الشريك في كل جولة. إذا كان العدد فرديًا، يمكن التناوب على دور المراقب أو تكوين مجموعة واحدة من ثلاثة أشخاص." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ar/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -43,18 +43,63 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="استخدام أدوات الاختيار العشوائي في الصف | Randomly Pick">
-<meta property="og:description" content="في الصف، تعمل الأداة العشوائية بشكل أفضل عندما يفهم الطلاب القاعدة، ويستمر إيقاع الدرس، ولا يتم اختيار المجموعة نفسها كل مرة.">
+<meta property="og:title" content="تكوين ثنائيات عشوائية في الصف دون تكرار | Randomly Pick">
+<meta property="og:description" content="ألصق قائمة من Excel لتغيير الشريك في كل جولة. إذا كان العدد فرديًا، يمكن التناوب على دور المراقب أو تكوين مجموعة واحدة من ثلاثة أشخاص.">
 <meta property="og:url" content="https://randomly-pick.com/ar/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">دليل 5</p>
-      <h1>استخدام أدوات الاختيار العشوائي في الصف</h1>
+      <h1>تكوين ثنائيات عشوائية في الصف دون تكرار</h1><!--practice-panel--><p class="gp-lead">ألصق قائمة من Excel لتغيير الشريك في كل جولة. إذا كان العدد فرديًا، يمكن التناوب على دور المراقب أو تكوين مجموعة واحدة من ثلاثة أشخاص.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="rtl">
+<div class="gp-bar"><h2 id="pr-title">تبديل الشركاء</h2>
+<a href="/ar/team-generator/">تقسيم الفرق ↗</a></div>
+<details id="pr-edit" open>
+<summary>قائمة الطلاب <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">أدخل من شخصين إلى 200 شخص، كل اسم في سطر. تميز أرقام القائمة بين الأسماء المتطابقة. يمكنك زيادة الجولات مع إبقاء القائمة وطريقة التقسيم كما هما للحفاظ على الثنائيات السابقة. قد تتكرر ثنائية عند إعادة الخلط.</p>
+<textarea id="pr-names" rows="4" aria-label="قائمة الطلاب" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">مثال</button><button type="button" id="pr-clear">مسح</button></div>
+<div class="pr-setup"><label for="pr-count">عدد الجولات <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">عند وجود عدد فردي
+<select id="pr-odd"><option value="observer">مراقب واحد</option><option value="trio">مجموعة واحدة من ثلاثة</option></select></label></div>
+<p id="pr-five" hidden>ينقسم خمسة أشخاص إلى مجموعة من ثلاثة وثنائي. في أي مجموعة ثلاثية جديدة سيلتقي اثنان مرة أخرى. اختر وضع المراقب لإجراء عدة جولات.</p>
+<div class="gp-actions"><span>تتم معالجة الأسماء في هذا المتصفح فقط.</span><button type="button" id="pr-cancel" hidden>إلغاء</button><button type="button" id="pr-build" class="gp-primary">إنشاء جدول الثنائيات</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>عدد الجولات<b id="pr-total">0</b></span><span>ثنائيات مختلفة<b id="pr-unique">0</b></span><span>ثنائيات متكررة<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">عرض أرقام القائمة وتصديرها بدلًا من الأسماء</label>
+<button type="button" id="pr-large" aria-pressed="false">تكبير العرض</button></div>
+<div class="pr-filter"><label for="pr-who">العرض حسب الشخص</label><select id="pr-who"><option value="">الصف كله</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="الجولة السابقة" title="الجولة السابقة"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="الجولة"></select><button type="button" id="pr-next" aria-label="الجولة التالية" title="الجولة التالية"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">مدة الحوار بالدقائق<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">بدء</button><button type="button" id="pr-reset" title="إعادة ضبط المؤقت" aria-label="إعادة ضبط المؤقت"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">تصدير الجولة الحالية وطباعتها فقط</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">إعادة الخلط</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>طباعة</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">يشمل ملف Excel والطباعة جميع جولات الشخص المحدد. اختر الصف كله لإدراج الجميع.</p>
+</div>
+</section>
+<section class="pr-example"><h2>ثلاث جولات مع 11 شخصًا</h2><p>يمكن تقسيم 11 طالبًا في كل جولة إلى أربع ثنائيات ومجموعة من ثلاثة. تضم المجموعة الثلاثية ثلاث ثنائيات فيصبح المجموع 21 ثنائية مختلفة في ثلاث جولات. عند اختيار المراقب تتحاور خمس ثنائيات في كل جولة ويتناوب ثلاثة طلاب على المراقبة مرة لكل منهم. اطلب من كل مراقب إعداد سؤال للجولة التالية.</p></section>
+<script type="application/json" id="pr-copy">{"title":"تكوين ثنائيات عشوائية في الصف دون تكرار","build":"إنشاء جدول الثنائيات","rounds":"عدد الجولات","round":"الجولة {n}","odd":"عند وجود عدد فردي","observer":"مراقب واحد","trio":"مجموعة واحدة من ثلاثة","group":"المجموعة {n}","whole":"الصف كله","person":"العرض حسب الشخص","private":"عرض أرقام القائمة وتصديرها بدلًا من الأسماء","unique":"ثنائيات مختلفة","repeat":"ثنائيات متكررة","partners":"عدد من التقاهم","more":"الجولة التالية","less":"الجولة السابقة","time":"مدة الحوار بالدقائق","again":"إعادة الخلط","confirm":"هل تريد استبدال الثنائيات الحالية والبدء من جديد؟","five":"ينقسم خمسة أشخاص إلى مجموعة من ثلاثة وثنائي. في أي مجموعة ثلاثية جديدة سيلتقي اثنان مرة أخرى. اختر وضع المراقب لإجراء عدة جولات.","output":"يشمل ملف Excel والطباعة جميع جولات الشخص المحدد. اختر الصف كله لإدراج الجميع.","method":"أدخل من شخصين إلى 200 شخص، كل اسم في سطر. تميز أرقام القائمة بين الأسماء المتطابقة. يمكنك زيادة الجولات مع إبقاء القائمة وطريقة التقسيم كما هما للحفاظ على الثنائيات السابقة. قد تتكرر ثنائية عند إعادة الخلط.","nav":"تبديل الشركاء","reset":"إعادة ضبط المؤقت","roundLabel":"الجولة","invalid":"تحقق من عدد المشاركين والجولات.","timeEnd":"انتهى الوقت.","groupLabel":"المجموعة","current":"تصدير الجولة الحالية وطباعتها فقط","rowCount":"عدد الصفوف · {n}","name":"الاسم","number":"الرقم في القائمة","fail":"تعذّر حفظ الملف. تحقّق من طول الأسماء وإعدادات التنزيل في المتصفح.","go":"بدء","pause":"إيقاف مؤقت","large":"تكبير العرض","close":"إغلاق"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>في الصف، تعمل الأداة العشوائية بشكل أفضل عندما يفهم الطلاب القاعدة، ويستمر إيقاع الدرس، ولا يتم اختيار المجموعة نفسها كل مرة.</p>
 
       <h2>نقاط مهمة</h2>
@@ -84,5 +129,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="rtl">
+<h2 id="rp-sheet-title">لصق من Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">العمود المطلوب</label><select id="rp-sheet-primary" data-all="كل الخلايا"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">إضافة عمود قبل كل اسم</label><select id="rp-sheet-prefix" data-none="بلا إضافة"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">الصف الأول للعناوين</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">استبدال القائمة الحالية</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>معاينة</span><span id="rp-sheet-duplicates" role="status" data-label="العناصر المكررة {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>تتم معالجة الأسماء في هذا المتصفح فقط.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">إلغاء</button>
+<button type="button" id="rp-sheet-apply" data-label="تطبيق">تطبيق</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

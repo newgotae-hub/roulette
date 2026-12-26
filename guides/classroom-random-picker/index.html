@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>수업에서 랜덤 추첨 도구를 쓸 때 운영 팁 | Randomly Pick</title>
-  <meta name="description" content="교실에서 룰렛, 번호 추첨기, 코인 던지기, 주사위를 사용할 때 학생 신뢰를 지키고 수업 흐름을 해치지 않는 운영 팁입니다." />
+  <title>랜덤 짝꿍 뽑기와 수업 짝 바꾸기 | Randomly Pick</title>
+  <meta name="description" content="엑셀 명단으로 같은 짝이 반복되지 않는 활동표를 만드세요. 홀수일 땐 한 명씩 관찰을 맡거나 한 모둠만 세 명으로 꾸릴 수 있어요." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -41,18 +41,63 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #cbd5e1; border-radius:999px; text-decoration:none; font-weight:700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="수업에서 랜덤 추첨 도구를 쓸 때 운영 팁 | Randomly Pick">
-<meta property="og:description" content="교실에서 룰렛, 번호 추첨기, 코인 던지기, 주사위를 사용할 때 학생 신뢰를 지키고 수업 흐름을 해치지 않는 운영 팁입니다.">
+<meta property="og:title" content="랜덤 짝꿍 뽑기와 수업 짝 바꾸기 | Randomly Pick">
+<meta property="og:description" content="엑셀 명단으로 같은 짝이 반복되지 않는 활동표를 만드세요. 홀수일 땐 한 명씩 관찰을 맡거나 한 모둠만 세 명으로 꾸릴 수 있어요.">
 <meta property="og:url" content="https://randomly-pick.com/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta">운영 가이드 5 · 2026-03-18 업데이트</p>
-      <h1>수업에서 랜덤 추첨 도구를 쓸 때 운영 팁</h1>
+      <p class="meta">운영 가이드 5 · 2026-12-27 업데이트</p>
+      <h1>랜덤 짝꿍 뽑기와 수업 짝 바꾸기</h1><!--practice-panel--><p class="gp-lead">엑셀 명단으로 같은 짝이 반복되지 않는 활동표를 만드세요. 홀수일 땐 한 명씩 관찰을 맡거나 한 모둠만 세 명으로 꾸릴 수 있어요.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">짝 바꾸기</h2>
+<a href="/team-generator/">팀 나누기 ↗</a></div>
+<details id="pr-edit" open>
+<summary>명단 입력 <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">2~200명을 한 줄에 한 명씩 적으세요. 명단 순서대로 번호가 붙어 동명이인도 구분돼요. 같은 명단과 방식으로 횟수만 늘리면 앞에서 정한 짝은 그대로예요. 다시 섞으면 이전의 짝과 만날 수 있어요.</p>
+<textarea id="pr-names" rows="4" aria-label="명단 입력" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">예시 명단</button><button type="button" id="pr-clear">비우기</button></div>
+<div class="pr-setup"><label for="pr-count">활동 횟수 <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">홀수일 때
+<select id="pr-odd"><option value="observer">관찰자 1명</option><option value="trio">3인조 한 모둠</option></select></label></div>
+<p id="pr-five" hidden>5명은 한 번에 3명과 2명으로 나뉘어요. 다음 3인조에는 같은 모둠이던 두 사람이 꼭 들어가니 여러 번 바꿀 땐 관찰자 방식을 쓰세요.</p>
+<div class="gp-actions"><span>명단은 이 브라우저에서만 처리해요.</span><button type="button" id="pr-cancel" hidden>취소</button><button type="button" id="pr-build" class="gp-primary">짝 배정표 만들기</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>활동 횟수<b id="pr-total">0</b></span><span>서로 만난 쌍<b id="pr-unique">0</b></span><span>중복된 쌍<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">이름 대신 명단 번호로 표시하고 저장</label>
+<button type="button" id="pr-large" aria-pressed="false">크게 보기</button></div>
+<div class="pr-filter"><label for="pr-who">개인별로 보기</label><select id="pr-who"><option value="">전체 명단</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="이전 회차" title="이전 회차"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="회차"></select><button type="button" id="pr-next" aria-label="다음 회차" title="다음 회차"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">대화 시간(분)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">시작</button><button type="button" id="pr-reset" title="타이머 초기화" aria-label="타이머 초기화"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">현재 회차만 저장·인쇄</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">다시 섞기</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>인쇄</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">엑셀과 인쇄에는 선택한 사람의 모든 회차가 담겨요. 학급 전체가 필요하면 전체 명단을 선택하세요.</p>
+</div>
+</section>
+<section class="pr-example"><h2>11명으로 세 번 활동할 때</h2><p>11명이 세 번 대화한다면 매번 네 쌍과 3인조 하나를 만들 수 있어요. 세 사람이 모이면 서로 다른 세 쌍이 만나니 세 번에 모두 21쌍이에요. 관찰자 방식이라면 매번 다섯 쌍이 대화하고, 서로 다른 세 사람이 한 번씩 관찰을 맡아요. 관찰자에게는 다음 질문 하나를 준비해 달라고 해 보세요.</p></section>
+<script type="application/json" id="pr-copy">{"title":"랜덤 짝꿍 뽑기와 수업 짝 바꾸기","build":"짝 배정표 만들기","rounds":"활동 횟수","round":"{n}회차","odd":"홀수일 때","observer":"관찰자 1명","trio":"3인조 한 모둠","group":"{n}조","whole":"전체 명단","person":"개인별로 보기","private":"이름 대신 명단 번호로 표시하고 저장","unique":"서로 만난 쌍","repeat":"중복된 쌍","partners":"만난 사람 수","more":"다음 회차","less":"이전 회차","time":"대화 시간(분)","again":"다시 섞기","confirm":"지금까지의 짝을 바꾸고 새로 시작할까요?","five":"5명은 한 번에 3명과 2명으로 나뉘어요. 다음 3인조에는 같은 모둠이던 두 사람이 꼭 들어가니 여러 번 바꿀 땐 관찰자 방식을 쓰세요.","output":"엑셀과 인쇄에는 선택한 사람의 모든 회차가 담겨요. 학급 전체가 필요하면 전체 명단을 선택하세요.","method":"2~200명을 한 줄에 한 명씩 적으세요. 명단 순서대로 번호가 붙어 동명이인도 구분돼요. 같은 명단과 방식으로 횟수만 늘리면 앞에서 정한 짝은 그대로예요. 다시 섞으면 이전의 짝과 만날 수 있어요.","nav":"짝 바꾸기","reset":"타이머 초기화","roundLabel":"회차","invalid":"명단 인원과 활동 횟수를 확인하세요.","timeEnd":"대화 시간이 끝났어요.","groupLabel":"모둠","current":"현재 회차만 저장·인쇄","rowCount":"총 {n}행","name":"이름","number":"명단 번호","fail":"파일을 저장하지 못했어요. 이름 길이와 브라우저의 다운로드 설정을 확인하세요.","go":"시작","pause":"일시정지","large":"크게 보기","close":"닫기"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>수업에서 랜덤 도구는 공정하게 느껴질 때 효과가 있습니다. 학생 발표 순서, 모둠 대표 선정, 자리 바꾸기, 간단한 퀴즈 보상처럼 교실에는 랜덤이 필요한 순간이 많지만, 준비 없이 쓰면 오히려 “왜 또 내가 걸렸지?” 같은 반응이 나옵니다. 중요한 것은 도구 자체보다 수업 맥락에 맞는 운영 방식입니다.</p>
 
       <h2>1. 학생이 이해할 수 있는 규칙부터 먼저 말해야 합니다</h2>
@@ -100,5 +145,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">엑셀 붙여넣기</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">가져올 열</label><select id="rp-sheet-primary" data-all="모든 칸"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">앞에 붙일 열</label><select id="rp-sheet-prefix" data-none="선택 안 함"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">첫 줄은 제목</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">기존 명단 바꾸기</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>미리보기</span><span id="rp-sheet-duplicates" role="status" data-label="중복 항목 {n}개" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>명단은 이 브라우저에서만 처리해요.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">취소</button>
+<button type="button" id="rp-sheet-apply" data-label="적용">적용</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

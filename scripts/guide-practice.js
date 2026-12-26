@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),{esc,asset,prefix}=require('./event-page');
-const tools={'fair-random-draw':require('./fair-guide'),'winner-records':require('./record-guide'),'event-draw-checklist':require('./runplan-guide'),'balanced-team-generator':require('./balance-guide')};
+const tools={'fair-random-draw':require('./fair-guide'),'winner-records':require('./record-guide'),'event-draw-checklist':require('./runplan-guide'),'balanced-team-generator':require('./balance-guide'),'classroom-random-picker':require('./partner-guide')};
 function index(html,lang){
   return html.replace(/<article class="card">[\s\S]*?<\/article>/g,card=>{
     const slug=card.match(/href="\/(?:[a-z-]+\/)?guides\/([a-z-]+)\/"/)?.[1];
@@ -25,7 +25,7 @@ function enhance(html,lang,topic){
   html=next(html,lang,topic);
   if(!Object.hasOwn(tools,topic))return html;
   const {guide,copy,prepare,style}=tools[topic];
-  if(prepare)html=prepare(html);
+  if(prepare)html=prepare(html,lang);
   const title=esc(copy[lang].title),description=esc(copy[lang].intro);
   const clean=html.replace(/<!--practice-(\w+)-->[\s\S]*?<!--\/practice-\1-->/g,'');
   const section='<!--practice-panel-->'+guide(lang)+'<!--/practice-panel-->';

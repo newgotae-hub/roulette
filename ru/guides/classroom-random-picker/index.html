@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Как использовать случайные выборы в классе | Randomly Pick</title>
-  <meta name="description" content="В учебной среде случайный инструмент полезен тогда, когда ученики понимают правило, темп урока не ломается и одни и те же дети не выбираются постоянно." />
+  <title>Случайные пары в классе без повторов | Randomly Pick</title>
+  <meta name="description" content="Вставьте список из Excel и меняйте партнёров каждый раунд. При нечётном числе учеников можно по очереди наблюдать или собирать одну тройку." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/ru/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -43,18 +43,63 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Как использовать случайные выборы в классе | Randomly Pick">
-<meta property="og:description" content="В учебной среде случайный инструмент полезен тогда, когда ученики понимают правило, темп урока не ломается и одни и те же дети не выбираются постоянно.">
+<meta property="og:title" content="Случайные пары в классе без повторов | Randomly Pick">
+<meta property="og:description" content="Вставьте список из Excel и меняйте партнёров каждый раунд. При нечётном числе учеников можно по очереди наблюдать или собирать одну тройку.">
 <meta property="og:url" content="https://randomly-pick.com/ru/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Руководство 5</p>
-      <h1>Как использовать случайные выборы в классе</h1>
+      <h1>Случайные пары в классе без повторов</h1><!--practice-panel--><p class="gp-lead">Вставьте список из Excel и меняйте партнёров каждый раунд. При нечётном числе учеников можно по очереди наблюдать или собирать одну тройку.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">Сменить партнёра</h2>
+<a href="/ru/team-generator/">Разделить на команды ↗</a></div>
+<details id="pr-edit" open>
+<summary>Список класса <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">Введите от 2 до 200 имён, по одному в строке. Номера в списке помогут различить тёзок. Если список и правило не меняются, можно добавить раунды, сохранив прежние пары. После нового перемешивания пары могут повториться.</p>
+<textarea id="pr-names" rows="4" aria-label="Список класса" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">Пример</button><button type="button" id="pr-clear">Очистить</button></div>
+<div class="pr-setup"><label for="pr-count">Число раундов <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">Нечётное число участников
+<select id="pr-odd"><option value="observer">Один наблюдатель</option><option value="trio">Одна тройка</option></select></label></div>
+<p id="pr-five" hidden>Пятеро делятся на тройку и пару. В следующей тройке двое обязательно встретятся повторно. Для нескольких раундов выберите наблюдателя.</p>
+<div class="gp-actions"><span>Имена обрабатываются только в этом браузере.</span><button type="button" id="pr-cancel" hidden>Отмена</button><button type="button" id="pr-build" class="gp-primary">Составить расписание пар</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>Число раундов<b id="pr-total">0</b></span><span>Разные пары<b id="pr-unique">0</b></span><span>Повторные пары<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">Показывать и выгружать номера по списку вместо имён</label>
+<button type="button" id="pr-large" aria-pressed="false">Увеличить</button></div>
+<div class="pr-filter"><label for="pr-who">По участнику</label><select id="pr-who"><option value="">Весь класс</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="Предыдущий раунд" title="Предыдущий раунд"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="Раунд"></select><button type="button" id="pr-next" aria-label="Следующий раунд" title="Следующий раунд"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">Беседа (мин)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">Старт</button><button type="button" id="pr-reset" title="Сбросить таймер" aria-label="Сбросить таймер"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">Сохранить и распечатать только этот раунд</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">Перемешать заново</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>Печать</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">В Excel и на печати будут все раунды выбранного участника. Для полного расписания выберите весь класс.</p>
+</div>
+</section>
+<section class="pr-example"><h2>Три раунда для 11 участников</h2><p>Из 11 учеников в каждом раунде получатся четыре пары и одна тройка. В тройке три сочетания, так что за три раунда образуется 21 разная пара. С наблюдателем в каждом раунде беседуют пять пар, а три ученика по очереди наблюдают по одному разу. Попросите каждого предложить вопрос для следующего раунда.</p></section>
+<script type="application/json" id="pr-copy">{"title":"Случайные пары в классе без повторов","build":"Составить расписание пар","rounds":"Число раундов","round":"Раунд {n}","odd":"Нечётное число участников","observer":"Один наблюдатель","trio":"Одна тройка","group":"Группа {n}","whole":"Весь класс","person":"По участнику","private":"Показывать и выгружать номера по списку вместо имён","unique":"Разные пары","repeat":"Повторные пары","partners":"Число собеседников","more":"Следующий раунд","less":"Предыдущий раунд","time":"Беседа (мин)","again":"Перемешать заново","confirm":"Заменить текущие пары и начать заново?","five":"Пятеро делятся на тройку и пару. В следующей тройке двое обязательно встретятся повторно. Для нескольких раундов выберите наблюдателя.","output":"В Excel и на печати будут все раунды выбранного участника. Для полного расписания выберите весь класс.","method":"Введите от 2 до 200 имён, по одному в строке. Номера в списке помогут различить тёзок. Если список и правило не меняются, можно добавить раунды, сохранив прежние пары. После нового перемешивания пары могут повториться.","nav":"Сменить партнёра","reset":"Сбросить таймер","roundLabel":"Раунд","invalid":"Проверьте число участников и раундов.","timeEnd":"Время вышло.","groupLabel":"Группа","current":"Сохранить и распечатать только этот раунд","rowCount":"Всего строк · {n}","name":"Имя","number":"№ в списке","fail":"Не удалось сохранить файл. Проверьте длину имён и настройки скачивания.","go":"Старт","pause":"Пауза","large":"Увеличить","close":"Закрыть"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>В учебной среде случайный инструмент полезен тогда, когда ученики понимают правило, темп урока не ломается и одни и те же дети не выбираются постоянно.</p>
 
       <h2>Ключевые моменты</h2>
@@ -84,5 +129,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Вставить из Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Столбец для импорта</label><select id="rp-sheet-primary" data-all="Все ячейки"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Добавить столбец перед каждой записью</label><select id="rp-sheet-prefix" data-none="Нет"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">Первая строка — заголовок</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Заменить текущий список</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Предпросмотр</span><span id="rp-sheet-duplicates" role="status" data-label="Повторов · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Имена обрабатываются только в этом браузере.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Отмена</button>
+<button type="button" id="rp-sheet-apply" data-label="Применить">Применить</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

@@ -854,6 +854,8 @@
       next.hidden = !state.result;
       const pool = next.querySelector('a[href$="/group-stage/"]');
       if (pool) pool.hidden = !state.result || state.result.teams.length < 4;
+      const pair = next.querySelector('a[href$="#pairs"]');
+      if (pair) pair.hidden = !state.result || state.result.parsed.players.length > 200;
       const check = next.querySelector('a[href$="#balance"]');
       if (check) check.hidden = !state.result || state.result.teams.reduce((n, team) => n + team.members.length, 0) > 300;
     }
@@ -1190,10 +1192,12 @@
   // Save only on an intentional same-tab trip to the selected destination.
   function openTeamTool(event) {
     if (!state.result || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"],a[href$="/group-stage/"],a[href$="/presentation-order/"],a[href$="/classroom-jobs/"],a[href$="/guides/balanced-team-generator/#balance"]');
+    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"],a[href$="/group-stage/"],a[href$="/presentation-order/"],a[href$="/classroom-jobs/"],a[href$="/guides/balanced-team-generator/#balance"],a[href$="/guides/classroom-random-picker/#pairs"]');
     if (!link || link.origin !== location.origin || (link.target && link.target !== '_self')) return;
     const route = link.pathname.split('/').filter(Boolean).pop();
-    const entry = {
+    const entry = route === "classroom-random-picker" ? {
+      created: Date.now(), roster: state.result.parsed.players.map(player => player.name)
+    } : {
       created: Date.now(),
       names: state.result.teams.map((_, i) => formatTeamLabel(i)),
       teams: state.result.teams.map(team => team.members.map(member => member.name))

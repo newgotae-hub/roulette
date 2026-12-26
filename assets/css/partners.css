@@ -1,0 +1,98 @@
+/* Classroom rotations fit the guide column. Only the projected view fills the screen. */
+#pairs .gp-bar a{font-weight:620;font-size:14px;text-underline-offset:4px}
+#pr-edit{margin-top:12px}
+#pr-edit summary{padding:8px 0}
+#pr-size,#pr-limit{font-size:13px;margin-inline-start:6px;font-weight:540;color:var(--gp-muted);font-variant-numeric:tabular-nums}
+#pr-size.pr-bad,#pr-error,#pr-five{color:#963c16;font-weight:630}
+#pr-paste{display:inline-flex;gap:6px;align-items:center;flex-wrap:wrap}
+#pr-paste button,.pr-bar button{display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:650}
+#pr-paste svg,.pr-bar svg{flex:none}
+#pr-paste .rp-paste-alert{font-size:13px}
+#pr-actions{gap:7px}
+#pr-actions button{padding-inline:11px}
+#pr-clear,#pr-export #pr-again{margin-inline-end:auto}
+#pr-clear{margin-inline-start:auto;margin-inline-end:0}
+.pr-setup{display:flex;flex-wrap:wrap;gap:12px;margin:17px 0 14px}
+.pr-setup label{display:block;flex:1 1 155px;font-size:14px;align-self:end}
+.pr-setup #pr-rule{flex-grow:1.5}
+.pr-setup :is(input,select){display:block;width:100%;margin-top:6px}
+#pr-edit .gp-actions:last-child>span{font-size:13px;color:var(--gp-muted);margin-inline-end:auto;flex:1 1 190px}
+#pr-build,#pr-xlsx{min-height:44px}
+#pr-build{padding-inline:21px}
+#pr-metrics{font-variant-numeric:tabular-nums}
+#pr-metrics span{display:flex;align-items:center;gap:4px}
+.pr-bar,.pr-filter,#pr-pager,#pr-clock{display:flex;gap:9px 12px;flex-wrap:wrap;align-items:center}
+.pr-bar{justify-content:space-between}
+.pr-bar label{cursor:pointer;flex:1 1 200px}
+.pr-filter{margin-block:12px}
+.pr-filter select{flex:1 1 165px;width:100%;text-overflow:ellipsis}
+#pr-pager{display:grid;grid-template-columns:46px minmax(0,1fr) 46px;gap:8px;position:sticky;top:0;padding-block:5px;z-index:1;background:var(--pr-bg,#f8fafc)}
+#pr-pager button{font-size:25px;font-weight:520;height:45px;line-height:1}
+[dir=rtl] #pr-pager button span{display:block;transform:scaleX(-1)}
+#pr-pager select{font-weight:740;font-size:18px;text-align:center;text-align-last:center;padding-block:5px}
+#pr-mine{font-weight:680;color:var(--gp-muted)}
+#pr-clock{margin-block:8px;gap:7px;justify-content:flex-end}
+#pr-clock label{margin-inline-end:auto}
+#pr-clock #pr-minutes{width:75px;height:40px;padding-inline:6px;font-size:16px;flex-shrink:0}
+#pr-time{min-width:5.2ch;font-variant-numeric:tabular-nums;font-size:23px;color:#1a3859;font-weight:700;letter-spacing:-.02em;text-align:center}
+#pr-time.pr-soon{color:#a44017}
+#pr-clock #pr-reset{font-size:21px;width:41px;height:41px;padding:0;line-height:1}
+#pr-feedback{font-size:14px;color:#8d3b17;font-weight:650;text-align:center}
+#pr-feedback:not(.pr-done){position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+#pr-groups{list-style:none;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));gap:10px;margin:15px 0;padding:0;line-height:1.4}
+#pr-groups li{display:flex;flex-direction:column;align-items:flex-start;gap:3px;border:1px solid var(--gp-line);border-radius:14px;background:#fff;color:#1b2a40;padding:13px 15px;font-weight:670;font-size:17px;box-shadow:0 2px 3px #21324304;overflow-wrap:anywhere}
+#pr-groups li>span{font-weight:580;color:#607087;font-size:13px;margin-bottom:3px}
+#pr-groups li.pr-trio{border-color:#b7cbdb;background:#edf3fa}
+#pr-groups li.pr-single{background:#f8f5ed;border-color:#ded4ba}
+#pr-groups li.pr-single>span{color:#725123}
+#pr-groups bdi{max-width:100%;white-space:pre-wrap}
+#pr-scope{border-top:1px solid var(--gp-line);padding:14px 0}
+#pr-scope label{cursor:pointer;flex-basis:180px}
+#pr-length{color:var(--gp-muted);font-weight:580;font-size:14px;font-variant-numeric:tabular-nums}
+#pr-export{padding-top:2px}
+#pr-modal{--pr-bg:#fff;position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;background:#fff;margin:auto;border:none;border-radius:0;width:100%;max-width:none;height:100dvh;max-height:none;padding:clamp(18px,3vw,64px)}
+#pr-modal::backdrop{background:#192940ad}
+body:has(#pr-modal[open]){overflow:hidden}
+#pr-stage.pr-expanded{max-width:1440px;margin-inline:auto}
+.pr-expanded #pr-groups{grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:14px}
+.pr-expanded #pr-groups li{font-size:clamp(21px,2vw,34px);padding:18px 21px}
+.pr-expanded #pr-groups li>span{font-size:16px}
+.pr-expanded #pr-time{font-size:clamp(30px,4vw,56px)}
+.pr-expanded #pr-pager select{font-size:22px}
+#pr-paper{display:none}
+.pr-example{border-bottom:1px solid #dae2ea;padding-bottom:8px;margin-bottom:23px}
+@media(max-width:580px){
+  #pr-actions{display:grid;grid-template-columns:1fr 1fr}
+  #pr-paste{grid-column:1/-1}
+  #pr-actions button{width:100%}
+  .pr-setup label,.pr-setup #pr-rule{flex-basis:100%}
+  .pr-bar{gap:9px}
+  .pr-bar button,#pr-paste button{flex:auto}
+  #pr-clock{justify-content:space-between}
+  #pr-clock label{flex-basis:100%;justify-content:space-between}
+  #pr-clock #pr-go{flex:1}
+  #pr-clock #pr-reset{flex:none}
+  #pr-metrics span{justify-content:space-between;flex-basis:100%}
+  #pr-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px}
+  #pr-groups li{font-size:16px;padding:10px}
+  #pr-mine:not([hidden])~#pr-groups{grid-template-columns:1fr}
+  #pr-export #pr-again{flex-basis:100%}
+}
+@media(max-width:379px){
+  #pr-groups{grid-template-columns:1fr}
+  #pr-groups li{flex-direction:row;flex-wrap:wrap;gap:3px 12px}
+  #pr-groups li>span{flex-basis:100%}
+  #pr-groups bdi{flex:1 1 4em}
+}
+@media print{
+  body.pr-printing{display:block!important;height:auto!important;overflow:visible!important;color:#111!important;background:white!important;padding:0!important;margin:0!important}
+  body.pr-printing>:not(#pr-paper){display:none!important}
+  #pr-paper{display:block!important;line-height:1.35}
+  #pr-paper h1{font-size:16pt;margin:0}
+  #pr-paper p{margin:2mm 0 4mm}
+  #pr-paper table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:10pt}
+  #pr-paper tr{break-inside:avoid}
+  #pr-paper th,#pr-paper td{padding:1.8mm;border:1px solid #a1aeba;overflow-wrap:anywhere;text-align:start}
+  #pr-paper :is(th,td):first-child{width:12%}
+  #pr-paper :is(th,td):nth-child(2){width:18%}
+}

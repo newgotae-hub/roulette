@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>कक्षा में रैंडम पिकर कैसे उपयोग करें | Randomly Pick</title>
-  <meta name="description" content="कक्षा में रैंडम टूल तब बेहतर काम करता है जब छात्र नियम समझें, गति बनी रहे और हर बार वही छात्र न चुने जाएँ।" />
+  <title>कक्षा के लिए बिना दोहराव के रैंडम जोड़ी बनाएँ | Randomly Pick</title>
+  <meta name="description" content="Excel की सूची चिपकाएँ और हर दौर में नया साथी चुनें। संख्या विषम हो तो बारी-बारी से एक पर्यवेक्षक रखें या तीन लोगों का एक समूह बनाएँ।" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/hi/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -43,18 +43,63 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="कक्षा में रैंडम पिकर कैसे उपयोग करें | Randomly Pick">
-<meta property="og:description" content="कक्षा में रैंडम टूल तब बेहतर काम करता है जब छात्र नियम समझें, गति बनी रहे और हर बार वही छात्र न चुने जाएँ।">
+<meta property="og:title" content="कक्षा के लिए बिना दोहराव के रैंडम जोड़ी बनाएँ | Randomly Pick">
+<meta property="og:description" content="Excel की सूची चिपकाएँ और हर दौर में नया साथी चुनें। संख्या विषम हो तो बारी-बारी से एक पर्यवेक्षक रखें या तीन लोगों का एक समूह बनाएँ।">
 <meta property="og:url" content="https://randomly-pick.com/hi/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">गाइड 5</p>
-      <h1>कक्षा में रैंडम पिकर कैसे उपयोग करें</h1>
+      <h1>कक्षा के लिए बिना दोहराव के रैंडम जोड़ी बनाएँ</h1><!--practice-panel--><p class="gp-lead">Excel की सूची चिपकाएँ और हर दौर में नया साथी चुनें। संख्या विषम हो तो बारी-बारी से एक पर्यवेक्षक रखें या तीन लोगों का एक समूह बनाएँ।</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">साथी बदलें</h2>
+<a href="/hi/team-generator/">टीमें बनाएँ ↗</a></div>
+<details id="pr-edit" open>
+<summary>नामों की सूची <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">एक पंक्ति में एक नाम लिखें। कुल 2 से 200 नाम डाल सकते हैं। एक जैसे नामों की पहचान सूची क्रमांक से होती है। सूची और नियम वही रखकर दौर बढ़ाने पर पुरानी जोड़ियाँ नहीं बदलतीं। फिर से मिलाने पर पुरानी जोड़ी बन सकती है।</p>
+<textarea id="pr-names" rows="4" aria-label="नामों की सूची" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">उदाहरण</button><button type="button" id="pr-clear">साफ़ करें</button></div>
+<div class="pr-setup"><label for="pr-count">दौर की संख्या <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">विषम संख्या पर
+<select id="pr-odd"><option value="observer">एक पर्यवेक्षक</option><option value="trio">तीन लोगों का एक समूह</option></select></label></div>
+<p id="pr-five" hidden>पाँच लोगों में एक तिकड़ी और एक जोड़ी बनती है। अगली तिकड़ी में दो लोग फिर साथ आ जाएँगे। कई दौर के लिए पर्यवेक्षक का विकल्प चुनें।</p>
+<div class="gp-actions"><span>नाम सिर्फ़ इसी ब्राउज़र में संसाधित होते हैं।</span><button type="button" id="pr-cancel" hidden>रद्द करें</button><button type="button" id="pr-build" class="gp-primary">जोड़ियों की सूची बनाएँ</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>दौर की संख्या<b id="pr-total">0</b></span><span>अलग-अलग जोड़ियाँ<b id="pr-unique">0</b></span><span>दोहराई गई जोड़ियाँ<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">नाम की जगह सूची क्रमांक दिखाएँ और निर्यात करें</label>
+<button type="button" id="pr-large" aria-pressed="false">बड़ा दिखाएँ</button></div>
+<div class="pr-filter"><label for="pr-who">व्यक्ति के अनुसार देखें</label><select id="pr-who"><option value="">पूरी कक्षा</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="पिछला दौर" title="पिछला दौर"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="दौर"></select><button type="button" id="pr-next" aria-label="अगला दौर" title="अगला दौर"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">बातचीत का समय (मिनट)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">शुरू करें</button><button type="button" id="pr-reset" title="टाइमर रीसेट करें" aria-label="टाइमर रीसेट करें"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">सिर्फ़ मौजूदा दौर निर्यात और प्रिंट करें</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">फिर से मिलाएँ</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>प्रिंट करें</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">Excel और प्रिंट में चुने गए व्यक्ति के सभी दौर शामिल होंगे। सभी को शामिल करने के लिए पूरी कक्षा चुनें।</p>
+</div>
+</section>
+<section class="pr-example"><h2>11 लोगों के साथ तीन दौर</h2><p>11 विद्यार्थियों में हर दौर में चार जोड़ियाँ और एक तिकड़ी बन सकती हैं। तिकड़ी में तीन जोड़ियाँ होती हैं, इसलिए तीन दौर में 21 अलग-अलग जोड़ियाँ बनेंगी। पर्यवेक्षक रखने पर हर दौर में पाँच जोड़ियाँ बात करेंगी और तीन अलग-अलग विद्यार्थी एक-एक बार निरीक्षण करेंगे। उनसे अगले दौर के लिए एक सवाल तैयार करने को कहें।</p></section>
+<script type="application/json" id="pr-copy">{"title":"कक्षा के लिए बिना दोहराव के रैंडम जोड़ी बनाएँ","build":"जोड़ियों की सूची बनाएँ","rounds":"दौर की संख्या","round":"दौर {n}","odd":"विषम संख्या पर","observer":"एक पर्यवेक्षक","trio":"तीन लोगों का एक समूह","group":"समूह {n}","whole":"पूरी कक्षा","person":"व्यक्ति के अनुसार देखें","private":"नाम की जगह सूची क्रमांक दिखाएँ और निर्यात करें","unique":"अलग-अलग जोड़ियाँ","repeat":"दोहराई गई जोड़ियाँ","partners":"कितने लोगों से मिले","more":"अगला दौर","less":"पिछला दौर","time":"बातचीत का समय (मिनट)","again":"फिर से मिलाएँ","confirm":"मौजूदा जोड़ियाँ बदलकर नए सिरे से शुरू करें?","five":"पाँच लोगों में एक तिकड़ी और एक जोड़ी बनती है। अगली तिकड़ी में दो लोग फिर साथ आ जाएँगे। कई दौर के लिए पर्यवेक्षक का विकल्प चुनें।","output":"Excel और प्रिंट में चुने गए व्यक्ति के सभी दौर शामिल होंगे। सभी को शामिल करने के लिए पूरी कक्षा चुनें।","method":"एक पंक्ति में एक नाम लिखें। कुल 2 से 200 नाम डाल सकते हैं। एक जैसे नामों की पहचान सूची क्रमांक से होती है। सूची और नियम वही रखकर दौर बढ़ाने पर पुरानी जोड़ियाँ नहीं बदलतीं। फिर से मिलाने पर पुरानी जोड़ी बन सकती है।","nav":"साथी बदलें","reset":"टाइमर रीसेट करें","roundLabel":"दौर","invalid":"प्रतिभागियों और दौर की संख्या जाँचें।","timeEnd":"समय पूरा हुआ।","groupLabel":"समूह","current":"सिर्फ़ मौजूदा दौर निर्यात और प्रिंट करें","rowCount":"कुल पंक्तियाँ · {n}","name":"नाम","number":"सूची में क्रम","fail":"फ़ाइल सहेजी नहीं जा सकी। नामों की लंबाई और ब्राउज़र की डाउनलोड सेटिंग देखें।","go":"शुरू करें","pause":"रोकें","large":"बड़ा दिखाएँ","close":"बंद करें"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>कक्षा में रैंडम टूल तब बेहतर काम करता है जब छात्र नियम समझें, गति बनी रहे और हर बार वही छात्र न चुने जाएँ।</p>
 
       <h2>मुख्य बिंदु</h2>
@@ -84,5 +129,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excel से पेस्ट करें</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">कॉलम चुनें</label><select id="rp-sheet-primary" data-all="सभी सेल"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">हर नाम के पहले एक कॉलम जोड़ें</label><select id="rp-sheet-prefix" data-none="कोई नहीं"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">पहली पंक्ति में शीर्षक हैं</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">मौजूदा सूची बदलें</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>झलक</span><span id="rp-sheet-duplicates" role="status" data-label="दोहराई गई प्रविष्टियाँ {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>नाम सिर्फ़ इसी ब्राउज़र में संसाधित होते हैं।</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">रद्द करें</button>
+<button type="button" id="rp-sheet-apply" data-label="लागू करें">लागू करें</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

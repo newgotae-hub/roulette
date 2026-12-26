@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>How to Use Random Pickers in Classrooms | Randomly Pick</title>
-  <meta name="description" content="Practical tips for using wheels, number pickers, coin flips, and dice rollers in classrooms without hurting trust or slowing the lesson down." />
+  <title>Random partner generator for classroom rotations | Randomly Pick</title>
+  <meta name="description" content="Paste an Excel list and plan rounds without repeat partners. For an odd class, rotate one observer or form one group of three each round." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/en/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -41,18 +41,63 @@
     .btn { display:inline-flex; align-items:center; justify-content:center; padding:10px 14px; border:1px solid #cbd5e1; border-radius:999px; text-decoration:none; font-weight:700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="How to Use Random Pickers in Classrooms | Randomly Pick">
-<meta property="og:description" content="Practical tips for using wheels, number pickers, coin flips, and dice rollers in classrooms without hurting trust or slowing the lesson down.">
+<meta property="og:title" content="Random partner generator for classroom rotations | Randomly Pick">
+<meta property="og:description" content="Paste an Excel list and plan rounds without repeat partners. For an odd class, rotate one observer or form one group of three each round.">
 <meta property="og:url" content="https://randomly-pick.com/en/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta">Operations Guide 5 · Updated 2026-03-18</p>
-      <h1>How to Use Random Pickers in Classrooms</h1>
+      <p class="meta">Operations Guide 5 · Updated 2026-12-27</p>
+      <h1>Random partner generator for classroom rotations</h1><!--practice-panel--><p class="gp-lead">Paste an Excel list and plan rounds without repeat partners. For an odd class, rotate one observer or form one group of three each round.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">Rotate partners</h2>
+<a href="/en/team-generator/">Team generator ↗</a></div>
+<details id="pr-edit" open>
+<summary>Class list <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">Enter 2–200 people, one per line. List numbers distinguish identical names. Keep the same list and grouping rule to add rounds without changing earlier partners. Shuffling again can bring back an earlier pair.</p>
+<textarea id="pr-names" rows="4" aria-label="Class list" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">Sample list</button><button type="button" id="pr-clear">Clear</button></div>
+<div class="pr-setup"><label for="pr-count">Number of rounds <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">Odd class size
+<select id="pr-odd"><option value="observer">One observer</option><option value="trio">One group of three</option></select></label></div>
+<p id="pr-five" hidden>With five people, the first round has a trio and a pair. Any new trio would repeat a pairing. Choose an observer for more rounds.</p>
+<div class="gp-actions"><span>Names are processed in this browser only.</span><button type="button" id="pr-cancel" hidden>Cancel</button><button type="button" id="pr-build" class="gp-primary">Create partner schedule</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>Number of rounds<b id="pr-total">0</b></span><span>Distinct pairs<b id="pr-unique">0</b></span><span>Repeat pairs<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">Show and export roster numbers instead of names</label>
+<button type="button" id="pr-large" aria-pressed="false">Large view</button></div>
+<div class="pr-filter"><label for="pr-who">View by person</label><select id="pr-who"><option value="">Whole class</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="Previous round" title="Previous round"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="Round"></select><button type="button" id="pr-next" aria-label="Next round" title="Next round"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">Talk time (min)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">Start</button><button type="button" id="pr-reset" title="Reset timer" aria-label="Reset timer"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">Export and print the current round only</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">Shuffle again</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>Print</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">Excel and print include every round for the selected person. Select the whole class to include everyone.</p>
+</div>
+</section>
+<section class="pr-example"><h2>Three rounds with 11 people</h2><p>In a class of 11, four pairs and one trio can talk each round. The trio makes three connections, so three rounds give 21 different pairs. With an observer, five pairs talk each round and three different people observe once each. Ask each observer to suggest a question for the next round.</p></section>
+<script type="application/json" id="pr-copy">{"title":"Random partner generator for classroom rotations","build":"Create partner schedule","rounds":"Number of rounds","round":"Round {n}","odd":"Odd class size","observer":"One observer","trio":"One group of three","group":"Group {n}","whole":"Whole class","person":"View by person","private":"Show and export roster numbers instead of names","unique":"Distinct pairs","repeat":"Repeat pairs","partners":"People met","more":"Next round","less":"Previous round","time":"Talk time (min)","again":"Shuffle again","confirm":"Replace the current pairings and start over?","five":"With five people, the first round has a trio and a pair. Any new trio would repeat a pairing. Choose an observer for more rounds.","output":"Excel and print include every round for the selected person. Select the whole class to include everyone.","method":"Enter 2–200 people, one per line. List numbers distinguish identical names. Keep the same list and grouping rule to add rounds without changing earlier partners. Shuffling again can bring back an earlier pair.","nav":"Rotate partners","reset":"Reset timer","roundLabel":"Round","invalid":"Check the class size and number of rounds.","timeEnd":"Time is up.","groupLabel":"Group","current":"Export and print the current round only","rowCount":"{n} rows","name":"Name","number":"List position","fail":"Could not save the file. Check the name lengths and browser download settings.","go":"Start","pause":"Pause","large":"Large view","close":"Close"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>Random tools can reduce the feeling that a teacher is picking favorites, but only if students understand the rule and the tool fits the lesson. In classrooms, the challenge is not only fairness. It is pacing, visibility, and emotional friction. A random picker that feels fun in an event can feel awkward in a lesson if it is overused or if students do not know why it is being used.</p>
 
       <h2>1. Explain the rule before you run the tool</h2>
@@ -95,5 +140,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Paste from Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Column to import</label><select id="rp-sheet-primary" data-all="All cells"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Add a column before each entry</label><select id="rp-sheet-prefix" data-none="None"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">First row is a header</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Replace the current list</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Preview</span><span id="rp-sheet-duplicates" role="status" data-label="Repeated entries · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Names are processed in this browser only.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Cancel</button>
+<button type="button" id="rp-sheet-apply" data-label="Apply">Apply</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>

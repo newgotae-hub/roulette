@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=18a75eed86"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Como usar seletores aleatórios em sala de aula | Randomly Pick</title>
-  <meta name="description" content="Em sala, a ferramenta aleatória funciona melhor quando a turma entende a regra, o ritmo da aula continua e os mesmos alunos não são chamados o tempo todo." />
+  <title>Gerador de duplas aleatórias para revezamento em sala | Randomly Pick</title>
+  <meta name="description" content="Cole uma lista do Excel para formar duplas sem repetir parceiros. Com um número ímpar, alterne quem observa ou forme um trio por rodada." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/pt-br/guides/classroom-random-picker/" />
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/classroom-random-picker/" />
@@ -43,18 +43,63 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Como usar seletores aleatórios em sala de aula | Randomly Pick">
-<meta property="og:description" content="Em sala, a ferramenta aleatória funciona melhor quando a turma entende a regra, o ritmo da aula continua e os mesmos alunos não são chamados o tempo todo.">
+<meta property="og:title" content="Gerador de duplas aleatórias para revezamento em sala | Randomly Pick">
+<meta property="og:description" content="Cole uma lista do Excel para formar duplas sem repetir parceiros. Com um número ímpar, alterne quem observa ou forme um trio por rodada.">
 <meta property="og:url" content="https://randomly-pick.com/pt-br/guides/classroom-random-picker/">
-</head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/partners.css?v=730f34862f"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta">Guia 5</p>
-      <h1>Como usar seletores aleatórios em sala de aula</h1>
+      <h1>Gerador de duplas aleatórias para revezamento em sala</h1><!--practice-panel--><p class="gp-lead">Cole uma lista do Excel para formar duplas sem repetir parceiros. Com um número ímpar, alterne quem observa ou forme um trio por rodada.</p>
+<section id="pairs" class="gp-box" data-clarity-mask="true" aria-labelledby="pr-title" dir="ltr">
+<div class="gp-bar"><h2 id="pr-title">Trocar de dupla</h2>
+<a href="/pt-br/team-generator/">Dividir equipes ↗</a></div>
+<details id="pr-edit" open>
+<summary>Lista da turma <span id="pr-size" dir="ltr">0 / 200</span></summary>
+<p id="pr-instruction">Insira de 2 a 200 nomes, um por linha. O número da lista distingue nomes iguais. Mantenha a lista e a regra para acrescentar rodadas sem mudar as anteriores. Ao embaralhar de novo, uma dupla pode se repetir.</p>
+<textarea id="pr-names" rows="4" aria-label="Lista da turma" aria-describedby="pr-instruction" autocomplete="off" spellcheck="false" dir="auto" placeholder="01&#10;02&#10;03"></textarea>
+<div class="gp-actions" id="pr-actions"><span id="pr-paste"></span><button type="button" id="pr-example">Exemplo</button><button type="button" id="pr-clear">Limpar</button></div>
+<div class="pr-setup"><label for="pr-count">Número de rodadas <span id="pr-limit" dir="ltr"></span>
+<input id="pr-count" type="number" inputmode="numeric" min="1" max="199" step="1" value="3" required></label>
+<label id="pr-rule" for="pr-odd">Número ímpar
+<select id="pr-odd"><option value="observer">Uma pessoa observa</option><option value="trio">Um trio</option></select></label></div>
+<p id="pr-five" hidden>Com cinco pessoas, formam-se um trio e uma dupla. Outro trio repetiria pelo menos uma dupla. Para mais rodadas, escolha a opção de observação.</p>
+<div class="gp-actions"><span>Os nomes são processados só neste navegador.</span><button type="button" id="pr-cancel" hidden>Cancelar</button><button type="button" id="pr-build" class="gp-primary">Criar tabela de duplas</button></div>
+</details>
+<p id="pr-error" hidden role="alert"></p>
+<div id="pr-results" hidden>
+<div class="gp-summary" id="pr-metrics"><span>Número de rodadas<b id="pr-total">0</b></span><span>Duplas diferentes<b id="pr-unique">0</b></span><span>Duplas repetidas<b id="pr-repeat">0</b></span></div>
+<div id="pr-stage">
+<div class="pr-bar"><label for="pr-private"><input type="checkbox" id="pr-private">Mostrar e exportar números da lista em vez de nomes</label>
+<button type="button" id="pr-large" aria-pressed="false">Ampliar</button></div>
+<div class="pr-filter"><label for="pr-who">Ver por pessoa</label><select id="pr-who"><option value="">Turma inteira</option></select></div>
+<div id="pr-pager"><button type="button" id="pr-prev" aria-label="Rodada anterior" title="Rodada anterior"><span aria-hidden="true">‹</span></button>
+<select id="pr-select" aria-label="Rodada"></select><button type="button" id="pr-next" aria-label="Próxima rodada" title="Próxima rodada"><span aria-hidden="true">›</span></button></div>
+<div id="pr-mine" hidden></div>
+<div id="pr-clock"><label for="pr-minutes">Conversa (min)<input type="number" min="0.5" max="60" step="0.5" inputmode="decimal" id="pr-minutes" value="2" required></label>
+<span id="pr-time" dir="ltr" role="timer" aria-live="off">02:00</span>
+<button type="button" id="pr-go" class="gp-primary">Iniciar</button><button type="button" id="pr-reset" title="Zerar o cronômetro" aria-label="Zerar o cronômetro"><span aria-hidden="true">↺</span></button></div>
+<div id="pr-feedback" role="status" aria-atomic="true"></div>
+<ul id="pr-groups"></ul>
+</div>
+<div class="pr-bar" id="pr-scope"><label id="pr-one"><input type="checkbox" id="pr-current">Exportar e imprimir apenas a rodada atual</label><span id="pr-length" role="status"></span></div>
+<div class="pr-bar" id="pr-export"><button type="button" id="pr-again">Embaralhar de novo</button>
+<button type="button" id="pr-print"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg>Imprimir</button>
+<button type="button" id="pr-xlsx" class="gp-primary"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg>Excel</button></div>
+<p id="pr-note">O arquivo Excel e a impressão mostram todas as rodadas da pessoa selecionada. Selecione a turma inteira para incluir todos.</p>
+</div>
+</section>
+<section class="pr-example"><h2>Três rodadas com 11 pessoas</h2><p>Com 11 alunos, dá para formar quatro duplas e um trio por rodada. O trio gera três combinações, totalizando 21 duplas diferentes em três rodadas. Se uma pessoa observar, cinco duplas conversam por rodada e três pessoas observam uma vez cada. Peça a cada uma que prepare uma pergunta para a rodada seguinte.</p></section>
+<script type="application/json" id="pr-copy">{"title":"Gerador de duplas aleatórias para revezamento em sala","build":"Criar tabela de duplas","rounds":"Número de rodadas","round":"Rodada {n}","odd":"Número ímpar","observer":"Uma pessoa observa","trio":"Um trio","group":"Grupo {n}","whole":"Turma inteira","person":"Ver por pessoa","private":"Mostrar e exportar números da lista em vez de nomes","unique":"Duplas diferentes","repeat":"Duplas repetidas","partners":"Pessoas com quem conversou","more":"Próxima rodada","less":"Rodada anterior","time":"Conversa (min)","again":"Embaralhar de novo","confirm":"Substituir as duplas atuais e recomeçar?","five":"Com cinco pessoas, formam-se um trio e uma dupla. Outro trio repetiria pelo menos uma dupla. Para mais rodadas, escolha a opção de observação.","output":"O arquivo Excel e a impressão mostram todas as rodadas da pessoa selecionada. Selecione a turma inteira para incluir todos.","method":"Insira de 2 a 200 nomes, um por linha. O número da lista distingue nomes iguais. Mantenha a lista e a regra para acrescentar rodadas sem mudar as anteriores. Ao embaralhar de novo, uma dupla pode se repetir.","nav":"Trocar de dupla","reset":"Zerar o cronômetro","roundLabel":"Rodada","invalid":"Confira a quantidade de pessoas e de rodadas.","timeEnd":"O tempo acabou.","groupLabel":"Grupo","current":"Exportar e imprimir apenas a rodada atual","rowCount":"Total de linhas · {n}","name":"Nome","number":"Nº na lista","fail":"Não foi possível salvar o arquivo. Confira o tamanho dos nomes e as configurações de download.","go":"Iniciar","pause":"Pausar","large":"Ampliar","close":"Fechar"}</script>
+<script defer src="/assets/js/random.js?v=f5b04def19"></script>
+<script defer src="/assets/js/pick-paste.js?v=2f6316c59c"></script>
+<script defer src="/assets/js/pick-workbook.js?v=b4f1d21a8e"></script>
+<script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
+<script defer src="/assets/js/pick-partners.js?v=e54ecfaf32"></script><!--/practice-panel-->
       <p>Em sala, a ferramenta aleatória funciona melhor quando a turma entende a regra, o ritmo da aula continua e os mesmos alunos não são chamados o tempo todo.</p>
 
       <h2>Pontos principais</h2>
@@ -84,5 +129,17 @@
     </article>
   </main>
   <script src="/assets/js/pick-core.js?v=f46e82fcc4"></script>
-</body>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Colar do Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Coluna a importar</label><select id="rp-sheet-primary" data-all="Todas as células"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Adicionar uma coluna antes de cada item</label><select id="rp-sheet-prefix" data-none="Nenhuma"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">A primeira linha é o cabeçalho</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Substituir a lista atual</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Prévia</span><span id="rp-sheet-duplicates" role="status" data-label="Repetições · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Os nomes são processados só neste navegador.</p>
+<div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Cancelar</button>
+<button type="button" id="rp-sheet-apply" data-label="Aplicar">Aplicar</button></div>
+</dialog><!--/sheet-choice--></body>
 </html>
