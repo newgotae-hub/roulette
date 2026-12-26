@@ -934,6 +934,8 @@
     ui.rerollBtn.disabled = !canGenerate;
     ui.copyBtn.disabled = !state.result;
     ui.exportBtn.disabled = !state.result;
+    const next = document.getElementById('team-next');
+    if (next) next.hidden = !state.result;
     if (ui.scoreToggleBtn) ui.scoreToggleBtn.disabled = !state.result;
   }
 
@@ -1224,7 +1226,29 @@
     } catch (error) {}
   }
 
+  // Transfer the current draw, excluding all input scores and match scores.
+  // Save only on an intentional same-tab trip to the selected destination.
+  function openTournament(event) {
+    if (!state.result || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
+    const link = event.target.closest('a[href$="/bracket-maker/"]');
+    if (!link || link.origin !== location.origin || (link.target && link.target !== '_self')) return;
+    const route = link.pathname.split('/').filter(Boolean).pop();
+    const entry = {
+      created: Date.now(),
+      names: state.result.teams.map((_, i) => formatTeamLabel(i)),
+      teams: state.result.teams.map(team => team.members.map(member => member.name))
+    };
+    event.preventDefault();
+    try {
+      sessionStorage.setItem('rp:' + route + ':teams', JSON.stringify(entry));
+      location.assign(link.href);
+    } catch {
+      showToast(document.getElementById('team-next').dataset.storageError);
+    }
+  }
+
   function bindEvents() {
+    document.addEventListener('click', openTournament);
     if (!isLocalQaMode && ui.fullscreenToggle) ui.fullscreenToggle.addEventListener("click", toggleFullscreen);
     if (!isLocalQaMode) document.addEventListener("fullscreenchange", syncFullscreenLayout);
 

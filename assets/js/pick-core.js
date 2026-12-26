@@ -22,7 +22,8 @@
   // Naver impressions, 30 days through 2026-12-24. Keep names in their
   // original order for tools that use them outside the header.
   tools.push('seating-chart');symbols.push('rows-3');names.push({"ko":"자리 배치","en":"Seating","ja":"席替え","zh-cn":"排座位","zh-tw":"排座位","es":"Asientos","pt-br":"Lugares","de":"Sitzplan","fr":"Places","it":"Posti","nl":"Zitplan","ar":"المقاعد","hi":"बैठक क्रम","ru":"Рассадка","id":"Denah kelas","tr":"Oturma planı","vi":"Xếp chỗ","th":"จัดที่นั่ง"}[lang]);
-  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart'];
+  tools.push('bracket-maker');symbols.push('trophy');names.push({"ko":"대진표","en":"Bracket","ja":"対戦表","zh-cn":"对阵表","zh-tw":"對戰表","es":"Torneo","pt-br":"Chaves","fr":"Tournoi","de":"Turnier","it":"Torneo","nl":"Toernooi","ru":"Турнир","ar":"البطولة","hi":"टूर्नामेंट","id":"Bagan","tr":"Turnuva","vi":"Sơ đồ đấu","th":"สายแข่ง"}[lang]);
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker'];
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';

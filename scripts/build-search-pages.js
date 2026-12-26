@@ -24,6 +24,7 @@ function links(page,lang) {
   const heading=read(base+'party/').match(/<h1[^>]*>([^<]+)/)[1];
   const anchors=Object.values(routes).map((slug,i)=>'<a href="'+base+slug+'/">'+esc(names[7+i])+'</a>');
   anchors.push('<a href="'+base+'seating-chart/">'+esc(require('./seating-copy.json')[lang].title)+'</a>');
+  anchors.push('<a href="'+base+'bracket-maker/">'+esc(require('./bracket-copy.json')[lang].title)+'</a>');
   const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
   page=stripLinks(page);
   if(!page.includes('href="/assets/css/draw-links.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');
@@ -46,7 +47,7 @@ function meta(page,title,h1,desc) {
 const versions=new Map();
 function version(page) {
   return page.replace(/(\/assets\/(?:js\/(?:pick-party|team-generator-i18n|ladder)\.js))(?:\?v=[^"]*)?"/g,'$1?v=draw1"')
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-wheel|lotto)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-wheel|lotto|team-generator)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -62,6 +63,16 @@ function preview(html) {
     if(value && !html.includes('property="og:'+key+'"'))tags.push('<meta property="og:'+key+'" content="'+value+'">');
   }
   return html.replace('</head>',tags.join('\n')+'\n</head>');
+}
+function teamLinks(page,lang){
+  const base=directory(lang);
+  const copy=require('./bracket-copy.json')[lang];
+  const items=[['bracket-maker',copy.send]];
+  const actions=items.map(([route,label])=>'<a href="'+base+route+'/">'+esc(label)+'</a>').join('');
+  const block='<!--team-next--><div id="team-next" data-storage-error="'+esc(copy.storageError)+'" hidden>'+actions+'</div><!--/team-next-->';
+  const clean=page.replace(/<!--team-next-->[\s\S]*?<!--\/team-next-->/g,'');
+  if(!clean.includes('<div id="empty-state"'))throw Error('Missing team controls: '+lang);
+  return clean.replace('<div id="empty-state"',block+'<div id="empty-state"');
 }
 function build(lang,{titles,copy}) {
   const base=directory(lang);
@@ -97,6 +108,7 @@ function build(lang,{titles,copy}) {
     const name=titles[i];
     const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
     let page=version(links(read(dir),lang));
+    if(suffix==='team-generator/')page=teamLinks(page,lang);
     page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
     if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');
     if(i===4||i===5)page=page.replace(/^ +(?:document.title = t\('title'\)|ui.meta(?:Og|Twitter)Title.setAttribute\('content', t\('[^']+'\)\)|ui.heroTitle.textContent = t\('heroTitle'\));\n/gm,'');

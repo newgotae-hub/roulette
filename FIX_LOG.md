@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-26
 
+### Tournament brackets and team handoff
+
+- Added single-elimination brackets for 2–128 entrants in all 18 locales, with Excel column selection, seeding, byes, score corrections, optional bronze match, print, CSV and local save/resume.
+- Linked the current team draw to the bracket without transferring ratings or scores. Updated the same-tab data notice, navigation, sitemaps and GA4 page checks.
+- Added bracket-engine regression checks for 508 tournament configurations including changes to earlier winners and ties.
+
 ### Classroom seating charts
 
 - Added 18 localized seating charts with Excel column selection, fixed and unavailable desks, print and CSV. Included the tool in navigation, related links, analytics and sitemaps.

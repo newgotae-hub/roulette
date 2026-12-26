@@ -27,13 +27,13 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=seat1')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event1')) {
     analytics.runInContext(context);
     analytics.runInContext(context);
   }
   return {scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
 }
-let games = 0, teams = 0, seating = 0, legacy = 0, other = 0;
+let games = 0, teams = 0, seating = 0, brackets = 0, legacy = 0, other = 0;
 const xml = read('sitemap-main.xml') + read('sitemap-locales.xml');
 for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const file = new URL(url).pathname.slice(1) + 'index.html';
@@ -41,7 +41,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const lang = html.match(/<html lang="([^"]+)"/)[1];
   const page = file.replace(/index\.html$/, '').slice(lang === 'ko' ? 0 : lang.length + 1);
   const {scripts, queue, listeners} = visit(url + '?name=PRIVATE#PRIVATE', lang);
-  if (!/^(games|party|seating-chart|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(page)) {
+  if (!/^(games|party|seating-chart|bracket-maker|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(page)) {
     assert.equal(scripts.length, 0, file);
     if (html.includes(id)) legacy++; else other++;
     continue;
@@ -70,15 +70,15 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert.equal(queue[2][1], 'game_interaction');
   }
   assert(!JSON.stringify(queue).includes('PRIVATE'));
-  if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else games++;
+  if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else games++;
 }
-assert.deepEqual([games,teams,seating,legacy,other],[378,18,18,90,198]);
+assert.deepEqual([games,teams,seating,brackets,legacy,other],[378,18,18,18,90,198]);
 const prod = 'https://randomly-pick.com/party/';
 assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
 assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);
 const redirect = visit(prod + '?lang=en','ko');
 assert(redirect.redirected && !redirect.queue.length);
-console.log({games,teams,seating,legacy,other});
+console.log({games,teams,seating,brackets,legacy,other});
 
 const home='https://randomly-pick.com/';
 for(const languages of [['en-US'],['ja-JP'],['de'],['ko'],[]]){

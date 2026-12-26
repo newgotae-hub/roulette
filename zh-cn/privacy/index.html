@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-cn">
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=0b47b05ee7"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=fe7c39b284"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>隐私政策 | Randomly Pick</title>
   <meta name="description" content="Randomly Pick 隐私政策，说明转盘、抽签、梯子、抛硬币和骰子工具可能处理的信息。" />
@@ -85,7 +85,7 @@
 
       <h2 id="storage">3. 浏览器本地处理</h2>
       <p>分组工具会将名单和设置保存在 localStorage 中。梯子抽签还会保存姓名、结果标签、路线布局和进度。语言和部分游戏成绩也可能在关闭浏览器后保留。</p>
-      <p>从转盘向分组或抽奖游戏传递名单时，会用到同一标签页的 sessionStorage。目标页面读取后删除该项，只接受保存不足90秒的名单。</p>
+      <p>在工具间传递名单或队伍，或在某些工具中切换语言时，当前标签页会在 sessionStorage 中暂存姓名、分组或进度。目标页面读取后会删除该条目，仅使用保存时间不足 90 秒的数据。保存的赛事文件可能包含队员姓名。</p>
       <p>使用公用设备后，请关闭所有工具标签页，在浏览器设置中清除 randomly-pick.com 的网站数据。下载的 CSV 和复制的名单需另行删除。</p>
 
       <h2 id="advertising">4. Cookie 与第三方服务</h2>
@@ -109,6 +109,6 @@
       </div>
     </div>
   </main>
-  <script src="/assets/js/pick-core.js?v=afe7975af5"></script>
+  <script src="/assets/js/pick-core.js?v=119d5bca7c"></script>
 </body>
 </html>

@@ -1,0 +1,178 @@
+/* Shared event-tool controls. Read clipboard only on paste or a deliberate button click.
+   Lists stay in the tab. Exports are local files, with no URL or analytics payloads. */
+(() => {
+  'use strict';
+  const $=id=>document.getElementById(id);
+  const t=JSON.parse($('ev-copy').textContent), route=document.body.dataset.rpPage;
+  const icon=(id,size=16)=>window.RPick.icon(id,size);
+  function make(tag,cls='',text){
+    const el=document.createElement(tag);
+    if(cls)el.className=cls;
+    if(text!=null)el.textContent=text;
+    return el;
+  }
+  const number=(label,n)=>label.replace('{n}',n);
+  const plain=names=>Array.isArray(names)&&names.every(s=>typeof s==='string'&&s.trim().length>0&&!/[\r\n]/.test(s));
+  const validTeams=(teams,n)=>teams===null||Array.isArray(teams)&&teams.length===n&&teams.every(m=>plain(m)&&m.length>0);
+  function handoff(suffix){
+    const key='rp:'+route+':'+suffix;
+    try{
+      const raw=sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      if(raw){
+        const data=JSON.parse(raw),age=Date.now()-data.created;
+        if(age>=0&&age<90000)return data;
+      }
+    }catch{}
+    return null;
+  }
+  function keepOnLocaleChange(read){
+    const save=e=>{
+      if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
+      const data=read();
+      if(!data)return;
+      try{sessionStorage.setItem('rp:'+route+':resume',JSON.stringify({created:Date.now(),data}))}catch{}
+    };
+    document.addEventListener('click',e=>{
+      if(e.target.closest('#rp-languages a[hreflang]'))save(e);
+    });
+  }
+  function download(name,type,content){
+    const url=URL.createObjectURL(new Blob([content],{type}));
+    const a=make('a');a.download=name;a.href=url;a.click();
+    setTimeout(()=>URL.revokeObjectURL(url),5000);
+  }
+  function csv(rows,name=t.title){
+    const encode=value=>{
+      const text=String(value??'');
+      const prefix=/^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/u.test(text)?"'":'';
+      return '"'+prefix+text.replaceAll('"','""')+'"';
+    };
+    download(name+'.csv','text/csv;charset=utf-8','\ufeff'+rows.map(row=>row.map(encode).join(',')).join('\r\n'));
+  }
+  function files({snapshot,open,exportRows}){
+    $('ev-save').onclick=()=>{
+      const data={format:'randomly-pick/'+route,version:1,data:snapshot()};
+      download(route+'.json','application/json',JSON.stringify(data));
+    };
+    $('ev-open').onclick=()=>$('ev-file').click();
+    $('ev-file').onchange=async e=>{
+      const file=e.target.files[0];e.target.value='';
+      if(!file)return;
+      try{
+        if(file.size>8*1024*1024)throw Error('size');
+        const parsed=JSON.parse((await file.text()).replace(/^\uFEFF/,''));
+        if(parsed.format!=='randomly-pick/'+route||parsed.version!==1||!open(parsed.data))throw Error('format');
+      }catch{alert(t.badFile)}
+    };
+    $('ev-csv').onclick=()=>csv(exportRows());
+    $('ev-print').onclick=()=>window.print();
+  }
+  function confirmChange(necessary,fn){
+    if(!necessary){fn();return}
+    const dlg=$('ev-confirm');
+    dlg.returnValue='no';
+    dlg.onclose=()=>{if(dlg.returnValue==='yes')fn()};
+    dlg.showModal();
+  }
+
+  const header=/^(이름|성명|팀\s*(?:명|이름)|선수명|학교명|참가자|name|full name|player|team|team name|participant|名前|氏名|チーム名|選手名|姓名|名字|队名|隊名|團隊|队伍|nombre|equipo|nome|squadra|time|equipe|nom|équipe|mannschaft|teamname|naam|имя|команда|الاسم|اسم|الفريق|اسم الفريق|नाम|टीम|टीम का नाम|nama|nama tim|tim|ad soyad|ad|takım|takım adı|họ và tên|tên|tên đội|ชื่อ|ชื่อทีม|ชื่อ-นามสกุล)$/iu;
+  function clipboard(box,replace){
+    const dlg=$('ev-columns'),select=$('ev-column'),skip=$('ev-skip-row'),paste=$('ev-paste');
+    let data=[];
+    function apply(raw){
+      const rows=RPickPaste.rows(raw).filter(row=>row.some(Boolean));
+      if(!rows.length)return;
+      const width=rows.reduce((size,row)=>Math.max(size,row.length),1);
+      const found=rows[0].findIndex(cell=>header.test(cell));
+      if(width===1){
+        replace(rows.slice(found===0&&rows.length>1?1:0).flat());
+        return;
+      }
+      data=rows;
+      const choices=document.createDocumentFragment();
+      for(let i=0;i<width;i++){
+        const sample=data.slice(0,4).map(row=>row[i]).filter(Boolean).join(' · ').slice(0,80);
+        const option=new Option((i+1)+' — '+sample,String(i));
+        option.disabled=!data.some(row=>row[i]);
+        choices.append(option);
+      }
+      choices.append(new Option(t.all,'all'));
+      select.replaceChildren(choices);
+      const likely=(data[1]||data[0]).findIndex(x=>/\p{L}/u.test(x));
+      select.value=String(found>=0?found:likely>=0?likely:data[0].findIndex(Boolean));
+      skip.checked=found>=0&&rows.length>1;
+      function preview(){
+        const subset=data.slice(skip.checked?1:0);
+        const entries=(select.value==='all'?subset.flat():subset.map(row=>row[select.value])).filter(Boolean);
+        $('ev-apply').disabled=!entries.length;
+        $('ev-apply').querySelector('span').textContent=t.apply+' ('+entries.length+')';
+        return entries;
+      }
+      select.onchange=skip.onchange=preview;preview();
+      $('ev-apply').onclick=()=>{const names=preview();if(names.length){dlg.close();replace(names)}};
+      dlg.showModal();
+    }
+    $('ev-cancel').onclick=()=>dlg.close();
+    dlg.onclose=()=>{data=[];select.replaceChildren()};
+    document.addEventListener('paste',e=>{
+      if(e.defaultPrevented||document.querySelector('dialog[open]')||e.target.closest('input,[contenteditable=true]'))return;
+      const raw=e.clipboardData?.getData('text/plain');
+      if(!raw?.trim())return;
+      if(e.target===box&&!box.readOnly&&!box.dataset.example&&box.value&&!/[\t\n\r]/.test(raw))return;
+      e.preventDefault();apply(raw);
+    });
+    paste.onclick=async()=>{
+      try{
+        const text=await navigator.clipboard.readText();
+        if(text.trim()){apply(text);return}
+      }catch{}
+      paste.querySelector('span').textContent='Ctrl + V / ⌘ V';
+      if(!box.hidden){box.focus();box.select()}
+    };
+    document.addEventListener('paste',()=>{paste.querySelector('span').textContent=t.paste});
+  }
+  function roster({replace,edit,checkpoint}){
+    const box=$('ev-roster'),teamInput=$('ev-team-input'),members=$('ev-members');
+    const lines=value=>value.split(/\r?\n/).map(s=>s.trim()).filter(Boolean);
+    clipboard(box,names=>replace(names,false));
+    $('ev-clear').onclick=()=>replace([],false);
+    $('ev-example').onclick=()=>replace(t.exampleTeams.slice(),true);
+    const begin=()=>checkpoint();
+    box.onfocus=()=>{if(box.dataset.example)box.select()};
+    box.addEventListener('beforeinput',e=>{
+      if(box.dataset.example){
+        if(!e.isComposing)box.select();
+        delete box.dataset.example;
+      }
+      if(box.dataset.editing!=='1'){begin();box.dataset.editing='1'}
+    });
+    box.onblur=()=>{delete box.dataset.editing};
+    box.oninput=()=>{
+      delete box.dataset.example;
+      if(!box.hidden)edit(lines(box.value));
+    };
+    function render(names,teams,sample){
+      delete box.dataset.editing;
+      if(sample)box.dataset.example='1';else delete box.dataset.example;
+      box.hidden=!!teams;
+      box.value=teams?'':names.join('\n');box.scrollTop=0;
+      teamInput.hidden=members.hidden=!teams;
+      teamInput.replaceChildren();members.querySelector('div').replaceChildren();
+      if(teams)teams.forEach((list,i)=>{
+        const item=make('label'),field=make('input'),wrap=make('p'),name=make('strong','',names[i]);
+        field.value=names[i];field.dir='auto';field.autocomplete='off';field.spellcheck=false;
+        field.setAttribute('aria-label',t.roster+' '+(i+1));
+        item.append(make('span','',i+1),field);teamInput.append(item);
+        wrap.append(name,make('bdi','',list.join(' · ')));members.querySelector('div').append(wrap);
+        field.addEventListener('focus',()=>{if(!field.readOnly)begin()});
+        field.oninput=()=>{
+          const next=Array.from(teamInput.querySelectorAll('input'),el=>el.value.trim());
+          name.textContent=next[i];edit(next);
+        };
+      });
+    }
+    return {box,render};
+  }
+  window.PickEvent={$,t,make,number,icon,plain,validTeams,handoff,keepOnLocaleChange,csv,download,files,confirmChange,clipboard,roster};
+})();

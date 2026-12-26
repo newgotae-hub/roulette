@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=0b47b05ee7"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=fe7c39b284"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>プライバシーポリシー | Randomly Pick</title>
   <meta name="description" content="Randomly Pick のプライバシーポリシーです。ルーレットや抽選ツール利用時に処理される情報を説明します。" />
@@ -85,7 +85,7 @@
 
       <h2 id="storage">3. ブラウザ内での処理</h2>
       <p>チーム分けの名簿と設定、あみだくじの名前、結果欄、線の配置と進行状況は localStorage に保存します。言語や一部ゲームの記録もブラウザを閉じた後に残る場合があります。</p>
-      <p>ルーレットからチーム分けや抽選ゲームに名簿を渡す際は同じタブの sessionStorage を使います。移動先は読み取り時に項目を削除し、保存から90秒未満の名簿だけを使います。</p>
+      <p>名簿やチームを別のツールに移したり、一部のツールで言語を変更したりすると、同じタブの sessionStorage に名前、チーム編成、進行状況が一時的に入ります。移動先は読み取り時にデータを削除し、保存から90秒未満のものだけを使います。保存した大会ファイルにはメンバーの名前が含まれることがあります。</p>
       <p>共用端末ではすべてのツールのタブを閉じ、ブラウザ設定で randomly-pick.com のサイトデータを削除してください。保存したCSVやコピーした名簿は別に削除してください。</p>
 
       <h2 id="advertising">4. Cookie と外部サービス</h2>
@@ -109,6 +109,6 @@
       </div>
     </div>
   </main>
-  <script src="/assets/js/pick-core.js?v=afe7975af5"></script>
+  <script src="/assets/js/pick-core.js?v=119d5bca7c"></script>
 </body>
 </html>

@@ -481,3 +481,10 @@ body[data-rp-page] :is(#coins-wrap,#dice-wrap) {
 @media (min-width: 1024px) {
   :is(.coin-workspace,.dice-workspace) > .grid > div {grid-column: auto}
 }
+
+/* Continue with the current teams, without exporting and retyping them. */
+#team-next:not([hidden]){display:flex;gap:8px;flex-wrap:wrap;margin-block:15px 0}
+#team-next[hidden]{display:none}
+#team-next a{display:inline-flex;gap:10px;align-items:center;padding:9px 15px;background:#182337;color:white;border-radius:10px;font-size:14px;font-weight:650;min-height:42px;text-decoration:none;transition:background .16s}
+#team-next a:after{content:"↗";font-size:16px;line-height:1}
+#team-next a:is(:focus-visible,:hover){background:#354760}

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="pt-br" data-third-party="ads"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="google-adsense-account" content="ca-pub-1010168647313500">
+<script src="/assets/js/pick-language.js?v=fe7c39b284"></script>
+<script defer src="/assets/js/third-party-loader.js"></script>
+<title>Gerador de chaves de torneio | Randomly Pick</title><meta name="description" content="Cole a lista do Excel ou use as equipes sorteadas. Selecione o vencedor para avançar à próxima fase.">
+<link rel="canonical" href="https://randomly-pick.com/pt-br/bracket-maker/">
+<link rel="alternate" hreflang="ko" href="https://randomly-pick.com/bracket-maker/">
+<link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/bracket-maker/">
+<link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/bracket-maker/">
+<link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/bracket-maker/">
+<link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/bracket-maker/">
+<link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/bracket-maker/">
+<link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/bracket-maker/">
+<link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/bracket-maker/">
+<link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/bracket-maker/">
+<link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/bracket-maker/">
+<link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/bracket-maker/">
+<link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/bracket-maker/">
+<link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/bracket-maker/">
+<link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/bracket-maker/">
+<link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/bracket-maker/">
+<link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/bracket-maker/">
+<link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/bracket-maker/">
+<link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/bracket-maker/">
+<link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/bracket-maker/">
+<meta property="og:title" content="Gerador de chaves de torneio | Randomly Pick"><meta property="og:description" content="Cole a lista do Excel ou use as equipes sorteadas. Selecione o vencedor para avançar à próxima fase.">
+<meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/pt-br/bracket-maker/">
+<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<link rel="icon" href="/assets/rp-mark.svg">
+<link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
+<link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=59784e0cc9">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=2cc0f23259">
+<link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
+<link rel="stylesheet" href="/assets/css/pick-bracket.css?v=4bdfa149e8">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gerador de chaves de torneio","inLanguage":"pt-br","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"Cole a lista do Excel ou use as equipes sorteadas. Selecione o vencedor para avançar à próxima fase.","url":"https://randomly-pick.com/pt-br/bracket-maker/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+</head><body data-rp-page="bracket-maker">
+<a class="ev-skip" href="#ev-tool">Gerador de chaves de torneio</a>
+<main>
+<section data-rp-heading><h1 id="hero-title">Gerador de chaves de torneio</h1><p id="hero-subtitle">Cole a lista do Excel ou use as equipes sorteadas. Selecione o vencedor para avançar à próxima fase.</p></section>
+<div class="ev-app" id="ev-tool" tabindex="-1" data-clarity-mask="true">
+<section class="ev-roster ev-panel">
+<div class="ev-line"><h2><label for="ev-roster">Participantes</label> <span id="ev-count" aria-live="polite"></span></h2>
+<button type="button" class="ev-button ev-quiet" id="ev-clear" aria-label="Limpar" title="Limpar"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
+<div class="ev-source"><button type="button" class="ev-button " id="ev-paste"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#clipboard-list"/></svg><span>Colar do Excel</span></button><button type="button" class="ev-button ev-quiet" id="ev-example"><span>Exemplo</span></button></div>
+<textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="Um nome por linha"></textarea>
+<div id="ev-team-input" hidden></div>
+<p id="ev-validation" role="alert" hidden></p>
+<details id="ev-members" hidden><summary>Integrantes</summary><div></div></details>
+<a class="ev-team-link" href="/pt-br/team-generator/"><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#users-round"/></svg>Dividir equipes<svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
+<div class="ev-options">
+<div class="ev-choice" role="group" aria-label="Participantes">
+<button type="button" class="ev-button " id="list-order"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#list"/></svg><span>Ordem da lista</span></button><button type="button" class="ev-button " id="seed-order"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rows-3"/></svg><span>Por classificação</span></button>
+</div>
+<label class="ev-check"><input type="checkbox" id="bronze">Terceiro lugar</label>
+<button type="button" class="ev-button ev-main" id="draw"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Sortear confrontos</span></button>
+</div>
+<div class="ev-private"><svg class="rp-icon" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3"/></svg><small>Os nomes são processados só neste navegador.</small></div>
+</section>
+<section id="bracket" class="ev-panel" aria-labelledby="ev-progress">
+<div class="ev-toolbar"><h2 id="ev-progress"><svg class="rp-icon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span aria-live="polite"></span></h2>
+<div class="ev-actions"><button type="button" class="ev-button " id="undo" aria-label="Desfazer" title="Desfazer"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="reset" aria-label="Limpar resultados" title="Limpar resultados"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="Abrir chave salva" title="Abrir chave salva"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="Salvar arquivo da chave" title="Salvar arquivo da chave"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>Imprimir</span></button></div>
+<input type="file" id="ev-file" accept=".json,application/json" hidden></div></div>
+<div class="draw-info"><p id="draw-tip">Escolha o vencedor ou use o lápis para anotar o placar.</p><span id="draw-meta"></span></div>
+<div class="br-view" tabindex="0" role="region" aria-label="Gerador de chaves de torneio" dir="ltr"><div id="tree"></div></div>
+<div class="ev-line br-footer">
+<select id="round-picker" aria-label="Jogos"></select>
+<button type="button" class="ev-button " id="next-match"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg><span>Próximo jogo</span></button>
+</div>
+<div class="ev-print" id="br-print"></div>
+</section>
+<dialog class="ev-dialog" id="ev-columns" aria-labelledby="ev-choose">
+<h2 id="ev-choose">Escolha a coluna dos nomes</h2>
+<select aria-labelledby="ev-choose" id="ev-column"></select>
+<label class="ev-check"><input type="checkbox" id="ev-skip-row"> A primeira linha é o cabeçalho</label>
+<div class="ev-actions"><button type="button" class="ev-button " id="ev-cancel"><span>Cancelar</span></button><button type="button" class="ev-button ev-main" id="ev-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Aplicar</span></button></div>
+</dialog>
+<dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
+<h2 id="ev-confirm-text">Apagar os resultados registrados e começar de novo?</h2>
+<form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Cancelar</button><button class="ev-button ev-main" value="yes">Aplicar</button></form>
+</dialog>
+<dialog class="ev-dialog" id="score-dialog" aria-labelledby="score-title">
+<h2 id="score-title"></h2>
+<form id="score-form" novalidate>
+<div id="score-inputs"><label><bdi></bdi><input type="number" inputmode="numeric" min="0" max="9999" step="1" required id="points-0"></label><label><bdi></bdi><input type="number" inputmode="numeric" min="0" max="9999" step="1" required id="points-1"></label></div>
+<fieldset id="tiebreak" hidden><legend>Em caso de empate, escolha o vencedor após o desempate.</legend>
+<label class="ev-check"><input type="radio" name="choice" value="0"><bdi></bdi></label><label class="ev-check"><input type="radio" name="choice" value="1"><bdi></bdi></label></fieldset>
+<p id="score-error" role="alert" hidden>Informe um número inteiro de 0 a 9999 para cada lado.</p>
+<div class="ev-actions"><button type="button" class="ev-button " id="clear-score" aria-label="Limpar resultados" title="Limpar resultados"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button><button type="button" class="ev-button " id="close-score"><span>Cancelar</span></button><button type="submit" class="ev-button ev-main" id="enter-score">Aplicar</button></div>
+</form>
+</dialog>
+</div>
+<section class="ev-guide" data-adsense-content="bracket-maker" data-ad-after>
+<div><h2>Avanço direto</h2><p>Com seis equipes em oito vagas, duas passam direto às semifinais. Reserve tempo para cinco jogos no total. São dois na primeira fase, duas semifinais e uma final. A disputa do terceiro lugar exige mais um jogo.</p></div>
+<div><h2>Por classificação</h2><p>Se já existe um ranking, comece pela melhor equipe e use a ordem de classificação. Com oito equipes, os confrontos 1 contra 8 e 4 contra 5 ficam do mesmo lado da chave. Os números do gerador identificam os grupos. Sem ranking, faça o sorteio.</p></div>
+<div><h2>Anotar placar</h2><p>Você pode desfazer uma escolha. Trocar o vencedor de uma semifinal apaga os resultados da final e da disputa de terceiro lugar, pois os adversários mudam. Salve o arquivo da chave para continuar depois ou escolha Salvar como PDF ao imprimir para divulgar o resultado.</p></div>
+</section>
+<nav class="draw-links" aria-label="Randomly Pick"><a href="/pt-br/team-generator/">Sorteador de times</a><a href="/pt-br/seating-chart/">Mapa de sala e sorteio de lugares</a><a href="/pt-br/">Roleta de nomes para sorteio</a></nav>
+</main>
+<footer class="ev-footer"><a id="footer-about" href="/pt-br/about/">Sobre</a><a id="footer-guides" href="/pt-br/guides/">Guias</a><a id="footer-privacy" href="/pt-br/privacy/">Política de privacidade</a><a id="footer-terms" href="/pt-br/terms/">Termos de uso</a><a id="footer-contact" href="/pt-br/contact/">Contato</a></footer>
+<script type="application/json" id="ev-copy">{"paste":"Colar do Excel","example":"Exemplo","clear":"Limpar","hint":"Um nome por linha","undo":"Desfazer","print":"Imprimir","column":"Escolha a coluna dos nomes","skip":"A primeira linha é o cabeçalho","all":"Todas as células","apply":"Aplicar","cancel":"Cancelar","privacy":"Os nomes são processados só neste navegador.","nav":"Chaves","title":"Gerador de chaves de torneio","intro":"Cole a lista do Excel ou use as equipes sorteadas. Selecione o vencedor para avançar à próxima fase.","roster":"Participantes","teamLink":"Dividir equipes","send":"Montar chave","members":"Integrantes","draw":"Sortear confrontos","original":"Ordem da lista","seed":"Por classificação","bronze":"Terceiro lugar","matches":"Jogos","match":"Jogo {n}","round":"Fase de {n}","quarters":"Quartas de final","semis":"Semifinais","final":"Final","winner":"Vencedor","champion":"Campeão","bye":"Avanço direto","score":"Anotar placar","reset":"Limpar resultados","next":"Próximo jogo","tip":"Escolha o vencedor ou use o lápis para anotar o placar.","range":"Insira de 2 a 128 participantes ou equipes, um por linha.","confirm":"Apagar os resultados registrados e começar de novo?","tie":"Em caso de empate, escolha o vencedor após o desempate.","scoreError":"Informe um número inteiro de 0 a 9999 para cada lado.","storageError":"Permita que o navegador armazene os dados do site para transferir as equipes.","save":"Salvar arquivo da chave","load":"Abrir chave salva","badFile":"Escolha um arquivo de chave salvo nesta ferramenta.","exampleTeams":["Tigres","Dragões","Golfinhos","Águias","Lobos","Raposas","Ursos","Falcões"],"how":"Com seis equipes em oito vagas, duas passam direto às semifinais. Reserve tempo para cinco jogos no total. São dois na primeira fase, duas semifinais e uma final. A disputa do terceiro lugar exige mais um jogo.","seeds":"Se já existe um ranking, comece pela melhor equipe e use a ordem de classificação. Com oito equipes, os confrontos 1 contra 8 e 4 contra 5 ficam do mesmo lado da chave. Os números do gerador identificam os grupos. Sem ranking, faça o sorteio.","record":"Você pode desfazer uma escolha. Trocar o vencedor de uma semifinal apaga os resultados da final e da disputa de terceiro lugar, pois os adversários mudam. Salve o arquivo da chave para continuar depois ou escolha Salvar como PDF ao imprimir para divulgar o resultado."}</script>
+<script src="/assets/js/random.js?v=f5b04def19"></script>
+<script src="/assets/js/pick-paste.js?v=91e99b605e"></script>
+<script src="/assets/js/pick-core.js?v=119d5bca7c"></script>
+<script src="/assets/js/pick-events.js?v=576148a21d"></script>
+<script src="/assets/js/bracket-engine.js?v=2026e78577"></script>
+<script src="/assets/js/pick-bracket.js?v=21f1c1ae83"></script>
+</body></html>

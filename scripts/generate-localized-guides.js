@@ -1283,7 +1283,7 @@ function renderHub(locale, copy) {
   return `<!doctype html>
 <html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ''}>
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=0b47b05ee7"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=fe7c39b284"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escHtml(copy.hubTitle)} | Randomly Pick</title>
   <meta name="description" content="${escHtml(data[locale].summary)}" />
@@ -1332,7 +1332,7 @@ ${alternates('')}
       <a class="btn" href="/${locale}/contact/">${escHtml(labels.contact)}</a>
     </section>
   </main>
-  <script src="/assets/js/pick-core.js?v=afe7975af5"></script>
+  <script src="/assets/js/pick-core.js?v=119d5bca7c"></script>
 </body>
 </html>
 `;
@@ -1345,7 +1345,7 @@ function renderGuide(locale, copy, slug, index, tool) {
   return `<!doctype html>
 <html lang="${locale}"${RTL_LOCALES.has(locale) ? ' dir="rtl"' : ''}>
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=0b47b05ee7"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=fe7c39b284"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${escHtml(page.title)} | Randomly Pick</title>
   <meta name="description" content="${escHtml(page.summary)}" />
@@ -1400,7 +1400,7 @@ ${alternates(slug)}
       </div>
     </article>
   </main>
-  <script src="/assets/js/pick-core.js?v=afe7975af5"></script>
+  <script src="/assets/js/pick-core.js?v=119d5bca7c"></script>
 </body>
 </html>
 `;
