@@ -4,6 +4,8 @@
 
 Randomly Pick runs draws, builds teams and prepares tournaments in the browser. You can use it without signing in. Choose a language from the site menu. The repository contains the HTML, styles, browser scripts and generators for all 18 languages.
 
+Open the [activity finder](https://randomly-pick.com/en/guides/which-random-tool-to-use/#choose) to try a group size before pasting a roster. For a workshop, [print a QR poster](https://randomly-pick.com/en/guides/#handouts) with up to four tools. A scan opens a fresh tool. To watch one live result together, share the host’s screen.
+
 ## Run a class tournament
 
 1. Copy a roster from Excel or Google Sheets. Give people with the same name distinct IDs.
@@ -24,6 +26,7 @@ Min	7
 
 ## 학교 행사에서 쓰기
 
+- **교실 게시용 안내판**  [QR 안내판 만들기](https://randomly-pick.com/guides/#handouts)에서 자주 쓰는 도구를 네 개까지 골라 PDF나 PNG로 저장하세요. QR 코드에는 명단이나 당첨 결과가 들어가지 않습니다.
 - **수업 준비**  엑셀에서 명단을 복사해 [교실 자리 배치표](https://randomly-pick.com/seating-chart/)를 만들고, [발표 순서](https://randomly-pick.com/presentation-order/)를 정할 수 있습니다.
 - **경품 추첨**  [응모권 만들기](https://randomly-pick.com/raffle-tickets/)에서 번호와 행사명을 입력해 절취형 PDF를 저장하세요. 배부하지 않은 번호를 뺀 뒤 추첨기로 넘기면 됩니다.
 - **소규모 추첨**  [사다리타기](https://randomly-pick.com/ladder/)에서 참가자 8명을 붙여넣고 1등 1명과 2등 3명을 지정하세요. 네 명의 당첨 결과만 수령 확인표로 옮길 수 있습니다.

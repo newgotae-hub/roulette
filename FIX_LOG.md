@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Printable classroom and event QR posters in the guide hub
+
+- Added editable classroom, raffle, sports and game posters with four practical examples on the existing guide hubs. Choose one to four destinations, change the heading, switch languages, preview the layout and save a PNG or a single A4 or US Letter PDF.
+- Built the handout in the browser using verified QR matrices. Vector QR blocks and link annotations use fixed public destinations, never a roster, result, typed heading, query or fragment. Existing articles, language links and local settings are retained.
+- Checked 774 localized destinations, 144 layouts and 15,480 tile placements. Tested all 18 mobile hubs and validated nine downloaded files with a separate QR reader and PDF parser. All 27 codes and 18 clickable links matched. Reviewed rendered Korean, Arabic and Italian sheets.
+
 ### Choose a tool from real group sizes and start with the same list
 
 - Added a calculator to the existing tool comparison guide in all 18 languages. Six activities show the actual draw chance, group sizes, unique partner meetings, desk layout, speaking time or competition counts. The visitor can take numbers or literal Excel cells to one of eight tools.

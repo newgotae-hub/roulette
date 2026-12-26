@@ -21,7 +21,7 @@ function next(html,lang,topic){
   return html.replace(/<!--guide-next-->[\s\S]*?<!--\/guide-next-->/,()=>'<!--guide-next-->'+links.join('\n        ')+'<!--/guide-next-->');
 }
 function enhance(html,lang,topic){
-  if(!topic)return index(html,lang);
+  if(!topic)return require('./kit-guide').enhance(index(html,lang),lang);
   html=next(html,lang,topic);
   if(!Object.hasOwn(tools,topic))return html;
   const {guide,copy,prepare,style}=tools[topic];
