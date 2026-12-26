@@ -12,6 +12,7 @@ function visit(url, lang, opts = {}) {
   const scripts = [], listeners = {};
   const document = {
     documentElement: {lang, getAttribute: () => null},
+    body: {getAttribute: key => key==='data-clarity-mask'&&!opts.unmasked?'true':null},
     head: {appendChild: element => scripts.push(element.src)},
     referrer: opts.direct ? '' : 'https://example.org/private?name=PRIVATE',
     createElement: () => ({}),
@@ -27,7 +28,7 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event7')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event7a')) {
     analytics.runInContext(context);
     analytics.runInContext(context);
   }
@@ -41,9 +42,11 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const lang = html.match(/<html lang="([^"]+)"/)[1];
   const page = file.replace(/index\.html$/, '').slice(lang === 'ko' ? 0 : lang.length + 1);
   const {scripts, queue, listeners} = visit(url + '?name=PRIVATE#PRIVATE', lang);
-  if (!/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(page)) {
+  const old = /^(?:(?:luckydraw|ladder|coinflip|dice)\/)?$/.test(page);
+  if (!old && !/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(page)) {
     assert.equal(scripts.length, 0, file);
-    if (html.includes(id)) legacy++; else other++;
+    assert(!html.includes(id),file);
+    other++;
     continue;
   }
   assert(html.includes('/assets/js/pick-language.js'), file);
@@ -70,7 +73,22 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert.equal(queue[2][1], 'game_interaction');
   }
   assert(!JSON.stringify(queue).includes('PRIVATE'));
-  if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else if (page === 'round-robin/') leagues++; else if (page === 'bingo-card-generator/') bingo++; else if (page === 'presentation-order/') talks++; else if (page === 'weighted-wheel/') weighted++; else if (page === 'classroom-jobs/') jobs++; else if (page === 'group-stage/') pools++; else games++;
+  assert(!html.includes('GTM-P4JDC9CR')&&!html.includes('googletagmanager.com/gtag/'),file);
+  if (old || page === 'team-generator/') {
+    assert(/<body[^>]*data-clarity-mask="true"/.test(html),file);
+    const plain=visit(url,lang);
+    assert.equal(plain.scripts.filter(x=>x.includes('/gtm.js?')).length,1,file);
+    assert.equal(plain.scripts.filter(x=>x.endsWith(id)).length,1,file);
+    assert.equal(plain.queue.filter(x=>x[0]==='config').length,1,file);
+    assert.equal(plain.queue[1][2].page_referrer,'https://example.org/');
+    assert(!visit(url,lang,{unmasked:true}).scripts.some(x=>x.includes('/gtm.js?')));
+    for(const address of [url.replace('https://randomly-pick.com','http://127.0.0.1:8080'),url+'?qa=1',url+'?qa_headless=1']){
+      assert.equal(visit(address,lang).scripts.length,0,address);
+    }
+    assert.equal(visit(url,lang,{globalPrivacyControl:true}).scripts.length,0);
+  }
+  if(old)legacy++;
+  else if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else if (page === 'round-robin/') leagues++; else if (page === 'bingo-card-generator/') bingo++; else if (page === 'presentation-order/') talks++; else if (page === 'weighted-wheel/') weighted++; else if (page === 'classroom-jobs/') jobs++; else if (page === 'group-stage/') pools++; else games++;
 }
 assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,legacy,other],[378,18,18,18,18,18,18,18,18,18,90,216]);
 const prod = 'https://randomly-pick.com/party/';

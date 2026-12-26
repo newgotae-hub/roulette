@@ -67,11 +67,13 @@
     history.replaceState(history.state, '', url.href);
   }
 
-  // Only load after resolving the final language. Older tools already include gtag.
-  if (url.hostname === 'randomly-pick.com' && /^(?:party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(suffix)) {
+  // Only load after resolving the final language. Local testing never requests production tags.
+  if (url.hostname === 'randomly-pick.com' && !navigator.globalPrivacyControl &&
+      url.searchParams.get('qa')!=='1' && url.searchParams.get('qa_headless')!=='1' &&
+      (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape)\//.test(suffix))) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event7';
+    analytics.src = '/assets/js/pick-analytics.js?v=event7a';
     document.head.appendChild(analytics);
   }
 

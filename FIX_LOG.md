@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Keep QA traffic out of production statistics
+
+- Consolidated the legacy Google tags into the production-only language loader. The same 630 localized tool and game pages retain GA4. QA, local visits, GPC and unresolved language redirects no longer run those tags.
+- Restricted the existing GTM container to the original six tools after a masked body is parsed on query-free pages. Disclosed the existing Clarity integration in all 18 privacy notices. Left ad placement, publisher ID and ad consent settings unchanged.
+- Checked all 846 routes with mocked tags, observed zero external ad or measurement script elements on eight representative local pages, and dry-ran all 18 legacy team outputs.
+
 ### Preserve language destinations and make local rosters opt-in
 
 - Stop legacy tool link rewriting from changing language links. Reproduced all team-generator language choices pointing to the current language on the live site. Tested 1,944 rendered destinations across six localized tools after the fix.

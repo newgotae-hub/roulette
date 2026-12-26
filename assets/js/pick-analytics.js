@@ -1,4 +1,4 @@
-/* GA4 for the game library, individual games, party draws and team generator. */
+/* GA4 on the existing game and tool pages. No client data is read from the workspace. */
 (() => {
   'use strict';
   const id = 'G-9415RVEK2W';
@@ -9,9 +9,11 @@
   const lang = document.documentElement.lang;
   const prefix = lang === 'ko' ? '/' : '/' + lang + '/';
   const route = location.pathname.slice(prefix.length).replace(/index\.html$/, '');
-  const match = /^(pinball-picker|random-group-game|duck-race|random-order|circle-escape|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
-  if (!match || !location.pathname.startsWith(prefix)) return;
-  const page = match[1];
+  const match = /^(luckydraw|ladder|coinflip|dice|pinball-picker|random-group-game|duck-race|random-order|circle-escape|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
+  if ((!match && route !== '') || !location.pathname.startsWith(prefix)) return;
+  const page = match?.[1] || 'wheel';
+  const query = new URL(location.href).searchParams;
+  if (query.get('qa')==='1' || query.get('qa_headless')==='1') return;
   const tagUrl = 'https://www.googletagmanager.com/gtag/js?id=' + id;
   if (document.querySelector('script[src="' + tagUrl + '"]')) return;
 
@@ -36,6 +38,25 @@
     allow_ad_personalization_signals: false
   });
   document.head.appendChild(script);
+
+  // The existing manager container runs on the six original tools only.
+  // Start it after the statically masked body is parsed. Do not expose URLs
+  // with search terms or fragments to session-recording tags.
+  function loadManager() {
+    const url = 'https://www.googletagmanager.com/gtm.js?id=GTM-P4JDC9CR';
+    if (location.search || location.hash || document.querySelector('script[src="' + url + '"]') ||
+        document.body?.getAttribute('data-clarity-mask') !== 'true') return;
+    const manager = document.createElement('script');
+    manager.src = url;
+    manager.referrerPolicy = 'origin';
+    manager.async = true;
+    window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});
+    document.head.appendChild(manager);
+  }
+  if (/^(wheel|luckydraw|team-generator|ladder|coinflip|dice)$/.test(page)) {
+    if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',loadManager,{once:true});
+    else loadManager();
+  }
 
   if (/^(party|pinball-picker|random-group-game|duck-race|random-order|circle-escape)$/.test(page)) {
     const modes = ['bus', 'market', 'bridge', 'orbit', 'race'];

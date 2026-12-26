@@ -574,7 +574,7 @@ function layout(locale, slug, pageTitle, description, bodyContent) {
   return `<!doctype html>
 <html lang="${locale}"${dirAttr}>
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=d53a2c9036"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=e50895a502"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(description)}" />
@@ -655,6 +655,7 @@ function renderPrivacy(locale) {
     if (section.content === 'partners') {
       return `      <h2 id="advertising">${esc(section.title)}</h2>
       <p>${esc(text.analytics)}</p>
+      ${require('./clarity-notice').notice(locale)}
       <p>${esc(text.ads)}</p>
       <p>${consentNotice(locale)}</p>
       ${googleLinks(locale)}`;
