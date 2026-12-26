@@ -122,3 +122,53 @@
     header.before(bar);
   });
 })();
+
+/* Public links follow the document language. The dialog and QR data are lazy. */
+(()=>{
+  'use strict';
+  if(!window.addEventListener||!/^https?:$/.test(location.protocol))return;
+  window.addEventListener('DOMContentLoaded',()=>{
+    const lang=document.documentElement.lang.toLowerCase();
+    const labels=/* public-labels */{"ko":"링크 공유","en":"Share link","ja":"リンクを共有","zh-cn":"分享链接","zh-tw":"分享連結","es":"Compartir enlace","fr":"Partager le lien","de":"Link teilen","pt-br":"Compartilhar link","hi":"लिंक शेयर करें","ar":"مشاركة الرابط","ru":"Поделиться ссылкой","id":"Bagikan tautan","tr":"Bağlantıyı paylaş","it":"Condividi link","vi":"Chia sẻ liên kết","th":"แชร์ลิงก์","nl":"Link delen"}/* /public-labels */;
+    const name=labels[lang];
+    const origin='https://randomly-pick.com',prefix=lang==='ko'?'/':'/'+lang+'/';
+    const url=document.querySelector('link[rel=canonical]')?.href;
+    if(!name||!url?.startsWith(origin+prefix))return;
+    const route='/'+url.slice((origin+prefix).length);
+    if(!/^\/(?:[a-z0-9-]+\/)*$/.test(route)||['/privacy/','/terms/','/about/','/contact/'].includes(route))return;
+    const controls=document.querySelector('.rp-header .rp-actions');
+    const languages=document.querySelector('.pg-head .pg-language');
+    if(!controls&&!languages||document.getElementById('rp-share'))return;
+    const el=document.createElement('button'),css=document.createElement('style');
+    el.id='rp-share';el.type='button';el.title=name;el.setAttribute('aria-label',name);
+    el.setAttribute('aria-haspopup','dialog');
+    el.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2.8M7.8 7 12 2.8 16.2 7M7 10H5.5a1.8 1.8 0 0 0-1.8 1.8v7.3c0 1 .8 1.8 1.8 1.8h13c1 0 1.8-.8 1.8-1.8v-7.3c0-1-.8-1.8-1.8-1.8H17"/></svg>';
+    css.textContent='body #rp-share{display:inline-flex;flex:none;align-items:center;justify-content:center;cursor:pointer;background:#fff;color:#344258;border-radius:50%;border:1px solid #dae0e8;width:39px;height:39px;padding:0;min-width:0;min-height:0;box-sizing:border-box}body #rp-share:hover{background:#f3f6f9;color:#182233}body #rp-share:focus-visible{outline:3px solid #6582a7;outline-offset:2px} .rp-game-actions{display:flex;align-items:center;margin-inline-start:auto;gap:8px;grid-column:3/5;grid-row:1;justify-self:end} @media(max-width:950px){body #rp-share{width:36px;height:36px}} @media(max-width:470px){.pg-head .rp-game-actions .pg-language .pg-lang{font-size:0;gap:0;width:36px;height:36px;justify-content:center;padding:0}.rp-game-actions .pg-lang:after{display:none}} @media(max-width:365px){.rp-header .rp-bar .rp-brand{gap:5px;font-size:16px}.rp-header .rp-bar .rp-actions{gap:4px}}';
+    document.head.append(css);
+    if(controls)controls.prepend(el);
+    else{
+      const wrap=document.createElement('div');wrap.className='rp-game-actions';
+      languages.before(wrap);wrap.append(el,languages);
+    }
+    let library;
+    el.onclick=async()=>{
+      if(el.getAttribute('aria-busy')==='true')return;
+      el.setAttribute('aria-busy','true');
+      const load=(tag,src)=>new Promise((resolve,reject)=>{
+        const tagEl=document.createElement(tag);
+        tagEl.onload=resolve;tagEl.onerror=reject;tagEl.referrerPolicy='no-referrer';
+        if(tag==='link'){tagEl.rel='stylesheet';tagEl.href=src}else tagEl.src=src;
+        document.head.append(tagEl);
+      });
+      try{
+        library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3f109a9a77'),
+          load('script','/assets/js/pick-share.js?v=6ed8fdde3c')]);
+        await library;
+        window.RPPublicLink.open({el,lang,route,url});
+      }catch{
+        library=null;
+        window.prompt(name,url);
+      }finally{el.removeAttribute('aria-busy')}
+    };
+  },{once:true});
+})();

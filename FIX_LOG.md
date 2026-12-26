@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Share only the public link to a tool, game or guide
+
+- Added a small header control to copy the current language's canonical address, show a scannable QR code, save a PNG and open native sharing where supported. The four informational pages in each language have no control. No names, scores, query values or URL fragments enter the shared address.
+- The share dialog and local QR data load on request. No third-party QR API is used. After adding a route, regenerate sitemaps, run python scripts/public-qr.py and node scripts/check-sharing.js, then refresh versioned language references. Use --check on each script for validation.
+- Independently decoded 792 QR codes and three downloaded PNGs. Checked mobile controls, the compact landscape dialog and clipboard pastes in 18 languages. An initial read in a background browser returned an earlier clipboard value, which did not recur on the complete pass. No external message was sent. Tool, language, SEO and ad-readiness checks passed.
+
 ### Classroom partner rotations without repeat meetings
 
 - The existing classroom guide now builds a plan for 2 to 200 people. Paste Excel columns or pass the original list from the team generator. Ratings and match scores stay behind. The previous classroom example remains available.
