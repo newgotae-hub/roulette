@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Team preview and paper roster boundaries
+
+- Mark team starts in previews and printouts without relying on color. Repeat column headers on paper, prefer keeping the first two members together and isolate signed numeric cells in RTL. Keep scores opt-in and spreadsheet order unchanged.
+
 ### Scoreboard readability across 18 locales
 
 - Isolate signed scores in RTL, reserve space for negative totals on compact screens, and keep keyboard focus inside score controls. Add row guides and stronger print rules that also work without background ink.

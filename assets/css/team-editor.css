@@ -238,3 +238,16 @@ html[lang=ko] :is(.tm-dialog,.tm-guide){word-break:keep-all;overflow-wrap:anywhe
 @media(max-width:400px){
   body[data-rp-page=team-generator] #rp-ad{max-width:min(320px,calc(100% - 32px))}
 }
+
+/* Team boundaries also work without background ink. */
+:is(#tm-preview,#tm-paper) .tm-first-member td:first-child{font-weight:750}
+:is(#tm-preview,#tm-paper) tbody :is(td:nth-child(2),td:nth-child(n+4)){font-variant-numeric:tabular-nums}
+#tm-preview .tm-first-member:not(:first-child) td{border-top:2px solid #8e9bab}
+#tm-preview:focus-visible{outline:2px solid #425e82;outline-offset:2px}
+@media print{
+  #tm-paper :is(h1,p){break-after:avoid}
+  #tm-paper thead{display:table-header-group}
+  #tm-paper .tm-first-member:not(:last-child){break-after:avoid}
+  #tm-paper .tm-first-member td{border-top:1.5pt solid #344255}
+  #tm-paper :is(th,td):nth-child(2){text-align:center}
+}

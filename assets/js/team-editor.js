@@ -214,11 +214,14 @@
 
     function table(columnNames,rows){
       const grid=node('table'),head=grid.createTHead().insertRow(),body=grid.createTBody();
-      columnNames.forEach(c=>head.append(node('th',c)));
+      columnNames.forEach(c=>{const th=node('th',c);th.scope='col';head.append(th)});
+      let lastTeam;
       for(const row of rows){
         const tr=body.insertRow();
+        if(row[0]!==lastTeam)tr.className='tm-first-member';
+        lastTeam=row[0];
         for(const v of row){
-          const cell=tr.insertCell();cell.dir='auto';cell.textContent=v;
+          const cell=tr.insertCell();cell.dir=typeof v==='number'?'ltr':'auto';cell.textContent=v;
         }
       }
       return grid;
