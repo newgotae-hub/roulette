@@ -213,3 +213,21 @@
   .sb-score[data-points]::after{outline:1px solid Highlight}
   .sb-team.leading{outline:2px solid Highlight;outline-offset:-3px}
 }
+
+/* Keep the minus sign on the left even inside Arabic score cards. */
+.sb-value{direction:ltr;unicode-bidi:isolate;white-space:nowrap;font-variant-numeric:tabular-nums}
+#sb-cards button:focus-visible{outline:3px solid #17665b;outline-offset:-3px}
+.sb-standings td:last-child bdi{direction:ltr;white-space:nowrap}
+.sb-standings tbody tr:focus-within,.sb-standings tbody tr:nth-child(even){background:#f6f8fa}
+@media(max-width:380px){
+  .sb-standings :is(th,td):last-child{width:28%;padding-inline:2px}
+}
+@media print{
+  #sb-paper h2{overflow-wrap:anywhere;break-after:avoid}
+  #sb-paper p{break-after:avoid}
+  #sb-paper thead{display:table-header-group}
+  #sb-paper .sb-standings th{border-bottom:1.5pt solid #111}
+  #sb-paper .sb-standings td{border-bottom:.5pt solid #999}
+  #sb-paper .sb-standings td:last-child{font-size:14pt}
+}
+@media(forced-colors:active){#sb-cards button:focus-visible{outline-color:Highlight}}

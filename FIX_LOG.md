@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Scoreboard readability across 18 locales
+
+- Isolate signed scores in RTL, reserve space for negative totals on compact screens, and keep keyboard focus inside score controls. Add row guides and stronger print rules that also work without background ink.
+
 ### Wheel, coin and dice finishing pass in 18 languages
 
 - Put the roster and Excel paste before the wheel on compact phones. Keep the existing three-column desktop workspace, neutral palette, pointer and gradual slowdown. Undo a history deletion without changing the draw pool. Ignore empty starts in usage metrics.
