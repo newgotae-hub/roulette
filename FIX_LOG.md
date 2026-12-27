@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Wheel duplicate entries and odds
+
+- Show extra or ignored entries after paste and settings changes. Replace the outdated dynamic explanation with a static FAQ on launch speed, equal slices and single-slice removal in all 18 locales.
+
 ### Ladder participant navigation and outcome labels
 
 - Support arrow, Home and End navigation with clear keyboard focus and taller touch controls. Label completed participants with their revealed result and preserve unrevealed labels across 18 locales.

@@ -48,7 +48,7 @@
     '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<p id="winner-banner" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'</div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2 id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'<b id="participant-count" aria-live="polite"></b></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
-    '<div id="roster-card"><div id="rp-import"><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea></div>'+
+    '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
@@ -184,11 +184,91 @@
     else state.history.forEach(addRow);
     if(newWinner)pane.scrollTop=0;
   }
+  const repeatLabels={
+    "ko": [
+      "중복 #건",
+      "#건 제외"
+    ],
+    "en": [
+      "Repeats: #",
+      "Skipped: #"
+    ],
+    "ja": [
+      "重複 #件",
+      "#件除外"
+    ],
+    "zh-cn": [
+      "重复 # 项",
+      "已排除 # 项"
+    ],
+    "zh-tw": [
+      "重複 # 筆",
+      "已排除 # 筆"
+    ],
+    "es": [
+      "Repeticiones: #",
+      "Omitidas: #"
+    ],
+    "fr": [
+      "Doublons : #",
+      "Ignorés : #"
+    ],
+    "de": [
+      "Doppelt: #",
+      "Entfernt: #"
+    ],
+    "pt-br": [
+      "Repetições: #",
+      "Ignoradas: #"
+    ],
+    "hi": [
+      "दोहराव: #",
+      "हटाए गए: #"
+    ],
+    "ar": [
+      "التكرارات: #",
+      "المستبعدة: #"
+    ],
+    "ru": [
+      "Повторы: #",
+      "Пропущено: #"
+    ],
+    "id": [
+      "Duplikat: #",
+      "Dilewati: #"
+    ],
+    "tr": [
+      "Tekrar: #",
+      "Atlanan: #"
+    ],
+    "it": [
+      "Duplicati: #",
+      "Esclusi: #"
+    ],
+    "vi": [
+      "Trùng: #",
+      "Đã bỏ: #"
+    ],
+    "th": [
+      "ซ้ำ # รายการ",
+      "ตัดออก # รายการ"
+    ],
+    "nl": [
+      "Dubbel: #",
+      "Overgeslagen: #"
+    ]
+  };
+  const repeats=$('rp-repeats');
   const tally=$('participant-count');
   text.placeholder=copy.textareaPlaceholder;
   function setList(list,example=false,updateText=true){
     if(state.busy)return;
-    state.example=example;state.raw=list.slice();state.entries=dup.checked?state.raw.slice():[...new Set(state.raw)];
+    state.example=example;state.raw=list.slice();
+    const unique=new Set(state.raw);
+    state.entries=dup.checked?state.raw.slice():[...unique];
+    const extra=state.raw.length-unique.size;
+    repeats.hidden=!extra;
+    repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
     const count=state.entries.length;tally.textContent=count;
     editor.classList.toggle('has-entries',count>0);
