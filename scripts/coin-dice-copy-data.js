@@ -1063,6 +1063,14 @@ const COIN_DICE_COPY = {
   }
 };
 
+const entryHelp = require('./entry-help.json');
+for (const [lang, entries] of Object.entries(COIN_DICE_COPY)) {
+  for (const key of ['coinflip','dice']) {
+    entries[key].howTo[3] = entryHelp[lang].download;
+    entries[key].faq[2].a = entryHelp[lang].privacy;
+  }
+}
+
 module.exports = {
   COIN_DICE_COPY
 };

@@ -110,7 +110,8 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       assert.ok(html.includes('/assets/js/dice-roll.js?v='),file);
       assert.equal(read('assets/js/dice-roll.js').split("CustomEvent('"+signal+"'").length,2,file);
     }else if(page==='coinflip/'){
-      assert.ok(html.includes("CustomEvent('"+signal+"'"),file);
+      assert.ok(html.includes('/assets/js/coin-flip.js?v='),file);
+      assert.equal(read('assets/js/coin-flip.js').split("CustomEvent('"+signal+"'").length,2,file);
     }else{
       const module={
         'wheel/':'pick-wheel','team-generator/':'team-generator','luckydraw/':'lotto','ladder/':'ladder',
@@ -128,7 +129,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     const keys=[['rp:tool-start','tool_start']];
     if(acceptsList)keys.unshift(['rp:tool-handoff','tool_handoff']);
     else assert.equal(listeners['rp:tool-handoff'],undefined,file);
-    const source=page==='coinflip/'?html:read('assets/js/'+({
+    const source=page==='coinflip/'?read('assets/js/coin-flip.js'):read('assets/js/'+({
       'wheel':'pick-wheel','team-generator':'team-generator','luckydraw':'lotto','ladder':'ladder','dice':'dice-roll',
       'seating-chart':'pick-seating','bracket-maker':'pick-bracket','round-robin':'pick-league','group-stage':'pick-pools',
       'presentation-order':'pick-presentation','bingo-card-generator':'pick-bingo','weighted-wheel':'pick-weighted',

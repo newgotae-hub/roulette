@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>在线掷骰子 · 骰子单双游戏 | Randomly Pick</title>
   <meta id="meta-description" name="description" content="同时投掷 1 到 12 个 3D 骰子，查看总和与平均值。单双游戏可选先得 2、3 或 5 分，比分可导出为 Excel。" />
   <meta name="keywords" content="掷骰子, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">全屏</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="切换语言">
               <span id="lang-button-label">语言</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/cn.png" alt="简体中文" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="搜索语言">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">设置</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">加载中</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="黑色骰子 · 1.49 MB"><span>黑色骰子</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>未能加载所选的 3D 样式。你可以继续使用默认样式。</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">各点数累计次数</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>先选择这一轮要掷多少个骰子。</li>
             <li>根据使用场景调整动画时间。</li>
             <li>点击掷骰子后，查看每个点数、总和、平均值以及奇偶报告。</li>
-            <li>打开历史面板，在需要时导出 CSV 记录。</li>
+            <li>在记录中选择 Excel 或 CSV。</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">可以保存历史记录吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">可以。每轮结果都会进入历史列表，并可导出为 CSV。</p>
+              <p class="mt-2 text-sm text-slate-600">默认导出的文件不含姓名。如需保存双方和获胜者的姓名，请先勾选包含姓名的选项，再下载 Excel 或 CSV 文件。</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">数据会发送到外部服务器吗？</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽签游戏"><a href="/zh-cn/party/">抽签游戏</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/random-group-game/">随机分组游戏</a><a href="/zh-cn/duck-race/">小鸭赛跑</a><a href="/zh-cn/random-order/">随机排序</a><a href="/zh-cn/circle-escape/">国旗球逃出圆环</a><a href="/zh-cn/marble-race/">弹珠赛跑随机排序</a><a href="/zh-cn/seating-chart/">教室随机排座位与座位表生成器</a><a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a><a href="/zh-cn/round-robin/">循环赛</a><a href="/zh-cn/bingo-card-generator/">宾果</a><a href="/zh-cn/presentation-order/">发言顺序</a><a href="/zh-cn/weighted-wheel/">概率转盘</a><a href="/zh-cn/classroom-jobs/">值日表</a><a href="/zh-cn/group-stage/">小组赛</a><a href="/zh-cn/raffle-tickets/">制作抽奖券</a><a href="/zh-cn/team-scoreboard/">团队计分板</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="抽签游戏"><a href="/zh-cn/party/">抽签游戏</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/random-group-game/">随机分组游戏</a><a href="/zh-cn/duck-race/">小鸭赛跑</a><a href="/zh-cn/random-order/">随机排序</a><a href="/zh-cn/circle-escape/">国旗球逃出圆环</a><a href="/zh-cn/marble-race/">弹珠赛跑随机排序</a><a href="/zh-cn/seating-chart/">教室随机排座位与座位表生成器</a><a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a><a href="/zh-cn/round-robin/">循环赛</a><a href="/zh-cn/bingo-card-generator/">宾果</a><a href="/zh-cn/presentation-order/">发言顺序</a><a href="/zh-cn/weighted-wheel/">概率转盘</a><a href="/zh-cn/classroom-jobs/">值日表</a><a href="/zh-cn/group-stage/">小组赛</a><a href="/zh-cn/raffle-tickets/">制作抽奖券</a><a href="/zh-cn/team-scoreboard/">团队计分板</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"转盘","navLotto":"幸运抽签","navHistory":"爬梯抽签","navCoin":"抛硬币","navDice":"掷骰子","mnavSpin":"转盘","mnavLotto":"幸运抽签","mnavHistory":"爬梯抽签","mnavCoin":"抛硬币","mnavDice":"掷骰子","languageButton":"语言","languageSearchPh":"搜索语言","controlsTitle":"设置","countLabel":"骰子数量","durationLabel":"动画时长","betLabel":"奇数 vs 偶数","odd":"奇数","even":"偶数","parityTitle":"奇偶报告","lastResult":"最近结果","winner":"获胜者","noResult":"无","assetLoading":"加载中","assetReady":"就绪","roll":"开始掷骰","rolling":"掷骰中...","bannerReady":"准备好后点击“开始掷骰”。","bannerAssets":"加载中","bannerMissing":"加载中","bannerDone":"完成: 总和 {sum} · 点数 [{rolls}]","cumulativeTitle":"各点数累计次数","motionNote":"启用减少动态效果后，动画会简化。","guideTitle":"使用指南","guideSubtitle":"掷骰子只在浏览器本地运行，可同时查看每个点数、总和、平均值和历史记录。","guideStep1Title":"1. 选择骰子数量","guideStep1Body":"选择这一轮要掷多少个骰子，支持 1 到 12 个。","guideStep2Title":"2. 调整节奏","guideStep2Body":"根据需要选择更快或更明显的动画时间。","guideStep3Title":"3. 查看并保存","guideStep3Body":"查看每个点数、总和、平均值和历史记录，需要时导出 CSV。","footerCopy":"制作：Juntae Ko","footerTerms":"使用条款","footerPrivacy":"隐私政策","footerContact":"联系我们","fullscreenHint":"点击全屏进入专注模式。","fullscreen":"全屏","fullscreenExit":"退出全屏","fullscreenUnsupported":"当前浏览器不支持全屏。","fullscreenFailed":"切换全屏失败。","runLabel":"轮","countShort":"数量","rollsShort":"点数","series":{"keyword":"骰子单双游戏","title":"猜单双","free":"自由投掷","first":"先得{n}分","reset":"重新开始","next":"准备下一局","again":"本局比分清零吗？投掷记录会保留。","game":"对局","goal":"目标分数","score":"得分","champion":"本局胜方","pair":"从 Excel 粘贴两个单元格。第一个名字代表单数，第二个代表双数。","desc":"同时投掷 1 到 12 个 3D 骰子，查看总和与平均值。单双游戏可选先得 2、3 或 5 分，比分可导出为 Excel。","lesson":"骰子单双游戏如何分胜负？","example":"掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。","fail":"无法保存文件，请检查名称长度和浏览器下载设置。"}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"转盘","navLotto":"幸运抽签","navHistory":"爬梯抽签","navCoin":"抛硬币","navDice":"掷骰子","mnavSpin":"转盘","mnavLotto":"幸运抽签","mnavHistory":"爬梯抽签","mnavCoin":"抛硬币","mnavDice":"掷骰子","languageButton":"语言","languageSearchPh":"搜索语言","controlsTitle":"设置","countLabel":"骰子数量","durationLabel":"动画时长","betLabel":"奇数 vs 偶数","odd":"奇数","even":"偶数","parityTitle":"奇偶报告","lastResult":"最近结果","winner":"获胜者","noResult":"无","assetLoading":"加载中","assetReady":"就绪","roll":"开始掷骰","rolling":"掷骰中...","bannerReady":"准备好后点击“开始掷骰”。","bannerAssets":"加载中","bannerMissing":"加载中","bannerDone":"完成: 总和 {sum} · 点数 [{rolls}]","cumulativeTitle":"各点数累计次数","motionNote":"启用减少动态效果后，动画会简化。","guideTitle":"使用指南","guideSubtitle":"掷骰子只在浏览器本地运行，可同时查看每个点数、总和、平均值和历史记录。","guideStep1Title":"1. 选择骰子数量","guideStep1Body":"选择这一轮要掷多少个骰子，支持 1 到 12 个。","guideStep2Title":"2. 调整节奏","guideStep2Body":"根据需要选择更快或更明显的动画时间。","guideStep3Title":"3. 查看并保存","guideStep3Body":"查看每个点数、总和、平均值和历史记录，需要时导出 CSV。","footerCopy":"制作：Juntae Ko","footerTerms":"使用条款","footerPrivacy":"隐私政策","footerContact":"联系我们","fullscreenHint":"点击全屏进入专注模式。","fullscreen":"全屏","fullscreenExit":"退出全屏","fullscreenUnsupported":"当前浏览器不支持全屏。","fullscreenFailed":"切换全屏失败。","runLabel":"轮","countShort":"数量","rollsShort":"点数","series":{"keyword":"骰子单双游戏","title":"猜单双","free":"自由投掷","first":"先得{n}分","reset":"重新开始","next":"准备下一局","again":"本局比分清零吗？投掷记录会保留。","game":"对局","goal":"目标分数","score":"得分","champion":"本局胜方","pair":"从 Excel 粘贴两个单元格。第一个名字代表单数，第二个代表双数。","desc":"同时投掷 1 到 12 个 3D 骰子，查看总和与平均值。单双游戏可选先得 2、3 或 5 分，比分可导出为 Excel。","lesson":"骰子单双游戏如何分胜负？","example":"掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。","two":"请只粘贴两个单元格，每个名字不超过 120 个字符。","include":"导出时包含姓名","fail":"无法保存文件，请检查名称长度和浏览器下载设置。"}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="相关工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相关工具</strong>
     <a href="/zh-cn/" style="margin-right:12px">转盘</a>
@@ -700,6 +700,6 @@
     <a href="/zh-cn/dice/">掷骰子</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

@@ -8,7 +8,7 @@ const errors=require('./team-editor-copy.json');
 
 function add(page,lang) {
   const m=copy[lang],t=labels[lang];
-  const json=JSON.stringify({...t,series:{...m,fail:errors[lang].fail}}).replaceAll('<','\\u003c');
+  const json=JSON.stringify({...t,series:{...m,two:require('./chance-copy.json')[lang].two,include:require('./chance-copy.json')[lang].include,fail:errors[lang].fail}}).replaceAll('<','\\u003c');
   const num=new Intl.NumberFormat(lang);
   const options=goals.map(n=>`<label><input type="radio" name="ds-goal" value="${n}" autocomplete="off"${n?'':' checked'}><span>${esc(n?m.first.replace('{n}',num.format(n)):m.free)}</span></label>`).join('');
   const panel=`<!--ds-top--><div class="ds-top" data-model-src="/dice.glb" dir="${lang==='ar'?'rtl':'ltr'}">
@@ -29,7 +29,6 @@ function add(page,lang) {
   let out=page.replace(/<!--ds-(top|help|lesson|css)-->[\s\S]*?<!--\/ds-\1-->/g,'')
     .replace(/<!--ds-roll-->[\s\S]*?<!--\/ds-roll-->/,'<!--dice-controller-->')
     .replace('<!--dice-controller-->',()=>controller)
-    .replace('<script type="module" src="https://unpkg.com/@google/model-viewer','<script async type="module" src="https://unpkg.com/@google/model-viewer')
     .replace(/<div id="dice-stage-panel"[^>]*>/,tag=>tag+panel)
     .replace(/(<textarea id="(?:odd|even)-player"[^>]*) placeholder="[^"]*"/g,'$1')
     .replace(/<textarea id="even-player"[^>]*><\/textarea>\s*<\/div>/,part=>part+help)

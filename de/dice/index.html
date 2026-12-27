@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>Online würfeln · Gerade oder ungerade würfeln | Randomly Pick</title>
   <meta id="meta-description" name="description" content="Wirf 1 bis 12 Würfel in 3D und sieh Summe und Mittelwert. Spielt gerade gegen ungerade bis 2, 3 oder 5 Punkte und speichert die Ergebnisse in Excel." />
   <meta name="keywords" content="Würfeln, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">Vollbild</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Sprache ändern">
               <span id="lang-button-label">Sprache</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/de.png" alt="Deutsch" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Sprache suchen">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">Einstellungen</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">Lädt</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="Schwarze Würfel · 1,49 MB"><span>Schwarze Würfel</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>Das 3D-Modell konnte nicht geladen werden. Du kannst mit der Standardansicht weiterspielen.</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">Häufigkeit je Seite</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>Wähle, wie viele Würfel du gleichzeitig rollen möchtest.</li>
             <li>Passe die Animationsdauer an deinen Einsatz an.</li>
             <li>Drücke auf Rollen und prüfe jede Augenzahl, die Summe, den Durchschnitt und den Gerade/Ungerade-Bericht.</li>
-            <li>Öffne den Verlauf und exportiere bei Bedarf eine CSV-Datei.</li>
+            <li>Wähle im Verlauf Excel oder CSV.</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Kann ich den Würfelverlauf speichern?</summary>
-              <p class="mt-2 text-sm text-slate-600">Ja. Jeder Durchgang bleibt im Verlauf und kann als CSV exportiert werden.</p>
+              <p class="mt-2 text-sm text-slate-600">Die Datei enthält standardmäßig keine Namen. Aktiviere vor dem Download als Excel oder CSV die Option für Namen, um beide Spielernamen und den Namen des Gewinners zu speichern.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Werden meine Daten an externe Server gesendet?</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Losspiele"><a href="/de/party/">Losspiele</a><a href="/de/pinball-picker/">Kugelverlosung</a><a href="/de/random-group-game/">Gruppen auslosen</a><a href="/de/duck-race/">Entenrennen</a><a href="/de/random-order/">Reihenfolge auslosen</a><a href="/de/circle-escape/">Flaggen im Ring</a><a href="/de/marble-race/">Murmelrennen mit Namen</a><a href="/de/seating-chart/">Sitzplan für die Klasse erstellen</a><a href="/de/bracket-maker/">Turnierbaum erstellen</a><a href="/de/round-robin/">Liga</a><a href="/de/bingo-card-generator/">Bingo</a><a href="/de/presentation-order/">Vorträge</a><a href="/de/weighted-wheel/">Gewichtetes Rad</a><a href="/de/classroom-jobs/">Klassendienste</a><a href="/de/group-stage/">Gruppenphase</a><a href="/de/raffle-tickets/">Tombolalose</a><a href="/de/team-scoreboard/">Punktetafel</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="Losspiele"><a href="/de/party/">Losspiele</a><a href="/de/pinball-picker/">Kugelverlosung</a><a href="/de/random-group-game/">Gruppen auslosen</a><a href="/de/duck-race/">Entenrennen</a><a href="/de/random-order/">Reihenfolge auslosen</a><a href="/de/circle-escape/">Flaggen im Ring</a><a href="/de/marble-race/">Murmelrennen mit Namen</a><a href="/de/seating-chart/">Sitzplan für die Klasse erstellen</a><a href="/de/bracket-maker/">Turnierbaum erstellen</a><a href="/de/round-robin/">Liga</a><a href="/de/bingo-card-generator/">Bingo</a><a href="/de/presentation-order/">Vorträge</a><a href="/de/weighted-wheel/">Gewichtetes Rad</a><a href="/de/classroom-jobs/">Klassendienste</a><a href="/de/group-stage/">Gruppenphase</a><a href="/de/raffle-tickets/">Tombolalose</a><a href="/de/team-scoreboard/">Punktetafel</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Rad","navLotto":"Auslosung","navHistory":"Leiter","navCoin":"Münzwurf","navDice":"Würfel","mnavSpin":"Rad","mnavLotto":"Ziehung","mnavHistory":"Leiter","mnavCoin":"Münze","mnavDice":"Würfel","languageButton":"Sprache","languageSearchPh":"Sprache suchen","controlsTitle":"Einstellungen","countLabel":"Anzahl Würfel","durationLabel":"Animationsdauer","betLabel":"Ungerade vs Gerade","odd":"Ungerade","even":"Gerade","parityTitle":"Ungerade/Gerade Bericht","lastResult":"Letztes Ergebnis","winner":"Gewinner","noResult":"Kein","assetLoading":"Lädt","assetReady":"Bereit","roll":"Würfeln","rolling":"Wird gewürfelt...","bannerReady":"Drücke \"Würfeln\", wenn du bereit bist.","bannerAssets":"Lädt","bannerMissing":"Lädt","bannerDone":"Fertig: Summe {sum} · Würfe [{rolls}]","cumulativeTitle":"Häufigkeit je Seite","motionNote":"Bei reduzierter Bewegung wird die Animation vereinfacht.","guideTitle":"Anleitung","guideSubtitle":"Das Würfel-Tool läuft lokal im Browser und zeigt jede Augenzahl, die Summe, den Durchschnitt und den Verlauf an.","guideStep1Title":"1. Würfelanzahl wählen","guideStep1Body":"Wähle zwischen 1 und 12 Würfeln für einen Durchgang.","guideStep2Title":"2. Tempo einstellen","guideStep2Body":"Passe die Animation an, je nachdem ob du schnell prüfen oder den Wurf sichtbarer machen willst.","guideStep3Title":"3. Prüfen und speichern","guideStep3Body":"Sieh dir Augenzahlen, Summe, Durchschnitt und Verlauf an und exportiere bei Bedarf eine CSV.","footerCopy":"Erstellt von Juntae Ko","footerTerms":"Nutzungsbedingungen","footerPrivacy":"Datenschutzerklärung","footerContact":"Kontakt","fullscreenHint":"Für Fokusmodus Vollbild antippen.","fullscreen":"Vollbild","fullscreenExit":"Vollbild beenden","fullscreenUnsupported":"Vollbild wird nicht unterstützt.","fullscreenFailed":"Vollbild-Umschaltung fehlgeschlagen.","runLabel":"Runde","countShort":"Anz.","rollsShort":"Würfe","series":{"keyword":"Gerade oder ungerade würfeln","title":"Gerade oder ungerade","free":"Frei würfeln","first":"Bis {n} Punkte","reset":"Neu starten","next":"Nächste Partie vorbereiten","again":"Den Spielstand auf null setzen? Die bisherigen Würfe bleiben im Verlauf.","game":"Partie","goal":"Ziel","score":"Punkte","champion":"Sieger der Partie","pair":"Zwei Excel-Zellen einfügen. Der erste Name spielt für ungerade, der zweite für gerade.","desc":"Wirf 1 bis 12 Würfel in 3D und sieh Summe und Mittelwert. Spielt gerade gegen ungerade bis 2, 3 oder 5 Punkte und speichert die Ergebnisse in Excel.","lesson":"Wer gewinnt bei gerade oder ungerade?","example":"Eine 2 und eine 5 ergeben 7. Das Team Ungerade bekommt einen Punkt. Zwei Dreien ergeben 6 und das Team Gerade gleicht aus. Bei einem Ziel von 2 Punkten entscheidet der nächste Wurf. Frühere Würfe bleiben auch nach einem Neustart der Partie im Verlauf.","fail":"Speichern fehlgeschlagen. Prüfe die Länge der Namen und die Download-Einstellungen."}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Rad","navLotto":"Auslosung","navHistory":"Leiter","navCoin":"Münzwurf","navDice":"Würfel","mnavSpin":"Rad","mnavLotto":"Ziehung","mnavHistory":"Leiter","mnavCoin":"Münze","mnavDice":"Würfel","languageButton":"Sprache","languageSearchPh":"Sprache suchen","controlsTitle":"Einstellungen","countLabel":"Anzahl Würfel","durationLabel":"Animationsdauer","betLabel":"Ungerade vs Gerade","odd":"Ungerade","even":"Gerade","parityTitle":"Ungerade/Gerade Bericht","lastResult":"Letztes Ergebnis","winner":"Gewinner","noResult":"Kein","assetLoading":"Lädt","assetReady":"Bereit","roll":"Würfeln","rolling":"Wird gewürfelt...","bannerReady":"Drücke \"Würfeln\", wenn du bereit bist.","bannerAssets":"Lädt","bannerMissing":"Lädt","bannerDone":"Fertig: Summe {sum} · Würfe [{rolls}]","cumulativeTitle":"Häufigkeit je Seite","motionNote":"Bei reduzierter Bewegung wird die Animation vereinfacht.","guideTitle":"Anleitung","guideSubtitle":"Das Würfel-Tool läuft lokal im Browser und zeigt jede Augenzahl, die Summe, den Durchschnitt und den Verlauf an.","guideStep1Title":"1. Würfelanzahl wählen","guideStep1Body":"Wähle zwischen 1 und 12 Würfeln für einen Durchgang.","guideStep2Title":"2. Tempo einstellen","guideStep2Body":"Passe die Animation an, je nachdem ob du schnell prüfen oder den Wurf sichtbarer machen willst.","guideStep3Title":"3. Prüfen und speichern","guideStep3Body":"Sieh dir Augenzahlen, Summe, Durchschnitt und Verlauf an und exportiere bei Bedarf eine CSV.","footerCopy":"Erstellt von Juntae Ko","footerTerms":"Nutzungsbedingungen","footerPrivacy":"Datenschutzerklärung","footerContact":"Kontakt","fullscreenHint":"Für Fokusmodus Vollbild antippen.","fullscreen":"Vollbild","fullscreenExit":"Vollbild beenden","fullscreenUnsupported":"Vollbild wird nicht unterstützt.","fullscreenFailed":"Vollbild-Umschaltung fehlgeschlagen.","runLabel":"Runde","countShort":"Anz.","rollsShort":"Würfe","series":{"keyword":"Gerade oder ungerade würfeln","title":"Gerade oder ungerade","free":"Frei würfeln","first":"Bis {n} Punkte","reset":"Neu starten","next":"Nächste Partie vorbereiten","again":"Den Spielstand auf null setzen? Die bisherigen Würfe bleiben im Verlauf.","game":"Partie","goal":"Ziel","score":"Punkte","champion":"Sieger der Partie","pair":"Zwei Excel-Zellen einfügen. Der erste Name spielt für ungerade, der zweite für gerade.","desc":"Wirf 1 bis 12 Würfel in 3D und sieh Summe und Mittelwert. Spielt gerade gegen ungerade bis 2, 3 oder 5 Punkte und speichert die Ergebnisse in Excel.","lesson":"Wer gewinnt bei gerade oder ungerade?","example":"Eine 2 und eine 5 ergeben 7. Das Team Ungerade bekommt einen Punkt. Zwei Dreien ergeben 6 und das Team Gerade gleicht aus. Bei einem Ziel von 2 Punkten entscheidet der nächste Wurf. Frühere Würfe bleiben auch nach einem Neustart der Partie im Verlauf.","two":"Füge nur zwei Zellen mit höchstens 120 Zeichen pro Name ein.","include":"Namen mit exportieren","fail":"Speichern fehlgeschlagen. Prüfe die Länge der Namen und die Download-Einstellungen."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="Verwandte Tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Verwandte Tools</strong>
     <a href="/de/" style="margin-right:12px">Rad</a>
@@ -700,6 +700,6 @@
     <a href="/de/dice/">Würfel</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

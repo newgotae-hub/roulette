@@ -185,7 +185,6 @@
     const kind = isCoin ? 'coin' : 'dice';
     const controls = id(kind + '-controls-panel').firstElementChild;
     const stage = id(kind + '-stage-panel');
-    const board = id(isCoin ? 'coins-wrap' : 'dice-wrap');
     const mainButton = id(isCoin ? 'flip-button' : 'roll-button');
     const count = id(kind + '-count');
     const duration = id(isCoin ? 'flip-duration' : 'roll-duration');
@@ -224,19 +223,10 @@
       input.addEventListener('input', update);
       update();
     }
-    const setKeys = () => {
-      for (const slot of board.children) slot.setAttribute('aria-label', mainButton.textContent.trim());
-    };
-    new MutationObserver(setKeys).observe(board, {childList: true});
-    setKeys();
     if (isCoin) {
       const winner = node('output', 'rp-match');
       controls.lastElementChild.append(winner);
-      const lock = () => {
-        for (const field of [count, duration, id('odd-player'), id('even-player')]) field.disabled = mainButton.disabled;
-      };
-      new MutationObserver(lock).observe(mainButton, {attributes: true, attributeFilter: ['disabled']});
-      lock();
+      for(const input of [id('odd-player'),id('even-player')])input.setAttribute('aria-describedby','odd-even-name-label cn-help cn-notice');
       document.addEventListener('rp:coin-result', event => {
         const odd = event.detail.heads % 2;
         const name = id((odd ? 'odd' : 'even') + '-player').value.trim();
@@ -262,4 +252,3 @@
   if (document.readyState === 'complete' || id('roll-button') || id('flip-button')) init();
   else document.addEventListener('DOMContentLoaded', init, {once: true});
 })();
-

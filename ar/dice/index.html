@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>رمي النرد · لعبة النرد الفردي والزوجي | Randomly Pick</title>
   <meta id="meta-description" name="description" content="ارمِ من حجر نرد واحد إلى 12 حجرًا بتقنية ثلاثية الأبعاد وشاهد المجموع والمتوسط. اختر اللعب حتى نقطتين أو 3 أو 5 نقاط واحفظ النتائج في Excel." />
   <meta name="keywords" content="رمي النرد, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">ملء الشاشة</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="تغيير اللغة">
               <span id="lang-button-label">اللغة</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/ae.png" alt="العربية" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="ابحث عن اللغة">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">الإعدادات</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">جارٍ التحميل</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="نرد أسود · 1.49 MB"><span>نرد أسود</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>تعذّر تحميل الشكل الثلاثي الأبعاد. يمكنك متابعة اللعب بالشكل الأساسي.</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">العدّ التراكمي للوجوه</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>اختر عدد أحجار النرد التي تريد رميها دفعة واحدة.</li>
             <li>اضبط مدة الحركة بحسب طريقة الاستخدام.</li>
             <li>اضغط على زر الرمي ثم راجع كل نتيجة والمجموع والمتوسط وتقرير الفردي/الزوجي.</li>
-            <li>افتح لوحة السجل وصدّر ملف CSV إذا أردت حفظ الجلسة.</li>
+            <li>اختر Excel أو CSV من السجل.</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">هل يمكنني حفظ سجل الرميات؟</summary>
-              <p class="mt-2 text-sm text-slate-600">نعم. تبقى كل جولة في السجل ويمكن تصديرها بصيغة CSV.</p>
+              <p class="mt-2 text-sm text-slate-600">لا يتضمن الملف الأسماء تلقائيًا. لحفظ اسمي اللاعبين واسم الفائز، حدّد خيار تضمين الأسماء قبل تنزيل ملف Excel أو CSV.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">هل يتم إرسال بياناتي إلى خوادم خارجية؟</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="ألعاب القرعة"><a href="/ar/party/">ألعاب القرعة</a><a href="/ar/pinball-picker/">قرعة الكرات</a><a href="/ar/random-group-game/">توزيع المجموعات</a><a href="/ar/duck-race/">سباق البط</a><a href="/ar/random-order/">ترتيب الأسماء عشوائيًا</a><a href="/ar/circle-escape/">سباق الأعلام</a><a href="/ar/marble-race/">سباق الكرات بالأسماء</a><a href="/ar/seating-chart/">توزيع مقاعد الطلاب في الصف</a><a href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a><a href="/ar/round-robin/">الدوري</a><a href="/ar/bingo-card-generator/">بينغو</a><a href="/ar/presentation-order/">ترتيب العروض</a><a href="/ar/weighted-wheel/">عجلة مرجّحة</a><a href="/ar/classroom-jobs/">مهام الصف</a><a href="/ar/group-stage/">دور المجموعات</a><a href="/ar/raffle-tickets/">إنشاء تذاكر</a><a href="/ar/team-scoreboard/">لوحة النقاط</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="ألعاب القرعة"><a href="/ar/party/">ألعاب القرعة</a><a href="/ar/pinball-picker/">قرعة الكرات</a><a href="/ar/random-group-game/">توزيع المجموعات</a><a href="/ar/duck-race/">سباق البط</a><a href="/ar/random-order/">ترتيب الأسماء عشوائيًا</a><a href="/ar/circle-escape/">سباق الأعلام</a><a href="/ar/marble-race/">سباق الكرات بالأسماء</a><a href="/ar/seating-chart/">توزيع مقاعد الطلاب في الصف</a><a href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a><a href="/ar/round-robin/">الدوري</a><a href="/ar/bingo-card-generator/">بينغو</a><a href="/ar/presentation-order/">ترتيب العروض</a><a href="/ar/weighted-wheel/">عجلة مرجّحة</a><a href="/ar/classroom-jobs/">مهام الصف</a><a href="/ar/group-stage/">دور المجموعات</a><a href="/ar/raffle-tickets/">إنشاء تذاكر</a><a href="/ar/team-scoreboard/">لوحة النقاط</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"العجلة","navLotto":"السحب","navHistory":"السلم","navCoin":"العملة","navDice":"النرد","mnavSpin":"العجلة","mnavLotto":"السحب","mnavHistory":"السلم","mnavCoin":"العملة","mnavDice":"النرد","languageButton":"اللغة","languageSearchPh":"ابحث عن اللغة","controlsTitle":"الإعدادات","countLabel":"عدد النرد","durationLabel":"مدة الحركة","betLabel":"فردي مقابل زوجي","odd":"فردي","even":"زوجي","parityTitle":"تقرير فردي/زوجي","lastResult":"آخر نتيجة","winner":"الفائز","noResult":"لا يوجد","assetLoading":"جارٍ التحميل","assetReady":"جاهز","roll":"ارمِ","rolling":"جارٍ الرمي...","bannerReady":"اضغط \"ارمِ\" عند الجاهزية.","bannerAssets":"جارٍ التحميل","bannerMissing":"جارٍ التحميل","bannerDone":"تم: المجموع {sum} · القيم [{rolls}]","cumulativeTitle":"العدّ التراكمي للوجوه","motionNote":"عند تفعيل تقليل الحركة، يتم تبسيط الأنيميشن.","guideTitle":"الدليل","guideSubtitle":"أداة رمي النرد تعمل محليًا داخل المتصفح وتعرض كل نتيجة، والمجموع، والمتوسط، والسجل في مكان واحد.","guideStep1Title":"1. اختر عدد أحجار النرد","guideStep1Body":"حدّد من 1 إلى 12 حجر نرد في الجولة الواحدة.","guideStep2Title":"2. اضبط الإيقاع","guideStep2Body":"اختر مدة حركة مناسبة للسرعة أو لعرض أوضح.","guideStep3Title":"3. راجع واحفظ","guideStep3Body":"راجع كل نتيجة والمجموع والمتوسط وصدّر السجل بصيغة CSV عند الحاجة.","footerCopy":"إعداد: Juntae Ko","footerTerms":"شروط الاستخدام","footerPrivacy":"سياسة الخصوصية","footerContact":"اتصل بنا","fullscreenHint":"اضغط ملء الشاشة لوضع التركيز.","fullscreen":"ملء الشاشة","fullscreenExit":"إنهاء ملء الشاشة","fullscreenUnsupported":"ملء الشاشة غير مدعوم في هذا المتصفح.","fullscreenFailed":"فشل تبديل ملء الشاشة.","runLabel":"جولة","countShort":"عدد","rollsShort":"قيم","series":{"keyword":"لعبة النرد الفردي والزوجي","title":"فردي أو زوجي","free":"رمي حر","first":"أول من يسجل {n}","reset":"إعادة البدء","next":"تجهيز المباراة التالية","again":"هل تريد تصفير نتيجة هذه المباراة؟ ستبقى الرميات السابقة في السجل.","game":"المباراة","goal":"الهدف","score":"النقاط","champion":"الفائز بالمباراة","pair":"الصق خليتين من Excel. الاسم الأول للفردي والثاني للزوجي.","desc":"ارمِ من حجر نرد واحد إلى 12 حجرًا بتقنية ثلاثية الأبعاد وشاهد المجموع والمتوسط. اختر اللعب حتى نقطتين أو 3 أو 5 نقاط واحفظ النتائج في Excel.","lesson":"من يفوز في لعبة النرد الفردي والزوجي؟","example":"إذا ظهر 2 و5 فالمجموع 7 ويحصل فريق الفردي على نقطة. إذا ظهر 3 على الحجرين فالمجموع 6 ويتعادل فريق الزوجي. إذا كان الهدف نقطتين تحسم الرمية التالية المباراة. تبقى الرميات السابقة في السجل عند بدء مباراة جديدة.","fail":"تعذّر حفظ الملف. تحقّق من طول الأسماء وإعدادات التنزيل في المتصفح."}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"العجلة","navLotto":"السحب","navHistory":"السلم","navCoin":"العملة","navDice":"النرد","mnavSpin":"العجلة","mnavLotto":"السحب","mnavHistory":"السلم","mnavCoin":"العملة","mnavDice":"النرد","languageButton":"اللغة","languageSearchPh":"ابحث عن اللغة","controlsTitle":"الإعدادات","countLabel":"عدد النرد","durationLabel":"مدة الحركة","betLabel":"فردي مقابل زوجي","odd":"فردي","even":"زوجي","parityTitle":"تقرير فردي/زوجي","lastResult":"آخر نتيجة","winner":"الفائز","noResult":"لا يوجد","assetLoading":"جارٍ التحميل","assetReady":"جاهز","roll":"ارمِ","rolling":"جارٍ الرمي...","bannerReady":"اضغط \"ارمِ\" عند الجاهزية.","bannerAssets":"جارٍ التحميل","bannerMissing":"جارٍ التحميل","bannerDone":"تم: المجموع {sum} · القيم [{rolls}]","cumulativeTitle":"العدّ التراكمي للوجوه","motionNote":"عند تفعيل تقليل الحركة، يتم تبسيط الأنيميشن.","guideTitle":"الدليل","guideSubtitle":"أداة رمي النرد تعمل محليًا داخل المتصفح وتعرض كل نتيجة، والمجموع، والمتوسط، والسجل في مكان واحد.","guideStep1Title":"1. اختر عدد أحجار النرد","guideStep1Body":"حدّد من 1 إلى 12 حجر نرد في الجولة الواحدة.","guideStep2Title":"2. اضبط الإيقاع","guideStep2Body":"اختر مدة حركة مناسبة للسرعة أو لعرض أوضح.","guideStep3Title":"3. راجع واحفظ","guideStep3Body":"راجع كل نتيجة والمجموع والمتوسط وصدّر السجل بصيغة CSV عند الحاجة.","footerCopy":"إعداد: Juntae Ko","footerTerms":"شروط الاستخدام","footerPrivacy":"سياسة الخصوصية","footerContact":"اتصل بنا","fullscreenHint":"اضغط ملء الشاشة لوضع التركيز.","fullscreen":"ملء الشاشة","fullscreenExit":"إنهاء ملء الشاشة","fullscreenUnsupported":"ملء الشاشة غير مدعوم في هذا المتصفح.","fullscreenFailed":"فشل تبديل ملء الشاشة.","runLabel":"جولة","countShort":"عدد","rollsShort":"قيم","series":{"keyword":"لعبة النرد الفردي والزوجي","title":"فردي أو زوجي","free":"رمي حر","first":"أول من يسجل {n}","reset":"إعادة البدء","next":"تجهيز المباراة التالية","again":"هل تريد تصفير نتيجة هذه المباراة؟ ستبقى الرميات السابقة في السجل.","game":"المباراة","goal":"الهدف","score":"النقاط","champion":"الفائز بالمباراة","pair":"الصق خليتين من Excel. الاسم الأول للفردي والثاني للزوجي.","desc":"ارمِ من حجر نرد واحد إلى 12 حجرًا بتقنية ثلاثية الأبعاد وشاهد المجموع والمتوسط. اختر اللعب حتى نقطتين أو 3 أو 5 نقاط واحفظ النتائج في Excel.","lesson":"من يفوز في لعبة النرد الفردي والزوجي؟","example":"إذا ظهر 2 و5 فالمجموع 7 ويحصل فريق الفردي على نقطة. إذا ظهر 3 على الحجرين فالمجموع 6 ويتعادل فريق الزوجي. إذا كان الهدف نقطتين تحسم الرمية التالية المباراة. تبقى الرميات السابقة في السجل عند بدء مباراة جديدة.","two":"الصق خليتين فقط، بحد أقصى 120 حرفًا لكل اسم.","include":"تضمين الأسماء في الملف","fail":"تعذّر حفظ الملف. تحقّق من طول الأسماء وإعدادات التنزيل في المتصفح."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="أدوات ذات صلة" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">أدوات ذات صلة</strong>
     <a href="/ar/" style="margin-right:12px">العجلة</a>
@@ -700,6 +700,6 @@
     <a href="/ar/dice/">النرد</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

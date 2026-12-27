@@ -152,10 +152,6 @@ function build(lang,{titles,copy}) {
       page=page.replace(/^[ \t]*ui\.meta(?:Og|Twitter)?Description\.setAttribute\('content', t\('meta\w+'\)\);\n/gm,'');
       page=meta(page,title,name,require('./coin-dice-copy-data').COIN_DICE_COPY[lang].coinflip.guideSubtitle);
     }
-    if(i===4&&!page.includes("new Event('rp:tool-start')")){
-      page=page.replace(/^( +)state\.flipping = true;/m,"$1document.dispatchEvent(new Event('rp:tool-start'));\n$1state.flipping = true;");
-      if(!page.includes("new Event('rp:tool-start')"))throw Error("Coin action missing "+lang);
-    }
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
     if(i===5){
       const dice=require('./dice-panel');
@@ -165,10 +161,10 @@ function build(lang,{titles,copy}) {
     }else page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
     if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');
     if(i===4||i===5)page=page.replace(/^ +(?:document.title = t\('title'\)|ui.meta(?:Og|Twitter)Title.setAttribute\('content', t\('[^']+'\)\)|ui.heroTitle.textContent = t\('heroTitle'\));\n/gm,'');
+    if(i===4||i===5)page=require('./chance-panel').add(page,lang,i===4);
     if(i===1||i===3)page=require('./activity-guide').enhance(page,lang,i===1?'draw':'quiz');
     write(dir,page);
   });
 }
 module.exports={links,stripLinks,preview,gallery,version};
 if(require.main===module)for(const [lang,words] of Object.entries(content))build(lang,words);
-

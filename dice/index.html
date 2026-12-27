@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>주사위 굴리기 · 주사위 홀짝 게임 | Randomly Pick</title>
   <meta id="meta-description" name="description" content="3D 주사위 1~12개를 굴려 합계와 평균을 확인하세요. 홀짝 게임은 2선승, 3선승, 5선승으로 진행하고 결과를 엑셀로 저장할 수 있어요." />
   <meta name="keywords" content="주사위 굴리기, dice roll, 랜덤 주사위, 온라인 주사위, 랜덤 추첨" />
@@ -55,8 +52,6 @@
   </style>
 
 <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -333,7 +328,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -357,7 +352,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">전체화면</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -368,7 +363,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="언어 변경">
               <span id="lang-button-label">언어</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/kr.png" alt="한국어" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="언어 검색">
@@ -406,10 +401,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">설정</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">로딩중</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="검은 주사위 · 1.49 MB"><span>검은 주사위</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>기본 모양으로 계속할게요. 선택한 3D 모양을 불러오지 못했어요.</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -475,7 +473,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">면별 누적 횟수</span>
               </h2>
             </div>
@@ -544,7 +542,7 @@
             <li>굴릴 주사위 개수를 선택합니다.</li>
             <li>짧은 확인용인지, 연출용인지에 맞춰 애니메이션 시간을 조정합니다.</li>
             <li>굴림을 실행한 뒤 각 눈과 합계, 평균, 홀짝 결과를 확인합니다.</li>
-            <li>이전 회차 기록을 검토하고 필요하면 CSV로 내보냅니다.</li>
+            <li>기록에서 Excel이나 CSV를 선택하세요.</li>
           </ul>
         </div>
         <div>
@@ -565,7 +563,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">결과 기록을 저장할 수 있나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">네. 회차별 결과를 CSV로 내보낼 수 있습니다.</p>
+              <p class="mt-2 text-sm text-slate-600">기본 파일에는 이름이 빠집니다. 두 팀의 이름과 승자 이름도 저장하려면 ‘파일에 이름 포함’을 선택한 뒤 Excel이나 CSV로 내려받으세요.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">데이터가 외부 서버로 전송되나요?</summary>
@@ -634,7 +632,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -657,10 +655,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","mnavSpin":"룰렛","mnavLotto":"로또","mnavHistory":"사다리","mnavCoin":"코인","mnavDice":"주사위","languageButton":"언어","languageSearchPh":"언어 검색","controlsTitle":"설정","countLabel":"주사위 개수","durationLabel":"애니메이션 시간","betLabel":"홀 vs 짝","odd":"홀","even":"짝","parityTitle":"홀짝 리포트","lastResult":"최근 결과","winner":"우승자","noResult":"-","assetLoading":"로딩중","assetReady":"준비 완료","roll":"굴리기","rolling":"굴리는 중...","bannerReady":"준비되면 “굴리기”를 눌러주세요.","bannerAssets":"로딩중","bannerMissing":"로딩중","bannerDone":"완료: 합계 {sum} · 결과 [{rolls}]","cumulativeTitle":"면별 누적 횟수","motionNote":"설정된 모션 감소 환경에서는 애니메이션이 단순 표시로 대체됩니다.","guideTitle":"주사위 굴리기 가이드","guideSubtitle":"주사위 굴리기는 브라우저 안에서만 동작하며 각 눈, 합계, 평균, 기록을 한 화면에서 확인할 수 있습니다.","guideStep1Title":"1. 개수 선택하기","guideStep1Body":"한 번에 굴릴 주사위 수를 1~12개 사이에서 고릅니다.","guideStep2Title":"2. 속도 조정하기","guideStep2Body":"빠른 테스트용이나 화면 공유용에 맞게 굴림 시간을 조정합니다.","guideStep3Title":"3. 결과 저장하기","guideStep3Body":"각 눈, 합계, 평균, 홀짝 리포트를 확인하고 CSV로 저장합니다.","footerCopy":"제작: Juntae Ko","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다.","runLabel":"회차","countShort":"개수","rollsShort":"값","series":{"keyword":"주사위 홀짝 게임","title":"홀짝 게임","free":"자유 굴림","first":"{n}선승","reset":"다시 시작","next":"새 경기 준비","again":"이번 경기 점수를 0으로 되돌릴까요? 지금까지의 굴림 기록은 남습니다.","game":"경기","goal":"목표 승수","score":"점수","champion":"최종 승자","pair":"엑셀에서 이름 두 칸을 복사해 붙여넣으세요. 첫 칸은 홀수 팀, 둘째 칸은 짝수 팀이에요.","desc":"3D 주사위 1~12개를 굴려 합계와 평균을 확인하세요. 홀짝 게임은 2선승, 3선승, 5선승으로 진행하고 결과를 엑셀로 저장할 수 있어요.","lesson":"주사위 홀짝 게임에서 누가 이기나요?","example":"주사위 두 개가 2와 5면 합이 7이라 홀수 팀이 1점을 얻어요. 다음에 3과 3이 나오면 합이 6이라 짝수 팀도 1점입니다. 2선승에서는 이때 다음 한 번으로 승자가 결정돼요. 새 경기를 시작해도 이전 기록은 표에 남아요.","fail":"파일을 저장하지 못했어요. 이름 길이와 브라우저의 다운로드 설정을 확인하세요."}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","mnavSpin":"룰렛","mnavLotto":"로또","mnavHistory":"사다리","mnavCoin":"코인","mnavDice":"주사위","languageButton":"언어","languageSearchPh":"언어 검색","controlsTitle":"설정","countLabel":"주사위 개수","durationLabel":"애니메이션 시간","betLabel":"홀 vs 짝","odd":"홀","even":"짝","parityTitle":"홀짝 리포트","lastResult":"최근 결과","winner":"우승자","noResult":"-","assetLoading":"로딩중","assetReady":"준비 완료","roll":"굴리기","rolling":"굴리는 중...","bannerReady":"준비되면 “굴리기”를 눌러주세요.","bannerAssets":"로딩중","bannerMissing":"로딩중","bannerDone":"완료: 합계 {sum} · 결과 [{rolls}]","cumulativeTitle":"면별 누적 횟수","motionNote":"설정된 모션 감소 환경에서는 애니메이션이 단순 표시로 대체됩니다.","guideTitle":"주사위 굴리기 가이드","guideSubtitle":"주사위 굴리기는 브라우저 안에서만 동작하며 각 눈, 합계, 평균, 기록을 한 화면에서 확인할 수 있습니다.","guideStep1Title":"1. 개수 선택하기","guideStep1Body":"한 번에 굴릴 주사위 수를 1~12개 사이에서 고릅니다.","guideStep2Title":"2. 속도 조정하기","guideStep2Body":"빠른 테스트용이나 화면 공유용에 맞게 굴림 시간을 조정합니다.","guideStep3Title":"3. 결과 저장하기","guideStep3Body":"각 눈, 합계, 평균, 홀짝 리포트를 확인하고 CSV로 저장합니다.","footerCopy":"제작: Juntae Ko","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다.","runLabel":"회차","countShort":"개수","rollsShort":"값","series":{"keyword":"주사위 홀짝 게임","title":"홀짝 게임","free":"자유 굴림","first":"{n}선승","reset":"다시 시작","next":"새 경기 준비","again":"이번 경기 점수를 0으로 되돌릴까요? 지금까지의 굴림 기록은 남습니다.","game":"경기","goal":"목표 승수","score":"점수","champion":"최종 승자","pair":"엑셀에서 이름 두 칸을 복사해 붙여넣으세요. 첫 칸은 홀수 팀, 둘째 칸은 짝수 팀이에요.","desc":"3D 주사위 1~12개를 굴려 합계와 평균을 확인하세요. 홀짝 게임은 2선승, 3선승, 5선승으로 진행하고 결과를 엑셀로 저장할 수 있어요.","lesson":"주사위 홀짝 게임에서 누가 이기나요?","example":"주사위 두 개가 2와 5면 합이 7이라 홀수 팀이 1점을 얻어요. 다음에 3과 3이 나오면 합이 6이라 짝수 팀도 1점입니다. 2선승에서는 이때 다음 한 번으로 승자가 결정돼요. 새 경기를 시작해도 이전 기록은 표에 남아요.","two":"두 칸만 붙여넣어 주세요. 이름은 각각 120자까지예요.","include":"파일에 이름 포함","fail":"파일을 저장하지 못했어요. 이름 길이와 브라우저의 다운로드 설정을 확인하세요."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="관련 도구" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">관련 도구</strong>
     <a href="/" style="margin-right:12px">룰렛돌리기</a>
@@ -670,6 +670,6 @@
     <a href="/dice/">주사위굴리기</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

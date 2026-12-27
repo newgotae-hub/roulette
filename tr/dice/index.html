@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>Zar at · Zarla tek çift oyunu | Randomly Pick</title>
   <meta id="meta-description" name="description" content="1 ila 12 adet 3 boyutlu zar atıp toplamı ve ortalamayı görün. Tek çift oyununda 2, 3 veya 5 puana ulaşan kazanır. Sonuçları Excel’e kaydedin." />
   <meta name="keywords" content="Zar Atma, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">Tam ekran</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Dili değiştir">
               <span id="lang-button-label">Dil</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/tr.png" alt="Türkçe" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Dil ara">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">Ayarlar</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">Yükleniyor</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="Siyah zarlar · 1,49 MB"><span>Siyah zarlar</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>3B model yüklenemedi. Standart görünümle devam edebilirsiniz.</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">Kümülatif Yüz Sayımı</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>Aynı anda kaç zar atmak istediğinizi seçin.</li>
             <li>Kullanım amacınıza göre animasyon süresini ayarlayın.</li>
             <li>Atıştan sonra her sonuç, toplam, ortalama ve tek/çift raporunu kontrol edin.</li>
-            <li>Oturumu saklamak isterseniz geçmiş panelini açıp CSV dışa aktarın.</li>
+            <li>Geçmişten Excel veya CSV seçin.</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Atış geçmişini kaydedebilir miyim?</summary>
-              <p class="mt-2 text-sm text-slate-600">Evet. Her tur geçmişte kalır ve CSV olarak dışa aktarılabilir.</p>
+              <p class="mt-2 text-sm text-slate-600">Varsayılan olarak dosyada adlar yer almaz. İki oyuncunun ve kazananın adını kaydetmek için Excel veya CSV dosyasını indirmeden önce adları ekleme seçeneğini işaretleyin.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Verilerim harici sunuculara gönderilir mi?</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Çekiliş oyunları"><a href="/tr/party/">Çekiliş oyunları</a><a href="/tr/pinball-picker/">Bilye çekilişi</a><a href="/tr/random-group-game/">Rastgele grup oluştur</a><a href="/tr/duck-race/">Ördek yarışı</a><a href="/tr/random-order/">Rastgele sıralama</a><a href="/tr/circle-escape/">Bayrak yarışı</a><a href="/tr/marble-race/">İsimli misket yarışı</a><a href="/tr/seating-chart/">Sınıf oturma planı oluşturucu</a><a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a><a href="/tr/round-robin/">Lig</a><a href="/tr/bingo-card-generator/">Bingo</a><a href="/tr/presentation-order/">Sunum sırası</a><a href="/tr/weighted-wheel/">Ağırlıklı çark</a><a href="/tr/classroom-jobs/">Sınıf nöbeti</a><a href="/tr/group-stage/">Grup aşaması</a><a href="/tr/raffle-tickets/">Çekiliş bileti</a><a href="/tr/team-scoreboard/">Skor tablosu</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="Çekiliş oyunları"><a href="/tr/party/">Çekiliş oyunları</a><a href="/tr/pinball-picker/">Bilye çekilişi</a><a href="/tr/random-group-game/">Rastgele grup oluştur</a><a href="/tr/duck-race/">Ördek yarışı</a><a href="/tr/random-order/">Rastgele sıralama</a><a href="/tr/circle-escape/">Bayrak yarışı</a><a href="/tr/marble-race/">İsimli misket yarışı</a><a href="/tr/seating-chart/">Sınıf oturma planı oluşturucu</a><a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a><a href="/tr/round-robin/">Lig</a><a href="/tr/bingo-card-generator/">Bingo</a><a href="/tr/presentation-order/">Sunum sırası</a><a href="/tr/weighted-wheel/">Ağırlıklı çark</a><a href="/tr/classroom-jobs/">Sınıf nöbeti</a><a href="/tr/group-stage/">Grup aşaması</a><a href="/tr/raffle-tickets/">Çekiliş bileti</a><a href="/tr/team-scoreboard/">Skor tablosu</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","mnavSpin":"Çark","mnavLotto":"Çekiliş","mnavHistory":"Merdiven","mnavCoin":"Para","mnavDice":"Zar","languageButton":"Dil","languageSearchPh":"Dil ara","controlsTitle":"Ayarlar","countLabel":"Zar sayısı","durationLabel":"Animasyon süresi","betLabel":"Tek vs Çift","odd":"Tek","even":"Çift","parityTitle":"Tek/Çift Raporu","lastResult":"Sonuç","winner":"Kazanan","noResult":"Yok","assetLoading":"Yükleniyor","assetReady":"Hazır","roll":"At","rolling":"Atılıyor...","bannerReady":"Hazır olduğunda \"At\" düğmesine basın.","bannerAssets":"Yükleniyor","bannerMissing":"Yükleniyor","bannerDone":"Tamamlandı: Toplam {sum} · Atışlar [{rolls}]","cumulativeTitle":"Kümülatif Yüz Sayımı","motionNote":"Azaltılmış hareket açıkken animasyon sadeleştirilir.","guideTitle":"Rehber","guideSubtitle":"Zar aracı tarayıcıda yerel çalışır ve her yüzü, toplamı, ortalamayı ve geçmişi tek ekranda gösterir.","guideStep1Title":"1. Zar sayısını seç","guideStep1Body":"Tek turda 1 ile 12 arasında zar belirleyin.","guideStep2Title":"2. Hızı ayarla","guideStep2Body":"Daha hızlı kullanım ya da daha görünür bir sonuç için animasyon süresini ayarlayın.","guideStep3Title":"3. İncele ve kaydet","guideStep3Body":"Her sonucu, toplamı ve ortalamayı kontrol edin; gerekirse geçmişi CSV olarak dışa aktarın.","footerCopy":"Hazırlayan: Juntae Ko","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcı tam ekranı desteklemiyor.","fullscreenFailed":"Tam ekran geçişi başarısız.","runLabel":"Tur","countShort":"Adet","rollsShort":"Atış","series":{"keyword":"Zarla tek çift oyunu","title":"Tek mi çift mi?","free":"Serbest atış","first":"İlk {n} puan","reset":"Yeniden başlat","next":"Yeni maçı hazırla","again":"Maç skoru sıfırlansın mı? Önceki atışlar geçmişte kalır.","game":"Maç","goal":"Hedef","score":"Puan","champion":"Maçın galibi","pair":"Excel’den iki hücre yapıştırın. İlk isim tek, ikinci isim çift için oynar.","desc":"1 ila 12 adet 3 boyutlu zar atıp toplamı ve ortalamayı görün. Tek çift oyununda 2, 3 veya 5 puana ulaşan kazanır. Sonuçları Excel’e kaydedin.","lesson":"Zarla tek çift oyununu kim kazanır?","example":"2 ve 5 gelirse toplam 7 olur ve tek tarafı bir puan alır. İki tane 3 gelirse toplam 6 olur ve çift tarafı skoru eşitler. Hedef 2 puansa sonraki atış maçı belirler. Yeni maça başladığınızda önceki atışlar geçmişte kalır.","fail":"Dosya kaydedilemedi. Ad uzunluklarını ve indirme ayarlarını kontrol edin."}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","mnavSpin":"Çark","mnavLotto":"Çekiliş","mnavHistory":"Merdiven","mnavCoin":"Para","mnavDice":"Zar","languageButton":"Dil","languageSearchPh":"Dil ara","controlsTitle":"Ayarlar","countLabel":"Zar sayısı","durationLabel":"Animasyon süresi","betLabel":"Tek vs Çift","odd":"Tek","even":"Çift","parityTitle":"Tek/Çift Raporu","lastResult":"Sonuç","winner":"Kazanan","noResult":"Yok","assetLoading":"Yükleniyor","assetReady":"Hazır","roll":"At","rolling":"Atılıyor...","bannerReady":"Hazır olduğunda \"At\" düğmesine basın.","bannerAssets":"Yükleniyor","bannerMissing":"Yükleniyor","bannerDone":"Tamamlandı: Toplam {sum} · Atışlar [{rolls}]","cumulativeTitle":"Kümülatif Yüz Sayımı","motionNote":"Azaltılmış hareket açıkken animasyon sadeleştirilir.","guideTitle":"Rehber","guideSubtitle":"Zar aracı tarayıcıda yerel çalışır ve her yüzü, toplamı, ortalamayı ve geçmişi tek ekranda gösterir.","guideStep1Title":"1. Zar sayısını seç","guideStep1Body":"Tek turda 1 ile 12 arasında zar belirleyin.","guideStep2Title":"2. Hızı ayarla","guideStep2Body":"Daha hızlı kullanım ya da daha görünür bir sonuç için animasyon süresini ayarlayın.","guideStep3Title":"3. İncele ve kaydet","guideStep3Body":"Her sonucu, toplamı ve ortalamayı kontrol edin; gerekirse geçmişi CSV olarak dışa aktarın.","footerCopy":"Hazırlayan: Juntae Ko","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcı tam ekranı desteklemiyor.","fullscreenFailed":"Tam ekran geçişi başarısız.","runLabel":"Tur","countShort":"Adet","rollsShort":"Atış","series":{"keyword":"Zarla tek çift oyunu","title":"Tek mi çift mi?","free":"Serbest atış","first":"İlk {n} puan","reset":"Yeniden başlat","next":"Yeni maçı hazırla","again":"Maç skoru sıfırlansın mı? Önceki atışlar geçmişte kalır.","game":"Maç","goal":"Hedef","score":"Puan","champion":"Maçın galibi","pair":"Excel’den iki hücre yapıştırın. İlk isim tek, ikinci isim çift için oynar.","desc":"1 ila 12 adet 3 boyutlu zar atıp toplamı ve ortalamayı görün. Tek çift oyununda 2, 3 veya 5 puana ulaşan kazanır. Sonuçları Excel’e kaydedin.","lesson":"Zarla tek çift oyununu kim kazanır?","example":"2 ve 5 gelirse toplam 7 olur ve tek tarafı bir puan alır. İki tane 3 gelirse toplam 6 olur ve çift tarafı skoru eşitler. Hedef 2 puansa sonraki atış maçı belirler. Yeni maça başladığınızda önceki atışlar geçmişte kalır.","two":"Yalnızca iki hücre yapıştırın. Her ad en fazla 120 karakter olabilir.","include":"Dosyaya adları ekle","fail":"Dosya kaydedilemedi. Ad uzunluklarını ve indirme ayarlarını kontrol edin."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="İlgili araçlar" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">İlgili araçlar</strong>
     <a href="/tr/" style="margin-right:12px">Çark</a>
@@ -700,6 +700,6 @@
     <a href="/tr/dice/">Zar</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

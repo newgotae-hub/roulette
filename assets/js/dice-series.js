@@ -6,12 +6,8 @@
 })(function () {
   'use strict';
   const goals = [0, 2, 3, 5];
-  const clean = value => String(value ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim();
-  function pair(raw) {
-    const cells = String(raw).trim().split(/[\t\r\n]+/).map(clean).filter(Boolean);
-    if (cells.length <= 1) return null;
-    return cells.length === 2 && cells.every(name => name.length <= 120) ? cells : [];
-  }
+  const {clean,pair,csv}=typeof module==='object'&&module.exports
+    ? require('./chance-table') : window.RPChanceTable;
   function begin(target = 0, previous) {
     if (!goals.includes(target)) throw RangeError('Unknown match format');
     return {target, game: previous ? previous.game + Number(previous.round > 0 && previous.target > 0) : 1,
@@ -28,7 +24,7 @@
     score.won = !!score.target && score[side] === score.target;
     return {score, side, total, rolls: rolls.slice(), average: Number((total/rolls.length).toFixed(2))};
   }
-  function book(history, labels, rtl) {
+  function book(history, labels, rtl, includeNames=false) {
     const {t, m, copy} = labels;
     return {
       sheetName: copy[7], rtl, numericColumns:[0,2,4,5,8,9,12,13],
@@ -38,21 +34,13 @@
       rows:history.map((record,i) => {
         const {time, rolls,total,average,score:s,side}=record;
         const k=side==='odd'?0:1;
-        const name=s.names[k]||copy[k+2];
+        const names=includeNames?s.names:['',''];
+        const name=names[k]||copy[k+2];
         return [i+1,time,rolls.length,rolls.join(' / '),total,average,copy[k+2],name,
-          s.target?s.game:'',s.target||'',...s.names,s.target?s.odd:'',s.target?s.even:'',s.won?name:''];
+          s.target?s.game:'',s.target||'',...names,s.target?s.odd:'',s.target?s.even:'',s.won?name:''];
       })
     };
   }
-  function csv(sheet) {
-    const quote = value => {
-      let s=String(value);
-      if (/^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/u.test(s)) s="'"+s;
-      return '"'+s.replaceAll('"','""')+'"';
-    };
-    return '\uFEFF'+[sheet.columns,...sheet.rows].map(row=>row.map(quote).join(',')).join('\r\n');
-  }
-
   const api={goals, pair, begin, finish, book, csv, mount, done:()=>false, lock:()=>{}, next:()=>{}};
   function mount(lang, copy, stage) {
     const $ = id => document.getElementById(id);
@@ -72,7 +60,10 @@
     let state=begin(Number(currentMode()?.value||0)), locked=$('roll-button').disabled;
     const history=[];
     const buttons=[];
-    const report=()=>book(history,{t,m,copy},lang==='ar');
+    const fileOptions=node('div','cn-file'),includeLabel=node('label'),names=node('input');
+    names.type='checkbox';names.id='ds-names';names.autocomplete='off';names.checked=false;
+    includeLabel.append(names,m.include);includeLabel.hidden=true;fileOptions.append(includeLabel);
+    const report=()=>book(history,{t,m,copy},lang==='ar',names.checked);
     const result = node('div','rp-dice-total ds-totals');
     result.setAttribute('role','status');
     result.setAttribute('aria-atomic','true');
@@ -110,7 +101,8 @@
       setTimeout(()=>URL.revokeObjectURL(link.href),5000);
     });
     head.append(save);
-    group.append(head,list);
+    list.setAttribute('aria-label',copy[7]);
+    group.append(head,fileOptions,list);
     $('dice-history-panel').firstElementChild.append(group);
     const number=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
 
@@ -171,14 +163,14 @@
     for(const field of fields){
       field.maxLength=120;
       field.dir='auto';
-      field.setAttribute('aria-describedby','bet-label ds-help');
+      field.setAttribute('aria-describedby','bet-label ds-help ds-notice');
       field.addEventListener('input',()=>{notice.textContent='';sync();});
       field.addEventListener('paste',event=>{
         if(locked||field.readOnly) return;
         const names=pair(event.clipboardData?.getData('text/plain')||'');
         if(!names)return;
         event.preventDefault();
-        if(!names.length){notice.textContent=m.pair;return;}
+        if(!names.length){notice.textContent=m.two;return;}
         fields.forEach((input,i)=>input.value=names[i]);
         notice.textContent='';
         sync();
@@ -211,7 +203,9 @@
       detail.dir=lang==='ar'?'rtl':'ltr';
       text.append(detail);
       item.append(node('span','','#'+number.format(history.length)),text,node('b','',number.format(record.total)));
+      if(state.names.some(Boolean))includeLabel.hidden=false;
       list.prepend(item);
+      list.tabIndex=0;
       list.scrollTop=0;
       buttons.forEach(button=>button.disabled=false);
       sync();

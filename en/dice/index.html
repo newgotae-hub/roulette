@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>Online Dice Roller · Odd or Even Dice Game | Randomly Pick</title>
   <meta id="meta-description" name="description" content="Roll 1–12 3D dice and see the sum and average. Play odd or even to 2, 3 or 5 points and save the scores in Excel." />
   <meta name="keywords" content="Dice Roll, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">Fullscreen</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Change language">
               <span id="lang-button-label">LANGUAGE</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/us.png" alt="English" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Search language">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">Settings</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">Loading</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="Black dice · 1.49 MB"><span>Black dice</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>The 3D style could not load. You can keep playing with the standard design.</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">Cumulative Face Count</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>Choose how many dice to roll at once.</li>
             <li>Adjust animation time depending on whether you want speed or presentation.</li>
             <li>Press Roll and review each face, the total, the average, and the odd-even report.</li>
-            <li>Open the history panel and export CSV if you need a record of the session.</li>
+            <li>Choose Excel or CSV in the history panel.</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Can I save the roll history?</summary>
-              <p class="mt-2 text-sm text-slate-600">Yes. Each run stays in the history list and can be exported as CSV.</p>
+              <p class="mt-2 text-sm text-slate-600">Files omit names by default. To save both players’ names and the winner’s name, tick the option to include names before downloading Excel or CSV.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Is my data sent to external servers?</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","mnavSpin":"Wheel","mnavLotto":"Lucky","mnavHistory":"Ladder","mnavCoin":"Coin","mnavDice":"Dice","languageButton":"LANGUAGE","languageSearchPh":"Search language","controlsTitle":"Settings","countLabel":"Dice count","durationLabel":"Animation time","betLabel":"Odd vs Even","odd":"Odd","even":"Even","parityTitle":"Odd/Even Report","lastResult":"Last result","winner":"Winner","noResult":"-","assetLoading":"Loading","assetReady":"Ready","roll":"Roll","rolling":"Rolling...","bannerReady":"Press “Roll” when ready.","bannerAssets":"Loading","bannerMissing":"Loading","bannerDone":"Done: Total {sum} · Rolls [{rolls}]","cumulativeTitle":"Cumulative Face Count","motionNote":"With reduced-motion enabled, animation is simplified.","guideTitle":"Dice Roll Guide","guideSubtitle":"Dice Roll runs locally in your browser, shows each face, total, and average, and lets you export roll history when you need a record.","guideStep1Title":"1. Choose dice count","guideStep1Body":"Select between 1 and 12 dice for a single run.","guideStep2Title":"2. Set roll pace","guideStep2Body":"Adjust animation time for a quick check or a more visible reveal.","guideStep3Title":"3. Review totals and save","guideStep3Body":"See each face, total, average, and history entry, then export CSV when needed.","footerCopy":"Designed and Developed by Juntae Ko","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen.","runLabel":"Run","countShort":"Count","rollsShort":"Rolls","series":{"keyword":"Odd or Even Dice Game","title":"Odd or even","free":"Free roll","first":"First to {n}","reset":"Restart","next":"Set up next match","again":"Reset this match to zero? Your roll history will stay on the page.","game":"Match","goal":"Target wins","score":"Score","champion":"Match winner","pair":"Paste two cells from Excel. The first name plays odd and the second plays even.","desc":"Roll 1–12 3D dice and see the sum and average. Play odd or even to 2, 3 or 5 points and save the scores in Excel.","lesson":"Who wins an odd or even dice game?","example":"Roll a 2 and a 5 for a total of 7. Odd gets a point. Two 3s make 6, so Even ties the score. In a race to 2, the next roll wins the match. Starting a new match keeps earlier rolls in the history.","fail":"Could not save the file. Check the name lengths and browser download settings."}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","mnavSpin":"Wheel","mnavLotto":"Lucky","mnavHistory":"Ladder","mnavCoin":"Coin","mnavDice":"Dice","languageButton":"LANGUAGE","languageSearchPh":"Search language","controlsTitle":"Settings","countLabel":"Dice count","durationLabel":"Animation time","betLabel":"Odd vs Even","odd":"Odd","even":"Even","parityTitle":"Odd/Even Report","lastResult":"Last result","winner":"Winner","noResult":"-","assetLoading":"Loading","assetReady":"Ready","roll":"Roll","rolling":"Rolling...","bannerReady":"Press “Roll” when ready.","bannerAssets":"Loading","bannerMissing":"Loading","bannerDone":"Done: Total {sum} · Rolls [{rolls}]","cumulativeTitle":"Cumulative Face Count","motionNote":"With reduced-motion enabled, animation is simplified.","guideTitle":"Dice Roll Guide","guideSubtitle":"Dice Roll runs locally in your browser, shows each face, total, and average, and lets you export roll history when you need a record.","guideStep1Title":"1. Choose dice count","guideStep1Body":"Select between 1 and 12 dice for a single run.","guideStep2Title":"2. Set roll pace","guideStep2Body":"Adjust animation time for a quick check or a more visible reveal.","guideStep3Title":"3. Review totals and save","guideStep3Body":"See each face, total, average, and history entry, then export CSV when needed.","footerCopy":"Designed and Developed by Juntae Ko","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen.","runLabel":"Run","countShort":"Count","rollsShort":"Rolls","series":{"keyword":"Odd or Even Dice Game","title":"Odd or even","free":"Free roll","first":"First to {n}","reset":"Restart","next":"Set up next match","again":"Reset this match to zero? Your roll history will stay on the page.","game":"Match","goal":"Target wins","score":"Score","champion":"Match winner","pair":"Paste two cells from Excel. The first name plays odd and the second plays even.","desc":"Roll 1–12 3D dice and see the sum and average. Play odd or even to 2, 3 or 5 points and save the scores in Excel.","lesson":"Who wins an odd or even dice game?","example":"Roll a 2 and a 5 for a total of 7. Odd gets a point. Two 3s make 6, so Even ties the score. In a race to 2, the next roll wins the match. Starting a new match keeps earlier rolls in the history.","two":"Paste two cells only, up to 120 characters per name.","include":"Include names in files","fail":"Could not save the file. Check the name lengths and browser download settings."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="Related tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Related tools</strong>
     <a href="/en/" style="margin-right:12px">Wheel of Names</a>
@@ -700,6 +700,6 @@
     <a href="/en/dice/">Dice Roll</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

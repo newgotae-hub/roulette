@@ -219,3 +219,68 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   #rp-bridge{row-gap:2px}
   .rp-exports :is(#rp-excel,#export-history){min-height:41px}
 }
+
+/* The editor, wheel and results retain their three-column desktop order. */
+#roulette .rp-card-head h2{min-width:0;overflow-wrap:anywhere;letter-spacing:-.018em}
+#roulette .rp-card-head h2 svg,#roulette .rp-card-head h2 b{flex:none}
+#roulette .has-entries #participant-count,#roulette #rp-wins:not(:empty){font-variant-numeric:tabular-nums}
+#roulette .has-entries #participant-count{background:#1e2a3b;color:white}
+#roulette .rp-card-head button,#roulette button.rp-paste,#roulette #rp-sample{touch-action:manipulation}
+#roulette #rp-sample[hidden],#roulette #rp-undo-record[hidden]{display:none}
+#roulette #rp-import{align-items:center;gap:4px 8px}
+#roulette #rp-import>*{min-width:0;overflow-wrap:anywhere}
+#roulette #rp-import .rp-paste{color:#20394b;border-color:#cfdae1;background:#f6f9fb}
+#roulette #rp-import .rp-paste:hover:enabled{background:#e8f0f5}
+#roulette #rp-import svg{flex:none}
+#roulette #rp-undo-record{display:flex;align-items:center;gap:7px;justify-content:center;flex:none;
+  min-height:42px;padding:7px 12px;background:#f0f4f8;color:#233e59;font-size:14px;font-weight:650}
+#roulette #rp-undo-record:hover{background:#e6edf4}
+#roulette #history-list:focus-visible,#roulette #rp-undo-record:focus-visible{outline:2px solid #406695;outline-offset:-3px}
+#roulette #history-list .rp-row small{width:auto;min-width:26px;padding-inline:4px;border-radius:14px}
+#roulette #history-list .rp-row button{width:38px;height:40px}
+#roulette #history-list .rp-row strong{unicode-bidi:plaintext}
+#roulette .rp-option input:not(:checked){background:#768498}
+#roulette #spin-duration{appearance:none;border:none;height:24px;padding:0;--toward:to right;
+  background:linear-gradient(var(--toward),#202a39 var(--fill),#dbe0e7 var(--fill)) center / 100% 5px no-repeat}
+#roulette #spin-duration:dir(rtl){--toward:to left}
+#spin-duration::-webkit-slider-thumb{appearance:none;border:1px solid #cdd5df;border-radius:50%;width:20px;height:20px;
+  background:white;box-shadow:0 1px 4px #1e2d4660}
+#spin-duration::-moz-range-thumb{border:1px solid #cdd5df;border-radius:50%;width:19px;height:19px;
+  background:white;box-shadow:0 1px 4px #1e2d4660}
+#roulette #roster-card textarea{line-height:1.5;scroll-padding-block:12px}
+#roulette #roster-card textarea::placeholder{line-height:1.58}
+#roulette #roster-card textarea:focus{border-color:#435d78;box-shadow:0 0 0 3px #4c6b9020}
+@media(min-width:961px){
+  body[data-rp-page=roulette] .rp-head-copy{width:min(72%,760px)}
+  body[data-rp-page=roulette] [data-rp-heading] #hero-subtitle{max-width:68ch}
+  #roulette #roster-card{flex:1 1 0;min-height:128px}
+  #roulette #roster-card textarea{height:0;flex:1 1 0;min-height:58px}
+  #roulette #rp-settings{min-height:0;overflow:auto}
+  #roulette #rp-settings label{overflow-wrap:anywhere}
+}
+@media(max-width:630px){
+  body[data-rp-page=roulette] main>[data-rp-heading]{padding:10px 0}
+  #roulette{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:12px}
+  #roulette-controls,#roulette-center,#roulette #rp-settings,#history-card{grid-area:auto}
+  #roulette-controls{min-height:0}
+  #roulette-controls .rp-card-head{min-height:43px;padding:2px 13px;border:0}
+  #roulette-controls .rp-card-head h2{font-size:16px}
+  #roulette #roster-card{padding:0 12px 11px}
+  #roulette #rp-import{margin-bottom:7px}
+  #roulette #rp-import :is(.rp-paste,#rp-sample){min-height:40px;font-size:13px}
+  #roulette #roster-card textarea{height:clamp(75px,11svh,116px);min-height:0;flex:none;padding:9px 11px;border-radius:10px}
+  #roulette #roster-card textarea::placeholder{font-size:14px;line-height:1.42}
+  #roulette-center{padding-block:12px 50px}
+  #roulette .rp-disc{width:min(88%,356px,42svh);min-width:min(216px,88%)}
+  #roulette .rp-spin{min-width:58px}
+  #roulette #rp-settings{border:1px solid var(--rp-line);border-radius:16px;background:white;padding:9px 15px 12px}
+  #roulette #rp-settings label{min-height:43px}
+  #roulette .rp-row button:last-child{width:40px;height:42px}
+  #roulette #rp-bridge{padding-bottom:8px}
+}
+@media(prefers-reduced-motion:no-preference){
+  #roulette #participant-count,#roulette #roster-card textarea{transition:background-color .15s ease,border-color .15s ease,box-shadow .15s ease}
+  #roulette #history-list .rp-row:first-child{animation:record-in .18s ease-out}
+}
+@keyframes record-in{from{opacity:.4;transform:translateY(-4px)}to{opacity:1;transform:none}}
+@media(forced-colors:active){#roulette #spin-duration,#roulette .rp-option input{appearance:auto}}

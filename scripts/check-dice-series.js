@@ -95,7 +95,10 @@ async function verify(){
     assert(page.includes(asset('/assets/css/dice-series.css')));
     for(const word of Object.values(m))assert.equal(typeof word,'string');
     const copy=['','',dict.odd,dict.even,'',dict.countShort,dict.avgShort||'Avg',m.game];
-    const sh=S.book(history,{t:dict,m,copy},lang==='ar');
+    const anonymous=S.book(history,{t:dict,m,copy},lang==='ar');
+    assert(anonymous.rows.every(row=>!row[10]&&!row[11]&&row[7]===row[6]&&(!row[14]||row[14]===row[6])));
+    assert(!JSON.stringify(anonymous).includes('=test()'));
+    const sh=S.book(history,{t:dict,m,copy},lang==='ar',true);
     assert(sh.columns.every(text=>typeof text==='string'&&text.length));
     assert.deepEqual(sh.rows[0].slice(7,15),['001',1,2,'001','=test()',1,0,'']);
     assert.deepEqual(sh.rows[2].slice(7,15),['=test()',1,2,'001','=test()',1,2,'=test()']);

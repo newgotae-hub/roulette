@@ -10,6 +10,13 @@ How to use it:
 
 ## 2026-12-27
 
+### Wheel, coin and dice finishing pass in 18 languages
+
+- Put the roster and Excel paste before the wheel on compact phones. Keep the existing three-column desktop workspace, neutral palette, pointer and gradual slowdown. Undo a history deletion without changing the draw pool. Ignore empty starts in usage metrics.
+- Draw the coin and die locally on first use. Load the optional original GLB themes only on request. Both tools accept two spreadsheet cells, keep names out of downloads by default, and export XLSX or CSV. Deleting or restoring a coin result updates the observed distribution without a new toss.
+- Update the translated paste guidance, export instructions and FAQ. Preserve editorial sections and guide links on copy refresh. Check the actual locale destinations on both tools and keep the shared language selector.
+- Browser verification covered 216 wheel layouts, 504 coin and dice layouts, 108 automated accessibility scans, local file contents, interrupted animation and missing optional models. See scripts/check-chance-stage.js and progress.md.
+
 ### Preserve the reading position when a guide ad is empty
 
 - Keep the reserved height while readers are at or past an unfilled unit. Remove the label immediately and release the space once the slot is below the viewport, including a jump to the top. Leave filled and Google-optimized units alone. Inset the narrow team guide slot on both RTL and LTR screens.

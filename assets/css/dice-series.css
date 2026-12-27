@@ -57,25 +57,6 @@
 .ds-lesson{width:var(--tool-width);margin:28px auto 12px;color:var(--tool-ink);background:white;border:1px solid #e3e7ed;padding:clamp(17px,2.5vw,28px);border-radius:16px}
 .ds-lesson h2{font-weight:720;line-height:1.38;font-size:clamp(18px,2vw,21px);letter-spacing:-.02em;text-wrap:balance}
 .ds-lesson p{max-width:74ch;font-size:15px;line-height:1.75;color:#465365;margin-top:9px;overflow-wrap:anywhere}
-.ds-simple{display:none}
-#dice-wrap.ds-simple-mode .dice-shell{position:relative;transform:none;display:grid;place-items:center}
-#dice-wrap.ds-simple-mode .dice-badge,#dice-wrap.ds-simple-mode model-viewer{display:none}
-.ds-simple-mode .ds-simple{
-  display:grid;
-  grid-template:repeat(3,1fr)/repeat(3,1fr);
-  place-items:center;
-  width:64%;
-  aspect-ratio:1;
-  background:#202a3b;
-  border-radius:17%;
-  padding:7%;
-  box-shadow:inset 0 -2px 0 #111927,0 5px 10px #101b2e1c;
-}
-.ds-simple i{width:58%;aspect-ratio:1;background:white;border-radius:50%;visibility:hidden}
-.ds-simple:is([data-value="1"],[data-value="3"],[data-value="5"]) i:nth-child(5),
-.ds-simple:not([data-value="1"]) i:is(:first-child,:last-child),
-.ds-simple:is([data-value="4"],[data-value="5"],[data-value="6"]) i:is(:nth-child(3),:nth-child(7)),
-.ds-simple[data-value="6"] i:is(:nth-child(4),:nth-child(6)){visibility:visible}
 @media(max-width:720px){
   #dice-stage-panel > .ds-top + .relative{min-height:clamp(150px,24svh,236px)}
   #dice-stage-panel .ds-totals{gap:4px 12px}
@@ -86,6 +67,5 @@
 }
 @media(forced-colors:active){
   #ds-target input:checked + span{outline:2px solid Highlight;outline-offset:-3px;text-decoration:underline}
-  .ds-simple-mode .ds-simple{border:2px solid CanvasText}
   .ds-simple i{background:CanvasText;forced-color-adjust:none}
 }

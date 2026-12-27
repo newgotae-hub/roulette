@@ -48,7 +48,7 @@ assert.deepEqual(draft.transferred(hand,90099),{roster:'A',fromWheel:true});
 for(const now of [99,90100,100000])assert.equal(draft.transferred(hand,now),null);
 for(const val of [null,'[]','{}','{',JSON.stringify({time:'0',value:{}})])assert.equal(draft.transferred(val,110),null);
 const read=f=>fs.readFileSync(f,'utf8');
-for(const file of ['team-generator-i18n','ladder','lotto','dice-roll']){
+for(const file of ['team-generator-i18n','ladder','lotto']){
   const script=read('assets/js/'+file+'.js');
   assert(script.includes('a[href]:not([hreflang])')&&!script.includes('querySelectorAll("a[href]")'));
 }
@@ -59,10 +59,18 @@ for(const lang of all){
   for(const route of ['about','privacy'])assert(read('.'+base+route+'/index.html').includes(esc(t.storage)),lang);
   for(const tool of ['team-generator','ladder','luckydraw','coinflip','dice']){
     const html=read('.'+base+tool+'/index.html');
-    if(tool==='coinflip')assert(html.includes('a[href]:not([hreflang])')&&!html.includes('querySelectorAll("a[href]")'),lang);
-    if(tool==='dice'){
-      // The dice language handler was moved into the shared roll controller.
-      assert(html.includes(asset('/assets/js/dice-roll.js'))&&!html.includes('querySelectorAll("a[href]")'),lang);
+    if(tool==='coinflip'||tool==='dice'){
+      // The shared navigation owns locale changes. Neither game rewrites links.
+      const controller='/assets/js/'+(tool==='coinflip'?'coin-flip':'dice-roll')+'.js';
+      assert(html.includes(asset(controller))&&html.includes(asset('/assets/js/pick-core.js')),lang);
+      for(const source of [html,read('.'+controller)])assert(!/querySelectorAll\(["']a\[href\]["']\)/.test(source),lang);
+      const alternate=Array.from(html.matchAll(/<link rel="alternate" hreflang="([^"]+)" href="([^"]+)"/g),m=>[m[1],m[2]]);
+      assert.equal(alternate.length,all.length+1);
+      const hrefs=new Map(alternate);
+      for(const code of [...all,'x-default']){
+        const expected='https://randomly-pick.com'+prefix(code==='x-default'?'en':code)+tool+'/';
+        assert.equal(hrefs.get(code),expected,lang+' '+tool+' '+code);
+      }
     }
     if(['team-generator','ladder'].includes(tool)){
       assert.equal(html.split('id="draft-remember"').length,2);

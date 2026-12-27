@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>पासा फेंकें · पासे का सम या विषम खेल | Randomly Pick</title>
   <meta id="meta-description" name="description" content="एक साथ 1 से 12 तक 3D पासे फेंकें और योग व औसत देखें। सम या विषम में 2, 3 या 5 अंक का लक्ष्य चुनें और नतीजे Excel में सहेजें।" />
   <meta name="keywords" content="डाइस रोल, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">फुलस्क्रीन</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="भाषा बदलें">
               <span id="lang-button-label">भाषा</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/in.png" alt="हिन्दी" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="भाषा खोजें">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">सेटिंग्स</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">लोड हो रहा है</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="काले पासे · 1.49 MB"><span>काले पासे</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>3D मॉडल लोड नहीं हुआ। आप सामान्य रूप में खेल जारी रख सकते हैं।</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">हर फेस की कुल गिनती</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>चुनें कि आप एक साथ कितने पासे घुमाना चाहते हैं।</li>
             <li>अपने उपयोग के हिसाब से एनीमेशन समय समायोजित करें।</li>
             <li>Roll दबाएँ और हर फेस, कुल, औसत और odd/even रिपोर्ट देखें।</li>
-            <li>जरूरत हो तो हिस्ट्री पैनल खोलकर CSV एक्सपोर्ट करें।</li>
+            <li>इतिहास में Excel या CSV चुनें।</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">क्या मैं रोल हिस्ट्री सेव कर सकता हूँ?</summary>
-              <p class="mt-2 text-sm text-slate-600">हाँ। हर रन हिस्ट्री में रहता है और CSV में एक्सपोर्ट किया जा सकता है।</p>
+              <p class="mt-2 text-sm text-slate-600">डिफ़ॉल्ट रूप से फ़ाइल में नाम नहीं होते। दोनों खिलाड़ियों और विजेता के नाम सहेजने के लिए Excel या CSV डाउनलोड करने से पहले नाम शामिल करने का विकल्प चुनें।</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">क्या मेरा डेटा बाहरी सर्वर पर भेजा जाता है?</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="ड्रॉ के खेल"><a href="/hi/party/">ड्रॉ के खेल</a><a href="/hi/pinball-picker/">गोलियों से ड्रॉ</a><a href="/hi/random-group-game/">समूह बनाएँ</a><a href="/hi/duck-race/">बत्तखों की दौड़</a><a href="/hi/random-order/">प्रस्तुति का क्रम</a><a href="/hi/circle-escape/">झंडों की दौड़</a><a href="/hi/marble-race/">नामों के साथ कंचों की रेस</a><a href="/hi/seating-chart/">कक्षा में बैठने की व्यवस्था</a><a href="/hi/bracket-maker/">नॉकआउट टूर्नामेंट का चार्ट बनाएँ</a><a href="/hi/round-robin/">लीग</a><a href="/hi/bingo-card-generator/">बिंगो</a><a href="/hi/presentation-order/">प्रस्तुति क्रम</a><a href="/hi/weighted-wheel/">भार वाला पहिया</a><a href="/hi/classroom-jobs/">कक्षा की ड्यूटी</a><a href="/hi/group-stage/">ग्रुप चरण</a><a href="/hi/raffle-tickets/">टिकट बनाएँ</a><a href="/hi/team-scoreboard/">टीम स्कोरबोर्ड</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="ड्रॉ के खेल"><a href="/hi/party/">ड्रॉ के खेल</a><a href="/hi/pinball-picker/">गोलियों से ड्रॉ</a><a href="/hi/random-group-game/">समूह बनाएँ</a><a href="/hi/duck-race/">बत्तखों की दौड़</a><a href="/hi/random-order/">प्रस्तुति का क्रम</a><a href="/hi/circle-escape/">झंडों की दौड़</a><a href="/hi/marble-race/">नामों के साथ कंचों की रेस</a><a href="/hi/seating-chart/">कक्षा में बैठने की व्यवस्था</a><a href="/hi/bracket-maker/">नॉकआउट टूर्नामेंट का चार्ट बनाएँ</a><a href="/hi/round-robin/">लीग</a><a href="/hi/bingo-card-generator/">बिंगो</a><a href="/hi/presentation-order/">प्रस्तुति क्रम</a><a href="/hi/weighted-wheel/">भार वाला पहिया</a><a href="/hi/classroom-jobs/">कक्षा की ड्यूटी</a><a href="/hi/group-stage/">ग्रुप चरण</a><a href="/hi/raffle-tickets/">टिकट बनाएँ</a><a href="/hi/team-scoreboard/">टीम स्कोरबोर्ड</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"रूलेट","navLotto":"ड्रॉ","navHistory":"लैडर","navCoin":"कॉइन","navDice":"डाइस","mnavSpin":"रूलेट","mnavLotto":"ड्रॉ","mnavHistory":"लैडर","mnavCoin":"कॉइन","mnavDice":"डाइस","languageButton":"भाषा","languageSearchPh":"भाषा खोजें","controlsTitle":"सेटिंग्स","countLabel":"पासों की संख्या","durationLabel":"एनीमेशन समय","betLabel":"विषम बनाम सम","odd":"विषम","even":"सम","parityTitle":"विषम/सम रिपोर्ट","lastResult":"पिछला परिणाम","winner":"विजेता","noResult":"नहीं","assetLoading":"लोड हो रहा है","assetReady":"तैयार","roll":"रोल करें","rolling":"रोल हो रहा है...","bannerReady":"तैयार हों तो \"रोल करें\" दबाएँ।","bannerAssets":"लोड हो रहा है","bannerMissing":"लोड हो रहा है","bannerDone":"पूरा: कुल {sum} · रोल [{rolls}]","cumulativeTitle":"हर फेस की कुल गिनती","motionNote":"Reduced-motion चालू होने पर एनीमेशन सरल किया जाता है।","guideTitle":"गाइड","guideSubtitle":"डाइस टूल ब्राउज़र में लोकली चलता है और हर फेस, कुल, औसत और हिस्ट्री एक साथ दिखाता है।","guideStep1Title":"1. पासों की संख्या चुनें","guideStep1Body":"एक रन में 1 से 12 पासों तक चुनें।","guideStep2Title":"2. गति तय करें","guideStep2Body":"तेज जांच या साफ प्रस्तुति के लिए एनीमेशन समय समायोजित करें।","guideStep3Title":"3. देखें और सेव करें","guideStep3Body":"हर फेस, कुल, औसत और हिस्ट्री देखें, फिर जरूरत हो तो CSV एक्सपोर्ट करें।","footerCopy":"निर्माता: Juntae Ko","footerTerms":"उपयोग की शर्तें","footerPrivacy":"गोपनीयता नीति","footerContact":"संपर्क","fullscreenHint":"फोकस मोड के लिए फुलस्क्रीन दबाएं।","fullscreen":"फुलस्क्रीन","fullscreenExit":"फुलस्क्रीन बंद करें","fullscreenUnsupported":"इस ब्राउज़र में फुलस्क्रीन समर्थित नहीं है।","fullscreenFailed":"फुलस्क्रीन बदलने में विफल।","runLabel":"राउंड","countShort":"सं.","rollsShort":"मान","series":{"keyword":"पासे का सम या विषम खेल","title":"सम या विषम","free":"खुला खेल","first":"पहले {n} अंक","reset":"फिर शुरू करें","next":"अगले मैच की तैयारी","again":"इस मैच का स्कोर शून्य करें? पिछले रोल का इतिहास बना रहेगा।","game":"मैच","goal":"लक्ष्य","score":"अंक","champion":"मैच का विजेता","pair":"Excel के दो सेल पेस्ट करें। पहला नाम विषम और दूसरा सम के लिए है।","desc":"एक साथ 1 से 12 तक 3D पासे फेंकें और योग व औसत देखें। सम या विषम में 2, 3 या 5 अंक का लक्ष्य चुनें और नतीजे Excel में सहेजें।","lesson":"सम या विषम में कौन जीतता है?","example":"2 और 5 का योग 7 है, इसलिए विषम को एक अंक मिलता है। फिर दो बार 3 आने पर योग 6 होता है और सम बराबरी कर लेता है। अगर लक्ष्य 2 अंक है तो अगला रोल विजेता तय करता है। नया मैच शुरू करने पर भी पिछले रोल दिखते रहते हैं।","fail":"फ़ाइल सहेजी नहीं जा सकी। नामों की लंबाई और ब्राउज़र की डाउनलोड सेटिंग देखें।"}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"रूलेट","navLotto":"ड्रॉ","navHistory":"लैडर","navCoin":"कॉइन","navDice":"डाइस","mnavSpin":"रूलेट","mnavLotto":"ड्रॉ","mnavHistory":"लैडर","mnavCoin":"कॉइन","mnavDice":"डाइस","languageButton":"भाषा","languageSearchPh":"भाषा खोजें","controlsTitle":"सेटिंग्स","countLabel":"पासों की संख्या","durationLabel":"एनीमेशन समय","betLabel":"विषम बनाम सम","odd":"विषम","even":"सम","parityTitle":"विषम/सम रिपोर्ट","lastResult":"पिछला परिणाम","winner":"विजेता","noResult":"नहीं","assetLoading":"लोड हो रहा है","assetReady":"तैयार","roll":"रोल करें","rolling":"रोल हो रहा है...","bannerReady":"तैयार हों तो \"रोल करें\" दबाएँ।","bannerAssets":"लोड हो रहा है","bannerMissing":"लोड हो रहा है","bannerDone":"पूरा: कुल {sum} · रोल [{rolls}]","cumulativeTitle":"हर फेस की कुल गिनती","motionNote":"Reduced-motion चालू होने पर एनीमेशन सरल किया जाता है।","guideTitle":"गाइड","guideSubtitle":"डाइस टूल ब्राउज़र में लोकली चलता है और हर फेस, कुल, औसत और हिस्ट्री एक साथ दिखाता है।","guideStep1Title":"1. पासों की संख्या चुनें","guideStep1Body":"एक रन में 1 से 12 पासों तक चुनें।","guideStep2Title":"2. गति तय करें","guideStep2Body":"तेज जांच या साफ प्रस्तुति के लिए एनीमेशन समय समायोजित करें।","guideStep3Title":"3. देखें और सेव करें","guideStep3Body":"हर फेस, कुल, औसत और हिस्ट्री देखें, फिर जरूरत हो तो CSV एक्सपोर्ट करें।","footerCopy":"निर्माता: Juntae Ko","footerTerms":"उपयोग की शर्तें","footerPrivacy":"गोपनीयता नीति","footerContact":"संपर्क","fullscreenHint":"फोकस मोड के लिए फुलस्क्रीन दबाएं।","fullscreen":"फुलस्क्रीन","fullscreenExit":"फुलस्क्रीन बंद करें","fullscreenUnsupported":"इस ब्राउज़र में फुलस्क्रीन समर्थित नहीं है।","fullscreenFailed":"फुलस्क्रीन बदलने में विफल।","runLabel":"राउंड","countShort":"सं.","rollsShort":"मान","series":{"keyword":"पासे का सम या विषम खेल","title":"सम या विषम","free":"खुला खेल","first":"पहले {n} अंक","reset":"फिर शुरू करें","next":"अगले मैच की तैयारी","again":"इस मैच का स्कोर शून्य करें? पिछले रोल का इतिहास बना रहेगा।","game":"मैच","goal":"लक्ष्य","score":"अंक","champion":"मैच का विजेता","pair":"Excel के दो सेल पेस्ट करें। पहला नाम विषम और दूसरा सम के लिए है।","desc":"एक साथ 1 से 12 तक 3D पासे फेंकें और योग व औसत देखें। सम या विषम में 2, 3 या 5 अंक का लक्ष्य चुनें और नतीजे Excel में सहेजें।","lesson":"सम या विषम में कौन जीतता है?","example":"2 और 5 का योग 7 है, इसलिए विषम को एक अंक मिलता है। फिर दो बार 3 आने पर योग 6 होता है और सम बराबरी कर लेता है। अगर लक्ष्य 2 अंक है तो अगला रोल विजेता तय करता है। नया मैच शुरू करने पर भी पिछले रोल दिखते रहते हैं।","two":"केवल दो सेल पेस्ट करें। हर नाम में अधिकतम 120 अक्षर रखें।","include":"फ़ाइल में नाम शामिल करें","fail":"फ़ाइल सहेजी नहीं जा सकी। नामों की लंबाई और ब्राउज़र की डाउनलोड सेटिंग देखें।"}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="संबंधित टूल" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">संबंधित टूल</strong>
     <a href="/hi/" style="margin-right:12px">रूलेट</a>
@@ -700,6 +700,6 @@
     <a href="/hi/dice/">डाइस</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

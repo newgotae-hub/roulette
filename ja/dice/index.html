@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>サイコロを振る · サイコロの奇数・偶数ゲーム | Randomly Pick</title>
   <meta id="meta-description" name="description" content="3Dサイコロを1〜12個振って合計と平均を確認できます。奇数・偶数ゲームは2点、3点、5点先取から選べます。結果はExcelに保存できます。" />
   <meta name="keywords" content="サイコロ, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">全画面</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="言語を変更">
               <span id="lang-button-label">言語</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/jp.png" alt="日本語" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="言語を検索">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">設定</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">読み込み中</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="黒いサイコロ · 1.49 MB"><span>黒いサイコロ</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>3Dモデルを読み込めませんでした。標準のデザインで続けられます。</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">目ごとの累計回数</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>一度に振るサイコロの数を選びます。</li>
             <li>用途に合わせてアニメーション時間を調整します。</li>
             <li>サイコロを振って、各出目、合計、平均、奇数/偶数の結果を確認します。</li>
-            <li>履歴パネルを確認し、必要ならCSVで保存します。</li>
+            <li>履歴からExcelまたはCSVを選びます。</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">結果履歴は保存できますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">はい。各回の履歴をCSVとして書き出せます。</p>
+              <p class="mt-2 text-sm text-slate-600">初期設定では名前は保存されません。両者の名前と勝者名を残すには、名前を含める項目にチェックを入れてからExcelまたはCSVをダウンロードしてください。</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">データは外部サーバーに送信されますか？</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","mnavSpin":"ルーレット","mnavLotto":"ラッキードロー","mnavHistory":"あみだ","mnavCoin":"コイン","mnavDice":"サイコロ","languageButton":"言語","languageSearchPh":"言語を検索","controlsTitle":"設定","countLabel":"サイコロ数","durationLabel":"アニメーション時間","betLabel":"奇数 vs 偶数","odd":"奇数","even":"偶数","parityTitle":"奇偶レポート","lastResult":"前回結果","winner":"勝者","noResult":"なし","assetLoading":"読み込み中","assetReady":"準備完了","roll":"振る","rolling":"ロール中...","bannerReady":"準備ができたら「振る」を押してください。","bannerAssets":"読み込み中","bannerMissing":"読み込み中","bannerDone":"完了: 合計 {sum} · 出目 [{rolls}]","cumulativeTitle":"目ごとの累計回数","motionNote":"減らす設定が有効な場合、アニメーションは簡略化されます。","guideTitle":"ガイド","guideSubtitle":"サイコロツールはブラウザ内だけで動作し、各出目、合計、平均、履歴をその場で確認できます。","guideStep1Title":"1. 個数を選ぶ","guideStep1Body":"1回で振るサイコロの数を1〜12個から選びます。","guideStep2Title":"2. 速度を調整する","guideStep2Body":"すぐ確認したい時と見せながら使いたい時でアニメーション時間を調整します。","guideStep3Title":"3. 結果を保存する","guideStep3Body":"各出目、合計、平均、履歴を確認し、必要ならCSVで保存します。","footerCopy":"制作: Juntae Ko","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面終了","fullscreenUnsupported":"このブラウザは全画面に対応していません。","fullscreenFailed":"全画面切替に失敗しました。","runLabel":"回","countShort":"数","rollsShort":"出目","series":{"keyword":"サイコロの奇数・偶数ゲーム","title":"奇数・偶数ゲーム","free":"自由に振る","first":"{n}点先取","reset":"やり直す","next":"次の対戦を準備","again":"この対戦の得点を0に戻しますか？ これまでの履歴は残ります。","game":"対戦","goal":"目標点","score":"得点","champion":"対戦の勝者","pair":"Excelの2セルを貼り付けます。1人目が奇数、2人目が偶数です。","desc":"3Dサイコロを1〜12個振って合計と平均を確認できます。奇数・偶数ゲームは2点、3点、5点先取から選べます。結果はExcelに保存できます。","lesson":"奇数・偶数ゲームの勝ち方は？","example":"2と5なら合計7で奇数に1点。次に3と3が出ると合計6で偶数にも1点が入り、同点です。2点先取なら次の1投で勝負が決まります。次の対戦を始めても履歴は残ります。","fail":"保存できませんでした。名前の長さとブラウザーのダウンロード設定を確認してください。"}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","mnavSpin":"ルーレット","mnavLotto":"ラッキードロー","mnavHistory":"あみだ","mnavCoin":"コイン","mnavDice":"サイコロ","languageButton":"言語","languageSearchPh":"言語を検索","controlsTitle":"設定","countLabel":"サイコロ数","durationLabel":"アニメーション時間","betLabel":"奇数 vs 偶数","odd":"奇数","even":"偶数","parityTitle":"奇偶レポート","lastResult":"前回結果","winner":"勝者","noResult":"なし","assetLoading":"読み込み中","assetReady":"準備完了","roll":"振る","rolling":"ロール中...","bannerReady":"準備ができたら「振る」を押してください。","bannerAssets":"読み込み中","bannerMissing":"読み込み中","bannerDone":"完了: 合計 {sum} · 出目 [{rolls}]","cumulativeTitle":"目ごとの累計回数","motionNote":"減らす設定が有効な場合、アニメーションは簡略化されます。","guideTitle":"ガイド","guideSubtitle":"サイコロツールはブラウザ内だけで動作し、各出目、合計、平均、履歴をその場で確認できます。","guideStep1Title":"1. 個数を選ぶ","guideStep1Body":"1回で振るサイコロの数を1〜12個から選びます。","guideStep2Title":"2. 速度を調整する","guideStep2Body":"すぐ確認したい時と見せながら使いたい時でアニメーション時間を調整します。","guideStep3Title":"3. 結果を保存する","guideStep3Body":"各出目、合計、平均、履歴を確認し、必要ならCSVで保存します。","footerCopy":"制作: Juntae Ko","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面終了","fullscreenUnsupported":"このブラウザは全画面に対応していません。","fullscreenFailed":"全画面切替に失敗しました。","runLabel":"回","countShort":"数","rollsShort":"出目","series":{"keyword":"サイコロの奇数・偶数ゲーム","title":"奇数・偶数ゲーム","free":"自由に振る","first":"{n}点先取","reset":"やり直す","next":"次の対戦を準備","again":"この対戦の得点を0に戻しますか？ これまでの履歴は残ります。","game":"対戦","goal":"目標点","score":"得点","champion":"対戦の勝者","pair":"Excelの2セルを貼り付けます。1人目が奇数、2人目が偶数です。","desc":"3Dサイコロを1〜12個振って合計と平均を確認できます。奇数・偶数ゲームは2点、3点、5点先取から選べます。結果はExcelに保存できます。","lesson":"奇数・偶数ゲームの勝ち方は？","example":"2と5なら合計7で奇数に1点。次に3と3が出ると合計6で偶数にも1点が入り、同点です。2点先取なら次の1投で勝負が決まります。次の対戦を始めても履歴は残ります。","two":"2セルだけ貼り付けてください。名前はそれぞれ120文字までです。","include":"名前も保存する","fail":"保存できませんでした。名前の長さとブラウザーのダウンロード設定を確認してください。"}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>
@@ -700,6 +700,6 @@
     <a href="/ja/dice/">サイコロ</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

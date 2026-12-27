@@ -78,13 +78,19 @@
       const button=[$(dice?'roll-button':'flip-button'),$(dice?'roll-button-mobile':'flip-button-mobile')].find(item=>item?.getClientRects().length);
       if(!button)return;
       button.focus({preventScroll:true});
-      button.scrollIntoView({block:'center'});
+      (button.closest('#coin-stage-panel,#dice-stage-panel')||button).scrollIntoView({block:'center',behavior:'instant'});
     };
   }else use.hidden=true;
   document.addEventListener('rp:'+kind+'-result',({detail})=>{
     const roll=O.record(kind,detail,observations);
     if(!roll)return;
     if(roll.n===Number(count.value))render(false);else setup(roll.n);
+  });
+  if(!dice)document.addEventListener('rp:coin-log',({detail})=>{
+    if(!Array.isArray(detail))return;
+    observations.clear();
+    for(const result of detail)O.record(kind,result,observations);
+    render(false);
   });
   $('oc-export').onclick=()=>{
     const {model,event}=data();

@@ -46,13 +46,13 @@
     const t=JSON.parse($('wheel-actions-copy').textContent);
     const nav=$('rp-next-tools'),excel=document.createElement('button'),csv=$('export-history');
     excel.type='button';excel.id='rp-excel';excel.textContent='Excel';
-    excel.title=t.excel;excel.setAttribute('aria-label',t.excel);
+    excel.title=t.excel;excel.setAttribute('aria-label',/excel/i.test(t.excel)?t.excel:'Excel · '+t.excel);
     $('rp-bridge').append(nav);
     csv.before(excel);
     const group=document.createElement('div');
     group.className='rp-exports';
     excel.before(group);group.append(excel,csv);
-    csv.setAttribute('aria-label',t.csv);
+    csv.setAttribute('aria-label',/csv/i.test(t.csv)?t.csv:'CSV · '+t.csv);
     csv.textContent='CSV';csv.title=t.csv;
     excel.onclick=()=>{
       if(state.busy||!state.history.length)return;

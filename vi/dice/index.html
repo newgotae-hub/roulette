@@ -7,9 +7,6 @@
 
   <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
-    <link rel="dns-prefetch" href="https://flagcdn.com">
-
   <title>Gieo xúc xắc · Trò chơi xúc xắc chẵn lẻ | Randomly Pick</title>
   <meta id="meta-description" name="description" content="Gieo cùng lúc 1 đến 12 viên xúc xắc 3D để xem tổng và trung bình. Chơi chẵn lẻ đến 2, 3 hoặc 5 điểm rồi lưu kết quả vào Excel." />
   <meta name="keywords" content="Tung Xúc Xắc, random picker, randomly pick" />
@@ -72,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-  <script defer src="https://code.iconify.design/iconify-icon/1.0.7/iconify-icon.min.js"></script>
-  <script async type="module" src="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js"></script>
 
   <style>
     :root {
@@ -350,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -374,7 +369,7 @@
         <div class="flex items-center gap-2">
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
-              <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+              <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#maximize"></use></svg>
               <span id="fullscreen-label">Toàn màn hình</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
@@ -385,7 +380,7 @@
           <div class="relative">
             <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Đổi ngôn ngữ">
               <span id="lang-button-label">Ngôn ngữ</span>
-              <img id="lang-current-flag" src="https://flagcdn.com/w20/vn.png" alt="Tiếng Việt" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             </button>
             <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
               <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Tìm ngôn ngữ">
@@ -423,10 +418,13 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[450px] lg:h-[640px]">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:settings-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#settings-2"></use></svg>
                 <span id="controls-title">Cài đặt</span>
               </h2>
-              <span id="asset-status" class="text-xs font-medium text-slate-500 bg-slate-100 border border-slate-200 px-2 py-0.5 rounded-full">Đang tải</span>
+              <!--chance-toggle--><div id="rp-appearance" data-model="/dice.glb" data-viewer="https://unpkg.com/@google/model-viewer@3.5.0/dist/model-viewer.min.js">
+    <button type="button" id="rp-detail" role="switch" aria-checked="false" title="Xúc xắc đen · 1,49 MB"><span>Xúc xắc đen</span><i aria-hidden="true"></i></button>
+    <p role="status" id="rp-model-note" hidden>Không tải được mẫu 3D. Bạn vẫn có thể chơi với giao diện mặc định.</p>
+  </div><!--/chance-toggle-->
             </div>
 
             <div class="p-4 space-y-2.5">
@@ -492,7 +490,7 @@
           <div class="dice-panel bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col h-full">
             <div class="p-4 border-b border-slate-100 flex items-center justify-between bg-slate-50/60">
               <h2 class="text-sm font-semibold tracking-tight flex items-center gap-2">
-                <iconify-icon icon="solar:dice-3-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
+                <svg class="rp-icon" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" viewBox="0 0 24 24"><use href="/assets/rp-icons.svg#dices"></use></svg>
                 <span id="cum-title">Tổng Hợp Số Lần Ra Mặt</span>
               </h2>
             </div>
@@ -583,7 +581,7 @@
             <li>Chọn số xúc xắc bạn muốn tung cùng lúc.</li>
             <li>Điều chỉnh thời gian hoạt ảnh theo cách bạn muốn sử dụng.</li>
             <li>Nhấn nút tung và xem từng kết quả, tổng, trung bình cùng báo cáo chẵn/lẻ.</li>
-            <li>Mở bảng lịch sử và xuất CSV nếu muốn lưu lại phiên làm việc.</li>
+            <li>Chọn Excel hoặc CSV trong lịch sử.</li>
           </ul>
         </div>
         <div>
@@ -604,7 +602,7 @@
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Tôi có thể lưu lịch sử lượt tung không?</summary>
-              <p class="mt-2 text-sm text-slate-600">Có. Mỗi lượt đều nằm trong lịch sử và có thể xuất ra CSV.</p>
+              <p class="mt-2 text-sm text-slate-600">Theo mặc định, tệp không chứa tên. Để lưu tên của cả hai người chơi và người thắng, hãy chọn mục thêm tên trước khi tải tệp Excel hoặc CSV.</p>
             </details>
             <details class="rounded-lg border border-slate-200 p-3">
               <summary class="cursor-pointer text-sm font-medium text-slate-900">Dữ liệu của tôi có bị gửi tới máy chủ bên ngoài không?</summary>
@@ -664,7 +662,7 @@
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Trò chơi bốc thăm"><a href="/vi/party/">Trò chơi bốc thăm</a><a href="/vi/pinball-picker/">Bốc thăm bằng bi</a><a href="/vi/random-group-game/">Chia nhóm ngẫu nhiên</a><a href="/vi/duck-race/">Đua vịt</a><a href="/vi/random-order/">Xếp thứ tự ngẫu nhiên</a><a href="/vi/circle-escape/">Đua cờ thoát vòng</a><a href="/vi/marble-race/">Đua bi theo tên</a><a href="/vi/seating-chart/">Sơ đồ chỗ ngồi trong lớp</a><a href="/vi/bracket-maker/">Tạo sơ đồ thi đấu loại trực tiếp</a><a href="/vi/round-robin/">Vòng tròn</a><a href="/vi/bingo-card-generator/">Bingo</a><a href="/vi/presentation-order/">Lượt trình bày</a><a href="/vi/weighted-wheel/">Vòng quay có trọng số</a><a href="/vi/classroom-jobs/">Trực nhật</a><a href="/vi/group-stage/">Vòng bảng</a><a href="/vi/raffle-tickets/">Tạo phiếu bốc thăm</a><a href="/vi/team-scoreboard/">Bảng điểm</a></nav><!--/draw-links--></main>
+  <!--draw-links--><nav class="draw-links" aria-label="Trò chơi bốc thăm"><a href="/vi/party/">Trò chơi bốc thăm</a><a href="/vi/pinball-picker/">Bốc thăm bằng bi</a><a href="/vi/random-group-game/">Chia nhóm ngẫu nhiên</a><a href="/vi/duck-race/">Đua vịt</a><a href="/vi/random-order/">Xếp thứ tự ngẫu nhiên</a><a href="/vi/circle-escape/">Đua cờ thoát vòng</a><a href="/vi/marble-race/">Đua bi theo tên</a><a href="/vi/seating-chart/">Sơ đồ chỗ ngồi trong lớp</a><a href="/vi/bracket-maker/">Tạo sơ đồ thi đấu loại trực tiếp</a><a href="/vi/round-robin/">Vòng tròn</a><a href="/vi/bingo-card-generator/">Bingo</a><a href="/vi/presentation-order/">Lượt trình bày</a><a href="/vi/weighted-wheel/">Vòng quay có trọng số</a><a href="/vi/classroom-jobs/">Trực nhật</a><a href="/vi/group-stage/">Vòng bảng</a><a href="/vi/raffle-tickets/">Tạo phiếu bốc thăm</a><a href="/vi/team-scoreboard/">Bảng điểm</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -687,10 +685,12 @@
   <script src="/assets/js/dice-orientation.js"></script>
   <script src="/assets/js/randomness-note.js"></script>
 
-  <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Vòng quay","navLotto":"Bốc thăm","navHistory":"Cầu thang","navCoin":"Tung xu","navDice":"Xúc xắc","mnavSpin":"Vòng quay","mnavLotto":"Bốc thăm","mnavHistory":"Cầu thang","mnavCoin":"Xu","mnavDice":"Xúc xắc","languageButton":"Ngôn ngữ","languageSearchPh":"Tìm ngôn ngữ","controlsTitle":"Cài đặt","countLabel":"Số lượng xúc xắc","durationLabel":"Thời gian animation","betLabel":"Lẻ vs Chẵn","odd":"Lẻ","even":"Chẵn","parityTitle":"Báo Cáo Lẻ/Chẵn","lastResult":"Kết quả gần nhất","winner":"Người thắng","noResult":"-","assetLoading":"Đang tải","assetReady":"Sẵn sàng","roll":"Tung","rolling":"Đang tung...","bannerReady":"Nhấn \"Tung\" khi đã sẵn sàng.","bannerAssets":"Đang tải","bannerMissing":"Đang tải","bannerDone":"Hoàn tất: Tổng {sum} · Kết quả [{rolls}]","cumulativeTitle":"Tổng Hợp Số Lần Ra Mặt","motionNote":"Khi bật giảm chuyển động, animation sẽ được đơn giản hóa.","guideTitle":"Hướng dẫn Tung Xúc Xắc","guideSubtitle":"Công cụ xúc xắc chạy cục bộ trên trình duyệt và hiển thị từng mặt, tổng, trung bình cùng lịch sử trong một màn hình.","guideStep1Title":"1. Chọn số xúc xắc","guideStep1Body":"Chọn từ 1 đến 12 xúc xắc cho một lượt tung.","guideStep2Title":"2. Điều chỉnh nhịp","guideStep2Body":"Chỉnh thời gian hoạt ảnh theo nhu cầu xem nhanh hoặc trình bày rõ hơn.","guideStep3Title":"3. Xem và lưu","guideStep3Body":"Kiểm tra từng mặt, tổng, trung bình rồi xuất lịch sử sang CSV nếu cần.","footerCopy":"Được tạo bởi Juntae Ko","footerTerms":"Điều khoản sử dụng","footerPrivacy":"Chính sách quyền riêng tư","footerContact":"Liên hệ","fullscreenHint":"Nhấn toàn màn hình để vào chế độ tập trung.","fullscreen":"Toàn màn hình","fullscreenExit":"Thoát toàn màn hình","fullscreenUnsupported":"Trình duyệt này không hỗ trợ toàn màn hình.","fullscreenFailed":"Không thể chuyển sang toàn màn hình.","runLabel":"Lượt","countShort":"SL","rollsShort":"Giá trị","series":{"keyword":"Trò chơi xúc xắc chẵn lẻ","title":"Chẵn hay lẻ","free":"Gieo tự do","first":"Đạt {n} điểm","reset":"Chơi lại","next":"Chuẩn bị trận mới","again":"Đặt lại điểm trận này về 0? Lịch sử gieo vẫn được giữ trên trang.","game":"Trận","goal":"Mục tiêu","score":"Điểm","champion":"Bên thắng trận","pair":"Dán hai ô từ Excel. Tên đầu tiên chơi bên lẻ, tên thứ hai chơi bên chẵn.","desc":"Gieo cùng lúc 1 đến 12 viên xúc xắc 3D để xem tổng và trung bình. Chơi chẵn lẻ đến 2, 3 hoặc 5 điểm rồi lưu kết quả vào Excel.","lesson":"Ai thắng trò chơi xúc xắc chẵn lẻ?","example":"Gieo được 2 và 5 thì tổng là 7, bên lẻ được một điểm. Hai mặt 3 có tổng là 6 nên bên chẵn gỡ hòa. Nếu mục tiêu là 2 điểm, lượt gieo tiếp theo sẽ phân thắng bại. Lịch sử vẫn còn khi bắt đầu trận mới.","fail":"Không lưu được tệp. Hãy kiểm tra độ dài tên và cài đặt tải xuống."}}</script>
+  <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
+  <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
+  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Vòng quay","navLotto":"Bốc thăm","navHistory":"Cầu thang","navCoin":"Tung xu","navDice":"Xúc xắc","mnavSpin":"Vòng quay","mnavLotto":"Bốc thăm","mnavHistory":"Cầu thang","mnavCoin":"Xu","mnavDice":"Xúc xắc","languageButton":"Ngôn ngữ","languageSearchPh":"Tìm ngôn ngữ","controlsTitle":"Cài đặt","countLabel":"Số lượng xúc xắc","durationLabel":"Thời gian animation","betLabel":"Lẻ vs Chẵn","odd":"Lẻ","even":"Chẵn","parityTitle":"Báo Cáo Lẻ/Chẵn","lastResult":"Kết quả gần nhất","winner":"Người thắng","noResult":"-","assetLoading":"Đang tải","assetReady":"Sẵn sàng","roll":"Tung","rolling":"Đang tung...","bannerReady":"Nhấn \"Tung\" khi đã sẵn sàng.","bannerAssets":"Đang tải","bannerMissing":"Đang tải","bannerDone":"Hoàn tất: Tổng {sum} · Kết quả [{rolls}]","cumulativeTitle":"Tổng Hợp Số Lần Ra Mặt","motionNote":"Khi bật giảm chuyển động, animation sẽ được đơn giản hóa.","guideTitle":"Hướng dẫn Tung Xúc Xắc","guideSubtitle":"Công cụ xúc xắc chạy cục bộ trên trình duyệt và hiển thị từng mặt, tổng, trung bình cùng lịch sử trong một màn hình.","guideStep1Title":"1. Chọn số xúc xắc","guideStep1Body":"Chọn từ 1 đến 12 xúc xắc cho một lượt tung.","guideStep2Title":"2. Điều chỉnh nhịp","guideStep2Body":"Chỉnh thời gian hoạt ảnh theo nhu cầu xem nhanh hoặc trình bày rõ hơn.","guideStep3Title":"3. Xem và lưu","guideStep3Body":"Kiểm tra từng mặt, tổng, trung bình rồi xuất lịch sử sang CSV nếu cần.","footerCopy":"Được tạo bởi Juntae Ko","footerTerms":"Điều khoản sử dụng","footerPrivacy":"Chính sách quyền riêng tư","footerContact":"Liên hệ","fullscreenHint":"Nhấn toàn màn hình để vào chế độ tập trung.","fullscreen":"Toàn màn hình","fullscreenExit":"Thoát toàn màn hình","fullscreenUnsupported":"Trình duyệt này không hỗ trợ toàn màn hình.","fullscreenFailed":"Không thể chuyển sang toàn màn hình.","runLabel":"Lượt","countShort":"SL","rollsShort":"Giá trị","series":{"keyword":"Trò chơi xúc xắc chẵn lẻ","title":"Chẵn hay lẻ","free":"Gieo tự do","first":"Đạt {n} điểm","reset":"Chơi lại","next":"Chuẩn bị trận mới","again":"Đặt lại điểm trận này về 0? Lịch sử gieo vẫn được giữ trên trang.","game":"Trận","goal":"Mục tiêu","score":"Điểm","champion":"Bên thắng trận","pair":"Dán hai ô từ Excel. Tên đầu tiên chơi bên lẻ, tên thứ hai chơi bên chẵn.","desc":"Gieo cùng lúc 1 đến 12 viên xúc xắc 3D để xem tổng và trung bình. Chơi chẵn lẻ đến 2, 3 hoặc 5 điểm rồi lưu kết quả vào Excel.","lesson":"Ai thắng trò chơi xúc xắc chẵn lẻ?","example":"Gieo được 2 và 5 thì tổng là 7, bên lẻ được một điểm. Hai mặt 3 có tổng là 6 nên bên chẵn gỡ hòa. Nếu mục tiêu là 2 điểm, lượt gieo tiếp theo sẽ phân thắng bại. Lịch sử vẫn còn khi bắt đầu trận mới.","two":"Chỉ dán hai ô, mỗi tên tối đa 120 ký tự.","include":"Lưu cả tên vào tệp","fail":"Không lưu được tệp. Hãy kiểm tra độ dài tên và cài đặt tải xuống."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
-  <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
+  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
   <nav aria-label="Công cụ liên quan" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Công cụ liên quan</strong>
     <a href="/vi/" style="margin-right:12px">Vòng quay</a>
@@ -700,6 +700,6 @@
     <a href="/vi/dice/">Xúc xắc</a>
   </nav>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=f2d0d7f44d"></script>
+  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
 </body>
 </html>

@@ -56,6 +56,22 @@
     '<dialog id="rp-award" aria-labelledby="rp-result"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
     '<div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button></div></dialog>';
   const text=$('participant-list'), sound=$('sound-toggle'), dup=$('allow-duplicates'), exclude=$('auto-exclude');
+  // Match keyboard order to the first task. Keep the same inputs on rotation.
+  const editor=$('roulette-controls'),stage=$('roulette-center'),settings=$('rp-settings');
+  const compact=matchMedia('(max-width:630px)');
+  function arrange(){
+    if(compact.matches){
+      stage.after(settings);
+      settings.setAttribute('role','group');
+      settings.setAttribute('aria-label',L[5]);
+    }else{
+      settings.removeAttribute('role');settings.removeAttribute('aria-label');
+      editor.append(settings);
+    }
+  }
+  stage.before(editor);
+  arrange();
+  compact.addEventListener?.('change',arrange);
   const spinLabel=$('spin-button').querySelector('span'), readyLabel=spinLabel.textContent;
   const canvas=$('wheel'),ctx=canvas.getContext('2d'), award=$('rp-award');
   const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false,previous:-1};
@@ -125,7 +141,23 @@
   const nextTools=window.RPWheelActions;
   if(nextTools)nextTools.panel=nextTools.attach({state,base,notify:message=>sayStatus(message,'error'),blocked:storageError});
   const records=window.RPRecords?.attach($('history-list'),()=>state.history.map(({name,time},i)=>[i+1,name,time,'',0]));
+  const log=$('history-list'),back=document.createElement('button');
+  let removed=null;
+  back.type='button';back.id='rp-undo-record';back.hidden=true;
+  back.innerHTML=say('rotate-ccw',16);
+  back.append(document.createTextNode(copy.undoRecord));
+  log.before(back);
+  log.setAttribute('role','group');log.setAttribute('aria-labelledby','rp-history-title');
+  back.onclick=()=>{
+    if(!removed||state.busy)return;
+    const {item,pos}=removed;
+    state.history.splice(pos,0,item);removed=null;
+    history();
+    log.children[state.history.length-pos-1]?.querySelector('button')?.focus();
+  };
   function history(){
+    back.hidden=!removed;
+    log.tabIndex=state.history.length?0:-1;
     if(records)records.hidden=!state.history.length;
     const pane=$('history-list');pane.replaceChildren();$('rp-wins').textContent=state.history.length;
     $('export-history').disabled=!state.history.length;
@@ -135,17 +167,23 @@
       const row=document.createElement('div');row.className='rp-row rp-winner';
       row.innerHTML='<small></small><strong></strong><time></time><button type="button">'+say('x',16)+'</button>';
       row.children[0].textContent=i+1;row.children[1].textContent=name;row.children[2].textContent=time;
-      row.lastChild.setAttribute('aria-label',copy.historyDeleteAria+' '+(i+1));row.lastChild.onclick=()=>{state.history.splice(i,1);history()};
+      row.lastChild.setAttribute('aria-label',copy.historyDeleteAria+' '+(i+1));row.lastChild.disabled=state.busy;
+      row.lastChild.onclick=()=>{
+        if(state.busy)return;
+        removed={item:state.history.splice(i,1)[0],pos:i};
+        history();back.focus({preventScroll:true});
+      };
       pane.prepend(row);
     });
   }
   const tally=$('participant-count');
-  text.placeholder=ko?'엑셀 명단을 붙여넣으세요.\n\n직접 입력할 때는 줄바꿈이나 쉼표로 구분하세요.':copy.textareaPlaceholder;
+  text.placeholder=copy.textareaPlaceholder;
   function setList(list,example=false,updateText=true){
     if(state.busy)return;
     state.example=example;state.raw=list.slice();state.entries=dup.checked?state.raw.slice():[...new Set(state.raw)];
     if(updateText)paste.replace(text,state.raw,example);
     const count=state.entries.length;tally.textContent=count;
+    editor.classList.toggle('has-entries',count>0);
     $('rp-to-teams').disabled=count<2;$('rp-shuffle').disabled=count<2;$('reset-list').disabled=!text.value;
     $('rp-sample').hidden=!!count&&!example;$('rp-sample').disabled=example;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
@@ -185,12 +223,18 @@
     });
   });
   document.querySelectorAll('.rp-wheel-layout [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
-  $('spin-duration').oninput=()=>$('spin-duration-label').textContent=renderString(copy.seconds,'value',$('spin-duration').value);
+  $('spin-duration').oninput=()=>{
+    const field=$('spin-duration');
+    const value=renderString(copy.seconds,'value',field.value);
+    $('spin-duration-label').textContent=value;
+    field.setAttribute('aria-valuetext',value);
+    field.style.setProperty('--fill',100*(field.value-field.min)/(field.max-field.min)+'%');
+  };
   $('spin-duration').oninput();
   $('export-history').onclick=()=>{
     if(!state.history.length)return;
     const rows=[[lang==='ko'?'순번':'#',copy.rosterTitle,timeLabel],...state.history.map(({name,time},i)=>[i+1,name,time])];
-    const csv=rows.map(row=>row.map(x=>'"'+String(x).replace(/^[=+\-@\t\r]/,"'$&").replace(/"/g,'""')+'"').join(',')).join('\r\n');
+    const csv=rows.map(row=>row.map(x=>'"'+String(x).replace(/^(?=[\t\r\n]|\s*[=+\-@＝＋－＠])/u,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');
     const a=document.createElement('a');a.download='randomly-pick-'+Date.now()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
   let audio;
@@ -217,12 +261,14 @@
   }
   function lock(busy){
     state.busy=busy;
+    back.disabled=busy;
+    for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
     filePanel?.lock(busy);
     nextTools?.panel?.update();
     if(records)records.disabled=busy;
     spinLabel.textContent=busy?'…':readyLabel;
     for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;
-    if(!busy){$('rp-to-teams').disabled=state.entries.length<2;$('rp-shuffle').disabled=state.entries.length<2;$('rp-sample').disabled=state.example}
+    if(!busy){$('reset-list').disabled=!text.value;$('rp-to-teams').disabled=state.entries.length<2;$('rp-shuffle').disabled=state.entries.length<2;$('rp-sample').disabled=state.example}
     app.classList.toggle('is-spinning',busy);
   }
   function without(index){
@@ -262,9 +308,9 @@
   }
   function spin(){
     if(state.busy||award.open)return;
-    document.dispatchEvent(new Event('rp:tool-start'));
     const n=state.entries.length;
     if(!n){sayStatus(copy.noParticipants,'error');text.focus();return}
+    document.dispatchEvent(new Event('rp:tool-start'));
     lock(true);sayStatus(copy.spinning);chime([440,554,659]);
     const auto=exclude.checked,seconds=Number($('spin-duration').value);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -289,7 +335,7 @@
   $('rp-remove').onclick=()=>{removeWinner();award.close()};
   $('rp-again').onclick=()=>{endAward();award.close();spin()};
   $('spin-button').onclick=spin;
-  $('spin-button').setAttribute('aria-label',copy.spinButtonLabel);
+  $('spin-button').setAttribute('aria-label',copy.spinButtonLabel.includes(readyLabel)?copy.spinButtonLabel:readyLabel+' · '+copy.spinButtonLabel);
   document.addEventListener('keydown',e=>{
     if(!e.repeat&&e.code==='Space'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target===document.body&&app.getBoundingClientRect().bottom>120){
       e.preventDefault();spin();
@@ -311,7 +357,7 @@
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
-      state.palette=settings.palette;state.history=past;state.previous=-1;
+      removed=null;state.palette=settings.palette;state.history=past;state.previous=-1;
       setList(names,example);history();
     }
   });

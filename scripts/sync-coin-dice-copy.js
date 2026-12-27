@@ -175,8 +175,9 @@ for (const rel of RELATIVE_FILES) {
   if (!content || !sectionLabels) throw new Error(`Missing ${tool} content for locale ${locale}.`);
 
   const sharedDice = tool === 'dice' && source.includes('/assets/js/dice-roll.js');
-  const { data, start, nextBlockIndex } = sharedDice
-    ? {data:JSON.parse(JSON.stringify(require('./dice-labels.json')))}
+  const sharedCoin = tool === 'coinflip' && source.includes('/assets/js/coin-flip.js');
+  const { data, start, nextBlockIndex } = sharedDice || sharedCoin
+    ? {data:JSON.parse(JSON.stringify(require(sharedCoin?'./coin-labels.json':'./dice-labels.json')))}
     : loadI18n(source);
   for (const lang of ALL_LOCALES) {
     const entry = data[lang];
@@ -192,7 +193,7 @@ for (const rel of RELATIVE_FILES) {
     entry.guideStep3Body = langCopy.steps[2].body;
   }
 
-  let nextSource = sharedDice ? source : `${source.slice(0, start)}const i18n = ${indentJson(data, 12)};\n\n            ${source.slice(nextBlockIndex)}`;
+  let nextSource = sharedDice || sharedCoin ? source : `${source.slice(0, start)}const i18n = ${indentJson(data, 12)};\n\n            ${source.slice(nextBlockIndex)}`;
   nextSource = replaceElementTextById(nextSource, 'hero-subtitle', content.heroSubtitle);
   nextSource = replaceElementTextById(nextSource, 'guide-subtitle', content.guideSubtitle);
   nextSource = replaceElementTextById(nextSource, 'g1t', content.steps[0].title);
@@ -211,13 +212,27 @@ for (const rel of RELATIVE_FILES) {
     dice: currentEntry.navDice
   };
   const adsenseHtml = buildAdsenseSection(locale, tool, labels, content, sectionLabels);
-  nextSource = replaceHtmlBetweenMarkers(nextSource, '<!-- adsense-content-start -->', '<!-- adsense-content-end -->', adsenseHtml);
+  // The editorial notes, local hub links and worked examples following the
+  // common FAQ are curated separately. Only replace the shared introduction.
+  if (nextSource.includes('data-tool-editorial="1"')) {
+    const intro=/<section\b[^>]*data-adsense-content="v2"[^>]*>[\s\S]*?<\/details>\s*<\/div>\s*<\/div>/;
+    const updated=adsenseHtml.match(intro)?.[0], before=nextSource.match(intro)?.[0];
+    if(!updated||!before||before.includes('data-tool-editorial')||
+       [updated,before].some(text=>(text.match(/<details\b/g)||[]).length!==4)){
+      throw Error('Unexpected FAQ structure in '+file);
+    }
+    nextSource=nextSource.replace(intro,()=>updated);
+  } else {
+    nextSource=replaceHtmlBetweenMarkers(nextSource,'<!-- adsense-content-start -->','<!-- adsense-content-end -->',adsenseHtml);
+  }
   nextSource = replaceRelatedToolsNav(nextSource, buildRelatedToolsNav(locale, labels, sectionLabels.relatedTools));
 
+  if (sharedCoin)nextSource=require('./outcome-section').outcomeSection(nextSource,locale,'coin');
   if (sharedDice) {
     nextSource = require('./outcome-section').outcomeSection(nextSource,locale,'dice');
     nextSource = require('./dice-panel').add(nextSource,locale);
   }
+  if (sharedCoin || sharedDice)nextSource = require('./chance-panel').add(nextSource,locale,sharedCoin);
   if (nextSource !== source) {
     fs.writeFileSync(file, nextSource, 'utf8');
     changed += 1;
