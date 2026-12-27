@@ -195,3 +195,27 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   #rpf-dialog .rpf-counts dt{min-width:0}
   #rpf-dialog .rpf-counts dd{font-size:18px;margin:0;flex:none}
 }
+
+/* Reuse the existing wheel footer, without adding any controls to the disc. */
+#rp-next-tools{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:inherit}
+#rp-next-tools a{display:inline-flex;align-items:center;justify-content:center;gap:7px;min-height:36px;line-height:1.35;color:#465164;font-size:14px;font-weight:600;text-align:center;overflow-wrap:anywhere}
+#rp-next-tools :is(span,svg),#rp-sheet-weighted :is(span,svg){min-width:0}
+#rp-next-tools svg,#rp-sheet-weighted svg{flex:none}
+#rp-next-tools a:hover{color:var(--rp-ink);text-decoration:underline;text-underline-offset:4px}
+#rp-next-tools a[aria-disabled="true"]{opacity:.55;cursor:default}
+#rp-next-tools a:focus-visible,#rp-sheet-weighted:focus-visible,.rp-exports button:focus-visible{outline:2px solid #49618b;outline-offset:2px;border-radius:7px}
+.rp-exports{display:flex;flex-wrap:wrap;gap:5px;margin-inline-start:auto}
+.rp-exports :is(#rp-excel,#export-history){color:#334059;background:#f5f7fa;border:1px solid #dfe4eb;border-radius:9px;padding:5px 9px;min-height:35px;font-size:13px;font-weight:630;line-height:1.35}
+.rp-exports :is(#rp-excel,#export-history):enabled:hover{background:#ebeff4}
+.rp-exports :is(#rp-excel,#export-history):disabled{color:#697589;background:#fafbfd;border-color:#e8ebf1}
+#rp-sheet-dialog #rp-sheet-weighted{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;line-height:1.4;text-align:start;min-height:44px;margin:14px 0 4px;max-width:100%;color:#294a74;background:none;border:none;overflow-wrap:anywhere}
+#rp-sheet-dialog #rp-sheet-weighted:hover span{text-decoration:underline;text-underline-offset:4px}
+#rp-sheet-dialog :is(#rp-sheet-weighted,#rp-sheet-weighted-error)[hidden]{display:none!important}
+#rp-sheet-dialog #rp-sheet-weighted-error{color:#963b19}
+:lang(ar) :is(#rp-next-tools a,#rp-sheet-weighted) svg:last-child{transform:scaleX(-1)}
+@media(max-width:760px){
+  #rp-next-tools{flex:1 1 100%;gap:6px 16px}
+  #rp-next-tools a{min-height:42px;font-size:13px;padding-inline:4px}
+  #rp-bridge{row-gap:2px}
+  .rp-exports :is(#rp-excel,#export-history){min-height:41px}
+}

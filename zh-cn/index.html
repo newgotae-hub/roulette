@@ -194,8 +194,8 @@
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
-  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-cn.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=b279280cb0">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-cn.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -271,7 +271,7 @@
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="在其他工具中使用此名单"><a href="/zh-cn/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>概率转盘</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/zh-cn/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>发言顺序</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">转盘抽奖使用指南</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">从输入名单到保存中奖记录，全部在同一页面完成。</p>
@@ -286,7 +286,7 @@
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                         <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">3. 保存结果</h3>
-                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">中奖历史可按顺序和时间导出为CSV。</p>
+                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">在记录中查看抽取顺序和时间。要保留 007 这样的前导零，请保存为 Excel。也可以下载 CSV。</p>
                     </article>
                 </div><!--wheel-file-help--><section class="rpf-help"><h3>重复使用名单或继续抽奖</h3><p>第一次抽奖前，在“保存或打开”中单独保存名单。中途休息时，连同中奖记录一起保存，已排除的参与者就不会重新加入。打开文件也会恢复重复参与、自动排除、旋转时间和配色。音效沿用当前设备的设置。</p></section><!--/wheel-file-help-->
                 <div class="mt-8">
@@ -451,7 +451,7 @@
 
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick","metaDescription":"从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。","metaOgTitle":"随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick","metaOgDescription":"从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。","metaTwitterTitle":"随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick","metaTwitterDescription":"从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。","navSpin":"转盘","navLotto":"幸运抽签","navHistory":"爬梯抽签","navCoin":"抛硬币","navDice":"掷骰子","navGuide":"指南","languageButton":"语言","languageSearchPh":"搜索语言","spinButtonLabel":"开始","heroTitle":"随机抽奖转盘","heroSubtitle":"粘贴名单后立即开始抽选，适合活动与课堂。","rosterTitle":"参与者名单","resetLabel":"重置","applyLabel":"应用","autoExcludeLabel":"中奖者自动排除","allowDuplicatesLabel":"允许重复","soundLabel":"音效","durationLabel":"抽奖时长","historyTitle":"中奖记录","exportLabel":"导出 CSV","guideTitle":"转盘抽奖使用指南","guideSubtitle":"从输入名单到保存中奖记录，全部在同一页面完成。","guideStep1Title":"1. 输入名单","guideStep1Body":"支持空格、逗号、换行、Tab等分隔符。","guideStep2Title":"2. 开始转盘","guideStep2Body":"可调节转动时长、音效和自动排除中奖者。","guideStep3Title":"3. 保存结果","guideStep3Body":"中奖历史可按顺序和时间导出为CSV。","faqTitle":"常见问题","faq1Q":"支持哪些输入格式？","faq1A":"支持换行、空格、逗号、Tab、分号、斜杠和竖线。","faq2Q":"可以自动排除中奖者吗？","faq2A":"可以，开启后下一轮将自动排除已中奖姓名。","faq3Q":"结果能在Excel中打开吗？","faq3A":"可以，点击历史面板中的导出CSV即可。","faq4Q":"什么是随机转盘？","faq4A":"随机转盘是从你的名单中随机选出一个结果的数字工具。","faq5Q":"它如何工作？","faq5A":"输入名单后点击旋转，系统会自动选出一位结果。","faq6Q":"公平吗？","faq6A":"默认情况下，每个有效选项概率相同。","faq7Q":"可以用于活动抽奖吗？","faq7A":"可以，适用于抽奖、课堂互动和活动现场。","faq8Q":"我的数据如何处理？","faq8A":"数据仅在浏览器本地处理，不会发送到外部服务器。","footerTerms":"使用条款","footerPrivacy":"隐私政策","footerContact":"联系我们","textareaPlaceholder":"请输入姓名。支持空格、逗号、换行、分号等多种分隔符！","bannerReady":"请先应用名单，再点击 SPIN。","count":"共 {count} 项","seconds":"{value}秒","wheelEmptyTitle":"请输入参与者","wheelEmptySub":"在左侧输入或粘贴姓名","historyEmpty":"暂无中奖记录。","historyDeleteAria":"删除记录","resetDone":"名单已重置。","needAtLeastOne":"请至少输入1名参与者。","applied":"已应用 {count} 项，点击 SPIN 开始。","noParticipants":"当前没有可抽取对象，请先应用名单。","spinning":"抽奖中...","winner":"中奖者: {name}","noExport":"没有可导出的历史记录。","fullscreenHint":"点击全屏进入专注模式。","fullscreen":"全屏","fullscreenExit":"退出全屏","fullscreenUnsupported":"当前浏览器不支持全屏。","fullscreenFailed":"切换全屏失败。"}</script>
+    <script type="application/json" id="rp-copy">{"title":"随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick","metaDescription":"从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。","metaOgTitle":"随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick","metaOgDescription":"从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。","metaTwitterTitle":"随机抽奖转盘 · 在线姓名抽取器 | Randomly Pick","metaTwitterDescription":"从 Excel 粘贴名单，转动转盘随机抽取中奖者。可设置是否允许重复参与、自动排除已中奖者，并将抽奖记录导出为 CSV。","navSpin":"转盘","navLotto":"幸运抽签","navHistory":"爬梯抽签","navCoin":"抛硬币","navDice":"掷骰子","navGuide":"指南","languageButton":"语言","languageSearchPh":"搜索语言","spinButtonLabel":"开始","heroTitle":"随机抽奖转盘","heroSubtitle":"粘贴名单后立即开始抽选，适合活动与课堂。","rosterTitle":"参与者名单","resetLabel":"重置","applyLabel":"应用","autoExcludeLabel":"中奖者自动排除","allowDuplicatesLabel":"允许重复","soundLabel":"音效","durationLabel":"抽奖时长","historyTitle":"中奖记录","exportLabel":"导出 CSV","guideTitle":"转盘抽奖使用指南","guideSubtitle":"从输入名单到保存中奖记录，全部在同一页面完成。","guideStep1Title":"1. 输入名单","guideStep1Body":"支持空格、逗号、换行、Tab等分隔符。","guideStep2Title":"2. 开始转盘","guideStep2Body":"可调节转动时长、音效和自动排除中奖者。","guideStep3Title":"3. 保存结果","guideStep3Body":"在记录中查看抽取顺序和时间。要保留 007 这样的前导零，请保存为 Excel。也可以下载 CSV。","faqTitle":"常见问题","faq1Q":"支持哪些输入格式？","faq1A":"支持换行、空格、逗号、Tab、分号、斜杠和竖线。","faq2Q":"可以自动排除中奖者吗？","faq2A":"可以，开启后下一轮将自动排除已中奖姓名。","faq3Q":"结果能在Excel中打开吗？","faq3A":"可以，点击历史面板中的导出CSV即可。","faq4Q":"什么是随机转盘？","faq4A":"随机转盘是从你的名单中随机选出一个结果的数字工具。","faq5Q":"它如何工作？","faq5A":"输入名单后点击旋转，系统会自动选出一位结果。","faq6Q":"公平吗？","faq6A":"默认情况下，每个有效选项概率相同。","faq7Q":"可以用于活动抽奖吗？","faq7A":"可以，适用于抽奖、课堂互动和活动现场。","faq8Q":"我的数据如何处理？","faq8A":"数据仅在浏览器本地处理，不会发送到外部服务器。","footerTerms":"使用条款","footerPrivacy":"隐私政策","footerContact":"联系我们","textareaPlaceholder":"请输入姓名。支持空格、逗号、换行、分号等多种分隔符！","bannerReady":"请先应用名单，再点击 SPIN。","count":"共 {count} 项","seconds":"{value}秒","wheelEmptyTitle":"请输入参与者","wheelEmptySub":"在左侧输入或粘贴姓名","historyEmpty":"暂无中奖记录。","historyDeleteAria":"删除记录","resetDone":"名单已重置。","needAtLeastOne":"请至少输入1名参与者。","applied":"已应用 {count} 项，点击 SPIN 开始。","noParticipants":"当前没有可抽取对象，请先应用名单。","spinning":"抽奖中...","winner":"中奖者: {name}","noExport":"没有可导出的历史记录。","fullscreenHint":"点击全屏进入专注模式。","fullscreen":"全屏","fullscreenExit":"退出全屏","fullscreenUnsupported":"当前浏览器不支持全屏。","fullscreenFailed":"切换全屏失败。"}</script>
 <nav aria-label="相关工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相关工具</strong>
     <a href="/zh-cn/" style="margin-right:12px">转盘</a>
@@ -483,7 +483,10 @@
 </div>
 <p id="rpf-error" role="alert" hidden data-invalid="请选择此转盘保存的 JSON 文件。当前名单和记录未变。" data-limit="文件上限为 4 MB，名单和记录各限 10,000 条。请缩短过长的条目。"></p>
 </dialog>
-</template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><script src="/assets/js/pick-wheel.js?v=3320efb78a"></script>
+</template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"zh-cn","winner":"中奖者或票号","columns":["轮次","参与编号","抽奖时间","奖品","领取状态"],"pending":"待领取","replaceFirst":"如需仅使用刚粘贴的项目和权重，请选择替换现有名单。","openWithout":"不导入名单，直接打开工具吗？","csv":"导出 CSV","excel":"全部保存到 Excel","error":"请检查列和参与码。最多可管理20,000条记录。","nameLimit":"每个选项请输入 1 到 80 个字符。","weighted-wheel":"请输入 1 到 200 个选项。","presentation-order":"每行输入一人或一组，最多 200 行。"}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
+<script src="/assets/js/wheel-actions.js?v=8c8a7cd6ab"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=d3615166e8"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">粘贴 Excel 名单</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">导入列</label><select id="rp-sheet-primary" data-all="所有单元格"></select></div>
@@ -493,7 +496,7 @@
 <div id="rp-sheet-preview"><div class="rp-sheet-label"><span>预览</span><span id="rp-sheet-duplicates" role="status" data-label="重复项 {n} 个" hidden></span></div>
 <div id="rp-sheet-values"></div></div>
 <p>姓名只在当前浏览器内处理。</p>
-<div class="rp-sheet-actions">
+<!--wa-sheet--><button type="button" id="rp-sheet-weighted" hidden><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>将选项和权重带到加权转盘</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button><p role="status" id="rp-sheet-weighted-error" hidden></p><!--/wa-sheet--><div class="rp-sheet-actions">
 <button type="button" id="rp-sheet-cancel">取消</button>
 <button type="button" id="rp-sheet-apply" data-label="应用">应用</button></div>
 </dialog><!--/sheet-choice--></body>

@@ -273,7 +273,7 @@
     checkpoint();restore(next);return true;
   }});
   E.keepOnLocaleChange(()=>model.total&&(!example||history.length)&&!busy?snapshot():null);
-  const resume=W.read(E.handoff('resume')?.data);
-  restore(resume||{rows:sample(),example:true,duration:5,history:[]});
+  const fromWheel=W.read(E.handoff('wheel')?.data),resume=W.read(E.handoff('resume')?.data);
+  restore(fromWheel||resume||{rows:sample(),example:true,duration:5,history:[]});
   if(document.fonts)document.fonts.ready.then(()=>{if(!busy)styleWheel()});
 })();

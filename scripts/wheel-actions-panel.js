@@ -1,0 +1,34 @@
+'use strict';
+const {esc,asset,icon,prefix}=require('./event-page');
+const copy=require('./wheel-actions-copy.json'),weighted=require('./weighted-copy.json');
+const talk=require('./presentation-copy.json'),records=require('./record-copy.json');
+const {data:prizeData}=require('./prize-panel');
+
+function add(page,lang){
+  const t=copy[lang],w=weighted[lang],p=talk[lang],r=records[lang];
+  const {columns,winner,pending}=prizeData(lang);
+  const base=prefix(lang);
+  const wrap=(id,source)=>`<!--wa-${id}-->${source}<!--/wa-${id}-->`;
+  let html=page.replace(/<!--wa-(\w+)-->[\s\S]*?<!--\/wa-\1-->/g,'');
+  const expr=/(<script type="application\/json" id="rp-copy">)([\s\S]*?)(<\/script>)/;
+  const data=JSON.parse(html.match(expr)[2]);
+  data.guideStep3Body=t.save;
+  html=html.replace(expr,(_,start,body,end)=>start+JSON.stringify(data).replaceAll('<','\\u003c')+end)
+    .replace(/(<p id="guide-step3-body"[^>]*>)[\s\S]*?(<\/p>)/,(_,begin,end)=>begin+esc(t.save)+end);
+  const ui={lang,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
+    nameLimit:w.invalidName,'weighted-wheel':w.range,'presentation-order':p.range};
+  const jump=(route,symbol,name)=>`<a href="${base}${route}/">${icon(symbol,17)}<span>${esc(name)}</span>${icon('arrow-right',16)}</a>`;
+  const nav=wrap('nav',`<nav id="rp-next-tools" aria-label="${esc(t.next)}">${jump('weighted-wheel','loader-pinwheel',w.nav)}${jump('presentation-order','timer',p.nav)}</nav>`);
+  const js=wrap('js',`<script type="application/json" id="wheel-actions-copy">${JSON.stringify(ui).replaceAll('<','\\u003c')}</script>
+${['pick-workbook','weighted-engine','wheel-actions'].map(name=>`<script src="${asset('/assets/js/'+name+'.js')}"></script>`).join('\n')}`);
+  const sheet=wrap('sheet',`<button type="button" id="rp-sheet-weighted" hidden>${icon('loader-pinwheel',17)}<span>${esc(t.withWeights)}</span>${icon('arrow-right',16)}</button><p role="status" id="rp-sheet-weighted-error" hidden></p>`);
+  const out=html.replace('<section id="guide"',s=>nav+s)
+    .replace('<div class="rp-sheet-actions">',s=>sheet+s)
+    .replace('<script src="/assets/js/pick-wheel.js',s=>js+s);
+  for(const id of ['rp-next-tools','rp-sheet-weighted','wheel-actions-copy']){
+    if(out.split('id="'+id+'"').length!==2)throw Error('Wheel actions '+id+' '+lang);
+  }
+  if(!ui.csv||!ui.nameLimit||!p.range||!ui.excel)throw Error('Wheel labels '+lang);
+  return out;
+}
+module.exports={add};

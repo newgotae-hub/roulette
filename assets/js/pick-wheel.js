@@ -122,11 +122,14 @@
     ctx.restore();
     canvas.setAttribute('aria-label',renderString(copy.count,'count',n));
   }
+  const nextTools=window.RPWheelActions;
+  if(nextTools)nextTools.panel=nextTools.attach({state,base,notify:message=>sayStatus(message,'error'),blocked:storageError});
   const records=window.RPRecords?.attach($('history-list'),()=>state.history.map(({name,time},i)=>[i+1,name,time,'',0]));
   function history(){
     if(records)records.hidden=!state.history.length;
     const pane=$('history-list');pane.replaceChildren();$('rp-wins').textContent=state.history.length;
     $('export-history').disabled=!state.history.length;
+    nextTools?.panel?.update();
     if(!state.history.length){const empty=document.createElement('div');empty.className='rp-empty';empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty);pane.append(empty);return}
     state.history.forEach(({name,time},i)=>{
       const row=document.createElement('div');row.className='rp-row rp-winner';
@@ -215,6 +218,7 @@
   function lock(busy){
     state.busy=busy;
     filePanel?.lock(busy);
+    nextTools?.panel?.update();
     if(records)records.disabled=busy;
     spinLabel.textContent=busy?'…':readyLabel;
     for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;

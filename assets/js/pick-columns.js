@@ -67,6 +67,7 @@
       data,primary,prefix,skip,swap,options,isReplacement,
       nameColumns:columnsFor(names),numberColumns:columnsFor(numbers)
     }):null;
+    const extras=field.id==='participant-list'?window.RPWheelActions?.panel?.sheet({data,primary,prefix,skip,swap,isReplacement,dialog:dlg}):null;
     let batch;
     el('primary-row').hidden=data.width===1;
     const before=field.value,from=field.selectionStart,to=field.selectionEnd;
@@ -76,6 +77,7 @@
       if(all||prefix.value===primary.value)prefix.value='';
       el('extra').hidden=!!batch||all||data.width<2;
       for(const opt of prefix.options)opt.hidden=opt.value===primary.value;
+      extras?.update();
       const entries=batch?.values||select(data,primary.value,prefix.value,skip.checked);
       const seen=entries.length-new Set(entries).size;
       repeat.hidden=seen===0;
@@ -90,7 +92,7 @@
       return entries;
     }
     function close(){
-      directory?.close();batch=null;
+      directory?.close();extras?.close();batch=null;
       dlg.onclose=null;dlg.oncancel=null;dlg.onchange=null;
       apply.onclick=el('cancel').onclick=null;
       primary.replaceChildren();prefix.replaceChildren();preview.replaceChildren();repeat.textContent='';

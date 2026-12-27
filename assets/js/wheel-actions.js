@@ -1,0 +1,129 @@
+/* The main wheel passes literal cells only after the host chooses a same-tab
+   destination. No personal text in links, analytics, or persistent storage. */
+(function(factory){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./weighted-engine'));
+  else window.RPWheelActions=factory(window.RPWeighted);
+})(function(W){
+  'use strict';
+  const weighted='weighted-wheel',presentation='presentation-order';
+  const weightTitle=/^(?:가중치|비율|확률|weights?|ratio|probability|重み|比率|权重|權重|peso|poids|gewicht|вес|الوزن|भार|bobot|ağırlık|trọng số|น้ำหนัก)$/iu;
+  const labelTitle=/^(?:항목|항목명|선택지|이름|name|item|label|choice|option|entry|名前|項目|选项|選項|姓名|opción|opção|choix|eintrag|scelta|keuze|вариант|seçenek|الخيار|विकल्प|pilihan|lựa chọn|ตัวเลือก)$/iu;
+  const heading=s=>String(s??'').trim().replace(/^AĞIRLIK$/u,'Ağırlık');
+  function sheetHeader(row){
+    if(!Array.isArray(row)||row.length<2)return null;
+    const cols=row.map(heading);
+    const weights=cols.flatMap((h,i)=>weightTitle.test(h)?[i]:[]);
+    if(weights.length!==1)return null;
+    return {name:cols.findIndex(h=>labelTitle.test(h)),weight:weights[0]};
+  }
+  function fromSheet(rows,name,weight,prefix=''){
+    if(!Number.isInteger(name)||!Number.isInteger(weight)||name===weight||
+      name<0||weight<0||String(weight)===prefix||!Array.isArray(rows)||rows.length<2||rows.length>W.limit+1)return null;
+    const entries=[];
+    for(let i=1;i<rows.length;i++){
+      const row=rows[i],extra=prefix!==''&&String(name)!==prefix?row[prefix]:'';
+      if(!row[name]||!row[weight])return null;
+      entries.push({name:extra?extra+' '+row[name]:row[name],weight:row[weight]});
+    }
+    return W.read({rows:entries,history:[],duration:5});
+  }
+  function packet(route,names,created){
+    if(![weighted,presentation].includes(route)||!Array.isArray(names)||!names.length||
+       !names.every(n=>typeof n==='string'&&n.trim()===n&&n&&!/[\r\n\t]/.test(n)))return null;
+    if(names.length>200)return {error:'range'};
+    if(route===presentation)return {created,names:names.slice()};
+    const rows=names.map(name=>({name,weight:'1'}));
+    const data=W.read({rows,history:[],duration:5});
+    return data?{created,data}:{error:'name'};
+  }
+  function workbook(history,t){
+    return {sheetName:t.winner,columns:t.columns,widths:[13,36,18,28,21],numericColumns:[0],rtl:t.lang==='ar',
+      rows:history.map(({name,time},i)=>[i+1,name,time,'',t.pending])};
+  }
+
+  function attach({state,base,notify,blocked}){
+    const $=id=>document.getElementById(id);
+    const t=JSON.parse($('wheel-actions-copy').textContent);
+    const nav=$('rp-next-tools'),excel=document.createElement('button'),csv=$('export-history');
+    excel.type='button';excel.id='rp-excel';excel.textContent='Excel';
+    excel.title=t.excel;excel.setAttribute('aria-label',t.excel);
+    $('rp-bridge').append(nav);
+    csv.before(excel);
+    const group=document.createElement('div');
+    group.className='rp-exports';
+    excel.before(group);group.append(excel,csv);
+    csv.setAttribute('aria-label',t.csv);
+    csv.textContent='CSV';csv.title=t.csv;
+    excel.onclick=()=>{
+      if(state.busy||!state.history.length)return;
+      try{window.PickWorkbook.download(workbook(state.history,t),'randomly-pick-wheel-'+Date.now())}
+      catch{notify(t.error)}
+    };
+    function update(){
+      excel.disabled=csv.disabled=state.busy||!state.history.length;
+      for(const a of nav.children)if(state.busy)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled');
+    }
+    function send(route,payload){
+      const key='rp:'+route+':wheel';
+      if(!payload||payload.error){
+        const problem=payload?.error==='name'?t.nameLimit:t[route];
+        notify(problem);
+        if(!window.confirm(problem+'\n\n'+t.openWithout))return false;
+        try{sessionStorage.removeItem(key)}catch{}
+        location.assign(base+route+'/');
+        return true;
+      }
+      try{
+        sessionStorage.setItem(key,JSON.stringify(payload));
+        location.assign(base+route+'/');
+        return true;
+      }catch{
+        try{sessionStorage.removeItem(key)}catch{}
+        notify(blocked);return false;
+      }
+    }
+    document.addEventListener('click',e=>{
+      const a=e.target.closest?.('a[href$="/weighted-wheel/"],a[href$="/presentation-order/"]');
+      if(!a||e.defaultPrevented||e.button!==0||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||
+         a.origin!==location.origin||a.target&&a.target!=='_self')return;
+      const route=a.pathname.split('/').filter(Boolean).pop();
+      if(![weighted,presentation].includes(route)||a.pathname!==base+route+'/')return;
+      if(state.busy){e.preventDefault();return}
+      if(!state.entries.length||state.example&&!nav.contains(a))return;
+      e.preventDefault();
+      send(route,packet(route,state.entries,Date.now()));
+    });
+    const api={
+      update,
+      sheet({data,primary,prefix,skip,swap,isReplacement,dialog}){
+        const action=$('rp-sheet-weighted'),error=$('rp-sheet-weighted-error');
+        const head=sheetHeader(data.rows[0]);
+        if(!action||!head)return;
+        if(head.name>=0){
+          primary.value=String(head.name);skip.checked=true;
+        }
+        let selection=null;
+        action.onclick=()=>{
+          if(!selection||state.busy||!dialog.open||!(isReplacement||swap.checked))return;
+          if(!send(weighted,{created:Date.now(),data:selection})){
+            error.hidden=false;error.textContent=blocked;
+          }else dialog.close();
+        };
+        return {
+          update(){
+            const proposed=skip.checked&&primary.value!=='all'?fromSheet(data.rows,Number(primary.value),head.weight,prefix.value):null;
+            // The pasted table has no weights for the pre-existing entries.
+            // Never drop those rows or silently assign them a probability.
+            selection=isReplacement||swap.checked?proposed:null;
+            error.hidden=!proposed||!!selection;
+            error.textContent=error.hidden?'':t.replaceFirst;
+            action.hidden=!selection;
+          },
+          close(){action.hidden=true;action.onclick=null;error.hidden=true;error.textContent='';selection=null}
+        };
+      }
+    };
+    return api;
+  }
+  return {packet,workbook,attach,fromSheet,sheetHeader};
+});

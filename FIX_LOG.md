@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Wheel exports and optional same-tab transfers
+
+- Added a real Excel workbook with five winner-ledger columns alongside the existing CSV download in all 18 languages. Entry labels, including leading zeroes and formula-shaped text, stay text.
+- The two links below the classic wheel carry its active list to the weighted wheel or presentation order. A recognized weights column opens a separate, explicit path. On a nonempty list it requires the replace choice. Overflow never silently truncates a roster. Names stay out of URLs and analytics.
+- Verified 324 ledger language pairs, both column orders in 18 locales, 400 transfer sizes, mobile navigation in all 18 locales, a browser XLSX/CSV round-trip, duplicate handling and the append/replace flow. Spin physics, deceleration and the original three-column layout are unchanged.
+
 ### Resume a draw without returning past winners
 
 - Keep each mode's previous winners out when a host edits, reorders, temporarily clears or switches lists. Reset explicitly restores eligibility without deleting the record. Generating a fresh ticket range honors the host's own exclusion choice.

@@ -209,9 +209,11 @@
     return true;
   }});
   E.keepOnLocaleChange(()=>valid()?snapshot():null);
-  const incoming=E.handoff('teams'),resume=P.read(E.handoff('resume')?.data);
+  const fromWheel=E.handoff('wheel'),incoming=E.handoff('teams'),resume=P.read(E.handoff('resume')?.data);
   const imported=incoming&&P.validNames(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length);
-  if(imported){
+  if(P.validNames(fromWheel?.names)){
+    load(P.initial(fromWheel.names));
+  }else if(imported){
     const base=P.initial(incoming.names,incoming.teams);
     const {budget,gap,duration}=incoming;
     load(P.read({...base,budget,gap,duration})||base);

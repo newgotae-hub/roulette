@@ -1,0 +1,129 @@
+'use strict';
+const fs=require('node:fs'),A=require('node:assert/strict'),vm=require('node:vm');
+const {asset,prefix}=require('./event-page'),{ALL_LOCALES:langs}=require('./legal-shared');
+const F=require('../assets/js/wheel-actions'),W=require('../assets/js/weighted-engine');
+const P=require('../assets/js/presentation-engine'),R=require('../assets/js/record-sheet'),book=require('../assets/js/pick-workbook');
+const weighted=require('./weighted-copy.json'),body=require('./wheel-actions-copy.json');
+const read=f=>fs.readFileSync(f,'utf8');
+const w={};
+vm.runInNewContext(read('assets/js/pick-paste.js'),{window:w,document:{documentElement:{lang:'ko'}}});
+const {rows}=w.RPickPaste;
+const people=['007','Jamie Park','Jamie Park','A, Team','=1+1','<script>','김 "별"'];
+const time='10:49:23',history=people.map(name=>({name,time}));
+const recipients=langs.map(l=>JSON.parse(read('.'+prefix(l)+'guides/winner-records/index.html').match(/id="rec-copy">(.+?)<\/script>/)[1]));
+const tsv=matrix=>matrix.map(r=>r.map(v=>/["\t\n]/.test(v)?'"'+v.replaceAll('"','""')+'"':v).join('\t')).join('\r\n');
+
+function exerciseTransfers(labels){
+  const storage=new Map(),destinations=[],warnings=[],confirmations=[];
+  const node=()=>({setAttribute(){},removeAttribute(){},append(){},before(){},children:[],contains:()=>true});
+  const parts=Object.fromEntries(['wheel-actions-copy','rp-bridge','export-history','rp-next-tools','rp-sheet-weighted','rp-sheet-weighted-error'].map(k=>[k,node()]));
+  parts['wheel-actions-copy'].textContent=JSON.stringify(labels);
+  const listen={},base='/',scope={module:{},window:{RPWeighted:W},
+    document:{getElementById:k=>parts[k],createElement:node,addEventListener:(k,f)=>listen[k]=f},
+    sessionStorage:{setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
+    location:{origin:'https://example.test',assign:s=>destinations.push(s)}
+  };
+  let approved=false;
+  scope.window.confirm=message=>{confirmations.push(message);return approved};
+  vm.runInNewContext(read('assets/js/wheel-actions.js'),scope);
+  const state={busy:false,history:[],entries:['007'],example:false};
+  const panel=scope.window.RPWheelActions.attach({state,base,notify:x=>warnings.push(x),blocked:'unavailable'});
+  const input={data:{rows:[['Name','Weight'],['A','3'],['B','2']]},primary:{value:'0'},prefix:{value:''},
+    skip:{checked:false},swap:{checked:false},isReplacement:false,dialog:{open:true,close(){this.open=false}}};
+  const action=parts['rp-sheet-weighted'],error=parts['rp-sheet-weighted-error'];
+  const extra=panel.sheet(input);
+  extra.update();A.equal(action.hidden,true);A.equal(error.textContent,labels.replaceFirst);
+  action.onclick();A.equal(destinations.length,0);
+  input.swap.checked=true;extra.update();A.equal(action.hidden,false);A.equal(error.hidden,true);
+  input.swap.checked=false;action.onclick();A.equal(destinations.length,0);
+  input.swap.checked=true;extra.update();action.onclick();extra.close();
+  A.deepEqual(destinations,['/weighted-wheel/']);
+  A.deepEqual(JSON.parse(storage.get('rp:weighted-wheel:wheel')).data.rows,[{name:'A',weight:'3'},{name:'B',weight:'2'}]);
+  A.equal(error.textContent,'');A.equal(action.hidden,true);A.equal(action.onclick,null);
+  const fresh=panel.sheet({...input,isReplacement:true,swap:{checked:false}});
+  fresh.update();A.equal(action.hidden,false);fresh.close();
+  storage.clear();
+  const activate=()=>listen.click({button:0,preventDefault(){},target:{closest:()=>({origin:scope.location.origin,pathname:'/weighted-wheel/'})}});
+  state.entries=Array(201).fill('T');activate();
+  A.equal(destinations.length,1);A.equal(confirmations.length,1);
+  A.ok(confirmations[0].includes(labels.openWithout));A.equal(storage.size,0);
+  approved=true;activate();A.equal(destinations.length,2);A.equal(storage.size,0);
+  state.busy=true;activate();A.equal(destinations.length,2);A.equal(confirmations.length,2);
+}
+
+async function main(){
+  let paths=0,imports=0;
+  for(const l of langs){
+    const html=read('.'+prefix(l)+'index.html'),t=weighted[l];
+    const labels=JSON.parse(html.match(/id="wheel-actions-copy">(.+?)<\/script>/)[1]);
+    A.equal(labels.lang,l);
+    A.ok(labels.openWithout&&labels.replaceFirst);
+    exerciseTransfers(labels);
+    for(const key of ['excel','csv','nameLimit','weighted-wheel','presentation-order','pending'])A.ok(labels[key],key+' '+l);
+    A.ok(html.includes(body[l].save));
+    A.ok(html.includes(body[l].withWeights));
+    A.equal(html.split('id="rp-next-tools"').length,2);
+    A.equal(html.split('id="rp-sheet-weighted"').length,2);
+    for(const name of ['js/pick-wheel.js','js/weighted-engine.js','js/pick-workbook.js','js/pick-columns.js','js/wheel-actions.js','css/pick-wheel.css']){
+      A.equal(html.split(asset('/assets/'+name)).length,2,l+' '+name);
+    }
+    A.ok(html.indexOf('weighted-engine.js')<html.indexOf('wheel-actions.js')&&html.indexOf('wheel-actions.js')<html.indexOf('pick-wheel.js'));
+    const nav=html.match(/<nav id="rp-next-tools"[^>]*>(.+?)<\/nav>/)[1];
+    for(const [slug,js] of [['weighted-wheel','pick-weighted'],['presentation-order','pick-presentation']]){
+      A.ok(nav.includes('href="'+prefix(l)+slug+'/"'));
+      const target=read('.'+prefix(l)+slug+'/index.html');
+      A.ok(target.includes(asset('/assets/js/'+js+'.js')));
+    }
+    for(const reversed of [true,false]){
+      const sample=[[t.item,t.weight,'Group'],['퀴즈 1','50%','Q1'],['007','30','Q2'],['퀴즈 1','20','Q3'],['α','0','Q4']];
+      const input=rows(tsv(sample.map(([a,b,c])=>reversed?[b,c,a]:[a,b,c])));
+      const hdr=F.sheetHeader(input[0]);
+      A.deepEqual(hdr,reversed?{name:2,weight:0}:{name:0,weight:1},l);
+      const result=F.fromSheet(input,hdr.name,hdr.weight);
+      A.deepEqual(result.rows.map(v=>v.name),['퀴즈 1','007','퀴즈 1','α']);
+      const model=W.compile(result.rows);
+      A.deepEqual(model.items.map(x=>x.units/model.total),[.5,.3,.2]);
+      A.ok(!JSON.stringify(result).includes('Q2'));
+      A.equal(result.history.length,0);
+      A.equal(F.fromSheet(input,hdr.name,hdr.weight,String(hdr.weight)),null);
+      A.equal(F.fromSheet(input,hdr.name,hdr.weight,reversed?'1':'2').rows[1].name,'Q2 007');
+      imports++;
+    }
+    const data=F.workbook(history,labels),text=await book.write(data).text();
+    A.equal(data.rtl,l==='ar');
+    A.ok(text.includes('t="inlineStr"><is><t xml:space="preserve">007</t>'));
+    A.ok(text.includes('t="inlineStr"><is><t xml:space="preserve">=1+1</t>'));
+    A.ok(!text.includes('<f>')&&!text.includes('<script>'));
+    const table=rows(tsv([data.columns,...data.rows]));
+    for(const target of recipients){
+      A.deepEqual(R.parse(table,target),people.map((n,i)=>[i+1,n,time,'',0]));
+      paths++;
+    }
+  }
+  for(const head of [['번호','이름'],['학번','이름','점수'],['ID','Name','Rank'],['Weight','가중치','Name'],['name'],[]])A.equal(F.sheetHeader(head),null);
+  for(const body of [[['A','-1']],[['A','0']],[['','1']],[['A','1'],['B','']],[['A','3.123']],[['A','10001']],[['A'.repeat(81),'1']]]){
+    A.equal(F.fromSheet([['항목','가중치'],...body],0,1),null);
+  }
+  for(const target of ['weighted-wheel','presentation-order']){
+    A.equal(F.packet(target,[],42),null);
+    A.equal(F.packet(target,['X\nY'],42),null);
+    A.equal(F.packet(target,Array(201).fill('A'),42).error,'range');
+    for(let n=1;n<=200;n++){
+      const input=Array.from({length:n},(_,i)=>people[i%people.length]);
+      const packet=F.packet(target,input,44);
+      A.equal(packet.created,44);
+      if(target==='weighted-wheel'){
+        const model=W.read(packet.data);
+        A.deepEqual(model.rows.map(r=>r.name),input);
+        A.ok(model.rows.every(r=>r.weight==='1'));
+      }else{
+        const model=P.read(P.initial(packet.names));
+        A.deepEqual(model.names,input);A.equal(model.teams,null);A.equal(model.done.length,0);
+      }
+    }
+  }
+  A.equal(F.packet('other',['A'],44),null);
+  A.equal(F.packet('weighted-wheel',['가'.repeat(81)],44).error,'name');
+  console.log('Main wheel:',paths,'ledger language pairs,',imports,'column orders, 400 roster transfers, XLSX text cells and data limits OK');
+}
+main().catch(error=>{console.error(error);process.exitCode=1});
