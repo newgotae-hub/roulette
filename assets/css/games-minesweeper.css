@@ -489,7 +489,7 @@ a {
 .ms-cell[data-adjacent="7"] { color: #334155; }
 .ms-cell[data-adjacent="8"] { color: #0f172a; }
 
-.ms-cell[data-state="hidden"][aria-pressed="true"] {
+.ms-cell[data-state="hidden"][data-cursor] {
   transform: translateY(1px) scale(0.98);
 }
 
@@ -857,3 +857,8 @@ a {
     padding: 0 14px;
   }
 }
+
+.ms-cell:focus-visible{outline:3px solid #164b81;outline-offset:1px}
+.ms-cell:is([data-state="flagged"],[data-state="exploded"],[data-state="mine"]){font-family:"Segoe UI Symbol","Apple Symbols",sans-serif;font-size:clamp(18px,5vw,26px)}
+@media(prefers-reduced-motion:reduce){.ms-cell{transition:none}.ms-cell:hover,.ms-cell[data-state="hidden"][data-cursor]{transform:none}}
+@media(forced-colors:active){.ms-cell:focus-visible{outline-color:Highlight}}

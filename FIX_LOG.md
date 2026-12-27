@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Minesweeper board controls
+
+- Keep native cells in a named button group, avoid stealing shortcuts from navigation and other controls, and show compact flag and mine symbols with localized accessible names. Apply number colors only to revealed cells, strengthen focus and respect reduced motion across all 18 locales.
+
 ### Memory Match keyboard and concealed faces
 
 - Handle key events once instead of twice on cards. Respect other controls and browser shortcuts. Expose a named button group with numbered cards and only announce the currently visible face in all 18 locales.

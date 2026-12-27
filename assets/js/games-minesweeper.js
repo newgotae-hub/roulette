@@ -345,27 +345,29 @@
 
     if (state.phase === 'lost' && cell.exploded) {
       visibleState = 'exploded';
-      visibleText = copy.explodedCellLabel || 'Exploded mine';
+      visibleText = '✹';
     } else if ((state.phase === 'won' || state.phase === 'lost') && cell.mine) {
       visibleState = 'mine';
-      visibleText = copy.mineCellLabel || 'Mine';
+      visibleText = '✹';
     } else if (!cell.revealed && cell.flagged) {
       visibleState = 'flagged';
-      visibleText = copy.flaggedCellLabel || 'Flagged cell';
+      visibleText = '⚑';
     } else if (cell.revealed) {
       visibleState = 'revealed';
       visibleText = cell.adjacent > 0 ? String(cell.adjacent) : '';
     }
 
     cellEl.dataset.state = visibleState;
-    if (cell.adjacent) {
+    if (cell.revealed && cell.adjacent) {
       cellEl.dataset.adjacent = String(cell.adjacent);
     } else {
       delete cellEl.dataset.adjacent;
     }
     cellEl.textContent = visibleText;
+    if (visibleText && visibleState !== 'revealed') cellEl.title = describeCell(cell, x, y, visibleState);
+    else cellEl.removeAttribute('title');
     cellEl.setAttribute('aria-label', describeCell(cell, x, y, visibleState));
-    cellEl.setAttribute('aria-pressed', state.cursor.x === x && state.cursor.y === y ? 'true' : 'false');
+    cellEl.toggleAttribute('data-cursor', state.cursor.x === x && state.cursor.y === y);
     cellEl.tabIndex = state.cursor.x === x && state.cursor.y === y ? 0 : -1;
   }
 
@@ -395,7 +397,6 @@
         button.dataset.x = String(x);
         button.dataset.y = String(y);
         button.dataset.index = String(indexOf(x, y));
-        button.setAttribute('role', 'gridcell');
         button.addEventListener('click', () => handleCellAction(x, y));
         button.addEventListener('contextmenu', (event) => {
           event.preventDefault();
@@ -732,8 +733,8 @@
 
   function handleKeydown(event) {
     const key = event.key;
-    const ignoreTarget = event.target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(event.target.tagName);
-    if (ignoreTarget) return;
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target !== document && event.target !== document.body && !boardEl.contains(event.target)) return;
 
     if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Enter', 'f', 'F', 'r', 'R', 'n', 'N', 'd', 'D', '1', '2'].includes(key)) {
       event.preventDefault();
@@ -810,7 +811,7 @@
   }
 
   function init() {
-    boardEl.setAttribute('role', 'grid');
+    boardEl.setAttribute('role', 'group');
     boardEl.setAttribute('aria-label', copy.ariaBoard || 'Minesweeper board');
     if (hintEl && copy.hint) {
       hintEl.textContent = copy.hint;
