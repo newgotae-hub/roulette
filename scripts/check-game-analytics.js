@@ -32,7 +32,7 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event11')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event12')) {
     const poison=new Proxy({},{get(){throw Error('Read a private early event')}});
     for (const key of opts.early || []) {
       listeners[key](poison);
@@ -48,7 +48,7 @@ function visit(url, lang, opts = {}) {
   return {context, scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
 }
 let starts=0,handoffs=0;
-let milestones = 0, games = 0, teams = 0, seating = 0, brackets = 0, leagues = 0, bingo = 0, talks = 0, weighted = 0, jobs = 0, pools = 0, raffles = 0, legacy = 0, other = 0;
+let milestones = 0, games = 0, teams = 0, seating = 0, brackets = 0, leagues = 0, bingo = 0, talks = 0, weighted = 0, jobs = 0, pools = 0, raffles = 0, boards = 0, legacy = 0, other = 0;
 const xml = read('sitemap-main.xml') + read('sitemap-locales.xml');
 for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const file = new URL(url).pathname.slice(1) + 'index.html';
@@ -57,7 +57,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const page = file.replace(/index\.html$/, '').slice(lang === 'ko' ? 0 : lang.length + 1);
   const {scripts, queue, listeners} = visit(url + '?name=PRIVATE#PRIVATE', lang);
   const old = /^(?:(?:luckydraw|ladder|coinflip|dice)\/)?$/.test(page);
-  if (!old && !/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(page)) {
+  if (!old && !/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(page)) {
     assert.equal(scripts.length, 0, file);
     assert(!html.includes(id),file);
     other++;
@@ -116,7 +116,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
         'wheel/':'pick-wheel','team-generator/':'team-generator','luckydraw/':'lotto','ladder/':'ladder',
         'seating-chart/':'pick-seating','bracket-maker/':'pick-bracket','round-robin/':'pick-league','group-stage/':'pick-pools',
         'presentation-order/':'pick-presentation','bingo-card-generator/':'pick-bingo','weighted-wheel/':'pick-weighted',
-        'classroom-jobs/':'pick-jobs','raffle-tickets/':'pick-raffle'
+        'classroom-jobs/':'pick-jobs','raffle-tickets/':'pick-raffle','team-scoreboard/':'pick-scoreboard'
       }[tool];
       assert(module,file);
       assert(html.includes('/assets/js/'+module+'.js'),file);
@@ -132,7 +132,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       'wheel':'pick-wheel','team-generator':'team-generator','luckydraw':'lotto','ladder':'ladder','dice':'dice-roll',
       'seating-chart':'pick-seating','bracket-maker':'pick-bracket','round-robin':'pick-league','group-stage':'pick-pools',
       'presentation-order':'pick-presentation','bingo-card-generator':'pick-bingo','weighted-wheel':'pick-weighted',
-      'classroom-jobs':'pick-jobs','raffle-tickets':'pick-raffle'
+      'classroom-jobs':'pick-jobs','raffle-tickets':'pick-raffle','team-scoreboard':'pick-scoreboard'
     })[group]+'.js');
     for(const [key,name] of keys){
       assert.ok(source.includes("new Event('"+key+"')"),file+' no action '+key);
@@ -175,19 +175,19 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert.equal(visit(url,lang,{globalPrivacyControl:true}).scripts.length,0);
   }
   if(old)legacy++;
-  else if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else if (page === 'round-robin/') leagues++; else if (page === 'bingo-card-generator/') bingo++; else if (page === 'presentation-order/') talks++; else if (page === 'weighted-wheel/') weighted++; else if (page === 'classroom-jobs/') jobs++; else if (page === 'group-stage/') pools++; else if (page === 'raffle-tickets/') raffles++; else games++;
+  else if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else if (page === 'round-robin/') leagues++; else if (page === 'bingo-card-generator/') bingo++; else if (page === 'presentation-order/') talks++; else if (page === 'weighted-wheel/') weighted++; else if (page === 'classroom-jobs/') jobs++; else if (page === 'group-stage/') pools++; else if (page === 'raffle-tickets/') raffles++; else if (page === 'team-scoreboard/') boards++; else games++;
 }
-assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,legacy,other],[396,18,18,18,18,18,18,18,18,18,18,90,216]);
+assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,boards,legacy,other],[396,18,18,18,18,18,18,18,18,18,18,18,90,216]);
 const prod = 'https://randomly-pick.com/party/';
 assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
 assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);
 const redirect = visit(prod + '?lang=en','ko');
 assert(redirect.redirected && !redirect.queue.length);
-assert.equal(milestones,270);
-assert.equal(starts,270);
-assert.equal(handoffs,198);
+assert.equal(milestones,288);
+assert.equal(starts,288);
+assert.equal(handoffs,216);
 console.log({starts,handoffs});
-console.log({milestones,games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,legacy,other});
+console.log({milestones,games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,boards,legacy,other});
 
 for(const locale of require('./legal-shared').ALL_LOCALES){
   const page=read((locale==='ko'?'':locale+'/')+'privacy/index.html').replace(/\r\n/g,'\n');

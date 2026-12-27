@@ -70,10 +70,10 @@
   // Only load after resolving the final language. Local testing never requests production tags.
   if (url.hostname === 'randomly-pick.com' && !navigator.globalPrivacyControl &&
       url.searchParams.get('qa')!=='1' && url.searchParams.get('qa_headless')!=='1' &&
-      (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix))) {
+      (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix))) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event11';
+    analytics.src = '/assets/js/pick-analytics.js?v=event12';
     // A receiving tool can finish its local import before this async module arrives.
     // Preserve only which fixed milestones happened. Never queue DOM events or data.
     if (!/^(?:party|games|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix)) {
@@ -178,7 +178,7 @@
       });
       try{
         library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3f109a9a77'),
-          load('script','/assets/js/pick-share.js?v=bb3edc82eb')]);
+          load('script','/assets/js/pick-share.js?v=280a1544c2')]);
         await library;
         window.RPPublicLink.open({el,lang,route,url});
       }catch{

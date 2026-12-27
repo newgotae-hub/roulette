@@ -93,3 +93,5 @@ html[lang=ko] :is(.tm-dialog,.tm-guide){word-break:keep-all;overflow-wrap:anywhe
   #tm-paper th,#tm-paper td{text-align:start;padding:2mm;border:1px solid #9da6b1;overflow-wrap:anywhere}
   #tm-paper :is(td,th):nth-child(2){width:12%}
 }
+#team-results-panel #team-next a[href$="/team-scoreboard/"]{order:-2;background:#15283c;color:#fff;min-height:44px;padding-inline:13px}
+#team-results-panel #team-next a[href$="/team-scoreboard/"]:is(:hover,:focus-visible){background:#28415a}

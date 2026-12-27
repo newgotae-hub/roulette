@@ -5,7 +5,7 @@ const { NON_KO_LOCALES } = require('./legal-shared');
 
 const ROOT = path.resolve(__dirname, '..');
 const LOCALES = NON_KO_LOCALES;
-const PAGES = [...Object.values(require('./draw-routes.json')).map(slug=>slug+'/index.html'), 'index.html', 'team-generator/index.html', 'seating-chart/index.html','bracket-maker/index.html','round-robin/index.html','bingo-card-generator/index.html','presentation-order/index.html','weighted-wheel/index.html','classroom-jobs/index.html','group-stage/index.html','raffle-tickets/index.html','party/index.html','games/index.html', 'roulette/index.html', 'ladder/index.html', 'luckydraw/index.html', 'coinflip/index.html', 'dice/index.html'];
+const PAGES = [...Object.values(require('./draw-routes.json')).map(slug=>slug+'/index.html'), 'index.html', 'team-generator/index.html', 'seating-chart/index.html','bracket-maker/index.html','round-robin/index.html','bingo-card-generator/index.html','presentation-order/index.html','weighted-wheel/index.html','classroom-jobs/index.html','group-stage/index.html','raffle-tickets/index.html','team-scoreboard/index.html','party/index.html','games/index.html', 'roulette/index.html', 'ladder/index.html', 'luckydraw/index.html', 'coinflip/index.html', 'dice/index.html'];
 const GUIDE_SLUGS = ['which-random-tool-to-use', 'fair-random-draw', 'event-draw-checklist', 'winner-records', 'classroom-random-picker', 'balanced-team-generator', 'tournament-format'];
 const REQUIRED_GUIDE_FILES = [
   'guides/index.html',

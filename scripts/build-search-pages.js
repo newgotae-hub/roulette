@@ -33,6 +33,7 @@ function links(page,lang) {
   anchors.push('<a href="'+base+'classroom-jobs/">'+esc(require('./jobs-copy.json')[lang].nav)+'</a>');
   anchors.push('<a href="'+base+'group-stage/">'+esc(require('./pools-copy.json')[lang].nav)+'</a>');
   anchors.push('<a href="'+base+'raffle-tickets/">'+esc(require('./raffle-copy.json')[lang].nav)+'</a>');
+  anchors.push('<a href="'+base+'team-scoreboard/">'+esc(require('./scoreboard-copy.json')[lang].nav)+'</a>');
   const block='<!--draw-links--><nav class="draw-links" aria-label="'+heading+'"><a href="'+base+'party/">'+heading+'</a>'+anchors.join('')+'</nav><!--/draw-links-->';
   page=stripLinks(page);
   if(!page.includes('href="/assets/css/draw-links.css'))page=page.replace('</head>','<link rel="stylesheet" href="/assets/css/draw-links.css"></head>');
@@ -78,7 +79,7 @@ function teamLinks(page,lang){
   const suffix={"ko":"이름 뒤에 띄어 쓴 숫자를 점수로 사용","en":"Treat a number after a space as a score","ja":"名前の後に空白を挟んだ数字を得点にする","zh-cn":"将姓名后空格分隔的数字作为分数","zh-tw":"將姓名後以空格分隔的數字當作分數","es":"Usar la cifra tras un espacio como puntuación","pt-br":"Usar o número após o espaço como pontuação","fr":"Utiliser le nombre après une espace comme score","de":"Zahl nach dem Leerzeichen als Punkte werten","it":"Usa il numero dopo lo spazio come punteggio","nl":"Gebruik het getal na een spatie als score","ru":"Считать число после пробела баллами","hi":"नाम के बाद स्पेस से अलग संख्या को अंक मानें","ar":"اعتبار الرقم بعد المسافة درجة","id":"Gunakan angka setelah spasi sebagai skor","vi":"Dùng số sau dấu cách làm điểm","tr":"Boşluktan sonraki sayıyı puan olarak kullan","th":"ใช้ตัวเลขหลังเว้นวรรคเป็นคะแนน"}[lang];
   const toggle='<label id="team-suffix" hidden><input type="checkbox" id="team-use-suffix"> '+esc(suffix)+'</label>';
   page=page.replace(/<label id="team-suffix"[\s\S]*?<\/label>/g,'').replace(/(<textarea id="roster-input"[\s\S]*?<\/textarea>)/,part=>part+toggle);
-  const items=[['guides/balanced-team-generator',require('./balance-copy.json')[lang].send],['bracket-maker',copy.send],['round-robin',require('./league-copy.json')[lang].send],['group-stage',require('./pools-copy.json')[lang].send],['presentation-order',require('./presentation-copy.json')[lang].send],['classroom-jobs',require('./jobs-copy.json')[lang].send],['guides/classroom-random-picker',require('./partner-copy.json')[lang].nav]];
+  const items=[['team-scoreboard',require('./scoreboard-copy.json')[lang].send],['guides/balanced-team-generator',require('./balance-copy.json')[lang].send],['bracket-maker',copy.send],['round-robin',require('./league-copy.json')[lang].send],['group-stage',require('./pools-copy.json')[lang].send],['presentation-order',require('./presentation-copy.json')[lang].send],['classroom-jobs',require('./jobs-copy.json')[lang].send],['guides/classroom-random-picker',require('./partner-copy.json')[lang].nav]];
   const actions=items.map(([route,label])=>'<a href="'+base+route+'/'+(route==='guides/classroom-random-picker'?'#pairs':route.startsWith('guides/')?'#balance':'')+'">'+esc(label)+'</a>').join('');
   const block='<!--team-next--><div id="team-next" data-storage-error="'+esc(copy.storageError)+'" hidden>'+actions+'</div><!--/team-next-->';
   const clean=page.replace(/<!--team-next-->[\s\S]*?<!--\/team-next-->/g,'');

@@ -13,7 +13,7 @@ const labels={
   '/seating-chart/':['seating','title'],'/guides/classroom-random-picker/':['partner','nav'],
   '/presentation-order/':['presentation','nav'],'/classroom-jobs/':['jobs','nav'],
   '/raffle-tickets/':['raffle','nav'],'/guides/winner-records/':['record','send'],
-  '/bracket-maker/':['bracket','title'],'/round-robin/':['league','nav'],
+  '/team-scoreboard/':['scoreboard','nav'],'/bracket-maker/':['bracket','title'],'/round-robin/':['league','nav'],
   '/group-stage/':['pools','nav'],'/bingo-card-generator/':['bingo','nav'],
   '/weighted-wheel/':['weighted','nav'],'/guides/balanced-team-generator/':['balance','title'],
   '/guides/tournament-format/':['format','title'],'/guides/fair-random-draw/':['fair','title'],

@@ -220,7 +220,7 @@
     "failed": "แสดงคิวอาร์โค้ดไม่ได้ โปรดคัดลอกที่อยู่ด้านล่าง"
   }
 }/* /share-copy */;
-  const versions=/* qr-versions */{"ko":"1c03955514","en":"da54fea70f","ja":"11bbaa03fc","zh-cn":"4e8416263b","zh-tw":"29833d03f1","es":"3be11ed1b1","fr":"77ab59d693","de":"b029142dc8","pt-br":"7bf6834e0d","hi":"da647b6fc7","ar":"d58769ef5b","ru":"74880e422a","id":"c402cacc30","tr":"84c8382383","it":"5f3c44b0a0","vi":"245690b67e","th":"7c1397daff","nl":"c8681e64f6"}/* /qr-versions */;
+  const versions=/* qr-versions */{"ko":"2f5a1766f4","en":"3ca1667990","ja":"f1388dcb27","zh-cn":"76ae573f13","zh-tw":"ee39e3b061","es":"283873343c","fr":"f58930eda9","de":"6c49c8a39d","pt-br":"d8b096b89f","hi":"678c7a9f2f","ar":"38a839ac77","ru":"7ca0d65ad7","id":"74df11395d","tr":"477f0adac9","it":"72902e893d","vi":"14f886b41c","th":"a469ea026f","nl":"79c6d155eb"}/* /qr-versions */;
   const node=(tag,s='')=>{const el=document.createElement(tag);el.textContent=s;return el};
   const button=(text,kind)=>{
     const b=node('button',text);b.type='button';b.className=kind;return b;

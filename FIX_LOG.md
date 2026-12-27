@@ -10,6 +10,13 @@ How to use it:
 
 ## 2026-12-27
 
+### Live team scoreboard for quizzes and games
+
+- Added /team-scoreboard/ in 18 languages with a stationary 2–12 team board, quick points, direct corrections, competition ranks, undo with an audit trail, round timer, projection mode, local resume files, printable standings and a two-sheet Excel export.
+- Team Generator passes only the current team labels through a 90-second same-tab transfer. Keep the next actions visible after a draw on short laptop screens. A direct spreadsheet import selects the team column and skips an optional header.
+- Added all 18 pages to navigation, printable QR sheets, sharing, sitemaps, publisher checks and payload-free GA4 milestones. No student list or source score enters the scoreboard.
+- Verified 6,600 scoring steps, 198 label-only transfers, 18 workbook variants and 90 browser layouts. Checked a 32-person Excel paste, four groups of eight, six rounds, a corrected shared lead at 12 points, all 16 workbook entries and the saved-game round trip.
+
 ### Keep search trails, sharing previews and live copy in the same language
 
 - Name the site once on the domain home. Use the visible localized headings and real parent pages for 864 distinct trails, with no duplicate home step. Match existing FAQs to their on-page text and remove obsolete English service lists. No ratings were added.

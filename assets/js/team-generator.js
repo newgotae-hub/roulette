@@ -852,6 +852,8 @@
     const next = document.getElementById('team-next');
     if (next) {
       next.hidden = !state.result;
+      const score = next.querySelector('a[href$="/team-scoreboard/"]');
+      if (score) score.hidden = !state.result || state.result.teams.length < 2 || state.result.teams.length > 12;
       const pool = next.querySelector('a[href$="/group-stage/"]');
       if (pool) pool.hidden = !state.result || state.result.teams.length < 4;
       const pair = next.querySelector('a[href$="#pairs"]');
@@ -1006,7 +1008,21 @@
     renderTeams(state.result);
     updateActionState();
     saveState();
-    if (action?.currentTarget === ui.generateBtn || action?.currentTarget === ui.rerollBtn) document.dispatchEvent(new Event('rp:tool-result'));
+    if (action?.currentTarget === ui.generateBtn || action?.currentTarget === ui.rerollBtn) {
+      document.dispatchEvent(new Event('rp:tool-result'));
+      // On shorter laptop screens the generate button can be below the fold.
+      // Keep the resulting actions in view. The single-column layout handles its own focus.
+      if (window.matchMedia('(min-width: 900px)').matches) {
+        const next = document.getElementById('team-next');
+        const panel = document.getElementById('team-results-panel');
+        if (next && panel && !next.hidden) {
+          const rect = next.getBoundingClientRect();
+          if (rect.top < 0 || rect.bottom > window.innerHeight) {
+            panel.scrollIntoView({ block: 'start', behavior: 'instant' });
+          }
+        }
+      }
+    }
   }
 
   function buildPlainText(result) {
@@ -1196,10 +1212,14 @@
   // Save only on an intentional same-tab trip to the selected destination.
   function openTeamTool(event) {
     if (!state.result || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
-    const link = event.target.closest('a[href$="/bracket-maker/"],a[href$="/round-robin/"],a[href$="/group-stage/"],a[href$="/presentation-order/"],a[href$="/classroom-jobs/"],a[href$="/guides/balanced-team-generator/#balance"],a[href$="/guides/classroom-random-picker/#pairs"]');
+    const link = event.target.closest('#team-next a[href$="/team-scoreboard/"],a[href$="/bracket-maker/"],a[href$="/round-robin/"],a[href$="/group-stage/"],a[href$="/presentation-order/"],a[href$="/classroom-jobs/"],a[href$="/guides/balanced-team-generator/#balance"],a[href$="/guides/classroom-random-picker/#pairs"]');
     if (!link || link.origin !== location.origin || (link.target && link.target !== '_self')) return;
     const route = link.pathname.split('/').filter(Boolean).pop();
-    const entry = route === "classroom-random-picker" ? {
+    if (route === 'team-scoreboard' && (state.result.teams.length < 2 || state.result.teams.length > 12)) return;
+    // The projection screen and its exports need only the team aliases.
+    const entry = route === 'team-scoreboard' ? {
+      created: Date.now(), names: state.result.teams.map((_, i) => formatTeamLabel(i))
+    } : route === "classroom-random-picker" ? {
       created: Date.now(), roster: state.result.parsed.players.map(player => player.name)
     } : {
       created: Date.now(),
