@@ -195,7 +195,9 @@ function generate(sourceHtml,slug,code) {
   // Keep the shared tools stylesheet after the library/ads tags, as
   // build-search-pages does, even when the source is an already built file.
   const linksStyle=slug?'':(sourceHtml.match(/<link rel="stylesheet" href="\/assets\/css\/draw-links\.css[^"]*">/)||[''])[0];
-  let html=sourceHtml.replace(adsHead,'').replace(linksStyle,'')
+  // Normalize the previous asset stamp before removing the gallery-only tags.
+  let html=sourceHtml.replace(/(\/assets\/js\/third-party-loader\.js)\?v=[0-9a-f]+(?=")/g,'$1')
+    .replace(adsHead,'').replace(linksStyle,'')
     .replace(/<html [^>]*>/,'<html lang="'+code+'"'+(code==='ar'?' dir="rtl"':'')+'>')
     .replace(/^[ \t]*(?:<link rel="(?:canonical|alternate)"[^>]+>|<meta (?:property="og:[^"]+"|name="description")[^>]+>|<script [^>]*src="\/assets\/js\/(?:pick-games|games-runtime-i18n)\.js"><\/script>)\s*?\n/gm,'')
     .replaceAll(library,'').replaceAll(runtime,'')

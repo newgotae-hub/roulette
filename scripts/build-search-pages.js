@@ -56,7 +56,7 @@ function meta(page,title,h1,desc) {
 const versions=new Map();
 function version(page) {
   return page
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|pick-party|party-report|party-bridge|party-example|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|third-party-loader|pick-party|party-report|party-bridge|party-example|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -169,6 +169,6 @@ function build(lang,{titles,copy}) {
     write(dir,page);
   });
 }
-module.exports={links,stripLinks,preview,gallery};
+module.exports={links,stripLinks,preview,gallery,version};
 if(require.main===module)for(const [lang,words] of Object.entries(content))build(lang,words);
 

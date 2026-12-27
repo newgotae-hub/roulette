@@ -123,7 +123,9 @@ for (const rel of htmlFiles) {
   }
 }
 
-const thirdPartyLoader = readFile('assets/js/third-party-loader.js');
+const loaderPath = '/assets/js/third-party-loader.js';
+const thirdPartyLoader = readFile(loaderPath.slice(1));
+const publishedLoader = require('./event-page').asset(loaderPath);
 if (/cfg\.indexOf\('userback'\)\s*>=\s*0\)\s*loadUserback\(\)/.test(thirdPartyLoader)) {
   findings.push('assets/js/third-party-loader.js: Userback must not auto-load during AdSense review.');
 }
@@ -237,7 +239,7 @@ for (const rel of files) {
   const html = readFile(rel);
   const hasAds = /<html[^>]*data-third-party="[^"]*\bads\b/i.test(html);
   if (!hasAds) {if(!rel.endsWith('roulette/index.html')) findings.push(rel+': ads not enabled');continue;}
-  if (!html.includes('name="google-adsense-account" content="ca-pub-1010168647313500"') || (html.match(/third-party-loader\.js/g)||[]).length!==1) findings.push(rel+': check publisher and loader');
+  if (!html.includes('name="google-adsense-account" content="ca-pub-1010168647313500"') || !html.includes('src="'+publishedLoader+'"') || (html.match(/third-party-loader\.js/g)||[]).length!==1) findings.push(rel+': check publisher and loader');
 
   if (/<meta[^>]*http-equiv=["']refresh["']/i.test(html)) {
     findings.push(`${rel}: ad-enabled page still contains meta refresh.`);

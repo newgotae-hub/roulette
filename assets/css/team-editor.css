@@ -234,3 +234,7 @@ html[lang=ko] :is(.tm-dialog,.tm-guide){word-break:keep-all;overflow-wrap:anywhe
   #tm-dialog header{padding-block-start:8px}
   #tm-dialog #tm-hint{font-size:14px;margin-block-start:3px;line-height:1.32}
 }
+/* The team guide is edge-to-edge. Keep both sides clear on narrow RTL and LTR screens. */
+@media(max-width:400px){
+  body[data-rp-page=team-generator] #rp-ad{max-width:min(320px,calc(100% - 32px))}
+}

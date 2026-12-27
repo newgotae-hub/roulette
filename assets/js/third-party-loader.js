@@ -4,8 +4,60 @@
   var GUIDE_SLOT = '4795498111';
   var CLIENT = 'ca-pub-1010168647313500';
   var isProduction = location.hostname === 'randomly-pick.com' || location.hostname === 'www.randomly-pick.com';
+  var query = new URLSearchParams(location.search);
   var isPreview = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) &&
-    new URLSearchParams(location.search).get('ad-preview') === '1';
+    query.get('ad-preview') === '1';
+
+  // Keep anything the reader can already see in place. A late no-fill
+  // response may arrive while they are using the links after the guide.
+  function retireGuideSlot(unit) {
+    if (!unit || !unit.parentElement) return;
+    var status = unit.getAttribute('data-ad-status');
+    if (status && status !== 'unfilled') return;
+    var aside = unit.parentElement;
+    if (aside.hidden || aside.hasAttribute('data-rp-empty')) return;
+    aside.setAttribute('data-rp-empty', 'true');
+
+    function collapseBelow() {
+      var box = aside.getBoundingClientRect();
+      if (box.height > 0 && box.top < window.innerHeight) return false;
+      aside.hidden = true;
+      return true;
+    }
+
+    if (collapseBelow()) return;
+    // Don't leave an empty "Advertisement" label. Visibility preserves both
+    // the reserved space and the reading position, even above the viewport.
+    aside.style.visibility = 'hidden';
+    aside.setAttribute('aria-hidden', 'true');
+    // A Home key or a jump link can skip the slot completely. Recheck on
+    // scroll/resize in this window only until the empty space is below it.
+    var queued = false;
+    function checkPosition() {
+      if (queued) return;
+      queued = true;
+      window.requestAnimationFrame(function () {
+        queued = false;
+        if (!collapseBelow()) return;
+        window.removeEventListener('scroll', checkPosition);
+        window.removeEventListener('resize', checkPosition);
+      });
+    }
+    window.addEventListener('scroll', checkPosition, { passive: true });
+    window.addEventListener('resize', checkPosition);
+  }
+
+  function watchGuideSlot(unit) {
+    if (typeof MutationObserver !== 'function') return;
+    var watcher = new MutationObserver(function () {
+      var status = unit.getAttribute('data-ad-status');
+      if (!status) return;
+      // A filled or Google-optimized unit belongs to AdSense.
+      if (status === 'unfilled') retireGuideSlot(unit);
+      watcher.disconnect();
+    });
+    watcher.observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
+  }
 
   function reserveGuideSlot() {
     if (!isPreview && (!isProduction || !/^\d{6,15}$/.test(GUIDE_SLOT))) return null;
@@ -33,16 +85,7 @@
     }
     aside.appendChild(unit);
     intro.insertAdjacentElement('afterend', aside);
-    if (!isPreview) {
-      // Collapse only ad units that Google reports as unfilled.
-      var watcher = new MutationObserver(function () {
-        var status = unit.getAttribute('data-ad-status');
-        if (!status) return;
-        aside.hidden = status === 'unfilled';
-        watcher.disconnect();
-      });
-      watcher.observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
-    }
+    watchGuideSlot(unit);
     return unit;
   }
 
@@ -51,7 +94,8 @@
   var userbackLoadStarted = false;
 
   function isLocalQaMode() {
-    return window.__TEAM_GENERATOR_LOCAL_QA__ === true ||
+    return query.get('qa') === '1' || query.get('qa_headless') === '1' ||
+      window.__TEAM_GENERATOR_LOCAL_QA__ === true ||
       document.documentElement.getAttribute('data-team-generator-qa') === 'true';
   }
 
@@ -124,7 +168,7 @@
     if (hasAdsScript()) return;
     injectScript('https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=' + CLIENT, {
       crossorigin: 'anonymous'
-    }, null, function () { if (guideUnit) guideUnit.parentElement.hidden = true; });
+    }, null, function () { retireGuideSlot(guideUnit); });
   }
 
   function prepareUserbackConfig() {

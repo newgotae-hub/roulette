@@ -44,7 +44,7 @@ function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,ca
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1010168647313500">
 <script src="${asset('/assets/js/pick-language.js')}"></script>
-<script defer src="/assets/js/third-party-loader.js"></script>
+<script defer src="${asset('/assets/js/third-party-loader.js')}"></script>
 <title>${title}</title><meta name="description" content="${esc(t.intro)}">
 <link rel="canonical" href="${href}">
 ${[...ALL_LOCALES,'x-default'].map(k=>`<link rel="alternate" hreflang="${k}" href="https://randomly-pick.com${prefix(k==='x-default'?'en':k)}${slug}/">`).join('\n')}

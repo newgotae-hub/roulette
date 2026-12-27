@@ -119,10 +119,10 @@ function attachAds(html,lang){
     .replace('<head>','<head>\n'+publisherMeta+'\n'+loader)
     .replace('</main>', '</main>'+footer);
 }
-const {links:drawLinks,stripLinks}=require('./build-search-pages');
+const {links:drawLinks,stripLinks,version}=require('./build-search-pages');
 function source(lang){
   return require('./marble-panel').clean(stripLinks(fs.readFileSync(file(lang),'utf8'))).replace(/\r\n/g,'\n').replace(' data-third-party="ads"','')
-    .replace(publisherMeta+'\n','').replace(loader+'\n','')
+    .replace(publisherMeta+'\n','').replace(/<script defer src="\/assets\/js\/third-party-loader\.js(?:\?v=[a-f0-9]+)?"><\/script>\n/,'')
     .replace(/<section class="party-notes"[^>]*>[\s\S]*?<\/section>(?:\s*<div class="party-reading">[\s\S]*?<\/div>)?/,'<!--party-guide-->')
     .replace(/<footer class="party-footer">.*?<\/footer>/,'');
 }
@@ -143,7 +143,10 @@ for (const lang of locales.slice(2)) {
 const check = process.argv.includes('--check');
 let changed=0;
 for (const [lang,original] of pages) {
-  const html=require('./party-report').addReport(require('./column-dialog').columnPrompt(drawLinks(attachAds(original,lang),lang),lang),lang);
+  const report=require('./party-report').addReport(require('./column-dialog').columnPrompt(drawLinks(attachAds(original,lang),lang),lang),lang);
+  // Translate the structured trail as well as the visible heading when this
+  // generator runs independently of build-search-pages.
+  const html=require('./local-search').enrich(version(report));
   const target = file(lang);
   if (fs.existsSync(target) && fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n') === html) continue;
   changed++;

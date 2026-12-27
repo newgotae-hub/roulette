@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Preserve the reading position when a guide ad is empty
+
+- Keep the reserved height while readers are at or past an unfilled unit. Remove the label immediately and release the space once the slot is below the viewport, including a jump to the top. Leave filled and Google-optimized units alone. Inset the narrow team guide slot on both RTL and LTR screens.
+- Stamp the shared loader across all 432 eligible URLs. Make the standalone party and gallery generators preserve localized metadata and avoid duplicate loader tags on regeneration.
+- Passed 40 local checks including the offline publisher lifecycle and per-page loader checks. Previewed 432 pages at six widths using local placeholders with no ad or analytics scripts. No overlap or early placement. All 432 late no-fill simulations preserved the reading position and released the empty area after a scroll back to the top.
+
 ### Follow team swaps and changes to a tied score
 
 - In all 18 languages, keep four teams in view on wider laptops and offer direct team jumps on a long list. Preserve participant numbers, ratings and focus through swaps and undo. Reserve space for fractional averages so a new line cannot displace the next tap.
