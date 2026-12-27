@@ -57,7 +57,7 @@
       faq2Q: '결과를 오름차순으로 볼 수 있나요?',
       faq2A: '결과 패널의 오름차순 버튼을 누르면 정렬되어 표시됩니다.',
       faq3Q: '추첨 기록은 어떻게 저장하나요?',
-      faq3A: '추첨 기록 패널 상단의 CSV 저장 버튼을 누르면 파일로 내려받을 수 있습니다.',
+      faq3A: "추첨 기록에서 Excel을 누르면 당첨자별 명단과 회차별 집계를 두 시트로 저장해요. 경품별로 뽑으면 CSV에도 당첨자와 경품이 한 줄씩 기록돼요.",
       faq4Q: '입력 데이터는 안전한가요?',
       faq4A: '입력 데이터는 브라우저 내부에서만 처리되며 외부 서버로 전송되거나 저장되지 않습니다.',
       footerTerms: '이용약관',
@@ -112,7 +112,7 @@
       faq2Q: 'Can I sort the results?',
       faq2A: 'Yes. Use Ascending to sort results numerically or alphabetically.',
       faq3Q: 'How do I save the history?',
-      faq3A: 'Click Export CSV to download all draw sets as a spreadsheet file.',
+      faq3A: "Choose Excel in Draw History for separate sheets of winners and round totals. For prize draws, the CSV also lists one winner and prize per row.",
       faq4Q: 'Is my data safe?',
       faq4A: 'Yes. All processing is local in your browser. No input is sent to external servers.',
       footerTerms: 'Terms',
@@ -169,7 +169,7 @@
     faq2Q: '結果を並び替えできますか？',
     faq2A: '昇順ボタンで数値/文字順に並び替えられます。',
     faq3Q: '履歴は保存できますか？',
-    faq3A: 'CSV保存ボタンで抽選履歴をファイルとして保存できます。',
+    faq3A: "抽選履歴の Excel を押すと、当選者一覧と回別の集計を別々のシートに保存できます。賞品別の抽選では CSV にも当選者と賞品が1人ずつ記録されます。",
     faq4Q: '入力データは安全ですか？',
     faq4A: 'すべてブラウザ内で処理され、外部サーバーに送信されません。',
     footerTerms: '利用規約',
@@ -227,7 +227,7 @@
     faq2Q: '可以排序结果吗？',
     faq2A: '可以。点击升序可按数字或字母顺序排列结果。',
     faq3Q: '如何保存抽签记录？',
-    faq3A: '点击导出 CSV，可下载全部抽签结果。',
+    faq3A: "在抽奖记录中点击 Excel，将中奖名单和各轮汇总保存到两个工作表。按奖项抽取时，CSV 也会逐行列出中奖者和对应奖项。",
     faq4Q: '输入数据安全吗？',
     faq4A: '安全。所有处理都在你的浏览器本地完成，不会上传到外部服务器。',
     footerTerms: '使用条款',
@@ -285,7 +285,7 @@
     faq2Q: '可以排序結果嗎？',
     faq2A: '可以。點擊遞增可依數字或字母順序排列結果。',
     faq3Q: '如何保存抽籤紀錄？',
-    faq3A: '點擊匯出 CSV，可下載全部抽籤結果。',
+    faq3A: "在抽獎紀錄按 Excel，將中獎名單和各回合統計存成兩張工作表。分獎項抽獎時，CSV 也會逐列列出中獎人和對應的獎項。",
     faq4Q: '輸入資料安全嗎？',
     faq4A: '安全。所有處理都在你的瀏覽器本地完成，不會傳送到外部伺服器。',
     footerTerms: '使用條款',
@@ -343,7 +343,7 @@
           faq2Q: '¿Puedo ordenar los resultados?',
           faq2A: 'Sí. Usa Ascendente para ordenar alfabética o numéricamente.',
           faq3Q: '¿Cómo guardo el historial?',
-          faq3A: 'Pulsa Exportar CSV para descargar todos los sorteos.',
+          faq3A: "Pulsa Excel en el historial para guardar los ganadores y el resumen por ronda en dos hojas. En los sorteos por premios, el CSV también muestra un ganador y su premio por fila.",
           faq4Q: '¿Mis datos están seguros?',
           faq4A: 'Sí. Todo se procesa localmente en tu navegador.',
           footerTerms: 'Términos',
@@ -401,7 +401,7 @@
           faq2Q: 'Puis-je trier les résultats ?',
           faq2A: 'Oui. Utilisez Croissant pour trier par ordre alphabétique ou numérique.',
           faq3Q: 'Comment enregistrer l\'historique ?',
-          faq3A: 'Cliquez sur Exporter CSV pour télécharger l\'ensemble des tirages.',
+          faq3A: "Cliquez sur Excel dans l’historique. Une feuille indique les gagnants, l’autre résume les tirages. Pour un tirage par lot, chaque ligne du CSV indique aussi un gagnant et son lot.",
           faq4Q: 'Mes données sont-elles sécurisées ?',
           faq4A: 'Oui. Le traitement se fait localement dans votre navigateur.',
           footerTerms: 'Conditions',
@@ -459,7 +459,7 @@
           faq2Q: 'Kann ich Ergebnisse sortieren?',
           faq2A: 'Ja. Mit Aufsteigend alphabetisch oder numerisch sortieren.',
           faq3Q: 'Wie speichere ich den Verlauf?',
-          faq3A: 'Auf CSV exportieren klicken, um alle Ziehungen herunterzuladen.',
+          faq3A: "Klicke im Verlauf auf Excel. Du erhältst ein Blatt mit den Gewinnern und eins mit der Übersicht nach Runden. Bei einer Preisziehung enthält auch die CSV eine Zeile pro Gewinner mit dem jeweiligen Preis.",
           faq4Q: 'Sind meine Daten sicher?',
           faq4A: 'Ja. Alles wird lokal im Browser verarbeitet.',
           footerTerms: 'Nutzungsbedingungen',
@@ -488,7 +488,40 @@
     tabCustom: 'Lista personalizada',
     btnDraw: 'Iniciar sorteio',
     historyTitle: 'Histórico',
-    guideTitle: 'FAQ',
+    fullscreenHint: "Use a tela cheia para ver o sorteio.",
+    fullscreen: "Tela cheia",
+    fullscreenExit: "Sair da tela cheia",
+    labelTotalBalls: "Total de bolas (1 a 100)",
+    labelDrawCount: "Quantidade a sortear",
+    labelCustomDrawCount: "Quantidade a sortear",
+    customPlaceholder: "Digite nomes ou números separados por espaços, vírgulas ou quebras de linha. Você também pode colar uma coluna do Excel.",
+    labelSound: "Efeitos sonoros",
+    labelSpeed: "Velocidade",
+    speed1: "Lenta",
+    speed2: "Normal",
+    speed3: "Rápida",
+    btnQuick: "Sorteio rápido",
+    statusReady: "Confira os ajustes e clique em Iniciar sorteio.",
+    statusDrawing: "Sorteio em andamento…",
+    statusDone: "Sorteio concluído.",
+    statusErrorNum: "Confira os valores informados.",
+    resultTitle: "Resultado atual",
+    sortOrder: "Ordem do sorteio",
+    sortAsc: "Ordem crescente",
+    btnCopy: "Copiar",
+    btnExport: "Salvar CSV",
+    historyEmpty: "Ainda não há resultados.",
+    guideTitle: "Perguntas frequentes",
+    faq1Q: "Posso sortear nomes ou números da minha lista?",
+    faq1A: "Sim. Abra Lista personalizada e cole uma coluna do Excel ou digite os nomes ou números, um por linha. Cada número repetido conta uma só vez.",
+    faq2Q: "Posso colocar os resultados em ordem crescente?",
+    faq2A: "Sim. Escolha Ordem crescente para organizar os nomes ou números. A opção Ordem do sorteio recupera a sequência original.",
+    faq3Q: "Como salvo o histórico?",
+    faq3A: "Clique em Excel no histórico para salvar uma planilha com os ganhadores e outra com o resumo por rodada. No sorteio por prêmio, o CSV também traz um ganhador e seu prêmio em cada linha.",
+    faq4Q: "O que acontece com os dados que eu digito?",
+    faq4A: "O navegador processa os nomes e números no seu dispositivo. Os dados da lista não são enviados ao servidor. Salve o resultado antes de sair.",
+    copied: "Copiado!",
+    noCopy: "Ainda não há resultados para copiar.",
     footerTerms: 'Termos',
     footerPrivacy: 'Privacidade'
   };
@@ -542,7 +575,7 @@
           faq2Q: 'क्या परिणाम क्रमबद्ध कर सकता हूँ?',
           faq2A: 'हाँ। आरोही चुनकर संख्या या टेक्स्ट क्रम देखें।',
           faq3Q: 'हिस्ट्री कैसे सेव करूँ?',
-          faq3A: 'CSV निर्यात दबाकर सभी ड्रॉ डाउनलोड करें।',
+          faq3A: "इतिहास में Excel चुनें। एक शीट में विजेताओं की सूची और दूसरी में हर राउंड का सारांश मिलेगा। इनाम के हिसाब से ड्रॉ करने पर CSV की हर पंक्ति में भी विजेता और उसका इनाम दिखेगा।",
           faq4Q: 'क्या मेरा डेटा सुरक्षित है?',
           faq4A: 'हाँ। सारा प्रोसेस आपके ब्राउज़र में लोकली होता है।',
           footerTerms: 'नियम',
@@ -600,7 +633,7 @@
           faq2Q: 'هل يمكنني ترتيب النتائج؟',
           faq2A: 'نعم. استخدم تصاعدي لفرز النتائج نصيًا أو رقميًا.',
           faq3Q: 'كيف أحفظ السجل؟',
-          faq3A: 'اضغط تصدير CSV لتنزيل جميع السحوبات.',
+          faq3A: "اختر Excel من السجل لحفظ قائمة الفائزين وملخص الجولات في ورقتين منفصلتين. في السحب حسب الجائزة يضمّ كل صف في ملف CSV أيضًا فائزًا وجائزته.",
           faq4Q: 'هل بياناتي آمنة؟',
           faq4A: 'نعم. كل المعالجة تتم محليًا داخل متصفحك.',
           footerTerms: 'الشروط',
@@ -658,7 +691,7 @@
           faq2Q: 'Можно отсортировать результаты?',
           faq2A: 'Да. Выберите По возрастанию для сортировки по алфавиту или числам.',
           faq3Q: 'Как сохранить историю?',
-          faq3A: 'Нажмите Экспорт CSV, чтобы скачать все наборы результатов.',
+          faq3A: "Нажмите Excel в истории. На одном листе будут победители, на другом — сводка по раундам. При розыгрыше по призам каждая строка CSV тоже содержит победителя и его приз.",
           faq4Q: 'Мои данные в безопасности?',
           faq4A: 'Да. Обработка выполняется локально в браузере.',
           footerTerms: 'Условия',
@@ -716,7 +749,7 @@
           faq2Q: 'Bisakah hasil diurutkan?',
           faq2A: 'Ya. Pilih Naik untuk urut alfabet atau angka.',
           faq3Q: 'Bagaimana menyimpan riwayat?',
-          faq3A: 'Tekan Ekspor CSV untuk mengunduh semua hasil undian.',
+          faq3A: "Pilih Excel di riwayat untuk menyimpan daftar pemenang dan rangkuman per putaran di dua lembar terpisah. Untuk undian per hadiah, setiap baris CSV juga memuat satu pemenang dan hadiahnya.",
           faq4Q: 'Apakah data saya aman?',
           faq4A: 'Ya. Semua proses berjalan lokal di browser Anda.',
           footerTerms: 'Ketentuan',
@@ -774,7 +807,7 @@
           faq2Q: 'Sonuçları sıralayabilir miyim?',
           faq2A: 'Evet. Artan seçeneğiyle metin veya sayı sıralaması yapabilirsiniz.',
           faq3Q: 'Geçmişi nasıl kaydederim?',
-          faq3A: 'CSV dışa aktar ile tüm çekilişleri indirebilirsiniz.',
+          faq3A: "Geçmişte Excel düğmesine basın. Kazananlar ve tur özetleri ayrı sayfalara kaydedilir. Ödüle göre çekilişte CSV dosyasının her satırında da bir kazanan ve ödülü bulunur.",
           faq4Q: 'Verilerim güvenli mi?',
           faq4A: 'Evet. Tüm işlem tarayıcınızda yerel olarak yapılır.',
           footerTerms: 'Koşullar',
@@ -830,7 +863,7 @@
     faq2Q: 'Posso ordinare i risultati?',
     faq2A: 'Sì. Usa Crescente per ordinare numeri o testo.',
     faq3Q: 'Come salvo la cronologia?',
-    faq3A: 'Premi Esporta CSV per scaricare tutti i risultati.',
+    faq3A: "Scegli Excel nella cronologia per salvare i vincitori e il riepilogo per turno in due fogli. Nelle estrazioni per premio, anche il CSV riporta un vincitore e il suo premio per ogni riga.",
     faq4Q: 'I miei dati sono al sicuro?',
     faq4A: 'Sì. Tutto viene elaborato localmente nel browser.',
     footerTerms: 'Termini',
@@ -886,7 +919,7 @@
     faq2Q: 'Có thể sắp xếp kết quả không?',
     faq2A: 'Có. Chọn tăng dần để sắp xếp số hoặc chữ.',
     faq3Q: 'Lưu lịch sử như thế nào?',
-    faq3A: 'Nhấn Xuất CSV để tải toàn bộ kết quả.',
+    faq3A: "Chọn Excel trong lịch sử để lưu danh sách người trúng và tổng kết từng lượt ở hai trang tính riêng. Khi bốc thăm theo giải, mỗi hàng trong tệp CSV cũng ghi một người trúng và giải thưởng.",
     faq4Q: 'Dữ liệu có an toàn không?',
     faq4A: 'Có. Dữ liệu chỉ xử lý cục bộ trong trình duyệt.',
     footerTerms: 'Điều khoản',
@@ -942,7 +975,7 @@
     faq2Q: 'เรียงผลลัพธ์ได้ไหม?',
     faq2A: 'ได้ ใช้ปุ่มเรียงจากน้อยไปมากเพื่อเรียงตัวเลข/ข้อความ',
     faq3Q: 'บันทึกประวัติอย่างไร?',
-    faq3A: 'กดส่งออก CSV เพื่อดาวน์โหลดผลลัพธ์ทั้งหมด',
+    faq3A: "เลือก Excel ในประวัติเพื่อบันทึกรายชื่อผู้ชนะและสรุปแต่ละรอบแยกกันสองแผ่นงาน หากจับรางวัลตามประเภท ไฟล์ CSV ก็จะแสดงผู้ชนะแต่ละคนพร้อมรางวัลในแต่ละแถว",
     faq4Q: 'ข้อมูลปลอดภัยหรือไม่?',
     faq4A: 'ปลอดภัย ข้อมูลประมวลผลในเบราว์เซอร์ของคุณเท่านั้น',
     footerTerms: 'ข้อกำหนด',
@@ -998,7 +1031,7 @@
     faq2Q: 'Kan ik resultaten sorteren?',
     faq2A: 'Ja. Gebruik Oplopend om numeriek of alfabetisch te sorteren.',
     faq3Q: 'Hoe sla ik de geschiedenis op?',
-    faq3A: 'Klik op Exporteer CSV om alle trekkingen te downloaden.',
+    faq3A: "Kies Excel in de geschiedenis voor een werkblad met winnaars en een met de totalen per ronde. Bij een trekking per prijs staat in het CSV-bestand ook per rij een winnaar met de bijbehorende prijs.",
     faq4Q: 'Zijn mijn gegevens veilig?',
     faq4A: 'Ja. Alles wordt lokaal in je browser verwerkt.',
     footerTerms: 'Voorwaarden',
@@ -1078,6 +1111,8 @@
     pool: [],
     availableIds: [],
     currentResult: [],
+    currentPrize: '',
+    prizes: null,
     history: [],
     drawing: false,
     sortMode: 'order',
@@ -1216,7 +1251,7 @@
       ui.inpDrawCustom.select();
     });
     ui.btnTicket=open;
-    ui.ledger=window.RPRecords?.attach(ui.historyList,()=>state.history.flatMap(({time,results},i)=>results.map(code=>[i+1,code,time,'',0])));
+    ui.ledger=window.RPRecords?.attach(ui.historyList,()=>window.PickPrizes.entries(state.history));
     ui.skipLabel=messages.finish;
   }
 
@@ -1611,6 +1646,8 @@
   }
 
   function syncCustomPoolSmooth() {
+    if(state.prizes||state.drawing)return;
+    state.currentPrize='';
     const nextPool = customPool();
     const radius = getBallRadius(nextPool.length);
 
@@ -1647,6 +1684,8 @@
   }
 
   function preparePool() {
+    if(state.prizes||state.drawing)return;
+    state.currentPrize='';
     state.pool = [];
     if (state.mode === 'basic') {
       const total = ui.inpTotal.validity.valid && ui.inpTotal.value !== '' ? Number(ui.inpTotal.value) : 0;
@@ -1661,7 +1700,7 @@
   }
 
   function switchTab(mode) {
-    if (state.drawing || (state.mode === mode && ui.tabBasicBtn.hasAttribute('aria-pressed'))) return;
+    if (state.prizes || state.drawing || (state.mode === mode && ui.tabBasicBtn.hasAttribute('aria-pressed'))) return;
     state.mode = mode;
     ui.tabBasicBtn.setAttribute('aria-pressed', String(mode === 'basic'));
     ui.tabCustomBtn.setAttribute('aria-pressed', String(mode === 'custom'));
@@ -1682,6 +1721,7 @@
   }
 
   function getDrawCount() {
+    if(state.prizes)return state.prizes[0]?.count||0;
     const input = state.mode === 'basic' ? ui.inpDrawBasic : ui.inpDrawCustom;
     const val = Number(input.value);
     return input.validity.valid && Number.isSafeInteger(val) && val >= 1 ? val : 0;
@@ -1691,7 +1731,8 @@
     const [, remaining, shortage] = drawLabels[state.locale] || drawLabels.en;
     const count = getDrawCount();
     const left = state.availableIds.length;
-    const error = !state.pool.length ? (state.mode === 'custom' && !ui.inpCustomList.value.trim() ? '' : t('statusErrorNum')) :
+    const finished=state.prizes?.length===0;
+    const error = finished?'':!state.pool.length ? (state.mode === 'custom' && !ui.inpCustomList.value.trim() ? '' : t('statusErrorNum')) :
       !count ? t('statusErrorNum') :
       left && count > left ? shortage : '';
     ui.remaining.textContent = remaining + ' ' + left + ' / ' + state.pool.length;
@@ -1699,12 +1740,13 @@
     ui.statusBanner.textContent = state.drawing ? t('statusDrawing') : [done,error].filter(Boolean).join(' ');
     ui.statusBanner.classList.toggle('rp-draw-error', !state.drawing && !!error);
     for (const button of [ui.btnDraw, ui.btnDrawMobile]) {
-      if (button) button.disabled = state.drawing || !left || !!error;
+      if (button) button.disabled = state.drawing || finished || !left || !!error;
     }
-    ui.btnQuick.disabled=state.drawing?state.quickMode:!left||!!error;
+    ui.btnQuick.disabled=state.drawing?state.quickMode:finished||!left||!!error;
     document.getElementById('label-btn-quick').textContent=state.drawing&&ui.skipLabel?ui.skipLabel:t('btnQuick');
     for (const button of [ui.btnCopy, ui.btnSortOrder, ui.btnSortAsc]) button.disabled = state.drawing || !state.currentResult.length;
     for (const button of [ui.tabBasicBtn, ui.tabCustomBtn, ui.sliderSpeed]) button.disabled = state.drawing;
+    ui.prizes?.update();
   }
 
   function getResultBallVisual(id) {
@@ -1815,6 +1857,7 @@
 
   function renderHistory() {
     ui.btnExport.disabled = !state.history.length;
+    ui.prizes?.history();
     if(ui.ledger)ui.ledger.hidden=!state.history.length;
     if (!state.history.length) {
       ui.historyList.innerHTML = `<div class="h-full min-h-[140px] flex flex-col items-center justify-center text-slate-400"><p>${t('historyEmpty')}</p></div>`;
@@ -1827,7 +1870,7 @@
           <span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-xs font-medium text-slate-500">${i + 1}</span>
           <div class="min-w-0">
               <p class="rp-history-value text-sm font-medium text-slate-900"></p>
-            <p class="text-[11px] text-slate-400">${set.time}</p>
+            <p class="text-[11px] text-slate-400"></p>
           </div>
         </div>
         <button data-history-index="${i}" class="text-slate-400 hover:text-red-500 transition-all" aria-label="${(drawLabels[state.locale] || drawLabels.en)[3]}">
@@ -1836,7 +1879,16 @@
       </div>
     `).reverse().join('');
     ui.historyList.querySelectorAll('.rp-history-value').forEach((node, index) => {
-      node.textContent = state.history[state.history.length - 1 - index].results.join(', ');
+      const row=state.history[state.history.length - 1 - index];
+      node.textContent=row.results.join(', ');
+      node.dir='auto';
+      node.nextElementSibling.textContent=row.time;
+      if(row.prize){
+        const badge=document.createElement('strong');
+        badge.className='pdraw-history-prize';
+        badge.dir='auto';badge.textContent=row.prize;
+        node.before(badge);
+      }
     });
   }
 
@@ -1883,6 +1935,7 @@
     skip = skip || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     state.sortMode = 'order';
     state.quickMode=skip;
+    state.currentPrize=state.prizes?.[0]?.name||'';
     setLocked(true);
     state.currentResult = [];
     renderSlots([]);
@@ -1931,7 +1984,11 @@
 
     const time = new Date().toLocaleTimeString(state.locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const save = [...state.currentResult];
-    state.history.push({ time, results: save.map((r) => r.label) });
+    if(save.length)state.history.push({ time, prize:state.currentPrize, results: save.map((r) => r.label) });
+    if(state.prizes?.length){
+      state.prizes[0].count-=save.length;
+      if(!state.prizes[0].count)state.prizes.shift();
+    }
     renderHistory();
     state.availableIds = [...available];
     const displayed = new Map(state.balls.map(b => [b.id, b]));
@@ -1945,9 +2002,12 @@
 
   function exportCsv() {
     if (!state.history.length) return;
-    const header = state.locale === 'ko' ? ['순번', '시간', '결과'] : ['Set', 'Time', 'Results'];
-    const rows = state.history.map((item, i) => [i + 1, item.time, item.results.join(' | ')]);
-    downloadCsv(`rlt-lotto-${Date.now()}.csv`, [header, ...rows]);
+    const labels=JSON.parse(document.getElementById('pdraw-labels').textContent);
+    const awards=state.history.some(row=>row.prize);
+    const header=awards?labels.columns:[labels.columns[0],labels.columns[2],t('resultTitle')];
+    const rows=awards?window.PickPrizes.entries(state.history,labels.pending):
+      state.history.map((item,i)=>[i+1,item.time,item.results.join(' | ')]);
+    downloadCsv(`rlt-lotto-${Date.now()}.csv`,[header,...rows]);
   }
 
   async function copyResult() {
@@ -2061,6 +2121,7 @@
   try {
     setupDraw();
     setupTickets();
+    ui.prizes=window.PickPrizes?.attach(state,ui,()=>renderSlots(state.currentResult));
     bind();
     applyI18n();
     let transferred=null;

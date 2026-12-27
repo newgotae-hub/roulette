@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -410,10 +410,17 @@
             <div class="relative flex items-center p-1 bg-slate-50/60 border-b border-slate-100">
               <button id="tab-btn-basic" class="flex-1 py-2.5 text-xs font-semibold rounded-xl bg-white shadow-sm text-slate-900 border border-slate-200/60">基础设置</button>
               <button id="tab-btn-custom" class="flex-1 py-2.5 text-xs font-medium rounded-xl text-slate-500 hover:text-slate-900">自定义名单</button>
-              <div id="custom-list-hint" class="custom-list-hint hidden">Click Me!</div>
+              <div id="custom-list-hint" class="custom-list-hint hidden">自定义名单</div>
             </div>
 
-            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">生成抽奖券编号<span aria-hidden="true">↗</span></button><!--/ticket-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">生成抽奖券编号<span aria-hidden="true">↗</span></button><!--/ticket-start--><!--pdraw-start--><section id="pdraw-panel" aria-label="按奖项抽取">
+<button type="button" id="pdraw-open" aria-haspopup="dialog" aria-controls="pdraw-dialog">按奖项抽取</button>
+<div id="pdraw-progress" hidden>
+<p role="status" aria-atomic="true" id="pdraw-status"></p>
+<button type="button" id="pdraw-leave">返回普通抽奖</button>
+<p id="pdraw-help">返回普通抽奖即可修改名单，已中奖的号码仍会被排除。</p>
+</div>
+</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">总球数 (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -496,7 +503,7 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">抽签记录</span>
               </h2>
-              <button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="全部保存到 Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">导出 CSV</span>
               </button>
@@ -510,7 +517,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>如何排除未发出的抽奖券</h2><p>抽奖券为<bdi dir="ltr">A-0101</bdi>到<bdi dir="ltr">A-0120</bdi>时，起始填0101，结束填0120，前缀填<bdi dir="ltr">A-</bdi>。排除未发出的104和<bdi dir="ltr">108-110</bdi>，20张中还剩16张。抽出2张后下一轮剩14张。重新生成名单时，可勾选排除中奖记录。<bdi dir="ltr">A-0104</bdi>和<bdi dir="ltr">B-0104</bdi>是两张不同的券。</p></article><!--/ticket-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">常见问题</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>如何排除未发出的抽奖券</h2><p>抽奖券为<bdi dir="ltr">A-0101</bdi>到<bdi dir="ltr">A-0120</bdi>时，起始填0101，结束填0120，前缀填<bdi dir="ltr">A-</bdi>。排除未发出的104和<bdi dir="ltr">108-110</bdi>，20张中还剩16张。抽出2张后下一轮剩14张。重新生成名单时，可勾选排除中奖记录。<bdi dir="ltr">A-0104</bdi>和<bdi dir="ltr">B-0104</bdi>是两张不同的券。</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>多个奖项如何避免重复中奖？</h2><p>假设有 50 张抽奖券，把一等奖设为 1 人，二等奖设为 3 人。先抽出一名一等奖得主，确认后再次点击，就会从剩余的 49 张中抽出 3 张。修改剩余奖项会保留之前的结果。导出的 Excel 文件每行列出一名中奖者和对应的奖项。</p></article><!--/pdraw-example--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">常见问题</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">可以用自定义名字或数字吗？</summary>
@@ -522,7 +529,7 @@
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">如何保存抽签记录？</summary>
-            <p id="faq3-a" class="mt-2 text-sm text-slate-600">点击导出 CSV，可下载全部抽签结果。</p>
+            <p id="faq3-a" class="mt-2 text-sm text-slate-600">在抽奖记录中点击 Excel，将中奖名单和各轮汇总保存到两个工作表。按奖项抽取时，CSV 也会逐行列出中奖者和对应奖项。</p>
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">输入数据安全吗？</summary>
@@ -644,7 +651,30 @@
 <script id="ticket-errors" type="application/json">{"finish":"跳过剩余动画","bounds":"请从小到大输入不超过12位的非负整数。","limit":"每次最多生成10,000张抽奖券。","invalid":"编号错误或超出范围","prefixError":"请以文字开头，最多12个字符，可用文字、数字、点、连字符和下划线。","empty":"没有剩余的券，请检查排除号码。"}</script>
 <script src="/assets/js/ticket-range.js?v=c996409f81"></script>
 <script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
-<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中奖记录" data-href="/zh-cn/guides/winner-records/#records" data-blocked="请允许网站存储数据以传递结果。" data-limit="请检查列和参与码。最多可管理20,000条记录。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=ee195db8de"></script>
+<!--/ticket-ui--><!--pdraw-ui--><dialog id="pdraw-dialog" aria-labelledby="pdraw-title" aria-describedby="pdraw-tip" dir="ltr" data-clarity-mask="true">
+<h2 id="pdraw-title">按奖项抽取</h2>
+<p id="pdraw-tip">每按一次抽取一个奖项，按从上到下的顺序进行。已中奖的号码不再参与。</p>
+<details id="pdraw-sheet">
+<summary>粘贴 Excel 名单</summary>
+<label for="pdraw-text">从 Excel 复制并粘贴奖项名称和中奖人数两列。</label>
+<textarea id="pdraw-text" rows="3" dir="auto" autocomplete="off" spellcheck="false" placeholder="一等奖&#9;1&#10;二等奖&#9;3"></textarea>
+<label class="pdraw-check"><input id="pdraw-header" type="checkbox">第一行是标题</label>
+<button type="button" id="pdraw-replace">替换下方列表</button>
+<p id="pdraw-sheet-error" hidden role="alert"></p>
+</details>
+<div class="pdraw-row pdraw-labels" aria-hidden="true"><b>奖品</b><b>人数</b></div>
+<div id="pdraw-list"></div>
+<button type="button" id="pdraw-add">＋ 添加奖项</button>
+<div class="pdraw-footer">
+<div id="pdraw-summary"><span>中奖人数 / 剩余票数</span><output id="pdraw-total"></output></div>
+<p id="pdraw-error" hidden role="alert"></p>
+<div class="pdraw-actions"><button type="button" id="pdraw-cancel">取消</button><button type="button" id="pdraw-apply">应用</button></div>
+</div>
+</dialog>
+<script type="application/json" id="pdraw-labels">{"lang":"zh-cn","prize":"奖品","del":"删除","first":"一等奖","second":"二等奖","count":"人数","open":"按奖项抽取","edit":"编辑剩余奖项","up":"上移","order":"抽取顺序","winner":"中奖者或票号","invalid":"可设置 1 至 40 行，每行填写奖项名称和大于零的整数。","short":"剩余号码不足，请减少中奖人数。","next":"下一奖项","done":"所有奖项已抽完","columns":["轮次","参与编号","抽奖时间","奖品","领取状态"],"pending":"待领取","error":"请检查列和参与码。最多可管理20,000条记录。"}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/draw-prizes.js?v=6ce9172074"></script>
+<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中奖记录" data-href="/zh-cn/guides/winner-records/#records" data-blocked="请允许网站存储数据以传递结果。" data-limit="请检查列和参与码。最多可管理20,000条记录。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=a4532bcbb3"></script>
   <nav aria-label="相关工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相关工具</strong>
     <a href="/zh-cn/" style="margin-right:12px">转盘</a>

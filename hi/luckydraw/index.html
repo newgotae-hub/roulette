@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -410,10 +410,17 @@
             <div class="relative flex items-center p-1 bg-slate-50/60 border-b border-slate-100">
               <button id="tab-btn-basic" class="flex-1 py-2.5 text-xs font-semibold rounded-xl bg-white shadow-sm text-slate-900 border border-slate-200/60">बेसिक</button>
               <button id="tab-btn-custom" class="flex-1 py-2.5 text-xs font-medium rounded-xl text-slate-500 hover:text-slate-900">कस्टम सूची</button>
-              <div id="custom-list-hint" class="custom-list-hint hidden">Click Me!</div>
+              <div id="custom-list-hint" class="custom-list-hint hidden">कस्टम सूची</div>
             </div>
 
-            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">टिकट नंबर बनाएँ<span aria-hidden="true">↗</span></button><!--/ticket-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">टिकट नंबर बनाएँ<span aria-hidden="true">↗</span></button><!--/ticket-start--><!--pdraw-start--><section id="pdraw-panel" aria-label="इनाम के हिसाब से ड्रॉ">
+<button type="button" id="pdraw-open" aria-haspopup="dialog" aria-controls="pdraw-dialog">इनाम के हिसाब से ड्रॉ</button>
+<div id="pdraw-progress" hidden>
+<p role="status" aria-atomic="true" id="pdraw-status"></p>
+<button type="button" id="pdraw-leave">सामान्य ड्रॉ पर लौटें</button>
+<p id="pdraw-help">सूची बदलने के लिए सामान्य ड्रॉ पर लौटें। जीत चुके टिकट बाहर ही रहेंगे।</p>
+</div>
+</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">कुल बॉल (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -496,7 +503,7 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">इतिहास</span>
               </h2>
-              <button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="सब Excel में सहेजें" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">CSV निर्यात</span>
               </button>
@@ -510,7 +517,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>बिना बाँटे टिकट कैसे हटाएँ</h2><p><bdi dir="ltr">A-0101</bdi> से <bdi dir="ltr">A-0120</bdi> तक के लिए 0101 और 0120 भरें और उपसर्ग <bdi dir="ltr">A-</bdi> रखें। 104 और <bdi dir="ltr">108-110</bdi> हटाने से 20 में से 16 टिकट बचेंगे। दो टिकट निकालने के बाद 14 बचेंगे। सूची फिर बनाते समय पुराने विजेता हटाने के लिए इतिहास का विकल्प चुनें। <bdi dir="ltr">A-0104</bdi> और <bdi dir="ltr">B-0104</bdi> अलग टिकट हैं।</p></article><!--/ticket-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">सामान्य प्रश्न</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>बिना बाँटे टिकट कैसे हटाएँ</h2><p><bdi dir="ltr">A-0101</bdi> से <bdi dir="ltr">A-0120</bdi> तक के लिए 0101 और 0120 भरें और उपसर्ग <bdi dir="ltr">A-</bdi> रखें। 104 और <bdi dir="ltr">108-110</bdi> हटाने से 20 में से 16 टिकट बचेंगे। दो टिकट निकालने के बाद 14 बचेंगे। सूची फिर बनाते समय पुराने विजेता हटाने के लिए इतिहास का विकल्प चुनें। <bdi dir="ltr">A-0104</bdi> और <bdi dir="ltr">B-0104</bdi> अलग टिकट हैं।</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>एक टिकट को दोबारा चुने बिना कई इनाम कैसे बाँटें?</h2><p>अगर 50 टिकट हैं तो पहले इनाम के लिए एक और दूसरे के लिए तीन विजेता तय करें। पहला ड्रॉ करके नतीजा देखें। दोबारा दबाने पर बचे हुए 49 टिकटों में से तीन चुने जाएँगे। आप बाकी इनाम बदल सकते हैं। पिछले नतीजे सुरक्षित रहेंगे। Excel फ़ाइल की हर पंक्ति में एक विजेता और उसका इनाम दिखेगा।</p></article><!--/pdraw-example--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">सामान्य प्रश्न</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">क्या मैं कस्टम नाम या नंबर उपयोग कर सकता हूँ?</summary>
@@ -522,7 +529,7 @@
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">हिस्ट्री कैसे सेव करूँ?</summary>
-            <p id="faq3-a" class="mt-2 text-sm text-slate-600">CSV निर्यात दबाकर सभी ड्रॉ डाउनलोड करें।</p>
+            <p id="faq3-a" class="mt-2 text-sm text-slate-600">इतिहास में Excel चुनें। एक शीट में विजेताओं की सूची और दूसरी में हर राउंड का सारांश मिलेगा। इनाम के हिसाब से ड्रॉ करने पर CSV की हर पंक्ति में भी विजेता और उसका इनाम दिखेगा।</p>
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">क्या मेरा डेटा सुरक्षित है?</summary>
@@ -644,7 +651,30 @@
 <script id="ticket-errors" type="application/json">{"finish":"बाकी ऐनिमेशन छोड़ें","bounds":"0 या उससे बड़े, अधिकतम 12 अंकों वाले पूर्णांक छोटे से बड़े क्रम में भरें।","limit":"एक बार में 10,000 तक टिकट बनाएँ।","invalid":"गलत या सीमा से बाहर का टिकट","prefixError":"अक्षर से शुरू करें। अधिकतम 12 अक्षर, अंक, बिंदु, हाइफ़न या अंडरस्कोर लिखें।","empty":"कोई टिकट नहीं बचा। हटाए गए नंबर जाँचें।"}</script>
 <script src="/assets/js/ticket-range.js?v=c996409f81"></script>
 <script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
-<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=ee195db8de"></script>
+<!--/ticket-ui--><!--pdraw-ui--><dialog id="pdraw-dialog" aria-labelledby="pdraw-title" aria-describedby="pdraw-tip" dir="ltr" data-clarity-mask="true">
+<h2 id="pdraw-title">इनाम के हिसाब से ड्रॉ</h2>
+<p id="pdraw-tip">हर बार बटन दबाने पर ऊपर से नीचे के क्रम में एक इनाम का ड्रॉ होता है। जीत चुके टिकट दोबारा शामिल नहीं होते।</p>
+<details id="pdraw-sheet">
+<summary>Excel से पेस्ट करें</summary>
+<label for="pdraw-text">Excel से दो कॉलम पेस्ट करें। पहले में इनाम का नाम और दूसरे में विजेताओं की संख्या रखें।</label>
+<textarea id="pdraw-text" rows="3" dir="auto" autocomplete="off" spellcheck="false" placeholder="पहला इनाम&#9;1&#10;दूसरा इनाम&#9;3"></textarea>
+<label class="pdraw-check"><input id="pdraw-header" type="checkbox">पहली पंक्ति में शीर्षक हैं</label>
+<button type="button" id="pdraw-replace">नीचे दी गई सूची बदलें</button>
+<p id="pdraw-sheet-error" hidden role="alert"></p>
+</details>
+<div class="pdraw-row pdraw-labels" aria-hidden="true"><b>पुरस्कार</b><b>लोग</b></div>
+<div id="pdraw-list"></div>
+<button type="button" id="pdraw-add">＋ इनाम जोड़ें</button>
+<div class="pdraw-footer">
+<div id="pdraw-summary"><span>विजेता / बचे हुए टिकट</span><output id="pdraw-total"></output></div>
+<p id="pdraw-error" hidden role="alert"></p>
+<div class="pdraw-actions"><button type="button" id="pdraw-cancel">रद्द करें</button><button type="button" id="pdraw-apply">लागू करें</button></div>
+</div>
+</dialog>
+<script type="application/json" id="pdraw-labels">{"lang":"hi","prize":"पुरस्कार","del":"हटाएँ","first":"पहला इनाम","second":"दूसरा इनाम","count":"लोग","open":"इनाम के हिसाब से ड्रॉ","edit":"बाकी इनाम बदलें","up":"ऊपर ले जाएँ","order":"ड्रॉ का क्रम","winner":"विजेता या टिकट","invalid":"1 से 40 पंक्तियाँ भरें। हर पंक्ति में नाम और 1 या उससे बड़ी पूर्ण संख्या लिखें।","short":"बचे हुए टिकट कम हैं। विजेताओं की संख्या घटाएँ।","next":"अगला इनाम","done":"सभी इनामों के ड्रॉ पूरे हो गए","columns":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"pending":"बाकी","error":"कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/draw-prizes.js?v=6ce9172074"></script>
+<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=a4532bcbb3"></script>
   <nav aria-label="संबंधित टूल" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">संबंधित टूल</strong>
     <a href="/hi/" style="margin-right:12px">रूलेट</a>

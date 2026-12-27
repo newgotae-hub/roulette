@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -350,7 +350,7 @@
           <div class="relative">
             <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
               <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
-              <span id="fullscreen-label">Volledig scherm</span>
+              <span id="fullscreen-label">Fullscreen</span>
             </button>
             <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
               <span id="fullscreen-hint-text">Druk op fullscreen voor focusmodus.</span>
@@ -410,10 +410,17 @@
             <div class="relative flex items-center p-1 bg-slate-50/60 border-b border-slate-100">
               <button id="tab-btn-basic" class="flex-1 py-2.5 text-xs font-semibold rounded-xl bg-white shadow-sm text-slate-900 border border-slate-200/60">Basisinstellingen</button>
               <button id="tab-btn-custom" class="flex-1 py-2.5 text-xs font-medium rounded-xl text-slate-500 hover:text-slate-900">Eigen lijst</button>
-              <div id="custom-list-hint" class="custom-list-hint hidden">Click Me!</div>
+              <div id="custom-list-hint" class="custom-list-hint hidden">Eigen lijst</div>
             </div>
 
-            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">Lotnummers maken<span aria-hidden="true">↗</span></button><!--/ticket-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">Lotnummers maken<span aria-hidden="true">↗</span></button><!--/ticket-start--><!--pdraw-start--><section id="pdraw-panel" aria-label="Trekking per prijs">
+<button type="button" id="pdraw-open" aria-haspopup="dialog" aria-controls="pdraw-dialog">Trekking per prijs</button>
+<div id="pdraw-progress" hidden>
+<p role="status" aria-atomic="true" id="pdraw-status"></p>
+<button type="button" id="pdraw-leave">Terug naar gewone trekking</button>
+<p id="pdraw-help">Ga terug naar de gewone trekking om de lijst te wijzigen. Getrokken loten blijven uitgesloten.</p>
+</div>
+</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">Totaal ballen (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -496,7 +503,7 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">Geschiedenis</span>
               </h2>
-              <button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="Alles in Excel opslaan" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">Exporteer CSV</span>
               </button>
@@ -510,7 +517,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>Niet uitgedeelde loten overslaan</h2><p>Voor de loten <bdi dir="ltr">A-0101</bdi> tot en met <bdi dir="ltr">A-0120</bdi> vul je 0101 en 0120 in met het voorvoegsel <bdi dir="ltr">A-</bdi>. Sla 104 en <bdi dir="ltr">108-110</bdi> over. Er blijven 16 van de 20 loten over. Trek er twee en je houdt er 14 over. Maak je de lijst opnieuw, vink dan de optie aan om eerdere winnaars over te slaan. <bdi dir="ltr">A-0104</bdi> en <bdi dir="ltr">B-0104</bdi> zijn aparte loten.</p></article><!--/ticket-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>Niet uitgedeelde loten overslaan</h2><p>Voor de loten <bdi dir="ltr">A-0101</bdi> tot en met <bdi dir="ltr">A-0120</bdi> vul je 0101 en 0120 in met het voorvoegsel <bdi dir="ltr">A-</bdi>. Sla 104 en <bdi dir="ltr">108-110</bdi> over. Er blijven 16 van de 20 loten over. Trek er twee en je houdt er 14 over. Maak je de lijst opnieuw, vink dan de optie aan om eerdere winnaars over te slaan. <bdi dir="ltr">A-0104</bdi> en <bdi dir="ltr">B-0104</bdi> zijn aparte loten.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Hoe verloot ik meerdere prijzen zonder een lot dubbel te trekken?</h2><p>Stel bij 50 loten één winnaar in voor de eerste prijs en drie voor de tweede. Trek het eerste lot en controleer het resultaat. Klik opnieuw om drie van de 49 resterende loten te trekken. Je kunt de volgende prijzen aanpassen zonder eerdere resultaten te verliezen. In Excel staat elke winnaar met de bijbehorende prijs op een aparte rij.</p></article><!--/pdraw-example--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Kan ik eigen namen of nummers gebruiken?</summary>
@@ -522,7 +529,7 @@
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">Hoe sla ik de geschiedenis op?</summary>
-            <p id="faq3-a" class="mt-2 text-sm text-slate-600">Klik op Exporteer CSV om alle trekkingen te downloaden.</p>
+            <p id="faq3-a" class="mt-2 text-sm text-slate-600">Kies Excel in de geschiedenis voor een werkblad met winnaars en een met de totalen per ronde. Bij een trekking per prijs staat in het CSV-bestand ook per rij een winnaar met de bijbehorende prijs.</p>
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">Zijn mijn gegevens veilig?</summary>
@@ -644,7 +651,30 @@
 <script id="ticket-errors" type="application/json">{"finish":"Rest van animatie overslaan","bounds":"Voer gehele getallen vanaf 0 in met maximaal 12 cijfers, van laag naar hoog.","limit":"Je kunt maximaal 10.000 loten per keer maken.","invalid":"Ongeldig lot of buiten de reeks","prefixError":"Begin met een letter. Gebruik maximaal 12 letters, cijfers, punten, koppeltekens of lage streepjes.","empty":"Geen loten over. Controleer de uitgesloten nummers."}</script>
 <script src="/assets/js/ticket-range.js?v=c996409f81"></script>
 <script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
-<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=ee195db8de"></script>
+<!--/ticket-ui--><!--pdraw-ui--><dialog id="pdraw-dialog" aria-labelledby="pdraw-title" aria-describedby="pdraw-tip" dir="ltr" data-clarity-mask="true">
+<h2 id="pdraw-title">Trekking per prijs</h2>
+<p id="pdraw-tip">Bij elke klik komt de volgende prijs aan bod, van boven naar beneden. Getrokken loten doen niet meer mee.</p>
+<details id="pdraw-sheet">
+<summary>Plakken uit Excel</summary>
+<label for="pdraw-text">Plak twee kolommen uit Excel met de naam van de prijs en het aantal winnaars.</label>
+<textarea id="pdraw-text" rows="3" dir="auto" autocomplete="off" spellcheck="false" placeholder="1e prijs&#9;1&#10;2e prijs&#9;3"></textarea>
+<label class="pdraw-check"><input id="pdraw-header" type="checkbox">De eerste rij is een koptekst</label>
+<button type="button" id="pdraw-replace">Lijst hieronder vervangen</button>
+<p id="pdraw-sheet-error" hidden role="alert"></p>
+</details>
+<div class="pdraw-row pdraw-labels" aria-hidden="true"><b>Prijs</b><b>Aantal</b></div>
+<div id="pdraw-list"></div>
+<button type="button" id="pdraw-add">＋ Prijs toevoegen</button>
+<div class="pdraw-footer">
+<div id="pdraw-summary"><span>Winnaars / resterende loten</span><output id="pdraw-total"></output></div>
+<p id="pdraw-error" hidden role="alert"></p>
+<div class="pdraw-actions"><button type="button" id="pdraw-cancel">Annuleren</button><button type="button" id="pdraw-apply">Toepassen</button></div>
+</div>
+</dialog>
+<script type="application/json" id="pdraw-labels">{"lang":"nl","prize":"Prijs","del":"Verwijderen","first":"1e prijs","second":"2e prijs","count":"Aantal","open":"Trekking per prijs","edit":"Resterende prijzen wijzigen","up":"Omhoog","order":"Volgorde van trekking","winner":"Winnaar of lot","invalid":"Gebruik 1 tot 40 rijen. Vul per prijs een naam en een positief geheel getal in.","short":"Er zijn te weinig loten over. Verlaag het aantal winnaars.","next":"Volgende prijs","done":"Alle prijzen zijn verloot","columns":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"pending":"Open","error":"Controleer de codes en kolommen. Maximaal 20.000 regels."}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/draw-prizes.js?v=6ce9172074"></script>
+<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=a4532bcbb3"></script>
   <nav aria-label="Gerelateerde tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Gerelateerde tools</strong>
     <a href="/nl/" style="margin-right:12px">Namenrad</a>

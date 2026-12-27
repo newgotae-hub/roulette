@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -410,10 +410,17 @@
             <div class="relative flex items-center p-1 bg-slate-50/60 border-b border-slate-100">
               <button id="tab-btn-basic" class="flex-1 py-2.5 text-xs font-semibold rounded-xl bg-white shadow-sm text-slate-900 border border-slate-200/60">Impostazioni Base</button>
               <button id="tab-btn-custom" class="flex-1 py-2.5 text-xs font-medium rounded-xl text-slate-500 hover:text-slate-900">Lista Personalizzata</button>
-              <div id="custom-list-hint" class="custom-list-hint hidden">Click Me!</div>
+              <div id="custom-list-hint" class="custom-list-hint hidden">Lista Personalizzata</div>
             </div>
 
-            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">Crea numeri dei biglietti<span aria-hidden="true">↗</span></button><!--/ticket-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">Crea numeri dei biglietti<span aria-hidden="true">↗</span></button><!--/ticket-start--><!--pdraw-start--><section id="pdraw-panel" aria-label="Estrazione per premio">
+<button type="button" id="pdraw-open" aria-haspopup="dialog" aria-controls="pdraw-dialog">Estrazione per premio</button>
+<div id="pdraw-progress" hidden>
+<p role="status" aria-atomic="true" id="pdraw-status"></p>
+<button type="button" id="pdraw-leave">Torna all’estrazione normale</button>
+<p id="pdraw-help">Torna all’estrazione normale per modificare l’elenco. I numeri già estratti restano esclusi.</p>
+</div>
+</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">Totale Sfere (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -496,7 +503,7 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">Cronologia</span>
               </h2>
-              <button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="Salva tutto in Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">Esporta CSV</span>
               </button>
@@ -510,7 +517,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>Come escludere i biglietti non distribuiti</h2><p>Per i biglietti da <bdi dir="ltr">A-0101</bdi> ad <bdi dir="ltr">A-0120</bdi>, inserisci 0101 e 0120 con il prefisso <bdi dir="ltr">A-</bdi>. Escludi 104 e <bdi dir="ltr">108-110</bdi> per tenere 16 dei 20 biglietti. Dopo due estrazioni ne restano 14. Se ricrei l’elenco, seleziona l’opzione della cronologia per escludere i vincitori precedenti. <bdi dir="ltr">A-0104</bdi> e <bdi dir="ltr">B-0104</bdi> sono distinti.</p></article><!--/ticket-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>Come escludere i biglietti non distribuiti</h2><p>Per i biglietti da <bdi dir="ltr">A-0101</bdi> ad <bdi dir="ltr">A-0120</bdi>, inserisci 0101 e 0120 con il prefisso <bdi dir="ltr">A-</bdi>. Escludi 104 e <bdi dir="ltr">108-110</bdi> per tenere 16 dei 20 biglietti. Dopo due estrazioni ne restano 14. Se ricrei l’elenco, seleziona l’opzione della cronologia per escludere i vincitori precedenti. <bdi dir="ltr">A-0104</bdi> e <bdi dir="ltr">B-0104</bdi> sono distinti.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Come assegnare più premi senza estrarre due volte lo stesso numero?</h2><p>Con 50 biglietti, imposta un vincitore per il primo premio e tre per il secondo. Fai la prima estrazione e controlla il risultato. Al clic successivo vengono estratti tre dei 49 biglietti rimasti. Puoi modificare i premi successivi senza perdere i risultati precedenti. Il file Excel dedica una riga a ciascun vincitore e al suo premio.</p></article><!--/pdraw-example--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Posso usare nomi o numeri personalizzati?</summary>
@@ -522,7 +529,7 @@
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">Come salvo la cronologia?</summary>
-            <p id="faq3-a" class="mt-2 text-sm text-slate-600">Premi Esporta CSV per scaricare tutti i risultati.</p>
+            <p id="faq3-a" class="mt-2 text-sm text-slate-600">Scegli Excel nella cronologia per salvare i vincitori e il riepilogo per turno in due fogli. Nelle estrazioni per premio, anche il CSV riporta un vincitore e il suo premio per ogni riga.</p>
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">I miei dati sono al sicuro?</summary>
@@ -644,7 +651,30 @@
 <script id="ticket-errors" type="application/json">{"finish":"Salta il resto dell’animazione","bounds":"Inserisci interi non negativi fino a 12 cifre in ordine crescente.","limit":"Puoi creare fino a 10.000 biglietti alla volta.","invalid":"Biglietto non valido o fuori intervallo","prefixError":"Inizia con una lettera. Usa fino a 12 lettere, cifre, punti, trattini o trattini bassi.","empty":"Non restano biglietti. Controlla le esclusioni."}</script>
 <script src="/assets/js/ticket-range.js?v=c996409f81"></script>
 <script src="/assets/js/raffle-sheet.js?v=5e85d6af14"></script>
-<!--/ticket-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gestisci vincitori" data-href="/it/guides/winner-records/#records" data-blocked="Consenti al sito di salvare dati per trasferire i risultati." data-limit="Controlla codici e colonne. Massimo 20.000 righe."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=ee195db8de"></script>
+<!--/ticket-ui--><!--pdraw-ui--><dialog id="pdraw-dialog" aria-labelledby="pdraw-title" aria-describedby="pdraw-tip" dir="ltr" data-clarity-mask="true">
+<h2 id="pdraw-title">Estrazione per premio</h2>
+<p id="pdraw-tip">A ogni clic si assegna un premio, dall’alto in basso. I numeri già estratti restano esclusi.</p>
+<details id="pdraw-sheet">
+<summary>Incolla da Excel</summary>
+<label for="pdraw-text">Incolla due colonne da Excel con il nome del premio e il numero di vincitori.</label>
+<textarea id="pdraw-text" rows="3" dir="auto" autocomplete="off" spellcheck="false" placeholder="1° premio&#9;1&#10;2° premio&#9;3"></textarea>
+<label class="pdraw-check"><input id="pdraw-header" type="checkbox">La prima riga è un’intestazione</label>
+<button type="button" id="pdraw-replace">Sostituisci l’elenco qui sotto</button>
+<p id="pdraw-sheet-error" hidden role="alert"></p>
+</details>
+<div class="pdraw-row pdraw-labels" aria-hidden="true"><b>Premio</b><b>Persone</b></div>
+<div id="pdraw-list"></div>
+<button type="button" id="pdraw-add">＋ Aggiungi premio</button>
+<div class="pdraw-footer">
+<div id="pdraw-summary"><span>Vincitori / biglietti rimasti</span><output id="pdraw-total"></output></div>
+<p id="pdraw-error" hidden role="alert"></p>
+<div class="pdraw-actions"><button type="button" id="pdraw-cancel">Chiudi</button><button type="button" id="pdraw-apply">Applica</button></div>
+</div>
+</dialog>
+<script type="application/json" id="pdraw-labels">{"lang":"it","prize":"Premio","del":"Elimina","first":"1° premio","second":"2° premio","count":"Persone","open":"Estrazione per premio","edit":"Modifica i premi rimasti","up":"Sposta in alto","order":"Ordine di estrazione","winner":"Vincitore o biglietto","invalid":"Compila da 1 a 40 righe con un nome e un numero intero maggiore di zero per ciascun premio.","short":"I biglietti rimasti non bastano. Riduci il numero di vincitori.","next":"Prossimo premio","done":"Tutti i premi assegnati","columns":["Turno","Codice","Ora","Premio","Consegna"],"pending":"In attesa","error":"Controlla codici e colonne. Massimo 20.000 righe."}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/draw-prizes.js?v=6ce9172074"></script>
+<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gestisci vincitori" data-href="/it/guides/winner-records/#records" data-blocked="Consenti al sito di salvare dati per trasferire i risultati." data-limit="Controlla codici e colonne. Massimo 20.000 righe."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=a4532bcbb3"></script>
   <nav aria-label="Strumenti correlati" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Strumenti correlati</strong>
     <a href="/it/" style="margin-right:12px">Ruota</a>

@@ -118,7 +118,10 @@ function build(lang,{titles,copy}) {
     if(suffix==='team-generator/')page=teamLinks(page,lang);
     if(i===2||i===3)page=require('./draft-panel').add(page,lang,i===3);
     if(i<=2)page=require('./column-dialog').columnPrompt(page,lang);
-    if(i===1)page=version(require('./ticket-dialog').ticketDialog(page,lang));
+    if(i===1){
+      page=version(require('./ticket-dialog').ticketDialog(page,lang));
+      page=require('./prize-panel').add(page,lang);
+    }
     if(i===2)page=require('./ladder-panel').add(page,lang);
     if(i===3)page=require('./team-editor').add(page,lang);
     if(i<=2)page=require('./record-transfer').transfer(page,lang);

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Draw one prize at a time without returning winning tickets
+
+- Added a prize editor to the existing number and custom-list draw in all 18 languages. It accepts 1–40 prize names and counts, including two columns copied from Excel. Changing remaining prizes preserves previous winners. The current pool stays locked, and the last group stops the draw until the host returns to ordinary mode. Neither opening the editor nor applying the plan selects a ticket.
+- Added a winner sheet and a per-round sheet to the Excel export. Passed prizes to the existing claim ledger. Kept ordinary CSV grouped by round, and made prize CSV one row per winner. Aligned initial labels, translated missing Brazilian Portuguese controls and corrected the save FAQ. Fixed long Japanese titles and showed the next prize on the mobile draw button.
+- Verified 9,000 plan sizes, 24 invalid inputs, all 324 language pairs for ledger imports and 18 workbooks. In a browser checked 18 narrow layouts, regular and animated draws, changing a prize partway through, completed-plan lockout and ordinary draws without restoring winners. Compared an actual three-tier draw of 8 tickets against Excel, CSV and the claim page, including leading zeros and text resembling formulas.
+
 ### Time a marble race on a downhill snow course
 
 - Added an original 2–60 player race at /marble-race/ and in the game switcher. Rotating arms, glancing hits from snowballs and ice bumpers change trajectories. Older sections gradually open and the final gate stays active. Only actual interpolated crossings at 120 simulation steps per second produce a rank. Neither the camera nor a replay chooses a winner.
