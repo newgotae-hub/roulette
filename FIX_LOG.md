@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Wheel history during repeated draws
+
+- Prepend only the newest winner during consecutive draws and show the latest result at the top. Rebuild indices on deletion, undo or import without replaying the new winner animation. Increase delete and undo touch targets to 44px in 18 locales.
+
 ### Native keyboard actions in nine games
 
 - Leave browser shortcuts, IME composition, form fields, links and native button activation alone across 18 languages. Retain game movement keys while play controls are focused.

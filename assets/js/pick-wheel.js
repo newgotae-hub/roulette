@@ -155,15 +155,19 @@
     history();
     log.children[state.history.length-pos-1]?.querySelector('button')?.focus();
   };
-  function history(){
+  function history(newWinner=false){
     back.hidden=!removed;
     log.tabIndex=state.history.length?0:-1;
     if(records)records.hidden=!state.history.length;
-    const pane=$('history-list');pane.replaceChildren();$('rp-wins').textContent=state.history.length;
+    const pane=log;
+    // Appending a draw leaves previous indices valid. Edits and imports rebuild them.
+    const appendOnly=newWinner&&state.history.length>1&&pane.childElementCount===state.history.length-1;
+    if(!appendOnly)pane.replaceChildren();
+    $('rp-wins').textContent=state.history.length;
     $('export-history').disabled=!state.history.length;
     nextTools?.panel?.update();
     if(!state.history.length){const empty=document.createElement('div');empty.className='rp-empty';empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty);pane.append(empty);return}
-    state.history.forEach(({name,time},i)=>{
+    const addRow=({name,time},i)=>{
       const row=document.createElement('div');row.className='rp-row rp-winner';
       row.innerHTML='<small></small><strong></strong><time></time><button type="button">'+say('x',16)+'</button>';
       row.children[0].textContent=i+1;row.children[1].textContent=name;row.children[2].textContent=time;
@@ -173,8 +177,12 @@
         removed={item:state.history.splice(i,1)[0],pos:i};
         history();back.focus({preventScroll:true});
       };
+      if(newWinner&&i===state.history.length-1)row.classList.add('rp-new-record');
       pane.prepend(row);
-    });
+    };
+    if(appendOnly)addRow(state.history.at(-1),state.history.length-1);
+    else state.history.forEach(addRow);
+    if(newWinner)pane.scrollTop=0;
   }
   const tally=$('participant-count');
   text.placeholder=copy.textareaPlaceholder;
@@ -319,7 +327,7 @@
       const name=state.entries[winner];
       const result=renderString(copy.winner,'name',name);
       state.history.push({name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
-      state.previous=winner;history();lock(false);sayStatus(result,'winner');
+      state.previous=winner;history(true);lock(false);sayStatus(result,'winner');
       $('rp-result').textContent=result;$('rp-remove').hidden=auto;
       $('rp-again').disabled=auto&&n===1;$('rp-again').hidden=auto&&n===1;
 
