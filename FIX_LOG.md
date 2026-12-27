@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Recover accidental draw history deletions
+
+- Add localized single-step undo with keyboard focus restoration, numbered delete controls and larger targets. Lock edits while drawing, discard undo on session import, and leave eligible numbers and prize progress unchanged.
+
 ### Wheel history during repeated draws
 
 - Prepend only the newest winner during consecutive draws and show the latest result at the top. Rebuild indices on deletion, undo or import without replaying the new winner animation. Increase delete and undo touch targets to 44px in 18 locales.

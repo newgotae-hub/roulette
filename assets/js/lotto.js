@@ -1957,7 +1957,28 @@
     updateAvailability();
   }
 
+  const undoLabels = {"ko":"실행 취소","en":"Undo","ja":"元に戻す","zh-cn":"撤销","zh-tw":"復原","es":"Deshacer","fr":"Annuler","de":"Rückgängig","pt-br":"Desfazer","hi":"पहले जैसा करें","ar":"تراجع","ru":"Отменить","id":"Urungkan","tr":"Geri al","it":"Annulla","vi":"Hoàn tác","th":"เลิกทำ","nl":"Ongedaan maken"};
+  let removedRecord = null;
+  const undoRecord = document.createElement('button');
+  undoRecord.type = 'button';
+  undoRecord.id = 'draw-undo-record';
+  undoRecord.hidden = true;
+  undoRecord.className = 'w-full bg-slate-100 text-sm font-semibold text-slate-800';
+  undoRecord.style.cssText = 'min-height:44px;flex:none';
+  ui.historyList.before(undoRecord);
+  undoRecord.onclick = () => {
+    if (state.drawing || !removedRecord || removedRecord.list !== state.history) return;
+    const {index, row} = removedRecord;
+    state.history.splice(index, 0, row);
+    removedRecord = null;
+    renderHistory();
+    ui.historyList.querySelector('[data-history-index="' + index + '"]')?.focus();
+  };
+
   function renderHistory() {
+    if (removedRecord && removedRecord.list !== state.history) removedRecord = null;
+    undoRecord.hidden = !removedRecord;
+    undoRecord.textContent = undoLabels[state.locale] || undoLabels.en;
     ui.btnExport.disabled = !state.history.length;
     ui.prizes?.history();
     if(ui.ledger)ui.ledger.hidden=!state.history.length;
@@ -1975,7 +1996,7 @@
             <p class="text-[11px] text-slate-400"></p>
           </div>
         </div>
-        <button data-history-index="${i}" class="text-slate-400 hover:text-red-500 transition-all" aria-label="${(drawLabels[state.locale] || drawLabels.en)[3]}">
+        <button type="button" style="min-width:44px;min-height:44px;flex:none" data-history-index="${i}" class="text-slate-400 hover:text-red-500 transition-all" aria-label="${(drawLabels[state.locale] || drawLabels.en)[3]} ${i+1}">
           <span aria-hidden="true">×</span>
         </button>
       </div>
@@ -1996,6 +2017,8 @@
 
   function setLocked(flag) {
     state.drawing = flag;
+    undoRecord.disabled = flag;
+    for (const button of ui.historyList.querySelectorAll('[data-history-index]')) button.disabled = flag;
     ui.btnDraw.disabled = flag;
     if (ui.btnDrawMobile) ui.btnDrawMobile.disabled = flag;
     ui.btnQuick.disabled = flag;
@@ -2210,11 +2233,12 @@
 
     ui.historyList.addEventListener('click', (event) => {
       const target = event.target.closest('button[data-history-index]');
-      if (!target) return;
+      if (!target || state.drawing) return;
       const idx = Number(target.getAttribute('data-history-index'));
       if (Number.isNaN(idx)) return;
-      state.history.splice(idx, 1);
+      removedRecord = {list:state.history,index:idx,row:state.history.splice(idx, 1)[0]};
       renderHistory();
+      undoRecord.focus();
     });
 
     ui.fullscreenToggle.addEventListener('click', async () => {
