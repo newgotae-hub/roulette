@@ -91,3 +91,14 @@ html[lang=ko] :is(.lp-guide,.lp-dialog){word-break:keep-all;overflow-wrap:anywhe
   #lp-paper th,#lp-paper td{border:1px solid #9aa4af;padding:2mm 3mm;overflow-wrap:anywhere;text-align:start}
   #lp-paper tr{break-inside:avoid}
 }
+
+@media screen {
+  #ladder-section #nodes-top > .ladder-node{min-height:44px}
+  #ladder-section #nodes-top > .ladder-node:focus-visible{outline:3px solid #263e71;outline-offset:1px}
+  #nodes-top .ladder-node[aria-disabled=true]{cursor:default}
+}
+@media screen and (max-width:630px){#ladder-section #nodes-top > .ladder-node{min-width:min(44px,calc(100% - 3px))}}
+@media(prefers-reduced-motion:reduce){
+  #nodes-top .ladder-node,#nodes-bottom .result-node{transition:none;animation:none}
+}
+@media(forced-colors:active){#ladder-section #nodes-top > .ladder-node:focus-visible{outline-color:Highlight}}

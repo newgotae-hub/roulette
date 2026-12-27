@@ -815,9 +815,17 @@
     return palette[idx % palette.length];
   }
 
+  function labelOutcome(node, index, end) {
+    const outcome = state.participants[index] + " · " + state.results[end];
+    node.title = outcome;
+    node.setAttribute("aria-label", outcome);
+    node.setAttribute("aria-disabled", "true");
+  }
+
   function applyMatchColor(startIndex, endIndex, color) {
     const topNode = ui.nodesTop.children[startIndex];
     if (topNode) {
+      labelOutcome(topNode, startIndex, endIndex);
       topNode.style.borderColor = color;
       topNode.style.backgroundColor = hexToRgba(color, 0.12);
       topNode.style.color = color;
@@ -886,7 +894,10 @@
 
     state.completedRoutes.forEach((idx) => {
       const node = ui.nodesTop.children[idx];
-      if (node) node.classList.add("done");
+      if (node) {
+        node.classList.add("done");
+        labelOutcome(node, idx, state.ladderData.routes[idx].end);
+      }
     });
   }
 
@@ -1273,6 +1284,23 @@
   }
 
   function bindEvents() {
+    ui.nodesTop.addEventListener("keydown", event => {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+      const nodes = ui.nodesTop.children;
+      const current = Array.prototype.indexOf.call(nodes, event.target);
+      if (current < 0) return;
+      const step = getComputedStyle(ui.nodesTop).direction === "rtl" ? -1 : 1;
+      let next;
+      switch (event.key) {
+        case "ArrowRight": next = current + step; break;
+        case "ArrowLeft": next = current - step; break;
+        case "Home": next = 0; break;
+        case "End": next = nodes.length - 1; break;
+        default: return;
+      }
+      event.preventDefault();
+      nodes[next]?.focus();
+    });
     if (ui.langTrigger) {
       ui.langTrigger.addEventListener("click", (event) => {
         event.stopPropagation();

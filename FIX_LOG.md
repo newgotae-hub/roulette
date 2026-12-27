@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Ladder participant navigation and outcome labels
+
+- Support arrow, Home and End navigation with clear keyboard focus and taller touch controls. Label completed participants with their revealed result and preserve unrevealed labels across 18 locales.
+
 ### Recover accidental draw history deletions
 
 - Add localized single-step undo with keyboard focus restoration, numbered delete controls and larger targets. Lock edits while drawing, discard undo on session import, and leave eligible numbers and prize progress unchanged.
