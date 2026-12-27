@@ -633,6 +633,7 @@ for (const rel of ['assets/js/lotto.js', 'assets/js/ladder.js', 'assets/js/games
 
 // The shared resolver replaces individual tool and policy query scripts.
 require('./check-language-pages');
+require('./check-local-search');
 if (findings.length) {
   console.error('SEO validation failed:');
   for (const finding of findings) console.error(`- ${finding}`);

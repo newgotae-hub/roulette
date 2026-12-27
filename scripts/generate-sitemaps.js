@@ -48,6 +48,17 @@ const entries = [
   ...gamePages.map(page => [page+'/', 'weekly', '0.7'])
 ];
 
+// Editorial dates record significant content, structured data or link changes.
+// A rebuild, shared cache stamp or change of year must not advance them.
+// Use routes for all translations, overrides for a single published URL.
+const {routes,overrides}=require('./sitemap-dates.json');
+const approved=new Set(entries.map(([suffix])=>'/'+suffix));
+const localized=new Set(['ko',...langs].flatMap(code=>Array.from(approved,s=>(code==='ko'?'':'/'+code)+s)));
+for(const [map,known] of [[routes,approved],[overrides,localized]]){
+  for(const [key,date] of Object.entries(map)){
+    if(!known.has(key)||!/^\d{4}-\d{2}-\d{2}$/.test(date)||new Date(date).toISOString().slice(0,10)!==date)throw Error('Invalid update: '+key+' '+date);
+  }
+}
 function sitemap(languages) {
   const lines = ['<?xml version="1.0" encoding="UTF-8"?>',
     '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">'];
@@ -55,7 +66,9 @@ function sitemap(languages) {
     for (const [suffix, frequency, weight] of entries) {
       const url = lang => origin + (lang === 'ko' ? '' : lang + '/') + suffix;
       const priority = code === 'ko' ? weight : weight === '0.9' ? '0.6' : weight === '0.5' ? '0.4' : weight;
+      const modified=overrides[new URL(url(code)).pathname]||routes['/'+suffix];
       lines.push('  <url>', '    <loc>'+url(code)+'</loc>',
+        ...(modified?['    <lastmod>'+modified+'</lastmod>']:[]),
         '    <changefreq>'+(code !== 'ko' && frequency === 'daily' ? 'weekly' : frequency)+'</changefreq>',
         '    <priority>'+priority+'</priority>');
       for (const lang of ['ko',...langs,'x-default']) {

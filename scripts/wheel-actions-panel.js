@@ -12,9 +12,12 @@ function add(page,lang){
   let html=page.replace(/<!--wa-(\w+)-->[\s\S]*?<!--\/wa-\1-->/g,'');
   const expr=/(<script type="application\/json" id="rp-copy">)([\s\S]*?)(<\/script>)/;
   const data=JSON.parse(html.match(expr)[2]);
+  const description=require('./search-copy.json')[lang].copy[0];
   data.guideStep3Body=t.save;
+  data.faq3A=t.save;
+  for(const key of ['metaDescription','metaOgDescription','metaTwitterDescription','heroSubtitle'])data[key]=description;
   html=html.replace(expr,(_,start,body,end)=>start+JSON.stringify(data).replaceAll('<','\\u003c')+end)
-    .replace(/(<p id="guide-step3-body"[^>]*>)[\s\S]*?(<\/p>)/,(_,begin,end)=>begin+esc(t.save)+end);
+    .replace(/(<p id="(?:guide-step3-body|faq3-a)"[^>]*>)[\s\S]*?(<\/p>)/g,(_,begin,end)=>begin+esc(t.save)+end);
   const ui={lang,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
     nameLimit:w.invalidName,'weighted-wheel':w.range,'presentation-order':p.range};
   const jump=(route,symbol,name)=>`<a href="${base}${route}/">${icon(symbol,17)}<span>${esc(name)}</span>${icon('arrow-right',16)}</a>`;

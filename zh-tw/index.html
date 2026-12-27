@@ -7,11 +7,10 @@
 
     <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
     <title>線上抽籤轉盤 | Randomly Pick</title>
-    <meta id="meta-description" name="description" content="貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 CSV 檔。">
+    <meta id="meta-description" name="description" content="貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。">
     <meta name="keywords" content="姓名轉盤, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/zh-tw/">
@@ -35,7 +34,7 @@
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
     <meta id="meta-og-title" property="og:title" content="線上抽籤轉盤 | Randomly Pick">
-    <meta id="meta-og-description" property="og:description" content="貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 CSV 檔。">
+    <meta id="meta-og-description" property="og:description" content="貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/zh-tw/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -45,31 +44,11 @@
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta id="meta-twitter-title" name="twitter:title" content="線上抽籤轉盤 | Randomly Pick">
-    <meta id="meta-twitter-description" name="twitter:description" content="貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 CSV 檔。">
+    <meta id="meta-twitter-description" name="twitter:description" content="貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-zh-tw.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://randomly-pick.com/zh-tw/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "轉盤抽籤",
-        "item": "https://randomly-pick.com/zh-tw/"
-      }
-    ]
-  }
-  </script>
 
   <script type="application/ld+json">
 {
@@ -78,8 +57,8 @@
   "name": "線上抽籤轉盤",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Web",
-  "description": "貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 CSV 檔。",
-  "inLanguage": "zh-TW",
+  "description": "貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。",
+  "inLanguage": "zh-tw",
   "url": "https://randomly-pick.com/zh-tw/",
   "offers": {
     "@type": "Offer",
@@ -90,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-
-
 
     <style>
         :root {
@@ -189,8 +166,6 @@
 
     </style>
 
-
-
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
@@ -267,7 +242,7 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">線上抽籤轉盤</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 CSV 檔。</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
@@ -301,7 +276,7 @@
                     </details>
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
                         <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">結果可以用 Excel 開啟嗎？</summary>
-                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">可以，點選歷史區的匯出 CSV 即可。</p>
+                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。</p>
                     </details>
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
                         <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">什麼是隨機轉盤？</summary>
@@ -451,7 +426,7 @@
 
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","metaOgTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaOgDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","metaTwitterTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaTwitterDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","navSpin":"轉盤","navLotto":"幸運抽籤","navHistory":"爬梯抽籤","navCoin":"擲硬幣","navDice":"擲骰子","navGuide":"指南","languageButton":"語言","languageSearchPh":"搜尋語言","spinButtonLabel":"開始","heroTitle":"隨機抽籤轉盤","heroSubtitle":"貼上名單就能立即抽選，活動與課堂都好用。","rosterTitle":"參與者名單","resetLabel":"重設","applyLabel":"套用","autoExcludeLabel":"中選者自動排除","allowDuplicatesLabel":"允許重複","soundLabel":"音效","durationLabel":"抽籤時間","historyTitle":"抽籤紀錄","exportLabel":"匯出 CSV","guideTitle":"轉盤抽籤指南","guideSubtitle":"從名單輸入到抽籤紀錄保存，全部可在同頁完成。","guideStep1Title":"1. 輸入名單","guideStep1Body":"支援空白、逗號、換行、Tab 等分隔符。","guideStep2Title":"2. 開始旋轉","guideStep2Body":"可調整旋轉時間、音效與自動排除中選者。","guideStep3Title":"3. 儲存結果","guideStep3Body":"在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。","faqTitle":"常見問題","faq1Q":"支援哪些輸入格式？","faq1A":"支援換行、空白、逗號、Tab、分號、斜線與直線符號。","faq2Q":"可以自動排除中選者嗎？","faq2A":"可以，開啟後下一輪會自動排除已中選姓名。","faq3Q":"結果可以用 Excel 開啟嗎？","faq3A":"可以，點選歷史區的匯出 CSV 即可。","faq4Q":"什麼是隨機轉盤？","faq4A":"隨機轉盤會從你的名單中隨機選出一個結果。","faq5Q":"它怎麼運作？","faq5A":"輸入名單後按旋轉，系統會自動選出一位結果。","faq6Q":"公平嗎？","faq6A":"預設下每個有效選項中選機率相同。","faq7Q":"可以用於活動抽籤嗎？","faq7A":"可以，適用於抽籤、課堂互動與活動現場。","faq8Q":"我的資料如何處理？","faq8A":"資料只在瀏覽器本機處理，不會傳送到外部伺服器。","footerTerms":"使用條款","footerPrivacy":"隱私權政策","footerContact":"聯絡我們","textareaPlaceholder":"請輸入姓名。支援空格、逗號、換行、分號等多種分隔符！","bannerReady":"請先套用名單，再按 SPIN。","count":"共 {count} 筆","seconds":"{value}秒","wheelEmptyTitle":"請輸入參與者","wheelEmptySub":"在左側輸入或貼上姓名","historyEmpty":"尚無抽籤紀錄。","historyDeleteAria":"刪除紀錄","resetDone":"名單已重設。","needAtLeastOne":"請至少輸入 1 位參與者。","applied":"已套用 {count} 筆，按 SPIN 開始。","noParticipants":"目前沒有可抽取對象，請先套用名單。","spinning":"抽籤中...","winner":"中選者: {name}","noExport":"沒有可匯出的歷史紀錄。","fullscreenHint":"點擊全螢幕進入專注模式。","fullscreen":"全螢幕","fullscreenExit":"離開全螢幕","fullscreenUnsupported":"此瀏覽器不支援全螢幕。","fullscreenFailed":"切換全螢幕失敗。"}</script>
+    <script type="application/json" id="rp-copy">{"title":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","metaOgTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaOgDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","metaTwitterTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaTwitterDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","navSpin":"轉盤","navLotto":"幸運抽籤","navHistory":"爬梯抽籤","navCoin":"擲硬幣","navDice":"擲骰子","navGuide":"指南","languageButton":"語言","languageSearchPh":"搜尋語言","spinButtonLabel":"開始","heroTitle":"隨機抽籤轉盤","heroSubtitle":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","rosterTitle":"參與者名單","resetLabel":"重設","applyLabel":"套用","autoExcludeLabel":"中選者自動排除","allowDuplicatesLabel":"允許重複","soundLabel":"音效","durationLabel":"抽籤時間","historyTitle":"抽籤紀錄","exportLabel":"匯出 CSV","guideTitle":"轉盤抽籤指南","guideSubtitle":"從名單輸入到抽籤紀錄保存，全部可在同頁完成。","guideStep1Title":"1. 輸入名單","guideStep1Body":"支援空白、逗號、換行、Tab 等分隔符。","guideStep2Title":"2. 開始旋轉","guideStep2Body":"可調整旋轉時間、音效與自動排除中選者。","guideStep3Title":"3. 儲存結果","guideStep3Body":"在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。","faqTitle":"常見問題","faq1Q":"支援哪些輸入格式？","faq1A":"支援換行、空白、逗號、Tab、分號、斜線與直線符號。","faq2Q":"可以自動排除中選者嗎？","faq2A":"可以，開啟後下一輪會自動排除已中選姓名。","faq3Q":"結果可以用 Excel 開啟嗎？","faq3A":"在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。","faq4Q":"什麼是隨機轉盤？","faq4A":"隨機轉盤會從你的名單中隨機選出一個結果。","faq5Q":"它怎麼運作？","faq5A":"輸入名單後按旋轉，系統會自動選出一位結果。","faq6Q":"公平嗎？","faq6A":"預設下每個有效選項中選機率相同。","faq7Q":"可以用於活動抽籤嗎？","faq7A":"可以，適用於抽籤、課堂互動與活動現場。","faq8Q":"我的資料如何處理？","faq8A":"資料只在瀏覽器本機處理，不會傳送到外部伺服器。","footerTerms":"使用條款","footerPrivacy":"隱私權政策","footerContact":"聯絡我們","textareaPlaceholder":"請輸入姓名。支援空格、逗號、換行、分號等多種分隔符！","bannerReady":"請先套用名單，再按 SPIN。","count":"共 {count} 筆","seconds":"{value}秒","wheelEmptyTitle":"請輸入參與者","wheelEmptySub":"在左側輸入或貼上姓名","historyEmpty":"尚無抽籤紀錄。","historyDeleteAria":"刪除紀錄","resetDone":"名單已重設。","needAtLeastOne":"請至少輸入 1 位參與者。","applied":"已套用 {count} 筆，按 SPIN 開始。","noParticipants":"目前沒有可抽取對象，請先套用名單。","spinning":"抽籤中...","winner":"中選者: {name}","noExport":"沒有可匯出的歷史紀錄。","fullscreenHint":"點擊全螢幕進入專注模式。","fullscreen":"全螢幕","fullscreenExit":"離開全螢幕","fullscreenUnsupported":"此瀏覽器不支援全螢幕。","fullscreenFailed":"切換全螢幕失敗。"}</script>
 <nav aria-label="相關工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相關工具</strong>
     <a href="/zh-tw/" style="margin-right:12px">轉盤</a>

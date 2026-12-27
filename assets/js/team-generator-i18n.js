@@ -515,15 +515,7 @@
   function apply() {
     document.documentElement.lang = state.locale;
     document.documentElement.dir = data.dir || 'ltr';
-    const metaIds = {
-      'meta-description': 'seoDesc',
-      'meta-og-description': 'seoOgDesc',
-      'meta-twitter-description': 'seoTwitterDesc'
-    };
-    Object.entries(metaIds).forEach(([id, key]) => {
-      const el = document.getElementById(id);
-      if (el) el.setAttribute('content', data[key]);
-    });
+    // Each locale has its own translated HTML head, including link previews.
     setText('nav-spin', 'navSpin'); setText('nav-lotto', 'navLotto'); setText('nav-ladder', 'navLadder'); setText('nav-team', 'navTeam'); setText('nav-coin', 'navCoin'); setText('nav-dice', 'navDice');
     setText('mnav-spin', 'mnavSpin'); setText('mnav-lotto', 'mnavLotto'); setText('mnav-ladder', 'mnavLadder'); setText('mnav-team', 'mnavTeam'); setText('mnav-coin', 'mnavCoin'); setText('mnav-dice', 'mnavDice');
     setText('lang-button-label', 'langButton');

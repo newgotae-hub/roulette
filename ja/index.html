@@ -7,11 +7,10 @@
 
     <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
 
-
     <link rel="preconnect" href="https://flagcdn.com" crossorigin>
     <link rel="dns-prefetch" href="https://flagcdn.com">
     <title>ルーレット抽選・二択ルーレット | Randomly Pick</title>
-    <meta id="meta-description" name="description" content="Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をCSVに保存できます。">
+    <meta id="meta-description" name="description" content="Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。">
     <meta name="keywords" content="ルーレット抽選, random picker, randomly pick">
     <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
     <link rel="canonical" href="https://randomly-pick.com/ja/">
@@ -35,7 +34,7 @@
     <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/">
     <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/">
     <meta id="meta-og-title" property="og:title" content="ルーレット抽選・二択ルーレット | Randomly Pick">
-    <meta id="meta-og-description" property="og:description" content="Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をCSVに保存できます。">
+    <meta id="meta-og-description" property="og:description" content="Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。">
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://randomly-pick.com/ja/">
     <meta property="og:site_name" content="Randomly Pick">
@@ -45,31 +44,11 @@
     <meta property="og:locale:alternate" content="en_US">
     <meta name="twitter:card" content="summary_large_image">
     <meta id="meta-twitter-title" name="twitter:title" content="ルーレット抽選・二択ルーレット | Randomly Pick">
-    <meta id="meta-twitter-description" name="twitter:description" content="Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をCSVに保存できます。">
+    <meta id="meta-twitter-description" name="twitter:description" content="Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。">
     <meta name="twitter:image" content="https://randomly-pick.com/og/og-ja.svg">
     <style>
       html.i18n-pending body { visibility: hidden; }
     </style>
-<script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-      {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "Home",
-        "item": "https://randomly-pick.com/ja/"
-      },
-      {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "ルーレット",
-        "item": "https://randomly-pick.com/ja/"
-      }
-    ]
-  }
-  </script>
 
   <script type="application/ld+json">
 {
@@ -78,8 +57,8 @@
   "name": "ルーレット抽選・二択ルーレット",
   "applicationCategory": "GameApplication",
   "operatingSystem": "Web",
-  "description": "Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をCSVに保存できます。",
-  "inLanguage": "ja-JP",
+  "description": "Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。",
+  "inLanguage": "ja",
   "url": "https://randomly-pick.com/ja/",
   "offers": {
     "@type": "Offer",
@@ -90,8 +69,6 @@
 </script>
 
   <link rel="stylesheet" href="/assets/css/pick-base.css">
-
-
 
     <style>
         :root {
@@ -189,8 +166,6 @@
 
     </style>
 
-
-
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
@@ -267,7 +242,7 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">ルーレット抽選・二択ルーレット</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をCSVに保存できます。</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
@@ -301,7 +276,7 @@
                     </details>
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
                         <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">結果をExcelで開けますか？</summary>
-                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">はい。履歴パネルのCSV出力で保存し、Excelで開けます。</p>
+                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。</p>
                     </details>
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
                         <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">ランダムルーレットとは？</summary>
@@ -451,7 +426,7 @@
 
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","metaOgTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaOgDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","metaTwitterTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaTwitterDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"ランダム抽選ルーレット","heroSubtitle":"名前リストを入れて回すだけ。すぐに当選者を決められます。","rosterTitle":"参加者リスト","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"当選者を自動除外","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"当選履歴","exportLabel":"CSV出力","guideTitle":"ルーレット抽選ガイド","guideSubtitle":"名簿入力から抽選、履歴保存までを1画面で完了できます。","guideStep1Title":"1. 名簿を入力","guideStep1Body":"空白、カンマ、改行、タブなどを自動認識します。","guideStep2Title":"2. ルーレットを回す","guideStep2Body":"回転時間・効果音・当選者除外を好みに合わせて設定できます。","guideStep3Title":"3. 結果を保存","guideStep3Body":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"改行、空白、カンマ、タブ、セミコロン、スラッシュ、パイプに対応しています。","faq2Q":"当選者を自動で除外できますか？","faq2A":"はい。自動除外をオンにすると次回抽選から除外されます。","faq3Q":"結果をExcelで開けますか？","faq3A":"はい。履歴パネルのCSV出力で保存し、Excelで開けます。","faq4Q":"ランダムルーレットとは？","faq4A":"入力した候補から1つを無作為に選ぶデジタル抽選ツールです。","faq5Q":"使い方は？","faq5A":"候補を入力して回すと、システムが当選者を1名選びます。","faq6Q":"公平ですか？","faq6A":"はい。有効な候補は同じ確率で選ばれます。","faq7Q":"プレゼント企画にも使えますか？","faq7A":"はい。イベント、授業、抽選会など幅広く使えます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"名前を入力してください。スペース、カンマ、改行、セミコロンなど、さまざまな区切り記号に対応しています！","bannerReady":"リストを適用してSPINを押してください。","count":"合計 {count} 件","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ当選履歴がありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"抽選対象がありません。先にリストを適用してください。","spinning":"抽選中...","winner":"当選: {name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。"}</script>
+    <script type="application/json" id="rp-copy">{"title":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","metaOgTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaOgDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","metaTwitterTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaTwitterDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"ランダム抽選ルーレット","heroSubtitle":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","rosterTitle":"参加者リスト","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"当選者を自動除外","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"当選履歴","exportLabel":"CSV出力","guideTitle":"ルーレット抽選ガイド","guideSubtitle":"名簿入力から抽選、履歴保存までを1画面で完了できます。","guideStep1Title":"1. 名簿を入力","guideStep1Body":"空白、カンマ、改行、タブなどを自動認識します。","guideStep2Title":"2. ルーレットを回す","guideStep2Body":"回転時間・効果音・当選者除外を好みに合わせて設定できます。","guideStep3Title":"3. 結果を保存","guideStep3Body":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"改行、空白、カンマ、タブ、セミコロン、スラッシュ、パイプに対応しています。","faq2Q":"当選者を自動で除外できますか？","faq2A":"はい。自動除外をオンにすると次回抽選から除外されます。","faq3Q":"結果をExcelで開けますか？","faq3A":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","faq4Q":"ランダムルーレットとは？","faq4A":"入力した候補から1つを無作為に選ぶデジタル抽選ツールです。","faq5Q":"使い方は？","faq5A":"候補を入力して回すと、システムが当選者を1名選びます。","faq6Q":"公平ですか？","faq6A":"はい。有効な候補は同じ確率で選ばれます。","faq7Q":"プレゼント企画にも使えますか？","faq7A":"はい。イベント、授業、抽選会など幅広く使えます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"名前を入力してください。スペース、カンマ、改行、セミコロンなど、さまざまな区切り記号に対応しています！","bannerReady":"リストを適用してSPINを押してください。","count":"合計 {count} 件","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ当選履歴がありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"抽選対象がありません。先にリストを適用してください。","spinning":"抽選中...","winner":"当選: {name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。"}</script>
 <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>

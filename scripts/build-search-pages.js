@@ -10,6 +10,7 @@ const directory = lang => lang==='ko' ? '/' : '/'+lang+'/';
 const file = dir => path.join(root,dir,'index.html');
 const read = dir => fs.readFileSync(file(dir),'utf8').replace(/\r\n/g,'\n');
 function write(dir, html) {
+  html=require('./local-search').enrich(html);
   if(fs.existsSync(file(dir)) && read(dir)===html)return;
   if(process.argv.includes('--check'))throw Error('Regenerate '+dir);
   fs.mkdirSync(path.dirname(file(dir)),{recursive:true});
@@ -84,9 +85,20 @@ function teamLinks(page,lang){
   if(!clean.includes('<div id="empty-state"'))throw Error('Missing team controls: '+lang);
   return clean.replace('<div id="empty-state"',block+'<div id="empty-state"');
 }
+function gallery(html,lang){
+  const name=content[lang].titles[6];
+  const title=(lang==='ko'?'무료 미니게임 모음':name)+' | Randomly Pick';
+  return meta(version(links(html,lang)),title,name);
+}
 function build(lang,{titles,copy}) {
   const base=directory(lang);
   const party=base+'party/';
+  const games=base+'games/';
+  for(const folder of fs.readdirSync(path.join(root,games),{withFileTypes:true})){
+    if(!folder.isDirectory())continue;
+    const dir=games+folder.name+'/';
+    if(fs.existsSync(file(dir)))write(dir,read(dir));
+  }
   for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){
     const url=base+dir+'/';
     const page=preview(read(url));
@@ -107,9 +119,10 @@ function build(lang,{titles,copy}) {
     if(!page.includes('class="draw-tip"') || (page.match(/<a data-game=/g)||[]).length!==Object.keys(routes).length)throw Error(lang+slug);
     write(base+slug+'/',page);
   });
-  const ko=['룰렛 돌리기 · 랜덤 돌림판 뽑기','랜덤 번호 추첨기 · 무작위 번호 뽑기와 로또 6/45','사다리타기 게임 · 엑셀 명단으로 사다리 뽑기','랜덤 팀 나누기 · 점수로 균형 맞추기','동전 던지기 · 앞면 뒷면 코인 토스','주사위 굴리기 · 3D 주사위 1~12개','무료 미니게임 모음'];
+  const ko=['룰렛 돌리기 · 랜덤 돌림판 뽑기','랜덤 번호 추첨기 · 무작위 번호 뽑기와 로또 6/45','사다리타기 게임 · 엑셀 명단으로 사다리 뽑기','랜덤 팀 나누기 · 점수로 균형 맞추기','동전 던지기 · 앞면 뒷면 코인 토스','주사위 굴리기 · 3D 주사위 1~12개'];
   tools.forEach((suffix,i)=>{
     const dir=base+suffix;
+    if(suffix==='games/')return write(dir,gallery(read(dir),lang));
     const name=titles[i];
     const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
     let page=version(links(read(dir),lang));
@@ -134,6 +147,10 @@ function build(lang,{titles,copy}) {
     }
     if(i<=2)page=require('./app-entry').attach(page,lang);
     if(i===4||i===5)page=page.replaceAll('querySelectorAll("a[href]")','querySelectorAll("a[href]:not([hreflang])")');
+    if(i===4){
+      page=page.replace(/^[ \t]*ui\.meta(?:Og|Twitter)?Description\.setAttribute\('content', t\('meta\w+'\)\);\n/gm,'');
+      page=meta(page,title,name,require('./coin-dice-copy-data').COIN_DICE_COPY[lang].coinflip.guideSubtitle);
+    }
     if(i===4&&!page.includes("new Event('rp:tool-start')")){
       page=page.replace(/^( +)state\.flipping = true;/m,"$1document.dispatchEvent(new Event('rp:tool-start'));\n$1state.flipping = true;");
       if(!page.includes("new Event('rp:tool-start')"))throw Error("Coin action missing "+lang);
@@ -150,6 +167,6 @@ function build(lang,{titles,copy}) {
     write(dir,page);
   });
 }
-module.exports={links,stripLinks,preview};
+module.exports={links,stripLinks,preview,gallery};
 if(require.main===module)for(const [lang,words] of Object.entries(content))build(lang,words);
 

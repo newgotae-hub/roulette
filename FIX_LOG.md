@@ -10,6 +10,13 @@ How to use it:
 
 ## 2026-12-27
 
+### Keep search trails, sharing previews and live copy in the same language
+
+- Name the site once on the domain home. Use the visible localized headings and real parent pages for 864 distinct trails, with no duplicate home step. Match existing FAQs to their on-page text and remove obsolete English service lists. No ratings were added.
+- Clarify Excel and CSV exports in 18 wheel introductions and FAQs. Keep the team, ladder and coin previews aligned with the page after scripts load. Preserve the original wheel title, layout and spin.
+- Track significant page updates by route in scripts/sitemap-dates.json, with optional per-URL dates. All 882 pages received structured data updates on this release. Regenerating a sitemap alone never changes dates.
+- Added release checks for all public pages and made the game gallery build repeatable. Checked 126 running pages at 320 px, all 270 game outputs, 18 languages, workbook and list transfers, analytics and ad readiness.
+
 ### Presentation timings, attendance and Excel reports
 
 - Accept changeovers down to a second in the chooser and presentation timer. Add a runnable 30-person class with one fixed speaker, 50-second talks and 20-second gaps. Keep old whole-minute session files readable.

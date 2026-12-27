@@ -73,6 +73,7 @@ ${[[t.move,t.tipMove],['Excel · CSV',t.tipBook],[t.files,t.tipFile]].map(([titl
 </body></html>
 `;
   html=require('./column-dialog').columnPrompt(html,lang);
+  html=require('./local-search').enrich(html);
   const file=dir+'index.html';
   if(fs.existsSync(path.join(root,file)) && read(file)===html)continue;
   if(process.argv.includes('--check'))throw Error('Regenerate '+dir);

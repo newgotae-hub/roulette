@@ -183,6 +183,7 @@ function chooser(code) {
 }
 const extraStart='<!-- game exercise -->', extraEnd='<!-- /game exercise -->';
 function generate(sourceHtml,slug,code) {
+  sourceHtml=sourceHtml.replace(/<!--rp-search-->[\s\S]*?<!--\/rp-search-->/g,'');
   sourceHtml=sourceHtml.replace(/<!-- game exercise -->[\s\S]*?<!-- \/game exercise -->/g,'');
   const translated=content[code], ui=translated?.ui||source[code];
   const {head,foot}=chrome(code,slug,ui);
@@ -191,7 +192,10 @@ function generate(sourceHtml,slug,code) {
   const title=code==='ko'&&index>=0 ? koTitles[index]+' ('+enTitles[index]+') | Randomly Pick' : translated ? (game?.title || ui.mini)+' | Randomly Pick' : sourceHtml.match(/<title>(.*?)<\/title>/)[1];
   const description=slug ? (translated ? [game.goal,game.how,game.rule].join(' ') : sourceHtml.match(/<meta name="description" content="([^"]+)"/)[1].replaceAll('&amp;','&')) : ui.intro;
   const adsHead='<meta name="google-adsense-account" content="ca-pub-1010168647313500">\n<script defer src="/assets/js/third-party-loader.js"></script>\n<link href="/assets/css/pick-ads.css" rel="stylesheet">\n';
-  let html=sourceHtml.replace(adsHead,'')
+  // Keep the shared tools stylesheet after the library/ads tags, as
+  // build-search-pages does, even when the source is an already built file.
+  const linksStyle=slug?'':(sourceHtml.match(/<link rel="stylesheet" href="\/assets\/css\/draw-links\.css[^"]*">/)||[''])[0];
+  let html=sourceHtml.replace(adsHead,'').replace(linksStyle,'')
     .replace(/<html [^>]*>/,'<html lang="'+code+'"'+(code==='ar'?' dir="rtl"':'')+'>')
     .replace(/^[ \t]*(?:<link rel="(?:canonical|alternate)"[^>]+>|<meta (?:property="og:[^"]+"|name="description")[^>]+>|<script [^>]*src="\/assets\/js\/(?:pick-games|games-runtime-i18n)\.js"><\/script>)\s*?\n/gm,'')
     .replaceAll(library,'').replaceAll(runtime,'')
@@ -218,7 +222,7 @@ function generate(sourceHtml,slug,code) {
   }
   if(!slug){
     html=html.replace(/<html [^>]*>/,tag=>tag.slice(0,-1)+' data-third-party="ads">')
-      .replace('</head>',adsHead+'</head>')
+      .replace('</head>',adsHead+linksStyle+'</head>')
       .replace('<div class="pg-library">','<section class="pg-library" data-adsense-content="library" data-ad-after>')
       .replace(/<\/a><\/div>\s*<\/main>/,'</a></section>\n </main>');
   }
@@ -226,14 +230,14 @@ function generate(sourceHtml,slug,code) {
   if(!html.includes(before))throw Error('No insertion point: '+code+' '+slug);
   html=html.replace(before,extraStart+(slug?examplePanel(code,slug):chooser(code))+extraEnd+before);
   if(!html.includes('hreflang="'+code+'"')||!html.includes('<details class="pg-language"'))throw Error('Invalid chrome '+code+'/'+slug);
-  return html;
+  return slug?html:require('./build-search-pages').gallery(html,code);
 }
 const pages=[];
 for(const slug of ['',...slugs]){
   const originals={};
   for(const code of ['ko','en']) originals[code]=fs.readFileSync(file(code,slug),'utf8').replace(/\r\n/g,'\n');
   for(const code of ALL_LOCALES){
-    const output=generate(originals[code]||originals.en,slug,code);
+    const output=require('./local-search').enrich(generate(originals[code]||originals.en,slug,code));
     pages.push([file(code,slug),output]);
   }
 }
