@@ -539,6 +539,9 @@
     const dailyBtn = document.getElementById('color-lines-daily');
     if (dailyBtn) dailyBtn.addEventListener('click', startDaily);
     window.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.target?.isContentEditable || event.target?.closest?.('a, input, select, textarea, [role=dialog], dialog')) return;
+      if ((event.key === 'Enter' || event.key === ' ') && event.target?.closest?.('button, summary, [role=button]')) return;
       if (event.key.toLowerCase() === 'r') {
         event.preventDefault();
         resetGame(state.seed, { mode: state.mode });

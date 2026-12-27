@@ -470,6 +470,9 @@
   }
 
   function handleKeydown(event) {
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.target?.isContentEditable || event.target?.closest?.('a, input, select, textarea, [role=dialog], dialog')) return;
+    if ((event.key === 'Enter' || event.key === ' ') && event.target?.closest?.('button, summary, [role=button]')) return;
     const key = String(event.key || '').toLowerCase();
     if (key === 'arrowup' || key === 'arrowdown' || key === 'arrowleft' || key === 'arrowright') {
       event.preventDefault();

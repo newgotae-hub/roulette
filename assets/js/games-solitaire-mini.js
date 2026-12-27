@@ -919,6 +919,9 @@
     if (buttons.reset) buttons.reset.addEventListener('click', () => resetGame(DEFAULT_SEED, { mode: state.mode }));
 
     window.addEventListener('keydown', (event) => {
+      if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+      if (event.target?.isContentEditable || event.target?.closest?.('a, input, select, textarea, [role=dialog], dialog')) return;
+      if ((event.key === 'Enter' || event.key === ' ') && event.target?.closest?.('button, summary, [role=button]')) return;
       const key = event.key.toLowerCase();
       if (key === 'escape') {
         event.preventDefault();

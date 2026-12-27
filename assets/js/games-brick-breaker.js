@@ -783,6 +783,9 @@
   }
 
   function handleKeyDown(event) {
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.altKey || event.metaKey) return;
+    if (event.target?.isContentEditable || event.target?.closest?.('a, input, select, textarea, [role=dialog], dialog')) return;
+    if ((event.key === 'Enter' || event.key === ' ') && event.target?.closest?.('button, summary, [role=button]')) return;
     if (event.key === 'ArrowLeft' || event.key === 'a' || event.key === 'A') {
       event.preventDefault();
       state.keys.left = true;

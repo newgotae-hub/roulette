@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Native keyboard actions in nine games
+
+- Leave browser shortcuts, IME composition, form fields, links and native button activation alone across 18 languages. Retain game movement keys while play controls are focused.
+
 ### Minesweeper board controls
 
 - Keep native cells in a named button group, avoid stealing shortcuts from navigation and other controls, and show compact flag and mine symbols with localized accessible names. Apply number colors only to revealed cells, strengthen focus and respect reduced motion across all 18 locales.
