@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Memory Match keyboard and concealed faces
+
+- Handle key events once instead of twice on cards. Respect other controls and browser shortcuts. Expose a named button group with numbered cards and only announce the currently visible face in all 18 locales.
+
 ### Keyboard seating navigation
 
 - Arrow keys move between available desks in the displayed direction without wrapping. Escape cancels a pending swap. Preserve native Tab and activation, with a visible focus outline in 18 locales.

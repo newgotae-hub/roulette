@@ -296,6 +296,10 @@
       button.classList.toggle('is-revealed', card.state === 'revealed' || card.state === 'matched');
       button.classList.toggle('is-matched', card.state === 'matched');
       button.setAttribute('aria-pressed', card.state === 'revealed' || card.state === 'matched' ? 'true' : 'false');
+      const shown = card.state === 'revealed' || card.state === 'matched';
+      button.querySelector('.mm-card-face-back').setAttribute('aria-hidden', String(shown));
+      button.querySelector('.mm-card-face-front').setAttribute('aria-hidden', String(!shown));
+      button.setAttribute('aria-label', (index + 1) + ' · ' + (shown ? labelFor(card) : (copy.cardBackLabel || 'Tap to reveal')));
       button.tabIndex = index === state.focusedIndex ? 0 : -1;
     });
     boardEl.dataset.phase = state.phase;
@@ -529,6 +533,8 @@
   }
 
   function handleKeydown(event) {
+    if (event.defaultPrevented || event.isComposing || event.ctrlKey || event.metaKey || event.altKey) return;
+    if (event.target !== document && event.target !== document.body && !boardEl.contains(event.target)) return;
     const key = event.key;
     if (key === 'ArrowLeft') {
       event.preventDefault();
@@ -568,7 +574,6 @@
     rightBtn?.addEventListener('click', () => moveFocus(1, 0));
     upBtn?.addEventListener('click', () => moveFocus(0, -1));
     downBtn?.addEventListener('click', () => moveFocus(0, 1));
-    boardEl.addEventListener('keydown', handleKeydown);
     document.addEventListener('keydown', handleKeydown);
     injectQuickReplayControls();
   }
