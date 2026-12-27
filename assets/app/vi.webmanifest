@@ -1,0 +1,51 @@
+{
+  "id": "/",
+  "name": "Randomly Pick",
+  "short_name": "Randomly Pick",
+  "lang": "vi",
+  "dir": "ltr",
+  "description": "Vòng quay may mắn theo tên · Tạo số ngẫu nhiên · Bốc thăm cầu thang · Chia đội ngẫu nhiên",
+  "start_url": "/vi/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f7f9fb",
+  "icons": [
+    {
+      "src": "/assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Tạo số ngẫu nhiên",
+      "url": "/vi/luckydraw/"
+    },
+    {
+      "name": "Bốc thăm cầu thang",
+      "url": "/vi/ladder/"
+    },
+    {
+      "name": "Chia đội ngẫu nhiên",
+      "url": "/vi/team-generator/"
+    },
+    {
+      "name": "Xếp chỗ",
+      "url": "/vi/seating-chart/"
+    }
+  ]
+}

@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/nl.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Alle rechten voorbehouden.</span>
                     <a href="/nl/about/" class="text-xs text-slate-500">Gemaakt door Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Snelkoppeling maken</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Snelkoppeling maken</h2></div>
+<p>De app opent met het rad. Op ondersteunde apparaten kun je het pictogram ingedrukt houden om andere hulpmiddelen te openen.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Voor de hulpmiddelen heb je internet nodig. De snelkoppeling bevat geen lijsten of resultaten.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Sluiten</button><button id="rp-install-now" type="button" hidden>App installeren</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Druk op {key} om dit hulpmiddel als bladwijzer op te slaan.","ios":"Tik in Safari op Delen en vervolgens op Zet op beginscherm.","mobile":"Zoek in het browsermenu naar Toevoegen aan startscherm of App installeren."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"Namenrad voor een willekeurige trekking | Randomly Pick","metaDescription":"Plak namen uit Excel en draai aan het rad. Kies of namen vaker mogen voorkomen, sluit winnaars automatisch uit en download de uitslagen als CSV.","metaOgTitle":"Namenrad voor een willekeurige trekking | Randomly Pick","metaOgDescription":"Plak namen uit Excel en draai aan het rad. Kies of namen vaker mogen voorkomen, sluit winnaars automatisch uit en download de uitslagen als CSV.","metaTwitterTitle":"Namenrad voor een willekeurige trekking | Randomly Pick","metaTwitterDescription":"Plak namen uit Excel en draai aan het rad. Kies of namen vaker mogen voorkomen, sluit winnaars automatisch uit en download de uitslagen als CSV.","navSpin":"Namenrad","navLotto":"Loting","navHistory":"Ladder","navCoin":"Munt","navDice":"Dobbelsteen","navGuide":"Gids","languageButton":"Taal","languageSearchPh":"Taal zoeken","spinButtonLabel":"Start","heroTitle":"Willekeurig Namenrad","heroSubtitle":"Plak je lijst, draai het rad en kies in seconden een winnaar.","rosterTitle":"Deelnemers","resetLabel":"Reset","applyLabel":"Toepassen","autoExcludeLabel":"Winnaars automatisch uitsluiten","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Geluidseffecten","durationLabel":"Duur van de draai","historyTitle":"Winnaarsgeschiedenis","exportLabel":"CSV exporteren","guideTitle":"Gids voor het Namenrad","guideSubtitle":"Van namen invoeren tot winnaars opslaan: alles in één scherm.","guideStep1Title":"1. Namen invoeren","guideStep1Body":"Ondersteunt spaties, komma's, regeleinden, tabs en meer scheidingstekens.","guideStep2Title":"2. Draai het rad","guideStep2Body":"Stem draaiduur, geluid en auto-uitsluiten af op jouw trekking.","guideStep3Title":"3. Resultaten opslaan","guideStep3Body":"Exporteer winnaarshistorie met volgorde en tijdstip als CSV.","faqTitle":"FAQ","faq1Q":"Welke invoerformaten worden ondersteund?","faq1A":"Regeleinden, spaties, komma's, tabs, puntkomma's, slashes en pipes.","faq2Q":"Kan ik winnaars automatisch uitsluiten?","faq2A":"Ja. Schakel het in om gekozen namen uit volgende rondes te halen.","faq3Q":"Kan ik resultaten in Excel openen?","faq3A":"Ja. Gebruik CSV exporteren in de historie en open het bestand in Excel.","faq4Q":"Wat is een willekeurig rad?","faq4A":"Een digitaal rad dat willekeurig één optie uit je lijst kiest.","faq5Q":"Hoe werkt het?","faq5A":"Voer namen in, draai het rad en één winnaar wordt automatisch geselecteerd.","faq6Q":"Is het eerlijk?","faq6A":"Ja. Elke actieve invoer heeft standaard dezelfde kans.","faq7Q":"Kan ik dit gebruiken voor giveaways?","faq7A":"Ja, geschikt voor giveaways, acties, lessen en evenementen.","faq8Q":"Hoe wordt mijn data verwerkt?","faq8A":"Je data blijft lokaal in de browser en gaat niet naar externe servers.","footerTerms":"Gebruiksvoorwaarden","footerPrivacy":"Privacybeleid","footerContact":"Contact","textareaPlaceholder":"Voer namen in. Verschillende scheidingstekens worden ondersteund, zoals spaties, komma's, regeleinden en puntkomma's!","bannerReady":"Pas je lijst toe en druk op SPIN om te starten.","count":"{count} items","seconds":"{value}s","wheelEmptyTitle":"Voer deelnemers in","wheelEmptySub":"Typ of plak namen links","historyEmpty":"Nog geen winnaars.","historyDeleteAria":"Historie-item verwijderen","resetDone":"Lijst is gereset.","needAtLeastOne":"Voer minimaal één deelnemer in.","applied":"{count} items toegepast. Druk op SPIN om te starten.","noParticipants":"Geen deelnemers om te loten. Pas eerst een lijst toe.","spinning":"Bezig met draaien...","winner":"Winnaar: {name}","noExport":"Geen historie om te exporteren.","fullscreenHint":"Tik op volledig scherm voor focusmodus.","fullscreen":"Volledig scherm","fullscreenExit":"Volledig scherm afsluiten","fullscreenUnsupported":"Volledig scherm wordt niet ondersteund in deze browser.","fullscreenFailed":"Wisselen naar volledig scherm is mislukt."}</script>

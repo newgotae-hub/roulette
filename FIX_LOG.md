@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Keep the install action off the wheel, draw controls and ads
+
+- Moved home-screen and bookmark help into the all-tools menu on the wheel, number draw and ladder. The native install prompt requires an explicit click and only appears if the browser offers it. Keyboard, mobile and Safari instructions are in each page language. No offline caching, service worker or saved roster is involved.
+- Added 18 language manifests with one site identity, a localized start page and four same-origin destinations per language. Rendered the existing brand mark to app and touch sizes with an optional, reproducible build step.
+- Verified 54 pages, 72 shortcut destinations, 144 simulated device and install outcomes, standalone hiding, four PNG sizes and 18 browser layouts at 320 px. Confirmed the close action returns focus to All tools. No operating system installation was requested during testing.
+
 ### Draw one prize at a time without returning winning tickets
 
 - Added a prize editor to the existing number and custom-list draw in all 18 languages. It accepts 1–40 prize names and counts, including two columns copied from Excel. Changing remaining prizes preserves previous winners. The current pool stays locked, and the last group stops the draw until the host returns to ordinary mode. Neither opening the editor nor applying the plan selects a ticket.

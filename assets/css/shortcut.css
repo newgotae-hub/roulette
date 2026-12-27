@@ -1,0 +1,19 @@
+#add-shortcut-btn[hidden],#rp-install-dialog:not([open]),#rp-install-dialog [hidden]{display:none!important}
+.rp-header .rp-actions #rp-toolbox #add-shortcut-btn,footer #add-shortcut-btn{display:flex;align-items:center;gap:9px;justify-content:center;grid-column:1/-1;width:100%;height:auto;min-height:44px;padding:9px 10px;font:inherit;font-size:14px;font-weight:650;line-height:1.4;text-align:center;border-radius:11px;color:#263954;background:#f0f4f8;border:1px solid #e7ecf2;white-space:normal;overflow-wrap:anywhere;cursor:pointer}
+.rp-header .rp-actions #rp-toolbox #add-shortcut-btn:hover{background:#e5ecf4}
+#add-shortcut-btn svg{flex:none}
+#rp-install-dialog{position:fixed;inset:0;margin:auto;width:min(425px,calc(100% - 28px));height:fit-content;max-height:calc(100dvh - 30px);overflow:auto;overscroll-behavior:contain;background:white;border:none;border-radius:21px;box-shadow:0 20px 80px #14244335;padding:24px;font:inherit;line-height:1.55;color:#202f48;text-align:start;overflow-wrap:anywhere}
+#rp-install-dialog::backdrop{background:#0d182d67}
+.rp-install-heading,.rp-install-actions{display:flex;gap:12px;align-items:center}
+.rp-install-heading img{flex-shrink:0}
+#rp-install-dialog h2{font-size:21px;line-height:1.36;font-weight:720;letter-spacing:-.03em;margin:0}
+#rp-install-dialog p{font-size:15px;line-height:1.68;color:#3c4e65;margin:15px 0 0}
+#rp-install-dialog #rp-install-manual{padding:13px 15px;border-radius:12px;background:#f2f5f8;color:#172943;font-weight:550}
+#rp-install-dialog kbd{display:inline-block;min-width:0;margin:0 2px;padding:0 7px;background:white;border:1px solid #cbdae7;border-bottom-width:2px;border-radius:6px;font:inherit;font-size:14px;white-space:nowrap}
+#rp-install-dialog p.rp-install-note{font-size:13px;color:#526477}
+.rp-install-actions{margin-top:22px;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+.rp-install-actions button{min-height:44px;flex:1 1 100px;padding:9px 13px;border-radius:11px;font:inherit;font-size:15px;font-weight:640;border:1px solid #d4deea;background:#fff;color:#193050;cursor:pointer}
+.rp-install-actions #rp-install-now{background:#162339;color:#fff;border-color:transparent;flex-grow:1.35}
+.rp-install-actions #rp-install-close:only-child,.rp-install-actions #rp-install-close:has(+[hidden]){background:#162339;color:white;border-color:transparent}
+.rp-install-actions button:focus-visible,#add-shortcut-btn:focus-visible{outline:3px solid #5573a3;outline-offset:3px}
+@media(max-width:450px){#rp-install-dialog{padding:18px}.rp-install-actions{margin-top:16px}}

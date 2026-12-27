@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-tw.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. 保留所有權利。</span>
                     <a href="/zh-tw/about/" class="text-xs text-slate-500">製作：Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>建立捷徑</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">建立捷徑</h2></div>
+<p>開啟應用程式會先看到轉盤。支援的裝置可長按圖示直接開啟其他工具。</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">開啟工具需要網路連線。捷徑不含名單或抽獎結果。</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>關閉</button><button id="rp-install-now" type="button" hidden>安裝應用程式</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"按 {key} 將目前的工具加入書籤。","ios":"在 Safari 點「分享」，再選擇「加入主畫面」。","mobile":"在瀏覽器選單找「加入主畫面」或「安裝應用程式」。"}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","metaOgTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaOgDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","metaTwitterTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaTwitterDescription":"從 Excel 貼上名單，轉動轉盤抽出得獎者。可設定是否允許重複參加、自動排除已中獎者，並將抽獎紀錄匯出為 CSV。","navSpin":"轉盤","navLotto":"幸運抽籤","navHistory":"爬梯抽籤","navCoin":"擲硬幣","navDice":"擲骰子","navGuide":"指南","languageButton":"語言","languageSearchPh":"搜尋語言","spinButtonLabel":"開始","heroTitle":"隨機抽籤轉盤","heroSubtitle":"貼上名單就能立即抽選，活動與課堂都好用。","rosterTitle":"參與者名單","resetLabel":"重設","applyLabel":"套用","autoExcludeLabel":"中選者自動排除","allowDuplicatesLabel":"允許重複","soundLabel":"音效","durationLabel":"抽籤時間","historyTitle":"抽籤紀錄","exportLabel":"匯出 CSV","guideTitle":"轉盤抽籤指南","guideSubtitle":"從名單輸入到抽籤紀錄保存，全部可在同頁完成。","guideStep1Title":"1. 輸入名單","guideStep1Body":"支援空白、逗號、換行、Tab 等分隔符。","guideStep2Title":"2. 開始旋轉","guideStep2Body":"可調整旋轉時間、音效與自動排除中選者。","guideStep3Title":"3. 儲存結果","guideStep3Body":"抽籤歷史可依順序與時間匯出為 CSV。","faqTitle":"常見問題","faq1Q":"支援哪些輸入格式？","faq1A":"支援換行、空白、逗號、Tab、分號、斜線與直線符號。","faq2Q":"可以自動排除中選者嗎？","faq2A":"可以，開啟後下一輪會自動排除已中選姓名。","faq3Q":"結果可以用 Excel 開啟嗎？","faq3A":"可以，點選歷史區的匯出 CSV 即可。","faq4Q":"什麼是隨機轉盤？","faq4A":"隨機轉盤會從你的名單中隨機選出一個結果。","faq5Q":"它怎麼運作？","faq5A":"輸入名單後按旋轉，系統會自動選出一位結果。","faq6Q":"公平嗎？","faq6A":"預設下每個有效選項中選機率相同。","faq7Q":"可以用於活動抽籤嗎？","faq7A":"可以，適用於抽籤、課堂互動與活動現場。","faq8Q":"我的資料如何處理？","faq8A":"資料只在瀏覽器本機處理，不會傳送到外部伺服器。","footerTerms":"使用條款","footerPrivacy":"隱私權政策","footerContact":"聯絡我們","textareaPlaceholder":"請輸入姓名。支援空格、逗號、換行、分號等多種分隔符！","bannerReady":"請先套用名單，再按 SPIN。","count":"共 {count} 筆","seconds":"{value}秒","wheelEmptyTitle":"請輸入參與者","wheelEmptySub":"在左側輸入或貼上姓名","historyEmpty":"尚無抽籤紀錄。","historyDeleteAria":"刪除紀錄","resetDone":"名單已重設。","needAtLeastOne":"請至少輸入 1 位參與者。","applied":"已套用 {count} 筆，按 SPIN 開始。","noParticipants":"目前沒有可抽取對象，請先套用名單。","spinning":"抽籤中...","winner":"中選者: {name}","noExport":"沒有可匯出的歷史紀錄。","fullscreenHint":"點擊全螢幕進入專注模式。","fullscreen":"全螢幕","fullscreenExit":"離開全螢幕","fullscreenUnsupported":"此瀏覽器不支援全螢幕。","fullscreenFailed":"切換全螢幕失敗。"}</script>

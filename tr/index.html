@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/tr.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Tüm hakları saklıdır.</span>
                     <a href="/tr/about/" class="text-xs text-slate-500">Hazırlayan: Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Kısayol oluştur</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Kısayol oluştur</h2></div>
+<p>Uygulama çarkla açılır. Desteklenen cihazlarda diğer araçlara erişmek için simgeyi basılı tutun.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Araçları açmak için internet bağlantısı gerekir. Kısayol listeleri veya sonuçları içermez.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Kapat</button><button id="rp-install-now" type="button" hidden>Uygulamayı yükle</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Bu aracı yer imlerine eklemek için {key} tuşlarına basın.","ios":"Safari’de Paylaş’a dokunun ve Ana Ekrana Ekle’yi seçin.","mobile":"Tarayıcı menüsünde Ana ekrana ekle veya Uygulamayı yükle seçeneğini arayın."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.","metaOgTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaOgDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.","metaTwitterTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaTwitterDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Tekrarlanan isimlere izin verebilir, kazananları otomatik olarak çıkarabilir ve sonuçları CSV olarak indirebilirsiniz.","navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","navGuide":"Rehber","languageButton":"Dil","languageSearchPh":"Dil ara","spinButtonLabel":"Başlat","heroTitle":"Rastgele Çekiliş Çarkı","heroSubtitle":"Listeyi yapıştırın ve saniyeler içinde kazananı belirleyin.","rosterTitle":"Katılımcılar","resetLabel":"Sıfırla","applyLabel":"Uygula","autoExcludeLabel":"Kazananları otomatik çıkar","allowDuplicatesLabel":"Tekrara izin ver","soundLabel":"Ses efektleri","durationLabel":"Dönüş süresi","historyTitle":"Kazanan geçmişi","exportLabel":"CSV dışa aktar","guideTitle":"Çark Rehberi","guideSubtitle":"İsim listesini ekleyin, çarkı döndürün ve kazanan geçmişini kaydedin.","guideStep1Title":"1. Listeleri girin","guideStep1Body":"Boşluk, virgül, satır sonu, tab ve diğer ayraçları destekler.","guideStep2Title":"2. Oluştur ve çalıştır","guideStep2Body":"Karmaşıklık ve hızı ayarlayın, sonra katılımcı seçin veya hepsini oynatın.","guideStep3Title":"3. Sonuçları kontrol edin","guideStep3Body":"Her katılımcının eşleşen sonucunu sonuç kartında görün.","faqTitle":"SSS","faq1Q":"Hangi giriş formatları destekleniyor?","faq1A":"Satır sonu, boşluk, virgül, tab, noktalı virgül, slash ve pipe.","faq2Q":"Sayı uyumsuzluğunu otomatik düzeltebilir miyim?","faq2A":"Evet. Doldur veya kırp ile sayıları anında eşleyebilirsiniz.","faq3Q":"Sonuçları kaydedebilir miyim?","faq3A":"Sonuçlar çekiliş boyunca sayfa içinde net şekilde takip edilebilir.","faq4Q":"Merdiven çekilişi nedir?","faq4A":"Katılımcıları rastgele yatay bağlantılarla sonuçlara eşleyen bir yöntemdir.","faq5Q":"Nasıl çalışır?","faq5A":"Merdiveni oluşturun, katılımcı seçin, yol izlenerek nihai sonuç gösterilir.","faq6Q":"Adil mi?","faq6A":"Herkes aynı yapıdaki yolları izlediği için süreç şeffaftır.","faq7Q":"Etkinlik çekilişlerinde kullanılabilir mi?","faq7A":"Evet, oyun, etkinlik, sınıf ve hediye çekilişleri için uygundur.","faq8Q":"Verilerim nasıl işleniyor?","faq8A":"Veriler tarayıcıda yerel işlenir ve dış sunuculara gönderilmez.","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","textareaPlaceholder":"İsimleri girin. Boşluk, virgül, satır sonu ve noktalı virgül dahil çeşitli ayırıcılar desteklenir!","bannerReady":"Listeyi uygulayın ve başlamak için SPIN'e basın.","count":"{count} giriş","seconds":"{value}sn","wheelEmptyTitle":"Katılımcıları girin","wheelEmptySub":"İsimleri soldan yazın veya yapıştırın","historyEmpty":"Henüz kazanan yok.","historyDeleteAria":"Geçmiş öğesini sil","resetDone":"Liste sıfırlandı.","needAtLeastOne":"Lütfen en az bir katılımcı girin.","applied":"{count} giriş uygulandı. Başlamak için SPIN’e basın.","noParticipants":"Çekiliş için katılımcı yok. Önce bir liste uygulayın.","spinning":"Çeviriliyor...","winner":"Kazanan: {name}","noExport":"Dışa aktarılacak geçmiş yok.","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcıda tam ekran desteklenmiyor.","fullscreenFailed":"Tam ekran geçişi başarısız."}</script>

@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. すべての権利を保有します。</span>
                     <a href="/ja/about/" class="text-xs text-slate-500">制作: Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>ショートカットを作成</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">ショートカットを作成</h2></div>
+<p>アプリはルーレットから開きます。対応端末ではアイコンを長押しするとほかのツールも選べます。</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">ツールを開くにはインターネット接続が必要です。ショートカットに名簿や抽選結果は含まれません。</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>閉じる</button><button id="rp-install-now" type="button" hidden>アプリをインストール</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"今開いているツールをブックマークするには {key} を押してください。","ios":"Safariの共有ボタンをタップして「ホーム画面に追加」を選びます。","mobile":"ブラウザのメニューで「ホーム画面に追加」または「アプリをインストール」を探してください。"}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","metaOgTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaOgDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","metaTwitterTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaTwitterDescription":"Excelから名簿を貼り付けてルーレットを回すだけ。重複参加の設定、当選者の自動除外、抽選履歴のCSV保存に対応しています。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"ランダム抽選ルーレット","heroSubtitle":"名前リストを入れて回すだけ。すぐに当選者を決められます。","rosterTitle":"参加者リスト","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"当選者を自動除外","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"当選履歴","exportLabel":"CSV出力","guideTitle":"ルーレット抽選ガイド","guideSubtitle":"名簿入力から抽選、履歴保存までを1画面で完了できます。","guideStep1Title":"1. 名簿を入力","guideStep1Body":"空白、カンマ、改行、タブなどを自動認識します。","guideStep2Title":"2. ルーレットを回す","guideStep2Body":"回転時間・効果音・当選者除外を好みに合わせて設定できます。","guideStep3Title":"3. 結果を保存","guideStep3Body":"当選履歴を順番と時刻付きでCSV保存できます。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"改行、空白、カンマ、タブ、セミコロン、スラッシュ、パイプに対応しています。","faq2Q":"当選者を自動で除外できますか？","faq2A":"はい。自動除外をオンにすると次回抽選から除外されます。","faq3Q":"結果をExcelで開けますか？","faq3A":"はい。履歴パネルのCSV出力で保存し、Excelで開けます。","faq4Q":"ランダムルーレットとは？","faq4A":"入力した候補から1つを無作為に選ぶデジタル抽選ツールです。","faq5Q":"使い方は？","faq5A":"候補を入力して回すと、システムが当選者を1名選びます。","faq6Q":"公平ですか？","faq6A":"はい。有効な候補は同じ確率で選ばれます。","faq7Q":"プレゼント企画にも使えますか？","faq7A":"はい。イベント、授業、抽選会など幅広く使えます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"名前を入力してください。スペース、カンマ、改行、セミコロンなど、さまざまな区切り記号に対応しています！","bannerReady":"リストを適用してSPINを押してください。","count":"合計 {count} 件","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ当選履歴がありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"抽選対象がありません。先にリストを適用してください。","spinning":"抽選中...","winner":"当選: {name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。"}</script>

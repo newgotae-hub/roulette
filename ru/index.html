@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ru.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Все права защищены.</span>
                     <a href="/ru/about/" class="text-xs text-slate-500">Создано Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Создать ярлык</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Создать ярлык</h2></div>
+<p>Приложение открывается на странице колеса. Если устройство поддерживает быстрые команды, удерживайте значок, чтобы открыть другие инструменты.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Для открытия инструментов нужен интернет. Списки и результаты в ярлыке не сохраняются.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Закрыть</button><button id="rp-install-now" type="button" hidden>Установить приложение</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Нажмите {key}, чтобы добавить этот инструмент в закладки.","ios":"В Safari нажмите «Поделиться», затем выберите «На экран Домой».","mobile":"В меню браузера найдите «Добавить на главный экран» или «Установить приложение»."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"Колесо имён для случайного выбора | Randomly Pick","metaDescription":"Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.","metaOgTitle":"Колесо имён для случайного выбора | Randomly Pick","metaOgDescription":"Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.","metaTwitterTitle":"Колесо имён для случайного выбора | Randomly Pick","metaTwitterDescription":"Вставьте список из Excel и крутите колесо. Разрешайте повторные заявки, исключайте победителей автоматически и сохраняйте историю розыгрышей в CSV.","navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","navGuide":"Гид","languageButton":"Язык","languageSearchPh":"Поиск языка","spinButtonLabel":"Старт","heroTitle":"Колесо Случайного Выбора","heroSubtitle":"Вставьте список и выберите победителя за секунды.","rosterTitle":"Участники","resetLabel":"Сброс","applyLabel":"Применить","autoExcludeLabel":"Автоисключение победителей","allowDuplicatesLabel":"Разрешить дубликаты","soundLabel":"Звуковые эффекты","durationLabel":"Длительность вращения","historyTitle":"История победителей","exportLabel":"Экспорт CSV","guideTitle":"Гид по колесу","guideSubtitle":"Добавьте список, запустите колесо и сохраните историю победителей.","guideStep1Title":"1. Введите списки","guideStep1Body":"Поддерживаются пробелы, запятые, переносы строк, табы и другие разделители.","guideStep2Title":"2. Создайте и запустите","guideStep2Body":"Настройте сложность и скорость, затем выберите участника или запустите всех.","guideStep3Title":"3. Проверьте результаты","guideStep3Body":"Сопоставления участников и итогов отображаются в карточке результатов.","faqTitle":"FAQ","faq1Q":"Какие форматы ввода поддерживаются?","faq1A":"Переносы строк, пробелы, запятые, табы, точки с запятой, слэши и пайпы.","faq2Q":"Можно автоматически исправить несоответствие количества?","faq2A":"Да. Используйте заполнение или обрезку, чтобы быстро выровнять количество.","faq3Q":"Можно ли сохранить результаты?","faq3A":"Да, результаты можно отслеживать прямо на странице в процессе жеребьевки.","faq4Q":"Что такое лестничная жеребьевка?","faq4A":"Это способ случайного сопоставления участников и результатов через горизонтальные связи.","faq5Q":"Как это работает?","faq5A":"Создайте лестницу, выберите участника, и путь приведет к конечному результату.","faq6Q":"Это честно?","faq6A":"Все участники проходят по одной структуре, поэтому процесс прозрачен.","faq7Q":"Подходит для розыгрышей на мероприятиях?","faq7A":"Да, подходит для игр, мероприятий, занятий и giveaway-розыгрышей.","faq8Q":"Как обрабатываются мои данные?","faq8A":"Данные обрабатываются локально в браузере и не отправляются на внешние серверы.","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","textareaPlaceholder":"Введите имена. Поддерживаются разные разделители: пробелы, запятые, переносы строк и точки с запятой!","bannerReady":"Примените список и нажмите SPIN для старта.","count":"{count} записей","seconds":"{value}с","wheelEmptyTitle":"Введите участников","wheelEmptySub":"Введите или вставьте имена слева","historyEmpty":"Победителей пока нет.","historyDeleteAria":"Удалить запись истории","resetDone":"Список сброшен.","needAtLeastOne":"Введите минимум одного участника.","applied":"Применено {count} записей. Нажмите SPIN для старта.","noParticipants":"Нет участников для розыгрыша. Сначала примените список.","spinning":"Вращение...","winner":"Победитель: {name}","noExport":"Нет истории для экспорта.","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается в этом браузере.","fullscreenFailed":"Не удалось переключить полноэкранный режим."}</script>

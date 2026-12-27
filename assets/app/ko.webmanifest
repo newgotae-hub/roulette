@@ -1,0 +1,51 @@
+{
+  "id": "/",
+  "name": "Randomly Pick",
+  "short_name": "Randomly Pick",
+  "lang": "ko",
+  "dir": "ltr",
+  "description": "룰렛 돌리기 · 랜덤 돌림판 뽑기 · 랜덤 번호 추첨기 · 사다리타기 게임 · 랜덤 팀 나누기",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f7f9fb",
+  "icons": [
+    {
+      "src": "/assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "랜덤 번호 추첨기",
+      "url": "/luckydraw/"
+    },
+    {
+      "name": "사다리타기 게임",
+      "url": "/ladder/"
+    },
+    {
+      "name": "랜덤 팀 나누기",
+      "url": "/team-generator/"
+    },
+    {
+      "name": "자리 배치",
+      "url": "/seating-chart/"
+    }
+  ]
+}

@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/id.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Hak cipta dilindungi.</span>
                     <a href="/id/about/" class="text-xs text-slate-500">Dibuat oleh Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Buat pintasan</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Buat pintasan</h2></div>
+<p>Aplikasi terbuka di halaman roda. Pada perangkat yang mendukungnya, tekan lama ikon untuk membuka alat lain.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Koneksi internet diperlukan untuk membuka alat. Pintasan tidak memuat daftar atau hasil undian.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Tutup</button><button id="rp-install-now" type="button" hidden>Instal aplikasi</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Tekan {key} untuk menandai alat ini sebagai favorit.","ios":"Di Safari, ketuk Bagikan lalu Tambahkan ke Layar Utama.","mobile":"Cari Tambahkan ke layar utama atau Instal aplikasi di menu browser."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"Roda undian nama acak online | Randomly Pick","metaDescription":"Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.","metaOgTitle":"Roda undian nama acak online | Randomly Pick","metaOgDescription":"Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.","metaTwitterTitle":"Roda undian nama acak online | Randomly Pick","metaTwitterDescription":"Tempel daftar nama dari Excel dan putar roda untuk memilih pemenang. Atur nama ganda, keluarkan pemenang secara otomatis, dan unduh riwayat dalam format CSV.","navSpin":"Roda","navLotto":"Undian","navHistory":"Tangga","navCoin":"Koin","navDice":"Dadu","navGuide":"Panduan","languageButton":"Bahasa","languageSearchPh":"Cari bahasa","spinButtonLabel":"Mulai","heroTitle":"Roda Undian Acak","heroSubtitle":"Tempel daftar peserta lalu putar untuk memilih pemenang.","rosterTitle":"Peserta","resetLabel":"Atur ulang","applyLabel":"Terapkan","autoExcludeLabel":"Keluarkan pemenang otomatis","allowDuplicatesLabel":"Izinkan duplikat","soundLabel":"Efek suara","durationLabel":"Durasi putar","historyTitle":"Riwayat pemenang","exportLabel":"Ekspor CSV","guideTitle":"Panduan Roda Nama","guideSubtitle":"Masukkan daftar, putar roda, lalu simpan riwayat hasil.","guideStep1Title":"1. Masukkan daftar","guideStep1Body":"Mendukung spasi, koma, baris baru, tab, dan pemisah lainnya.","guideStep2Title":"2. Buat dan jalankan","guideStep2Body":"Atur kompleksitas dan kecepatan, lalu klik peserta atau jalankan semua.","guideStep3Title":"3. Cek hasil","guideStep3Body":"Lihat hasil akhir setiap peserta di kartu hasil.","faqTitle":"FAQ","faq1Q":"Format input apa yang didukung?","faq1A":"Baris baru, spasi, koma, tab, titik koma, slash, dan pipe.","faq2Q":"Bisa perbaiki jumlah yang tidak cocok otomatis?","faq2A":"Bisa. Gunakan isi atau pangkas untuk menyesuaikan jumlah dengan cepat.","faq3Q":"Bisakah menyimpan hasil?","faq3A":"Hasil dapat dipantau langsung di halaman selama proses undian.","faq4Q":"Apa itu ladder draw?","faq4A":"Metode yang menghubungkan peserta ke hasil lewat jalur horizontal acak.","faq5Q":"Cara kerjanya bagaimana?","faq5A":"Buat ladder, pilih peserta, lalu jalur akan ditelusuri sampai hasil akhir.","faq6Q":"Apakah adil?","faq6A":"Semua peserta melalui struktur yang sama, sehingga prosesnya transparan.","faq7Q":"Cocok untuk event giveaway?","faq7A":"Ya, cocok untuk game, event, kelas, dan undian hadiah.","faq8Q":"Bagaimana data saya diproses?","faq8A":"Data diproses lokal di browser dan tidak dikirim ke server eksternal.","footerTerms":"Ketentuan penggunaan","footerPrivacy":"Kebijakan privasi","footerContact":"Kontak","textareaPlaceholder":"Masukkan nama. Berbagai pemisah didukung, termasuk spasi, koma, baris baru, dan titik koma!","bannerReady":"Terapkan daftar lalu tekan SPIN untuk mulai.","count":"{count} entri","seconds":"{value}d","wheelEmptyTitle":"Masukkan peserta","wheelEmptySub":"Ketik atau tempel nama di sisi kiri","historyEmpty":"Belum ada pemenang.","historyDeleteAria":"Hapus item riwayat","resetDone":"Daftar telah direset.","needAtLeastOne":"Masukkan minimal satu peserta.","applied":"{count} entri diterapkan. Tekan SPIN untuk mulai.","noParticipants":"Tidak ada peserta untuk diundi. Terapkan daftar terlebih dahulu.","spinning":"Sedang berputar...","winner":"Pemenang: {name}","noExport":"Tidak ada riwayat untuk diekspor.","fullscreenHint":"Tekan layar penuh untuk mode fokus.","fullscreen":"Layar penuh","fullscreenExit":"Keluar layar penuh","fullscreenUnsupported":"Layar penuh tidak didukung di browser ini.","fullscreenFailed":"Gagal beralih ke layar penuh."}</script>

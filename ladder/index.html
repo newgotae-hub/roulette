@@ -264,7 +264,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=1b341bbf17"><!--/ladplan-style--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=1b341bbf17"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/ko.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -595,13 +595,21 @@
     </div>
   </footer>
 
-  <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">
-    앱처럼 추가
-  </button>
+  <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>바로가기 만들기</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">바로가기 만들기</h2></div>
+<p>앱은 룰렛에서 시작해요. 지원 기기에서는 아이콘을 길게 눌러 다른 도구를 바로 열 수 있어요.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">도구를 열려면 인터넷 연결이 필요합니다. 바로가기에는 명단이나 추첨 결과가 들어가지 않아요.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>닫기</button><button id="rp-install-now" type="button" hidden>앱 설치</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"지금 보고 있는 도구를 즐겨찾기에 추가하려면 {key}를 누르세요.","ios":"Safari에서 공유를 누르고 ‘홈 화면에 추가’를 선택하세요.","mobile":"브라우저 메뉴에서 ‘홈 화면에 추가’ 또는 ‘앱 설치’를 찾아보세요."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
   <script src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
   <script src="/assets/js/utils.js"></script>
-  <script src="/assets/js/shortcut.js"></script>
   <script src="/assets/js/i18n.js"></script>
   <script src="/assets/js/random.js"></script>
   <script src="/assets/js/randomness-note.js"></script>

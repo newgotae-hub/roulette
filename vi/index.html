@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/vi.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Bảo lưu mọi quyền.</span>
                     <a href="/vi/about/" class="text-xs text-slate-500">Được tạo bởi Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Tạo lối tắt</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Tạo lối tắt</h2></div>
+<p>Ứng dụng mở ở trang vòng quay. Trên thiết bị có hỗ trợ, bạn có thể nhấn giữ biểu tượng để mở các công cụ khác.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Bạn cần kết nối Internet để mở các công cụ. Lối tắt không chứa danh sách hay kết quả.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Đóng</button><button id="rp-install-now" type="button" hidden>Cài ứng dụng</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Nhấn {key} để đánh dấu trang công cụ đang dùng.","ios":"Trong Safari, nhấn Chia sẻ rồi chọn Thêm vào Màn hình chính.","mobile":"Tìm mục Thêm vào màn hình chính hoặc Cài đặt ứng dụng trong trình đơn của trình duyệt."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"Vòng quay tên ngẫu nhiên trực tuyến | Randomly Pick","metaDescription":"Dán danh sách từ Excel rồi quay để chọn người trúng. Cho phép tên trùng, tự động loại người đã trúng và tải lịch sử bốc thăm dưới dạng CSV.","metaOgTitle":"Vòng quay tên ngẫu nhiên trực tuyến | Randomly Pick","metaOgDescription":"Dán danh sách từ Excel rồi quay để chọn người trúng. Cho phép tên trùng, tự động loại người đã trúng và tải lịch sử bốc thăm dưới dạng CSV.","metaTwitterTitle":"Vòng quay tên ngẫu nhiên trực tuyến | Randomly Pick","metaTwitterDescription":"Dán danh sách từ Excel rồi quay để chọn người trúng. Cho phép tên trùng, tự động loại người đã trúng và tải lịch sử bốc thăm dưới dạng CSV.","navSpin":"Vòng quay","navLotto":"Bốc thăm","navHistory":"Cầu thang","navCoin":"Tung xu","navDice":"Xúc xắc","navGuide":"Hướng dẫn","languageButton":"Ngôn ngữ","languageSearchPh":"Tìm ngôn ngữ","spinButtonLabel":"Bắt đầu","heroTitle":"Vòng Quay Bốc Thăm","heroSubtitle":"Dán danh sách, quay vòng và chọn người thắng chỉ trong vài giây.","rosterTitle":"Người tham gia","resetLabel":"Đặt lại","applyLabel":"Áp dụng","autoExcludeLabel":"Tự động loại người đã trúng","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Hiệu ứng âm thanh","durationLabel":"Thời gian quay","historyTitle":"Lịch sử trúng","exportLabel":"Xuất CSV","guideTitle":"Hướng Dẫn Vòng Quay","guideSubtitle":"Từ nhập danh sách đến lưu người thắng đều xử lý trên cùng một trang.","guideStep1Title":"1. Nhập danh sách","guideStep1Body":"Hỗ trợ khoảng trắng, dấu phẩy, xuống dòng, tab và nhiều dấu phân tách khác.","guideStep2Title":"2. Quay vòng","guideStep2Body":"Điều chỉnh thời gian quay, âm thanh và tự loại người thắng theo nhu cầu.","guideStep3Title":"3. Lưu kết quả","guideStep3Body":"Xuất lịch sử trúng kèm thứ tự và thời gian dưới dạng CSV.","faqTitle":"FAQ","faq1Q":"Hỗ trợ những định dạng nhập nào?","faq1A":"Xuống dòng, khoảng trắng, dấu phẩy, tab, chấm phẩy, dấu gạch chéo và pipe đều được hỗ trợ.","faq2Q":"Có thể tự động loại người đã trúng không?","faq2A":"Có. Bật tùy chọn này để loại tên đã trúng ở lượt quay sau.","faq3Q":"Có mở kết quả bằng Excel được không?","faq3A":"Có. Dùng Xuất CSV ở phần lịch sử rồi mở trực tiếp bằng Excel.","faq4Q":"Vòng quay ngẫu nhiên là gì?","faq4A":"Là vòng quay kỹ thuật số chọn ngẫu nhiên một mục trong danh sách của bạn.","faq5Q":"Cách hoạt động thế nào?","faq5A":"Nhập tên hoặc lựa chọn, quay vòng và hệ thống tự động chọn người thắng.","faq6Q":"Có công bằng không?","faq6A":"Có. Mỗi mục còn hiệu lực đều có xác suất như nhau.","faq7Q":"Có dùng cho giveaway được không?","faq7A":"Có, phù hợp cho giveaway, minigame, lớp học và sự kiện.","faq8Q":"Dữ liệu nhập được xử lý ra sao?","faq8A":"Dữ liệu chỉ xử lý trong trình duyệt, không gửi lên máy chủ bên ngoài.","footerTerms":"Điều khoản sử dụng","footerPrivacy":"Chính sách quyền riêng tư","footerContact":"Liên hệ","textareaPlaceholder":"Nhập tên. Hỗ trợ nhiều dấu phân tách như khoảng trắng, dấu phẩy, xuống dòng và dấu chấm phẩy!","bannerReady":"Áp dụng danh sách rồi nhấn SPIN để bắt đầu.","count":"{count} mục","seconds":"{value} giây","wheelEmptyTitle":"Nhập người tham gia","wheelEmptySub":"Nhập hoặc dán tên ở khung bên trái","historyEmpty":"Chưa có người thắng.","historyDeleteAria":"Xóa mục lịch sử","resetDone":"Danh sách đã được đặt lại.","needAtLeastOne":"Vui lòng nhập ít nhất một người tham gia.","applied":"Đã áp dụng {count} mục. Nhấn SPIN để bắt đầu.","noParticipants":"Không có người tham gia để quay. Hãy áp dụng danh sách trước.","spinning":"Đang quay...","winner":"Người thắng: {name}","noExport":"Không có dữ liệu để xuất.","fullscreenHint":"Nhấn toàn màn hình để vào chế độ tập trung.","fullscreen":"Toàn màn hình","fullscreenExit":"Thoát toàn màn hình","fullscreenUnsupported":"Trình duyệt này không hỗ trợ toàn màn hình.","fullscreenFailed":"Không thể chuyển sang toàn màn hình."}</script>

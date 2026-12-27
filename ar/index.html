@@ -195,7 +195,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=60a2e91547">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ar.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -423,7 +423,7 @@
             <div class="flex items-center gap-2">
                 <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
                 <div class="flex flex-col leading-tight">
-                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. All rights reserved.</span>
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. جميع الحقوق محفوظة.</span>
                     <a href="/ar/about/" class="text-xs text-slate-500">إعداد: Juntae Ko</a>
                 </div>
             </div>
@@ -436,9 +436,19 @@
         </div>
     </footer>
 
-    <button id="add-shortcut-btn" class="hidden md:hidden fixed bottom-4 right-4 z-50 bg-slate-900 text-white rounded-full px-4 py-2 text-xs font-semibold shadow-lg border border-slate-700/60">Add to Home</button>
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>إنشاء اختصار</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="rtl">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">إنشاء اختصار</h2></div>
+<p>يفتح التطبيق على صفحة العجلة. على الأجهزة الداعمة، اضغط مطولًا على الأيقونة للوصول إلى الأدوات الأخرى.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">تحتاج إلى اتصال بالإنترنت لفتح الأدوات. لا يتضمن الاختصار أي قوائم أو نتائج.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>إغلاق</button><button id="rp-install-now" type="button" hidden>تثبيت التطبيق</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"اضغط على {key} لإضافة هذه الأداة إلى الإشارات المرجعية.","ios":"في Safari، اضغط على «مشاركة» ثم «إضافة إلى الشاشة الرئيسية».","mobile":"ابحث في قائمة المتصفح عن «الإضافة إلى الشاشة الرئيسية» أو «تثبيت التطبيق»."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
-    <script src="/assets/js/shortcut.js"></script>
     <script src="/assets/js/random.js"></script>
     <script src="/assets/js/randomness-note.js"></script>
     <script type="application/json" id="rp-copy">{"title":"عجلة الأسماء للاختيار العشوائي | Randomly Pick","metaDescription":"الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.","metaOgTitle":"عجلة الأسماء للاختيار العشوائي | Randomly Pick","metaOgDescription":"الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.","metaTwitterTitle":"عجلة الأسماء للاختيار العشوائي | Randomly Pick","metaTwitterDescription":"الصق قائمة الأسماء من Excel وأدر العجلة لاختيار فائز. يمكنك السماح بتكرار الأسماء واستبعاد الفائزين تلقائيًا وتنزيل سجل السحب بصيغة CSV.","navSpin":"العجلة","navLotto":"السحب","navHistory":"السلم","navCoin":"العملة","navDice":"النرد","navGuide":"الدليل","languageButton":"اللغة","languageSearchPh":"ابحث عن اللغة","spinButtonLabel":"ابدأ","heroTitle":"عجلة السحب العشوائي","heroSubtitle":"ألصق القائمة وابدأ الدوران لاختيار فائز خلال ثوانٍ.","rosterTitle":"المشاركون","resetLabel":"إعادة تعيين","applyLabel":"تطبيق","autoExcludeLabel":"استبعاد الفائزين تلقائيًا","allowDuplicatesLabel":"السماح بالتكرار","soundLabel":"المؤثرات الصوتية","durationLabel":"مدة الدوران","historyTitle":"سجل الفائزين","exportLabel":"تصدير CSV","guideTitle":"دليل عجلة السحب","guideSubtitle":"أدخل الأسماء، دوّر العجلة، واحفظ سجل الفائزين بسهولة.","guideStep1Title":"1. أدخل القوائم","guideStep1Body":"يدعم المسافات، الفواصل، الأسطر الجديدة، التبويب، وغيرها من الفواصل.","guideStep2Title":"2. أنشئ وشغّل","guideStep2Body":"اضبط التعقيد والسرعة، ثم اختر مشاركًا أو شغّل الجميع تلقائيًا.","guideStep3Title":"3. راجع النتائج","guideStep3Body":"تحقق من النتيجة النهائية لكل مشارك في بطاقة النتائج.","faqTitle":"الأسئلة الشائعة","faq1Q":"ما صيغ الإدخال المدعومة؟","faq1A":"سطر جديد، مسافات، فواصل، تبويب، فاصلة منقوطة، شرطة مائلة، وبايب.","faq2Q":"هل يمكن إصلاح عدم تطابق العدد تلقائيًا؟","faq2A":"نعم. استخدم الإكمال أو التقليص لمطابقة العدد فورًا.","faq3Q":"هل يمكن حفظ النتائج؟","faq3A":"يمكنك متابعة النتائج مباشرة داخل الصفحة أثناء التنفيذ.","faq4Q":"ما هو سحب السلم؟","faq4A":"طريقة تربط المشاركين بالنتائج عبر وصلات أفقية عشوائية.","faq5Q":"كيف يعمل؟","faq5A":"أنشئ السلم، اختر مشاركًا، وسيتم تتبع المسار حتى النتيجة النهائية.","faq6Q":"هل هو عادل؟","faq6A":"الجميع يسير ضمن نفس البنية، ما يجعل العملية شفافة وواضحة.","faq7Q":"هل يصلح لسحوبات الفعاليات؟","faq7A":"نعم، مناسب للألعاب والفعاليات والفصول وسحوبات الجوائز.","faq8Q":"كيف يتم التعامل مع بياناتي؟","faq8A":"تتم المعالجة داخل المتصفح فقط ولا يتم إرسال البيانات إلى خوادم خارجية.","footerTerms":"شروط الاستخدام","footerPrivacy":"سياسة الخصوصية","footerContact":"اتصل بنا","textareaPlaceholder":"أدخل الأسماء. يتم دعم فواصل متعددة، مثل المسافات والفواصل وفواصل الأسطر والفواصل المنقوطة!","bannerReady":"طبّق القائمة ثم اضغط SPIN للبدء.","count":"{count} إدخال","seconds":"{value}ث","wheelEmptyTitle":"أدخل المشاركين","wheelEmptySub":"اكتب أو الصق الأسماء في الجهة اليسرى","historyEmpty":"لا يوجد فائزون بعد.","historyDeleteAria":"حذف عنصر من السجل","resetDone":"تمت إعادة تعيين القائمة.","needAtLeastOne":"يرجى إدخال مشارك واحد على الأقل.","applied":"تم تطبيق {count} إدخال. اضغط SPIN للبدء.","noParticipants":"لا يوجد مشاركون للسحب. طبّق قائمة أولاً.","spinning":"جارٍ الدوران...","winner":"الفائز: {name}","noExport":"لا يوجد سجل للتصدير.","fullscreenHint":"اضغط ملء الشاشة لوضع التركيز.","fullscreen":"ملء الشاشة","fullscreenExit":"إنهاء ملء الشاشة","fullscreenUnsupported":"ملء الشاشة غير مدعوم في هذا المتصفح.","fullscreenFailed":"فشل التبديل إلى ملء الشاشة."}</script>

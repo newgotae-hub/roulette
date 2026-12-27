@@ -1,0 +1,51 @@
+{
+  "id": "/",
+  "name": "Randomly Pick",
+  "short_name": "Randomly Pick",
+  "lang": "pt-br",
+  "dir": "ltr",
+  "description": "Roleta de nomes para sorteio · Sorteador de números · Sorteio de escadas · Sorteador de times",
+  "start_url": "/pt-br/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f7f9fb",
+  "icons": [
+    {
+      "src": "/assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Sorteador de números",
+      "url": "/pt-br/luckydraw/"
+    },
+    {
+      "name": "Sorteio de escadas",
+      "url": "/pt-br/ladder/"
+    },
+    {
+      "name": "Sorteador de times",
+      "url": "/pt-br/team-generator/"
+    },
+    {
+      "name": "Lugares",
+      "url": "/pt-br/seating-chart/"
+    }
+  ]
+}

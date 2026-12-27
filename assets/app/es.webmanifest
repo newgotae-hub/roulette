@@ -1,0 +1,51 @@
+{
+  "id": "/",
+  "name": "Randomly Pick",
+  "short_name": "Randomly Pick",
+  "lang": "es",
+  "dir": "ltr",
+  "description": "Ruleta aleatoria de nombres · Generador de números aleatorios · Sorteo de escaleras · Generador de equipos aleatorios",
+  "start_url": "/es/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#f7f9fb",
+  "icons": [
+    {
+      "src": "/assets/app/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/assets/app/maskable.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Generador de números aleatorios",
+      "url": "/es/luckydraw/"
+    },
+    {
+      "name": "Sorteo de escaleras",
+      "url": "/es/ladder/"
+    },
+    {
+      "name": "Generador de equipos aleatorios",
+      "url": "/es/team-generator/"
+    },
+    {
+      "name": "Asientos",
+      "url": "/es/seating-chart/"
+    }
+  ]
+}
