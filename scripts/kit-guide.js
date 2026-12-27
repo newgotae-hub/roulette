@@ -2,6 +2,7 @@
 const fs=require('node:fs'),path=require('node:path');
 const {esc,asset,prefix,icon}=require('./event-page');
 const copy=require('./kit-copy.json');
+const activities=require('./activity-guide');
 const layouts={
   school:['/seating-chart/','/guides/classroom-random-picker/','/presentation-order/','/classroom-jobs/'],
   draw:['/raffle-tickets/','/luckydraw/','/','/guides/winner-records/'],
@@ -82,12 +83,12 @@ function enhance(source,lang){
   const c=copy[lang];
   let html=source.replace(/<!--kit-(\w+)-->[\s\S]*?<!--\/kit-\1-->/g,'');
   const title=esc(c.title),intro=esc(c.intro);
-  const style='<!--kit-style--><link rel="stylesheet" href="'+asset('/assets/css/kit.css')+'"><noscript><style>#handouts{display:none!important}</style></noscript><!--/kit-style-->';
-  const panel='<!--kit-panel-->'+kit(lang)+'<!--/kit-panel-->';
+  const style='<!--kit-style--><link rel="stylesheet" href="'+asset('/assets/css/kit.css')+'">'+activities.style()+'<noscript><style>#handouts{display:none!important}</style></noscript><!--/kit-style-->';
+  const panel='<!--kit-panel-->'+activities.hub(lang)+kit(lang)+'<!--/kit-panel-->';
   const introSection=`<section class="hero">
       <h1>${title}</h1>
       <p>${intro}</p>
-      <div class="kt-index"><a href="#handouts">${esc(c.make)} ↓</a><a href="#kt-guides">${esc(c.links)} ↓</a></div>
+      <div class="kt-index"><a href="#activities">${esc(activities.copy[lang].heading)} ↓</a><a href="#handouts">${esc(c.make)} ↓</a><a href="#kt-guides">${esc(c.links)} ↓</a></div>
     </section>`;
   html=html.replace(/<title>[^<]*<\/title>/,()=>'<title>'+title+' | Randomly Pick</title>')
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g,(_,lead)=>lead+intro+'"')

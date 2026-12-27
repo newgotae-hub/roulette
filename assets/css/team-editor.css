@@ -95,3 +95,25 @@ html[lang=ko] :is(.tm-dialog,.tm-guide){word-break:keep-all;overflow-wrap:anywhe
 }
 #team-results-panel #team-next a[href$="/team-scoreboard/"]{order:-2;background:#15283c;color:#fff;min-height:44px;padding-inline:13px}
 #team-results-panel #team-next a[href$="/team-scoreboard/"]:is(:hover,:focus-visible){background:#28415a}
+/* A valid roster has a concrete preview, distinct from an empty input. */
+#team-results-panel:has(#empty-state:not(.hidden)) > div:first-child > div:has(#reroll-btn){display:none}
+#empty-state:has(#team-ready:not([hidden])) :is(#empty-title,#empty-body){display:none}
+#team-ready[hidden]{display:none}
+#team-ready{max-width:100%;margin-top:22px;color:#172336;text-align:center;overflow-wrap:anywhere}
+#team-ready h3{font-size:20px;font-weight:700;line-height:1.4}
+#team-ready p{margin:8px 0 20px;font-size:15px;line-height:1.55;color:#475569}
+#team-ready button{background:#18263b;color:#fff;font-size:15px;min-height:46px;border-radius:12px;padding:11px 27px;border:none;line-height:1.5;font-weight:660;cursor:pointer}
+#team-ready button:hover{background:#0d1b2e}
+#team-ready button:focus-visible{outline:3px solid #5279a3;outline-offset:3px}
+@media(max-width:899px){#team-ready button,.rp-team-art:has(~ #team-ready:not([hidden])){display:none}#team-ready{margin:0}#team-ready p{margin-bottom:0}#team-results-panel #empty-state:has(#team-ready:not([hidden])){min-height:100px;padding:16px}}
+@media(max-width:899px){
+  #team-controls-panel .team-demo-start{margin:0 0 16px}
+  #team-controls-panel .team-demo-start #generate-btn{min-height:46px;white-space:normal;overflow-wrap:anywhere}
+}
+@media(min-width:900px) and (max-height:820px){
+  #team-results-panel #empty-state:has(#team-ready:not([hidden])){justify-content:flex-start;padding-block:clamp(36px,7vh,62px)}
+}
+@media(min-width:900px) and (max-height:720px){
+  .rp-team-art:has(~ #team-ready:not([hidden])){display:none}
+  #team-ready{margin-top:0}
+}

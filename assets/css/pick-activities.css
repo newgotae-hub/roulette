@@ -1,0 +1,84 @@
+/* A short run sheet, followed by the existing custom QR poster editor. */
+#activities,#rp-session-demo,#rp-activity-invite{--ac-ink:#142636;--ac-quiet:#435972;--ac-line:#d8e1e5;--ac-teal:#135d58;letter-spacing:normal;overflow-wrap:anywhere}
+#activities [hidden],#rp-session-demo[hidden],#rp-session-demo [hidden],#rp-activity-invite[hidden]{display:none!important}
+#activities{scroll-margin-top:90px;margin:30px auto 40px;color:var(--ac-ink);text-align:start}
+#activities .ac-header,#ac-print-tools,.ac-actions,#rp-session-demo .ac-inside,#rp-session-demo .ac-more{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+#activities .ac-header{justify-content:space-between;margin-block-end:14px;gap:12px}
+#activities h2{margin:0;padding:0;color:inherit;letter-spacing:-.02em;font-size:23px;font-weight:710;line-height:1.35}
+#activities ol{margin:0;padding:0;list-style:none;border-block:1px solid var(--ac-line)}
+#activities li{display:grid;grid-template-columns:minmax(196px,1.1fr) minmax(0,2fr) minmax(124px,.62fr);align-items:start;gap:24px;padding:23px 0;margin:0}
+#activities li+li{border-top:1px solid var(--ac-line)}
+#activities .ac-title{display:flex;align-items:baseline;gap:12px}
+#activities .ac-title>span{color:var(--ac-teal);font-size:14px;font-weight:650;font-variant-numeric:tabular-nums;flex:none}
+#activities h3{font:inherit;font-size:18px;letter-spacing:-.015em;font-weight:710;margin:0 0 5px;line-height:1.4;color:inherit}
+#activities p,#rp-session-demo p{margin:0;font-size:15px;line-height:1.64;color:var(--ac-quiet);text-align:start}
+#activities .ac-title p{color:var(--ac-teal);font-weight:590;font-size:14px;line-height:1.5}
+#activities .ac-steps p+p{margin-top:6px}
+#activities .ac-actions{flex-direction:column;gap:4px;align-items:stretch}
+#activities :is(a,button,select),#rp-session-demo :is(a,button),#rp-activity-invite{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;
+  min-height:44px;max-width:100%;padding:8px 12px;font:inherit;line-height:1.4;font-size:14px;font-weight:620;
+  color:var(--ac-ink);text-align:center;border:1px solid var(--ac-line);border-radius:10px;background:white;
+  text-decoration:none;cursor:pointer;white-space:normal
+}
+#activities button:disabled{cursor:wait;opacity:.65}
+#activities :is(a,button,select):hover,#rp-session-demo button:hover{border-color:#86999f}
+#activities .ac-actions a{background:#163c44;border-color:#163c44;color:#fff}
+#activities .ac-actions a:hover{background:#092e36}
+#activities .ac-actions button,#rp-activity-invite,#rp-session-demo a{background:transparent;color:var(--ac-teal);border-color:transparent}
+#activities .ac-actions button:hover,#rp-session-demo :is(a,button):hover,#rp-activity-invite:hover{background:#e5f0ee}
+#activities #ac-help{margin-top:14px;font-size:14px;display:flex;align-items:flex-start;gap:7px}
+#ac-help svg{margin-top:3px}
+#activities #ac-failure{color:#ad312b;margin:12px 0}
+#activities svg,#rp-session-demo svg,#rp-activity-invite svg{flex:none}
+#rp-session-demo{display:block;box-sizing:border-box;width:var(--rp-width,min(100% - 32px,1232px));margin:2px auto 16px;color:var(--ac-ink);text-align:start;line-height:1.5}
+#rp-session-demo .ac-inside{background:#f0f6f5;border:1px solid #c9dfdc;border-radius:13px;padding:8px 12px 8px 16px;justify-content:space-between;flex-wrap:nowrap}
+#rp-session-demo details{flex:auto;min-width:0}
+#rp-session-demo summary{cursor:pointer;min-height:44px;display:flex;align-items:center;gap:10px;font-size:15px;font-weight:500}
+#rp-session-demo summary::-webkit-details-marker{display:none}
+#rp-session-demo summary::before{content:"";height:8px;width:8px;flex:none;border-inline-end:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg);margin:-3px 5px 0 1px}
+#rp-session-demo[dir="rtl"] summary::before{transform:rotate(-45deg)}
+#rp-session-demo details[open] summary::before{transform:rotate(225deg);margin-top:3px}
+#rp-session-demo[dir="rtl"] details[open] summary::before{transform:rotate(135deg)}
+#rp-session-demo summary strong{font-weight:700;color:var(--ac-teal)}
+#rp-session-demo summary span{font-size:14px}
+#rp-session-demo details p{max-width:70ch}
+#rp-session-demo button{background:#fff;color:var(--ac-teal);border-color:#bfd8d5;flex:none;max-width:37%}
+#rp-session-demo a,#rp-activity-invite{padding-inline:4px;text-decoration:underline;text-underline-offset:4px}
+#rp-activity-invite{font-size:13px;line-height:1.45;margin:0}
+#activities :focus-visible,#rp-activity-invite:focus-visible,#rp-session-demo :focus-visible{outline:3px solid #3f719f;outline-offset:2px}
+@media(max-width:860px){
+  #activities li{grid-template-columns:minmax(0,1fr) minmax(130px,24%);gap:10px 20px}
+  #activities .ac-title,#activities .ac-steps{grid-column:1}
+  #activities .ac-actions{grid-column:2;grid-row:1/3;align-self:center}
+}
+@media(max-width:640px){
+  #activities{margin-block:22px 30px}
+  #activities li{display:block;padding:22px 0}
+  #activities .ac-steps{margin-block:12px}
+  #activities .ac-actions{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+  #activities .ac-actions button{border-color:var(--ac-line)}
+  #activities #ac-print-tools{width:100%;gap:6px}
+  #activities :is(a,button,select){padding-inline:8px}
+  #activities #ac-print-tools button{flex:1 1 auto}
+  #activities #ac-size{max-width:100px}
+  #rp-session-demo{width:calc(100% - 24px);margin-bottom:12px}
+  #rp-session-demo .ac-inside{display:grid;grid-template-columns:1fr auto;gap:7px;padding:8px 10px}
+  #rp-session-demo summary{display:grid;grid-template-columns:auto 1fr;gap:2px 8px;line-height:1.4}
+  #rp-session-demo summary span{grid-column:2;font-size:13px}
+  #rp-session-demo button{max-width:100%;width:44px;height:44px;padding:5px}
+  #rp-session-demo button span{display:none}
+  #rp-session-demo details[open]{grid-column:1/-1}
+  #rp-session-demo details[open] p{margin-top:9px;font-size:14px}
+  #rp-session-demo details[open]+button{width:auto;justify-self:start;height:auto}
+  #rp-session-demo details[open]+button span{display:inline}
+  #rp-session-demo .ac-more{gap:2px 12px}
+}
+@media print{#rp-session-demo,#rp-activity-invite,#ac-print-tools,#activities .ac-actions{display:none!important}}
+#activities:lang(ko) :is(h2,h3,p),#rp-session-demo:lang(ko) :is(strong,span,p){word-break:keep-all;overflow-wrap:anywhere}
+#activities p{text-wrap:pretty}
+.ev-roster>.pt-order:first-child{padding-top:0;margin-top:0;border:0}
+.ev-roster>.pt-order:first-child button{min-height:44px}
+@media(max-width:425px){
+  :lang(de) body:has(#rp-session-demo:not([hidden])) :is(#hero-title,[data-rp-heading] h1){font-size:23px;hyphens:auto;text-wrap:balance}
+}

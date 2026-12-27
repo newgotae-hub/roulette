@@ -70,6 +70,20 @@
     const detail=document.createElement('bdi');
     detail.id='pdraw-mobile-prize';detail.hidden=true;
     ui.btnDrawMobile?.append(detail);
+    // On phones place the exit, which discards the remaining schedule,
+    // away from the drawing buttons. Keep it with its explanatory text.
+    const small=window.matchMedia('(max-width: 767px)');
+    const exit=el('exit'),progress=el('progress'),results=document.getElementById('lotto-results-panel');
+    leave.setAttribute('aria-describedby','pdraw-help');
+    const placeExit=()=>{
+      const target=small.matches&&state.prizes?results:progress;
+      if(exit.parentElement===target)return;
+      const focused=document.activeElement===leave;
+      if(target===results)ui.resultSlots.parentNode.after(exit);
+      else progress.append(exit);
+      if(focused&&state.prizes)leave.focus({preventScroll:true});
+    };
+    small.addEventListener?.('change',placeExit);
     const historyHead=excel.parentNode;
     historyHead.classList.add('pdraw-history-head');
     const controls=[ui.inpTotal,ui.inpCustomList,ui.inpDrawBasic,ui.inpDrawCustom,
@@ -199,7 +213,8 @@
       open.textContent=active?labels.edit:labels.open;
       open.setAttribute('aria-label',open.textContent);
       leave.disabled=state.drawing;
-      el('progress').hidden=!active;
+      progress.hidden=!active;
+      placeExit();
       el('status').replaceChildren();
       if(active){
         if(now){

@@ -842,10 +842,60 @@
     syncRenderedScoreState(result);
   }
 
+  // On short screens the main action can sit below the fold. Reuse it from
+  // the results pane once a list is ready and omit controls that need a result.
+  let readyView;
+  function mountTeamPreview() {
+    const title = document.createElement("h3"), sizes = document.createElement("p");
+    const make = document.createElement("button"), view = document.createElement("div");
+    view.id = "team-ready";
+    make.type = "button";
+    make.textContent = document.getElementById("generate-btn-label").textContent;
+    make.addEventListener("click", () => {
+      ui.generateBtn.click();
+      if (state.result) {
+        const title = document.getElementById("results-title");
+        title.tabIndex = -1;
+        title.focus({ preventScroll: true });
+      }
+    });
+    view.append(title, sizes, make);
+    ui.emptyState.append(view);
+    if (demo) {
+      // The quiz already has a roster and team count. On phones show the
+      // existing submit action above those fields, in keyboard order too.
+      const narrow = window.matchMedia("(max-width: 899px)");
+      const row = ui.generateBtn.parentElement;
+      // pick-tools later moves the roster next to the mode controls. The
+      // fixed panel heading remains first in either initialization order.
+      const heading = row.parentElement.firstElementChild;
+      const origin = document.createComment("team submit");
+      row.before(origin);
+      const position = () => {
+        const focused = document.activeElement === ui.generateBtn;
+        row.classList.toggle("team-demo-start", narrow.matches);
+        if (narrow.matches) heading.after(row);
+        else origin.after(row);
+        if (focused) ui.generateBtn.focus({ preventScroll: true });
+      };
+      position();
+      narrow.addEventListener?.("change", position);
+    }
+    const label = document.getElementById("participants-label").textContent;
+    readyView = () => {
+      view.hidden = ui.generateBtn.disabled || !!state.result;
+      if (view.hidden) return;
+      title.textContent = label + " · " + ui.participantCount.textContent;
+      sizes.textContent = ui.teamCountHint.textContent;
+    };
+    readyView();
+  }
+
   function updateActionState() {
     const canGenerate = state.parsed.players.length >= 2;
     ui.generateBtn.disabled = !canGenerate;
     ui.rerollBtn.disabled = !canGenerate;
+    readyView?.();
     ui.copyBtn.disabled = !state.result;
     ui.exportBtn.disabled = !state.result;
     editor?.refresh();
@@ -921,6 +971,7 @@
     return {
       roster: ui.rosterInput.value,
       fromWheel: ui.rosterInput.dataset.fromWheel === "1",
+      example: ui.rosterInput.dataset.example === "1",
       useSuffix: !!ui.useSuffix?.checked,
       teamCount: ui.teamCount.value,
       mode: getSelectedMode()
@@ -929,10 +980,11 @@
 
   // Preserve live results only while switching languages. Autosave keeps its
   // original scope of input roster and settings, without post-match scores.
-  const planned = window.RPickPaste?.fromChooser?.("team");
+  const demo = window.PickActivity?.active?.key === "quiz" ? window.PickActivity.quiz() : null;
+  const planned = demo ? null : window.RPickPaste?.fromChooser?.("team");
   const draft = isLocalQaMode ? null : window.RosterDraft?.connect(STORAGE_KEY, rosterSnapshot,
     () => ({ ...rosterSnapshot(), current: Plan.capture(state.result, state.aliases, state.memberScoreInputs, state.exchanged) }),
-    planned ? { roster: planned.names.join("\n"), fromWheel: true, teamCount: planned.teamCount, mode: "random", useSuffix: false } : null);
+    planned ? { roster: planned.names.join("\n"), fromWheel: true, teamCount: planned.teamCount, mode: "random", useSuffix: false } : null, demo);
 
   function restoreTeams() {
     const saved = draft?.initial?.current;
@@ -963,6 +1015,7 @@
       const saved = draft?.initial;
       if (!saved) return;
       if (saved && typeof saved.roster === "string") ui.rosterInput.value = saved.roster;
+      if (demo && saved.example) ui.rosterInput.dataset.example = "1";
       if (saved.fromWheel) {
         ui.rosterInput.dataset.fromWheel = "1";
         ui.rosterInput.addEventListener("input", (event) => {
@@ -1419,6 +1472,8 @@
     syncFullscreenLayout();
     showFullscreenHint();
     applyLocalQaCase();
+    if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", mountTeamPreview, { once: true });
+    else mountTeamPreview();
   }
 
   init();

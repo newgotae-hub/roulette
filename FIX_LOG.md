@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Three runnable classroom and event examples with a printable run sheet
+
+- Added a 32-person team quiz, 30-speaker lesson and 50-ticket prize draw to the 18 guides and matching tools. Open fresh examples without overwriting a saved list. Share only an allowlisted preset and locale, never a live roster or result.
+- Keep the active action near the start on phones and short laptops. Show five short winning ticket codes together, with leading zeros intact. Longer labels still wrap in the list. Keep the prize exit away from the draw controls.
+- Export A4 or Letter with localized instructions, full-row links and sharp QR codes. Checked the actual 36 browser PDFs, decoded all 108 codes, and compared links and annotation text. Verified 54 complete examples and 108 share dialogs across 360 browser layouts, plus a saved draw resumed at 49 and finished with 41 remaining.
+
 ### Live team scoreboard for quizzes and games
 
 - Added /team-scoreboard/ in 18 languages with a stationary 2–12 team board, quick points, direct corrections, competition ranks, undo with an audit trail, round timer, projection mode, local resume files, printable standings and a two-sheet Excel export.

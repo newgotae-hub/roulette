@@ -67,11 +67,23 @@
 #lotto-controls-panel.pdraw-live > div > div:first-child,#lotto-controls-panel.pdraw-live #ticket-open{display:none!important}
 #lotto-controls-panel.pdraw-live #pdraw-panel{margin-top:0}
 #pdraw-mobile-prize[hidden]{display:none}
-#lotto-mobile-actions.pdraw-live #btn-reset-mobile{display:none}
-#lotto-mobile-actions.pdraw-live #btn-draw-mobile{min-width:0;gap:10px;justify-content:center}
-#lotto-mobile-actions.pdraw-live #label-btn-draw-mobile{flex:0 1 auto}
 #pdraw-mobile-prize{flex:0 1 auto;max-width:53%;font-size:14px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border-inline-start:1px solid #ffffff57;padding-inline-start:10px}
 @media(max-width:767px){
  #lotto-controls-panel.pdraw-live :is(#tab-custom,#tab-basic){display:none!important}
  #lotto-controls-panel.pdraw-live #pdraw-progress{margin-bottom:10px}
+}
+
+#pdraw-leave,#draw-extras #pdraw-open{min-height:44px}
+@media(max-width:767px){
+  #lotto-controls-panel.pdraw-live #draw-extras{margin-bottom:6px}
+  #lotto-controls-panel.pdraw-live #pdraw-panel{
+    display:flex;gap:10px;align-items:center;background:#f3f6fa;border-radius:12px;padding:9px
+  }
+  #lotto-controls-panel.pdraw-live #pdraw-progress{order:-1;min-width:0;flex:1;margin:0;padding:0}
+  #pdraw-progress #pdraw-status{margin:0}
+  #lotto-controls-panel.pdraw-live #pdraw-open{max-width:49%;width:auto;padding:6px 8px;background:#fff}
+  #lotto-results-panel #pdraw-exit{width:100%;padding:2px 6px 4px;overflow-wrap:anywhere}
+  #lotto-results-panel #pdraw-exit #pdraw-leave{padding:8px;color:#40546a}
+  #lotto-results-panel #pdraw-help{font-size:13px;line-height:1.5;color:#52637a;text-align:start;margin:8px 3px 0}
+  #lotto-results-panel .pdraw-history-head :is(#pdraw-excel,#btn-export){min-height:44px}
 }

@@ -21,6 +21,9 @@
       sessionStorage.removeItem(key);
       if(raw){
         const data=JSON.parse(raw),age=Date.now()-data.created;
+        const example=window.PickActivity?.active?.key;
+        if(example&&suffix!=='resume')return null;
+        if(suffix==='resume'&&data.example!==example)return null;
         if(age>=0&&age<90000)return data;
       }
     }catch{}
@@ -31,7 +34,7 @@
       if(e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
       const data=read();
       if(!data)return;
-      try{sessionStorage.setItem('rp:'+route+':resume',JSON.stringify({created:Date.now(),data}))}catch{}
+      try{sessionStorage.setItem('rp:'+route+':resume',JSON.stringify({created:Date.now(),data,example:window.PickActivity?.active?.key}))}catch{}
     };
     document.addEventListener('click',e=>{
       if(e.target.closest('#rp-languages a[hreflang]'))save(e);

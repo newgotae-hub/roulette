@@ -167,7 +167,7 @@
       languages.before(wrap);wrap.append(el,languages);
     }
     let library;
-    el.onclick=async()=>{
+    const showLink=async(el,example)=>{
       if(el.getAttribute('aria-busy')==='true')return;
       el.setAttribute('aria-busy','true');
       const load=(tag,src)=>new Promise((resolve,reject)=>{
@@ -178,13 +178,21 @@
       });
       try{
         library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3f109a9a77'),
-          load('script','/assets/js/pick-share.js?v=280a1544c2')]);
+          load('script','/assets/js/pick-share.js?v=79ceb7b7d4')]);
         await library;
-        window.RPPublicLink.open({el,lang,route,url});
+        window.RPPublicLink.open({el,lang,route,url,example});
       }catch{
         library=null;
-        window.prompt(name,url);
+        window.prompt(name,example?.url||url);
       }finally{el.removeAttribute('aria-busy')}
     };
+    const samples=window.PickActivity;
+    el.onclick=()=>showLink(el,samples?.active);
+    if(samples)for(const button of document.querySelectorAll('button[data-activity-share]')){
+      const example=samples.get(button.dataset.activityShare);
+      if(!example)continue;
+      button.hidden=false;
+      button.onclick=()=>showLink(button,example);
+    }
   },{once:true});
 })();

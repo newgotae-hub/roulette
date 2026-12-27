@@ -448,7 +448,7 @@
           speed1: 'Langsam',
           speed2: 'Normal',
           speed3: 'Schnell',
-          btnQuick: 'Schnellziehung',
+          btnQuick: 'Sofort ziehen',
           btnDraw: 'Ziehung starten',
           statusReady: 'Einstellungen prüfen und Start drücken.',
           statusDrawing: 'Ziehung läuft...',
@@ -1281,6 +1281,13 @@
   function setupDraw() {
     const grid = document.getElementById('lotto-controls-panel').parentNode;
     grid.classList.add('rp-lotto-grid');
+    // The launch controls belong next to the draw, even when there is a long
+    // list of prizes or winners. Keep one tab stop per action at each width.
+    const launch=document.createElement('div');
+    launch.id='rp-draw-launch';
+    launch.append(ui.btnDraw,ui.btnDrawMobile,ui.btnQuick);
+    document.getElementById('lotto-stage-panel').prepend(launch);
+    ui.btnReset.after(document.getElementById('lotto-mobile-actions'));
     for (const [id, icon] of [['btn-reset','rotate-ccw'],['btn-quick-draw','wand-sparkles'],['btn-export','download']]) {
       document.querySelector('#' + id + ' iconify-icon')?.replaceWith(window.RLTUtils.drawIcon(icon));
     }
@@ -1932,11 +1939,20 @@
   function renderSlots(results) {
     const list = orderedResults(results);
     const slots = list.length && !state.drawing ? list.length : Math.min(getDrawCount(), 100);
-    ui.resultSlots.classList.toggle('rp-list-slots', state.mode === 'custom');
+    // A set of short codes (including 007) fits in one row on a phone.
+    // Use the full pool so the animation and the finished draw use the same
+    // slot geometry. A single longer label keeps the normal text list.
+    const custom = state.mode === 'custom';
+    const shortCode = value => /^\d{1,3}$/.test(value);
+    const compact = custom && state.pool.length > 0 && state.pool.every(shortCode)
+      && list.every(item => shortCode(item.label));
+    ui.resultSlots.classList.toggle('rp-list-slots', custom);
+    ui.resultSlots.classList.toggle('rp-code-slots', compact);
     ui.resultSlots.style.setProperty('--slots', Math.max(1, slots));
     ui.btnSortOrder.setAttribute('aria-pressed', String(state.sortMode === 'order'));
     ui.btnSortAsc.setAttribute('aria-pressed', String(state.sortMode === 'asc'));
     ui.resultSlots.replaceChildren();
+    ui.resultSlots.scrollTop = 0;
     for (let i = 0; i < Math.max(slots, list.length); i++) ui.resultSlots.append(createResultBallNode(list[i]));
     updateAvailability();
   }
@@ -2224,8 +2240,12 @@
     try{
       if(window.PickSheet)transferred=PickSheet.receive(PickSheet.keys.out,sessionStorage,Date.now());
     }catch{}
-    const planned=window.RPickPaste?.fromChooser?.('draw');
-    if(planned||transferred){
+    const sample=window.PickActivity?.active;
+    const demo=sample?.key==='draw'?window.PickDrawFile?.validate(window.PickActivity.draw(sample.prizes)):null;
+    const planned=demo?null:window.RPickPaste?.fromChooser?.('draw');
+    if(demo){
+      restoreSession(demo);
+    }else if(planned||transferred){
       RPickPaste.replace(ui.inpCustomList,planned?.names||transferred);
       ui.inpDrawCustom.value=String(planned?.winners||1);
       switchTab('custom');

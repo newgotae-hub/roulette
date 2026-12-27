@@ -71,7 +71,8 @@ ${footer}
 ${['random','pick-paste','pick-core','pick-events',...scripts].map(k=>`<script src="${asset('/assets/js/'+k+'.js')}"></script>`).join('\n')}
 </body></html>
 `;
-    write(dir+'index.html',sheet?require('./column-dialog').columnPrompt(html,lang):html);
+    const page=sheet?require('./column-dialog').columnPrompt(html,lang):html;
+    write(dir+'index.html',slug==='presentation-order'?require('./activity-guide').enhance(page,lang,'talk'):page);
   }
   console.log(slug,ALL_LOCALES.length,'languages');
 }

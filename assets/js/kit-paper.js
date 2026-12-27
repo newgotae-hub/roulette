@@ -50,8 +50,21 @@
   const hex=value=>'FEFF'+String(value).split('').map(c=>c.charCodeAt(0).toString(16).padStart(4,'0')).join('').toUpperCase();
   // Wrap an opaque artwork layer. QR blocks stay vector sharp even at high zoom.
   function documentFile(page,cards,background){
+    return buildFile(page,cards,background,cards.map(c=>address(c.path)));
+  }
+  // Preset links are constructed from a fixed key. Do not relax address() for editable posters.
+  function activityFile(page,cards,background){
+    const app=typeof module==='object'&&module.exports?require('./activity-presets'):window.PickActivity;
+    const urls=cards.map(c=>{
+      const path=app.path(c.lang,c.key);
+      if(!path||c.path!==path)return null;
+      return app.host+path;
+    });
+    return buildFile(page,cards,background,urls);
+  }
+  function buildFile(page,cards,background,urls){
     const {pw,ph,width,height,slots}=page;
-    if(slots.length!==cards.length||!background?.length||!cards.every(c=>address(c.path)))throw Error('Handout');
+    if(slots.length!==cards.length||!background?.length||!urls.every(Boolean))throw Error('Handout');
     const parts=[],offsets=[0];let length=0;
     function add(part){
       const data=typeof part==='string'?ascii(part):part;
@@ -78,7 +91,7 @@
       }
       paint+='f\n';
       const rect=[box.x*sx,(height-box.y-box.h)*sy,(box.x+box.w)*sx,(height-box.y)*sy].map(dec).join(' ');
-      obj(i+6,'/Type /Annot /Subtype /Link /Rect ['+rect+'] /Border [0 0 0] /Contents <'+hex(card.label)+'> /A << /S /URI /URI ('+address(card.path)+') >>');
+      obj(i+6,'/Type /Annot /Subtype /Link /Rect ['+rect+'] /Border [0 0 0] /Contents <'+hex(card.label)+'> /A << /S /URI /URI ('+urls[i]+') >>');
     });
     obj(5,'',ascii(paint+'Q\n'));
     const xref=length,total=offsets.length;
@@ -87,5 +100,5 @@
     add('trailer\n<< /Size '+total+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
     return new Blob(parts,{type:'application/pdf'});
   }
-  return {address,layout,unpack,tile,documentFile};
+  return {address,layout,unpack,tile,documentFile,activityFile};
 });

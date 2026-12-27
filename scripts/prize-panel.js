@@ -22,8 +22,10 @@ function add(page,lang){
 ${button('open',o.open,' aria-haspopup="dialog" aria-controls="pdraw-dialog"')}
 <div id="pdraw-progress" hidden>
 <p role="status" aria-atomic="true" id="pdraw-status"></p>
+<div id="pdraw-exit">
 ${button('leave',o.leave)}
 <p id="pdraw-help">${t('help')}</p>
+</div>
 </div>
 </section>`;
   const dialog=`<dialog id="pdraw-dialog" aria-labelledby="pdraw-title" aria-describedby="pdraw-tip" dir="${lang==='ar'?'rtl':'ltr'}" data-clarity-mask="true">

@@ -162,7 +162,7 @@
       if(entry){sessionStorage.removeItem('rp:teams');const {names,created}=JSON.parse(entry);
         const input=byId('roster-input');
         const age=Date.now()-created;
-        if(input&&Number.isSafeInteger(created)&&age>=0&&age<90000&&Array.isArray(names)&&names.length&&
+        if(!window.PickActivity?.active&&input&&Number.isSafeInteger(created)&&age>=0&&age<90000&&Array.isArray(names)&&names.length&&
            names.every(s=>typeof s==='string'&&s.trim()&&!/[\r\n\t]/.test(s))){
           input.dataset.fromWheel='1';
           input.value=names.join('\n');input.dispatchEvent(new Event('input',{bubbles:true}));

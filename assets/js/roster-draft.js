@@ -60,7 +60,7 @@
        data.value&&typeof data.value==='object'&&!Array.isArray(data.value))return data.value;
     return null;
   }
-  function connect(key,read,readForLocale=read,temporary=null){
+  function connect(key,read,readForLocale=read,temporary=null,example=null){
     const byId=id=>document.getElementById('draft-'+id);
     const box=byId('box'),toggle=byId('remember'),open=byId('open'),remove=byId('remove'),err=byId('error');
     if(!box||!toggle)return;
@@ -84,8 +84,11 @@
     }catch{}
     // An imported list must never overwrite an opted-in draft on page load.
     const pause=()=>{draft.sync();update()};
-    if(temporary||carry?._rpTransient)pause();
-    const initial=temporary||carry||draft.current();
+    // A public example must not load or overwrite a roster already on this device.
+    // Only a language switch within the same example can carry edits forward.
+    if(Boolean(carry?._rpExample)!==Boolean(example))carry=null;
+    if(temporary||example||carry?._rpTransient)pause();
+    const initial=temporary||carry||example||draft.current();
     toggle.onchange=()=>{
       if(toggle.checked)draft.start(read());
       else if(window.confirm(box.dataset.confirm))draft.remove();
@@ -93,7 +96,10 @@
     };
     open.onclick=()=>{
       if(!window.confirm(box.dataset.restore))return;
-      if(draft.open())location.reload();
+      if(draft.open()){
+        if(example)location.replace(location.pathname);
+        else location.reload();
+      }
       update();
     };
     remove.onclick=()=>{
@@ -113,7 +119,7 @@
       try{
         const value=readForLocale();
         if(!value)return;
-        sessionStorage.setItem(temp,JSON.stringify({time:Date.now(),value:{...value,_rpTransient:!toggle.checked}}));
+        sessionStorage.setItem(temp,JSON.stringify({time:Date.now(),value:{...value,_rpTransient:!toggle.checked,_rpExample:!!example}}));
       }catch{}
     });
     box.hidden=false;update();

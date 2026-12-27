@@ -526,7 +526,9 @@
     setText('stat-output-label', 'statOutputLabel'); setText('stat-output-value', 'statOutputValue'); setText('stat-output-note', 'statOutputNote');
     setText('input-settings-title', 'inputSettingsTitle'); setText('input-support-hint', 'inputSupportHint'); setText('mode-label', 'modeLabel');
     setText('mode-random-title', 'modeRandomTitle'); setText('mode-random-body', 'modeRandomBody'); setText('mode-balanced-title', 'modeBalancedTitle'); setText('mode-balanced-body', 'modeBalancedBody');
-    setText('team-count-label', 'teamCountLabel'); setText('team-count-hint', 'teamCountHint');
+    setText('team-count-label', 'teamCountLabel');
+    // Preserve a computed preview on restored, transferred and example rosters.
+    if (!document.getElementById('roster-input')?.value.trim()) setText('team-count-hint', 'teamCountHint');
     setText('participants-label', 'participantsLabel'); setText('scored-label', 'scoredLabel'); setText('missing-label', 'missingLabel');
     setText('roster-label', 'rosterLabel'); setText('roster-hint', 'rosterHint'); setText('roster-note', 'rosterNote');
     const roster = document.getElementById('roster-input'); if (roster) roster.placeholder = data.rosterPlaceholder;
