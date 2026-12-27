@@ -8,6 +8,12 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-28
+
+### Wheel result and final draw
+
+- Show remaining slices or repeat eligibility in the result dialog for all 18 locales. Keep the final winner visible, link directly to history on completion, restore keyboard focus and fit long results on short screens. Preserve spin timing and exclusion rules.
+
 ## 2026-12-27
 
 ### Wheel duplicate entries and odds

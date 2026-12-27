@@ -5,27 +5,28 @@
   const $ = id=>document.getElementById(id);
   const copy=JSON.parse($('rp-copy').textContent);
   const labels={
-    ko:'민준 서연 지훈 하윤 도윤 수아 예준 지우|이름이나 항목 추가|추가|여러 개 입력|섞기|추첨 설정|색상 변경|전체 삭제|닫기|예시 명단|명단 편집|당첨자 제외|한 번 더|이 명단으로 팀 나누기|명단을 모두 지울까요?|돌리는 중|예시 불러오기|항목 삭제|명단을 붙여넣으세요|추첨할 사람이 없습니다. 명단을 추가해 주세요.',
-    en:'Alex Mia Jamie Noah Luna Kai Ella Max|Add a name or choice|Add|Bulk edit|Shuffle|Settings|Change colors|Clear all|Close|Sample list|Edit entries|Remove winner|Spin again|Use this list for teams|Clear all entries?|Spinning|Try a sample|Delete entry|Paste a list|No entries left. Add more names.',
-    ja:'太郎 花子 健太 美咲 翔太 葵 大輝 結衣|名前や項目を追加|追加|一括入力|シャッフル|抽選設定|配色変更|全て削除|閉じる|サンプル|リスト編集|当選者を除外|もう一度|チーム分けに使う|全て削除しますか？|抽選中|例を使う|項目を削除|リストを貼り付け|候補がありません。',
-    'zh-cn':'小明 小雨 小杰 小雅 小林 小楠 小宇 小梦|添加姓名或选项|添加|批量输入|打乱|抽奖设置|配色|全部清空|关闭|示例|编辑名单|移除中奖者|再抽一次|用此名单分组|清空名单？|抽奖中|加载示例|删除|粘贴名单|请添加新选项。',
-    'zh-tw':'小明 小雨 小傑 小雅 小林 小楠 小宇 小夢|加入姓名或選項|加入|批次輸入|打亂|抽獎設定|配色|全部清空|關閉|範例|編輯名單|移除中獎者|再抽一次|用此名單分組|清空名單？|抽獎中|載入範例|刪除|貼上名單|請新增選項。',
-    es:'Ana Leo Hugo Zoe Lucas Alma Alex Mia|Añadir una opción|Añadir|Editar lista|Mezclar|Opciones|Colores|Borrar todo|Cerrar|Ejemplo|Editar|Excluir|Girar de nuevo|Formar equipos|¿Borrar la lista?|Girando|Ejemplo|Eliminar|Pegar lista|Añade participantes.',
-    fr:'Ana Léo Hugo Zoé Lucas Alma Alex Mia|Ajouter un nom|Ajouter|Modifier|Mélanger|Réglages|Couleurs|Tout effacer|Fermer|Exemple|Modifier|Exclure|Relancer|Former des équipes|Effacer la liste ?|En cours|Exemple|Supprimer|Coller une liste|Ajoutez des noms.',
-    de:'Anna Leo Hugo Zoe Lukas Emil Alex Mia|Namen hinzufügen|Hinzufügen|Liste ändern|Mischen|Optionen|Farben|Alle löschen|Schließen|Beispiel|Bearbeiten|Entfernen|Erneut drehen|Teams bilden|Liste löschen?|Drehen|Beispiel|Löschen|Liste einfügen|Namen hinzufügen.',
-    'pt-br':'Ana Leo Hugo Zoe Lucas Alma Alex Mia|Adicionar nome|Adicionar|Editar lista|Embaralhar|Opções|Cores|Limpar|Fechar|Exemplo|Editar|Excluir|Girar de novo|Formar times|Limpar lista?|Girando|Exemplo|Excluir|Colar lista|Adicione nomes.',
-    it:'Anna Leo Ugo Zoe Luca Alma Alex Mia|Aggiungi nome|Aggiungi|Modifica|Mescola|Opzioni|Colori|Cancella|Chiudi|Esempio|Modifica|Escludi|Gira ancora|Crea squadre|Cancellare tutto?|In corso|Esempio|Elimina|Incolla elenco|Aggiungi nomi.',
-    ru:'Аня Лев Ира Олег Макс Даша Маша Юра|Добавить имя|Добавить|Весь список|Перемешать|Настройки|Цвета|Очистить|Закрыть|Пример|Изменить|Убрать|Ещё раз|Разделить на команды|Очистить список?|Вращение|Пример|Удалить|Вставить список|Добавьте имена.',
-    ar:'سارة علي نور كريم عمر ليلى آدم مريم|أضف اسماً|إضافة|تعديل القائمة|خلط|الإعدادات|الألوان|مسح الكل|إغلاق|مثال|تعديل|استبعاد|مرة أخرى|إنشاء فرق|مسح القائمة؟|جارٍ الدوران|مثال|حذف|الصق القائمة|أضف أسماء.',
-    hi:'आरव सिया रवि मीरा रोहन रिया राज काव्या|नाम जोड़ें|जोड़ें|सूची बदलें|मिलाएँ|सेटिंग|रंग|साफ़ करें|बंद करें|उदाहरण|बदलें|हटाएँ|फिर घुमाएँ|टीमें बनाएँ|सूची हटाएँ?|घूम रहा है|उदाहरण|हटाएँ|सूची डालें|नाम जोड़ें।',
-    tr:'Ada Efe Ela Can Mert Ece Ali Oya|Ad ekle|Ekle|Düzenle|Karıştır|Ayarlar|Renkler|Temizle|Kapat|Örnek|Düzenle|Çıkar|Tekrar çevir|Takım oluştur|Liste silinsin mi?|Dönüyor|Örnek|Sil|Listeyi yapıştır|Ad ekleyin.',
-    id:'Ari Citra Bima Dewi Eko Fitri Adi Ayu|Tambah nama|Tambah|Edit daftar|Acak|Pengaturan|Warna|Hapus semua|Tutup|Contoh|Edit|Keluarkan|Putar lagi|Buat tim|Hapus daftar?|Berputar|Contoh|Hapus|Tempel daftar|Tambahkan nama.',
-    vi:'An Hà Minh Mai Hùng Lan Nam Vy|Thêm tên|Thêm|Sửa danh sách|Trộn|Cài đặt|Màu|Xóa hết|Đóng|Ví dụ|Sửa|Loại|Quay lại|Chia đội|Xóa danh sách?|Đang quay|Ví dụ|Xóa|Dán danh sách|Thêm tên.',
-    th:'พลอย ต้น แก้ว มิน เมย์ นนท์ ปอ ฟ้า|เพิ่มชื่อ|เพิ่ม|แก้ไขรายชื่อ|สลับ|ตั้งค่า|สี|ล้างทั้งหมด|ปิด|ตัวอย่าง|แก้ไข|นำออก|หมุนอีกครั้ง|แบ่งทีม|ล้างรายชื่อ?|กำลังหมุน|ตัวอย่าง|ลบ|วางรายชื่อ|เพิ่มชื่อ',
-    nl:'Anna Leo Hugo Zoë Lucas Emma Alex Mia|Naam toevoegen|Toevoegen|Lijst bewerken|Schudden|Instellingen|Kleuren|Wissen|Sluiten|Voorbeeld|Bewerken|Verwijderen|Opnieuw|Teams maken|Lijst wissen?|Draaien|Voorbeeld|Verwijderen|Plak de lijst|Voeg namen toe.'
+    ko:'민준 서연 지훈 하윤 도윤 수아 예준 지우|이름이나 항목 추가|추가|여러 개 입력|섞기|추첨 설정|색상 변경|전체 삭제|닫기|예시 명단|명단 편집|이 칸 제외|한 번 더|이 명단으로 팀 나누기|명단을 모두 지울까요?|돌리는 중|예시 불러오기|항목 삭제|명단을 붙여넣으세요|추첨 완료|당첨 칸을 빼면 {count}칸이 남아요.|같은 칸이 다시 뽑힐 수 있어요.|당첨 내역 보기',
+    en:'Alex Mia Jamie Noah Luna Kai Ella Max|Add a name or choice|Add|Bulk edit|Shuffle|Settings|Change colors|Clear all|Close|Sample list|Edit entries|Remove slice|Spin again|Use this list for teams|Clear all entries?|Spinning|Try a sample|Delete entry|Paste a list|Draw complete|Slices left after this spin · {count}|This slice can win again.|View draw history',
+    ja:'太郎 花子 健太 美咲 翔太 葵 大輝 結衣|名前や項目を追加|追加|一括入力|シャッフル|抽選設定|配色変更|全て削除|閉じる|サンプル|リスト編集|このマスを除外|もう一度|チーム分けに使う|全て削除しますか？|抽選中|例を使う|項目を削除|リストを貼り付け|抽選終了|当選マスを除くと残り{count}マスです。|このマスがまた当たることがあります。|当選履歴を見る',
+    'zh-cn':'小明 小雨 小杰 小雅 小林 小楠 小宇 小梦|添加姓名或选项|添加|批量输入|打乱|抽奖设置|配色|全部清空|关闭|示例|编辑名单|移除这一格|再抽一次|用此名单分组|清空名单？|抽奖中|加载示例|删除|粘贴名单|抽奖结束|移除中奖格后还剩 {count} 格。|这一格还能再次中奖。|查看中奖记录',
+    'zh-tw':'小明 小雨 小傑 小雅 小林 小楠 小宇 小夢|加入姓名或選項|加入|批次輸入|打亂|抽獎設定|配色|全部清空|關閉|範例|編輯名單|移除這一格|再抽一次|用此名單分組|清空名單？|抽獎中|載入範例|刪除|貼上名單|抽獎結束|移除中獎格後還剩 {count} 格。|這一格還能再次中獎。|查看中獎紀錄',
+    es:'Ana Leo Hugo Zoe Lucas Alma Alex Mia|Añadir una opción|Añadir|Editar lista|Mezclar|Opciones|Colores|Borrar todo|Cerrar|Ejemplo|Editar|Quitar casilla|Girar de nuevo|Formar equipos|¿Borrar la lista?|Girando|Ejemplo|Eliminar|Pegar lista|Sorteo terminado|Casillas restantes tras este giro · {count}|Esta casilla puede volver a ganar.|Ver historial',
+    fr:'Ana Léo Hugo Zoé Lucas Alma Alex Mia|Ajouter un nom|Ajouter|Modifier|Mélanger|Réglages|Couleurs|Tout effacer|Fermer|Exemple|Modifier|Retirer la case|Relancer|Former des équipes|Effacer la liste ?|En cours|Exemple|Supprimer|Coller une liste|Tirage terminé|Cases restantes après ce tour · {count}|Cette case peut gagner à nouveau.|Voir l’historique',
+    de:'Anna Leo Hugo Zoe Lukas Emil Alex Mia|Namen hinzufügen|Hinzufügen|Liste ändern|Mischen|Optionen|Farben|Alle löschen|Schließen|Beispiel|Bearbeiten|Feld entfernen|Erneut drehen|Teams bilden|Liste löschen?|Drehen|Beispiel|Löschen|Liste einfügen|Ziehung beendet|Verbleibende Felder nach dieser Runde · {count}|Dieses Feld kann erneut gewinnen.|Verlauf ansehen',
+    'pt-br':'Ana Leo Hugo Zoe Lucas Alma Alex Mia|Adicionar nome|Adicionar|Editar lista|Embaralhar|Opções|Cores|Limpar|Fechar|Exemplo|Editar|Remover casa|Girar de novo|Formar times|Limpar lista?|Girando|Exemplo|Excluir|Colar lista|Sorteio concluído|Casas restantes após este giro · {count}|Esta casa pode ganhar de novo.|Ver histórico',
+    it:'Anna Leo Ugo Zoe Luca Alma Alex Mia|Aggiungi nome|Aggiungi|Modifica|Mescola|Opzioni|Colori|Cancella|Chiudi|Esempio|Modifica|Togli spicchio|Gira ancora|Crea squadre|Cancellare tutto?|In corso|Esempio|Elimina|Incolla elenco|Estrazione conclusa|Spicchi rimasti dopo questo giro · {count}|Questo spicchio può vincere ancora.|Vedi cronologia',
+    ru:'Аня Лев Ира Олег Макс Даша Маша Юра|Добавить имя|Добавить|Весь список|Перемешать|Настройки|Цвета|Очистить|Закрыть|Пример|Изменить|Убрать сектор|Ещё раз|Разделить на команды|Очистить список?|Вращение|Пример|Удалить|Вставить список|Розыгрыш завершён|Осталось секторов после этого раунда · {count}|Этот сектор может выпасть снова.|Показать результаты',
+    ar:'سارة علي نور كريم عمر ليلى آدم مريم|أضف اسماً|إضافة|تعديل القائمة|خلط|الإعدادات|الألوان|مسح الكل|إغلاق|مثال|تعديل|استبعاد الخانة|مرة أخرى|إنشاء فرق|مسح القائمة؟|جارٍ الدوران|مثال|حذف|الصق القائمة|اكتمل السحب|الخانات المتبقية بعد هذه الجولة · {count}|يمكن أن تفوز هذه الخانة مرة أخرى.|عرض سجل السحب',
+    hi:'आरव सिया रवि मीरा रोहन रिया राज काव्या|नाम जोड़ें|जोड़ें|सूची बदलें|मिलाएँ|सेटिंग|रंग|साफ़ करें|बंद करें|उदाहरण|बदलें|खाना हटाएँ|फिर घुमाएँ|टीमें बनाएँ|सूची हटाएँ?|घूम रहा है|उदाहरण|हटाएँ|सूची डालें|ड्रॉ पूरा हुआ|इस दौर के बाद बचे खाने · {count}|यह खाना फिर से जीत सकता है।|पिछले नतीजे देखें',
+    tr:'Ada Efe Ela Can Mert Ece Ali Oya|Ad ekle|Ekle|Düzenle|Karıştır|Ayarlar|Renkler|Temizle|Kapat|Örnek|Düzenle|Dilimi çıkar|Tekrar çevir|Takım oluştur|Liste silinsin mi?|Dönüyor|Örnek|Sil|Listeyi yapıştır|Çekiliş bitti|Bu turdan sonra kalan dilim sayısı · {count}|Bu dilim tekrar kazanabilir.|Geçmişi gör',
+    id:'Ari Citra Bima Dewi Eko Fitri Adi Ayu|Tambah nama|Tambah|Edit daftar|Acak|Pengaturan|Warna|Hapus semua|Tutup|Contoh|Edit|Hapus petak|Putar lagi|Buat tim|Hapus daftar?|Berputar|Contoh|Hapus|Tempel daftar|Undian selesai|Sisa petak setelah putaran ini · {count}|Petak ini bisa menang lagi.|Lihat riwayat',
+    vi:'An Hà Minh Mai Hùng Lan Nam Vy|Thêm tên|Thêm|Sửa danh sách|Trộn|Cài đặt|Màu|Xóa hết|Đóng|Ví dụ|Sửa|Loại ô này|Quay tiếp|Chia đội|Xóa danh sách?|Đang quay|Ví dụ|Xóa|Dán danh sách|Đã quay xong|Số ô còn lại sau lượt này · {count}|Ô này có thể trúng lần nữa.|Xem lịch sử',
+    th:'พลอย ต้น แก้ว มิน เมย์ นนท์ ปอ ฟ้า|เพิ่มชื่อ|เพิ่ม|แก้ไขรายชื่อ|สลับ|ตั้งค่า|สี|ล้างทั้งหมด|ปิด|ตัวอย่าง|แก้ไข|ลบช่องนี้|หมุนอีกครั้ง|แบ่งทีม|ล้างรายชื่อ?|กำลังหมุน|ตัวอย่าง|ลบ|วางรายชื่อ|จับรางวัลเสร็จแล้ว|หลังจากรอบนี้จะเหลือ {count} ช่อง|ช่องนี้ยังมีโอกาสชนะอีกครั้ง|ดูประวัติการจับรางวัล',
+    nl:'Anna Leo Hugo Zoë Lucas Emma Alex Mia|Naam toevoegen|Toevoegen|Lijst bewerken|Schudden|Instellingen|Kleuren|Wissen|Sluiten|Voorbeeld|Bewerken|Vak weghalen|Opnieuw|Teams maken|Lijst wissen?|Draaien|Voorbeeld|Verwijderen|Plak de lijst|Trekking voltooid|Resterende vakken na deze ronde · {count}|Dit vak kan opnieuw winnen.|Geschiedenis bekijken'
   };
   const [timeLabel,storageError]={"ko":["시각","저장 공간이 차단되어 있어요. 명단을 복사해 주세요."],"en":["Time","Storage unavailable. Please copy the list."],"ja":["時刻","保存できません。名簿をコピーしてください。"],"zh-cn":["时间","无法保存，请复制名单。"],"zh-tw":["時間","無法儲存，請複製名單。"],"es":["Hora","No se pudo guardar. Copia la lista."],"fr":["Heure","Stockage indisponible. Copiez la liste."],"de":["Uhrzeit","Speichern nicht möglich. Liste kopieren."],"pt-br":["Hora","Não foi possível salvar. Copie a lista."],"hi":["समय","सहेज नहीं सके। सूची कॉपी करें।"],"ar":["الوقت","تعذّر الحفظ. انسخ القائمة."],"ru":["Время","Сохранение недоступно. Скопируйте список."],"id":["Waktu","Gagal menyimpan. Salin daftar."],"tr":["Saat","Kaydedilemedi. Listeyi kopyalayın."],"it":["Ora","Salvataggio non disponibile. Copia la lista."],"vi":["Thời gian","Không lưu được. Hãy sao chép danh sách."],"th":["เวลา","บันทึกไม่ได้ โปรดคัดลอกรายชื่อ"],"nl":["Tijd","Opslaan mislukt. Kopieer de lijst."]}[lang];
   const L=labels[lang].split('|');
+  const [completeLabel,remainingLabel,repeatLabel,historyLabel]=L.slice(19);
   // Index zero is the unpainted, high-contrast wheel. Keep color themes opt-in.
   const palettes=[
     ['#f6f8fb','#dce2eb','#e8edf4'],
@@ -45,7 +46,7 @@
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
     '<div id="wheel-shadow"><canvas id="wheel" width="1280" height="1280"></canvas></div>'+
     '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
-    '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<p id="winner-banner" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'</div></div>'+
+    '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'</div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2 id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'<b id="participant-count" aria-live="polite"></b></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
     '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea></div>'+
@@ -53,8 +54,9 @@
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
     '<div id="rp-bridge"><button type="button" id="rp-to-party">'+say('party-popper',17)+'<span>'+(ko?'게임으로 뽑기':toolNames[2])+'</span>'+say('arrow-right',16)+'</button><button type="button" id="rp-to-teams">'+say('users-round',17)+'<span>'+L[13]+'</span>'+say('arrow-right',16)+'</button></div>'+
-    '<dialog id="rp-award" aria-labelledby="rp-result"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
-    '<div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button></div></dialog>';
+    '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
+    '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button>'+
+    '<button type="button" id="rp-finish" class="rp-primary" hidden>'+historyLabel+'</button></div></dialog>';
   const text=$('participant-list'), sound=$('sound-toggle'), dup=$('allow-duplicates'), exclude=$('auto-exclude');
   // Match keyboard order to the first task. Keep the same inputs on rotation.
   const editor=$('roulette-controls'),stage=$('roulette-center'),settings=$('rp-settings');
@@ -74,7 +76,9 @@
   compact.addEventListener?.('change',arrange);
   const spinLabel=$('spin-button').querySelector('span'), readyLabel=spinLabel.textContent;
   const canvas=$('wheel'),ctx=canvas.getContext('2d'), award=$('rp-award');
-  const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false,previous:-1};
+  const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false};
+  if(lang==='ar')award.dir='rtl';
+  let pendingAward=null;
   let filePanel;
   const sample=L[0].split(' ');
   const renderString=(value,key,repl)=>value.replace('{'+key+'}',()=>String(repl));
@@ -363,11 +367,6 @@
     const selected=state.entries[index];
     return state.raw.filter((name,i)=>dup.checked?i!==index:name!==selected);
   }
-  function removeWinner(){
-    if(state.previous<0)return;
-    const left=without(state.previous);state.previous=-1;
-    const result=$('winner-banner').textContent;setList(left,state.example);sayStatus(result,'winner');
-  }
   function physicalSpin(seconds,reduced,complete){
     // Angles are clockwise degrees. The dynamics never use names or segment count.
     // Speed decays with the square of the remaining time, reaching zero
@@ -395,7 +394,7 @@
     else requestAnimationFrame(frame);
   }
   function spin(){
-    if(state.busy||award.open)return;
+    if(state.busy||pendingAward||award.open)return;
     const n=state.entries.length;
     if(!n){sayStatus(copy.noParticipants,'error');text.focus();return}
     document.dispatchEvent(new Event('rp:tool-start'));
@@ -407,21 +406,47 @@
       const name=state.entries[winner];
       const result=renderString(copy.winner,'name',name);
       state.history.push({name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
-      state.previous=winner;history(true);lock(false);sayStatus(result,'winner');
-      $('rp-result').textContent=result;$('rp-remove').hidden=auto;
-      $('rp-again').disabled=auto&&n===1;$('rp-again').hidden=auto&&n===1;
-
-      if(auto)award.dataset.remove='1';else delete award.dataset.remove;
-      chime([523,659,784,1047]);award.showModal();draw();burst();
-    document.dispatchEvent(new Event('rp:tool-result'));
+      pendingAward={winner,auto,result};
+      history(true);lock(false);sayStatus(result,'winner');
+      const last=auto&&n===1;
+      $('rp-result').textContent=result;
+      $('rp-round').textContent=last?completeLabel:auto?
+        renderString(remainingLabel,'count',(n-1).toLocaleString(lang)):repeatLabel;
+      $('rp-remove').hidden=auto;
+      $('rp-again').disabled=last;$('rp-again').hidden=last;
+      $('rp-finish').hidden=!last;
+      chime([523,659,784,1047]);award.showModal();
+      award.scrollTop=0;$('rp-result').scrollTop=0;
+      draw();burst();
+      document.dispatchEvent(new Event('rp:tool-result'));
     }
   }
-  function endAward(){
-    if(award.dataset.remove==='1'){delete award.dataset.remove;removeWinner();if(!state.entries.length)sayStatus(L[19],"error")}
+  // Settle once, including when Escape closes the native dialog. A repeat
+  // must use the updated roster before starting the next spin.
+  function endAward(action){
+    if(!pendingAward)return;
+    const {winner,auto,result}=pendingAward;
+    pendingAward=null;
+    if(auto||action==='remove'){
+      const left=without(winner);
+      setList(left,state.example&&left.length>0);
+      sayStatus(left.length?result:completeLabel+' · '+result,'winner');
+    }
+    if(award.open)award.close();
+    if(action==='again'&&state.entries.length){spin();return}
+    if(action==='history'){
+      log.focus({preventScroll:true});
+      $('history-card').scrollIntoView({block:'nearest'});
+      return;
+    }
+    const target=state.entries.length?$('spin-button'):$('winner-banner');
+    target.focus({preventScroll:true});
+    target.scrollIntoView({block:'nearest'});
   }
-  award.onclose=endAward;
-  $('rp-remove').onclick=()=>{removeWinner();award.close()};
-  $('rp-again').onclick=()=>{endAward();award.close();spin()};
+  award.onclose=()=>{if(!award.open)endAward()};
+  $('rp-remove').onclick=()=>endAward('remove');
+  $('rp-again').onclick=()=>endAward('again');
+  $('rp-finish').onclick=()=>endAward('history');
   $('spin-button').onclick=spin;
   $('spin-button').setAttribute('aria-label',copy.spinButtonLabel.includes(readyLabel)?copy.spinButtonLabel:readyLabel+' · '+copy.spinButtonLabel);
   document.addEventListener('keydown',e=>{
@@ -445,13 +470,13 @@
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
-      removed=null;state.palette=settings.palette;state.history=past;state.previous=-1;
+      removed=null;state.palette=settings.palette;state.history=past;
       setList(names,example);history();
     }
   });
   const planned=paste.fromChooser?.('wheel');
   if(planned){
-    state.history=[];state.previous=-1;
+    state.history=[];
     setList(planned.names);history();
     document.dispatchEvent(new Event('rp:tool-handoff'));
   }
