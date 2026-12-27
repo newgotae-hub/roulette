@@ -647,6 +647,7 @@
   async function doRoll() {
     if (state.rolling) return;
     if (match?.done()) { match.next(); return; }
+    document.dispatchEvent(new Event('rp:tool-start'));
     if (!state.assets.ready) {
       setBanner(t('bannerMissing'), 'text-red-500');
       return;

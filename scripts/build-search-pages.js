@@ -133,6 +133,10 @@ function build(lang,{titles,copy}) {
     }
     if(i<=2)page=require('./app-entry').attach(page,lang);
     if(i===4||i===5)page=page.replaceAll('querySelectorAll("a[href]")','querySelectorAll("a[href]:not([hreflang])")');
+    if(i===4&&!page.includes("new Event('rp:tool-start')")){
+      page=page.replace(/^( +)state\.flipping = true;/m,"$1document.dispatchEvent(new Event('rp:tool-start'));\n$1state.flipping = true;");
+      if(!page.includes("new Event('rp:tool-start')"))throw Error("Coin action missing "+lang);
+    }
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
     if(i===5){
       const dice=require('./dice-panel');

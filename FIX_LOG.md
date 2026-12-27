@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Measure action starts and successful list handoffs without sending user data
+
+- Count a first explicit tool action separately from the first result on all 15 tools. Count successful list imports on the 11 receiving tools after validating or applying a transfer. Loading a saved session, changing language or showing a starter layout is not a transfer.
+- Retain only a fixed set of early signal names until the asynchronous tag handler is ready. No clipboard text, route parameters, names, scores, results or filenames are added. Recheck the opt-out flags for later actions and refresh the notice in all 18 languages.
+- Simulated all 882 sitemap pages offline, including 270 start/result routes and 198 import routes. Tested early and repeated signals, local and QA exclusions, GPC, disabled analytics, sanitized addresses and unreadable event payloads. Added a shared asset reference check for generated and legacy pages.
+
 ### Wheel exports and optional same-tab transfers
 
 - Added a real Excel workbook with five winner-ledger columns alongside the existing CSV download in all 18 languages. Entry labels, including leading zeroes and formula-shaped text, stay text.

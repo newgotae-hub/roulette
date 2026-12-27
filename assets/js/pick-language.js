@@ -73,7 +73,23 @@
       (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix))) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event10';
+    analytics.src = '/assets/js/pick-analytics.js?v=event11';
+    // A receiving tool can finish its local import before this async module arrives.
+    // Preserve only which fixed milestones happened. Never queue DOM events or data.
+    if (!/^(?:party|games|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix)) {
+      const seen = analytics.rpSeen = new Set();
+      const events = ['rp:tool-start','rp:tool-handoff','rp:tool-result','rp:coin-result','rp:dice-result'];
+      const listeners = events.map(name => {
+        const mark = () => { seen.add(name); };
+        document.addEventListener(name, mark, {once:true});
+        return mark;
+      });
+      analytics.onload = analytics.onerror = () => {
+        events.forEach((name,i) => document.removeEventListener(name,listeners[i]));
+        seen.clear();
+        delete analytics.rpSeen;
+      };
+    }
     document.head.appendChild(analytics);
   }
 

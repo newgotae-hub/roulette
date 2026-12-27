@@ -57,6 +57,7 @@
   function setOrder(mode){
     if(!board)return;
     if(mode!=='draw'&&state.mode===mode)return;
+    document.dispatchEvent(new Event('rp:tool-start'));
     changed(()=>{
       checkpoint();state.order=range(state.names.length);
       if(mode==='draw')state.order=RLTRandom.shuffle(state.order);
@@ -95,6 +96,7 @@
     const old=state.results[m.number];
     if(choice===null&&!old)return;
     if(old&&old.choice===choice&&JSON.stringify(old.score)===JSON.stringify(score))return;
+    if(choice!==null)document.dispatchEvent(new Event('rp:tool-start'));
     checkpoint();
     state.results=B.record(board,m.number,choice,score);
     refresh();
@@ -415,5 +417,6 @@
     if(incoming.seeded===true)next.mode='seed';
     if(B.validPlan(incoming.plan))next.plan={...incoming.plan};
     assign(next);
+    document.dispatchEvent(new Event('rp:tool-handoff'));
   }else assign(resume||create(t.exampleTeams.slice(),true));
 })();

@@ -100,6 +100,7 @@
   $('xlsx').onclick=()=>{
     if(busy||!names.length)return;
     try{
+      document.dispatchEvent(new Event('rp:tool-start'));
       window.PickWorkbook.download({
         columns:[t.ticket,t.page,t.event,t.note],
         rows:names.map((id,i)=>[id,1+Math.floor(i/sheet.perSheet),$('title').value.trim()||t.sample,$('note').value.trim()]),
@@ -110,6 +111,7 @@
   };
   $('pdf').onclick=async()=>{
     if(busy||!names.length)return;
+    document.dispatchEvent(new Event('rp:tool-start'));
     const part=parts[Number($('part').value)];if(!part)return;
     const subset=names.slice(part.start-1,part.end);
     const paper=$('paper').value;
@@ -134,6 +136,7 @@
   $('send').onclick=()=>{
     if(!names.length||busy)return;
     try{
+      document.dispatchEvent(new Event('rp:tool-start'));
       if(!sheet.transfer(names,sheet.keys.out,sessionStorage,Date.now()))throw Error('transfer');
       document.dispatchEvent(new Event('rp:tool-result'));
       location.assign(base+'luckydraw/');
@@ -156,6 +159,7 @@
   }
   keepOnLocaleChange(()=>({...item(),index}));
   change(mode);coloring(tone);
+  if(incoming&&names.length===incoming.length)document.dispatchEvent(new Event('rp:tool-handoff'));
   if(!incoming&&Number.isInteger(saved?.index)&&names[saved.index]){
     index=saved.index;go(1+Math.floor(index/sheet.perSheet),true);
   }

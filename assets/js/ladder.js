@@ -931,6 +931,7 @@
 
   async function playRoute(index) {
     if (!state.ladderData || state.playing || state.completedRoutes.has(index)) return;
+    document.dispatchEvent(new Event('rp:tool-start'));
     state.playing = true;
     setProgress(true);
 
@@ -1169,6 +1170,7 @@
 
   function revealRemaining() {
     if (state.playing || state.queue.length || !state.ladderData) return;
+    document.dispatchEvent(new Event('rp:tool-start'));
     const now = new Date().toLocaleString(state.locale);
     for (let idx = 0; idx < state.ladderData.n; idx++) {
       if (state.completedRoutes.has(idx)) continue;
@@ -1327,7 +1329,12 @@
     ui.btnAutoTrim.addEventListener("click", autoTrimResults);
     if (ui.btnClearParticipants) ui.btnClearParticipants.addEventListener("click", clearParticipants);
     if (ui.btnClearResults) ui.btnClearResults.addEventListener("click", clearResults);
-    ui.btnGenerate.addEventListener("click", () => { if (mayReplace()) buildLadder(); });
+    ui.btnGenerate.addEventListener("click", () => {
+      if (mayReplace()) {
+        document.dispatchEvent(new Event('rp:tool-start'));
+        buildLadder();
+      }
+    });
     ui.btnPlayAll.addEventListener("click", togglePlayAll);
     if (ui.btnPlayAllFooter) ui.btnPlayAllFooter.addEventListener("click", togglePlayAll);
 

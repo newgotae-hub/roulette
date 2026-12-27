@@ -974,6 +974,7 @@
   }
 
   function generateTeams(action) {
+    if (action?.currentTarget === ui.generateBtn || action?.currentTarget === ui.rerollBtn) document.dispatchEvent(new Event('rp:tool-start'));
     if (state.result && (state.exchanged || state.memberScoreInputs.some(set => set.some(score => score.trim()))) &&
       !window.confirm(editorText.reroll)) return;
     state.parsed = parseRoster(ui.rosterInput.value);
@@ -1394,6 +1395,7 @@
     bindEvents();
     refreshPreview();
     restoreTeams();
+    if (planned && ui.rosterInput.value === planned.names.join("\n")) document.dispatchEvent(new Event('rp:tool-handoff'));
     syncFullscreenLayout();
     showFullscreenHint();
     applyLocalQaCase();

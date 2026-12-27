@@ -111,6 +111,7 @@
   $('undo').onclick=()=>{if(history.length)restore(history.pop())};
   $('flip').onclick=()=>{save();flipped=!flipped;selected=null;render()};
   $('shuffle').onclick=()=>{
+    document.dispatchEvent(new Event('rp:tool-start'));
     if(!students.size||waiting.length)return;
     const result=SeatPlan.mix(values(),RLTRandom.shuffle);
     if(!result){showError('mix-error',t.noFit);return}
@@ -247,6 +248,7 @@
       rows=incoming.rows;cols=incoming.cols;
     }
     fill(incoming.names);
+    if(students.size&&students.size===incoming.names.length)document.dispatchEvent(new Event('rp:tool-handoff'));
   }
   else if(prior?.plan){$('numbers').checked=prior.numbers===true;restore(prior.plan)}
   else fill(t.names,true);

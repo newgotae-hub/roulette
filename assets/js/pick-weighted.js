@@ -164,6 +164,7 @@
   }
   function turn(){
     if(busy||spin.disabled)return;
+    document.dispatchEvent(new Event('rp:tool-start'));
     if(matchMedia('(max-width:730px)').matches)document.querySelector('.ww-center').scrollIntoView({block:'center'});
     lock(true);announce(t.spinning);
     const motion=W.launch(model.total,turns,Number(duration.value),RLTRandom.index);
@@ -275,5 +276,6 @@
   E.keepOnLocaleChange(()=>model.total&&(!example||history.length)&&!busy?snapshot():null);
   const fromWheel=W.read(E.handoff('wheel')?.data),resume=W.read(E.handoff('resume')?.data);
   restore(fromWheel||resume||{rows:sample(),example:true,duration:5,history:[]});
+  if(fromWheel)document.dispatchEvent(new Event('rp:tool-handoff'));
   if(document.fonts)document.fonts.ready.then(()=>{if(!busy)styleWheel()});
 })();

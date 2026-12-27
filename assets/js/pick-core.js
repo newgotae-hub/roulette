@@ -160,9 +160,12 @@
       const entry=sessionStorage.getItem('rp:teams');
       if(entry){sessionStorage.removeItem('rp:teams');const {names,created}=JSON.parse(entry);
         const input=byId('roster-input');
-        if(input&&Date.now()-created<90000&&Array.isArray(names)&&names.every(s=>typeof s==='string')){
+        const age=Date.now()-created;
+        if(input&&Number.isSafeInteger(created)&&age>=0&&age<90000&&Array.isArray(names)&&names.length&&
+           names.every(s=>typeof s==='string'&&s.trim()&&!/[\r\n\t]/.test(s))){
           input.dataset.fromWheel='1';
           input.value=names.join('\n');input.dispatchEvent(new Event('input',{bubbles:true}));
+          document.dispatchEvent(new Event('rp:tool-handoff'));
           input.addEventListener('input',()=>{delete input.dataset.fromWheel},{capture:true,once:true});
           requestAnimationFrame(()=>input.scrollIntoView({block:'center'}));
         }

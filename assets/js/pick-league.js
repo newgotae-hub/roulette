@@ -86,6 +86,7 @@
     };
   }
   $('league-draw').onclick=()=>change(()=>{
+    document.dispatchEvent(new Event('rp:tool-start'));
     checkpoint();state.order=RLTRandom.shuffle(state.order);state.values={};
     onTable=false;render();
     if(draw)document.dispatchEvent(new Event('rp:tool-result'));
@@ -109,6 +110,7 @@
     setOption('minutes',Number(minute.value));
   };
   function record(input,m){
+    document.dispatchEvent(new Event('rp:tool-start'));
     const pair=input.parentNode.querySelectorAll('input');
     const raw=Array.from(pair,el=>el.value.trim());
     if(!raw.every(fieldOK)){
@@ -282,5 +284,6 @@
   const incoming=E.handoff('teams'),resume=read(E.handoff('resume')?.data);
   if(incoming&&valid(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length)){
     assign(sequence(incoming.names,false,incoming.teams));
+    document.dispatchEvent(new Event('rp:tool-handoff'));
   }else assign(resume||sequence(t.exampleTeams.slice(),true));
 })();

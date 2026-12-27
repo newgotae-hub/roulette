@@ -262,6 +262,7 @@
   }
   function spin(){
     if(state.busy||award.open)return;
+    document.dispatchEvent(new Event('rp:tool-start'));
     const n=state.entries.length;
     if(!n){sayStatus(copy.noParticipants,'error');text.focus();return}
     lock(true);sayStatus(copy.spinning);chime([440,554,659]);
@@ -318,6 +319,7 @@
   if(planned){
     state.history=[];state.previous=-1;
     setList(planned.names);history();
+    document.dispatchEvent(new Event('rp:tool-handoff'));
   }
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});

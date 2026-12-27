@@ -57,6 +57,7 @@
   }
   function arrange(mode,k=state.groups){
     // Restore a dismissed change from the last confirmed, scored draw.
+    document.dispatchEvent(new Event('rp:tool-start'));
     count.value=String(state.groups);
     change(()=>{
       state={...state,groups:k,order:P.distribute(state.names.length,k,mode,RLTRandom.shuffle),mode,values:{},choices:{}};
@@ -154,6 +155,7 @@
     $('po-summary').textContent=t.groups+' '+state.groups+' · '+number(t.top,state.qualify)+' → '+t.knockout+' '+(state.groups*state.qualify);
   }
   function score(input,m){
+    document.dispatchEvent(new Event('rp:tool-start'));
     const pair=Array.from(input.parentElement.querySelectorAll('input'),el=>el.value.trim());
     if(!pair.every(P.fieldOK)){
       $('po-error').hidden=false;
@@ -390,6 +392,7 @@
   const incoming=E.handoff('teams'),carry=E.handoff('resume')?.data,resume=P.read(carry?.data);
   if(incoming&&P.validNames(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length)){
     assign(P.initial(incoming.names,incoming.teams));
+    document.dispatchEvent(new Event('rp:tool-handoff'));
   }else if(resume){
     const view=[0,1,2,3].includes(carry.tab)?carry.tab:0;
     const group=Number.isInteger(carry.only)&&carry.only>=0&&carry.only<resume.groups?carry.only:-1;

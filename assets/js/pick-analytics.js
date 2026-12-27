@@ -39,17 +39,25 @@
   });
   document.head.appendChild(script);
 
-  // A completed action, at most once per document. Never read the event,
-  // its detail, the target, a form control, clipboard contents or file names.
+  // Count only the first start, successful import and result per document.
+  // These signals carry no data. Even the legacy result events are never read.
+  const allowed = () => !(navigator.globalPrivacyControl || window['ga-disable-' + id] ||
+    window.__TEAM_GENERATOR_LOCAL_QA__ || document.documentElement.getAttribute('data-team-generator-qa') === 'true');
   if (/^(wheel|luckydraw|ladder|team-generator|coinflip|dice|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets)$/.test(page)) {
-    const signal = page === 'coinflip' ? 'rp:coin-result' : page === 'dice' ? 'rp:dice-result' : 'rp:tool-result';
-    let counted = false;
-    document.addEventListener(signal, () => {
-      if (counted || navigator.globalPrivacyControl || window['ga-disable-' + id] ||
-          window.__TEAM_GENERATOR_LOCAL_QA__ || document.documentElement.getAttribute('data-team-generator-qa') === 'true') return;
-      counted = true;
-      tag('event', 'tool_result', {send_to: id, content_group: page});
-    });
+    const seen = document.currentScript?.rpSeen;
+    function count(signal, eventName) {
+      let counted = false;
+      const emit = () => {
+        if (counted || !allowed()) return;
+        counted = true;
+        tag('event', eventName, {send_to: id, content_group: page});
+      };
+      document.addEventListener(signal, emit);
+      if (seen?.has(signal)) emit();
+    }
+    if (!/^(ladder|coinflip|dice|bingo-card-generator)$/.test(page)) count('rp:tool-handoff','tool_handoff');
+    count('rp:tool-start','tool_start');
+    count(page === 'coinflip' ? 'rp:coin-result' : page === 'dice' ? 'rp:dice-result' : 'rp:tool-result','tool_result');
   }
 
   // The existing manager container runs on the six original tools only.
@@ -57,7 +65,7 @@
   // with search terms or fragments to session-recording tags.
   function loadManager() {
     const url = 'https://www.googletagmanager.com/gtm.js?id=GTM-P4JDC9CR';
-    if (location.search || location.hash || document.querySelector('script[src="' + url + '"]') ||
+    if (!allowed() || location.search || location.hash || document.querySelector('script[src="' + url + '"]') ||
         document.body?.getAttribute('data-clarity-mask') !== 'true') return;
     const manager = document.createElement('script');
     manager.src = url;
@@ -74,7 +82,7 @@
   if (/^(party|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)$/.test(page)) {
     const modes = ['bus', 'market', 'bridge', 'orbit', 'race', 'marble'];
     document.addEventListener('rp:round', ({detail}) => {
-      if (!modes.includes(detail?.mode) || !['start', 'complete', 'replay'].includes(detail.action)) return;
+      if (!allowed() || !modes.includes(detail?.mode) || !['start', 'complete', 'replay'].includes(detail.action)) return;
       tag('event', 'game_' + detail.action, {
         send_to: id, content_group: 'party/' + detail.mode
       });
@@ -82,7 +90,7 @@
   } else if (page.startsWith('games/')) {
     // First interaction per page, not a round counter. Ignore navigation and scrolling.
     function interact(event) {
-      if (!event.isTrusted || event.ctrlKey || event.metaKey || event.altKey) return;
+      if (!allowed() || !event.isTrusted || event.ctrlKey || event.metaKey || event.altKey) return;
       if (event.target.closest?.('a, input, textarea, select, [contenteditable]')) return;
       if (event.type === 'keydown') {
         if (!/^(Arrow(Up|Down|Right|Left)|Enter| |[wasd1-9])$/i.test(event.key)) return;

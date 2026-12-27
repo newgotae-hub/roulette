@@ -261,6 +261,7 @@
     if(matchMedia('(max-width:820px)').matches)panel.scrollIntoView({block:'start'});
   };
   function rearrange(shuffle){
+    document.dispatchEvent(new Event('rp:tool-start'));
     E.confirmChange(!!state.changes.length,()=>{
       const order=J.range(state.names.length);
       remember();load({...state,order:shuffle?RLTRandom.shuffle(order):order,offset:0,changes:[]});
@@ -271,6 +272,7 @@
   $('jb-original').onclick=()=>rearrange(false);
   $('jb-shuffle').onclick=()=>rearrange(true);
   $('jb-advance').onclick=()=>{
+    document.dispatchEvent(new Event('rp:tool-start'));
     const next=J.advance(state);
     if(next){remember();current=0;load(next);reveal();document.dispatchEvent(new Event('rp:tool-result'));}
   };
@@ -289,6 +291,7 @@
   const incoming=E.handoff('teams'),restore=E.handoff('resume')?.data,resume=J.read(restore?.state);
   if(incoming&&J.validNames(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length)){
     load(initial(incoming.names,incoming.teams));
+    document.dispatchEvent(new Event('rp:tool-handoff'));
   }else if(resume){
     if(restore.defaults)resume.roles=t.defaults.slice();
     if(resume.example&&resume.names.length===t.exampleTeams.length)resume.names=t.exampleTeams.slice();

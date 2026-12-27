@@ -10,15 +10,19 @@ const route = js('pick-language'), analytics = js('pick-analytics');
 const id = 'G-9415RVEK2W';
 function visit(url, lang, opts = {}) {
   const scripts = [], listeners = {};
+  let loader;
   const document = {
     documentElement: {lang, getAttribute: () => null},
     body: {getAttribute: key => key==='data-clarity-mask'&&!opts.unmasked?'true':null},
-    head: {appendChild: element => scripts.push(element.src)},
+    head: {appendChild: element => {
+      scripts.push(element.src);
+      if(element.src.startsWith('/assets/js/pick-analytics.js?'))loader=element;
+    }},
     referrer: opts.direct ? '' : 'https://example.org/private?name=PRIVATE',
     createElement: () => ({}),
     querySelector: selector => scripts.some(src => selector.includes(src)),
     addEventListener: (name, fn) => {listeners[name] = fn;},
-    removeEventListener: name => {delete listeners[name];}
+    removeEventListener: (name,fn) => {if(!fn||listeners[name]===fn)delete listeners[name];}
   };
   const context = vm.createContext({
     document, URL, location: new URL(url), navigator: {languages:[lang], ...opts},
@@ -28,12 +32,22 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event10')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event11')) {
+    const poison=new Proxy({},{get(){throw Error('Read a private early event')}});
+    for (const key of opts.early || []) {
+      listeners[key](poison);
+      listeners[key](poison);
+    }
+    document.currentScript=loader;
     analytics.runInContext(context);
+    loader.onload?.();
+    assert.equal(loader.rpSeen,undefined);
+    delete document.currentScript;
     analytics.runInContext(context);
   }
   return {context, scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
 }
+let starts=0,handoffs=0;
 let milestones = 0, games = 0, teams = 0, seating = 0, brackets = 0, leagues = 0, bingo = 0, talks = 0, weighted = 0, jobs = 0, pools = 0, raffles = 0, legacy = 0, other = 0;
 const xml = read('sitemap-main.xml') + read('sitemap-locales.xml');
 for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -110,6 +124,39 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       assert.ok(src.includes("new Event('rp:tool-result')"),module);
       assert.equal(src.match(/rp:tool-result/g).length,src.split("new Event('rp:tool-result')").length-1);
     }
+    const acceptsList=!['ladder/','dice/','coinflip/','bingo-card-generator/'].includes(page);
+    const keys=[['rp:tool-start','tool_start']];
+    if(acceptsList)keys.unshift(['rp:tool-handoff','tool_handoff']);
+    else assert.equal(listeners['rp:tool-handoff'],undefined,file);
+    const source=page==='coinflip/'?html:read('assets/js/'+({
+      'wheel':'pick-wheel','team-generator':'team-generator','luckydraw':'lotto','ladder':'ladder','dice':'dice-roll',
+      'seating-chart':'pick-seating','bracket-maker':'pick-bracket','round-robin':'pick-league','group-stage':'pick-pools',
+      'presentation-order':'pick-presentation','bingo-card-generator':'pick-bingo','weighted-wheel':'pick-weighted',
+      'classroom-jobs':'pick-jobs','raffle-tickets':'pick-raffle'
+    })[group]+'.js');
+    for(const [key,name] of keys){
+      assert.ok(source.includes("new Event('"+key+"')"),file+' no action '+key);
+      assert.equal(typeof listeners[key],'function',key+' '+file);
+      const before=queue.length;
+      for(let j=0;j<5;j++)listeners[key](poison);
+      assert.equal(queue.length,before+1,file);
+      assert.deepEqual(JSON.parse(JSON.stringify([...queue[before]])),['event',name,{send_to:id,content_group:group}],file);
+      declined.listeners[key](poison);
+      assert.equal(declined.queue.length,2,file);
+    }
+    // Simulate the tool receiving data before the asynchronous module loads.
+    const actions=keys.concat([[signal,'tool_result']]);
+    const race=visit(url+'?customer=PRIVATE#PRIVATE',lang,{early:actions.map(([k])=>k)});
+    for(const [key] of actions)race.listeners[key](poison);
+    assert.deepEqual(Array.from(race.queue).slice(2).map(q=>q[1]),actions.map(([,name])=>name),file);
+    assert.ok(!JSON.stringify(race.queue).includes('PRIVATE'),file);
+    assert.equal(race.context.document.currentScript,undefined,file);
+    const gpc=visit(url,lang);
+    const before=gpc.queue.length;
+    gpc.context.navigator.globalPrivacyControl=true;
+    for(const [key] of actions)gpc.listeners[key](poison);
+    assert.equal(gpc.queue.length,before,file);
+    starts++;if(acceptsList)handoffs++;
     milestones++;
   }
   assert(!JSON.stringify(queue).includes('PRIVATE'));
@@ -137,6 +184,9 @@ assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);
 const redirect = visit(prod + '?lang=en','ko');
 assert(redirect.redirected && !redirect.queue.length);
 assert.equal(milestones,270);
+assert.equal(starts,270);
+assert.equal(handoffs,198);
+console.log({starts,handoffs});
 console.log({milestones,games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,legacy,other});
 
 for(const locale of require('./legal-shared').ALL_LOCALES){

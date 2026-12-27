@@ -164,6 +164,7 @@
     checkpoint();pause();state=P.restart(state);display();
   });
   function changeOrder(mix){
+    document.dispatchEvent(new Event('rp:tool-start'));
     checkpoint();state=P.rearrange(state,mix);state.example=false;delete roster.box.dataset.example;display();
     document.dispatchEvent(new Event('rp:tool-result'));
     if(matchMedia('(max-width:820px)').matches)panel.scrollIntoView({block:'start'});
@@ -173,12 +174,14 @@
   $('pt-go').onclick=()=>{
     if(running())pause();
     else{
+      document.dispatchEvent(new Event('rp:tool-start'));
       checkpoint();state.elapsed=Math.max(1,state.elapsed);started=performance.now();
       tick=setInterval(time,150);
     }
     display();
   };
   $('pt-done').onclick=()=>{
+    document.dispatchEvent(new Event('rp:tool-start'));
     checkpoint();pause();state=P.finish(state);display();
     document.dispatchEvent(new Event('rp:tool-result'));
     const current=body.querySelector('.pt-selected'),table=$('pt-board');
@@ -213,9 +216,11 @@
   const imported=incoming&&P.validNames(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length);
   if(P.validNames(fromWheel?.names)){
     load(P.initial(fromWheel.names));
+    document.dispatchEvent(new Event('rp:tool-handoff'));
   }else if(imported){
     const base=P.initial(incoming.names,incoming.teams);
     const {budget,gap,duration}=incoming;
     load(P.read({...base,budget,gap,duration})||base);
+    document.dispatchEvent(new Event('rp:tool-handoff'));
   }else load(resume||P.initial(t.exampleTeams.slice(),null,true));
 })();

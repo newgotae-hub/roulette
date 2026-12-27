@@ -107,6 +107,7 @@
     show(selected);
   }
   function draw(id){
+    document.dispatchEvent(new Event('rp:tool-start'));
     history.push(deck.called);if(history.length>500)history.shift();
     deck=B.toggle(deck,id);used=true;renderCalls();
     if(deck.called.length)document.dispatchEvent(new Event('rp:tool-result'));
@@ -126,6 +127,7 @@
     renderCalls();
   }
   function create(){
+    document.dispatchEvent(new Event('rp:tool-start'));
     if(!count.reportValidity())return;
     const c=config(),pool=words();
     $('ev-confirm-text').textContent=t.confirm;

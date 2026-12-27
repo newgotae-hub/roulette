@@ -1972,6 +1972,7 @@
 
   async function drawSequence(skip) {
     if (state.drawing) return;
+    document.dispatchEvent(new Event('rp:tool-start'));
     const drawCount = getDrawCount();
     if (!drawCount || drawCount > state.availableIds.length) {
       updateAvailability();
@@ -2186,6 +2187,7 @@
       RPickPaste.replace(ui.inpCustomList,planned?.names||transferred);
       ui.inpDrawCustom.value=String(planned?.winners||1);
       switchTab('custom');
+      document.dispatchEvent(new Event('rp:tool-handoff'));
     }else switchTab(state.mode);
     showFullscreenHint();
   } catch (error) {
