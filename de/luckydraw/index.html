@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/de.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/de.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -432,7 +432,10 @@
             </div>
 
             <div id="tab-custom" class="tab-content flex-col p-4">
-              <!--ticket-unique--><p id="ticket-unique" role="status" hidden>Jede Nummer zählt nur einmal. Im Lostopf <b></b></p><!--/ticket-unique--><textarea id="custom-list" class="w-full h-[190px] min-h-[150px] resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="Namen oder Einträge eingeben. Zeilenumbrüche, Kommas und Leerzeichen werden automatisch erkannt."></textarea>
+              <!--ticket-unique--><p id="ticket-unique" role="status" hidden>Jede Nummer zählt nur einmal. Im Lostopf <b></b></p><!--/ticket-unique--><textarea id="custom-list" class="w-full h-[190px] min-h-[150px] resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="Namen oder Einträge eingeben. Zeilenumbrüche, Kommas und Leerzeichen werden automatisch erkannt."></textarea><!--tn-block--><div id="tn-info" dir="ltr">
+<p id="tn-help">Füge zwei Excel-Spalten mit Nummern und Namen ein, um nur die Nummern zu zeigen.</p>
+<div id="tn-linked" hidden><span id="tn-count" role="status"></span><button type="button" id="tn-unlink">Namen lösen</button></div>
+</div><!--/tn-block-->
               <div class="mt-3 flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-700" id="label-custom-draw-count">Anzahl Ziehungen</span>
                 <input type="number" id="input-custom-draw-count" value="1" min="1" class="w-20 bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-sm text-slate-900 text-center focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -508,7 +511,7 @@
                 <span id="label-btn-export">CSV exportieren</span>
               </button>
             </div>
-            <div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
+            <!--tn-export--><p id="tn-export" role="status" hidden>Die zugeordneten Gewinnernamen stehen nur auf einem separaten Excel-Blatt.</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
           </div>
         </div>
 
@@ -517,7 +520,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>Nicht ausgegebene Lose auslassen</h2><p>Für <bdi dir="ltr">A-0101</bdi> bis <bdi dir="ltr">A-0120</bdi> gibst du 0101 und 0120 mit dem Präfix <bdi dir="ltr">A-</bdi> ein. Lasse 104 und <bdi dir="ltr">108-110</bdi> aus. Von 20 Losen bleiben 16 übrig. Ziehst du zwei, sind noch 14 dabei. Schließe beim Neuerstellen der Liste frühere Gewinner über den Verlauf aus. <bdi dir="ltr">A-0104</bdi> und <bdi dir="ltr">B-0104</bdi> sind verschiedene Lose.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Wie verlose ich mehrere Preise ohne doppelte Gewinner?</h2><p>Stelle bei 50 Losen für den ersten Preis einen Gewinner und für den zweiten drei Gewinner ein. Ziehe zuerst ein Los und prüfe das Ergebnis. Beim nächsten Klick werden drei der übrigen 49 Lose gezogen. Änderungen an den übrigen Preisen lassen bisherige Ergebnisse unberührt. In Excel steht jeder Gewinner mit seinem Preis in einer eigenen Zeile.</p></article><!--/pdraw-example--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>Nicht ausgegebene Lose auslassen</h2><p>Für <bdi dir="ltr">A-0101</bdi> bis <bdi dir="ltr">A-0120</bdi> gibst du 0101 und 0120 mit dem Präfix <bdi dir="ltr">A-</bdi> ein. Lasse 104 und <bdi dir="ltr">108-110</bdi> aus. Von 20 Losen bleiben 16 übrig. Ziehst du zwei, sind noch 14 dabei. Schließe beim Neuerstellen der Liste frühere Gewinner über den Verlauf aus. <bdi dir="ltr">A-0104</bdi> und <bdi dir="ltr">B-0104</bdi> sind verschiedene Lose.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Wie verlose ich mehrere Preise ohne doppelte Gewinner?</h2><p>Stelle bei 50 Losen für den ersten Preis einen Gewinner und für den zweiten drei Gewinner ein. Ziehe zuerst ein Los und prüfe das Ergebnis. Beim nächsten Klick werden drei der übrigen 49 Lose gezogen. Änderungen an den übrigen Preisen lassen bisherige Ergebnisse unberührt. In Excel steht jeder Gewinner mit seinem Preis in einer eigenen Zeile.</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>Wie ziehe ich Lose, ohne die Namen zu zeigen?</h2><p>Füge in der eigenen Liste zwei Excel-Spalten ein und wähle die Anzeige nur mit Nummern. Die Lose 007 und 008 zählen auch bei gleichem Namen einzeln. Bei der Spaltenwahl sind die Namen sichtbar. Teile den Bildschirm erst danach. Gewinnt die 007, findest du den Namen im Blatt „Gewinnernamen“. Für führende Nullen muss in Excel bereits vor dem Kopieren 007 stehen.</p></article><!--/tn-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Kann ich eigene Namen oder Zahlen verwenden?</summary>
@@ -681,10 +684,11 @@
 <div class="pdraw-actions"><button type="button" id="pdraw-cancel">Abbrechen</button><button type="button" id="pdraw-apply">Übernehmen</button></div>
 </div>
 </dialog>
-<script type="application/json" id="pdraw-labels">{"lang":"de","prize":"Preis","del":"Löschen","first":"1. Preis","second":"2. Preis","count":"Anzahl","open":"Nach Preisen ziehen","edit":"Übrige Preise ändern","up":"Nach oben","order":"Ziehungsfolge","winner":"Gewinner oder Los","invalid":"Gib 1 bis 40 Zeilen ein. Pro Zeile sind ein Name und eine positive ganze Zahl erforderlich.","short":"Zu wenige Lose übrig. Verringere die Anzahl der Gewinner.","next":"Nächster Preis","done":"Alle Preise verlost","columns":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"pending":"Offen","error":"Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."}</script>
+<script type="application/json" id="pdraw-labels">{"lang":"de","prize":"Preis","del":"Löschen","first":"1. Preis","second":"2. Preis","count":"Anzahl","open":"Nach Preisen ziehen","edit":"Übrige Preise ändern","up":"Nach oben","order":"Ziehungsfolge","winner":"Gewinner oder Los","invalid":"Gib 1 bis 40 Zeilen ein. Pro Zeile sind ein Name und eine positive ganze Zahl erforderlich.","short":"Zu wenige Lose übrig. Verringere die Anzahl der Gewinner.","next":"Nächster Preis","done":"Alle Preise verlost","linked":{"code":"Losnummer","name":"Name","sheet":"Gewinnernamen"},"columns":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"pending":"Offen","error":"Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script src="/assets/js/draw-prizes.js?v=6ce9172074"></script>
-<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gewinner verwalten" data-href="/de/guides/winner-records/#records" data-blocked="Erlaube das Speichern von Websitedaten, um die Ergebnisse zu übertragen." data-limit="Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=a4532bcbb3"></script>
+<!--tn-script--><script type="application/json" id="tn-copy">{"code":"Losnummer","connected":"{n} Lose mit Namen verknüpft","confirm":"Die Zuordnung für künftige Ziehungen lösen? Die Nummern bleiben erhalten. Bisherige Gewinnernamen stehen weiterhin in Excel.","missing":"Wähle zwei verschiedene Spalten. Jede Zeile benötigt eine Nummer und einen Namen.","repeat":"Eine Nummer ist doppelt. Vergib für jedes Los eine eigene Nummer.","limit":"Maximal 10.000 Zeilen und 32.767 Zeichen pro Zelle.","replace":"Aktuelle Liste ersetzen"}</script>
+<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=534442281d"></script>
+<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gewinner verwalten" data-href="/de/guides/winner-records/#records" data-blocked="Erlaube das Speichern von Websitedaten, um die Ergebnisse zu übertragen." data-limit="Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=5d87cd579e"></script>
   <nav aria-label="Verwandte Tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Verwandte Tools</strong>
     <a href="/de/" style="margin-right:12px">Rad</a>
@@ -697,7 +701,13 @@
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Aus Excel einfügen</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Spalte importieren</label><select id="rp-sheet-primary" data-all="Alle Zellen"></select></div>
-<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Spalte voranstellen</label><select id="rp-sheet-prefix" data-none="Keine"></select></div>
+<!--tn-inputs--><div id="tn-ask" hidden>
+<label class="rp-sheet-check"><input id="tn-mode" type="checkbox" aria-controls="tn-choose">Nur Nummern anzeigen und Namen in Excel speichern</label>
+<div id="tn-choose" hidden>
+<label for="tn-person">Name</label><select id="tn-person" aria-describedby="tn-note"></select>
+<p id="tn-note">Wähle die Spalten vor der Bildschirmfreigabe. Die Vorschau unten zeigt nur Nummern.</p>
+<p id="tn-error" role="status" hidden></p>
+</div></div><!--/tn-inputs--><div id="rp-sheet-extra"><label for="rp-sheet-prefix">Spalte voranstellen</label><select id="rp-sheet-prefix" data-none="Keine"></select></div>
 <label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">Erste Zeile ist eine Überschrift</label>
 <label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Aktuelle Liste ersetzen</label>
 <div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Vorschau</span><span id="rp-sheet-duplicates" role="status" data-label="Wiederholungen · {n} · Jede Nummer zählt nur einmal." hidden></span></div>

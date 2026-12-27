@@ -9,7 +9,8 @@ function data(lang){
   const {first,second,count}=ladder[lang];
   const [,draw,code,time]=examples[lang].record;
   const {open,edit,up,order,winner,invalid,short,next,done}=copy[lang];
-  return {lang,prize,del,first,second,count,open,edit,up,order,winner,invalid,short,next,done,
+  const {code:ticket,name,sheet}=require('./ticket-names-copy.json')[lang];
+  return {lang,prize,del,first,second,count,open,edit,up,order,winner,invalid,short,next,done,linked:{code:ticket,name,sheet},
     columns:[draw,code,time,prize,claim],pending,error};
 }
 

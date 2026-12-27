@@ -5,7 +5,7 @@
 })(typeof window==='object'?window:globalThis,function(){
   'use strict';
   const names=/^(이름|성명|학생\s*(?:명|이름|성명)|팀\s*(?:명|이름)|선수\s*(?:명|이름)|학교명|참가자(?:\s*(?:명|이름))?|참여자(?:\s*명)?|항목|명단|name|full name|player(?: name)?|student(?: name)?|team|team name|participant(?: name)?|entry|名前|氏名|チーム名|選手名|姓名|名字|队名|隊名|團隊|队伍|nombre|equipo|nome|squadra|time|equipe|nom|équipe|mannschaft|teamname|naam|имя|команда|الاسم|اسم|الفريق|اسم الفريق|नाम|टीम|टीम का नाम|nama|nama tim|tim|ad soyad|ad|takım|takım adı|họ và tên|tên|tên đội|ชื่อ|ชื่อทีม|ชื่อ-นามสกุล)$/iu;
-  const numbers=/^(번호|(?:응모권?|추첨|티켓|출석)\s*번호|학번|응모권|티켓|number|id|no\.?|ticket(?: (?:id|number))?|番号|编号|編號|número|numéro|nummer|numero|номер|رقم|संख्या|nomor|numara|số|หมายเลข)$/iu;
+  const numbers=/^(번호|(?:응모권?|추첨|티켓|출석|참가|수험|접수|학생)\s*번호|학번|응모권|티켓|number|id|no\.?|(?:ticket|entry|student) (?:id|number|no\.?|#)|ticket|番号|抽選番号|编号|編號|抽奖编号|抽獎編號|número(?: de boleto| de entrada| do bilhete)?|numéro(?: du billet)?|nummer|losnummer|lotnummer|numero(?: del biglietto)?|номер(?: билета)?|رقم(?: التذكرة)?|संख्या|टिकट नंबर|nomor(?: tiket)?|numara|bilet numarası|số(?: vé)?|หมายเลข(?:บัตร)?)$/iu;
   const rewards=/^(상품|결과|경품|선물|벌칙|prize|reward|result|gift|景品|結果|奖品|獎品|结果|premio|prêmio|prix|preis|prijs|приз|جائزة|इनाम|hadiah|ödül|giải thưởng|รางวัล)$/iu;
   function inspect(matrix,kind='names'){
     const rows=matrix.filter(row=>row.some(Boolean));
@@ -62,14 +62,21 @@
     prefix.replaceChildren(new Option(prefix.dataset.none,''),options());
     skip.checked=data.skip;
     swap.parentElement.hidden=isReplacement;swap.checked=false;
+    const columnsFor=pattern=>data.rows[0].flatMap((cell,i)=>pattern.test(cell)?[String(i)]:[]);
+    const directory=kind==='tickets'?window.PickTicketNames?.choose?.({
+      data,primary,prefix,skip,swap,options,isReplacement,
+      nameColumns:columnsFor(names),numberColumns:columnsFor(numbers)
+    }):null;
+    let batch;
     el('primary-row').hidden=data.width===1;
     const before=field.value,from=field.selectionStart,to=field.selectionEnd;
     function update(){
+      batch=directory?.preview();
       const all=primary.value==='all';
       if(all||prefix.value===primary.value)prefix.value='';
-      el('extra').hidden=all||data.width<2;
+      el('extra').hidden=!!batch||all||data.width<2;
       for(const opt of prefix.options)opt.hidden=opt.value===primary.value;
-      const entries=select(data,primary.value,prefix.value,skip.checked);
+      const entries=batch?.values||select(data,primary.value,prefix.value,skip.checked);
       const seen=entries.length-new Set(entries).size;
       repeat.hidden=seen===0;
       repeat.textContent=repeat.dataset.label.replace('{n}',num.format(seen));
@@ -78,11 +85,12 @@
         row.textContent=value;
         return row;
       }));
-      apply.disabled=!entries.length;
+      apply.disabled=!!batch?.locked||!entries.length;
       apply.textContent=apply.dataset.label+' ('+num.format(entries.length)+')';
       return entries;
     }
     function close(){
+      directory?.close();batch=null;
       dlg.onclose=null;dlg.oncancel=null;dlg.onchange=null;
       apply.onclick=el('cancel').onclick=null;
       primary.replaceChildren();prefix.replaceChildren();preview.replaceChildren();repeat.textContent='';
@@ -93,11 +101,13 @@
     el('cancel').onclick=()=>dlg.close();
     apply.onclick=()=>{
       const selected=update(),replace=swap.checked;
-      if(!selected.length)return;
+      if(!selected.length||apply.disabled)return;
+      const pairs=batch?.pairs;
       dlg.close();
       if(field.value!==before||field.disabled||field.readOnly)return;
       field.setSelectionRange(replace?0:from,replace?field.value.length:to);
       complete(selected,replace);
+      if(pairs)directory.commit(pairs);
     };
     update();
     dlg.showModal();

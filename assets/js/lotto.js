@@ -1108,6 +1108,7 @@
   const state = {
     locale: detectLocale(),
     mode: 'basic',
+    directory: null,
     pool: [],
     availableIds: [],
     currentResult: [],
@@ -1240,7 +1241,7 @@
     });
     apply.addEventListener('click',()=>{
       const pool=preview();
-      if(!pool||state.drawing)return;
+      if(!pool||state.drawing||state.directory)return;
       if(window.RPickPaste)window.RPickPaste.replace(ui.inpCustomList,pool);
       else ui.inpCustomList.value=pool.join('\n');
       ui.inpCustomList.scrollTop=0;
@@ -1700,7 +1701,7 @@
   }
 
   function switchTab(mode) {
-    if (state.prizes || state.drawing || (state.mode === mode && ui.tabBasicBtn.hasAttribute('aria-pressed'))) return;
+    if (state.prizes || state.drawing || state.directory && mode!=='custom' || (state.mode === mode && ui.tabBasicBtn.hasAttribute('aria-pressed'))) return;
     state.mode = mode;
     ui.tabBasicBtn.setAttribute('aria-pressed', String(mode === 'basic'));
     ui.tabCustomBtn.setAttribute('aria-pressed', String(mode === 'custom'));
@@ -1747,6 +1748,7 @@
     for (const button of [ui.btnCopy, ui.btnSortOrder, ui.btnSortAsc]) button.disabled = state.drawing || !state.currentResult.length;
     for (const button of [ui.tabBasicBtn, ui.tabCustomBtn, ui.sliderSpeed]) button.disabled = state.drawing;
     ui.prizes?.update();
+    ui.directory?.update();
   }
 
   function getResultBallVisual(id) {
@@ -1984,7 +1986,12 @@
 
     const time = new Date().toLocaleTimeString(state.locale, { hour: '2-digit', minute: '2-digit', second: '2-digit' });
     const save = [...state.currentResult];
-    if(save.length)state.history.push({ time, prize:state.currentPrize, results: save.map((r) => r.label) });
+    if(save.length){
+      const results=save.map(r=>r.label);
+      const row={time,prize:state.currentPrize,results};
+      if(state.directory&&state.mode==='custom')row.people=window.PickTicketNames.match(state.directory,results);
+      state.history.push(row);
+    }
     if(state.prizes?.length){
       state.prizes[0].count-=save.length;
       if(!state.prizes[0].count)state.prizes.shift();
@@ -2122,6 +2129,7 @@
     setupDraw();
     setupTickets();
     ui.prizes=window.PickPrizes?.attach(state,ui,()=>renderSlots(state.currentResult));
+    ui.directory=window.PickTicketNames?.attach(state,ui);
     bind();
     applyI18n();
     let transferred=null;

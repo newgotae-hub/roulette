@@ -1,0 +1,17 @@
+#tn-ask[hidden],#tn-info [hidden],#tn-export[hidden],#tn-help[hidden]{display:none!important}
+#tn-info,#tn-export{font-size:13px;line-height:1.5;color:#536075;overflow-wrap:anywhere;text-align:start}
+#tn-info{margin-top:8px}
+#tn-linked{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 10px}
+#tn-count{font-weight:650;color:#234f50}
+#tn-unlink{font-weight:600;min-height:38px;line-height:1.4;text-decoration:underline;text-underline-offset:3px;color:#43546a;background:none;border:none}
+#tn-unlink:enabled:hover{color:#16233b}
+#tn-unlink:disabled{opacity:.55}
+#tn-unlink:focus-visible{outline:2px solid #48658c;outline-offset:3px}
+#lotto-controls-panel #custom-list[readonly]{background:#f6f8fa;color:#31435b}
+#tn-export{padding:10px 14px 0;color:#3e526d}
+#rp-sheet-dialog #tn-ask{border-top:1px solid #e2e7ef;border-bottom:1px solid #e2e7ef;padding:4px 0;margin:8px 0 14px}
+#rp-sheet-dialog #tn-choose{padding:6px 0 8px}
+#rp-sheet-dialog #tn-ask .rp-sheet-check{padding-block:5px}
+#rp-sheet-dialog :is(#tn-error,#tn-note){margin:5px 0 0;color:#4e6176;font-size:13px;line-height:1.55;text-align:start;overflow-wrap:anywhere}
+#rp-sheet-dialog #tn-error{font-weight:600;color:#9a391f}
+@media(max-width:640px){#tn-unlink{min-height:44px}#rp-sheet-dialog #tn-ask .rp-sheet-check{min-height:44px}}

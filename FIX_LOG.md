@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Keep names off the public lucky draw
+
+- The optional two-column Excel import pairs a unique ticket with a name. Preserve leading zeros and separate entries with the same name. Require a column choice for missing or ambiguous ticket headings, and block duplicate tickets and incomplete pairs.
+- Keep linked names out of the draw display, copied results, CSV, and prize ledger. Save linked winners on a separate host-only sheet in the Excel export, with a visible notice. Avoid sharing the screen while selecting columns.
+- Updated all 18 languages and added scripts/check-ticket-names.js. Confirmed reversed columns on 320px screens for all languages, 10,000 entries, public export parity, and text-only spreadsheet cells in a real download.
+
 ### Dice games on phones and shared roll handling
 
 - Free rolls and the original three-dimensional model stay available. An optional odd/even match ends at 2, 3 or 5 wins. The names accept two Excel cells, the current result sits beside the roll button and an explicit restart keeps the earlier log.

@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=ff11d8a84f"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/nl.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/nl.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -432,7 +432,10 @@
             </div>
 
             <div id="tab-custom" class="tab-content flex-col p-4">
-              <!--ticket-unique--><p id="ticket-unique" role="status" hidden>Elk nummer telt één keer. In de loting <b></b></p><!--/ticket-unique--><textarea id="custom-list" class="w-full h-[190px] min-h-[150px] resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="Voer namen of items in. Nieuwe regels, komma’s en spaties worden automatisch herkend."></textarea>
+              <!--ticket-unique--><p id="ticket-unique" role="status" hidden>Elk nummer telt één keer. In de loting <b></b></p><!--/ticket-unique--><textarea id="custom-list" class="w-full h-[190px] min-h-[150px] resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="Voer namen of items in. Nieuwe regels, komma’s en spaties worden automatisch herkend."></textarea><!--tn-block--><div id="tn-info" dir="ltr">
+<p id="tn-help">Plak twee kolommen met nummers en namen uit Excel om bij de trekking alleen nummers te tonen.</p>
+<div id="tn-linked" hidden><span id="tn-count" role="status"></span><button type="button" id="tn-unlink">Namen loskoppelen</button></div>
+</div><!--/tn-block-->
               <div class="mt-3 flex items-center justify-between">
                 <span class="text-xs font-semibold text-slate-700" id="label-custom-draw-count">Aantal trekkingen</span>
                 <input type="number" id="input-custom-draw-count" value="1" min="1" class="w-20 bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-sm text-slate-900 text-center focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -508,7 +511,7 @@
                 <span id="label-btn-export">Exporteer CSV</span>
               </button>
             </div>
-            <div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
+            <!--tn-export--><p id="tn-export" role="status" hidden>De gekoppelde namen van winnaars staan alleen op een apart Excel-blad.</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
           </div>
         </div>
 
@@ -517,7 +520,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>Niet uitgedeelde loten overslaan</h2><p>Voor de loten <bdi dir="ltr">A-0101</bdi> tot en met <bdi dir="ltr">A-0120</bdi> vul je 0101 en 0120 in met het voorvoegsel <bdi dir="ltr">A-</bdi>. Sla 104 en <bdi dir="ltr">108-110</bdi> over. Er blijven 16 van de 20 loten over. Trek er twee en je houdt er 14 over. Maak je de lijst opnieuw, vink dan de optie aan om eerdere winnaars over te slaan. <bdi dir="ltr">A-0104</bdi> en <bdi dir="ltr">B-0104</bdi> zijn aparte loten.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Hoe verloot ik meerdere prijzen zonder een lot dubbel te trekken?</h2><p>Stel bij 50 loten één winnaar in voor de eerste prijs en drie voor de tweede. Trek het eerste lot en controleer het resultaat. Klik opnieuw om drie van de 49 resterende loten te trekken. Je kunt de volgende prijzen aanpassen zonder eerdere resultaten te verliezen. In Excel staat elke winnaar met de bijbehorende prijs op een aparte rij.</p></article><!--/pdraw-example--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>Niet uitgedeelde loten overslaan</h2><p>Voor de loten <bdi dir="ltr">A-0101</bdi> tot en met <bdi dir="ltr">A-0120</bdi> vul je 0101 en 0120 in met het voorvoegsel <bdi dir="ltr">A-</bdi>. Sla 104 en <bdi dir="ltr">108-110</bdi> over. Er blijven 16 van de 20 loten over. Trek er twee en je houdt er 14 over. Maak je de lijst opnieuw, vink dan de optie aan om eerdere winnaars over te slaan. <bdi dir="ltr">A-0104</bdi> en <bdi dir="ltr">B-0104</bdi> zijn aparte loten.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Hoe verloot ik meerdere prijzen zonder een lot dubbel te trekken?</h2><p>Stel bij 50 loten één winnaar in voor de eerste prijs en drie voor de tweede. Trek het eerste lot en controleer het resultaat. Klik opnieuw om drie van de 49 resterende loten te trekken. Je kunt de volgende prijzen aanpassen zonder eerdere resultaten te verliezen. In Excel staat elke winnaar met de bijbehorende prijs op een aparte rij.</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>Hoe trek ik lotnummers zonder namen te tonen?</h2><p>Plak twee Excel-kolommen in je eigen lijst en kies ervoor alleen nummers te tonen. De loten 007 en 008 doen apart mee, ook als de namen gelijk zijn. Bij het kiezen van de kolommen zijn de namen zichtbaar. Deel pas daarna je scherm. Wint 007, kijk dan op het blad Namen van winnaars. Controleer voor het kopiëren of Excel 007 toont om de voorloopnullen te behouden.</p></article><!--/tn-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Kan ik eigen namen of nummers gebruiken?</summary>
@@ -681,10 +684,11 @@
 <div class="pdraw-actions"><button type="button" id="pdraw-cancel">Annuleren</button><button type="button" id="pdraw-apply">Toepassen</button></div>
 </div>
 </dialog>
-<script type="application/json" id="pdraw-labels">{"lang":"nl","prize":"Prijs","del":"Verwijderen","first":"1e prijs","second":"2e prijs","count":"Aantal","open":"Trekking per prijs","edit":"Resterende prijzen wijzigen","up":"Omhoog","order":"Volgorde van trekking","winner":"Winnaar of lot","invalid":"Gebruik 1 tot 40 rijen. Vul per prijs een naam en een positief geheel getal in.","short":"Er zijn te weinig loten over. Verlaag het aantal winnaars.","next":"Volgende prijs","done":"Alle prijzen zijn verloot","columns":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"pending":"Open","error":"Controleer de codes en kolommen. Maximaal 20.000 regels."}</script>
+<script type="application/json" id="pdraw-labels">{"lang":"nl","prize":"Prijs","del":"Verwijderen","first":"1e prijs","second":"2e prijs","count":"Aantal","open":"Trekking per prijs","edit":"Resterende prijzen wijzigen","up":"Omhoog","order":"Volgorde van trekking","winner":"Winnaar of lot","invalid":"Gebruik 1 tot 40 rijen. Vul per prijs een naam en een positief geheel getal in.","short":"Er zijn te weinig loten over. Verlaag het aantal winnaars.","next":"Volgende prijs","done":"Alle prijzen zijn verloot","linked":{"code":"Lotnummer","name":"Naam","sheet":"Namen van winnaars"},"columns":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"pending":"Open","error":"Controleer de codes en kolommen. Maximaal 20.000 regels."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script src="/assets/js/draw-prizes.js?v=6ce9172074"></script>
-<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=a4532bcbb3"></script>
+<!--tn-script--><script type="application/json" id="tn-copy">{"code":"Lotnummer","connected":"{n} loten aan namen gekoppeld","confirm":"Namen loskoppelen voor volgende trekkingen? De nummers blijven staan. Excel bevat nog steeds de namen van eerdere winnaars.","missing":"Kies twee verschillende kolommen en vul op elke rij een nummer en een naam in.","repeat":"Een nummer komt twee keer voor. Geef elk lot een eigen nummer.","limit":"Maximaal 10.000 rijen en 32.767 tekens per cel.","replace":"Huidige lijst vervangen"}</script>
+<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=534442281d"></script>
+<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=5d87cd579e"></script>
   <nav aria-label="Gerelateerde tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Gerelateerde tools</strong>
     <a href="/nl/" style="margin-right:12px">Namenrad</a>
@@ -697,7 +701,13 @@
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Plakken uit Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Te importeren kolom</label><select id="rp-sheet-primary" data-all="Alle cellen"></select></div>
-<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Kolom voor elke naam zetten</label><select id="rp-sheet-prefix" data-none="Geen"></select></div>
+<!--tn-inputs--><div id="tn-ask" hidden>
+<label class="rp-sheet-check"><input id="tn-mode" type="checkbox" aria-controls="tn-choose">Toon alleen nummers en bewaar namen in Excel</label>
+<div id="tn-choose" hidden>
+<label for="tn-person">Naam</label><select id="tn-person" aria-describedby="tn-note"></select>
+<p id="tn-note">Kies de kolommen voordat je je scherm deelt. Het voorbeeld toont alleen nummers.</p>
+<p id="tn-error" role="status" hidden></p>
+</div></div><!--/tn-inputs--><div id="rp-sheet-extra"><label for="rp-sheet-prefix">Kolom voor elke naam zetten</label><select id="rp-sheet-prefix" data-none="Geen"></select></div>
 <label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">De eerste rij is een koptekst</label>
 <label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Huidige lijst vervangen</label>
 <div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Voorbeeld</span><span id="rp-sheet-duplicates" role="status" data-label="Herhalingen · {n} · Elk nummer telt één keer." hidden></span></div>

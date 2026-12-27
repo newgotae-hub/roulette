@@ -41,6 +41,7 @@
   function entries(history,claim=0){
     return history.flatMap(({time,results,prize},i)=>results.map(code=>[i+1,code,time,prize||'',claim]));
   }
+  const directory=typeof module==='object'&&module.exports?require('./ticket-names'):window.PickTicketNames;
   function workbook(history,t){
     const rtl=t.lang==='ar';
     // The first sheet doubles as the five-column import format for the winner ledger.
@@ -48,7 +49,9 @@
     const rounds={sheetName:t.order,columns:[t.columns[0],t.columns[2],t.prize,t.count],
       rows:history.map(({time,results,prize},i)=>[i+1,time,prize||'',results.length]),
       widths:[13,18,32,15],rtl,numericColumns:[0,3]};
-    return {sheets:[people,rounds]};
+    const sheets=[people,rounds];
+    if(t.linked&&directory?.listed(history))sheets.push(directory.winners(history,t));
+    return {sheets};
   }
 
   function attach(state,ui,render){
@@ -170,6 +173,8 @@
     };
     function history(){
       excel.disabled=state.drawing||!state.history.length;
+      const nameNotice=document.getElementById('tn-export');
+      if(nameNotice)nameNotice.hidden=!directory?.listed(state.history);
       ui.btnExport.disabled=excel.disabled;
       ui.btnExport.setAttribute('aria-label',document.getElementById('label-btn-export').textContent);
       ui.btnExport.title=ui.btnExport.getAttribute('aria-label');
