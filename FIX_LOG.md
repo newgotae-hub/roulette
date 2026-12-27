@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Presentation timings, attendance and Excel reports
+
+- Accept changeovers down to a second in the chooser and presentation timer. Add a runnable 30-person class with one fixed speaker, 50-second talks and 20-second gaps. Keep old whole-minute session files readable.
+- Let the host mark absent source rows, restore late speakers at the end and undo changes. Preserve completed and started turns, the running order and pause position. The attendance list stays local; only active rows appear in the timetable, printout, CSV and two-sheet Excel export.
+- Tested 10,000 schedules and 157,056 chooser combinations. Checked 18 mobile layouts, the 30-person and 29-person Excel files, cross-language reopen, late arrival, duplicate names, keyboard entries, locale pages, SEO and ad readiness.
+
 ### Number draw shortcuts and visible dice formats
 
 - Keep the 6 of 45 default and expose 1 of 30 and 1 of 100 as range settings. Editing a range keeps earlier winners excluded. Place the localized Excel/list tab next to its inputs and ticket and prize actions together below them.

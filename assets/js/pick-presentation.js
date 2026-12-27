@@ -6,15 +6,18 @@
   const large=$('pt-large'),stage=$('pt-stage'),enlarge=$('pt-enlarge');
   let state,plan,started=null,tick=null;
   const history=[];
-  const fields=['start','gap','budget','minutes','seconds'].map(k=>$('pt-'+k));
+  const fields=['start','gap','budget','minutes','seconds','gap-seconds'].map(k=>$('pt-'+k));
   const valid=()=>P.validNames(state.names);
   const running=()=>started!==null;
   const progress=()=>running()||state.elapsed!==0||state.done.length>0;
   const elapsed=()=>Math.min(P.cap,Math.round(state.elapsed+(running()?performance.now()-started:0)));
   const snapshot=()=>({...state,elapsed:elapsed()});
   const recorded=ms=>P.span(Math.floor(ms/1000));
-  const label=id=>state.names.indexOf(state.names[id])===state.names.lastIndexOf(state.names[id])
-    ?state.names[id]:(id+1)+' · '+state.names[id];
+  const label=id=>P.label(state,id);
+  const format=new Intl.NumberFormat(document.documentElement.lang);
+  const offLabel=count=>number(t.absentN,format.format(count));
+  const changedRoster=()=>progress()||state.absent.length>0;
+  let badSettings=false;
   function checkpoint(){
     if(!state)return;
     history.push(snapshot());
@@ -27,7 +30,11 @@
     $('pt-start').value=P.time(state.start);
     $('pt-minutes').value=String(Math.floor(state.duration/60)).padStart(2,'0');
     $('pt-seconds').value=String(state.duration%60).padStart(2,'0');
-    $('pt-gap').value=String(state.gap/60);
+    $('pt-gap').value=String(Math.floor(state.gap/60)).padStart(2,'0');
+    $('pt-gap-seconds').value=String(state.gap%60).padStart(2,'0');
+    badSettings=false;
+    $('pt-error').hidden=true;
+    fields.forEach(f=>f.removeAttribute('aria-invalid'));
     $('pt-budget').value=String(state.budget/60);
   }
   function load(next){
@@ -39,14 +46,15 @@
     display();
   }
   const roster=E.roster({checkpoint,replace(names,example){
-    E.confirmChange(progress(),()=>{
+    E.confirmChange(changedRoster(),()=>{
       checkpoint();
       load({...P.initial(names,null,example),start:state.start,duration:state.duration,gap:state.gap,budget:state.budget});
       if(!names.length)roster.box.focus();
     });
   },edit(names){
     const changes={names,example:false};
-    if(!state.teams){
+    if(!state.teams&&state.names.length!==names.length){
+      changes.absent=[];
       changes.locked=[];
       changes.order=Array.from({length:names.length},(_,i)=>i);
     }
@@ -68,8 +76,8 @@
     $('pt-name').textContent=empty?'—':complete?t.complete:label(state.order[i]);
     $('pt-after').hidden=i+1>=state.order.length||empty;
     $('pt-after').querySelector('bdi').textContent=!$('pt-after').hidden?label(state.order[i+1]):'';
-    $('pt-go').disabled=complete||empty||state.elapsed>=P.cap;
-    $('pt-done').disabled=complete||empty;
+    $('pt-go').disabled=complete||empty||badSettings||state.elapsed>=P.cap;
+    $('pt-done').disabled=complete||empty||badSettings;
     $('pt-go').querySelector('span').textContent=running()?t.pause:t.go;
     $('pt-go').querySelector('svg').style.display=running()?'none':'';
     if(complete||empty){
@@ -81,7 +89,7 @@
   }
   function control(action,name,icon,disabled,handler){
     const button=make('button','pt-icon pt-'+action);
-    button.type='button';button.disabled=disabled;
+    button.type='button';button.disabled=disabled||badSettings;
     button.setAttribute('aria-label',name);button.title=name;
     button.innerHTML=E.icon(icon,16);button.onclick=handler;
     return button;
@@ -124,38 +132,63 @@
     body.replaceChildren(out);
   }
   function display(){
-    const ok=valid(),n=state.names.length,edited=progress();
+    const ok=valid(),n=state.order.length,edited=progress();
     plan=ok?P.plan(state):{rows:[],end:0,balance:0,fit:0};
-    $('ev-count').textContent=n;
+    $('ev-count').textContent=state.names.length===n?n:n+' / '+state.names.length;
+    $('pt-attendance').disabled=!ok||badSettings;
+    $('pt-absences').hidden=!state.absent.length;
+    $('pt-absences').textContent=state.absent.length?offLabel(state.absent.length):'';
     $('ev-validation').hidden=ok;
     $('ev-validation').textContent=t.range;
-    roster.box.readOnly=edited;
+    roster.box.readOnly=edited||!!state.absent.length;
     for(const field of $('ev-team-input').querySelectorAll('input'))field.readOnly=edited;
-    const movable=ok&&P.open(state).length>1;
+    const movable=ok&&!badSettings&&P.open(state).length>1;
     for(const k of ['pt-original','pt-shuffle'])$(k).disabled=!movable;
     $('pt-undo').disabled=!history.length;
     $('pt-reset').disabled=!edited;
-    $('pt-fit').disabled=!ok||plan.fit<1||plan.fit===state.duration||running();
+    $('pt-fit').disabled=!ok||badSettings||plan.fit<1||plan.fit===state.duration||running();
     for(const field of fields)field.disabled=running();
-    for(const k of ['ev-save','ev-csv','ev-print','pt-enlarge'])$(k).disabled=!ok;
+    for(const k of ['ev-save','ev-csv','pt-excel','ev-print','pt-enlarge'])$(k).disabled=!ok||badSettings;
     $('pt-count').textContent=ok?state.done.length+' / '+n:'';
-    $('pt-end').textContent=ok?P.time(plan.end):'—';
-    $('pt-balance').textContent=ok?number(plan.balance<0?t.over:t.left,P.span(Math.abs(plan.balance))):'';
+    $('pt-end').textContent=ok&&!badSettings?P.time(plan.end):'—';
+    $('pt-balance').textContent=ok&&!badSettings?number(plan.balance<0?t.over:t.left,P.span(Math.abs(plan.balance))):'';
     $('pt-balance').classList.toggle('pt-over',plan.balance<0);
     speaker();table();
   }
+  // Allow a speaker time such as 00:50 to be entered minutes-first.
+  // Keep incomplete edits on screen, without changing a usable timetable.
+  let editing=false;
   function update(){
-    const [time,gap,budget,min,sec]=fields;
+    const [time,gap,budget,min,sec,extra]=fields;
     const duration=min.valueAsNumber*60+sec.valueAsNumber;
-    if(!fields.every(f=>f.validity.valid)||duration<1||duration>5400){
-      resetSettings();return;
+    const transition=gap.valueAsNumber*60+extra.valueAsNumber;
+    const errors=fields.filter(field=>!field.validity.valid);
+    if(duration<1||duration>5400)errors.push(min,sec);
+    if(transition>1800)errors.push(gap,extra);
+    for(const field of fields) {
+      if(errors.includes(field))field.setAttribute('aria-invalid','true');
+      else field.removeAttribute('aria-invalid');
     }
-    const start=time.valueAsNumber/1000;
-    const next={...state,start,duration,gap:gap.valueAsNumber*60,budget:budget.valueAsNumber*60};
-    if(P.read(next)||!valid()){checkpoint();state=next}
-    resetSettings();display();
+    badSettings=errors.length>0;
+    $('pt-error').hidden=!badSettings;
+    if(badSettings)$('pt-error').textContent=errors.includes(time)||errors.includes(budget)?t.inputError:t.timingError;
+    if(!badSettings){
+      const next={start:time.valueAsNumber/1000,duration,gap:transition,budget:budget.valueAsNumber*60};
+      if(Object.keys(next).some(k=>next[k]!==state[k])){
+        if(!editing)checkpoint();
+        editing=true;
+        state={...state,...next};
+      }
+    }
+    display();
   }
-  fields.forEach(field=>field.onchange=update);
+  for(const field of fields){
+    field.addEventListener('input',update);
+    field.addEventListener('blur',()=>{
+      if(!badSettings&&field!==fields[0]&&field!==fields[2])field.value=String(field.valueAsNumber).padStart(2,'0');
+      editing=false;
+    });
+  }
   $('pt-fit').onclick=()=>{
     checkpoint();state={...state,duration:plan.fit};resetSettings();display();
   };
@@ -200,15 +233,71 @@
   }
   enlarge.onclick=()=>large.open?large.close():big(true);
   large.onclose=()=>big(false);
-  function exportRows(){
-    return [[t.nav,t.start,t.end,t.talk,t.gap,t.budget],[t.title,P.time(state.start),P.time(plan.end),P.span(state.duration),state.gap/60,state.budget/60],[],
-      ['#',t.roster,t.start,t.end,t.elapsed,t.lock],
-      ...plan.rows.map(({id,begin,end},i)=>[i+1,label(id),P.time(begin),P.time(end),i<state.done.length?recorded(state.done[i]):'',state.locked.includes(i)?'✓':''])];
+  const people=$('pt-people'),checks=$('pt-checks'),query=$('pt-filter');
+  function selected(){
+    return Array.from(checks.querySelectorAll('input:checked'),field=>Number(field.value));
   }
+  function updateCount(){
+    const off=selected().length;
+    $('pt-off').textContent=offLabel(off)+' / '+format.format(state.names.length);
+    $('pt-apply').disabled=off===state.names.length;
+  }
+  $('pt-attendance').onclick=()=>{
+    const locked=new Set(P.cannotRemove(state));
+    const absent=new Set(state.absent),items=document.createDocumentFragment();
+    for(const [id,name] of state.names.entries()){
+      const row=make('label'),field=make('input'),title=make('bdi','',name);
+      field.type='checkbox';field.value=String(id);field.checked=absent.has(id);field.disabled=locked.has(id);
+      const n=make('small','','#'+format.format(id+1));
+      row.append(field,n,title);items.append(row);
+    }
+    checks.replaceChildren(items);
+    query.value='';$('pt-empty').hidden=true;
+    updateCount();people.showModal();checks.scrollTop=0;
+    if(!matchMedia('(pointer:coarse)').matches)query.focus({preventScroll:true});
+  };
+  checks.onchange=updateCount;
+  query.oninput=()=>{
+    const locale=document.documentElement.lang;
+    const find=query.value.trim().toLocaleLowerCase(locale);
+    for(const [i,row] of Array.from(checks.children).entries()){
+      row.hidden=![String(i+1),format.format(i+1),state.names[i].toLocaleLowerCase(locale)].some(s=>s.includes(find));
+    }
+    $('pt-empty').hidden=!!checks.querySelector('label:not([hidden])');
+    checks.scrollTop=0;
+  };
+  $('pt-cancel').onclick=()=>people.close();
+  $('pt-apply').onclick=()=>{
+    const absent=selected(),next=P.attendance(state,absent);
+    if(!next)return;
+    if(absent.length!==state.absent.length||absent.some(id=>!state.absent.includes(id))){
+      checkpoint();
+      state={...next,example:false};
+      delete roster.box.dataset.example;
+      display();
+    }
+    people.close();
+  };
+  people.onclose=()=>{checks.replaceChildren();query.value=''};
+  function report(){
+    return P.report(state,t,document.documentElement.lang==='ar');
+  }
+  function exportRows(){
+    const [turns]=report().sheets;
+    // Keep the existing CSV summary in minutes. Excel also shows exact mm:ss in its own sheet.
+    return [[t.nav,t.start,t.end,t.talk,t.gap,t.budget],
+      [t.title,P.time(state.start),P.time(plan.end),P.span(state.duration),state.gap/60,state.budget/60],
+      [],turns.columns,...turns.rows];
+  }
+  $('pt-excel').onclick=()=>{
+    const warn=$('pt-file-notice');
+    try{window.PickWorkbook.download(report(),'presentation-order');warn.hidden=true}
+    catch{warn.textContent=t.exportError;warn.hidden=false}
+  };
   E.files({snapshot,exportRows,open:obj=>{
     const next=P.read(obj);
     if(!next)return false;
-    E.confirmChange(progress(),()=>{checkpoint();load(next)});
+    E.confirmChange(changedRoster(),()=>{checkpoint();load(next)});
     return true;
   }});
   E.keepOnLocaleChange(()=>valid()?snapshot():null);
@@ -222,5 +311,5 @@
     const {budget,gap,duration}=incoming;
     load(P.read({...base,budget,gap,duration})||base);
     document.dispatchEvent(new Event('rp:tool-handoff'));
-  }else load(resume||P.initial(t.exampleTeams.slice(),null,true));
+  }else load(resume||(location.hash==='#class-30'?P.classroom():P.initial(t.exampleTeams.slice(),null,true)));
 })();

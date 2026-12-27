@@ -107,7 +107,10 @@
 <small id="ch-budget-limits" dir="ltr">1 – 1440</small></label><label class="ch-field" for="ch-gap" data-mode="talk" hidden>
 <span id="ch-gap-label">换场（分钟）</span>
 <input type="number" inputmode="numeric" id="ch-gap" min="0" max="30" step="1" value="0" required aria-labelledby="ch-gap-label" aria-describedby="ch-gap-limits">
-<small id="ch-gap-limits" dir="ltr">0 – 30</small></label>
+<small id="ch-gap-limits" dir="ltr">0 – 30</small></label><label class="ch-field" for="ch-gapExtra" data-mode="talk" hidden>
+<span id="ch-gapExtra-label">换场（秒）</span>
+<input type="number" inputmode="numeric" id="ch-gapExtra" min="0" max="59" step="1" value="0" required aria-labelledby="ch-gapExtra-label" aria-describedby="ch-gapExtra-limits">
+<small id="ch-gapExtra-limits" dir="ltr">0 – 59</small></label>
 </div>
 <label id="ch-odd-label" for="ch-odd" hidden>人数为奇数时
 <select id="ch-odd"><option value="observer">一名观察员</option><option value="trio">一个三人组</option></select></label>
@@ -126,10 +129,10 @@
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"准备做什么？","people":"参加人数","draw":"抽奖","cup":"赛事对阵","num":"使用 1 到 {n} 号","roster":"使用录入的名单","sizes":"各组人数","chance":"每人的中奖概率","pairCap":"搭档不重复的最多轮数","talkTime":"每人发言时间","clock":"至少需要 {n} 分钟。请延长总时间或缩短换人时间。","bad":"请核对输入范围。","dup":"抽奖时相同的姓名会被合并。从 Excel 粘贴时，请在姓名前加上编号列。","launch":"按此设置开始","trouble":"此标签页无法传递名单。请检查浏览器的网站数据设置。","single":"只抽一人时，也可以用转盘展示抽奖过程。","noRepeat":"每人只有一次机会，中奖后不再参与本轮抽奖。","group":"各组人数最多相差一人。分组后可以互换两名成员。","pairTip":"人数为奇数时，可以轮流担任观察员，或安排一个三人组。","chairs":"选择每排人数。下一步可以为过道留出空位，也可以固定座位。","talkTip":"最后一人结束后不再预留换人时间。每人最长 90 分钟。","cupTip":"淘汰赛场次不含季军赛。单循环赛最多支持 32 支队伍。","labels":{"n":"参加人数","winners":"中奖人数","teams":"队伍数","rounds":"活动轮数","cols":"列数","budget":"总时长（分钟）","gap":"换场（分钟）"},"destinations":{"draw":"随机数生成器","wheel":"随机转盘抽奖","team":"随机分队","seat":"教室随机排座位与座位表生成器","talk":"随机安排发言顺序和演讲计时器","cup":"生成对阵表","league":"创建循环赛","pair":"生成配对表"},"base":"/zh-cn/","rows":"行数","empty":"空位","unique":"不同配对数","bye":"轮空","bracket":"单败淘汰赛","league":"循环赛","matches":"比赛","left":"剩余 {n}"}</script>
+<script type="application/json" id="ch-copy">{"goal":"准备做什么？","people":"参加人数","draw":"抽奖","cup":"赛事对阵","num":"使用 1 到 {n} 号","roster":"使用录入的名单","sizes":"各组人数","chance":"每人的中奖概率","pairCap":"搭档不重复的最多轮数","talkTime":"每人发言时间","clock":"至少需要 {n} 分钟。请延长总时间或缩短换人时间。","bad":"请核对输入范围。","dup":"抽奖时相同的姓名会被合并。从 Excel 粘贴时，请在姓名前加上编号列。","launch":"按此设置开始","trouble":"此标签页无法传递名单。请检查浏览器的网站数据设置。","single":"只抽一人时，也可以用转盘展示抽奖过程。","noRepeat":"每人只有一次机会，中奖后不再参与本轮抽奖。","group":"各组人数最多相差一人。分组后可以互换两名成员。","pairTip":"人数为奇数时，可以轮流担任观察员，或安排一个三人组。","chairs":"选择每排人数。下一步可以为过道留出空位，也可以固定座位。","talkTip":"最后一人结束后不再预留换人时间。每人最长 90 分钟。","cupTip":"淘汰赛场次不含季军赛。单循环赛最多支持 32 支队伍。","labels":{"n":"参加人数","winners":"中奖人数","teams":"队伍数","rounds":"活动轮数","cols":"列数","budget":"总时长（分钟）","gap":"换场（分钟）","gapExtra":"换场（秒）"},"destinations":{"draw":"随机数生成器","wheel":"随机转盘抽奖","team":"随机分队","seat":"教室随机排座位与座位表生成器","talk":"随机安排发言顺序和演讲计时器","cup":"生成对阵表","league":"创建循环赛","pair":"生成配对表"},"base":"/zh-cn/","rows":"行数","empty":"空位","unique":"不同配对数","bye":"轮空","bracket":"单败淘汰赛","league":"循环赛","matches":"比赛","left":"剩余 {n}"}</script>
 <script defer src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
-<script defer src="/assets/js/chooser-plan.js?v=c9944a7934"></script>
+<script defer src="/assets/js/chooser-plan.js?v=11dd0ce61a"></script>
 <script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
       <p>转盘、号码抽签、梯子抽签、分队工具、抛硬币和骰子，不应该只按功能表来选，更应该按你事后要如何解释结果来选。</p>
 

@@ -17,7 +17,7 @@ function guide(lang){
   const b=require('./bracket-copy.json')[lang],p=require('./partner-copy.json')[lang];
   const l=require('./league-copy.json')[lang],f=require('./format-copy.json')[lang],r=require('./runplan-copy.json')[lang];
   const names={draw:c.draw,team:b.teamLink,pair:p.nav,seat:s.nav,talk:v.nav,cup:c.cup};
-  const labels={n:c.people,winners:r.win,teams:f.teams,rounds:p.rounds,cols:s.cols,budget:v.budget,gap:v.gap};
+  const labels={n:c.people,winners:r.win,teams:f.teams,rounds:p.rounds,cols:s.cols,budget:v.budget,gap:v.gap,gapExtra:v.gapExtra};
   const titles=require('./search-copy.json')[lang].titles;
   const destinations={draw:titles[1],wheel:titles[0],team:titles[3],seat:s.title,talk:v.title,cup:b.send,league:l.send,pair:p.build};
   const settings={...c,labels,destinations,base:prefix(lang),rows:s.rows,empty:s.empty,
@@ -44,7 +44,7 @@ function guide(lang){
 <div class="ch-fields">
 ${field('n',...limits.draw)}${field('winners',1,defaults.n,'draw')}
 ${field('teams',2,12,'team')}${field('rounds',1,23,'pair')}
-${field('cols',1,10,'seat')}${field('budget',1,1440,'talk')}${field('gap',0,30,'talk')}
+${field('cols',1,10,'seat')}${field('budget',1,1440,'talk')}${field('gap',0,30,'talk')}${field('gapExtra',0,59,'talk')}
 </div>
 <label id="ch-odd-label" for="ch-odd" hidden>${esc(p.odd)}
 <select id="ch-odd"><option value="observer">${esc(p.observer)}</option><option value="trio">${esc(p.trio)}</option></select></label>

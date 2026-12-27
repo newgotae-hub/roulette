@@ -13,9 +13,9 @@
   };
   const keys={draw:'rp:chooser:draw',wheel:'rp:chooser:wheel',team:'rp:chooser:team',pair:'rp:classroom-random-picker:teams',
     seat:'rp:seats',talk:'rp:presentation-order:teams',cup:'rp:bracket-maker:teams',league:'rp:round-robin:teams'};
-  const defaults={n:24,goal:'draw',winners:1,teams:4,cols:6,rounds:3,trio:false,budget:45,gap:0};
+  const defaults={n:24,goal:'draw',winners:1,teams:4,cols:6,rounds:3,trio:false,budget:45,gap:0,gapExtra:0};
   const valid=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
-  function allowed({goal,n,trio}){
+  function allowed({goal,n,trio,gap}){
     if(!goals.includes(goal))return {};
     const range=limits[goal],result={n:range};
     if(!valid(n,...range))return result;
@@ -26,11 +26,14 @@
     if(goal==='talk'){
       result.budget=[1,1440];
       result.gap=[0,30];
+      result.gapExtra=[0,gap===30?0:59];
     }
     return result;
   }
   function inspect(params){
-    const {goal,n,winners,teams,cols,rounds,budget,gap}=params;
+    // Older guide tabs only set whole changeover minutes.
+    if(params.goal==='talk'&&params.gapExtra===undefined)params={...params,gapExtra:0};
+    const {goal,n,winners,teams,cols,rounds,budget,gap,gapExtra}=params;
     if(!goals.includes(goal))return null;
     const ranges=allowed(params);
     for(const [key,range] of Object.entries(ranges)){
@@ -47,10 +50,11 @@
       return {rows,cols,empty:rows*cols-n,options:['seat']};
     }
     if(goal==='talk'){
-      const available=budget*60-(n-1)*gap*60;
+      const transition=gap*60+gapExtra;
+      const available=budget*60-(n-1)*transition;
       const duration=Math.min(5400,Math.floor(available/n));
-      if(duration<1)return {error:'time',min:Math.ceil(n/60)+(n-1)*gap};
-      return {duration,spare:available-n*duration,options:['talk']};
+      if(duration<1)return {error:'time',min:Math.ceil((n+(n-1)*transition)/60)};
+      return {duration,transition,spare:available-n*duration,options:['talk']};
     }
     return {games:n-1,byes:2**Math.ceil(Math.log2(n))-n,league:n<=32?n*(n-1)/2:null,options:n<=32?['cup','league']:['cup']};
   }
@@ -67,7 +71,7 @@
     if(option==='seat')Object.assign(data,{rows:result.rows,cols:result.cols});
     if(option==='pair')data={created:now,roster:names,rounds:result.rounds,trio:result.trio};
     if(option==='cup'||option==='league'||option==='talk')data.teams=null;
-    if(option==='talk')Object.assign(data,{budget:params.budget*60,duration:result.duration,gap:params.gap*60});
+    if(option==='talk')Object.assign(data,{budget:params.budget*60,duration:result.duration,gap:result.transition});
     return {path:paths[option],key:keys[option],data};
   }
   return {defaults,goals,limits,allowed,inspect,prepare};

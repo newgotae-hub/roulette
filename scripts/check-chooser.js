@@ -81,17 +81,17 @@ for(let n=2;n<=128;n++){
 }
 for(let n=1;n<=200;n++){
   const names=range(n).map(String);
-  for(const budget of [1,8,45,90,720,1440])for(const gap of [0,1,3,30]){
-    const c=config('talk',n,{budget,gap}),r=P.inspect(c);
-    const source=presentations.initial(names),oracle=presentations.plan({...source,budget:budget*60,gap:gap*60});
+  for(const budget of [1,8,35,45,90,720,1440])for(const total of [0,1,20,32,59,60,61,180,181,1799,1800]){
+    const c=config('talk',n,{budget,gap:Math.floor(total/60),gapExtra:total%60}),r=P.inspect(c);
+    const source=presentations.initial(names),oracle=presentations.plan({...source,budget:budget*60,gap:total});
     if(oracle.fit>0){
       const data=P.prepare(c,names,'talk',now).data;
-      A.equal(r.duration,oracle.fit);
+      A.equal(r.duration,oracle.fit);A.equal(r.transition,total);A.equal(data.gap,total);
       A.ok(presentations.read({...source,...data}));
       A.equal(presentations.plan({...source,...data}).balance,r.spare);
     }else{
       A.equal(r.error,'time');
-      A.ok(r.min>budget);
+      A.ok(r.min>budget);A.ok(r.min*60-(n-1)*total>=n);A.ok((r.min-1)*60-(n-1)*total<n);
     }
     runs++;
   }
@@ -110,6 +110,14 @@ for(let n=1;n<=200;n++){
     runs++;
   }
 }
+const demo=config('talk',30,{gapExtra:20,budget:35});
+A.deepEqual(P.inspect(demo),{duration:50,transition:20,spare:20,options:['talk']});
+A.equal(P.prepare(demo,[],'talk',now).data.gap,20);
+A.equal(P.inspect({goal:'talk',n:30,gap:1,budget:35}).transition,60);
+for(const p of [{gap:30,gapExtra:1},{gapExtra:-1},{gapExtra:0.5},{gapExtra:60},{gapExtra:'10'},{gapExtra:null}]){
+  A.equal(P.inspect({...demo,...p}).error,'gapExtra');
+  A.equal(P.prepare({...demo,...p},[],'talk',now),null);
+}
 const all=require('./legal-shared').ALL_LOCALES;
 for(const lang of all){
   const c=copy[lang],dir='.'+prefix(lang)+'guides/',page=fs.readFileSync(dir+'which-random-tool-to-use/index.html','utf8');
@@ -125,6 +133,8 @@ for(const lang of all){
   A.ok(page.includes('id="rp-sheet-dialog"'));
   const state=JSON.parse(page.match(/id="ch-copy">([^<]*)</)[1]);
   A.equal(state.base,prefix(lang));
+  A.equal(state.labels.gapExtra,require('./presentation-copy.json')[lang].gapExtra);
+  A.ok(page.includes('id="ch-gapExtra"'));
   for(const k of [...P.goals,'wheel','league'])A.ok(state.destinations[k]);
   for(const f of ['css/chooser.css','js/pick-chooser.js','js/chooser-plan.js','js/pick-paste.js','js/pick-columns.js','js/partner-plan.js']){
     A.ok(page.includes(asset('/assets/'+f)),lang+' '+f);

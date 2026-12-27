@@ -102,8 +102,8 @@ ${options}
 <div class="ev-private">${icon('lock',14)}<small>${esc(t.privacy)}</small></div>
 </section>`;
 }
-function fileControls(t){
-  return `<div class="ev-files">${button('ev-open',t.load,'open',true)}${button('ev-save',t.save,'save',true)}${button('ev-csv','CSV','download')}${button('ev-print',t.print,'print')}</div>
+function fileControls(t,extra=''){
+  return `<div class="ev-files">${button('ev-open',t.load,'open',true)}${button('ev-save',t.save,'save',true)}${extra}${button('ev-csv','CSV','download')}${button('ev-print',t.print,'print')}</div>
 <input type="file" id="ev-file" accept=".json,application/json" hidden>`;
 }
 function guideSections(entries){

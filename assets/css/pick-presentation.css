@@ -111,3 +111,47 @@
   #pt-board .pt-selected{background:none}
   #pt-board thead{display:table-header-group}
 }
+
+/* The attendance dialog affects the active order only. Keep the roster and started turns intact. */
+.pt-manage,.pt-manage>div{display:flex;align-items:center;justify-content:space-between;gap:6px 12px;flex-wrap:wrap}
+.pt-manage{margin-top:14px}
+.pt-manage>div{justify-content:flex-start}
+#pt-absences,#pt-off{font-size:13px;color:#43546b;font-weight:620;font-variant-numeric:tabular-nums}
+#pt-demo{font-size:13px;min-height:40px;display:inline-flex;align-items:center;gap:5px;font-weight:600;color:#355474;overflow-wrap:anywhere}
+#pt-demo:hover{text-decoration:underline}
+#pt-attendance{font-size:13px;min-height:40px}
+.pt-panel .ev-files{flex-wrap:wrap;max-width:100%}
+.pt-panel .ev-files .ev-button:not([aria-label]){gap:5px;padding-inline:9px}
+#pt-people[open]{width:min(460px,95vw);max-height:min(90dvh,740px);display:flex;flex-direction:column;overflow:auto}
+#pt-people h2{margin:0 0 7px}
+#pt-tips{font-size:14px;line-height:1.55;color:var(--ev-sub)}
+#pt-filter{width:100%;font-size:16px;flex-shrink:0;padding:0 12px;height:44px;margin:12px 0 8px;border:1px solid var(--ev-border);border-radius:10px;background:#fff;color:var(--ev-text)}
+#pt-checks{overflow-y:auto;overscroll-behavior:contain;min-height:46px;scroll-padding:9px}
+#pt-checks label:not([hidden]){display:grid;grid-template-columns:20px auto minmax(0,1fr);align-items:center;gap:12px;min-height:46px;padding:6px 8px;border-bottom:1px solid #e9edf2;cursor:pointer}
+#pt-checks label:has(input:enabled):hover{background:#f5f8fb}
+#pt-checks label:has(input:checked){background:#f0f4f8}
+#pt-checks label:has(input:disabled){color:var(--ev-sub);background:#f8fafc;cursor:default}
+#pt-empty{font-size:14px;color:var(--ev-sub);text-align:center}
+#pt-checks small{font-size:12px;color:var(--ev-sub);min-width:23px;text-align:center}
+#pt-checks input{height:19px;width:19px;accent-color:var(--ev-ink);margin:0}
+#pt-checks bdi{min-width:0;overflow-wrap:anywhere;font-size:15px;font-weight:570}
+#pt-people .ev-actions{margin-top:14px;flex-shrink:0}
+#pt-off{margin-inline-end:auto}
+#pt-error,#pt-file-notice{font-size:14px;color:#932f19;margin-bottom:10px;line-height:1.55}
+#pt-plan input[aria-invalid=true]{outline:2px solid #a83b24;outline-offset:-2px}
+@media(max-width:620px){
+  .pt-panel .ev-toolbar{display:grid;grid-template-columns:minmax(0,1fr) 40px 40px;align-items:center;gap:7px}
+  .pt-panel .ev-toolbar>h2{min-width:0;flex-wrap:wrap;gap:6px;font-size:16px}
+  .pt-panel .ev-toolbar>.ev-actions{display:contents}
+  .pt-panel .ev-files{display:grid;grid-column:1/-1;gap:5px;grid-template-columns:1fr 1fr 1.25fr 1fr 1fr}
+  .pt-panel .ev-files .ev-button{min-width:0;font-size:13px}
+  .pt-panel .ev-files .ev-button:not([aria-label]){padding-inline:2px}
+  .pt-panel .ev-files #ev-print span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  .pt-panel .ev-files .ev-button:is(#pt-excel,#ev-csv) svg{display:none}
+  #pt-demo,#pt-attendance{min-height:42px}
+  #pt-people .ev-actions{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:7px}
+  #pt-people .ev-actions .ev-button{padding-inline:5px}
+  #pt-people .ev-actions #pt-off{grid-column:1/-1;margin:0;text-align:center}
+  #pt-filter{margin-top:9px}
+}
+@media print{.pt-manage,#pt-error,#pt-file-notice,#pt-people:is([open]){display:none!important}}
