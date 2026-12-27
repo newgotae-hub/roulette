@@ -163,3 +163,18 @@ html[lang=ar] .br-name{text-align:right}
   #bracket.br-timed .ev-print table :is(td,th):nth-child(6),
   #bracket.br-timed .ev-print table :is(td,th):nth-child(7){width:5%}
 }
+
+/* Keep full-size touch targets on landscape tablets and hybrid laptops. */
+@media screen and (any-pointer:coarse) and (min-width:821px){
+  #tree{--pitch:108px}
+  .br-match button{min-height:44px}
+  .br-match .br-edit{width:44px}
+}
+@media screen{
+  .br-match:focus-within{border-color:#355d89}
+  .br-match button:focus-visible{outline:3px solid #28567c;outline-offset:-3px}
+  .br-match button:enabled:active{background:#dfeaf5}
+  .br-score{font-variant-numeric:tabular-nums}
+}
+@media(prefers-reduced-motion:reduce){.br-match button{transition:none}}
+@media(forced-colors:active){.br-match button:focus-visible{outline-color:Highlight}}

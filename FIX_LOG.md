@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Bracket controls in 18 locales
+
+- Preserve 44px match targets on short touch laptops and landscape tablets, distinguish keyboard focus and presses, and disable match transitions for reduced motion.
+
 ### Team preview and paper roster boundaries
 
 - Mark team starts in previews and printouts without relying on color. Repeat column headers on paper, prefer keeping the first two members together and isolate signed numeric cells in RTL. Keep scores opt-in and spreadsheet order unchanged.
