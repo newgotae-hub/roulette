@@ -17,6 +17,17 @@ if(start<0||end<start)throw Error('Draw translations not found');
 const draw=vm.runInNewContext(lotterySource.slice(start,end)+'\ni18n',{}, {timeout:2000,filename:'lotto-strings.js'});
 function readyDraw(html,lang){
   const m=draw[lang];
+  html=html.replace('<div id="draw-extras">','').replace('</div><!--/draw-extras-->','');
+  const number=new Intl.NumberFormat(lang);
+  const choices=[[45,6],[30,1],[100,1]].map(([n,k],i)=>{
+    const label=m.quickFor.replace('{n}',number.format(n)).replace('{k}',number.format(k));
+    const visible=lang==='ko'&&!i?'로또 6/45':label;
+    return '<button type="button" data-pool="'+n+'" data-picks="'+k+'" aria-pressed="'+(!i)+'">'+esc(visible)+'</button>';
+  }).join('');
+  const picker='<!--range-presets--><div id="draw-presets" role="group" aria-label="'+esc(m.tabBasic)+'">'+choices+'</div><!--/range-presets-->';
+  html=html.replace(/<!--range-presets-->[\s\S]*?<!--\/range-presets-->/g,'')
+    .replace(/<div id="tab-basic"[^>]*>/,tag=>tag+picker);
+  if(!html.includes('id="draw-presets"'))throw Error('Missing range presets '+lang);
   const text={
     'fullscreen-label':m.fullscreen,'fullscreen-hint-text':m.fullscreenHint,
     'tab-btn-basic':m.tabBasic,'tab-btn-custom':m.tabCustom,'custom-list-hint':m.tabCustom,
@@ -64,4 +75,13 @@ function apply(html,lang,suffix){
   }
   return html;
 }
-module.exports={apply};
+// Keep the active tab and its inputs adjacent in visual and keyboard order.
+function groupDraw(html) {
+  const tools=html.match(/<!--ticket-start-->[\s\S]*?<!--\/ticket-start--><!--pdraw-start-->[\s\S]*?<!--\/pdraw-start--><!--df-hint-->[\s\S]*?<!--\/df-hint-->/);
+  if(!tools)throw Error('Missing number draw controls');
+  const tag='<div id="draw-extras">'+tools[0]+'</div><!--/draw-extras-->';
+  const result=html.replace(tools[0],'').replace(/<input [^>]*id="input-custom-draw-count"[^>]*>\s*<\/div>\s*<\/div>/,s=>s+tag);
+  if(result.split('id="draw-extras"').length!==2)throw Error('Missing draw action area');
+  return result;
+}
+module.exports={apply,groupDraw};

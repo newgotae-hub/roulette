@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Number draw shortcuts and visible dice formats
+
+- Keep the 6 of 45 default and expose 1 of 30 and 1 of 100 as range settings. Editing a range keeps earlier winners excluded. Place the localized Excel/list tab next to its inputs and ticket and prize actions together below them.
+- Replace the dice format menu with a keyboard-operable native radio group. Keep free rolls as the default, lock a match through its final roll and leave results in the ledger when changing format.
+- Verified both tools at 320 px in all 18 languages, plus the draw controls at 1024 × 768. Checked prize-to-regular transitions, exclusion retention, 108 preset changes, 278 completed dice sequences, localization, exports, analytics, SEO and ad readiness. The draft test now checks the separate dice controller and its inclusion in each language.
+
 ### Measure action starts and successful list handoffs without sending user data
 
 - Count a first explicit tool action separately from the first result on all 15 tools. Count successful list imports on the 11 receiving tools after validating or applying a transfer. Loading a saved session, changing language or showing a starter layout is not a transfer.

@@ -67,7 +67,9 @@
     const target=$('ds-target'), board=$('ds-board'), restart=$('ds-new');
     const fields=[$('odd-player'),$('even-player')];
     const inputs=()=>fields.map(field=>clean(field.value));
-    let state=begin(Number(target.value)), locked=$('roll-button').disabled;
+    const modes=Array.from(target.querySelectorAll('input[name="ds-goal"]'));
+    const currentMode=()=>modes.find(mode=>mode.checked);
+    let state=begin(Number(currentMode()?.value||0)), locked=$('roll-button').disabled;
     const history=[];
     const buttons=[];
     const report=()=>book(history,{t,m,copy},lang==='ar');
@@ -116,7 +118,7 @@
       const active=!!state.target && state.round>0 && !state.won;
       target.disabled=locked || active;
       restart.hidden=!active;
-      $('ds-target').parentElement.classList.toggle('ds-playing',active);
+      for(const mode of modes)mode.checked=Number(mode.value)===state.target;
       restart.disabled=locked;
       for(const field of fields)field.readOnly=active || state.won;
       const names=state.round&&state.target?state.names:inputs();
@@ -137,7 +139,6 @@
     function change(goal) {
       const hadResults=state.round>0;
       state=begin(goal,state);
-      target.value=String(goal);
       total.textContent=mean.textContent='—';
       win.textContent='';
       if(hadResults) {
@@ -158,13 +159,14 @@
       if(!busy && state.won)$('roll-label').textContent=m.next;
     };
     target.onchange=()=>{
-      if(locked||state.target&&state.round&&!state.won){target.value=String(state.target);return;}
-      change(Number(target.value));
+      if(locked||state.target&&state.round&&!state.won){sync();return;}
+      const mode=currentMode();
+      if(mode&&Number(mode.value)!==state.target)change(Number(mode.value));
     };
     restart.onclick=()=>{
       if(locked||!state.round||!window.confirm(m.again))return;
       change(state.target);
-      target.focus({preventScroll:true});
+      currentMode()?.focus({preventScroll:true});
     };
     for(const field of fields){
       field.maxLength=120;

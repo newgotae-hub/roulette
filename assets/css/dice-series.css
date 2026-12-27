@@ -7,24 +7,29 @@
   color:var(--tool-ink);
 }
 #dice-stage-panel > .ds-top + .relative{flex:1;min-height:298px;max-width:none}
-.ds-format{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;font-size:14px;font-weight:650;line-height:1.35}
-.ds-format.ds-playing label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
-.ds-format select,#ds-new{
-  font:inherit;
-  font-size:14px;
-  font-weight:600;
-  color:var(--tool-ink);
-  border:1px solid #d9dfe7;
-  background:#fff;
-  border-radius:10px;
-  padding:6px 9px;
-  min-height:38px;
-  max-width:100%;
-  cursor:pointer;
+.ds-format{font-size:14px;font-weight:650;line-height:1.35;container-type:inline-size}
+.ds-label{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:36px;margin-bottom:4px}
+#ds-target{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;padding:4px;border:0;border-radius:13px;margin:0;min-width:0;background:#f0f3f7}
+#ds-target label{display:flex;position:relative;min-width:0}
+#ds-target input{position:absolute;inset:0;opacity:0;width:100%;height:100%;margin:0;cursor:pointer}
+#ds-target span{display:flex;align-items:center;justify-content:center;flex:1 1 auto;padding:6px 4px;min-height:40px;min-width:0;text-align:center;text-wrap:balance;overflow-wrap:anywhere;border-radius:10px;color:#42516b;font-size:14px;font-weight:560}
+#ds-target input:checked + span{color:#fff;background:#1d293d;font-weight:670;box-shadow:0 1px 3px #19253d1a}
+#ds-target input:disabled{cursor:default}
+#ds-target input:disabled:not(:checked) + span{color:#657286}
+#ds-target input:enabled:not(:checked):hover + span{background:#fff}
+#ds-target input:focus-visible + span,#ds-new:focus-visible{outline:3px solid #396698;outline-offset:2px}
+#ds-new{border:1px solid #d9dfe7;color:#243754;font-size:13px;font-weight:610;min-height:36px;padding:4px 10px;border-radius:9px;cursor:pointer}
+#ds-new:disabled{opacity:.7;cursor:default}
+#ds-new:enabled:hover{border-color:#9aa9bc;background:#f6f8fb}
+@container(max-width:420px){
+  #ds-target{grid-template-columns:repeat(2,minmax(0,1fr))}
+  #ds-target:is(:lang(ko),:lang(ja),:lang(zh),:lang(ru)){grid-template-columns:1.3fr repeat(3,minmax(0,1fr))}
+  #ds-target span{font-size:13px}
 }
-.ds-format select:disabled,#ds-new:disabled{opacity:.8;cursor:default}
-.ds-format select:enabled:hover,#ds-new:enabled:hover{border-color:#9aa9bc;background:#f6f8fb}
-#ds-target:focus-visible,#ds-new:focus-visible{outline:2px solid #284d78;outline-offset:2px}
+@container(max-width:285px){
+  #ds-target:is(:lang(ko),:lang(ja),:lang(zh),:lang(ru)){grid-template-columns:1.35fr repeat(3,minmax(0,1fr))}
+  #ds-target span{padding-inline:2px}
+}
 #ds-board:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;border-top:1px solid #e3e7ed;padding-top:8px}
 .ds-score{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;column-gap:10px;flex:1 1 165px;min-width:0;text-align:left}
 .ds-score .ds-team{min-width:0;text-align:start}
@@ -36,9 +41,6 @@
 .ds-score span{font-variant-numeric:tabular-nums;font-weight:750;font-size:24px;line-height:1.4}
 .ds-score .ds-dash{color:#8390a0;font-size:20px}
 #ds-board[data-won="true"] .ds-score span:not(.ds-dash){color:#185c47}
-#ds-new{font-size:13px;min-height:38px}
-.ds-format.ds-playing{display:grid;grid-template-columns:minmax(0,auto) minmax(0,max-content);gap:6px}
-.ds-format.ds-playing select{width:100%}
 #ds-help,#ds-notice{margin:9px 0 0;line-height:1.55;font-size:13px;color:#586578;overflow-wrap:anywhere}
 #ds-notice{color:#983e18}
 #ds-notice:empty,.ds-win:empty{display:none}
@@ -77,12 +79,13 @@
 @media(max-width:720px){
   #dice-stage-panel > .ds-top + .relative{min-height:clamp(150px,24svh,236px)}
   #dice-stage-panel .ds-totals{gap:4px 12px}
-  .ds-format select{min-height:42px;font-size:16px}
+  .ds-label,#ds-target span{min-height:42px}
   .ds-win{font-size:15px}
   .ds-files button,#ds-new{min-height:40px}
   .ds-lesson{margin:16px auto}
 }
 @media(forced-colors:active){
+  #ds-target input:checked + span{outline:2px solid Highlight;outline-offset:-3px;text-decoration:underline}
   .ds-simple-mode .ds-simple{border:2px solid CanvasText}
   .ds-simple i{background:CanvasText;forced-color-adjust:none}
 }

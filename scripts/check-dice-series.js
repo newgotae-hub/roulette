@@ -86,7 +86,11 @@ async function verify(){
     assert.ok(page.includes('data-model-src="/dice.glb"'));
     assert.ok(page.includes('id="ds-guide-title">'+m.lesson),lang);
     assert.equal(page.split('id="ds-target"').length,2);
-    assert.equal(page.match(/id="ds-target"[^>]*>(.+?)<\/select>/)[1].split('<option ').length,5);
+    const modes=page.match(/id="ds-target"[^>]*>(.+?)<\/fieldset>/)[1];
+    assert.deepEqual(Array.from(modes.matchAll(/name="ds-goal" value="(\d+)"/g),x=>Number(x[1])),S.goals);
+    assert.equal(modes.split(' checked').length,2);
+    assert.match(modes,/value="0" autocomplete="off" checked/);
+    for(const n of S.goals)assert(modes.includes('>'+require('./event-page').esc(n?m.first.replace('{n}',new Intl.NumberFormat(lang).format(n)):m.free)+'</span>'),lang);
     for(const f of ['dice-roll','dice-series','pick-workbook','pick-tools'])assert(page.includes(asset('/assets/js/'+f+'.js')),f+' '+lang);
     assert(page.includes(asset('/assets/css/dice-series.css')));
     for(const word of Object.values(m))assert.equal(typeof word,'string');

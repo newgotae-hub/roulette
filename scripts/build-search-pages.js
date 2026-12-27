@@ -123,6 +123,7 @@ function build(lang,{titles,copy}) {
       page=require('./prize-panel').add(page,lang);
       page=require('./ticket-names-panel').add(page,lang);
       page=require('./draw-file-panel').add(page,lang);
+      page=require('./initial-tool-labels').groupDraw(page);
     }
     if(i===2)page=require('./ladder-panel').add(page,lang);
     if(i===3)page=require('./team-editor').add(page,lang);

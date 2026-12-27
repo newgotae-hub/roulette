@@ -1,0 +1,76 @@
+'use strict';
+const assert=require('node:assert/strict'),fs=require('node:fs'),vm=require('node:vm');
+const {asset,prefix,esc}=require('./event-page');
+const {ALL_LOCALES}=require('./legal-shared');
+const source=fs.readFileSync('assets/js/lotto.js','utf8');
+const segment=(a,b)=>{
+  const start=source.indexOf(a),end=source.indexOf(b,start);
+  assert(start>=0&&end>start,a);
+  return source.slice(start,end);
+};
+const langMap=vm.runInNewContext(segment('const i18n =','const LANG_OPTIONS')+'\ni18n');
+const field=n=>({value:String(n),get valueAsNumber(){return Number(this.value)},validity:{valid:true}});
+let passed=0;
+for(const lang of ALL_LOCALES) {
+  const html=fs.readFileSync('.'+prefix(lang)+'luckydraw/index.html','utf8');
+  const m=langMap[lang];
+  assert.equal(html.split('id="draw-presets"').length,2);
+  assert.equal(html.split(asset('/assets/js/lotto.js')).length,2);
+  assert(html.includes('>'+esc(m.tabCustom)+'</button>')&&m.tabCustom.includes(lang==='ko'?'엑셀':'Excel'),lang);
+  assert.equal(html.split('id="draw-extras"').length,2);
+  assert(html.indexOf('id="input-custom-draw-count"')<html.indexOf('id="ticket-open"'),lang);
+  assert(html.indexOf('id="pdraw-panel"')<html.indexOf('id="toggle-sound"'),lang);
+  assert(html.includes('>'+esc(m.tabBasic)+'</button>'),lang);
+  const box=html.match(/<!--range-presets-->(.*?)<!--\/range-presets-->/)[1];
+  const choices=Array.from(box.matchAll(/data-pool="(\d+)" data-picks="(\d+)" aria-pressed="(\w+)">([^<]+)<\/button>/g),([_,pool,picks,initial,label])=>({
+    dataset:{pool,picks},initial,label,setAttribute(key,value){this[key]=value}
+  }));
+  assert.deepEqual(choices.map(b=>[b.dataset.pool,b.dataset.picks,b.initial]),[['45','6','true'],['30','1','false'],['100','1','false']]);
+  assert.equal(new Set(choices.map(c=>c.label)).size,3);
+  const fmt=new Intl.NumberFormat(lang);
+  for(const b of choices){
+    const {pool,picks}=b.dataset;
+    assert.equal(b.label,lang==='ko'&&pool==='45'?'로또 6/45':esc(m.quickFor.replace('{n}',fmt.format(pool)).replace('{k}',fmt.format(picks))),lang);
+  }
+  const used=new Set(['7','29','45','99']);
+  const state={mode:'basic',history:[17],currentResult:['7'],used:{basic:used}};
+  const ui={quickRanges:choices,inpTotal:field(45),inpDrawBasic:field(6)};
+  let changes=0;
+  const {chooseRange,syncRanges}=vm.runInNewContext(
+    segment('function eligibleIds()', 'function syncCustomPoolSmooth')+
+    segment('function preparePool()', 'function switchTab(')+
+    segment('function matchesRange(', 'function updateAvailability(')+
+    '\n({chooseRange,syncRanges})',
+    {state,ui,window:{PickDrawFile:require('../assets/js/draw-file')},initEngine(){changes++},renderSlots(){syncRanges()}}
+  );
+  syncRanges();
+  chooseRange(choices[0]);
+  assert.equal(changes,0);
+  assert.deepEqual(state.currentResult,['7']);
+  for(const key of ['drawing','prizes','directory','mode']) {
+    state[key]=key==='mode'?'custom':key==='prizes'?[]:true;
+    syncRanges();
+    assert(choices.every(b=>b.disabled));
+    chooseRange(choices[1]);
+    assert.equal(changes,0);
+    state[key]=key==='mode'?'basic':null;
+  }
+  syncRanges();
+  for(const i of [1,2,0,2,1,0]){
+    const b=choices[i];
+    chooseRange(b);
+    assert.equal(choices.filter(x=>x['aria-pressed']==='true').length,1);
+    assert.equal(b['aria-pressed'],'true');
+    assert.equal(state.pool.length,Number(b.dataset.pool));
+    assert.equal(ui.inpDrawBasic.valueAsNumber,Number(b.dataset.picks));
+    const remaining=Array.from(state.availableIds,i=>state.pool[i]);
+    assert.deepEqual(remaining,Array.from({length:state.pool.length},(_,i)=>String(i+1)).filter(num=>!used.has(num)));
+    assert.equal(used.size,4);
+    assert.deepEqual(state.history,[17]);
+    passed++;
+  }
+  ui.inpDrawBasic.value='3';
+  syncRanges();
+  assert(choices.every(b=>b['aria-pressed']==='false'));
+}
+console.log('Number presets:',ALL_LOCALES.length,'locales,',passed,'range changes keep history and exclusions, manual input and locks.');

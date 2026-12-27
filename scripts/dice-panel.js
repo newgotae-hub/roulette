@@ -10,9 +10,11 @@ function add(page,lang) {
   const m=copy[lang],t=labels[lang];
   const json=JSON.stringify({...t,series:{...m,fail:errors[lang].fail}}).replaceAll('<','\\u003c');
   const num=new Intl.NumberFormat(lang);
-  const options=goals.map(n=>`<option value="${n}">${esc(n?m.first.replace('{n}',num.format(n)):m.free)}</option>`).join('');
+  const options=goals.map(n=>`<label><input type="radio" name="ds-goal" value="${n}" autocomplete="off"${n?'':' checked'}><span>${esc(n?m.first.replace('{n}',num.format(n)):m.free)}</span></label>`).join('');
   const panel=`<!--ds-top--><div class="ds-top" data-model-src="/dice.glb" dir="${lang==='ar'?'rtl':'ltr'}">
-  <div class="ds-format"><label for="ds-target">${esc(m.title)}</label><button id="ds-new" type="button" hidden>${esc(m.reset)}</button><select id="ds-target" aria-describedby="ds-description">${options}</select></div>
+  <div class="ds-format"><div class="ds-label"><span id="ds-title">${esc(m.title)}</span><button id="ds-new" type="button" hidden>${esc(m.reset)}</button></div>
+    <fieldset id="ds-target" aria-labelledby="ds-title" aria-describedby="ds-description">${options}</fieldset>
+  </div>
   <div id="ds-board" hidden>
     <div class="ds-score"><div class="ds-team"><small id="ds-odd-label"></small><bdi id="ds-odd"></bdi></div><span id="ds-odd-score">0</span><span class="ds-dash">–</span><span id="ds-even-score">0</span><div class="ds-team"><small id="ds-even-label"></small><bdi id="ds-even"></bdi></div></div>
   </div>

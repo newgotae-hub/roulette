@@ -258,7 +258,47 @@ body #ladder-section #results-list {
 #lotto-controls-panel > div > div:last-child { padding: 16px 0 0; border-color: var(--draw-line); background: white; }
 #lotto-controls-panel #custom-list-hint { display: none; }
 #lotto-controls-panel #btn-draw { order: 2; }
-#tab-basic, #tab-custom { padding: 20px 0; flex: 1; }
+#lotto-controls-panel [id^="tab-btn-"] { min-height: 42px; overflow-wrap: anywhere; text-wrap: balance; }
+#draw-extras { display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 7px; margin: 0 0 12px; }
+#draw-extras :is(#ticket-open,#pdraw-panel) { margin: 0; min-width: 0; }
+#draw-extras :is(#ticket-open,#pdraw-open) {
+  min-height: 42px; text-wrap: balance; font-size: 13px; line-height: 1.4; padding: 6px;
+  text-align: center; color: #34455f; overflow-wrap: anywhere;
+}
+#lotto-controls-panel:not(.pdraw-live) #draw-extras #pdraw-open { height: 100%; }
+#draw-extras #draw-file-hint, .pdraw-live #draw-extras #pdraw-panel { grid-column: 1/-1; }
+#draw-extras #ticket-open span { flex-shrink: 0; }
+#draw-extras:lang(ko) :is(#ticket-open,#pdraw-open) { word-break: keep-all; }
+#draw-extras #ticket-open { gap: 4px; }
+#draw-extras #pdraw-open::after { margin-inline-start: 4px; }
+@media (min-width:1024px) and (max-width:1200px) {
+  #lotto-controls-panel { padding: 12px; gap: 9px; }
+  #lotto-controls-panel #tab-basic.active { gap: 8px; padding-block: 12px; }
+  #lotto-controls-panel > div > div:last-child { padding-top: 10px; }
+  #draw-extras { margin-bottom: 8px; gap: 5px; }
+  #draw-extras :is(#ticket-open,#pdraw-open) { padding: 5px 3px; }
+}
+#draw-presets { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 5px; }
+#draw-presets button {
+  min-width: 0; min-height: 41px; padding: 6px 3px; font-size: 13px; line-height: 1.28;
+  font-weight: 580; border-radius: 10px; border: 1px solid var(--draw-line);
+  color: #42516a; background: #fff; text-align: center; text-wrap: balance;
+  word-break: keep-all; overflow-wrap: anywhere; font-variant-numeric: tabular-nums;
+}
+#draw-presets button:hover:enabled { background: #f2f5f8; border-color: #97a5b9; }
+#draw-presets button[aria-pressed="true"] { border-color: #6d809a; color: #1c2d47; background: #eef3f9; font-weight: 720; }
+@media (forced-colors:active) {
+  #draw-presets button[aria-pressed="true"] { outline: 2px solid Highlight; outline-offset: -3px; text-decoration: underline; }
+}
+#tab-basic, #tab-custom { padding: 16px 0; flex: 1; }
+#tab-basic.active { flex-direction: row; flex-wrap: wrap; gap: 12px 10px; align-items: end; align-content: start; }
+#tab-basic.active > div { flex: 1; margin: 0; min-width: 0; }
+#tab-basic.active > #draw-presets { flex: 0 0 100%; }
+#tab-basic label { display: block; text-wrap: pretty; overflow-wrap: anywhere; }
+#tab-basic:lang(ko) label { word-break: keep-all; }
+@media (min-width:1024px) {
+  #lotto-controls-panel #tab-basic.active > #draw-presets + div { flex: 1.35; }
+}
 #tab-custom #custom-list { height: 130px; min-height: 96px; }
 #lotto-controls-panel :is(label,[id^="label-"]:not(#label-speed-val)) { font-size: 14px; font-weight: 620; }
 #lotto-controls-panel #label-btn-draw { font-size: 16px; }
@@ -381,8 +421,7 @@ body #ladder-section #results-list {
   #lotto-controls-panel > div > div:last-child > label { gap: 6px; }
   #lotto-controls-panel #btn-quick-draw { grid-column: 1 / -1; min-height: 38px; padding: 8px; }
   #lotto-controls-panel #btn-draw { display: none; }
-  #tab-basic.active { flex-direction: row; gap: 10px; padding: 12px 0; align-items: end; }
-  #tab-basic.active > div { flex: 1; margin: 0; min-width: 0; }
+  #tab-basic.active { gap: 10px; padding: 12px 0; }
   #tab-custom { padding: 12px 0; }
   #tab-custom #custom-list { height: 78px; min-height: 72px; }
   #lotto-controls-panel :is(input[type="number"],textarea) { font-size: 16px; padding: 8px 10px; }

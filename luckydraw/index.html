@@ -362,7 +362,7 @@
     <script defer src="/assets/js/third-party-loader.js"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
-  <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
+  <link rel="stylesheet" href="/assets/css/pick-draw.css?v=d9bfce63bf">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/ko.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -445,19 +445,12 @@
 
           <div class="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden flex flex-col min-h-[380px] lg:h-[600px]">
             <div class="relative flex items-center p-1 bg-slate-50/60 border-b border-slate-100">
-              <button id="tab-btn-basic" class="flex-1 py-2.5 text-xs font-semibold rounded-xl bg-white shadow-sm text-slate-900 border border-slate-200/60">기본 설정</button>
-              <button id="tab-btn-custom" class="flex-1 py-2.5 text-xs font-medium rounded-xl text-slate-500 hover:text-slate-900">직접 입력</button>
-              <div id="custom-list-hint" class="custom-list-hint hidden">직접 입력</div>
+              <button id="tab-btn-basic" class="flex-1 py-2.5 text-xs font-semibold rounded-xl bg-white shadow-sm text-slate-900 border border-slate-200/60">번호 범위</button>
+              <button id="tab-btn-custom" class="flex-1 py-2.5 text-xs font-medium rounded-xl text-slate-500 hover:text-slate-900">엑셀·직접 입력</button>
+              <div id="custom-list-hint" class="custom-list-hint hidden">엑셀·직접 입력</div>
             </div>
 
-            <!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">응모권 번호 만들기<span aria-hidden="true">↗</span></button><!--/ticket-start--><!--pdraw-start--><section id="pdraw-panel" aria-label="경품별 추첨">
-<button type="button" id="pdraw-open" aria-haspopup="dialog" aria-controls="pdraw-dialog">경품별 추첨</button>
-<div id="pdraw-progress" hidden>
-<p role="status" aria-atomic="true" id="pdraw-status"></p>
-<button type="button" id="pdraw-leave">일반 추첨으로 돌아가기</button>
-<p id="pdraw-help">명단을 바꾸려면 일반 추첨으로 돌아가세요. 이미 뽑힌 번호는 그대로 빠져 있어요.</p>
-</div>
-</section><!--/pdraw-start--><!--df-hint--><p id="draw-file-hint" hidden>명단을 고쳐도 당첨자는 빠진 채로 남아요. 다시 넣으려면 초기화를 누르세요. 기록은 유지됩니다.</p><!--/df-hint--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+            <div id="tab-basic" class="tab-content active flex-col p-4 space-y-4"><!--range-presets--><div id="draw-presets" role="group" aria-label="번호 범위"><button type="button" data-pool="45" data-picks="6" aria-pressed="true">로또 6/45</button><button type="button" data-pool="30" data-picks="1" aria-pressed="false">30 중 1</button><button type="button" data-pool="100" data-picks="1" aria-pressed="false">100 중 1</button></div><!--/range-presets-->
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">전체 공 개수 (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -477,7 +470,14 @@
                 <span class="text-xs font-semibold text-slate-700" id="label-custom-draw-count">뽑을 개수</span>
                 <input type="number" id="input-custom-draw-count" value="1" min="1" class="w-20 bg-slate-50 border border-slate-200 rounded-lg p-1.5 text-sm text-slate-900 text-center focus:ring-2 focus:ring-slate-900 focus:outline-none" />
               </div>
-            </div>
+            </div><div id="draw-extras"><!--ticket-start--><button type="button" aria-haspopup="dialog" aria-controls="ticket-dialog" id="ticket-open">응모권 번호 만들기<span aria-hidden="true">↗</span></button><!--/ticket-start--><!--pdraw-start--><section id="pdraw-panel" aria-label="경품별 추첨">
+<button type="button" id="pdraw-open" aria-haspopup="dialog" aria-controls="pdraw-dialog">경품별 추첨</button>
+<div id="pdraw-progress" hidden>
+<p role="status" aria-atomic="true" id="pdraw-status"></p>
+<button type="button" id="pdraw-leave">일반 추첨으로 돌아가기</button>
+<p id="pdraw-help">명단을 바꾸려면 일반 추첨으로 돌아가세요. 이미 뽑힌 번호는 그대로 빠져 있어요.</p>
+</div>
+</section><!--/pdraw-start--><!--df-hint--><p id="draw-file-hint" hidden>명단을 고쳐도 당첨자는 빠진 채로 남아요. 다시 넣으려면 초기화를 누르세요. 기록은 유지됩니다.</p><!--/df-hint--></div><!--/draw-extras-->
 
             <div class="p-4 bg-slate-50/60 border-t border-slate-100 space-y-3">
               <label class="flex items-center justify-between cursor-pointer">
@@ -756,7 +756,7 @@
 </section>
 <p id="draw-file-error" hidden role="alert" data-bad="번호 추첨기에서 저장한 JSON 파일을 선택하세요. 현재 추첨은 그대로예요." data-limit="파일은 4MB까지, 명단과 기록은 각각 10,000건까지 저장할 수 있어요. 너무 긴 항목은 줄여 주세요."></p>
 </dialog>
-<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="당첨 기록 관리" data-href="/guides/winner-records/#records" data-blocked="다른 도구로 옮기려면 사이트 저장을 허용해 주세요." data-limit="입력 열과 코드를 확인하세요. 최대 20,000건까지 관리할 수 있어요."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=ee0b58c251"></script>
+<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="당첨 기록 관리" data-href="/guides/winner-records/#records" data-blocked="다른 도구로 옮기려면 사이트 저장을 허용해 주세요." data-limit="입력 열과 코드를 확인하세요. 최대 20,000건까지 관리할 수 있어요."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=f8a532dab1"></script>
   <script src="/assets/js/pick-core.js?v=576a7a76ed"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">엑셀 붙여넣기</h2>

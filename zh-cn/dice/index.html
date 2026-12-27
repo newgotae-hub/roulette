@@ -401,7 +401,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bdb0691526"><!--/ds-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9417548072"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=8313296492"><!--/ds-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -524,7 +524,9 @@
         </div>
 
         <div id="dice-stage-panel" class="lg:col-span-6 flex flex-col items-center justify-start min-h-[420px] lg:h-[640px]"><!--ds-top--><div class="ds-top" data-model-src="/dice.glb" dir="ltr">
-  <div class="ds-format"><label for="ds-target">猜单双</label><button id="ds-new" type="button" hidden>重新开始</button><select id="ds-target" aria-describedby="ds-description"><option value="0">自由投掷</option><option value="2">先得2分</option><option value="3">先得3分</option><option value="5">先得5分</option></select></div>
+  <div class="ds-format"><div class="ds-label"><span id="ds-title">猜单双</span><button id="ds-new" type="button" hidden>重新开始</button></div>
+    <fieldset id="ds-target" aria-labelledby="ds-title" aria-describedby="ds-description"><label><input type="radio" name="ds-goal" value="0" autocomplete="off" checked><span>自由投掷</span></label><label><input type="radio" name="ds-goal" value="2" autocomplete="off"><span>先得2分</span></label><label><input type="radio" name="ds-goal" value="3" autocomplete="off"><span>先得3分</span></label><label><input type="radio" name="ds-goal" value="5" autocomplete="off"><span>先得5分</span></label></fieldset>
+  </div>
   <div id="ds-board" hidden>
     <div class="ds-score"><div class="ds-team"><small id="ds-odd-label"></small><bdi id="ds-odd"></bdi></div><span id="ds-odd-score">0</span><span class="ds-dash">–</span><span id="ds-even-score">0</span><div class="ds-team"><small id="ds-even-label"></small><bdi id="ds-even"></bdi></div></div>
   </div>
@@ -738,7 +740,7 @@
 
   <!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"转盘","navLotto":"幸运抽签","navHistory":"爬梯抽签","navCoin":"抛硬币","navDice":"掷骰子","mnavSpin":"转盘","mnavLotto":"幸运抽签","mnavHistory":"爬梯抽签","mnavCoin":"抛硬币","mnavDice":"掷骰子","languageButton":"语言","languageSearchPh":"搜索语言","controlsTitle":"设置","countLabel":"骰子数量","durationLabel":"动画时长","betLabel":"奇数 vs 偶数","odd":"奇数","even":"偶数","parityTitle":"奇偶报告","lastResult":"最近结果","winner":"获胜者","noResult":"无","assetLoading":"加载中","assetReady":"就绪","roll":"开始掷骰","rolling":"掷骰中...","bannerReady":"准备好后点击“开始掷骰”。","bannerAssets":"加载中","bannerMissing":"加载中","bannerDone":"完成: 总和 {sum} · 点数 [{rolls}]","cumulativeTitle":"各点数累计次数","motionNote":"启用减少动态效果后，动画会简化。","guideTitle":"使用指南","guideSubtitle":"掷骰子只在浏览器本地运行，可同时查看每个点数、总和、平均值和历史记录。","guideStep1Title":"1. 选择骰子数量","guideStep1Body":"选择这一轮要掷多少个骰子，支持 1 到 12 个。","guideStep2Title":"2. 调整节奏","guideStep2Body":"根据需要选择更快或更明显的动画时间。","guideStep3Title":"3. 查看并保存","guideStep3Body":"查看每个点数、总和、平均值和历史记录，需要时导出 CSV。","footerCopy":"制作：Juntae Ko","footerTerms":"使用条款","footerPrivacy":"隐私政策","footerContact":"联系我们","fullscreenHint":"点击全屏进入专注模式。","fullscreen":"全屏","fullscreenExit":"退出全屏","fullscreenUnsupported":"当前浏览器不支持全屏。","fullscreenFailed":"切换全屏失败。","runLabel":"轮","countShort":"数量","rollsShort":"点数","series":{"keyword":"骰子单双游戏","title":"猜单双","free":"自由投掷","first":"先得{n}分","reset":"重新开始","next":"准备下一局","again":"本局比分清零吗？投掷记录会保留。","game":"对局","goal":"目标分数","score":"得分","champion":"本局胜方","pair":"从 Excel 粘贴两个单元格。第一个名字代表单数，第二个代表双数。","desc":"同时投掷 1 到 12 个 3D 骰子，查看总和与平均值。单双游戏可选先得 2、3 或 5 分，比分可导出为 Excel。","lesson":"骰子单双游戏如何分胜负？","example":"掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。","fail":"无法保存文件，请检查名称长度和浏览器下载设置。"}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=16959e97be"></script>
+  <script src="/assets/js/dice-series.js?v=2346a5c964"></script>
   <script src="/assets/js/dice-roll.js?v=6065d6ee35"></script><!--/ds-roll-->
   <nav aria-label="相关工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相关工具</strong>
