@@ -92,6 +92,23 @@
   }
   function setMode(value){mode=value;selected=null;render()}
   modes.forEach(b=>b.onclick=()=>setMode(b.dataset.mode));
+  // The room stays physically LTR, including in Arabic. DOM order follows the flipped view.
+  grid.addEventListener('keydown',e=>{
+    if(e.defaultPrevented||e.altKey||e.ctrlKey||e.metaKey||e.shiftKey||e.isComposing)return;
+    const seat=e.target.closest('button');
+    if(!seat||seat.disabled)return;
+    if(e.key==='Escape'&&selected!==null){
+      e.preventDefault();selected=null;render();return;
+    }
+    const step={ArrowRight:1,ArrowLeft:-1,ArrowDown:cols,ArrowUp:-cols}[e.key];
+    if(typeof step!=='number')return;
+    e.preventDefault();
+    const seats=Array.from(grid.children),start=seats.indexOf(seat);
+    for(let i=start+step;i>=0&&i<seats.length;i+=step){
+      if((e.key==='ArrowRight'||e.key==='ArrowLeft')&&Math.floor(i/cols)!==Math.floor(start/cols))break;
+      if(!seats[i].disabled){seats[i].focus();break}
+    }
+  });
   grid.onclick=e=>{
     const seat=e.target.closest('button');
     if(!seat||seat.disabled)return;

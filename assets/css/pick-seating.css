@@ -165,3 +165,6 @@
   .desk bdi{font-size:var(--size);line-height:1.12}
   .seat-app .desk.blocked{border:1px dashed #777}
 }
+
+#desks .desk:focus-visible{outline:3px solid #205b90;outline-offset:2px;scroll-margin:8px}
+@media(forced-colors:active){#desks .desk:focus-visible{outline-color:Highlight}}

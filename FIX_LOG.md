@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-27
 
+### Keyboard seating navigation
+
+- Arrow keys move between available desks in the displayed direction without wrapping. Escape cancels a pending swap. Preserve native Tab and activation, with a visible focus outline in 18 locales.
+
 ### Bracket controls in 18 locales
 
 - Preserve 44px match targets on short touch laptops and landscape tablets, distinguish keyboard focus and presses, and disable match transitions for reduced motion.
