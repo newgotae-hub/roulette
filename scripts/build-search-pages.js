@@ -129,7 +129,12 @@ function build(lang,{titles,copy}) {
     if(i<=2)page=require('./app-entry').attach(page,lang);
     if(i===4||i===5)page=page.replaceAll('querySelectorAll("a[href]")','querySelectorAll("a[href]:not([hreflang])")');
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
-    page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
+    if(i===5){
+      const dice=require('./dice-panel');
+      const d=dice.copy[lang];
+      page=dice.add(page,lang);
+      page=meta(page,name+' · '+d.keyword+' | Randomly Pick',name,d.desc);
+    }else page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
     if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');
     if(i===4||i===5)page=page.replace(/^ +(?:document.title = t\('title'\)|ui.meta(?:Og|Twitter)Title.setAttribute\('content', t\('[^']+'\)\)|ui.heroTitle.textContent = t\('heroTitle'\));\n/gm,'');
     write(dir,page);

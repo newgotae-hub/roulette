@@ -1,0 +1,88 @@
+/* Keep the roll, its outcome and the current match together, including on small screens. */
+#dice-stage-panel > .ds-top:first-child{
+  flex:0 0 auto;
+  min-height:0;
+  position:relative;
+  z-index:1;
+  color:var(--tool-ink);
+}
+#dice-stage-panel > .ds-top + .relative{flex:1;min-height:298px;max-width:none}
+.ds-format{display:flex;align-items:center;justify-content:space-between;gap:7px 12px;flex-wrap:wrap;font-size:14px;font-weight:650;line-height:1.35}
+.ds-format.ds-playing label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.ds-format select,#ds-new{
+  font:inherit;
+  font-size:14px;
+  font-weight:600;
+  color:var(--tool-ink);
+  border:1px solid #d9dfe7;
+  background:#fff;
+  border-radius:10px;
+  padding:6px 9px;
+  min-height:38px;
+  max-width:100%;
+  cursor:pointer;
+}
+.ds-format select:disabled,#ds-new:disabled{opacity:.8;cursor:default}
+.ds-format select:enabled:hover,#ds-new:enabled:hover{border-color:#9aa9bc;background:#f6f8fb}
+#ds-target:focus-visible,#ds-new:focus-visible{outline:2px solid #284d78;outline-offset:2px}
+#ds-board:not([hidden]){display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:9px;border-top:1px solid #e3e7ed;padding-top:8px}
+.ds-score{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto minmax(0,1fr);align-items:center;column-gap:10px;flex:1 1 165px;min-width:0;text-align:left}
+.ds-score .ds-team{min-width:0;text-align:start}
+.ds-score .ds-team:first-child{text-align:end}
+.ds-team bdi,.ds-team small{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ds-team bdi{font-size:15px;line-height:1.45;font-weight:640}
+.ds-team small{font-size:12px;line-height:1.3;font-weight:500;color:#566176}
+.ds-team small:empty{display:none}
+.ds-score span{font-variant-numeric:tabular-nums;font-weight:750;font-size:24px;line-height:1.4}
+.ds-score .ds-dash{color:#8390a0;font-size:20px}
+#ds-board[data-won="true"] .ds-score span:not(.ds-dash){color:#185c47}
+#ds-new{font-size:13px;min-height:38px}
+.ds-format.ds-playing{display:grid;grid-template-columns:minmax(0,auto) minmax(0,max-content);gap:6px}
+.ds-format.ds-playing select{width:100%}
+#ds-help,#ds-notice{margin:9px 0 0;line-height:1.55;font-size:13px;color:#586578;overflow-wrap:anywhere}
+#ds-notice{color:#983e18}
+#ds-notice:empty,.ds-win:empty{display:none}
+.rp-settings .rp-player textarea[readonly]{background:#f0f3f6;cursor:default}
+#dice-stage-panel .ds-totals{max-width:100%;column-gap:18px}
+.ds-win{max-width:100%;color:#176248;overflow-wrap:anywhere;line-height:1.4;font-weight:720;font-size:16px}
+#dice-history-panel .rp-log-head{flex-wrap:wrap;padding:11px 16px 6px}
+.ds-files{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.ds-files button{min-height:36px;font-size:13px;padding:7px 9px}
+.rp-dice-log .rp-rolls{min-height:104px;max-height:320px}
+.rp-dice-log .rp-rolls li{grid-template-columns:auto minmax(0,1fr) auto;gap:10px;font-variant-numeric:tabular-nums}
+.ds-row{display:flex;gap:3px 8px;flex-wrap:wrap;font-size:13px;line-height:1.45;color:var(--tool-ink);overflow-wrap:anywhere}
+.ds-row bdi:first-child{font-weight:600}
+.ds-lesson{width:var(--tool-width);margin:28px auto 12px;color:var(--tool-ink);background:white;border:1px solid #e3e7ed;padding:clamp(17px,2.5vw,28px);border-radius:16px}
+.ds-lesson h2{font-weight:720;line-height:1.38;font-size:clamp(18px,2vw,21px);letter-spacing:-.02em;text-wrap:balance}
+.ds-lesson p{max-width:74ch;font-size:15px;line-height:1.75;color:#465365;margin-top:9px;overflow-wrap:anywhere}
+.ds-simple{display:none}
+#dice-wrap.ds-simple-mode .dice-shell{position:relative;transform:none;display:grid;place-items:center}
+#dice-wrap.ds-simple-mode .dice-badge,#dice-wrap.ds-simple-mode model-viewer{display:none}
+.ds-simple-mode .ds-simple{
+  display:grid;
+  grid-template:repeat(3,1fr)/repeat(3,1fr);
+  place-items:center;
+  width:64%;
+  aspect-ratio:1;
+  background:#202a3b;
+  border-radius:17%;
+  padding:7%;
+  box-shadow:inset 0 -2px 0 #111927,0 5px 10px #101b2e1c;
+}
+.ds-simple i{width:58%;aspect-ratio:1;background:white;border-radius:50%;visibility:hidden}
+.ds-simple:is([data-value="1"],[data-value="3"],[data-value="5"]) i:nth-child(5),
+.ds-simple:not([data-value="1"]) i:is(:first-child,:last-child),
+.ds-simple:is([data-value="4"],[data-value="5"],[data-value="6"]) i:is(:nth-child(3),:nth-child(7)),
+.ds-simple[data-value="6"] i:is(:nth-child(4),:nth-child(6)){visibility:visible}
+@media(max-width:720px){
+  #dice-stage-panel > .ds-top + .relative{min-height:clamp(150px,24svh,236px)}
+  #dice-stage-panel .ds-totals{gap:4px 12px}
+  .ds-format select{min-height:42px;font-size:16px}
+  .ds-win{font-size:15px}
+  .ds-files button,#ds-new{min-height:40px}
+  .ds-lesson{margin:16px auto}
+}
+@media(forced-colors:active){
+  .ds-simple-mode .ds-simple{border:2px solid CanvasText}
+  .ds-simple i{background:CanvasText;forced-color-adjust:none}
+}

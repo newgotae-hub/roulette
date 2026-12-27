@@ -174,7 +174,10 @@ for (const rel of RELATIVE_FILES) {
   const sectionLabels = localeCopy.sections;
   if (!content || !sectionLabels) throw new Error(`Missing ${tool} content for locale ${locale}.`);
 
-  const { data, start, nextBlockIndex } = loadI18n(source);
+  const sharedDice = tool === 'dice' && source.includes('/assets/js/dice-roll.js');
+  const { data, start, nextBlockIndex } = sharedDice
+    ? {data:JSON.parse(JSON.stringify(require('./dice-labels.json')))}
+    : loadI18n(source);
   for (const lang of ALL_LOCALES) {
     const entry = data[lang];
     const langCopy = COIN_DICE_COPY[lang] && COIN_DICE_COPY[lang][tool];
@@ -189,7 +192,7 @@ for (const rel of RELATIVE_FILES) {
     entry.guideStep3Body = langCopy.steps[2].body;
   }
 
-  let nextSource = `${source.slice(0, start)}const i18n = ${indentJson(data, 12)};\n\n            ${source.slice(nextBlockIndex)}`;
+  let nextSource = sharedDice ? source : `${source.slice(0, start)}const i18n = ${indentJson(data, 12)};\n\n            ${source.slice(nextBlockIndex)}`;
   nextSource = replaceElementTextById(nextSource, 'hero-subtitle', content.heroSubtitle);
   nextSource = replaceElementTextById(nextSource, 'guide-subtitle', content.guideSubtitle);
   nextSource = replaceElementTextById(nextSource, 'g1t', content.steps[0].title);
@@ -211,6 +214,10 @@ for (const rel of RELATIVE_FILES) {
   nextSource = replaceHtmlBetweenMarkers(nextSource, '<!-- adsense-content-start -->', '<!-- adsense-content-end -->', adsenseHtml);
   nextSource = replaceRelatedToolsNav(nextSource, buildRelatedToolsNav(locale, labels, sectionLabels.relatedTools));
 
+  if (sharedDice) {
+    nextSource = require('./outcome-section').outcomeSection(nextSource,locale,'dice');
+    nextSource = require('./dice-panel').add(nextSource,locale);
+  }
   if (nextSource !== source) {
     fs.writeFileSync(file, nextSource, 'utf8');
     changed += 1;

@@ -1,0 +1,221 @@
+/* Score completed rolls only. The match has no access to the random source. */
+(function (factory) {
+  const api = factory();
+  if (typeof module === 'object' && module.exports) module.exports = api;
+  else window.RPDiceSeries = api;
+})(function () {
+  'use strict';
+  const goals = [0, 2, 3, 5];
+  const clean = value => String(value ?? '').replace(/[\u0000-\u001f]+/g, ' ').trim();
+  function pair(raw) {
+    const cells = String(raw).trim().split(/[\t\r\n]+/).map(clean).filter(Boolean);
+    if (cells.length <= 1) return null;
+    return cells.length === 2 && cells.every(name => name.length <= 120) ? cells : [];
+  }
+  function begin(target = 0, previous) {
+    if (!goals.includes(target)) throw RangeError('Unknown match format');
+    return {target, game: previous ? previous.game + Number(previous.round > 0 && previous.target > 0) : 1,
+      round: 0, names: [], odd: 0, even: 0, won: false};
+  }
+  function finish(previous, rolls, players) {
+    if (previous.won) throw Error('Match already complete');
+    if (!Array.isArray(rolls) || rolls.length < 1 || rolls.length > 12 ||
+        !Array.from(rolls).every(n => Number.isInteger(n) && n >= 1 && n <= 6)) throw RangeError('Invalid rolls');
+    const total = rolls.reduce((a,b) => a+b,0);
+    const side = total % 2 ? 'odd' : 'even';
+    const names = previous.target && previous.round ? previous.names : players.map(clean);
+    const score = {...previous, names, round: previous.round + 1, [side]: previous[side]+1};
+    score.won = !!score.target && score[side] === score.target;
+    return {score, side, total, rolls: rolls.slice(), average: Number((total/rolls.length).toFixed(2))};
+  }
+  function book(history, labels, rtl) {
+    const {t, m, copy} = labels;
+    return {
+      sheetName: copy[7], rtl, numericColumns:[0,2,4,5,8,9,12,13],
+      widths:[10,27,12,40,13,13,20,29,13,15,28,28,17,17,32],
+      columns:[t.runLabel, 'UTC', t.countShort, t.rollsShort, copy[5], copy[6], t.parityTitle, t.winner,
+        m.game, m.goal, copy[2], copy[3], copy[2]+' · '+m.score, copy[3]+' · '+m.score, m.champion],
+      rows:history.map((record,i) => {
+        const {time, rolls,total,average,score:s,side}=record;
+        const k=side==='odd'?0:1;
+        const name=s.names[k]||copy[k+2];
+        return [i+1,time,rolls.length,rolls.join(' / '),total,average,copy[k+2],name,
+          s.target?s.game:'',s.target||'',...s.names,s.target?s.odd:'',s.target?s.even:'',s.won?name:''];
+      })
+    };
+  }
+  function csv(sheet) {
+    const quote = value => {
+      let s=String(value);
+      if (/^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/u.test(s)) s="'"+s;
+      return '"'+s.replaceAll('"','""')+'"';
+    };
+    return '\uFEFF'+[sheet.columns,...sheet.rows].map(row=>row.map(quote).join(',')).join('\r\n');
+  }
+
+  const api={goals, pair, begin, finish, book, csv, mount, done:()=>false, lock:()=>{}, next:()=>{}};
+  function mount(lang, copy, stage) {
+    const $ = id => document.getElementById(id);
+    const node = (tag,cls='',text='') => {
+      const el=document.createElement(tag);
+      el.className=cls;
+      el.textContent=text;
+      return el;
+    };
+    const t=JSON.parse($('ds-copy').textContent);
+    const m=t.series;
+    const target=$('ds-target'), board=$('ds-board'), restart=$('ds-new');
+    const fields=[$('odd-player'),$('even-player')];
+    const inputs=()=>fields.map(field=>clean(field.value));
+    let state=begin(Number(target.value)), locked=$('roll-button').disabled;
+    const history=[];
+    const buttons=[];
+    const report=()=>book(history,{t,m,copy},lang==='ar');
+    const result = node('div','rp-dice-total ds-totals');
+    result.setAttribute('role','status');
+    result.setAttribute('aria-atomic','true');
+    const total = node('strong','','—'), mean=node('strong','','—');
+    const win=node('bdi','ds-win');
+    const left=node('span','',copy[5]),right=node('span','',copy[6]);
+    left.append(total);right.append(mean);result.append(left,right,win);
+    stage.prepend(result);
+    const list=node('ol','rp-rolls');
+    const group=node('div','rp-dice-log');
+    const head=node('div','rp-log-head');
+    head.append(node('h3','',copy[7]));
+    const save=node('div','ds-files');
+    const date=()=> 'rlt-dice-'+new Date().toISOString().slice(0,10);
+    const notice=$('ds-notice');
+    function download(id,label,run) {
+      const btn=node('button','rp-quiet',label);
+      btn.type='button';
+      btn.id=id;
+      btn.disabled=true;
+      btn.onclick=()=>{
+        if (!history.length) return;
+        try {run(report()); notice.textContent='';}
+        catch {notice.textContent=m.fail;notice.scrollIntoView({block:'nearest'});}
+      };
+      buttons.push(btn);
+      save.append(btn);
+    }
+    if (window.PickWorkbook) download('ds-excel','Excel',sheet=>window.PickWorkbook.download(sheet,date()));
+    download('export-history',copy[8],sheet=>{
+      const link=node('a');
+      link.href=URL.createObjectURL(new Blob([csv(sheet)],{type:'text/csv;charset=utf-8'}));
+      link.download=date()+'.csv';
+      document.body.append(link);link.click();link.remove();
+      setTimeout(()=>URL.revokeObjectURL(link.href),5000);
+    });
+    head.append(save);
+    group.append(head,list);
+    $('dice-history-panel').firstElementChild.append(group);
+    const number=new Intl.NumberFormat(lang,{maximumFractionDigits:2});
+
+    function sync(){
+      const active=!!state.target && state.round>0 && !state.won;
+      target.disabled=locked || active;
+      restart.hidden=!active;
+      $('ds-target').parentElement.classList.toggle('ds-playing',active);
+      restart.disabled=locked;
+      for(const field of fields)field.readOnly=active || state.won;
+      const names=state.round&&state.target?state.names:inputs();
+      board.hidden=!state.target;
+      if(state.target){
+        ['odd','even'].forEach((key,i)=>{
+          const label=$('ds-'+key+'-label');
+          label.textContent=names[i]?copy[i+2]:'';
+          const name=$('ds-'+key);
+          name.textContent=names[i]||copy[i+2];
+          name.title=name.textContent;
+        });
+        $('ds-odd-score').textContent=number.format(state.odd);
+        $('ds-even-score').textContent=number.format(state.even);
+        board.dataset.won=state.won?'true':'false';
+      }
+    }
+    function change(goal) {
+      const hadResults=state.round>0;
+      state=begin(goal,state);
+      target.value=String(goal);
+      total.textContent=mean.textContent='—';
+      win.textContent='';
+      if(hadResults) {
+        $('banner').textContent=t.bannerReady;
+        $('banner').classList.remove('text-green-600');
+        $('banner').classList.add('text-slate-500');
+      }
+      $('roll-label').textContent=t.roll;
+      notice.textContent='';
+      sync();
+      document.dispatchEvent(new Event('rp:dice-ready'));
+    }
+    api.done=()=>state.won;
+    api.next=()=>{if(!locked && state.won) change(state.target);};
+    api.lock=busy=>{
+      locked=busy;
+      sync();
+      if(!busy && state.won)$('roll-label').textContent=m.next;
+    };
+    target.onchange=()=>{
+      if(locked||state.target&&state.round&&!state.won){target.value=String(state.target);return;}
+      change(Number(target.value));
+    };
+    restart.onclick=()=>{
+      if(locked||!state.round||!window.confirm(m.again))return;
+      change(state.target);
+      target.focus({preventScroll:true});
+    };
+    for(const field of fields){
+      field.maxLength=120;
+      field.dir='auto';
+      field.setAttribute('aria-describedby','bet-label ds-help');
+      field.addEventListener('input',()=>{notice.textContent='';sync();});
+      field.addEventListener('paste',event=>{
+        if(locked||field.readOnly) return;
+        const names=pair(event.clipboardData?.getData('text/plain')||'');
+        if(!names)return;
+        event.preventDefault();
+        if(!names.length){notice.textContent=m.pair;return;}
+        fields.forEach((input,i)=>input.value=names[i]);
+        notice.textContent='';
+        sync();
+      });
+    }
+    function settle(event){
+      if(state.won)return;
+      const record=finish(state,event.detail.rolls,inputs());
+      record.time=new Date().toISOString();
+      state=record.score;
+      history.push(record);
+      const side=record.side==='odd'?0:1;
+      const label=copy[2+side];
+      const winner=state.names[side];
+      total.textContent=number.format(record.total);
+      mean.textContent=number.format(record.average);
+      win.textContent=[state.won?m.champion:'',label,winner].filter(Boolean).join(' · ');
+      const item=node('li');
+      const text=node('span','',record.rolls.join(' · '));
+      const detail=node('small','ds-row');
+      detail.append(node('bdi','',[label,winner].filter(Boolean).join(' · ')));
+      if(state.target){
+        const points=lang==='ar'?[state.even,state.odd]:[state.odd,state.even];
+        const line=node('bdi','',points.map(v=>number.format(v)).join(' – '));
+        line.dir='ltr';
+        detail.prepend(line);
+        if(state.won)detail.prepend(node('b','',m.champion));
+      }
+      text.dir='ltr';
+      detail.dir=lang==='ar'?'rtl':'ltr';
+      text.append(detail);
+      item.append(node('span','','#'+number.format(history.length)),text,node('b','',number.format(record.total)));
+      list.prepend(item);
+      list.scrollTop=0;
+      buttons.forEach(button=>button.disabled=false);
+      sync();
+    }
+    document.addEventListener('rp:dice-result',settle);
+    sync();
+  }
+  return api;
+});

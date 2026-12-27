@@ -1,0 +1,110 @@
+'use strict';
+// Enumerate legal score sequences independently of the randomized renderer.
+const assert=require('node:assert/strict');
+const fs=require('node:fs');
+const path=require('node:path');
+const S=require('../assets/js/dice-series');
+const {asset}=require('./event-page');
+const {ALL_LOCALES}=require('./legal-shared');
+const {write}=require('../assets/js/pick-workbook');
+const read=f=>fs.readFileSync(path.resolve(__dirname,'..',f),'utf8').replace(/\r\n/g,'\n');
+const players=['001', '=test()'];
+const now='2026-12-27T00:00:00.000Z';
+let branches=0,finals=0;
+assert.deepEqual(S.pair('001\tA Two\r\n'),['001','A Two']);
+assert.deepEqual(S.pair('민 수\r\nנועה'),['민 수','נועה']);
+assert.deepEqual(S.pair('A\tB\tC'),[]);
+assert.deepEqual(S.pair('A\t'+'Z'.repeat(121)),[]);
+assert.equal(S.pair('Sam Lee\n'),null);
+assert.throws(()=>S.begin(4));
+for(const bad of [[],[0],[1,2,7],['3'],[1.1],Array(13).fill(5),null,Array(3)]) {
+  assert.throws(()=>S.finish(S.begin(2),bad,players));
+}
+function testTree(prev,left,right){
+  if(left===prev.target||right===prev.target){
+    finals++;
+    assert(prev.won);
+    assert.equal(prev.round,left+right);
+    assert.throws(()=>S.finish(prev,[1],players));
+    const other=S.begin(prev.target,prev);
+    assert.equal(other.game,prev.game+1);
+    assert(!other.won && !other.odd && !other.even && !other.round);
+    return;
+  }
+  assert(!prev.won);
+  for(const side of ['odd','even']){
+    const rolls=side==='odd'?[2,5]:[1,5];
+    const record=S.finish(prev,rolls,prev.round?['oops','late']:players);
+    rolls[0]=6;
+    assert.equal(record.side,side);
+    assert.equal(record.total,side==='odd'?7:6);
+    assert.equal(record.average,side==='odd'?3.5:3);
+    assert.deepEqual(record.score.names,players);
+    assert.equal(record.rolls[1],5);
+    assert.equal(record.rolls[0],side==='odd'?2:1);
+    assert.equal(record.score.odd,left+Number(side==='odd'));
+    assert.equal(record.score.even,right+Number(side==='even'));
+    assert.equal(prev.odd,left);
+    assert.equal(prev.even,right);
+    branches++;
+    testTree(record.score,record.score.odd,record.score.even);
+  }
+}
+for(const g of [2,3,5])testTree(S.begin(g),0,0);
+assert.equal(finals,6+20+252);
+let free=S.begin();
+for(let i=1;i<=720;i++) {
+  const rolls=Array.from({length:1+i%12},(_,j)=>1+(i+j)%6);
+  const record=S.finish(free,rolls,[String(i),'']);
+  assert.equal(record.total,rolls.reduce((v,n)=>v+n,0));
+  free=record.score;
+  assert.equal(free.names[0],String(i));
+  assert.equal(free.odd+free.even,i);
+  assert(!free.won);
+}
+const history=[];
+let s=S.begin(2,free);
+for(const rolls of [[2,5],[1,1],[6,6]]) {
+  const row=S.finish(s,rolls,players);
+  s=row.score;
+  history.push({...row,time:now});
+}
+assert.equal(s.game,1);
+assert.equal(S.begin(0,s).game,2);
+assert.match(S.csv({columns:['Text'],rows:[[' =a,b"'],['@x'],['＋5']]}),/"' =a,b"""\r\n"'@x"\r\n"'＋5"/);
+async function verify(){
+  const titles=new Set();
+  for(const lang of ALL_LOCALES) {
+    const page=read((lang==='ko'?'':lang+'/')+'dice/index.html');
+    const dict=JSON.parse(page.match(/id="ds-copy">(.+?)<\/script>/)[1]);
+    const m=dict.series;
+    const title=page.match(/<title[^>]*>([^<]+)<\/title>/)[1];
+    titles.add(title);
+    assert.ok(title.includes(m.keyword),lang);
+    assert.ok(page.includes('content="'+m.desc.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'),lang);
+    assert.ok(!page.includes('const i18n = ') && !page.includes('function doRoll()'),lang);
+    assert.ok(page.includes('data-model-src="/dice.glb"'));
+    assert.ok(page.includes('id="ds-guide-title">'+m.lesson),lang);
+    assert.equal(page.split('id="ds-target"').length,2);
+    assert.equal(page.match(/id="ds-target"[^>]*>(.+?)<\/select>/)[1].split('<option ').length,5);
+    for(const f of ['dice-roll','dice-series','pick-workbook','pick-tools'])assert(page.includes(asset('/assets/js/'+f+'.js')),f+' '+lang);
+    assert(page.includes(asset('/assets/css/dice-series.css')));
+    for(const word of Object.values(m))assert.equal(typeof word,'string');
+    const copy=['','',dict.odd,dict.even,'',dict.countShort,dict.avgShort||'Avg',m.game];
+    const sh=S.book(history,{t:dict,m,copy},lang==='ar');
+    assert(sh.columns.every(text=>typeof text==='string'&&text.length));
+    assert.deepEqual(sh.rows[0].slice(7,15),['001',1,2,'001','=test()',1,0,'']);
+    assert.deepEqual(sh.rows[2].slice(7,15),['=test()',1,2,'001','=test()',1,2,'=test()']);
+    assert.equal(sh.rows[0].length,sh.columns.length);
+    const csv=S.csv(sh);
+    assert.equal(csv.split('\r\n').length,4);
+    assert(csv.includes('"\u0027=test()"') && !csv.includes('"=test()"'));
+    const zip=Buffer.from(await write(sh).arrayBuffer()).toString('utf8');
+    assert(!zip.includes('<f>')&&zip.includes('=test()')&&zip.includes('001'));
+  }
+  assert.equal(titles.size,18);
+  assert.equal(read('assets/js/dice-roll.js').split("CustomEvent('rp:dice-result'").length,2);
+  assert(!/\b(?:fetch|localStorage|sessionStorage|gtag|dataLayer|sendBeacon)\b/.test(read('assets/js/dice-series.js')));
+  console.log('Dice matches:',finals,'finals,',branches,'recorded rolls, 720 free rolls,',titles.size,'localized pages, XLSX and CSV.');
+}
+verify().catch(e=>{console.error(e);process.exitCode=1});

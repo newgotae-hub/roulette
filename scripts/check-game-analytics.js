@@ -92,7 +92,10 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert.equal(visit(url+'?qa_headless=1',lang).scripts.length,0);
     assert.equal(visit(url.replace('https://randomly-pick.com','http://127.0.0.1:48871'),lang).scripts.length,0);
     const tool=page||'wheel/';
-    if(['coinflip/','dice/'].includes(page)){
+    if(page==='dice/'){
+      assert.ok(html.includes('/assets/js/dice-roll.js?v='),file);
+      assert.equal(read('assets/js/dice-roll.js').split("CustomEvent('"+signal+"'").length,2,file);
+    }else if(page==='coinflip/'){
       assert.ok(html.includes("CustomEvent('"+signal+"'"),file);
     }else{
       const module={

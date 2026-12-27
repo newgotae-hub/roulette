@@ -126,6 +126,7 @@
   }
 
   function diceHistory(lang, copy, stage) {
+    if (window.RPDiceSeries && id('ds-target')) return window.RPDiceSeries.mount(lang, copy, stage);
     const history = [];
     const list = node('ol', 'rp-rolls');
     const group = node('div', 'rp-dice-log');

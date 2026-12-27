@@ -1,0 +1,43 @@
+'use strict';
+
+const {esc,asset}=require('./event-page');
+const {goals}=require('../assets/js/dice-series');
+const labels=require('./dice-labels.json');
+const copy=require('./dice-series-copy.json');
+const errors=require('./team-editor-copy.json');
+
+function add(page,lang) {
+  const m=copy[lang],t=labels[lang];
+  const json=JSON.stringify({...t,series:{...m,fail:errors[lang].fail}}).replaceAll('<','\\u003c');
+  const num=new Intl.NumberFormat(lang);
+  const options=goals.map(n=>`<option value="${n}">${esc(n?m.first.replace('{n}',num.format(n)):m.free)}</option>`).join('');
+  const panel=`<!--ds-top--><div class="ds-top" data-model-src="/dice.glb" dir="${lang==='ar'?'rtl':'ltr'}">
+  <div class="ds-format"><label for="ds-target">${esc(m.title)}</label><button id="ds-new" type="button" hidden>${esc(m.reset)}</button><select id="ds-target" aria-describedby="ds-description">${options}</select></div>
+  <div id="ds-board" hidden>
+    <div class="ds-score"><div class="ds-team"><small id="ds-odd-label"></small><bdi id="ds-odd"></bdi></div><span id="ds-odd-score">0</span><span class="ds-dash">–</span><span id="ds-even-score">0</span><div class="ds-team"><small id="ds-even-label"></small><bdi id="ds-even"></bdi></div></div>
+  </div>
+</div><!--/ds-top-->`;
+  const help=`<!--ds-help--><p id="ds-help">${esc(m.pair)}</p><p role="status" id="ds-notice"></p><!--/ds-help-->`;
+  const lesson=`<!--ds-lesson--><section class="ds-lesson" dir="${lang==='ar'?'rtl':'ltr'}" aria-labelledby="ds-guide-title"><h2 id="ds-guide-title">${esc(m.lesson)}</h2><p id="ds-description">${esc(m.example)}</p></section><!--/ds-lesson-->`;
+  const controller=`<!--ds-roll--><script type="application/json" id="ds-copy">${json}</script>
+  <script src="${asset('/assets/js/pick-workbook.js')}"></script>
+  <script src="${asset('/assets/js/dice-series.js')}"></script>
+  <script src="${asset('/assets/js/dice-roll.js')}"></script><!--/ds-roll-->`;
+  const css=`<!--ds-css--><link rel="stylesheet" href="${asset('/assets/css/dice-series.css')}"><!--/ds-css-->`;
+  let out=page.replace(/<!--ds-(top|help|lesson|css)-->[\s\S]*?<!--\/ds-\1-->/g,'')
+    .replace(/<!--ds-roll-->[\s\S]*?<!--\/ds-roll-->/,'<!--dice-controller-->')
+    .replace('<!--dice-controller-->',()=>controller)
+    .replace('<script type="module" src="https://unpkg.com/@google/model-viewer','<script async type="module" src="https://unpkg.com/@google/model-viewer')
+    .replace(/<div id="dice-stage-panel"[^>]*>/,tag=>tag+panel)
+    .replace(/(<textarea id="(?:odd|even)-player"[^>]*) placeholder="[^"]*"/g,'$1')
+    .replace(/<textarea id="even-player"[^>]*><\/textarea>\s*<\/div>/,part=>part+help)
+    .replace('<!--/outcome-->',key=>key+lesson)
+    .replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?<\/p>/,(_,start)=>start+esc(m.desc)+'</p>')
+    .replace(/src="\/assets\/js\/pick-tools\.js(?:\?v=\w+)?"/,'src="'+asset('/assets/js/pick-tools.js')+'"')
+    .replace('</head>',css+'</head>');
+  for(const marker of ['ds-copy','ds-target','ds-help','ds-guide-title','ds-new','roll-button']){
+    if(out.split('id="'+marker+'"').length!==2)throw Error('Dice '+lang+' missing or duplicate '+marker);
+  }
+  return out;
+}
+module.exports={add,copy};

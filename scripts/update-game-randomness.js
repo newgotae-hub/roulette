@@ -67,6 +67,7 @@ function updateCoinflip(html) {
 }
 
 function updateDice(html) {
+  if (html.includes('/assets/js/dice-roll.js')) return html; // The shared controller already uses random.js.
   let out = stripScripts(html, ['/assets/js/random.js', '/assets/js/dice-orientation.js', '/assets/js/randomness-note.js']);
   out = out.replace(
     /(\n\s*<script>\n\s*\(function \(\) \{\n\s*const state = \{)/,

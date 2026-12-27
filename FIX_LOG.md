@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Dice games on phones and shared roll handling
+
+- Free rolls and the original three-dimensional model stay available. An optional odd/even match ends at 2, 3 or 5 wins. The names accept two Excel cells, the current result sits beside the roll button and an explicit restart keeps the earlier log.
+- One controller now locks all 18 versions while a roll is in flight, reads just the current language and displays pip faces if the remote renderer cannot load. The same final values drive the totals, match, probability exercise and the analytics milestone. The site sends no player labels with that event.
+- Tested the 278 possible match endings, 720 free rolls and localized workbook and CSV output in `node scripts/check-dice-series.js`. Checked 18 narrow browser layouts, Arabic and German names, disabled controls, the renderer fallback, and a real three-round export.
+
 ### Keep the install action off the wheel, draw controls and ads
 
 - Moved home-screen and bookmark help into the all-tools menu on the wheel, number draw and ladder. The native install prompt requires an explicit click and only appears if the browser offers it. Keyboard, mobile and Safari instructions are in each page language. No offline caching, service worker or saved roster is involved.
