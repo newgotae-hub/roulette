@@ -189,3 +189,27 @@
   #sb-paper :is(th,td){padding:2mm;font-size:12pt;color:#111}
   @page{margin:13mm}
 }
+
+/* Show the last change without moving the score or point controls. */
+.sb-score{position:relative}
+.sb-value{display:inline-block;pointer-events:none}
+.sb-score[data-points]::after{
+  content:attr(data-points);position:absolute;inset-block-start:7%;right:1%;
+  font-size:clamp(12px,8cqi,18px);font-weight:710;line-height:1.2;letter-spacing:0;
+  padding:.23em .35em;border-radius:.45em;background:#dcefe8;color:#105648;
+  font-variant-numeric:tabular-nums;pointer-events:none;direction:ltr
+}
+.sb-score[data-points^="−"]::after{color:#833d22;background:#f9ece2}
+.sb-team[data-latest=undo] .sb-score[data-points]::after{color:#29436a;background:#e4eaf5}
+.sb-team[data-latest] .sb-rank{color:#125c52;font-weight:710}
+.sb-team[data-latest=undo] .sb-rank{color:#29436a}
+.sb-rank-changed .sb-rank{text-decoration:underline;text-decoration-color:#719e93;text-underline-offset:3px}
+.sb-team[data-latest=undo] .sb-rank{text-decoration-color:#778fb5}
+#sb-note bdi{unicode-bidi:isolate}
+#sb-note:focus-visible{outline:2px solid #58769d;outline-offset:3px;border-radius:3px}
+#sb-clock,#sb-end{font-variant-numeric:tabular-nums}
+@container (max-width:119px){.sb-score[data-points]::after{display:none}}
+@media(forced-colors:active){
+  .sb-score[data-points]::after{outline:1px solid Highlight}
+  .sb-team.leading{outline:2px solid Highlight;outline-offset:-3px}
+}

@@ -157,7 +157,7 @@ function launch(n,lang,flags={}){
       assert.ok(typeof t[key]==='string'&&t[key].trim().length,lang+' '+key);
     }
     assert.ok(!/undefined|�/.test(doc),lang);
-    for(const file of ['css/pick-scoreboard.css','js/pick-scoreboard.js','js/scoreboard-engine.js','js/pick-workbook.js'])
+    for(const file of ['css/pick-scoreboard.css','js/pick-feedback.js','js/pick-scoreboard.js','js/scoreboard-engine.js','js/pick-workbook.js'])
       assert.ok(doc.includes(asset('/assets/'+file)),lang+' '+file);
     const ids=[...doc.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
     assert.equal(ids.length,new Set(ids).size,lang+' duplicate ID');

@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-scoreboard.css?v=3db583cfdc">
+<link rel="stylesheet" href="/assets/css/pick-scoreboard.css?v=8ab31772a0">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"線上團隊計分板與搶答計時器","inLanguage":"zh-tw","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"從 Excel 貼上隊名，或直接用四隊開始。點選分數就能修改，開啟排名表可查看並列名次。","url":"https://randomly-pick.com/zh-tw/team-scoreboard/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head><body data-rp-page="team-scoreboard">
 <a class="ev-skip" href="#ev-tool">線上團隊計分板與搶答計時器</a>
@@ -55,7 +55,7 @@
 <div class="sb-time-actions"><button type="button" class="ev-button ev-main" id="sb-play"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#play"/></svg><span>開始</span></button><button type="button" class="ev-button " id="sb-reset-clock" aria-label="重設計時器" title="重設計時器"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="sb-advance"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg><span>下一回合</span></button></div>
 </div>
 <div id="sb-cards"></div>
-<div class="sb-actions"><div class="sb-last"><span>最近操作</span><bdi id="sb-note" role="status" aria-atomic="true">答對加 1 分，獎勵題加 5 分。</bdi></div>
+<div class="sb-actions"><div class="sb-last"><span>最近操作</span><bdi id="sb-note" tabindex="-1" role="status" aria-atomic="true">答對加 1 分，獎勵題加 5 分。</bdi></div>
 <div class="ev-actions"><button type="button" class="ev-button " id="sb-undo"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg><span>復原</span></button><button type="button" class="ev-button ev-main" id="sb-results"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>最終排名</span></button></div></div>
 </section>
 <p id="sb-warning" class="sb-error" role="alert" hidden></p>
@@ -127,5 +127,6 @@
 <script src="/assets/js/pick-events.js?v=894de91b8b"></script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/scoreboard-engine.js?v=ca7ad5355d"></script>
-<script src="/assets/js/pick-scoreboard.js?v=8fc78aa662"></script>
+<script src="/assets/js/pick-feedback.js?v=9b6f639111"></script>
+<script src="/assets/js/pick-scoreboard.js?v=a93c72f239"></script>
 </body></html>

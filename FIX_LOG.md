@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Follow team swaps and changes to a tied score
+
+- In all 18 languages, keep four teams in view on wider laptops and offer direct team jumps on a long list. Preserve participant numbers, ratings and focus through swaps and undo. Reserve space for fractional averages so a new line cannot displace the next tap.
+- Keep the score controls stationary while showing the latest points, changed ranks and timer expiry. Only the changed labels animate, for at most 300 ms. Reduced motion, background tabs and unavailable animation APIs keep immediate text feedback.
+- Checked 216 team editor layouts, 48 additional Arabic and Italian layouts, and 1,584 actions across 180 team and scoreboard layouts. The tested targets stayed at least 44 CSS pixels wide and tall. Added scripts/check-feedback.js to exercise interrupted and disabled animations.
+
 ### Three runnable classroom and event examples with a printable run sheet
 
 - Added a 32-person team quiz, 30-speaker lesson and 50-ticket prize draw to the 18 guides and matching tools. Open fresh examples without overwriting a saved list. Share only an allowlisted preset and locale, never a live roster or result.

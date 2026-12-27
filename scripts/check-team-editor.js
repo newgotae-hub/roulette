@@ -61,11 +61,12 @@ assert.deepEqual(publicRows,rows.map(row=>row.slice(0,3)));
 assert.deepEqual(rows.map(r=>r.slice(3)),[[30,12],[12.5,14.5],[-2,0],[0,-3],['','']]);
 for(const lang of ALL_LOCALES){
   const page=fs.readFileSync('.'+prefix(lang)+'team-generator/index.html','utf8');
-  for(const name of ['js/team-editor.js','js/team-plan.js','js/team-generator.js','js/pick-workbook.js','css/team-editor.css'])
+  for(const name of ['js/pick-feedback.js','js/team-editor.js','js/team-plan.js','js/team-generator.js','js/pick-workbook.js','css/team-editor.css'])
     assert.ok(page.includes(asset('/assets/'+name)),lang+' '+name);
   assert.ok(page.includes(esc(copy[lang].guide)),lang);
   const t=JSON.parse(page.match(/id="tm-copy">([\s\S]+?)<\/script>/)[1]);
-  for(const k of ['fail','edit','output','scores','teamName','invalid','reroll','match'])assert.ok(t[k]&&t[k]===copy[lang][k]);
+  for(const k of ['fail','edit','output','scores','teamName','jump','invalid','reroll','match'])assert.ok(t[k]&&t[k]===copy[lang][k]);
+  assert.ok(page.includes('id="tm-title" tabindex="-1" autofocus'),lang);
   assert.equal(page.split('id="tm-edit"').length,2);
 }
 (async()=>{

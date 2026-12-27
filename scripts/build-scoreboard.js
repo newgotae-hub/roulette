@@ -12,7 +12,7 @@ for(const [lang,t] of Object.entries(copy)){
 }
 generate({
   slug:'team-scoreboard',copy,category:'EducationalApplication',
-  css:['pick-scoreboard'],scripts:['pick-workbook','scoreboard-engine','pick-scoreboard'],
+  css:['pick-scoreboard'],scripts:['pick-workbook','scoreboard-engine','pick-feedback','pick-scoreboard'],
   view({t,base}){
     const e=esc,b=(id,label,symbol='',cls='')=>button('sb-'+id,label,symbol,false,cls);
     const small=(id,label,symbol)=>button('sb-'+id,label,symbol,true);
@@ -38,7 +38,7 @@ ${header}${form?'<form autocomplete="off" novalidate>'+content+actions+'</form>'
 <div class="sb-time-actions">${b('play',t.go,'play','ev-main')}${small('reset-clock',t.resetClock,'rotate-ccw')}${b('advance',t.advance,'chevron-right')}</div>
 </div>
 <div id="sb-cards"></div>
-<div class="sb-actions"><div class="sb-last"><span>${e(t.last)}</span><bdi id="sb-note" role="status" aria-atomic="true">${e(t.hintScore)}</bdi></div>
+<div class="sb-actions"><div class="sb-last"><span>${e(t.last)}</span><bdi id="sb-note" tabindex="-1" role="status" aria-atomic="true">${e(t.hintScore)}</bdi></div>
 <div class="ev-actions">${b('undo',t.undo,'rotate-ccw')}${b('results',t.standings,'trophy','ev-main')}</div></div>
 </section>
 <p id="sb-warning" class="sb-error" role="alert" hidden></p>

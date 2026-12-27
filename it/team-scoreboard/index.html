@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-scoreboard.css?v=3db583cfdc">
+<link rel="stylesheet" href="/assets/css/pick-scoreboard.css?v=8ab31772a0">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Tabellone segnapunti per squadre con timer per quiz","inLanguage":"it","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Incolla i nomi da Excel o inizia con quattro squadre. Tocca un punteggio per correggerlo e apri la classifica per vedere i pari merito.","url":"https://randomly-pick.com/it/team-scoreboard/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 </head><body data-rp-page="team-scoreboard">
 <a class="ev-skip" href="#ev-tool">Tabellone segnapunti per squadre con timer per quiz</a>
@@ -55,7 +55,7 @@
 <div class="sb-time-actions"><button type="button" class="ev-button ev-main" id="sb-play"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#play"/></svg><span>Avvia</span></button><button type="button" class="ev-button " id="sb-reset-clock" aria-label="Reimposta timer" title="Reimposta timer"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg></button><button type="button" class="ev-button " id="sb-advance"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-right"/></svg><span>Turno successivo</span></button></div>
 </div>
 <div id="sb-cards"></div>
-<div class="sb-actions"><div class="sb-last"><span>Ultima modifica</span><bdi id="sb-note" role="status" aria-atomic="true">+1 per una risposta esatta, +5 per un bonus.</bdi></div>
+<div class="sb-actions"><div class="sb-last"><span>Ultima modifica</span><bdi id="sb-note" tabindex="-1" role="status" aria-atomic="true">+1 per una risposta esatta, +5 per un bonus.</bdi></div>
 <div class="ev-actions"><button type="button" class="ev-button " id="sb-undo"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#rotate-ccw"/></svg><span>Annulla</span></button><button type="button" class="ev-button ev-main" id="sb-results"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trophy"/></svg><span>Classifica finale</span></button></div></div>
 </section>
 <p id="sb-warning" class="sb-error" role="alert" hidden></p>
@@ -127,5 +127,6 @@
 <script src="/assets/js/pick-events.js?v=894de91b8b"></script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/scoreboard-engine.js?v=ca7ad5355d"></script>
-<script src="/assets/js/pick-scoreboard.js?v=8fc78aa662"></script>
+<script src="/assets/js/pick-feedback.js?v=9b6f639111"></script>
+<script src="/assets/js/pick-scoreboard.js?v=a93c72f239"></script>
 </body></html>

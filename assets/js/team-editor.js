@@ -8,55 +8,163 @@
   const node=(tag,txt='')=>{const e=document.createElement(tag);e.textContent=txt;return e};
   function mount({state,teamLabel,countLabel,scoreLabel,defaultLabel,teamCount,scoreboard,apply,toast}){
     let groups,names,players,undo,chosen,buttons,order,hasRatings;
+    const fx=window.PickFeedback;
+    let recent=[];
+    const groupOf=id=>groups.findIndex(group=>group.includes(id));
+    const title=i=>names[i].trim()||defaultLabel(i);
+    const dialog=$('dialog'),board=$('board'),tools=$('picked').parentNode;
+    const bottom=$('apply').closest('.tm-bottom');
+    const jump=node('div'),shortcuts=node('div'),menu=node('select'),go=node('button',t.jump);
+    jump.id='tm-jumps';jump.setAttribute('role','group');jump.setAttribute('aria-label',t.jump);
+    shortcuts.className='tm-shortcuts';
+    menu.setAttribute('aria-label',t.teamName);menu.setAttribute('aria-controls','tm-board');
+    go.type='button';go.setAttribute('aria-controls','tm-board');
+    jump.append(shortcuts,menu,go);tools.append(jump);jump.hidden=true;
+    function jumpTo(i){
+      const group=board.children[i];
+      if(!group||!dialog.open)return;
+      fx?.cancel();
+      // Move only this dialog. Focusing the section keeps the on-screen
+      // keyboard closed and lets Tab enter the name field if desired.
+      group.focus({preventScroll:true});
+      const delta=group.getBoundingClientRect().top-dialog.getBoundingClientRect().top;
+      const firstRow=group.offsetTop===board.firstElementChild.offsetTop;
+      const top=dialog.scrollTop+delta-dialog.clientTop-tools.getBoundingClientRect().height;
+      dialog.scrollTop=Math.ceil(top)-(firstRow?0:5);
+      fx?.reveal(group.querySelector('div'));
+    }
+    go.onclick=()=>jumpTo(menu.selectedIndex);
+    board.addEventListener('focusin',event=>{
+      const area=event.target.closest('.tm-team');
+      for(const btn of shortcuts.children)
+        btn.toggleAttribute('data-focus',btn.getAttribute('aria-controls')===area?.id);
+    });
+    function buildJumps(){
+      shortcuts.replaceChildren();menu.replaceChildren();
+      groups.forEach((_,i)=>{
+        const btn=node('button');btn.type='button';
+        btn.setAttribute('aria-controls',board.children[i].id);
+        btn.append(node('bdi'));btn.onclick=()=>jumpTo(i);
+        shortcuts.append(btn);menu.append(node('option'));
+      });
+    }
+    function jumpLabels(){
+      const compact=names.length<=4&&names.every(s=>[...s.trim()].length<=8);
+      shortcuts.hidden=!compact;menu.hidden=go.hidden=compact;
+      names.forEach((_,i)=>{
+        const name=title(i),btn=shortcuts.children[i];
+        if(btn.firstChild.textContent===name)return;
+        btn.firstChild.textContent=name;
+        btn.title=t.jump+' · '+name;
+        btn.setAttribute('aria-label',btn.title);
+        menu.options[i].textContent=fmt(i+1)+' · '+name;
+      });
+    }
+    function sizeDialog(){
+      if(!dialog.open||!board.childElementCount)return;
+      const first=board.firstElementChild,last=board.lastElementChild;
+      const nextRow=first.offsetTop!==last.offsetTop;
+      jump.hidden=!nextRow;
+      dialog.style.setProperty('--tm-head',tools.offsetHeight+'px');
+      dialog.style.setProperty('--tm-foot',bottom.offsetHeight+'px');
+    }
+    // One row of teams already fits on larger screens. Only show navigation
+    // where a second row would otherwise require a long scroll.
+    if('ResizeObserver' in window){
+      const observer=new ResizeObserver(sizeDialog);
+      [board,tools,bottom].forEach(area=>observer.observe(area));
+    }else window.addEventListener('resize',sizeDialog);
+    function unmark(){
+      for(const button of recent)button.classList.remove('tm-arrival');
+      recent=[];
+    }
     function choose(key){
       if(chosen)buttons.get(chosen)?.setAttribute('aria-pressed','false');
+      unmark();
       chosen=key;
       if(!chosen){$('picked').textContent='';return}
       buttons.get(chosen)?.setAttribute('aria-pressed','true');
       const p=players.get(chosen);
-      $('picked').replaceChildren(t.selected+' · '+fmt(p.id)+' ',node('bdi',p.name));
+      $('picked').replaceChildren(t.selected+' · '+fmt(p.id)+' ',node('bdi',p.name),' · ',node('bdi',title(groupOf(key))));
     }
     function check(){
       const valid=P.titles(names);
+      jumpLabels();
       $('invalid').hidden=!!valid;
       $('apply').disabled=!valid;
       $('undo').disabled=!undo.length;
+      const keys=names.map(s=>s.trim().normalize('NFC').toLowerCase());
+      Array.from($('board').children).forEach((area,i)=>{
+        const input=area.querySelector('input');
+        const wrong=!valid&&(!P.titles([names[i]])||keys.indexOf(keys[i])!==keys.lastIndexOf(keys[i]));
+        if(wrong){
+          input.setAttribute('aria-invalid','true');
+          input.setAttribute('aria-describedby','tm-invalid');
+        }else{
+          input.removeAttribute('aria-invalid');input.removeAttribute('aria-describedby');
+        }
+        area.setAttribute('aria-label',title(i));
+      });
       return valid;
     }
-    function refill(i){
-      const area=$('board').children[i],members=groups[i];
-      if(hasRatings){
-        const value=members.reduce((sum,id)=>sum+players.get(id).score,0)/members.length;
-        area.querySelector('output').textContent=t.mean+' '+scoreLabel(value);
+    function average(i){
+      if(!hasRatings)return;
+      const members=groups[i],area=$('board').children[i];
+      const value=members.reduce((sum,id)=>sum+players.get(id).score,0)/members.length;
+      area.querySelector('output span').textContent=t.mean+' '+scoreLabel(value);
+    }
+    function destination(id,i){
+      const line=node('span');line.className='tm-destination';
+      const arrow=$('dialog').dir==='rtl'?' ← ':' → ';
+      line.append(node('small',fmt(id)),node('bdi',players.get(id).name),arrow,node('bdi',title(i)));
+      return line;
+    }
+    function exchange(a,b,back=false){
+      const i=groupOf(a),j=groupOf(b);
+      if(i<0||j<0||i===j)return;
+      const left=buttons.get(a),right=buttons.get(b);
+      const one=left.parentNode,two=right.parentNode;
+      const animate=fx?.capture([left.firstElementChild,right.firstElementChild],
+        tools,bottom);
+      choose(null);
+      if(!P.swap(groups,a,b))return;
+      if(back)undo.pop();
+      else{undo.push([a,b]);if(undo.length>100)undo.shift()}
+      // Only the two selected members move. Keep their identity, rating and
+      // event handlers even if they share a name. Other rows stay intact.
+      one.replaceChildren(right);two.replaceChildren(left);
+      recent=[left,right];recent.forEach(btn=>btn.classList.add('tm-arrival'));
+      average(i);average(j);check();
+      $('picked').replaceChildren(destination(a,j),destination(b,i));
+      if(back){
+        const prefix=node('span',$('undo').textContent+' · ');
+        prefix.className='tm-spoken';$('picked').prepend(prefix);
       }
-      area.querySelector('ul').replaceChildren(...members.map(id=>{
-        const p=players.get(id),btn=node('button'),li=node('li');
+      if(!back)left.focus({preventScroll:true});
+      else if($('undo').disabled)$('picked').focus({preventScroll:true});
+      animate?.();
+    }
+    function refill(i){
+      const area=$('board').children[i];
+      average(i);
+      area.querySelector('ul').replaceChildren(...groups[i].map(id=>{
+        const p=players.get(id),btn=node('button'),li=node('li'),token=node('span');
+        token.className='tm-token';
         btn.type='button';btn.setAttribute('aria-pressed','false');
-        btn.append(node('small',fmt(id)),node('bdi',p.name));
-        if(hasRatings)btn.append(node('span',p.hasScore?scoreLabel(p.score):'–'));
+        token.append(node('small',fmt(id)),node('bdi',p.name));
+        if(hasRatings)token.append(node('span',p.hasScore?scoreLabel(p.score):'–'));
+        btn.append(token);
         btn.onclick=()=>{
           if(chosen===id){choose(null);return}
-          if(!chosen||groups[i].includes(chosen)){choose(id);return}
-          const first=chosen,target=groups.findIndex(g=>g.includes(first));
-          choose(null);
-          if(!P.swap(groups,first,id))return;
-          undo.push([first,id]);if(undo.length>100)undo.shift();
-          refill(target);refill(i);check();
-          buttons.get(first).focus({preventScroll:true});
-          $('picked').replaceChildren(node('bdi',players.get(first).name),' ⇄ ',node('bdi',p.name));
+          if(!chosen||groupOf(chosen)===groupOf(id)){choose(id);return}
+          exchange(chosen,id);
         };
         li.append(btn);buttons.set(id,btn);return li;
       }));
     }
+    $('picked').tabIndex=-1;
     $('undo').onclick=()=>{
-      if(!undo.length)return;
-      choose(null);
-      const [a,b]=undo.pop();
-      if(P.swap(groups,a,b)){
-        refill(groups.findIndex(g=>g.includes(a)));
-        refill(groups.findIndex(g=>g.includes(b)));
-      }
-      check();
+      if(undo.length)exchange(...undo.at(-1),true);
     };
     $('edit').onclick=()=>{
       const r=state.result;if(!r)return;
@@ -64,20 +172,32 @@
       groups=P.edit(r.teams);order=JSON.stringify(groups);
       names=r.teams.map((_,i)=>teamLabel(i));
       buttons=new Map();undo=[];hasRatings=r.parsed.scoredCount>0;
+      // An integer average may become fractional after the swap. Reserve
+      // the width of a score with two decimals to keep the same line breaks.
+      let digits=1,negative=false;
+      if(hasRatings)for(const {score} of players.values()){
+        digits=Math.max(digits,String(Math.ceil(Math.abs(score))).length);
+        if(score<0)negative=true;
+      }
+      const measure=t.mean+' '+scoreLabel(8.88).replace('8.88',(negative?'-':'')+'8'.repeat(digits)+'.88');
       choose(null);
       $('board').replaceChildren(...groups.map((members,i)=>{
         const area=node('section'),title=node('input'),stats=node('div');
-        area.className='tm-team';
+        area.className='tm-team';area.id='tm-group-'+i;area.tabIndex=-1;
         title.type='text';title.maxLength=64;title.value=names[i];title.dir='auto';
         title.autocomplete='off';title.spellcheck=false;
         title.setAttribute('aria-label',t.teamName+' '+fmt(i+1));
-        title.oninput=()=>{names[i]=title.value;check()};
-        stats.append(node('span',countLabel(members.length)),node('output'));
+        title.oninput=()=>{names[i]=title.value;choose(chosen);check()};
+        const mean=node('output');mean.setAttribute('aria-live','off');
+        if(hasRatings){mean.dataset.width=measure;mean.append(node('span'))}
+        else mean.hidden=true;
+        stats.append(node('span',countLabel(members.length)),mean);
         area.append(title,stats,node('ul'));
         return area;
       }));
       groups.forEach((_,i)=>refill(i));
-      check();$('dialog').showModal();$('dialog').scrollTop=0;
+      $('picked').dataset.idle=teamCount(groups.length)+' · '+countLabel(players.size);
+      buildJumps();check();dialog.showModal();sizeDialog();dialog.scrollTop=0;
     };
     $('cancel').onclick=()=>$('dialog').close();
     $('apply').onclick=()=>{
@@ -86,7 +206,9 @@
       if(apply(groups,titles,JSON.stringify(groups)!==order))$('dialog').close();
     };
     $('dialog').onclose=()=>{
-      $('board').replaceChildren();$('picked').textContent='';
+      fx?.cancel();unmark();
+      board.replaceChildren();$('picked').textContent='';delete $('picked').dataset.idle;
+      shortcuts.replaceChildren();menu.replaceChildren();jump.hidden=true;
       buttons=groups=players=names=undo=order=chosen=null;
     };
 

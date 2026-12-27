@@ -6,7 +6,7 @@
   const el=id=>E.$('sb-'+id),app=E.$('ev-tool');
   const start=()=>document.dispatchEvent(new Event('rp:tool-start'));
   const rtl=document.documentElement.lang==='ar';
-  const timer=new S.Timer(300000);
+  const timer=new S.Timer(300000),fx=window.PickFeedback;
   let state,cards=[],interval=0,editedTeam=0,logPage=0;
   const title=()=>state.title||t.sample;
   const isFresh=()=>state.round===1&&!state.history.length&&!timer.running&&timer.left===state.seconds*1000;
@@ -46,6 +46,7 @@
     return frag;
   }
   function buildCards(){
+    fx?.cancel();
     const field=el('cards'),count=state.names.length;
     field.dataset.size=count;
     field.style.setProperty('--sb-cols',count<5?count:count===5||count===6||count===9?3:count===10?5:4);
@@ -68,28 +69,49 @@
         add.onclick=()=>applyChange(S.change(state,id,n));
         actions.append(add);
       }
+      const value=make('span','sb-value');score.append(value);
       team.append(headline,score,actions);
-      return {team,position,score};
+      return {team,position,score,value};
     });
     field.replaceChildren(...cards.map(c=>c.team));
   }
-  function paint(){
+  function paint(change){
     el('title').firstElementChild.textContent=title();
     el('title').classList.toggle('sb-default',!state.title);
     el('title').title=title()+' · '+t.settings;
-    for(const row of S.standings(state)){
-      const c=cards[row.id];
-      c.team.classList.toggle('leading',row.rank===1&&state.history.length>0&&!state.scores.every(x=>x===row.score));
-      c.position.textContent=rank(row);
-      c.score.textContent=row.score;
-      c.score.dataset.length=c.score.textContent.length;
-      c.score.setAttribute('aria-label',row.name+' · '+rank(row)+' · '+t.set+' '+row.score);
+    const last=state.history.at(-1),note=last?record(last):null;
+    const rows=S.standings(state);
+    const hasLead=!!last&&rows[0].score!==rows.at(-1).score;
+    if(change)fx?.cancel();
+    for(const row of rows){
+      const c=cards[row.id],previous=c.rank,now=rank(row);
+      const changed=!!previous&&!!change&&(previous.rank!==row.rank||previous.tied!==row.tied);
+      const active=change?.id===row.id;
+      c.team.classList.toggle('leading',hasLead&&row.rank===1);
+      c.team.classList.toggle('sb-rank-changed',changed);
+      if(active){
+        c.team.dataset.latest=change.action;
+        const step=delta(change.delta);
+        if(step.length<=3&&String(row.score).length<=2)c.score.dataset.points=step;
+        else delete c.score.dataset.points;
+      }else{
+        delete c.team.dataset.latest;delete c.score.dataset.points;
+      }
+      c.position.textContent=now;
+      c.value.textContent=row.score;
+      c.score.dataset.length=c.value.textContent.length;
+      c.score.setAttribute('aria-label',row.name+' · '+now+' · '+t.set+' '+row.score);
       c.score.title=t.set;
+      if(changed){
+        if(active)note.append(' · ',make('bdi','',rank(previous)),rtl?' ← ':' → ',make('bdi','',now));
+        fx?.reveal(c.position,previous.rank<row.rank?-1:1);
+      }
+      if(active)fx?.reveal(c.value,change.delta>0?1:-1);
+      c.rank=row;
     }
     el('undo').disabled=!state.undo.length;
-    el('ledger').disabled=!state.history.length;
-    const last=state.history.at(-1);
-    el('note').replaceChildren(last?record(last):t.hintScore);
+    el('ledger').disabled=!last;
+    el('note').replaceChildren(note||t.hintScore);
     fail('warning','');
   }
   function startBoard(board,left=board.seconds*1000){
@@ -102,9 +124,13 @@
       fail('warning',state.history.length>=S.MAX_CHANGES?t.full:t.invalidScore);
       return;
     }
-    start();paint();
+    start();paint(row);
   }
-  el('undo').onclick=()=>applyChange(S.undo(state));
+  el('undo').onclick=()=>{
+    const focused=document.activeElement===el('undo');
+    applyChange(S.undo(state));
+    if(focused&&el('undo').disabled)el('note').focus({preventScroll:true});
+  };
   function edit(id){
     editedTeam=id;
     el('current').textContent=state.names[id];el('input').value=state.scores[id];
@@ -128,7 +154,10 @@
     const remaining=timer.read(),running=timer.running;
     const text=S.clockText(remaining),btn=el('play');
     if(el('clock').textContent!==text)el('clock').textContent=text;
-    el('end').hidden=remaining!==0;
+    const expired=el('end');
+    const reached=remaining===0&&expired.hidden;
+    expired.hidden=remaining!==0;
+    if(reached)fx?.reveal(expired);
     const round=stage();
     if(el('stage').textContent!==round)el('stage').textContent=round;
     el('advance').disabled=state.round>=state.rounds;

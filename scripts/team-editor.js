@@ -13,7 +13,7 @@ function add(page,lang){
   const how=wrap('guide',`<article class="tm-guide"><h2>${w('how')}</h2><p>${w('guide')}</p></article>`);
   const info=wrap('info',`<p id="tm-edited" hidden>${w('edited')}</p>`);
   const markup=wrap('dialogs',`<dialog id="tm-dialog" class="tm-dialog" data-clarity-mask="true" dir="${dir}" aria-labelledby="tm-title" aria-describedby="tm-hint">
-<header><h2 id="tm-title">${w('edit')}</h2><p id="tm-hint">${w('hint')}</p></header>
+<header><h2 id="tm-title" tabindex="-1" autofocus>${w('edit')}</h2><p id="tm-hint">${w('hint')}</p></header>
 <div class="tm-controls"><p id="tm-picked" role="status" aria-atomic="true"></p>
 <button id="tm-undo" type="button" disabled>${esc(s.undo)}</button></div>
 <div id="tm-board"></div>
@@ -32,6 +32,7 @@ function add(page,lang){
 <script type="application/json" id="tm-copy">${JSON.stringify(strings).replaceAll('<','\\u003c')}</script>
 <script src="${asset('/assets/js/pick-workbook.js')}"></script>
 <script src="${asset('/assets/js/team-plan.js')}"></script>
+<script src="${asset('/assets/js/pick-feedback.js')}"></script>
 <script src="${asset('/assets/js/team-editor.js')}"></script>`);
   const result=page.replace(/<!--tmedit-(\w+)-->[\s\S]*?<!--\/tmedit-\1-->/g,'')
     .replace('</head>',()=>wrap('style','<link rel="stylesheet" href="'+asset('/assets/css/team-editor.css')+'">')+'</head>')
