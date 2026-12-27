@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -420,7 +420,7 @@
 <button type="button" id="pdraw-leave">กลับไปจับแบบปกติ</button>
 <p id="pdraw-help">กลับไปจับแบบปกติเพื่อแก้ไขรายชื่อ หมายเลขที่ถูกรางวัลแล้วจะยังถูกตัดออก</p>
 </div>
-</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+</section><!--/pdraw-start--><!--df-hint--><p id="draw-file-hint" hidden>เมื่อแก้ไขรายชื่อ ผู้ชนะยังถูกกันออก กดรีเซ็ตเพื่อให้กลับมามีสิทธิ์โดยยังเก็บประวัติไว้</p><!--/df-hint--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">จำนวนลูกทั้งหมด (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -506,12 +506,12 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">ประวัติ</span>
               </h2>
-              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="บันทึกทั้งหมดเป็น Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--df-toggle--><button type="button" id="draw-file-toggle" aria-controls="draw-file-dialog" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>บันทึกหรือเปิด</span></button><!--/df-toggle--><!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="บันทึกทั้งหมดเป็น Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">ส่งออก CSV</span>
               </button>
             </div>
-            <!--tn-export--><p id="tn-export" role="status" hidden>ชื่อผู้ชนะที่จับคู่ไว้จะแสดงเฉพาะในชีต Excel แยกต่างหาก</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
+            <!--tn-export--><p id="tn-export" role="status" hidden>ไฟล์ Excel มีชีตแยกสำหรับชื่อที่เชื่อมกับบัตรที่ถูกรางวัล</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
           </div>
         </div>
 
@@ -520,7 +520,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>วิธีข้ามบัตรที่ยังไม่ได้แจก</h2><p>สำหรับบัตร <bdi dir="ltr">A-0101</bdi> ถึง <bdi dir="ltr">A-0120</bdi> ให้ใส่ 0101 และ 0120 โดยมี <bdi dir="ltr">A-</bdi> นำหน้า ข้าม 104 และ <bdi dir="ltr">108-110</bdi> จะเหลือ 16 ใบจาก 20 ใบ หลังจับสองใบจะเหลือ 14 ใบ หากสร้างรายการใหม่ ให้เลือกข้ามผู้ชนะในประวัติด้วย <bdi dir="ltr">A-0104</bdi> กับ <bdi dir="ltr">B-0104</bdi> เป็นบัตรคนละใบ</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>จับหลายรางวัลโดยไม่ให้บัตรใบเดิมชนะซ้ำได้อย่างไร</h2><p>ถ้ามีบัตร 50 ใบ ให้กำหนดผู้ชนะรางวัลที่หนึ่ง 1 คน และรางวัลที่สอง 3 คน จับครั้งแรกแล้วตรวจผล เมื่อกดอีกครั้ง ระบบจะเลือก 3 ใบจาก 49 ใบที่เหลือ คุณแก้ไขรางวัลถัดไปได้โดยผลเดิมยังอยู่ ไฟล์ Excel จะแสดงผู้ชนะแต่ละคนพร้อมรางวัลในแต่ละแถว</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>จะจับรางวัลด้วยหมายเลขโดยไม่แสดงชื่อได้อย่างไร</h2><p>วางข้อมูลสองคอลัมน์จาก Excel ในรายการที่กำหนดเอง แล้วเลือกแสดงเฉพาะหมายเลข แม้ชื่อซ้ำกัน บัตร 007 และ 008 ก็ยังเป็นคนละใบ ระหว่างเลือกคอลัมน์จะเห็นชื่อ จึงควรแชร์หน้าจอหลังตั้งค่าเสร็จ หาก 007 ชนะ ให้ดูชีตชื่อผู้ชนะ หากต้องการเก็บเลขศูนย์นำหน้า ให้ตรวจว่า Excel แสดง 007 ก่อนคัดลอก</p></article><!--/tn-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>วิธีข้ามบัตรที่ยังไม่ได้แจก</h2><p>สำหรับบัตร <bdi dir="ltr">A-0101</bdi> ถึง <bdi dir="ltr">A-0120</bdi> ให้ใส่ 0101 และ 0120 โดยมี <bdi dir="ltr">A-</bdi> นำหน้า ข้าม 104 และ <bdi dir="ltr">108-110</bdi> จะเหลือ 16 ใบจาก 20 ใบ หลังจับสองใบจะเหลือ 14 ใบ หากสร้างรายการใหม่ ให้เลือกข้ามผู้ชนะในประวัติด้วย <bdi dir="ltr">A-0104</bdi> กับ <bdi dir="ltr">B-0104</bdi> เป็นบัตรคนละใบ</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>จับหลายรางวัลโดยไม่ให้บัตรใบเดิมชนะซ้ำได้อย่างไร</h2><p>ถ้ามีบัตร 50 ใบ ให้กำหนดผู้ชนะรางวัลที่หนึ่ง 1 คน และรางวัลที่สอง 3 คน จับครั้งแรกแล้วตรวจผล เมื่อกดอีกครั้ง ระบบจะเลือก 3 ใบจาก 49 ใบที่เหลือ คุณแก้ไขรางวัลถัดไปได้โดยผลเดิมยังอยู่ ไฟล์ Excel จะแสดงผู้ชนะแต่ละคนพร้อมรางวัลในแต่ละแถว</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>จะจับรางวัลด้วยหมายเลขโดยไม่แสดงชื่อได้อย่างไร</h2><p>วางข้อมูลสองคอลัมน์จาก Excel ในรายการที่กำหนดเอง แล้วเลือกแสดงเฉพาะหมายเลข แม้ชื่อซ้ำกัน บัตร 007 และ 008 ก็ยังเป็นคนละใบ ระหว่างเลือกคอลัมน์จะเห็นชื่อ จึงควรแชร์หน้าจอหลังตั้งค่าเสร็จ หาก 007 ชนะ ให้ดูชีตชื่อผู้ชนะ หากต้องการเก็บเลขศูนย์นำหน้า ให้ตรวจว่า Excel แสดง 007 ก่อนคัดลอก</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>หลังพักจะจับรางวัลถัดไปต่ออย่างไร</h2><p>เมื่อจับรางวัลที่หนึ่งจากบัตร 50 ใบแล้ว ให้บันทึกความคืบหน้าในส่วนประวัติ เปิดไฟล์ในอีกอุปกรณ์และตรวจว่าเหลือบัตร 49 ใบก่อนจับต่อ หากต้องการเก็บชื่อที่เชื่อมกับหมายเลขบัตร ให้เลือกตัวเลือกนี้ตอนบันทึก ชื่อที่ไม่ได้บันทึกจะกู้คืนจากไฟล์ไม่ได้</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">ใช้ชื่อหรือเลขที่กำหนดเองได้ไหม?</summary>
@@ -687,8 +687,30 @@
 <script type="application/json" id="pdraw-labels">{"lang":"th","prize":"รางวัล","del":"ลบ","first":"รางวัลที่ 1","second":"รางวัลที่ 2","count":"จำนวนคน","open":"จับรางวัลตามประเภท","edit":"แก้ไขรางวัลที่เหลือ","up":"เลื่อนขึ้น","order":"ลำดับที่จับได้","winner":"ผู้ชนะหรือหมายเลขบัตร","invalid":"กรอก 1–40 แถว แต่ละแถวต้องมีชื่อและจำนวนเต็มตั้งแต่ 1 ขึ้นไป","short":"บัตรที่เหลือไม่พอ โปรดลดจำนวนผู้ชนะ","next":"รางวัลถัดไป","done":"จับครบทุกรางวัลแล้ว","linked":{"code":"หมายเลขบัตร","name":"ชื่อ","sheet":"ชื่อผู้ชนะ"},"columns":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"pending":"รอรับ","error":"ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <!--tn-script--><script type="application/json" id="tn-copy">{"code":"หมายเลขบัตร","connected":"จับคู่หมายเลขกับชื่อแล้ว {n} ใบ","confirm":"เลิกจับคู่ชื่อสำหรับการจับรางวัลครั้งต่อไปไหม หมายเลขจะยังอยู่ และ Excel จะยังมีชื่อผู้ชนะครั้งก่อน","missing":"เลือกสองคอลัมน์ที่ต่างกันและใส่ทั้งหมายเลขและชื่อให้ครบทุกแถว","repeat":"พบหมายเลขซ้ำ ให้ใช้หมายเลขที่ต่างกันสำหรับบัตรแต่ละใบ","limit":"รองรับไม่เกิน 10,000 แถว และ 32,767 ตัวอักษรต่อเซลล์","replace":"แทนที่รายชื่อเดิม"}</script>
-<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=534442281d"></script>
-<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="จัดการผู้ชนะ" data-href="/th/guides/winner-records/#records" data-blocked="อนุญาตให้เว็บไซต์จัดเก็บข้อมูลเพื่อส่งต่อผล" data-limit="ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=5d87cd579e"></script>
+<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=55a771bbf6"></script>
+<!--/pdraw-ui--><!--df-body--><dialog id="draw-file-dialog" data-clarity-mask="true" aria-labelledby="draw-file-title" dir="ltr" data-loss="การเปลี่ยนภาษาอาจทำให้รายชื่อและประวัติหายไป ต้องการดำเนินการต่อไหม">
+<div class="draw-file-header"><h2 id="draw-file-title">บันทึกหรือเปิด</h2><button type="button" aria-label="ยกเลิก" id="draw-file-close"><svg class="rp-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<dl>
+<div><dt>เข้าร่วม</dt><dd id="draw-file-ready" dir="ltr"></dd></div>
+<div><dt>ประวัติ</dt><dd id="draw-file-rounds"></dd></div>
+<div><dt>ประเภทรางวัลที่เหลือ</dt><dd id="draw-file-prizes"></dd></div>
+</dl>
+<section id="draw-file-actions">
+<label id="draw-file-opt" hidden><input id="draw-file-include" type="checkbox" aria-describedby="draw-file-privacy">บันทึกชื่อที่เชื่อมกับหมายเลขบัตรด้วย</label>
+<p id="draw-file-privacy">รายชื่อที่ใช้อยู่ ประวัติ และรางวัลที่เหลือจะบันทึกไว้ในอุปกรณ์นี้ ชื่อที่พิมพ์โดยตรงจะไม่ถูกเข้ารหัส ไฟล์ JSON แก้ไขได้จึงใช้เป็นหลักฐานยืนยันผลไม่ได้</p>
+<button type="button" id="draw-file-save" aria-describedby="draw-file-privacy"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>บันทึกความคืบหน้า</span></button>
+<button type="button" id="draw-file-open" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>เปิดไฟล์การจับรางวัล</span></button>
+<input type="file" id="draw-file-file" hidden accept=".json,application/json">
+</section>
+<section id="draw-file-preview" hidden>
+<p id="draw-file-names" hidden>ไฟล์นี้มีชื่อที่เชื่อมกับหมายเลขบัตร</p>
+<p id="draw-file-warning">ข้อมูลในไฟล์จะแทนที่รายชื่อ ประวัติ และการตั้งค่ารางวัลปัจจุบัน</p>
+<button type="button" id="draw-file-apply" aria-describedby="draw-file-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>ใช้ไฟล์นี้ต่อ</span></button>
+<button type="button" id="draw-file-cancel" ><span>ยกเลิก</span></button>
+</section>
+<p id="draw-file-error" hidden role="alert" data-bad="เลือกไฟล์ JSON ที่บันทึกจากเครื่องมือจับรางวัลนี้ การจับรางวัลปัจจุบันยังเหมือนเดิม" data-limit="ไม่เกิน 4 MB รายการและผลอย่างละไม่เกิน 10,000 รายการ โปรดย่อข้อความที่ยาวเกินไป"></p>
+</dialog>
+<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="จัดการผู้ชนะ" data-href="/th/guides/winner-records/#records" data-blocked="อนุญาตให้เว็บไซต์จัดเก็บข้อมูลเพื่อส่งต่อผล" data-limit="ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=383703137a"></script>
   <nav aria-label="เครื่องมือที่เกี่ยวข้อง" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">เครื่องมือที่เกี่ยวข้อง</strong>
     <a href="/th/" style="margin-right:12px">วงล้อ</a>

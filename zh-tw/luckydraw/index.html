@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-tw.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-tw.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -420,7 +420,7 @@
 <button type="button" id="pdraw-leave">回到一般抽獎</button>
 <p id="pdraw-help">回到一般抽獎即可編輯名單，抽中的號碼仍會排除。</p>
 </div>
-</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+</section><!--/pdraw-start--><!--df-hint--><p id="draw-file-hint" hidden>編輯名單後仍會排除得獎者。重設會讓他們再次參加，紀錄會保留。</p><!--/df-hint--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">總球數 (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -506,12 +506,12 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">抽籤紀錄</span>
               </h2>
-              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="全部儲存為 Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--df-toggle--><button type="button" id="draw-file-toggle" aria-controls="draw-file-dialog" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>儲存或開啟</span></button><!--/df-toggle--><!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="全部儲存為 Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">匯出 CSV</span>
               </button>
             </div>
-            <!--tn-export--><p id="tn-export" role="status" hidden>已配對的中獎者姓名只會出現在 Excel 的獨立工作表中。</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
+            <!--tn-export--><p id="tn-export" role="status" hidden>Excel 檔案的獨立工作表會列出中獎編號對應的姓名。</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
           </div>
         </div>
 
@@ -520,7 +520,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>如何排除沒發出去的抽獎券</h2><p>如果抽獎券是<bdi dir="ltr">A-0101</bdi>到<bdi dir="ltr">A-0120</bdi>，起始填0101，結束填0120，前綴填<bdi dir="ltr">A-</bdi>。排除未發出的104和<bdi dir="ltr">108-110</bdi>，20張中會剩16張。抽出2張後下一輪剩14張。重建名單時可以勾選排除中獎紀錄。<bdi dir="ltr">A-0104</bdi>和<bdi dir="ltr">B-0104</bdi>是兩張不同的券。</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>抽多個獎項時，怎麼避免同一張票重複中獎？</h2><p>假設有 50 張抽獎券，將頭獎設為 1 人、二獎設為 3 人。先抽出頭獎，確認結果後再按一次，就會從剩下的 49 張中抽出 3 張。修改剩餘獎項時會保留先前的結果。匯出的 Excel 檔案會逐列列出中獎人和對應的獎項。</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>如何用編號抽獎並隱藏姓名？</h2><p>在自訂輸入區貼上 Excel 的兩欄，勾選只顯示編號。同名的兩個人若分別持有 007 和 008，就會分成兩張券抽獎。選欄時看得到姓名，請設定完再分享螢幕。抽中 007 時，可到「中獎者姓名」工作表核對。若要保留開頭的零，請先確認 Excel 顯示為 007 再複製。</p></article><!--/tn-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">常見問題</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>如何排除沒發出去的抽獎券</h2><p>如果抽獎券是<bdi dir="ltr">A-0101</bdi>到<bdi dir="ltr">A-0120</bdi>，起始填0101，結束填0120，前綴填<bdi dir="ltr">A-</bdi>。排除未發出的104和<bdi dir="ltr">108-110</bdi>，20張中會剩16張。抽出2張後下一輪剩14張。重建名單時可以勾選排除中獎紀錄。<bdi dir="ltr">A-0104</bdi>和<bdi dir="ltr">B-0104</bdi>是兩張不同的券。</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>抽多個獎項時，怎麼避免同一張票重複中獎？</h2><p>假設有 50 張抽獎券，將頭獎設為 1 人、二獎設為 3 人。先抽出頭獎，確認結果後再按一次，就會從剩下的 49 張中抽出 3 張。修改剩餘獎項時會保留先前的結果。匯出的 Excel 檔案會逐列列出中獎人和對應的獎項。</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>如何用編號抽獎並隱藏姓名？</h2><p>在自訂輸入區貼上 Excel 的兩欄，勾選只顯示編號。同名的兩個人若分別持有 007 和 008，就會分成兩張券抽獎。選欄時看得到姓名，請設定完再分享螢幕。抽中 007 時，可到「中獎者姓名」工作表核對。若要保留開頭的零，請先確認 Excel 顯示為 007 再複製。</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>中場休息後如何接著抽下一個獎項？</h2><p>從 50 張抽獎券抽出一名頭獎後，請在抽獎紀錄區儲存進度。在另一台裝置上開啟檔案，確認還有 49 張再繼續。若要保留編號與姓名的配對，請在儲存時勾選包含姓名。未儲存的姓名無法從檔案復原。</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">常見問題</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">可以使用自訂名字或數字嗎？</summary>
@@ -687,8 +687,30 @@
 <script type="application/json" id="pdraw-labels">{"lang":"zh-tw","prize":"獎品","del":"刪除","first":"頭獎","second":"二獎","count":"人數","open":"分獎項抽獎","edit":"編輯剩餘獎項","up":"上移","order":"抽出順序","winner":"中獎人或票號","invalid":"可設定 1 至 40 列，每列請填入獎項名稱與大於零的整數。","short":"剩餘票數不足，請減少中獎人數。","next":"下一個獎項","done":"所有獎項都已抽完","linked":{"code":"抽獎編號","name":"姓名","sheet":"中獎者姓名"},"columns":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"pending":"待領取","error":"請確認欄位與代碼。最多可管理20,000筆紀錄。"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <!--tn-script--><script type="application/json" id="tn-copy">{"code":"抽獎編號","connected":"已將 {n} 個編號與姓名配對","confirm":"要解除接下來抽獎的姓名連結嗎？編號會保留，先前中獎者的姓名仍會匯出至 Excel。","missing":"請選擇不同的兩欄，每一列都要填寫編號和姓名。","repeat":"編號重複。每張抽獎券都要有不同的編號。","limit":"一次最多 10,000 列，每格最多 32,767 個字元。","replace":"取代目前的清單"}</script>
-<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=534442281d"></script>
-<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中獎紀錄" data-href="/zh-tw/guides/winner-records/#records" data-blocked="請允許網站儲存資料以傳送結果。" data-limit="請確認欄位與代碼。最多可管理20,000筆紀錄。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=5d87cd579e"></script>
+<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=55a771bbf6"></script>
+<!--/pdraw-ui--><!--df-body--><dialog id="draw-file-dialog" data-clarity-mask="true" aria-labelledby="draw-file-title" dir="ltr" data-loss="切換語言可能會遺失目前的名單和紀錄。要繼續嗎？">
+<div class="draw-file-header"><h2 id="draw-file-title">儲存或開啟</h2><button type="button" aria-label="取消" id="draw-file-close"><svg class="rp-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<dl>
+<div><dt>可抽取</dt><dd id="draw-file-ready" dir="ltr"></dd></div>
+<div><dt>抽籤紀錄</dt><dd id="draw-file-rounds"></dd></div>
+<div><dt>剩餘獎項種類</dt><dd id="draw-file-prizes"></dd></div>
+</dl>
+<section id="draw-file-actions">
+<label id="draw-file-opt" hidden><input id="draw-file-include" type="checkbox" aria-describedby="draw-file-privacy">一併儲存與編號配對的姓名</label>
+<p id="draw-file-privacy">目前分頁的名單、紀錄與剩餘獎項會儲存在裝置上。直接輸入的姓名不會加密。JSON 檔案可以編輯，無法作為抽獎結果的證明。</p>
+<button type="button" id="draw-file-save" aria-describedby="draw-file-privacy"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>儲存進度</span></button>
+<button type="button" id="draw-file-open" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>開啟抽獎檔案</span></button>
+<input type="file" id="draw-file-file" hidden accept=".json,application/json">
+</section>
+<section id="draw-file-preview" hidden>
+<p id="draw-file-names" hidden>這個檔案包含與編號配對的姓名。</p>
+<p id="draw-file-warning">檔案內容將取代目前的名單、抽獎紀錄與獎項設定。</p>
+<button type="button" id="draw-file-apply" aria-describedby="draw-file-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>使用此檔案繼續</span></button>
+<button type="button" id="draw-file-cancel" ><span>取消</span></button>
+</section>
+<p id="draw-file-error" hidden role="alert" data-bad="請選擇用本抽獎工具儲存的 JSON 檔案。目前的抽獎沒有變動。" data-limit="檔案上限為 4 MB，名單和紀錄各限 10,000 筆。請縮短過長的項目。"></p>
+</dialog>
+<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中獎紀錄" data-href="/zh-tw/guides/winner-records/#records" data-blocked="請允許網站儲存資料以傳送結果。" data-limit="請確認欄位與代碼。最多可管理20,000筆紀錄。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=383703137a"></script>
   <nav aria-label="相關工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相關工具</strong>
     <a href="/zh-tw/" style="margin-right:12px">轉盤</a>

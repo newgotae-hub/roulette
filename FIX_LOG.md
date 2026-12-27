@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-27
 
+### Resume a draw without returning past winners
+
+- Keep each mode's previous winners out when a host edits, reorders, temporarily clears or switches lists. Reset explicitly restores eligibility without deleting the record. Generating a fresh ticket range honors the host's own exclusion choice.
+- Add a local JSON save and open dialog in the draw history for all 18 languages. Preview counts before replacement and recover the active pool, prior draws, remaining prize tiers and settings. Linked names are opt-in. Directly typed text stays readable. No future results are stored.
+- scripts/check-draw-file.js covers 5,150 eligibility cases, 43 invalid states and 10,000 winners. Tested real files, cancellation, all languages at 320px, and a Korean draw resumed in English without picking the same ticket twice.
+
 ### Keep names off the public lucky draw
 
 - The optional two-column Excel import pairs a unique ticket with a name. Preserve leading zeros and separate entries with the same name. Require a column choice for missing or ambiguous ticket headings, and block duplicate tickets and incomplete pairs.

@@ -1109,6 +1109,7 @@
     locale: detectLocale(),
     mode: 'basic',
     directory: null,
+    used: {basic:new Set(),custom:new Set()},
     pool: [],
     availableIds: [],
     currentResult: [],
@@ -1242,6 +1243,8 @@
     apply.addEventListener('click',()=>{
       const pool=preview();
       if(!pool||state.drawing||state.directory)return;
+      // Creating a new range honors this dialog's explicit exclusion settings.
+      state.used.custom.clear();
       if(window.RPickPaste)window.RPickPaste.replace(ui.inpCustomList,pool);
       else ui.inpCustomList.value=pool.join('\n');
       ui.inpCustomList.scrollTop=0;
@@ -1630,9 +1633,9 @@
 
   function initEngine(pool) {
     cancelAnimationFrame(state.raf);
-    const r = getBallRadius(pool.length);
+    const r = getBallRadius(state.availableIds.length);
     // Large custom lists still draw from the complete pool. Bound canvas work only.
-    state.balls = pool.slice(0, 160).map((label, idx) => new Ball(idx, label, r));
+    state.balls = state.availableIds.slice(0, 160).map(id => new Ball(id, pool[id], r));
     loop();
   }
 
@@ -1646,42 +1649,36 @@
     return unique;
   }
 
+  function eligibleIds(){
+    const used=state.used[state.mode];
+    if(window.PickDrawFile)return window.PickDrawFile.eligible(state.pool,used);
+    return state.pool.flatMap((name,i)=>used.has(name)?[]:[i]);
+  }
+
   function syncCustomPoolSmooth() {
-    if(state.prizes||state.drawing)return;
+    if(state.prizes||state.drawing||state.directory)return;
     state.currentPrize='';
-    const nextPool = customPool();
-    const radius = getBallRadius(nextPool.length);
-
-    if (!state.balls.length) {
-      state.pool = nextPool;
-      state.availableIds = nextPool.map((_, i) => i);
-      state.currentResult = [];
-      renderSlots([]);
-      initEngine(nextPool);
-      return;
-    }
-
-    const oldByLabel = new Map(state.balls.map((b) => [b.label, b]));
-    const nextBalls = nextPool.slice(0, 160).map((label, idx) => {
-      const existing = oldByLabel.get(String(label));
-      if (existing) {
-        existing.id = idx;
-        existing.label = String(label);
-        existing.color = ballColors[idx % ballColors.length];
-        if (existing.state === 'drawn') existing.state = 'mixing';
-        existing.r = radius;
-        return existing;
-      }
-      const ball = new Ball(idx, label, radius);
-      return ball;
+    state.pool=customPool();
+    state.availableIds=eligibleIds();
+    state.currentResult=[];
+    const radius=getBallRadius(state.availableIds.length);
+    const oldByLabel=new Map(state.balls.map(b=>[b.label,b]));
+    state.balls=state.availableIds.slice(0,160).map(id=>{
+      const label=state.pool[id],existing=oldByLabel.get(label);
+      if(!existing)return new Ball(id,label,radius);
+      existing.id=id;
+      existing.color=ballColors[id%ballColors.length];
+      existing.r=radius;
+      return existing;
     });
-
-    state.pool = nextPool;
-    state.availableIds = nextPool.map((_, i) => i);
-    state.currentResult = [];
-    state.balls = nextBalls;
     renderSlots([]);
-    if (!state.raf) loop();
+    if(!state.raf)loop();
+  }
+
+  function resetPool(){
+    if(state.prizes||state.drawing)return;
+    state.used[state.mode].clear();
+    preparePool();
   }
 
   function preparePool() {
@@ -1694,7 +1691,7 @@
     } else {
       state.pool = customPool();
     }
-    state.availableIds = state.pool.map((_, i) => i);
+    state.availableIds = eligibleIds();
     state.currentResult = [];
     renderSlots([]);
     initEngine(state.pool);
@@ -1702,6 +1699,11 @@
 
   function switchTab(mode) {
     if (state.prizes || state.drawing || state.directory && mode!=='custom' || (state.mode === mode && ui.tabBasicBtn.hasAttribute('aria-pressed'))) return;
+    showMode(mode);
+    preparePool();
+  }
+
+  function showMode(mode){
     state.mode = mode;
     ui.tabBasicBtn.setAttribute('aria-pressed', String(mode === 'basic'));
     ui.tabCustomBtn.setAttribute('aria-pressed', String(mode === 'custom'));
@@ -1718,7 +1720,45 @@
     }
     applyModeHeading();
     updateCustomHint();
-    preparePool();
+  }
+
+  function readSession(){
+    const {mode,pool,directory,history,prizes}=state;
+    const basic=mode==='basic';
+    const count=Number(ui.prizes?.regularCount?.(basic)??(basic?ui.inpDrawBasic:ui.inpDrawCustom).value);
+    const drawCount=Number.isSafeInteger(count)&&count>=1&&count<=(basic?100:10000)?count:1;
+    return {mode,pool,used:state.used[mode],directory,history,prizes,drawCount,
+      order:state.sortMode,speed:Number(ui.sliderSpeed.value),prize:state.currentPrize,
+      last:state.currentResult.map(item=>item.label),customPresent:!!ui.inpCustomList.value.trim()};
+  }
+
+  function restoreSession(data){
+    if(state.drawing)return;
+    const {directory,used,availableIds,currentResult}=window.PickDrawFile.recover(data);
+    const basic=data.mode==='basic';
+    state.prizes=null;
+    state.directory=null;
+    ui.prizes?.update();
+    // Files store just the active pool. Clear any stale values on the other tab.
+    ui.inpTotal.value=basic?String(data.pool.length):ui.inpTotal.defaultValue;
+    ui.inpDrawBasic.value=basic?String(data.drawCount):ui.inpDrawBasic.defaultValue;
+    ui.inpDrawCustom.value=basic?ui.inpDrawCustom.defaultValue:String(data.drawCount);
+    const custom=basic?[]:data.pool;
+    if(window.RPickPaste)window.RPickPaste.replace(ui.inpCustomList,custom);
+    else ui.inpCustomList.value=custom.join('\n');
+    ui.inpCustomList.scrollTop=0;
+    const note=document.getElementById('ticket-unique');
+    if(note)note.hidden=true;
+    ui.sliderSpeed.value=String(data.speed);
+    updateSpeedLabel();
+    state.used={basic:new Set(),custom:new Set()};
+    state.used[data.mode]=used;
+    Object.assign(state,{pool:data.pool,availableIds,directory,history:data.history,
+      currentResult,currentPrize:data.prize,prizes:data.prizes,sortMode:data.order,quickMode:false});
+    showMode(data.mode);
+    renderHistory();
+    renderSlots(state.currentResult);
+    initEngine(state.pool);
   }
 
   function getDrawCount() {
@@ -1749,6 +1789,9 @@
     for (const button of [ui.tabBasicBtn, ui.tabCustomBtn, ui.sliderSpeed]) button.disabled = state.drawing;
     ui.prizes?.update();
     ui.directory?.update();
+    ui.files?.lock(state.drawing);
+    const keep=document.getElementById('draw-file-hint');
+    if(keep)keep.hidden=!!state.prizes||!state.used[state.mode].size;
   }
 
   function getResultBallVisual(id) {
@@ -1988,6 +2031,7 @@
     const save = [...state.currentResult];
     if(save.length){
       const results=save.map(r=>r.label);
+      for(const name of results)state.used[state.mode].add(name);
       const row={time,prize:state.currentPrize,results};
       if(state.directory&&state.mode==='custom')row.people=window.PickTicketNames.match(state.directory,results);
       state.history.push(row);
@@ -2096,8 +2140,8 @@
       if(state.drawing){state.quickMode=true;ui.btnQuick.disabled=true;return}
       drawSequence(true);
     });
-    ui.btnReset.addEventListener('click', preparePool);
-    if (ui.btnResetMobile) ui.btnResetMobile.addEventListener('click', preparePool);
+    ui.btnReset.addEventListener('click', resetPool);
+    if (ui.btnResetMobile) ui.btnResetMobile.addEventListener('click', resetPool);
 
     ui.btnSortOrder.addEventListener('click', () => { state.sortMode = 'order'; renderSlots(state.currentResult); });
     ui.btnSortAsc.addEventListener('click', () => { state.sortMode = 'asc'; renderSlots(state.currentResult); });
@@ -2130,6 +2174,7 @@
     setupTickets();
     ui.prizes=window.PickPrizes?.attach(state,ui,()=>renderSlots(state.currentResult));
     ui.directory=window.PickTicketNames?.attach(state,ui);
+    ui.files=window.PickDrawFile?.mount({read:readSession,apply:restoreSession,locked:()=>state.drawing,lang:state.locale});
     bind();
     applyI18n();
     let transferred=null;

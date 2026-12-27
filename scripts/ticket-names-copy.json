@@ -12,7 +12,7 @@
     "missing": "각 행에 번호와 이름을 모두 넣고 서로 다른 두 열을 선택하세요.",
     "repeat": "같은 번호가 두 번 나왔어요. 한 번호에 이름 하나만 연결하세요.",
     "limit": "한 번에 10,000행까지, 한 칸에 32,767자까지 입력할 수 있어요.",
-    "excel": "연결한 당첨자 이름은 Excel의 별도 시트에만 들어갑니다.",
+    "excel": "엑셀 파일에는 당첨자 이름을 정리한 별도 시트가 있어요.",
     "heading": "번호로 추첨하고 당첨자 이름은 진행자만 보려면?",
     "guide": "직접 입력에서 엑셀 두 열을 붙여넣고 ‘번호만 공개하고 이름은 엑셀에 저장’을 선택하세요. 같은 이름도 번호가 007과 008이면 별개로 추첨합니다. 열을 고를 때는 이름이 보이므로 설정을 마친 뒤 화면을 공유하세요. 007이 뽑히면 진행자는 당첨자 이름 시트에서 확인할 수 있어요. 번호 앞의 0을 유지하려면 엑셀에서도 007로 보이게 입력하세요."
   },
@@ -29,7 +29,7 @@
     "missing": "Choose two different columns and fill in both the number and the name on each row.",
     "repeat": "A ticket number occurs twice. Give each ticket a unique number.",
     "limit": "Use at most 10,000 rows and 32,767 characters per cell.",
-    "excel": "Linked winners’ names appear only on a separate Excel sheet.",
+    "excel": "The Excel file includes a separate sheet of linked winners’ names.",
     "heading": "How can I draw numbers and keep names off the screen?",
     "guide": "In Custom, paste two Excel columns and choose “Show numbers only and save names in Excel”. Tickets 007 and 008 enter separately even if the names match. Wait until you finish choosing columns to share your screen, as the names are visible during setup. If 007 wins, check the Winner names sheet. To keep leading zeros, make sure Excel displays 007 before copying."
   },
@@ -46,7 +46,7 @@
     "missing": "異なる2列を選び、各行に番号と名前の両方を入力してください。",
     "repeat": "番号が重複しています。抽選券ごとに異なる番号を使ってください。",
     "limit": "一度に10,000行、1セルあたり32,767文字までです。",
-    "excel": "連携した当選者名はExcelの別シートにのみ入ります。",
+    "excel": "当選番号に紐付けた名前はExcelの別シートに入ります。",
     "heading": "名前を公開せずに番号で抽選するには？",
     "guide": "直接入力でExcelの2列を貼り付け、番号だけを表示する設定を選びます。同姓同名でも007と008は別の抽選券です。列の選択中は名前が見えるので、設定を済ませてから画面を共有しましょう。007が当たったら「当選者名」シートで確認します。先頭の0を残すにはコピー前にExcelでも007と表示させます。"
   },
@@ -63,7 +63,7 @@
     "missing": "请选择不同的两列，每行都要填写编号和姓名。",
     "repeat": "编号重复。每张抽奖券必须有唯一的编号。",
     "limit": "最多 10,000 行，每格最多 32,767 个字符。",
-    "excel": "已关联的中奖者姓名只会出现在 Excel 的单独工作表中。",
+    "excel": "Excel 文件中有单独的工作表，列出中奖编号对应的姓名。",
     "heading": "如何按编号抽奖并隐藏姓名？",
     "guide": "在自定义输入中粘贴 Excel 的两列，选择只显示编号。即使姓名相同，007 和 008 仍是两张不同的抽奖券。选列时可以看到姓名，请设置完毕后再共享屏幕。若抽中 007，可在“中奖者姓名”表中核对。要保留开头的零，请在复制前确认 Excel 中显示的是 007。"
   },
@@ -80,7 +80,7 @@
     "missing": "請選擇不同的兩欄，每一列都要填寫編號和姓名。",
     "repeat": "編號重複。每張抽獎券都要有不同的編號。",
     "limit": "一次最多 10,000 列，每格最多 32,767 個字元。",
-    "excel": "已配對的中獎者姓名只會出現在 Excel 的獨立工作表中。",
+    "excel": "Excel 檔案的獨立工作表會列出中獎編號對應的姓名。",
     "heading": "如何用編號抽獎並隱藏姓名？",
     "guide": "在自訂輸入區貼上 Excel 的兩欄，勾選只顯示編號。同名的兩個人若分別持有 007 和 008，就會分成兩張券抽獎。選欄時看得到姓名，請設定完再分享螢幕。抽中 007 時，可到「中獎者姓名」工作表核對。若要保留開頭的零，請先確認 Excel 顯示為 007 再複製。"
   },
@@ -97,7 +97,7 @@
     "missing": "Elige dos columnas distintas con número y nombre en cada fila.",
     "repeat": "Hay un número repetido. Usa un número distinto para cada boleto.",
     "limit": "El límite es de 10.000 filas y 32.767 caracteres por celda.",
-    "excel": "Los nombres vinculados de quienes ganen solo aparecen en una hoja aparte de Excel.",
+    "excel": "El archivo de Excel incluye una hoja aparte con los nombres de los ganadores vinculados a los boletos.",
     "heading": "¿Cómo sorteo números sin mostrar los nombres?",
     "guide": "Pega dos columnas de Excel en la entrada personalizada y elige mostrar solo números. Los boletos 007 y 008 participan por separado aunque coincidan los nombres. Termina de elegir las columnas antes de compartir la pantalla, ya que durante ese paso se ven los nombres. Si sale el 007, consulta la hoja Nombres de ganadores. Para conservar los ceros, comprueba que Excel muestre 007 al copiar."
   },
@@ -114,7 +114,7 @@
     "missing": "Escolha duas colunas diferentes e preencha o número e o nome em cada linha.",
     "repeat": "Há um número repetido. Use um número diferente para cada bilhete.",
     "limit": "O limite é de 10.000 linhas e 32.767 caracteres por célula.",
-    "excel": "Os nomes vinculados dos ganhadores aparecem somente em uma aba separada do Excel.",
+    "excel": "O arquivo do Excel traz uma aba separada com os nomes vinculados aos bilhetes premiados.",
     "heading": "Como sortear números sem mostrar os nomes?",
     "guide": "Na entrada personalizada, cole duas colunas do Excel e escolha mostrar só os números. Os bilhetes 007 e 008 participam separadamente mesmo que os nomes sejam iguais. Os nomes ficam visíveis durante a escolha das colunas. Termine essa etapa antes de compartilhar a tela. Se sair o 007, consulte a aba Nomes dos ganhadores. Para manter os zeros, confira se o Excel mostra 007 antes de copiar."
   },
@@ -131,7 +131,7 @@
     "missing": "Wähle zwei verschiedene Spalten. Jede Zeile benötigt eine Nummer und einen Namen.",
     "repeat": "Eine Nummer ist doppelt. Vergib für jedes Los eine eigene Nummer.",
     "limit": "Maximal 10.000 Zeilen und 32.767 Zeichen pro Zelle.",
-    "excel": "Die zugeordneten Gewinnernamen stehen nur auf einem separaten Excel-Blatt.",
+    "excel": "Die Excel-Datei enthält ein eigenes Blatt mit den Namen zu den Gewinnlosen.",
     "heading": "Wie ziehe ich Lose, ohne die Namen zu zeigen?",
     "guide": "Füge in der eigenen Liste zwei Excel-Spalten ein und wähle die Anzeige nur mit Nummern. Die Lose 007 und 008 zählen auch bei gleichem Namen einzeln. Bei der Spaltenwahl sind die Namen sichtbar. Teile den Bildschirm erst danach. Gewinnt die 007, findest du den Namen im Blatt „Gewinnernamen“. Für führende Nullen muss in Excel bereits vor dem Kopieren 007 stehen."
   },
@@ -148,7 +148,7 @@
     "missing": "Choisissez deux colonnes distinctes avec un numéro et un nom sur chaque ligne.",
     "repeat": "Un numéro apparaît deux fois. Utilisez un numéro unique par billet.",
     "limit": "Limite de 10 000 lignes et 32 767 caractères par cellule.",
-    "excel": "Seule une feuille Excel séparée contient les noms des gagnants associés aux billets.",
+    "excel": "Le classeur Excel contient une feuille distincte pour les noms associés aux billets gagnants.",
     "heading": "Comment tirer des numéros sans afficher les noms ?",
     "guide": "Collez deux colonnes Excel dans la liste personnalisée et choisissez de ne montrer que les numéros. Les billets 007 et 008 restent distincts même si les noms sont identiques. Les noms sont visibles lors du choix des colonnes. Attendez la fin de cette étape pour partager l’écran. Si le 007 gagne, consultez la feuille « Noms des gagnants ». Pour conserver les zéros, vérifiez qu’Excel affiche 007 avant de copier."
   },
@@ -165,7 +165,7 @@
     "missing": "दो अलग कॉलम चुनें और हर पंक्ति में नंबर और नाम भरें।",
     "repeat": "एक ही नंबर दो बार है। हर टिकट को अलग नंबर दें।",
     "limit": "एक बार में 10,000 पंक्तियाँ और एक सेल में 32,767 अक्षर तक डालें।",
-    "excel": "जुड़े हुए विजेताओं के नाम सिर्फ़ Excel की एक अलग शीट में दिखते हैं।",
+    "excel": "Excel फ़ाइल में विजेता टिकटों से जुड़े नाम अलग शीट में हैं।",
     "heading": "नाम दिखाए बिना टिकट कैसे निकालें?",
     "guide": "अपनी सूची में Excel के दो कॉलम पेस्ट करके सिर्फ़ नंबर दिखाने का विकल्प चुनें। नाम एक होने पर भी 007 और 008 अलग टिकट हैं। कॉलम चुनते समय नाम दिखाई देते हैं, इसलिए उसके बाद ही स्क्रीन साझा करें। 007 निकलने पर ‘विजेताओं के नाम’ शीट देखें। शुरू के शून्य रखने के लिए कॉपी करने से पहले देख लें कि Excel में 007 दिख रहा है।"
   },
@@ -182,7 +182,7 @@
     "missing": "اختر عمودين مختلفين وأدخل رقمًا واسمًا في كل صف.",
     "repeat": "تكرر رقم تذكرة. استخدم رقمًا مختلفًا لكل تذكرة.",
     "limit": "الحد الأقصى 10,000 صف و32,767 حرفًا لكل خلية.",
-    "excel": "تظهر أسماء الفائزين المرتبطة بالتذاكر في ورقة Excel منفصلة فقط.",
+    "excel": "يحتوي ملف Excel على ورقة منفصلة للأسماء المرتبطة بالتذاكر الفائزة.",
     "heading": "كيف أسحب الأرقام من دون عرض الأسماء؟",
     "guide": "الصق عمودين من Excel في القائمة المخصصة واختر عرض الأرقام فقط. التذكرتان 007 و008 منفصلتان حتى لو تطابق الاسمان. تظهر الأسماء أثناء اختيار الأعمدة، لذا شارك الشاشة بعد إتمام الإعداد. إذا فازت التذكرة 007 فراجع ورقة «أسماء الفائزين». تأكد من ظهور 007 في Excel قبل النسخ للحفاظ على الأصفار في البداية."
   },
@@ -199,7 +199,7 @@
     "missing": "Выберите два разных столбца. В каждой строке нужны номер и имя.",
     "repeat": "Номер повторяется. У каждого билета должен быть свой номер.",
     "limit": "Не более 10 000 строк и 32 767 знаков в ячейке.",
-    "excel": "Имена победителей по связанным билетам видны только на отдельном листе Excel.",
+    "excel": "Имена владельцев выигравших билетов находятся на отдельном листе Excel.",
     "heading": "Как разыграть билеты, не показывая имена?",
     "guide": "Вставьте два столбца из Excel в свой список и выберите показ только номеров. Билеты 007 и 008 участвуют отдельно даже при совпадении имён. При выборе столбцов имена видны, поэтому включите демонстрацию экрана после настройки. Если выпал 007, откройте лист «Имена победителей». Чтобы сохранить начальные нули, перед копированием проверьте, что в Excel видно 007."
   },
@@ -216,7 +216,7 @@
     "missing": "Pilih dua kolom berbeda dan isi nomor serta nama di setiap baris.",
     "repeat": "Ada nomor ganda. Gunakan nomor yang berbeda untuk setiap tiket.",
     "limit": "Maksimal 10.000 baris dan 32.767 karakter per sel.",
-    "excel": "Nama pemenang yang ditautkan hanya muncul di lembar Excel terpisah.",
+    "excel": "Berkas Excel memuat lembar tersendiri untuk nama yang terhubung dengan tiket pemenang.",
     "heading": "Bagaimana mengundi nomor tanpa menampilkan nama?",
     "guide": "Tempel dua kolom Excel di daftar khusus dan pilih untuk menampilkan nomor saja. Tiket 007 dan 008 tetap dihitung terpisah meski namanya sama. Nama terlihat saat memilih kolom, jadi mulailah berbagi layar setelah selesai. Jika 007 menang, periksa lembar Nama pemenang. Agar angka nol di depan tetap ada, pastikan Excel menampilkan 007 sebelum menyalin."
   },
@@ -233,7 +233,7 @@
     "missing": "İki farklı sütun seçin. Her satıra numara ve ad girin.",
     "repeat": "Bir numara tekrarlanmış. Her bilete farklı bir numara verin.",
     "limit": "En fazla 10.000 satır ve hücre başına 32.767 karakter girebilirsiniz.",
-    "excel": "Eşleşen kazananların adları yalnızca ayrı bir Excel sayfasında görünür.",
+    "excel": "Excel dosyasında kazanan biletlere bağlı adlar ayrı bir sayfada yer alır.",
     "heading": "Adları göstermeden nasıl çekiliş yapabilirim?",
     "guide": "Özel listeye Excel’den iki sütun yapıştırın ve yalnızca numaraları gösterme seçeneğini seçin. Adları aynı olsa da 007 ve 008 ayrı biletlerdir. Sütun seçimi sırasında adlar görünür. Ekranı bu adımdan sonra paylaşın. 007 çıkarsa Kazananların adları sayfasına bakın. Baştaki sıfırları korumak için kopyalamadan önce Excel’de 007 yazdığını doğrulayın."
   },
@@ -250,7 +250,7 @@
     "missing": "Scegli due colonne diverse con un numero e un nome per ogni riga.",
     "repeat": "Un numero compare due volte. Assegna un numero diverso a ogni biglietto.",
     "limit": "Sono consentite fino a 10.000 righe e 32.767 caratteri per cella.",
-    "excel": "I nomi dei vincitori associati ai biglietti compaiono solo in un foglio Excel separato.",
+    "excel": "Il file Excel include un foglio separato con i nomi associati ai biglietti vincenti.",
     "heading": "Come estrarre i numeri senza mostrare i nomi?",
     "guide": "Incolla due colonne di Excel nell’elenco personalizzato e scegli di mostrare solo i numeri. I biglietti 007 e 008 partecipano separatamente anche se i nomi coincidono. Durante la scelta delle colonne i nomi sono visibili. Condividi lo schermo solo dopo. Se esce lo 007, apri il foglio Nomi dei vincitori. Per conservare gli zeri iniziali, verifica che Excel mostri 007 prima di copiare."
   },
@@ -267,7 +267,7 @@
     "missing": "Chọn hai cột khác nhau và điền đủ số vé cùng tên ở mỗi hàng.",
     "repeat": "Có số vé bị trùng. Mỗi vé cần một số riêng.",
     "limit": "Tối đa 10.000 hàng và 32.767 ký tự mỗi ô.",
-    "excel": "Tên người trúng đã liên kết chỉ xuất hiện trong một trang tính Excel riêng.",
+    "excel": "Tệp Excel có trang tính riêng cho tên gắn với vé trúng giải.",
     "heading": "Làm sao để quay số mà không hiện tên?",
     "guide": "Dán hai cột Excel vào danh sách tùy chỉnh và chọn chỉ hiện số. Vé 007 và 008 vẫn là hai vé riêng kể cả khi trùng tên. Tên xuất hiện khi chọn cột nên hãy chia sẻ màn hình sau khi thiết lập xong. Nếu vé 007 trúng, xem trang tính Tên người trúng. Muốn giữ số 0 ở đầu, hãy kiểm tra xem Excel có hiển thị 007 trước khi sao chép không."
   },
@@ -284,7 +284,7 @@
     "missing": "เลือกสองคอลัมน์ที่ต่างกันและใส่ทั้งหมายเลขและชื่อให้ครบทุกแถว",
     "repeat": "พบหมายเลขซ้ำ ให้ใช้หมายเลขที่ต่างกันสำหรับบัตรแต่ละใบ",
     "limit": "รองรับไม่เกิน 10,000 แถว และ 32,767 ตัวอักษรต่อเซลล์",
-    "excel": "ชื่อผู้ชนะที่จับคู่ไว้จะแสดงเฉพาะในชีต Excel แยกต่างหาก",
+    "excel": "ไฟล์ Excel มีชีตแยกสำหรับชื่อที่เชื่อมกับบัตรที่ถูกรางวัล",
     "heading": "จะจับรางวัลด้วยหมายเลขโดยไม่แสดงชื่อได้อย่างไร",
     "guide": "วางข้อมูลสองคอลัมน์จาก Excel ในรายการที่กำหนดเอง แล้วเลือกแสดงเฉพาะหมายเลข แม้ชื่อซ้ำกัน บัตร 007 และ 008 ก็ยังเป็นคนละใบ ระหว่างเลือกคอลัมน์จะเห็นชื่อ จึงควรแชร์หน้าจอหลังตั้งค่าเสร็จ หาก 007 ชนะ ให้ดูชีตชื่อผู้ชนะ หากต้องการเก็บเลขศูนย์นำหน้า ให้ตรวจว่า Excel แสดง 007 ก่อนคัดลอก"
   },
@@ -301,7 +301,7 @@
     "missing": "Kies twee verschillende kolommen en vul op elke rij een nummer en een naam in.",
     "repeat": "Een nummer komt twee keer voor. Geef elk lot een eigen nummer.",
     "limit": "Maximaal 10.000 rijen en 32.767 tekens per cel.",
-    "excel": "De gekoppelde namen van winnaars staan alleen op een apart Excel-blad.",
+    "excel": "Het Excel-bestand bevat een apart blad met de namen bij de winnende loten.",
     "heading": "Hoe trek ik lotnummers zonder namen te tonen?",
     "guide": "Plak twee Excel-kolommen in je eigen lijst en kies ervoor alleen nummers te tonen. De loten 007 en 008 doen apart mee, ook als de namen gelijk zijn. Bij het kiezen van de kolommen zijn de namen zichtbaar. Deel pas daarna je scherm. Wint 007, kijk dan op het blad Namen van winnaars. Controleer voor het kopiëren of Excel 007 toont om de voorloopnullen te behouden."
   }

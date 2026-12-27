@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/vi.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/vi.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -420,7 +420,7 @@
 <button type="button" id="pdraw-leave">Về chế độ bốc thăm thường</button>
 <p id="pdraw-help">Trở về chế độ bốc thăm thường để sửa danh sách. Vé đã trúng vẫn được loại ra.</p>
 </div>
-</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+</section><!--/pdraw-start--><!--df-hint--><p id="draw-file-hint" hidden>Khi sửa danh sách, người đã trúng vẫn bị loại. Đặt lại để họ tham gia lại mà vẫn giữ lịch sử.</p><!--/df-hint--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">Tổng bóng (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -506,12 +506,12 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">Lịch sử</span>
               </h2>
-              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="Lưu tất cả vào Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--df-toggle--><button type="button" id="draw-file-toggle" aria-controls="draw-file-dialog" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Lưu hoặc mở</span></button><!--/df-toggle--><!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="Lưu tất cả vào Excel" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">Xuất CSV</span>
               </button>
             </div>
-            <!--tn-export--><p id="tn-export" role="status" hidden>Tên người trúng đã liên kết chỉ xuất hiện trong một trang tính Excel riêng.</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
+            <!--tn-export--><p id="tn-export" role="status" hidden>Tệp Excel có trang tính riêng cho tên gắn với vé trúng giải.</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
           </div>
         </div>
 
@@ -520,7 +520,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>Cách loại các vé chưa phát</h2><p>Với vé từ <bdi dir="ltr">A-0101</bdi> đến <bdi dir="ltr">A-0120</bdi>, nhập 0101 và 0120 cùng tiền tố <bdi dir="ltr">A-</bdi>. Loại 104 và <bdi dir="ltr">108-110</bdi> để còn 16 trong 20 vé. Sau khi bốc hai vé, còn 14 vé cho lượt sau. Khi tạo lại danh sách, chọn loại các vé đã trúng trong lịch sử. <bdi dir="ltr">A-0104</bdi> và <bdi dir="ltr">B-0104</bdi> là hai vé khác nhau.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Làm sao để bốc nhiều giải mà không trùng vé?</h2><p>Với 50 vé, hãy đặt một người trúng giải nhất và ba người trúng giải nhì. Bốc lần đầu rồi kiểm tra kết quả. Khi nhấn lần nữa, hệ thống sẽ chọn ba trong 49 vé còn lại. Bạn có thể sửa các giải tiếp theo mà vẫn giữ kết quả trước đó. Mỗi hàng trong tệp Excel ghi một người trúng và giải thưởng tương ứng.</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>Làm sao để quay số mà không hiện tên?</h2><p>Dán hai cột Excel vào danh sách tùy chỉnh và chọn chỉ hiện số. Vé 007 và 008 vẫn là hai vé riêng kể cả khi trùng tên. Tên xuất hiện khi chọn cột nên hãy chia sẻ màn hình sau khi thiết lập xong. Nếu vé 007 trúng, xem trang tính Tên người trúng. Muốn giữ số 0 ở đầu, hãy kiểm tra xem Excel có hiển thị 007 trước khi sao chép không.</p></article><!--/tn-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>Cách loại các vé chưa phát</h2><p>Với vé từ <bdi dir="ltr">A-0101</bdi> đến <bdi dir="ltr">A-0120</bdi>, nhập 0101 và 0120 cùng tiền tố <bdi dir="ltr">A-</bdi>. Loại 104 và <bdi dir="ltr">108-110</bdi> để còn 16 trong 20 vé. Sau khi bốc hai vé, còn 14 vé cho lượt sau. Khi tạo lại danh sách, chọn loại các vé đã trúng trong lịch sử. <bdi dir="ltr">A-0104</bdi> và <bdi dir="ltr">B-0104</bdi> là hai vé khác nhau.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Làm sao để bốc nhiều giải mà không trùng vé?</h2><p>Với 50 vé, hãy đặt một người trúng giải nhất và ba người trúng giải nhì. Bốc lần đầu rồi kiểm tra kết quả. Khi nhấn lần nữa, hệ thống sẽ chọn ba trong 49 vé còn lại. Bạn có thể sửa các giải tiếp theo mà vẫn giữ kết quả trước đó. Mỗi hàng trong tệp Excel ghi một người trúng và giải thưởng tương ứng.</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>Làm sao để quay số mà không hiện tên?</h2><p>Dán hai cột Excel vào danh sách tùy chỉnh và chọn chỉ hiện số. Vé 007 và 008 vẫn là hai vé riêng kể cả khi trùng tên. Tên xuất hiện khi chọn cột nên hãy chia sẻ màn hình sau khi thiết lập xong. Nếu vé 007 trúng, xem trang tính Tên người trúng. Muốn giữ số 0 ở đầu, hãy kiểm tra xem Excel có hiển thị 007 trước khi sao chép không.</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>Làm sao bốc tiếp giải sau khi nghỉ?</h2><p>Sau khi bốc giải nhất trong 50 vé, hãy lưu tiến độ trong mục lịch sử. Mở tệp trên thiết bị khác và kiểm tra xem có còn 49 vé trước khi tiếp tục. Muốn giữ tên gắn với số vé, hãy chọn mục này khi lưu. Bạn không thể khôi phục tên đã bỏ qua từ tệp.</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Có thể dùng tên/số tùy chỉnh không?</summary>
@@ -687,8 +687,30 @@
 <script type="application/json" id="pdraw-labels">{"lang":"vi","prize":"Phần thưởng","del":"Xóa","first":"Giải nhất","second":"Giải nhì","count":"Số người","open":"Bốc thăm theo giải","edit":"Sửa các giải còn lại","up":"Chuyển lên","order":"Thứ tự bốc","winner":"Người trúng hoặc vé","invalid":"Nhập từ 1 đến 40 hàng. Mỗi hàng cần có tên giải và một số nguyên lớn hơn 0.","short":"Số vé còn lại không đủ. Hãy giảm số người trúng.","next":"Giải tiếp theo","done":"Đã bốc xong tất cả các giải","linked":{"code":"Số vé","name":"Tên","sheet":"Tên người trúng"},"columns":["Lượt","Mã tham gia","Giờ","Phần thưởng","Nhận quà"],"pending":"Đang chờ","error":"Kiểm tra cột và mã. Tối đa 20.000 bản ghi."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <!--tn-script--><script type="application/json" id="tn-copy">{"code":"Số vé","connected":"Đã ghép {n} vé với tên","confirm":"Bỏ liên kết tên cho các lượt tiếp theo? Số vé vẫn còn và Excel vẫn có tên người trúng trước đó.","missing":"Chọn hai cột khác nhau và điền đủ số vé cùng tên ở mỗi hàng.","repeat":"Có số vé bị trùng. Mỗi vé cần một số riêng.","limit":"Tối đa 10.000 hàng và 32.767 ký tự mỗi ô.","replace":"Thay thế danh sách hiện tại"}</script>
-<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=534442281d"></script>
-<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Quản lý người trúng" data-href="/vi/guides/winner-records/#records" data-blocked="Cho phép trang web lưu dữ liệu để chuyển kết quả." data-limit="Kiểm tra cột và mã. Tối đa 20.000 bản ghi."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=5d87cd579e"></script>
+<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=55a771bbf6"></script>
+<!--/pdraw-ui--><!--df-body--><dialog id="draw-file-dialog" data-clarity-mask="true" aria-labelledby="draw-file-title" dir="ltr" data-loss="Đổi ngôn ngữ có thể làm mất danh sách và lịch sử. Tiếp tục?">
+<div class="draw-file-header"><h2 id="draw-file-title">Lưu hoặc mở</h2><button type="button" aria-label="Hủy" id="draw-file-close"><svg class="rp-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<dl>
+<div><dt>Dự thưởng</dt><dd id="draw-file-ready" dir="ltr"></dd></div>
+<div><dt>Lịch sử</dt><dd id="draw-file-rounds"></dd></div>
+<div><dt>Số hạng giải còn lại</dt><dd id="draw-file-prizes"></dd></div>
+</dl>
+<section id="draw-file-actions">
+<label id="draw-file-opt" hidden><input id="draw-file-include" type="checkbox" aria-describedby="draw-file-privacy">Lưu cả tên gắn với số vé</label>
+<p id="draw-file-privacy">Danh sách đang dùng, lịch sử và các giải còn lại sẽ được lưu trên thiết bị này. Tên nhập trực tiếp không được mã hóa. Tệp JSON có thể chỉnh sửa nên không dùng để chứng minh kết quả.</p>
+<button type="button" id="draw-file-save" aria-describedby="draw-file-privacy"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Lưu tiến độ</span></button>
+<button type="button" id="draw-file-open" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Mở tệp bốc thăm</span></button>
+<input type="file" id="draw-file-file" hidden accept=".json,application/json">
+</section>
+<section id="draw-file-preview" hidden>
+<p id="draw-file-names" hidden>Tệp này có tên gắn với số vé.</p>
+<p id="draw-file-warning">Tệp sẽ thay thế danh sách, lịch sử và thiết lập giải thưởng hiện tại.</p>
+<button type="button" id="draw-file-apply" aria-describedby="draw-file-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Tiếp tục với tệp này</span></button>
+<button type="button" id="draw-file-cancel" ><span>Hủy</span></button>
+</section>
+<p id="draw-file-error" hidden role="alert" data-bad="Hãy chọn tệp JSON đã lưu bằng công cụ bốc thăm này. Lượt bốc thăm hiện tại không thay đổi." data-limit="Tối đa 4 MB, 10.000 mục và 10.000 kết quả. Hãy rút ngắn các mục quá dài."></p>
+</dialog>
+<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Quản lý người trúng" data-href="/vi/guides/winner-records/#records" data-blocked="Cho phép trang web lưu dữ liệu để chuyển kết quả." data-limit="Kiểm tra cột và mã. Tối đa 20.000 bản ghi."></script><!--/record-entry--><script src="/assets/js/lotto.js?v=383703137a"></script>
   <nav aria-label="Công cụ liên quan" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Công cụ liên quan</strong>
     <a href="/vi/" style="margin-right:12px">Vòng quay</a>

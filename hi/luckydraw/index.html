@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/hi.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/hi.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -420,7 +420,7 @@
 <button type="button" id="pdraw-leave">सामान्य ड्रॉ पर लौटें</button>
 <p id="pdraw-help">सूची बदलने के लिए सामान्य ड्रॉ पर लौटें। जीत चुके टिकट बाहर ही रहेंगे।</p>
 </div>
-</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+</section><!--/pdraw-start--><!--df-hint--><p id="draw-file-hint" hidden>सूची बदलने पर भी विजेता बाहर रहेंगे। रीसेट करने पर वे फिर शामिल होंगे और इतिहास बना रहेगा।</p><!--/df-hint--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">कुल बॉल (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -506,12 +506,12 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">इतिहास</span>
               </h2>
-              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="सब Excel में सहेजें" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--df-toggle--><button type="button" id="draw-file-toggle" aria-controls="draw-file-dialog" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>सेव करें या खोलें</span></button><!--/df-toggle--><!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="सब Excel में सहेजें" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">CSV निर्यात</span>
               </button>
             </div>
-            <!--tn-export--><p id="tn-export" role="status" hidden>जुड़े हुए विजेताओं के नाम सिर्फ़ Excel की एक अलग शीट में दिखते हैं।</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
+            <!--tn-export--><p id="tn-export" role="status" hidden>Excel फ़ाइल में विजेता टिकटों से जुड़े नाम अलग शीट में हैं।</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
           </div>
         </div>
 
@@ -520,7 +520,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>बिना बाँटे टिकट कैसे हटाएँ</h2><p><bdi dir="ltr">A-0101</bdi> से <bdi dir="ltr">A-0120</bdi> तक के लिए 0101 और 0120 भरें और उपसर्ग <bdi dir="ltr">A-</bdi> रखें। 104 और <bdi dir="ltr">108-110</bdi> हटाने से 20 में से 16 टिकट बचेंगे। दो टिकट निकालने के बाद 14 बचेंगे। सूची फिर बनाते समय पुराने विजेता हटाने के लिए इतिहास का विकल्प चुनें। <bdi dir="ltr">A-0104</bdi> और <bdi dir="ltr">B-0104</bdi> अलग टिकट हैं।</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>एक टिकट को दोबारा चुने बिना कई इनाम कैसे बाँटें?</h2><p>अगर 50 टिकट हैं तो पहले इनाम के लिए एक और दूसरे के लिए तीन विजेता तय करें। पहला ड्रॉ करके नतीजा देखें। दोबारा दबाने पर बचे हुए 49 टिकटों में से तीन चुने जाएँगे। आप बाकी इनाम बदल सकते हैं। पिछले नतीजे सुरक्षित रहेंगे। Excel फ़ाइल की हर पंक्ति में एक विजेता और उसका इनाम दिखेगा।</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>नाम दिखाए बिना टिकट कैसे निकालें?</h2><p>अपनी सूची में Excel के दो कॉलम पेस्ट करके सिर्फ़ नंबर दिखाने का विकल्प चुनें। नाम एक होने पर भी 007 और 008 अलग टिकट हैं। कॉलम चुनते समय नाम दिखाई देते हैं, इसलिए उसके बाद ही स्क्रीन साझा करें। 007 निकलने पर ‘विजेताओं के नाम’ शीट देखें। शुरू के शून्य रखने के लिए कॉपी करने से पहले देख लें कि Excel में 007 दिख रहा है।</p></article><!--/tn-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">सामान्य प्रश्न</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>बिना बाँटे टिकट कैसे हटाएँ</h2><p><bdi dir="ltr">A-0101</bdi> से <bdi dir="ltr">A-0120</bdi> तक के लिए 0101 और 0120 भरें और उपसर्ग <bdi dir="ltr">A-</bdi> रखें। 104 और <bdi dir="ltr">108-110</bdi> हटाने से 20 में से 16 टिकट बचेंगे। दो टिकट निकालने के बाद 14 बचेंगे। सूची फिर बनाते समय पुराने विजेता हटाने के लिए इतिहास का विकल्प चुनें। <bdi dir="ltr">A-0104</bdi> और <bdi dir="ltr">B-0104</bdi> अलग टिकट हैं।</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>एक टिकट को दोबारा चुने बिना कई इनाम कैसे बाँटें?</h2><p>अगर 50 टिकट हैं तो पहले इनाम के लिए एक और दूसरे के लिए तीन विजेता तय करें। पहला ड्रॉ करके नतीजा देखें। दोबारा दबाने पर बचे हुए 49 टिकटों में से तीन चुने जाएँगे। आप बाकी इनाम बदल सकते हैं। पिछले नतीजे सुरक्षित रहेंगे। Excel फ़ाइल की हर पंक्ति में एक विजेता और उसका इनाम दिखेगा।</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>नाम दिखाए बिना टिकट कैसे निकालें?</h2><p>अपनी सूची में Excel के दो कॉलम पेस्ट करके सिर्फ़ नंबर दिखाने का विकल्प चुनें। नाम एक होने पर भी 007 और 008 अलग टिकट हैं। कॉलम चुनते समय नाम दिखाई देते हैं, इसलिए उसके बाद ही स्क्रीन साझा करें। 007 निकलने पर ‘विजेताओं के नाम’ शीट देखें। शुरू के शून्य रखने के लिए कॉपी करने से पहले देख लें कि Excel में 007 दिख रहा है।</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>विराम के बाद अगले पुरस्कार से कैसे शुरू करें?</h2><p>50 टिकटों में से पहला पुरस्कार निकालने के बाद इतिहास में जाकर प्रगति सेव करें। दूसरे डिवाइस पर फ़ाइल खोलें और आगे बढ़ने से पहले देखें कि 49 टिकट बचे हैं। टिकट से जुड़े नाम रखने के लिए सेव करते समय उस विकल्प को चुनें। जो नाम सेव नहीं किए उन्हें फ़ाइल से वापस नहीं लाया जा सकता।</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">सामान्य प्रश्न</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">क्या मैं कस्टम नाम या नंबर उपयोग कर सकता हूँ?</summary>
@@ -687,8 +687,30 @@
 <script type="application/json" id="pdraw-labels">{"lang":"hi","prize":"पुरस्कार","del":"हटाएँ","first":"पहला इनाम","second":"दूसरा इनाम","count":"लोग","open":"इनाम के हिसाब से ड्रॉ","edit":"बाकी इनाम बदलें","up":"ऊपर ले जाएँ","order":"ड्रॉ का क्रम","winner":"विजेता या टिकट","invalid":"1 से 40 पंक्तियाँ भरें। हर पंक्ति में नाम और 1 या उससे बड़ी पूर्ण संख्या लिखें।","short":"बचे हुए टिकट कम हैं। विजेताओं की संख्या घटाएँ।","next":"अगला इनाम","done":"सभी इनामों के ड्रॉ पूरे हो गए","linked":{"code":"टिकट नंबर","name":"नाम","sheet":"विजेताओं के नाम"},"columns":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"pending":"बाकी","error":"कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <!--tn-script--><script type="application/json" id="tn-copy">{"code":"टिकट नंबर","connected":"{n} टिकट नाम से जुड़े हैं","confirm":"आगे के ड्रॉ से नाम अलग करें? नंबर रहेंगे और पहले के विजेताओं के नाम Excel में मिलेंगे।","missing":"दो अलग कॉलम चुनें और हर पंक्ति में नंबर और नाम भरें।","repeat":"एक ही नंबर दो बार है। हर टिकट को अलग नंबर दें।","limit":"एक बार में 10,000 पंक्तियाँ और एक सेल में 32,767 अक्षर तक डालें।","replace":"मौजूदा सूची बदलें"}</script>
-<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=534442281d"></script>
-<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=5d87cd579e"></script>
+<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=55a771bbf6"></script>
+<!--/pdraw-ui--><!--df-body--><dialog id="draw-file-dialog" data-clarity-mask="true" aria-labelledby="draw-file-title" dir="ltr" data-loss="भाषा बदलने पर सूची और इतिहास मिट सकते हैं। जारी रखें?">
+<div class="draw-file-header"><h2 id="draw-file-title">सेव करें या खोलें</h2><button type="button" aria-label="रद्द करें" id="draw-file-close"><svg class="rp-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<dl>
+<div><dt>ड्रॉ में शामिल</dt><dd id="draw-file-ready" dir="ltr"></dd></div>
+<div><dt>इतिहास</dt><dd id="draw-file-rounds"></dd></div>
+<div><dt>बची हुई पुरस्कार श्रेणियाँ</dt><dd id="draw-file-prizes"></dd></div>
+</dl>
+<section id="draw-file-actions">
+<label id="draw-file-opt" hidden><input id="draw-file-include" type="checkbox" aria-describedby="draw-file-privacy">टिकट नंबर से जुड़े नाम भी सेव करें</label>
+<p id="draw-file-privacy">मौजूदा सूची, इतिहास और बचे हुए पुरस्कार इस डिवाइस पर सेव होंगे। सीधे लिखे गए नाम बिना एन्क्रिप्शन के सेव होते हैं। JSON फ़ाइल बदली जा सकती है, इसलिए यह नतीजे का प्रमाण नहीं है।</p>
+<button type="button" id="draw-file-save" aria-describedby="draw-file-privacy"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>प्रगति सेव करें</span></button>
+<button type="button" id="draw-file-open" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>ड्रॉ की फ़ाइल खोलें</span></button>
+<input type="file" id="draw-file-file" hidden accept=".json,application/json">
+</section>
+<section id="draw-file-preview" hidden>
+<p id="draw-file-names" hidden>इस फ़ाइल में टिकट नंबर से जुड़े नाम हैं।</p>
+<p id="draw-file-warning">इस फ़ाइल की सामग्री मौजूदा सूचियों, इतिहास और पुरस्कार सेटिंग की जगह लेगी।</p>
+<button type="button" id="draw-file-apply" aria-describedby="draw-file-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>इस फ़ाइल से जारी रखें</span></button>
+<button type="button" id="draw-file-cancel" ><span>रद्द करें</span></button>
+</section>
+<p id="draw-file-error" hidden role="alert" data-bad="इसी ड्रॉ टूल से सेव की गई JSON फ़ाइल चुनें। मौजूदा ड्रॉ नहीं बदला है।" data-limit="अधिकतम 4 MB, 10,000 प्रविष्टियाँ और 10,000 नतीजे। बहुत लंबी प्रविष्टियाँ छोटी करें।"></p>
+</dialog>
+<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=383703137a"></script>
   <nav aria-label="संबंधित टूल" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">संबंधित टूल</strong>
     <a href="/hi/" style="margin-right:12px">रूलेट</a>

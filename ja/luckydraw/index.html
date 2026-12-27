@@ -326,7 +326,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=04aa3dc3a9">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=e6baccebe6"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=7af9997644"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -420,7 +420,7 @@
 <button type="button" id="pdraw-leave">通常の抽選に戻る</button>
 <p id="pdraw-help">応募一覧を編集するには通常の抽選に戻ります。当選済みの番号は除外されたままです。</p>
 </div>
-</section><!--/pdraw-start--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
+</section><!--/pdraw-start--><!--df-hint--><p id="draw-file-hint" hidden>リストを編集しても当選者は除外されます。リセットで履歴を残したまま再び抽選に参加できます。</p><!--/df-hint--><div id="tab-basic" class="tab-content active flex-col p-4 space-y-4">
               <div>
                 <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">全体数 (1~100)</label>
                 <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
@@ -506,12 +506,12 @@
                 <iconify-icon icon="solar:history-linear" stroke-width="1.5" class="text-slate-400"></iconify-icon>
                 <span id="label-history-title">抽選履歴</span>
               </h2>
-              <!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="全件をExcelで保存" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
+              <!--df-toggle--><button type="button" id="draw-file-toggle" aria-controls="draw-file-dialog" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>保存・開く</span></button><!--/df-toggle--><!--pdraw-book--><button type="button" id="pdraw-excel" aria-label="全件をExcelで保存" disabled>Excel</button><!--/pdraw-book--><button id="btn-export" class="text-xs font-medium text-slate-500 hover:text-slate-900 flex items-center gap-1 transition-colors">
                 <iconify-icon icon="solar:download-minimalistic-linear" stroke-width="1.5"></iconify-icon>
                 <span id="label-btn-export">CSV保存</span>
               </button>
             </div>
-            <!--tn-export--><p id="tn-export" role="status" hidden>連携した当選者名はExcelの別シートにのみ入ります。</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
+            <!--tn-export--><p id="tn-export" role="status" hidden>当選番号に紐付けた名前はExcelの別シートに入ります。</p><!--/tn-export--><div id="history-list" class="flex-grow overflow-y-auto hide-scrollbar p-2 space-y-1 bg-white"></div>
           </div>
         </div>
 
@@ -520,7 +520,7 @@
 
     <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-        <!--ticket-guide--><article class="ticket-guide"><h2>配っていない抽選券を除く方法</h2><p>抽選券が<bdi dir="ltr">A-0101</bdi>から<bdi dir="ltr">A-0120</bdi>なら、開始を0101、終了を0120、接頭辞を<bdi dir="ltr">A-</bdi>にします。未配布の104と<bdi dir="ltr">108-110</bdi>を除けば20枚中16枚が残り、2枚引くと次回は14枚です。リストを作り直すときは当選履歴の除外を選択してください。<bdi dir="ltr">A-0104</bdi>と<bdi dir="ltr">B-0104</bdi>は別の券です。</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>同じ番号が重複しないように複数の賞品を抽選するには？</h2><p>応募券が50枚の場合、1等を1人、2等を3人に設定します。最初の抽選で1人の当選を確認してから、もう一度押すと残り49枚から3枚を選べます。残りの賞品を編集しても抽選済みの記録は残ります。Excelには当選者と賞品が1人ずつ別の行に保存されます。</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>名前を公開せずに番号で抽選するには？</h2><p>直接入力でExcelの2列を貼り付け、番号だけを表示する設定を選びます。同姓同名でも007と008は別の抽選券です。列の選択中は名前が見えるので、設定を済ませてから画面を共有しましょう。007が当たったら「当選者名」シートで確認します。先頭の0を残すにはコピー前にExcelでも007と表示させます。</p></article><!--/tn-guide--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">よくある質問</h2>
+        <!--ticket-guide--><article class="ticket-guide"><h2>配っていない抽選券を除く方法</h2><p>抽選券が<bdi dir="ltr">A-0101</bdi>から<bdi dir="ltr">A-0120</bdi>なら、開始を0101、終了を0120、接頭辞を<bdi dir="ltr">A-</bdi>にします。未配布の104と<bdi dir="ltr">108-110</bdi>を除けば20枚中16枚が残り、2枚引くと次回は14枚です。リストを作り直すときは当選履歴の除外を選択してください。<bdi dir="ltr">A-0104</bdi>と<bdi dir="ltr">B-0104</bdi>は別の券です。</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>同じ番号が重複しないように複数の賞品を抽選するには？</h2><p>応募券が50枚の場合、1等を1人、2等を3人に設定します。最初の抽選で1人の当選を確認してから、もう一度押すと残り49枚から3枚を選べます。残りの賞品を編集しても抽選済みの記録は残ります。Excelには当選者と賞品が1人ずつ別の行に保存されます。</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>名前を公開せずに番号で抽選するには？</h2><p>直接入力でExcelの2列を貼り付け、番号だけを表示する設定を選びます。同姓同名でも007と008は別の抽選券です。列の選択中は名前が見えるので、設定を済ませてから画面を共有しましょう。007が当たったら「当選者名」シートで確認します。先頭の0を残すにはコピー前にExcelでも007と表示させます。</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>休憩の後、次の賞から抽選を再開するには？</h2><p>50枚から1等を1枚引いたら、抽選履歴の保存・開くボタンから進行状況を保存します。別の端末でファイルを開き、残りが49枚か確かめてから続けます。番号と名前の紐付けを残すには、保存時に名前も含めてください。省いた名前は復元できません。</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">よくある質問</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">任意の名前や番号で抽選できますか？</summary>
@@ -687,8 +687,30 @@
 <script type="application/json" id="pdraw-labels">{"lang":"ja","prize":"景品","del":"削除","first":"1等","second":"2等","count":"人数","open":"賞品別に抽選","edit":"残りの賞品を編集","up":"上に移動","order":"抽選順","winner":"当選者または番号","invalid":"1～40行で、各行に賞品名と1以上の整数を入力してください。","short":"残りの応募数を超えています。当選人数を減らしてください。","next":"次の賞品","done":"すべての抽選が終了しました","linked":{"code":"抽選番号","name":"名前","sheet":"当選者名"},"columns":["回","参加コード","抽選時刻","景品","受取状況"],"pending":"保留","error":"列とコードを確認してください。最大20,000件までです。"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <!--tn-script--><script type="application/json" id="tn-copy">{"code":"抽選番号","connected":"{n}件の番号に名前を登録しました","confirm":"これからの抽選で名前の連携を解除しますか？番号は残り、すでに当選した人の名前はExcelに含まれます。","missing":"異なる2列を選び、各行に番号と名前の両方を入力してください。","repeat":"番号が重複しています。抽選券ごとに異なる番号を使ってください。","limit":"一度に10,000行、1セルあたり32,767文字までです。","replace":"今のリストを置き換える"}</script>
-<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=534442281d"></script>
-<!--/pdraw-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="当選記録を管理" data-href="/ja/guides/winner-records/#records" data-blocked="結果を移すにはサイトのデータ保存を許可してください。" data-limit="列とコードを確認してください。最大20,000件までです。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=5d87cd579e"></script>
+<script src="/assets/js/ticket-names.js?v=cd447d3332"></script><!--/tn-script--><script src="/assets/js/draw-prizes.js?v=55a771bbf6"></script>
+<!--/pdraw-ui--><!--df-body--><dialog id="draw-file-dialog" data-clarity-mask="true" aria-labelledby="draw-file-title" dir="ltr" data-loss="言語を変えるとリストと履歴が失われる場合があります。続けますか？">
+<div class="draw-file-header"><h2 id="draw-file-title">保存・開く</h2><button type="button" aria-label="キャンセル" id="draw-file-close"><svg class="rp-icon" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<dl>
+<div><dt>抽選対象</dt><dd id="draw-file-ready" dir="ltr"></dd></div>
+<div><dt>抽選履歴</dt><dd id="draw-file-rounds"></dd></div>
+<div><dt>残りの賞の種類</dt><dd id="draw-file-prizes"></dd></div>
+</dl>
+<section id="draw-file-actions">
+<label id="draw-file-opt" hidden><input id="draw-file-include" type="checkbox" aria-describedby="draw-file-privacy">番号と紐付けた名前も保存する</label>
+<p id="draw-file-privacy">今のタブのリスト、履歴、残りの賞を端末に保存します。直接入力した名前は暗号化されません。JSONファイルは編集できるため抽選結果の証明には使えません。</p>
+<button type="button" id="draw-file-save" aria-describedby="draw-file-privacy"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>進行状況を保存</span></button>
+<button type="button" id="draw-file-open" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>抽選ファイルを開く</span></button>
+<input type="file" id="draw-file-file" hidden accept=".json,application/json">
+</section>
+<section id="draw-file-preview" hidden>
+<p id="draw-file-names" hidden>このファイルには番号と紐付けた名前が含まれます。</p>
+<p id="draw-file-warning">現在のリスト、抽選履歴、賞の設定をファイルの内容に置き換えます。</p>
+<button type="button" id="draw-file-apply" aria-describedby="draw-file-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>このファイルで続ける</span></button>
+<button type="button" id="draw-file-cancel" ><span>キャンセル</span></button>
+</section>
+<p id="draw-file-error" hidden role="alert" data-bad="この抽選ツールで保存したJSONファイルを選んでください。現在の抽選に変更はありません。" data-limit="4MBまで、リストと履歴は各10,000件までです。長すぎる項目は短くしてください。"></p>
+</dialog>
+<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="当選記録を管理" data-href="/ja/guides/winner-records/#records" data-blocked="結果を移すにはサイトのデータ保存を許可してください。" data-limit="列とコードを確認してください。最大20,000件までです。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=383703137a"></script>
   <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>

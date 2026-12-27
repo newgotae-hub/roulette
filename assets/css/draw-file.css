@@ -1,0 +1,25 @@
+#lotto-results-panel #draw-file-toggle,#draw-file-dialog button{display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center;border:1px solid #dae1ea;border-radius:10px;min-height:42px;background:white;color:#233654;font-size:14px;font-weight:630;line-height:1.4;padding:8px 10px;overflow-wrap:anywhere}
+#lotto-results-panel #draw-file-toggle{min-height:36px;padding:5px 9px;font-size:13px}
+#lotto-results-panel :is(#draw-file-toggle,#pdraw-excel,#btn-export) svg,#draw-file-dialog button svg{flex:none}
+#lotto-results-panel #draw-file-toggle:enabled:hover,#draw-file-dialog button:enabled:hover{background:#f0f4f9}
+#lotto-controls-panel #draw-file-hint{font-size:12.5px;color:#455670;text-align:start;overflow-wrap:anywhere;line-height:1.5;margin:8px 0 0}
+#draw-file-hint[hidden],#draw-file-dialog [hidden]{display:none!important}
+#draw-file-dialog{width:min(440px,calc(100vw - 26px));max-width:calc(100% - 22px);max-height:90vh;max-height:90dvh;overflow:auto;overscroll-behavior:contain;background:#fff;color:#152138;border:1px solid #dce3ed;border-radius:20px;box-shadow:0 18px 56px #0f1b3429;margin:auto;padding:20px;text-align:start;overflow-wrap:anywhere;font-size:14px;line-height:1.5}
+#draw-file-dialog::backdrop{background:#17203754;backdrop-filter:blur(3px)}
+#draw-file-dialog .draw-file-header{display:flex;align-items:center;justify-content:space-between;gap:12px;position:static;background:transparent;padding:0;border:none;box-shadow:none;min-height:auto;height:auto}
+#draw-file-dialog h2{font-size:19px;margin:0;font-weight:710;letter-spacing:-.02em;line-height:1.4}
+#draw-file-dialog #draw-file-close{width:42px;flex:none;border:none;background:#f1f4f8;border-radius:50%}
+#draw-file-dialog dl{margin:14px 0;padding:9px 14px;background:#f3f6fa;border-radius:12px}
+#draw-file-dialog dl div{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:4px 0}
+#draw-file-dialog dt{min-width:0;color:#425370;font-size:14px}
+#draw-file-dialog dd{font-weight:670;font-variant-numeric:tabular-nums;flex:none;margin:0}
+#draw-file-dialog p{font-size:14px;line-height:1.55;color:#475771;margin:4px 0 13px}
+#draw-file-dialog #draw-file-opt{display:flex;gap:9px;font-weight:610;align-items:center;min-height:42px;cursor:pointer}
+#draw-file-opt input{width:18px;height:18px;accent-color:#263752;flex:none}
+#draw-file-dialog section button{display:flex;width:100%;margin-top:8px;min-height:44px}
+#draw-file-dialog :is(#draw-file-apply,#draw-file-save){color:#fff;background:#18233a;border-color:transparent}
+#draw-file-dialog :is(#draw-file-apply,#draw-file-save):enabled:hover{background:#32435f}
+#draw-file-dialog button:disabled,#draw-file-toggle:disabled{opacity:.5;cursor:default}
+#draw-file-dialog :is(button,input):focus-visible,#draw-file-toggle:focus-visible{outline:3px solid #456697;outline-offset:2px}
+#draw-file-dialog #draw-file-error,#draw-file-dialog #draw-file-names{color:#923d1c;margin:13px 0 0;font-weight:630}
+@media(max-width:640px){#draw-file-dialog{padding:15px}#lotto-results-panel .pdraw-history-head h2{flex:1 1 100%}#lotto-results-panel .pdraw-history-head :is(#draw-file-toggle,#btn-export,#pdraw-excel){min-height:42px;flex:1 1 auto}#lotto-results-panel #draw-file-toggle{min-height:42px}}

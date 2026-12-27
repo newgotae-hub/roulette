@@ -214,7 +214,10 @@
       current.hidden=!state.currentPrize;
       history();
     }
-    return {update,history};
+    return {update,history,regularCount(basic){
+      const index=basic?0:1;
+      return regular?regular[index]:countFields[index].value;
+    }};
   }
   return {maxTiers,validate,fromTable,example,entries,workbook,attach};
 });
