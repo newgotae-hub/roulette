@@ -7,14 +7,15 @@
 })(function(){
   'use strict';
   function read(rows,key,name,skip=false){
-    const pairs=new Map();
+    const pairs=new Map(),first=new Map();
     if(!Number.isSafeInteger(key)||!Number.isSafeInteger(name)||key===name||key<0||name<0)return {error:'missing'};
     for(let i=skip?1:0;i<rows.length;i++){
       const code=String(rows[i][key]??'').trim(),person=String(rows[i][name]??'').trim();
       if(!code&&!person)continue;
-      if(!code||!person||/[\u0000-\u001f]/u.test(code+person))return {error:'missing'};
-      if(pairs.has(code))return {error:'repeat'};
-      if(pairs.size>=10000||code.length>32767||person.length>32767)return {error:'limit'};
+      if(!code||!person||/[\u0000-\u001f]/u.test(code+person))return {error:'missing',at:i};
+      if(pairs.has(code))return {error:'repeat',at:i,first:first.get(code)};
+      if(pairs.size>=10000||code.length>32767||person.length>32767)return {error:'limit',at:i};
+      first.set(code,i);
       pairs.set(code,person);
     }
     return pairs.size?{pairs}:{error:'missing'};
@@ -68,6 +69,12 @@
     };
     function choose(ctx){
       const {data,primary,prefix,skip,swap,options,nameColumns,numberColumns,isReplacement}=ctx;
+      // A pasted table can contain blank rows and repeated column headings.
+      // Use the original row objects, never the values that might reveal a name.
+      function location(index){
+        const row=data.rows[index],i=ctx.matrix?.indexOf(row);
+        return i>=0&&t.line?t.line.replace('{n}',fmt.format(i+1)):'';
+      }
       const mode=el('mode'),select=el('person'),message=el('error');
       if(!mode||!select)return null;
       const source=document.querySelector('label[for="rp-sheet-primary"]');
@@ -116,7 +123,7 @@
         const result=primary.value&&select.value?read(data.rows,Number(primary.value),Number(select.value),skip.checked):{error:'missing'};
         const error=result.error||(!isReplacement&&!swap.checked?'replace':'');
         if(error){
-          message.textContent=t[error];
+          message.textContent=[t[error],location(result.first),location(result.at)].filter(Boolean).join(' · ');
           message.hidden=false;
           return {locked:true,values:result.pairs?Array.from(result.pairs.keys()):[]};
         }

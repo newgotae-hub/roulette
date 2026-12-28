@@ -100,7 +100,7 @@
     swap.parentElement.hidden=isReplacement;swap.checked=false;
     const columnsFor=pattern=>data.rows[0].flatMap((cell,i)=>pattern.test(cell)?[String(i)]:[]);
     const directory=kind==='tickets'?window.PickTicketNames?.choose?.({
-      data,primary,prefix,skip,swap,options,isReplacement,
+      data,primary,prefix,skip,swap,options,isReplacement,matrix,
       nameColumns:columnsFor(names),numberColumns:columnsFor(numbers)
     }):null;
     const extras=field.id==='participant-list'?window.RPWheelActions?.panel?.sheet({data,primary,prefix,skip,swap,isReplacement,dialog:dlg}):null;

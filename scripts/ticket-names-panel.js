@@ -7,7 +7,7 @@ function add(html,lang){
   const m=copy[lang];
   const wrap=(k,s)=>`<!--tn-${k}-->${s}<!--/tn-${k}-->`;
   const {code,connected,confirm,missing,repeat,limit}=m;
-  const t={code,connected,confirm,missing,repeat,limit,replace:columnCopy[lang].replace};
+  const t={line:require('./raffle-copy.json')[lang].lines[0],code,connected,confirm,missing,repeat,limit,replace:columnCopy[lang].replace};
   const head=wrap('style',`<link rel="stylesheet" href="${asset('/assets/css/ticket-names.css')}">`);
   const inp=wrap('inputs',`<div id="tn-ask" hidden>
 <label class="rp-sheet-check"><input id="tn-mode" type="checkbox" aria-controls="tn-choose">${esc(m.mode)}</label>

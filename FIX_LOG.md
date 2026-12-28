@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Identify incorrect ticket rows in pasted tables
+
+- Show source row numbers for duplicate numbers and missing fields, including blank and repeated header rows. Do not echo private names in errors.
+
 ### Stagger crowded wheel labels without changing the pointer
 
 - Give 48–165 groups alternating outer label lanes and use measured label hit boxes. Preserve the start button on short screens. Keep the hint off the names.

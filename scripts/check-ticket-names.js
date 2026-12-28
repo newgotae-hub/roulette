@@ -16,6 +16,8 @@ const invalid=[
   [[['A'.repeat(32768),'B']],0,1,'limit'],[[['1','a'.repeat(32768)]],0,1,'limit']
 ];
 for(const [table,a,b,error] of invalid)A.equal(T.read(table,a,b).error,error);
+A.deepEqual(T.read([['Code','Name'],['007','A'],['7','B'],['007','C']],0,1,true),{error:'repeat',first:1,at:3});
+A.deepEqual(T.read([['1','A'],['2','']],0,1),{error:'missing',at:1});
 const big=Array.from({length:10000},(_,i)=>[String(i),'one']);
 A.equal(T.read(big,0,1).pairs.size,10000);
 A.equal(T.read([...big,['x','B']],0,1).error,'limit');
