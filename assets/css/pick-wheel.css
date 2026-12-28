@@ -459,3 +459,11 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-step button{width:100%;min-height:46px;padding:10px;border-radius:10px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
 #rp-step-finish{margin-top:6px;color:#364a62;font-weight:600}
 #rp-step :focus-visible,#rp-step-option input:focus-visible{outline:2px solid #376195;outline-offset:2px}
+
+/* Leave room for a two-line title and a language suggestion above the
+   wheel on short portrait screens without shrinking the dial or controls. */
+@media(max-width:630px) and (max-height:610px) and (orientation:portrait){
+  body[data-rp-page=roulette] .rp-bar{padding-top:7px}
+  body[data-rp-page=roulette] .rp-main-nav{margin-top:4px}
+  body[data-rp-page=roulette] main>[data-rp-heading]{padding-block:7px}
+}

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep the spin control inside a short portrait viewport
+
+- Trim 15 px of vertical whitespace on short portrait screens with a language suggestion and a two-line title. Keep all type, dial and hit sizes unchanged. Checked 18 languages at 8 viewport sizes with duplicate names in the editor.
+
 ### Prevent score exports from silently dropping invalid values
 
 - When scores are included, return to the first malformed match score even if its editor was collapsed. Keep blank values optional, accept zero and allow names-only sharing. Checked 180 error and recovery cases and 144 sharing/privacy checks in 18 locales.
