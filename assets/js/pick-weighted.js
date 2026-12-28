@@ -15,11 +15,11 @@
     return fmt.format(n);
   }
   const probability=r=>pct(r.units/r.total);
-  let model,turns=0,busy=false,history=[],observed=null,checkpoints=[],example=true;
+  let model,turns=0,landed=null,busy=false,history=[],observed=null,checkpoints=[],example=true;
   const inputs=()=>Array.from(rows.children,row=>({name:row.querySelector('.ww-label').value,weight:row.querySelector('.ww-weight').value}));
   const snapshot=()=>({rows:inputs(),duration:Number(duration.value),history:history.slice()});
   function checkpoint(){
-    checkpoints.push({...snapshot(),example});
+    checkpoints.push({...snapshot(),example,landed});
     if(checkpoints.length>25)checkpoints.shift();
   }
   function announce(title='',text=''){
@@ -78,12 +78,14 @@
     }
     stats.replaceChildren(list);
   }
-  function historyTable(){
+  function historyTable(appended=false){
     const list=$('ww-history');
-    list.replaceChildren(...history.map((r,i)=>{
+    const entry=(r,i)=>{
       const item=make('li'),num=make('small','',String(i+1)),val=make('bdi','',probability(r));
       item.append(num,make('bdi','',r.label),val);return item;
-    }).reverse());
+    };
+    if(appended)list.prepend(entry(history.at(-1),history.length-1));
+    else list.replaceChildren(...history.map(entry).reverse());
     list.scrollTop=0;
     $('ww-draws').textContent=history.length;
     $('ww-clear-draws').disabled=history.length===0;
@@ -119,7 +121,7 @@
   }
   function preview(){
     const values=inputs();
-    model=W.compile(values);observed=null;turns=0;
+    model=W.compile(values);observed=null;turns=0;landed=null;
     wheel.style.transform='';
     const byRow=new Map(model.items.map((r,i)=>[r.i,{...r,c:color(i,model.items.length)}]));
     const errors=new Set(model.errors.map(e=>e.i+':'+e.key));
@@ -177,6 +179,16 @@
     history=data.history.slice();
     duration.value=data.duration;
     replace(data.rows,!!data.example);historyTable();
+    // Only resume a completed turn from this tab when its pointer agrees
+    // with the stored result. Imported files do not specify an angle.
+    const angle=data.landed,last=history.at(-1);
+    if(!model.total||!last||!Number.isFinite(angle)||angle<0||angle>=1)return;
+    const hit=W.readPointer(model,angle);
+    if(hit.label!==last.label||hit.units!==last.units||model.total!==last.total)return;
+    turns=landed=angle;
+    wheel.style.transform='rotate('+turns+'turn)';
+    styleWheel();
+    announce(t.winner+' · '+probability(last),last.label);
   }
   // Read the fixed clip, since the rotated canvas has a changing bounding box.
   const detail=$('ww-detail'),inspect=$('ww-inspect'),previous=$('ww-prev'),next=$('ww-next');
@@ -234,9 +246,10 @@
       styleWheel();
       checkpoint();
       const r={label:winner.label,units:winner.units,total:model.total};
+      landed=turns;
       history.push(r);
       announce(t.winner+' · '+probability(r),r.label);
-      historyTable();lock(false);
+      historyTable(true);lock(false);
       document.dispatchEvent(new Event('rp:tool-result'));
     }
     requestAnimationFrame(frame);
@@ -245,7 +258,7 @@
   $('ww-undo').onclick=()=>{if(checkpoints.length)restore(checkpoints.pop())};
   $('ww-clear').onclick=()=>{checkpoint();replace([])};
   $('ww-clear-draws').onclick=()=>E.confirmChange(history.length>0,()=>{
-    checkpoint();history=[];historyTable();announce();lock(false);
+    checkpoint();history=[];landed=null;historyTable();announce();lock(false);
   });
   $('ww-example').onclick=()=>{checkpoint();replace(sample(),true)};
   $('ww-add').onclick=()=>{
@@ -352,7 +365,7 @@
     if(!busy||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!e.target.closest('#rp-languages a[hreflang]'))return;
     e.preventDefault();e.stopPropagation();
   },true);
-  E.keepOnLocaleChange(()=>busy?null:{...snapshot(),example,times:times.value});
+  E.keepOnLocaleChange(()=>busy?null:{...snapshot(),example,landed,times:times.value});
   const fromWheel=W.read(E.handoff('wheel')?.data),draft=E.handoff('resume')?.data;
   let resume=null;
   if(!fromWheel&&draft){
@@ -363,7 +376,7 @@
     if(checked&&Array.isArray(draft.rows)&&draft.rows.length<=W.limit&&
         draft.rows.every(r=>r&&safe(r.name,1024)&&safe(r.weight,128))){
       const fresh=draft.example===true&&!checked.history.length;
-      resume={...checked,rows:fresh?sample():draft.rows,example:fresh};
+      resume={...checked,landed:draft.landed,rows:fresh?sample():draft.rows,example:fresh};
       if([...times.options].some(o=>o.value===draft.times))times.value=draft.times;
     }
   }

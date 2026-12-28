@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Restore the weighted winner and dial together
+
+- Keep the completed angle only in undo and locale transitions, validating the pointer against the last record before display. Reset on edits. Fit ten single-line results on narrow screens and prepend each new record without rebuilding the list.
+
 ### Inspect weighted sectors without spinning
 
 - Read the visible slice at its rotated location and browse all nonzero entries, including subpixel slices. Show the full label, source row, exact weights and current probability. The keyboard-accessible list starts at the pointer. Keep the draw engine unchanged.
