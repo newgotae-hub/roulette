@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Team rosters from multiple tables
+
+- Recognize repeated table headers, including reversed name and score columns, and compute missing scores from all blocks. Add missing local header forms and regression cases for literal names and IDs.
+
 ### Mixed ladder lists
 
 - Parse manual names and prize quantities on both sides of an Excel insertion. Keep each imported cell literal, including commas, spaces and parentheses, and preserve duplicate counts.

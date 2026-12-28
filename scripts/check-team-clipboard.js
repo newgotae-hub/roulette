@@ -26,4 +26,15 @@ assert.deepEqual(list('A 1\nB / 2',true,true),[['A 1',null],['B / 2',null]]);
 assert.deepEqual(list('Name\tScore\nA\t1e308\nB\t0\nC\t,\nD\t-2,5'),[['A',null],['B',0],['C',null],['D',-2.5]]);
 assert.equal(parsed('Sample 01').ambiguous,true);
 assert.equal(parsed('Sample\t01').ambiguous,false);
+const headers=['이름','Name','氏名','姓名','名字','Nombre','Nom','Name','Nome','नाम','الاسم','Имя','Nama','Nome','Ad Soyad','Họ và tên','ชื่อ','Naam'];
+for(const name of headers){
+  const mixed=parsed(name+'\tScore\nA\t10\nB\t\nScore\t'+name+'\n20\tC\n30\tD');
+  assert.equal(mixed.imputedScore,20);
+  assert.equal(mixed.scoredCount,3);
+  assert.deepEqual(mixed.players.map(p=>[p.id,p.name,p.score]),[[1,'A',10],[2,'B',20],[3,'C',20],[4,'D',30]]);
+  assert.deepEqual(list(name+'\nSam Lee\n'+name+'\nTeam 07'),[['Sam Lee',null],['Team 07',null]]);
+}
+assert.deepEqual(list('A\t1\nB\t2\n점수\t이름\n3\tC'),[['A',1],['B',2],['C',3]]);
+assert.deepEqual(list('A\t1\nName\t7'),[['A',1],['Name',7]]);
+assert.deepEqual(list('A\nName\nB'),[['A',null],['Name',null],['B',null]]);
 console.log('Team import: literal numbers, explicit ratings, spaced ratings, TSV headers, cells, wheel and score-only rows passed.');

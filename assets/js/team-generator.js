@@ -279,8 +279,8 @@
 
   function columnType(label) {
     const compact = label.toLowerCase().replace(/[\s_.-]+/g, "");
-    if (/^(?:names?|fullname|participant|player|member|nickname|membername|playername|studentname|이름|성명|학생명|참가자|참가자명|플레이어|닉네임|名前|参加者|氏名|姓名|成员|成員|玩家|membre|joueur|nom|mitglied|teilnehmer|nome|participante|nombre|miembro|नाम|खिलाड़ी|सदस्य|الاسم|المشارك|اللاعب|имя|участник|игрок|nama|peserta|anggota|isim|oyuncu|ad|giocatore|membro|tên|ngườichơi|thànhviên|ชื่อ|ผู้เล่น|deelnemer|speler)$/.test(compact)) return "name";
-    if (/^(?:scores?|rating|mmr|points?|점수|성적|총점|실력|티어|スコア|点数|評点|分数|得分|評分|puntaje|puntuación|note|bewertung|punkte|pontuação|pontos|स्कोर|अंक|रेटिंग|النتيجة|النقاط|التقييم|очки|рейтинг|skor|puan|punteggio|punti|điểm|xếphạng|แต้ม|คะแนน|punten|beoordeling)$/.test(compact)) return "score";
+    if (/^(?:names?|fullname|participant|player|member|nickname|membername|playername|studentname|이름|성명|학생명|참가자|참가자명|플레이어|닉네임|名前|参加者|氏名|姓名|名字|成员|成員|玩家|membre|joueur|nomcomplet|nom|mitglied|teilnehmer|nome|participante|nombre|nombrecompleto|miembro|नाम|खिलाड़ी|सदस्य|الاسم|المشارك|اللاعب|имя|участник|игрок|nama|namalengkap|peserta|anggota|isim|oyuncu|ad|adsoyad|giocatore|membro|tên|họvàtên|họtên|ngườichơi|thànhviên|ชื่อ|ผู้เล่น|naam|deelnemer|speler)$/.test(compact)) return "name";
+    if (/^(?:scores?|rating|mmr|points?|점수|평점|성적|총점|실력|티어|スコア|点数|評点|分数|分數|得分|評分|puntaje|puntuación|note|bewertung|punkte|pontuação|pontos|स्कोर|अंक|रेटिंग|النتيجة|النقاط|التقييم|очки|рейтинг|skor|puan|punteggio|punti|điểm|xếphạng|แต้ม|คะแนน|punten|beoordeling)$/.test(compact)) return "score";
     return "";
   }
 
@@ -295,26 +295,9 @@
     const cells = window.RPickPaste?.rows
       ? window.RPickPaste.rows(rawText)
       : String(rawText || "").split(/\r\n?|\n/).map(line => line.split("\t").map(cell => cell.trim()));
-    const rows = cells.filter(row => row.some(Boolean));
-    const first = rows[0] || [];
-    const columns = first.map(columnType);
-    const namedHeader = first.length > 1 && columns.includes("name") &&
-      (columns.includes("score") || first.every(cell => parseScoreToken(cell) === null));
-    const nameColumn = namedHeader ? columns.indexOf("name") : -1;
-    const scoreColumn = namedHeader ? columns.indexOf("score") : -1;
-    const titles = first.length === 1 ? first[0].split(/[\s,|/]+/).map(columnType) : [];
-    const namesOnlyHeader = rows.length > 1 && first.length === 1 && columns[0] === "name";
-    let ambiguous = false;
-    const headerSkipped = namedHeader || namesOnlyHeader || (titles.includes("name") && titles.includes("score"));
-    if (headerSkipped) rows.shift();
-
-    // Without headings, distinguish a names-only grid from name/score pairs.
-    const pairs = rows.filter(row => row.length > 1);
-    const numbered = pairs.some(row => row[0] && row[1]) &&
-      pairs.every(row => (!row[0] || /^\d+$/.test(row[0])) && parseScoreToken(row[1]) === null);
-    const nameIndex = nameColumn >= 0 ? nameColumn : numbered ? 1 : 0;
-    const scored = scoreColumn >= 0 || pairs.some(row => row.some((cell, i) => i > nameIndex && parseScoreToken(cell) !== null));
     const players = [];
+    let ambiguous = false;
+    let sawHeader = false;
     function add(name, score = null) {
       if (!name) return;
       players.push({
@@ -325,23 +308,58 @@
       });
     }
 
-    rows.forEach(row => {
-      if (row.length === 1 && !namedHeader) {
-        const parsed = namesOnlyHeader ? { name: row[0], score: null } : parseRosterLine(row[0], headerSkipped);
-        if (parsed.ambiguous) ambiguous = true;
-        add(parsed.name, parsed.score);
-      } else if (nameColumn < 0 && !numbered && !scored) {
-        row.forEach(cell => add(cell));
-      } else {
-        let score = null;
-        if (scoreColumn >= 0) {
-          score = parseScoreToken(row[scoreColumn]);
-        } else if (nameColumn < 0) {
-          for (let i = row.length - 1; i > nameIndex && score === null; i--) score = parseScoreToken(row[i]);
+    // A pasted table may reorder the name and score columns. Infer columns
+    // per block, then impute missing scores once across the combined roster.
+    function appendBlock(rows) {
+      const first = rows[0] || [];
+      const columns = first.map(columnType);
+      const namedHeader = first.length > 1 && columns.includes("name") &&
+        (columns.includes("score") || first.every(cell => parseScoreToken(cell) === null));
+      const nameColumn = namedHeader ? columns.indexOf("name") : -1;
+      const scoreColumn = namedHeader ? columns.indexOf("score") : -1;
+      const titles = first.length === 1 ? first[0].split(/[\s,|/]+/).map(columnType) : [];
+      const namesOnlyHeader = rows.length > 1 && first.length === 1 && columns[0] === "name";
+      const headerSkipped = namedHeader || namesOnlyHeader || (titles.includes("name") && titles.includes("score"));
+      if (headerSkipped) { sawHeader = true; rows.shift(); }
+
+      // Without headings, distinguish a names-only grid from name/score pairs.
+      const pairs = rows.filter(row => row.length > 1);
+      const numbered = pairs.some(row => row[0] && row[1]) &&
+        pairs.every(row => (!row[0] || /^\d+$/.test(row[0])) && parseScoreToken(row[1]) === null);
+      const nameIndex = nameColumn >= 0 ? nameColumn : numbered ? 1 : 0;
+      const scored = scoreColumn >= 0 || pairs.some(row => row.some((cell, i) => i > nameIndex && parseScoreToken(cell) !== null));
+      rows.forEach(row => {
+        if (row.length === 1 && !namedHeader) {
+          const parsed = namesOnlyHeader ? { name: row[0], score: null } : parseRosterLine(row[0], headerSkipped);
+          if (parsed.ambiguous) ambiguous = true;
+          add(parsed.name, parsed.score);
+        } else if (nameColumn < 0 && !numbered && !scored) {
+          row.forEach(cell => add(cell));
+        } else {
+          let score = null;
+          if (scoreColumn >= 0) {
+            score = parseScoreToken(row[scoreColumn]);
+          } else if (nameColumn < 0) {
+            for (let i = row.length - 1; i > nameIndex && score === null; i--) score = parseScoreToken(row[i]);
+          }
+          add(row[nameIndex], score);
         }
-        add(row[nameIndex], score);
-      }
-    });
+      });
+    }
+
+    const rows = cells.filter(row => row.some(Boolean));
+    let start = 0;
+    for (let i = 1; i < rows.length; i++) {
+      const row = rows[i];
+      const headings = row.length > 1 ? row.map(columnType) : [];
+      const repeatedTitle = row.length === 1 && rows[start].length === 1 &&
+        row[0] === rows[start][0] && columnType(row[0]) === "name" &&
+        i > start + 1 && i + 1 < rows.length;
+      if (!repeatedTitle && !(headings.includes("name") && headings.includes("score"))) continue;
+      appendBlock(rows.slice(start, i));
+      start = i;
+    }
+    appendBlock(rows.slice(start));
 
     const scoredPlayers = players.filter((player) => player.hasScore);
     const scoredCount = scoredPlayers.length;
@@ -363,7 +381,7 @@
       scoredCount,
       missingCount,
       ambiguous,
-      headerSkipped,
+      headerSkipped: sawHeader,
       imputedScore
     };
   }
