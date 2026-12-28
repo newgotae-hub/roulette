@@ -136,11 +136,14 @@
     const n=state.entries.length, pieces=sectors.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
+    const showNames=n>0&&pieces<=165;
+    const radial=showNames&&sectors.some(s=>s.count*16<n);
+    const radius=showNames?(radial?370:502):639;
     const rotation=-Math.PI/2-a/2;
     for(let i=0;i<pieces;i++){
       const start=rotation+(sectors[i]?.start??i)*a;
       const span=(sectors[i]?.count??1)*a;
-      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,639,start,start+span);ctx.closePath();
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,start,start+span);ctx.closePath();
       ctx.fillStyle=color(i);ctx.fill();
       if(pieces<=140&&pieces!==1){ctx.lineWidth=pieces<25?4:1.7;ctx.strokeStyle='#fff';ctx.stroke()}
     }
@@ -149,25 +152,30 @@
       const center=sector?(sector.start+(sector.count-1)/2)*a:i*a;
       ctx.save();ctx.rotate(-Math.PI/2+center);
       if(pieces<45){
-        ctx.beginPath();ctx.arc(598,0,state.palette?8:6,0,Math.PI*2);
+        ctx.beginPath();ctx.arc(radius-28,0,state.palette?8:6,0,Math.PI*2);
         ctx.fillStyle=state.palette?'#ffffffd9':'#95a1b2';ctx.fill();
       }
-      if(n&&pieces<=165){
-        const size=Math.min(innerWidth<=830?74:64,Math.floor(2000/pieces)), label=Array.from(sector.name);
-        ctx.fillStyle=color(i)==='#766bfa'?'#fff':'#111827';ctx.font='710 '+size+'px "Pretendard Variable",sans-serif';
-        ctx.textAlign='center';ctx.textBaseline='middle';
-        const maxLen=pieces<=10?8:12;
-        let val=label.length>maxLen?label.slice(0,maxLen-1).join('')+'…':sector.name;
-        if(sector.count>1)val+=' ×'+sector.count.toLocaleString(lang);
-        ctx.translate(391,0);
-        // Resolve orientation when the wheel comes to rest, including after a respin.
+      if(showNames){
+        // Reserve a white outer ring. Bound each label by its own sector,
+        // since equal labels can represent very different numbers of tickets.
+        const span=sector.count*a;
         const angle=center+state.rotation*Math.PI/180;
-        if(pieces<11){
-          const side=Math.abs(Math.cos(angle))<.18;
-          ctx.rotate(side?Math.PI/2-angle:Math.PI/2+(Math.cos(angle)<0?Math.PI:0));
-          ctx.fillText(val,0,0,Math.min(320,Math.max(160,1880/pieces)));
-        }else{
-          if(Math.sin(angle)<0)ctx.rotate(Math.PI);ctx.fillText(val,0,0,372);
+        const half=Math.min(span/2,Math.PI/4);
+        const maxWidth=radial?190:Math.min(300,2*514*Math.tan(half)*.89);
+        const cap=innerWidth<=830?48:43;
+        const size=radial?Math.min(cap,Math.floor(1.42*390*Math.tan(half))):cap;
+        if(size>=10){
+          ctx.fillStyle='#172033';ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
+          ctx.textAlign='center';ctx.textBaseline='middle';
+          const label=Array.from(sector.name);
+          const val=label.length>10?label.slice(0,9).join('')+'…':sector.name;
+          ctx.translate(radial?482:550,0);
+          if(radial){
+            if(Math.sin(angle)<0)ctx.rotate(Math.PI);
+          }else{
+            ctx.rotate(Math.cos(angle)<0?-Math.PI/2:Math.PI/2);
+          }
+          ctx.fillText(val,0,0,maxWidth);
         }
       }
       ctx.restore();

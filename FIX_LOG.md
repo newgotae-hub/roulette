@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-28
 
+### Wheel label spacing
+
+- Move names outside the colored sectors, remove count suffixes and fit smaller type to each wedge. Preserve grouped weights and pointer mapping.
+
 ### Group repeated names on the wheel
 
 - Draw one proportional sector with a count for repeated names. Map the pointer back to the original ticket for removal, preserving input order and per-ticket odds.
