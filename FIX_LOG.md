@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Dice result action
+
+- Ignore trailing clicks from the reveal gesture and repeated Enter keydowns. Keep independent quick rolls immediate and preserve held dice.
+
 ### Coin toss reveal
 
 - Let the existing action reveal the current toss in all 18 languages. Keep the sampled faces, locked inputs and single history entry. Ignore key auto-repeat and extra clicks in the same multi-click gesture.

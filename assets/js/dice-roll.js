@@ -157,10 +157,24 @@
   function mountControls() {
     const row = document.createElement('div');
     row.className = 'ds-actions';
-    ui.quick = button('ds-quick', play.quick, () => {
-      if (state.rolling) stage.finish();
-      else doRoll(true);
+    let revealing = false;
+    ui.quick = button('ds-quick', play.quick, event => {
+      // A second click on "Show result" must not start another round.
+      // Ordinary quick rolls can still be repeated without a time delay.
+      if (state.rolling) {
+        revealing = true;
+        stage.finish();
+        return;
+      }
+      if (revealing && event.detail > 1) return;
+      revealing = false;
+      doRoll(true);
     });
+    for (const control of [ui.quick,ui.rollButton]) {
+      control.addEventListener('keydown', event => {
+        if (event.key === 'Enter' && event.repeat) event.preventDefault();
+      });
+    }
     ui.rollButton.before(row);
     row.append(ui.rollButton, ui.quick);
     ui.hold = document.createElement('div');
