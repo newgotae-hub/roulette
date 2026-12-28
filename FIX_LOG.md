@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep existing bingo words when pasting more cells
+
+- Enable the shared roster insertion path for word bingo. Preserve prior cells, allow selected-range replacement and label the optional whole-list replacement in every language. All 18 baseline appends failed before the change. All 234 follow-up browser assertions passed.
+
 ### Inspect a wheel slice without spinning
 
 - Open the full name, ticket count and odds by pressing a sector or its displaced outer label. Show a short hint on dense wheels in 18 locales. Verified 35,106 target positions and 270 mobile checks with no change to the winner selection.
