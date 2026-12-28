@@ -499,3 +499,16 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-remove-same{max-width:100%;min-height:44px;padding:8px 12px;margin-top:8px;color:#344761;font-size:15px;font-weight:610;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;border-radius:10px}
 #rp-remove-same:hover{background:#edf1f5}
 #rp-award:has(#rp-remove-same:not([hidden])){max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
+
+#rp-odds th:has(.rp-find-entry){padding-block:0}
+#rp-odds .rp-find-entry{display:block;width:100%;min-height:44px;text-align:start;font:inherit;overflow-wrap:anywhere;text-decoration:underline;text-decoration-color:#acbccc;text-underline-offset:3px;color:#193b60}
+#rp-odds .rp-find-entry:hover{text-decoration-color:currentColor}
+#rp-matches th .rp-find-entry+small{padding-bottom:6px}
+#roulette #rp-import[hidden],#rp-locate[hidden]{display:none}
+#rp-locate{display:flex;align-items:center;justify-content:center;gap:4px;margin-bottom:6px}
+#rp-locate button{display:grid;place-items:center;width:44px;min-height:44px;border-radius:9px;color:#273851;border:1px solid #dae0e8}
+#rp-locate button:first-child svg{transform:rotate(180deg)}
+#rp-locate button:last-child{margin-left:auto;border-color:transparent}
+#rp-locate span{font-size:14px;font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
+#rp-locate button:focus-visible,#rp-odds .rp-find-entry:focus-visible{outline:2px solid #406695;outline-offset:-2px}
+#roster-card:has(#rp-locate:not([hidden])){scroll-margin-block:12px}

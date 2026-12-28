@@ -638,13 +638,94 @@
   const matches=$('rp-matches'),more=$('rp-more-names'),empty=$('rp-no-names');
   const percent=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:4});
   let filtered=[],shown=0;
+  // Resolve the original text, not the shuffled or deduplicated sector index.
+  // Excel cells may contain spaces, commas and the same name several times.
+  let positions=new Map(),hits=[],hit=-1;
+  function indexText(){
+    positions=new Map();
+    const raw=text.value,cells=text.dataset.sheet==='1'||/[\t\n]/.test(raw);
+    const parts=cells?/[^\t\n]+/gu:/[^\s,;|/\\·•ㆍ،，、]+/gu;
+    let i=0;
+    for(const match of raw.matchAll(parts)){
+      const name=match[0].trim();
+      if(!name)continue;
+      if(name!==state.raw[i++]){positions.clear();return}
+      const start=match.index+match[0].indexOf(name);
+      if(!positions.has(name))positions.set(name,[]);
+      positions.get(name).push([start,start+name.length]);
+    }
+    if(i!==state.raw.length)positions.clear();
+  }
+  const locate=document.createElement('div'),where=document.createElement('span');
+  locate.id='rp-locate';locate.hidden=true;locate.dir='ltr';
+  where.setAttribute('role','status');
+  text.before(locate);
+  function stopLocating(){
+    hits=[];hit=-1;locate.hidden=true;where.textContent='';
+    $('rp-import').hidden=false;
+  }
+  function selectHit(index){
+    if(!hits.length||state.busy)return;
+    hit=(index+hits.length)%hits.length;
+    const [start,end]=hits[hit];
+    where.textContent=listedNumber.format(hit+1)+' / '+listedNumber.format(hits.length);
+    $('rp-import').hidden=hits.length>1;
+    locate.hidden=hits.length<=1;
+    text.focus({preventScroll:true});
+    text.setSelectionRange(start,end);
+    if(text.scrollHeight>text.clientHeight){
+      // Measure wrapping in an isolated, masked copy without changing the live text.
+      const mirror=text.cloneNode(false);
+      mirror.removeAttribute('id');mirror.removeAttribute('aria-labelledby');
+      mirror.setAttribute('aria-hidden','true');mirror.tabIndex=-1;
+      mirror.style.cssText='position:absolute;visibility:hidden;pointer-events:none;height:0!important;min-height:0!important;overflow:hidden;padding-block:0!important;box-sizing:content-box';
+      const style=getComputedStyle(text);
+      mirror.style.setProperty('width',(text.clientWidth-parseFloat(style.paddingLeft)-parseFloat(style.paddingRight))+'px','important');
+      mirror.value=text.value.slice(0,start+1);
+      text.after(mirror);
+      const top=mirror.scrollHeight-parseFloat(style.lineHeight)+parseFloat(style.paddingTop);
+      mirror.remove();
+      text.scrollTop=Math.max(0,top-(text.clientHeight-parseFloat(style.lineHeight))/2);
+    }
+    (locate.hidden?text:$('roster-card')).scrollIntoView({block:'nearest',behavior:'instant'});
+  }
+  text.addEventListener('keydown',event=>{
+    if(event.key==='Escape'&&!event.isComposing&&!locate.hidden)stopLocating();
+  });
+  for(const delta of [-1,1,0]){
+    const btn=document.createElement('button');
+    btn.type='button';btn.innerHTML=say(delta?'chevron-right':'x',18);
+    btn.setAttribute('aria-label',delta<0?copy.previousSlice:delta?copy.nextSlice:L[8]);
+    btn.setAttribute('aria-controls',text.id);
+    btn.onclick=()=>{
+      if(delta)selectHit(hit+delta);
+      else {stopLocating();text.focus({preventScroll:true})}
+    };
+    locate.append(btn);
+    if(delta===-1)locate.append(where);
+  }
+  function locateButton(name){
+    const btn=document.createElement('button');
+    btn.type='button';btn.className='rp-find-entry';
+    btn.textContent=name;btn.title=copy.locate;
+    btn.setAttribute('aria-label',copy.locate+' · '+name);
+    btn.setAttribute('aria-controls',text.id);
+    btn.onclick=()=>{
+      if(state.busy||!positions.has(name))return;
+      hits=positions.get(name);
+      odds.close();
+      selectHit(0);
+    };
+    return btn;
+  }
   function addNames(){
     const until=Math.min(filtered.length,shown+50);
     const total=state.entries.length;
     for(;shown<until;shown++){
       const {name,count}=filtered[shown];
       const row=matches.insertRow(),label=document.createElement('th');
-      label.scope='row';label.dir='auto';label.textContent=name;
+      label.scope='row';label.dir='auto';
+      label.append(positions.has(name)?locateButton(name):name);
       if(onlyRepeated.checked){
         const detail=document.createElement('small');
         detail.dir=lang==='ar'?'rtl':'ltr';
@@ -730,7 +811,7 @@
     if(held){held=false;return}
     const name=underPointer(e);
     if(!name)return;
-    neighbour(sectors.findIndex(s=>s.name===name));
+    indexText();neighbour(sectors.findIndex(s=>s.name===name));
     odds.showModal();
   };
   function underPointer(e){
@@ -787,7 +868,7 @@
   inspect.onclick=()=>{
     hidePeek();
     if(state.busy||!state.entries.length)return;
-    filter.value='';findNames();odds.showModal();
+    indexText();filter.value='';findNames();odds.showModal();
   };
   filter.oninput=findNames;
   more.onclick=()=>{
@@ -799,7 +880,7 @@
   odds.onclose=()=>{
     if(odds.open)return;
     adjacent.hidden=true;chosen=-1;spot.textContent='';spot.removeAttribute('aria-label');
-    onlyRepeated.checked=false;filter.value='';filtered=[];matches.replaceChildren();
+    positions.clear();onlyRepeated.checked=false;filter.value='';filtered=[];matches.replaceChildren();
   };
   text.placeholder=copy.textareaPlaceholder;
   const listError=$('rp-list-error');
@@ -860,6 +941,7 @@
     applyList(list,example,updateText);
   }
   function applyList(list,example,updateText){
+    stopLocating();positions.clear();
     state.example=example;state.raw=list.slice();
     listed.clear();
     for(const name of state.raw)listed.set(name,(listed.get(name)||0)+1);
@@ -969,7 +1051,7 @@
   }
   function lock(busy){
     hidePeek();
-    if(busy)forgetPaste();
+    if(busy){stopLocating();forgetPaste()}
     state.busy=busy;
     query.disabled=ranges.disabled=busy;
     repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Find the original wheel entry from its odds row
+
+- Select an exact source range without rewriting the list. Navigate repeated appearances even when duplicates are suppressed, keep the controls in view and skip ambiguous source mappings.
+
 ### Correct tournament labels without resetting scores
 
 - Use a numbered editor after play starts in brackets, leagues and group stages. Validate spreadsheet rows before applying, preserve roster identities and results, and allow one-step undo in all 18 locales.
