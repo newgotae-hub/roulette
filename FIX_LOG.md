@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-28
 
+### Wheel feedback and drawing tool guides
+
+- Simplify reading sections on the wheel, number draw and ladder in all 18 locales. Associate empty-list feedback with the input, separate export controls and explain duplicate slices after removal. Preserve selection and spin mechanics.
+
 ### Wheel result and final draw
 
 - Show remaining slices or repeat eligibility in the result dialog for all 18 locales. Keep the final winner visible, link directly to history on completion, restore keyboard focus and fit long results on short screens. Preserve spin timing and exclusion rules.

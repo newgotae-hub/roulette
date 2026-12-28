@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">วงล้อสุ่มชื่อ</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">วางรายชื่อจาก Excel แล้วกดตรงกลางวงล้อ</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="ใช้รายชื่อนี้กับเครื่องมืออื่น"><a href="/th/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>วงล้อถ่วงน้ำหนัก</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/th/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>ลำดับนำเสนอ</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="ใช้รายชื่อนี้กับเครื่องมืออื่น"><a href="/th/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>วงล้อถ่วงน้ำหนัก</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/th/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>ลำดับนำเสนอ</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">คู่มือวงล้อสุ่ม</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">ตั้งแต่ใส่รายชื่อจนถึงบันทึกผล สามารถทำได้ครบในหน้าเดียว</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">วิธีใช้งาน</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>วางรายชื่อผู้เข้าร่วมหรือกรอกด้วยตนเอง.</li>
-            <li>ปรับเวลา เสียงเอฟเฟกต์ และตัวเลือกตัดผู้ชนะตามต้องการ.</li>
-            <li>หมุนวงล้อ ดูผลลัพธ์ และสะสมประวัติผู้ชนะ.</li>
-            <li>ส่งออกประวัติเป็น CSV เพื่อเก็บบันทึกกิจกรรม.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>เมื่อสองในสามช่องเป็นชื่อเดียวกัน</h2>
+          <p>ลองใส่ชื่อ นิด นิด และต้น ถ้าอนุญาตให้ชื่อซ้ำ นิดจะมีโอกาสถูกเลือกในรอบแรก 2 ใน 3 ถ้าตัดชื่อซ้ำออก โอกาสจะเหลือ 1 ใน 2 ถ้าเป็นคนละคนที่ชื่อนิดเหมือนกัน ให้ใส่นามสกุลต่อท้ายชื่อในเซลล์ Excel เดียวกัน</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">เครื่องมือนี้คืออะไร?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">วงล้อสุ่มเป็นเครื่องมือเว็บที่สุ่มเลือก 1 รายการจากรายชื่อ เหมาะกับการจับรางวัล แบ่งทีม และเลือกผู้พูดในสถานการณ์ที่ต้องการความรวดเร็วและยุติธรรม.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">รายการและสถานะการสุ่มประมวลผลในเบราว์เซอร์และอัปเดตทันที ใช้งานได้ทั้งมือถือและเดสก์ท็อปโดยไม่ต้องติดตั้ง.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">คำถามที่พบบ่อย</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">ถ้าชื่อเดียวกันซ้ำหลายครั้งจะเกิดอะไรขึ้น?</summary>
-              <p class="mt-2 text-sm text-slate-600">ระบบนับเป็นรายการแยกกัน ชื่อที่ซ้ำจะเพิ่มโอกาสตามจำนวนที่ซ้ำ.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">เปิดตัดผู้ชนะแล้วมีผลทันทีไหม?</summary>
-              <p class="mt-2 text-sm text-slate-600">มีผลทันที ผู้ชนะจะถูกตัดออกอัตโนมัติในรอบถัดไป.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">บนมือถือใช้งานเหมือนกันไหม?</summary>
-              <p class="mt-2 text-sm text-slate-600">เหมือนกัน เลย์เอาต์จะปรับตามความกว้างหน้าจอมือถืออัตโนมัติ.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">ประวัติบันทึกไว้ที่ไหน?</summary>
-              <p class="mt-2 text-sm text-slate-600">ประวัติถูกจัดการในหน้าและดาวน์โหลดเป็น CSV ได้.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ลองใช้เครื่องมืออื่น</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/th/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ลอตโต/สุ่มตัวเลข</a>
-            <a href="/th/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">จับฉลากบันได</a>
-            <a href="/th/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">โยนเหรียญ</a>
-            <a href="/th/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ทอยลูกเต๋า</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">แนวทางใช้งานจริง</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">วงล้อเหมาะที่สุดเมื่อทุกคนต้องเห็นรายชื่อผู้เข้าร่วมทั้งหมดและดูการเลือกชื่อหนึ่งคนแบบเปิดเผยต่อหน้า</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">สถานการณ์ที่เหมาะ</h3>
-              <p class="mt-2 leading-6">เหมาะกับการจับรางวัล การเลือกผู้พูด ลำดับในห้องเรียน และทุกกรณีที่รายชื่อที่มองเห็นได้สำคัญพอ ๆ กับผลลัพธ์</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">เมื่อเครื่องมืออื่นเหมาะกว่า</h3>
-              <p class="mt-2 leading-6">ถ้างานจริงคือการสุ่มช่วงตัวเลขหรือจับคู่คนกับผลลัพธ์ เครื่องมือสุ่มตัวเลขหรือบันไดสุ่มมักอธิบายได้ง่ายกว่า</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">ตรวจก่อนเริ่ม</h3>
-              <p class="mt-2 leading-6">ตรวจสอบชื่อซ้ำ อธิบายกติกาการตัดออกและการสุ่มใหม่ก่อนหมุนครั้งแรก และเก็บประวัติผลลัพธ์ไว้หากมีหลายรอบ</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">ความเข้าใจผิดที่พบบ่อย</h3>
-              <p class="mt-2 leading-6">แอนิเมชันการหมุนไม่ได้เปลี่ยนความน่าจะเป็น ชื่อที่ซ้ำทำหน้าที่เหมือนตั๋วเพิ่ม และการแก้รายชื่อหลังผลออกแล้วทำให้การอธิบายความยุติธรรมยากขึ้น</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">คู่มือที่เกี่ยวข้อง</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/th/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">ควรใช้เครื่องมือสุ่มแบบไหน</a><a href="/th/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">วิธีดำเนินการสุ่มแบบยุติธรรม</a><a href="/th/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">วิธีใช้เครื่องมือสุ่มในห้องเรียน</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">ตรวจทานและอัปเดต: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">คู่มือและนโยบาย</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">หากคุณจะใช้เครื่องมือนี้กับการจับรางวัลสาธารณะ ห้องเรียน หรืออีเวนต์ ควรดูศูนย์คู่มือภาษาท้องถิ่นและหน้านโยบายของเว็บไซต์ก่อน</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/th/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ศูนย์คู่มือ</a>
-            <a href="/th/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">เกี่ยวกับ</a>
-            <a href="/th/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">นโยบายความเป็นส่วนตัว</a>
-            <a href="/th/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ติดต่อ</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="คู่มือที่เกี่ยวข้อง">
+          <h2><a href="/th/guides/">คู่มือที่เกี่ยวข้อง<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/th/guides/which-random-tool-to-use/">ควรใช้เครื่องมือสุ่มแบบไหน</a></li><li><a href="/th/guides/fair-random-draw/">วิธีดำเนินการสุ่มแบบยุติธรรม</a></li><li><a href="/th/guides/classroom-random-picker/">วิธีใช้เครื่องมือสุ่มในห้องเรียน</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="เกมจับฉลาก"><a href="/th/party/">เกมจับฉลาก</a><a href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><a href="/th/random-group-game/">สุ่มแบ่งกลุ่ม</a><a href="/th/duck-race/">แข่งเป็ด</a><a href="/th/random-order/">สุ่มลำดับ</a><a href="/th/circle-escape/">แข่งธงหนีวงแหวน</a><a href="/th/marble-race/">แข่งลูกแก้วสุ่มลำดับตามชื่อ</a><a href="/th/seating-chart/">สุ่มที่นั่งและจัดผังห้องเรียน</a><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/round-robin/">ลีก</a><a href="/th/bingo-card-generator/">บิงโก</a><a href="/th/presentation-order/">ลำดับนำเสนอ</a><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก</a><a href="/th/classroom-jobs/">เวรประจำวัน</a><a href="/th/group-stage/">รอบแบ่งกลุ่ม</a><a href="/th/raffle-tickets/">ทำฉลากจับรางวัล</a><a href="/th/team-scoreboard/">กระดานคะแนน</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>เครื่องมือและเกมอื่น ๆ</summary><nav class="draw-links" aria-label="เกมจับฉลาก"><a href="/th/party/">เกมจับฉลาก</a><a href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><a href="/th/random-group-game/">สุ่มแบ่งกลุ่ม</a><a href="/th/duck-race/">แข่งเป็ด</a><a href="/th/random-order/">สุ่มลำดับ</a><a href="/th/circle-escape/">แข่งธงหนีวงแหวน</a><a href="/th/marble-race/">แข่งลูกแก้วสุ่มลำดับตามชื่อ</a><a href="/th/seating-chart/">สุ่มที่นั่งและจัดผังห้องเรียน</a><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/round-robin/">ลีก</a><a href="/th/bingo-card-generator/">บิงโก</a><a href="/th/presentation-order/">ลำดับนำเสนอ</a><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก</a><a href="/th/classroom-jobs/">เวรประจำวัน</a><a href="/th/group-stage/">รอบแบ่งกลุ่ม</a><a href="/th/raffle-tickets/">ทำฉลากจับรางวัล</a><a href="/th/team-scoreboard/">กระดานคะแนน</a><a data-reading-tool href="/th/luckydraw/">สุ่มตัวเลข</a><a data-reading-tool href="/th/ladder/">จับฉลากบันได</a><a data-reading-tool href="/th/team-generator/">สุ่มแบ่งทีม</a><a data-reading-tool href="/th/coinflip/">โยนเหรียญ</a><a data-reading-tool href="/th/dice/">ทอยลูกเต๋า</a><a data-reading-tool href="/th/games/">มินิเกมฟรี</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้","metaOgTitle":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaOgDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้","metaTwitterTitle":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaTwitterDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้","navSpin":"วงล้อ","navLotto":"จับสลาก","navHistory":"บันได","navCoin":"โยนเหรียญ","navDice":"ทอยเต๋า","navGuide":"คู่มือ","languageButton":"ภาษา","languageSearchPh":"ค้นหาภาษา","spinButtonLabel":"เริ่ม","heroTitle":"วงล้อสุ่มจับผู้ชนะ","heroSubtitle":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้","rosterTitle":"ผู้เข้าร่วม","resetLabel":"รีเซ็ต","applyLabel":"ใช้งาน","autoExcludeLabel":"ตัดผู้ชนะออกอัตโนมัติ","allowDuplicatesLabel":"Allow duplicates","soundLabel":"เอฟเฟกต์เสียง","durationLabel":"เวลาหมุน","historyTitle":"ประวัติผู้ชนะ","exportLabel":"ส่งออก CSV","guideTitle":"คู่มือวงล้อสุ่ม","guideSubtitle":"ตั้งแต่ใส่รายชื่อจนถึงบันทึกผล สามารถทำได้ครบในหน้าเดียว","guideStep1Title":"1. ใส่รายชื่อ","guideStep1Body":"รองรับช่องว่าง เครื่องหมายจุลภาค ขึ้นบรรทัดใหม่ tab และตัวคั่นอื่น ๆ","guideStep2Title":"2. หมุนวงล้อ","guideStep2Body":"ปรับเวลาหมุน เสียง และตัดผู้ชนะอัตโนมัติให้เหมาะกับการใช้งาน","guideStep3Title":"3. บันทึกผล","guideStep3Body":"ดูอันดับและเวลาในประวัติ บันทึกเป็น Excel เพื่อเก็บเลขศูนย์นำหน้าในหมายเลขอย่าง 007 หรือดาวน์โหลดเป็น CSV ก็ได้","faqTitle":"FAQ","faq1Q":"รองรับรูปแบบการกรอกแบบไหนบ้าง?","faq1A":"ใช้ช่องว่าง จุลภาค หรือขึ้นบรรทัดใหม่เพื่อแยกชื่อ หากต้องการให้นับชื่อและนามสกุลเป็นคนเดียวกัน ให้ใส่ชื่อเต็มคนละหนึ่งเซลล์ใน Excel แล้วคัดลอกช่วงเซลล์มาวาง ระบบจะข้ามเซลล์ว่าง","faq2Q":"ตัดผู้ชนะออกอัตโนมัติได้ไหม?","faq2A":"ได้ เปิดตัวเลือกนี้เพื่อไม่ให้ชื่อที่ชนะแล้วถูกสุ่มซ้ำในรอบถัดไป","faq3Q":"เปิดผลใน Excel ได้ไหม?","faq3A":"ดูอันดับและเวลาในประวัติ บันทึกเป็น Excel เพื่อเก็บเลขศูนย์นำหน้าในหมายเลขอย่าง 007 หรือดาวน์โหลดเป็น CSV ก็ได้","faq4Q":"วงล้อสุ่มคืออะไร?","faq4A":"เครื่องมือดิจิทัลที่สุ่มเลือกหนึ่งตัวเลือกจากรายการของคุณ","faq5Q":"ทำงานอย่างไร?","faq5A":"ใส่ชื่อหรือรายการ กดหมุน แล้วระบบจะเลือกผลลัพธ์แบบสุ่มให้อัตโนมัติ","faq6Q":"ชื่อซ้ำมีผลต่อโอกาสชนะอย่างไร?","faq6A":"เบราว์เซอร์สุ่มความเร็วเริ่มต้น เมื่อวงล้อหยุด ช่องที่ลูกศรชี้จะชนะ ทุกช่องมีโอกาสเท่ากัน ถ้าชื่อเดียวกันอยู่ 2 จาก 4 ช่อง โอกาสชนะคือ 50% ระบบลบอัตโนมัติจะลบเพียงช่องเดียว หากต้องการให้แต่ละชื่อชนะได้ครั้งเดียว ให้ปิดการอนุญาตชื่อซ้ำด้วย","faq7Q":"ใช้กับแจกของรางวัลได้ไหม?","faq7A":"ได้ เหมาะกับกิจกรรม แจกของรางวัล เกม และการเรียนการสอน","faq8Q":"ข้อมูลที่กรอกถูกจัดการอย่างไร?","faq8A":"ข้อมูลจะถูกประมวลผลในเบราว์เซอร์เท่านั้น และไม่ส่งไปยังเซิร์ฟเวอร์ภายนอก","footerTerms":"ข้อกำหนดการใช้งาน","footerPrivacy":"นโยบายความเป็นส่วนตัว","footerContact":"ติดต่อ","textareaPlaceholder":"วางรายชื่อจาก Excel หรือพิมพ์ชื่อละหนึ่งบรรทัด","bannerReady":"กดใช้งานรายชื่อก่อน แล้วค่อยกด SPIN เพื่อเริ่ม","count":"{count} รายการ","seconds":"{value} วินาที","wheelEmptyTitle":"เพิ่มรายชื่อผู้เข้าร่วม","wheelEmptySub":"พิมพ์หรือวางรายชื่อทางด้านซ้าย","historyEmpty":"ยังไม่มีผู้ชนะ","historyDeleteAria":"ลบรายการประวัติ","resetDone":"รีเซ็ตรายชื่อเรียบร้อยแล้ว","needAtLeastOne":"กรุณาเพิ่มผู้เข้าร่วมอย่างน้อย 1 คน","applied":"ใช้รายชื่อแล้ว {count} รายการ กด SPIN เพื่อเริ่ม","noParticipants":"ไม่มีผู้เข้าร่วมให้สุ่ม กรุณาใช้งานรายชื่อก่อน","spinning":"กำลังหมุน...","winner":"ผู้ชนะ: {name}","noExport":"ไม่มีประวัติให้ส่งออก","fullscreenHint":"แตะเต็มหน้าจอเพื่อโหมดโฟกัส","fullscreen":"เต็มหน้าจอ","fullscreenExit":"ออกจากเต็มหน้าจอ","fullscreenUnsupported":"เบราว์เซอร์นี้ไม่รองรับโหมดเต็มหน้าจอ","fullscreenFailed":"สลับโหมดเต็มหน้าจอไม่สำเร็จ","undoRecord":"เลิกทำ"}</script>
+    <script type="application/json" id="rp-copy">{"title":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้","metaOgTitle":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaOgDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้","metaTwitterTitle":"วงล้อสุ่มชื่อและจับรางวัลออนไลน์ | Randomly Pick","metaTwitterDescription":"วางรายชื่อจาก Excel แล้วหมุนวงล้อเพื่อเลือกหนึ่งชื่อ นำผู้ชนะออกโดยอัตโนมัติและบันทึกผลเป็นไฟล์ Excel หรือ CSV ได้","navSpin":"วงล้อ","navLotto":"จับสลาก","navHistory":"บันได","navCoin":"โยนเหรียญ","navDice":"ทอยเต๋า","navGuide":"คู่มือ","languageButton":"ภาษา","languageSearchPh":"ค้นหาภาษา","spinButtonLabel":"เริ่ม","heroTitle":"วงล้อสุ่มจับผู้ชนะ","heroSubtitle":"วางรายชื่อจาก Excel แล้วกดตรงกลางวงล้อ","rosterTitle":"ผู้เข้าร่วม","resetLabel":"รีเซ็ต","applyLabel":"ใช้งาน","autoExcludeLabel":"ตัดผู้ชนะออกอัตโนมัติ","allowDuplicatesLabel":"Allow duplicates","soundLabel":"เอฟเฟกต์เสียง","durationLabel":"เวลาหมุน","historyTitle":"ประวัติผู้ชนะ","exportLabel":"ส่งออก CSV","guideTitle":"คู่มือวงล้อสุ่ม","guideSubtitle":"ตั้งแต่ใส่รายชื่อจนถึงบันทึกผล สามารถทำได้ครบในหน้าเดียว","guideStep1Title":"1. ใส่รายชื่อ","guideStep1Body":"รองรับช่องว่าง เครื่องหมายจุลภาค ขึ้นบรรทัดใหม่ tab และตัวคั่นอื่น ๆ","guideStep2Title":"2. หมุนวงล้อ","guideStep2Body":"ปรับเวลาหมุน เสียง และตัดผู้ชนะอัตโนมัติให้เหมาะกับการใช้งาน","guideStep3Title":"3. บันทึกผล","guideStep3Body":"ดูอันดับและเวลาในประวัติ บันทึกเป็น Excel เพื่อเก็บเลขศูนย์นำหน้าในหมายเลขอย่าง 007 หรือดาวน์โหลดเป็น CSV ก็ได้","faqTitle":"FAQ","faq1Q":"รองรับรูปแบบการกรอกแบบไหนบ้าง?","faq1A":"ใช้ช่องว่าง จุลภาค หรือขึ้นบรรทัดใหม่เพื่อแยกชื่อ หากต้องการให้นับชื่อและนามสกุลเป็นคนเดียวกัน ให้ใส่ชื่อเต็มคนละหนึ่งเซลล์ใน Excel แล้วคัดลอกช่วงเซลล์มาวาง ระบบจะข้ามเซลล์ว่าง","faq2Q":"ตัดผู้ชนะออกอัตโนมัติได้ไหม?","faq2A":"ได้ เปิดตัวเลือกนี้เพื่อไม่ให้ชื่อที่ชนะแล้วถูกสุ่มซ้ำในรอบถัดไป","faq3Q":"เปิดผลใน Excel ได้ไหม?","faq3A":"ดูอันดับและเวลาในประวัติ บันทึกเป็น Excel เพื่อเก็บเลขศูนย์นำหน้าในหมายเลขอย่าง 007 หรือดาวน์โหลดเป็น CSV ก็ได้","faq4Q":"วงล้อสุ่มคืออะไร?","faq4A":"เครื่องมือดิจิทัลที่สุ่มเลือกหนึ่งตัวเลือกจากรายการของคุณ","faq5Q":"ทำงานอย่างไร?","faq5A":"ใส่ชื่อหรือรายการ กดหมุน แล้วระบบจะเลือกผลลัพธ์แบบสุ่มให้อัตโนมัติ","faq6Q":"ชื่อซ้ำมีผลต่อโอกาสชนะอย่างไร?","faq6A":"เบราว์เซอร์สุ่มความเร็วเริ่มต้น เมื่อวงล้อหยุด ช่องที่ลูกศรชี้จะชนะ ทุกช่องมีโอกาสเท่ากัน ถ้าชื่อเดียวกันอยู่ 2 จาก 4 ช่อง โอกาสชนะคือ 50% ระบบลบอัตโนมัติจะลบเพียงช่องเดียว หากต้องการให้แต่ละชื่อชนะได้ครั้งเดียว ให้ปิดการอนุญาตชื่อซ้ำด้วย","faq7Q":"ใช้กับแจกของรางวัลได้ไหม?","faq7A":"ได้ เหมาะกับกิจกรรม แจกของรางวัล เกม และการเรียนการสอน","faq8Q":"ข้อมูลที่กรอกถูกจัดการอย่างไร?","faq8A":"ข้อมูลจะถูกประมวลผลในเบราว์เซอร์เท่านั้น และไม่ส่งไปยังเซิร์ฟเวอร์ภายนอก","footerTerms":"ข้อกำหนดการใช้งาน","footerPrivacy":"นโยบายความเป็นส่วนตัว","footerContact":"ติดต่อ","textareaPlaceholder":"วางรายชื่อจาก Excel หรือพิมพ์ชื่อละหนึ่งบรรทัด","bannerReady":"กดใช้งานรายชื่อก่อน แล้วค่อยกด SPIN เพื่อเริ่ม","count":"{count} รายการ","seconds":"{value} วินาที","wheelEmptyTitle":"เพิ่มรายชื่อผู้เข้าร่วม","wheelEmptySub":"พิมพ์หรือวางรายชื่อทางด้านซ้าย","historyEmpty":"ยังไม่มีผู้ชนะ","historyDeleteAria":"ลบรายการประวัติ","resetDone":"รีเซ็ตรายชื่อเรียบร้อยแล้ว","needAtLeastOne":"กรุณาเพิ่มผู้เข้าร่วมอย่างน้อย 1 คน","applied":"ใช้รายชื่อแล้ว {count} รายการ กด SPIN เพื่อเริ่ม","noParticipants":"พิมพ์ชื่อหรือวางรายชื่อ","spinning":"กำลังหมุน...","winner":"ผู้ชนะ: {name}","noExport":"ไม่มีประวัติให้ส่งออก","fullscreenHint":"แตะเต็มหน้าจอเพื่อโหมดโฟกัส","fullscreen":"เต็มหน้าจอ","fullscreenExit":"ออกจากเต็มหน้าจอ","fullscreenUnsupported":"เบราว์เซอร์นี้ไม่รองรับโหมดเต็มหน้าจอ","fullscreenFailed":"สลับโหมดเต็มหน้าจอไม่สำเร็จ","undoRecord":"เลิกทำ","duplicateManual":"ถ้าเอาช่องนี้ออก จะยังมีชื่อนี้อีก {same} ช่อง","duplicateAuto":"จาก {count} ช่องที่เหลือ มีชื่อนี้อยู่ {same} ช่อง","onlySame":"ช่องที่เหลือทั้ง {count} ช่องเป็นชื่อนี้"}</script>
 <nav aria-label="เครื่องมือที่เกี่ยวข้อง" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">เครื่องมือที่เกี่ยวข้อง</strong>
     <a href="/th/" style="margin-right:12px">วงล้อ</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"th","winner":"ผู้ชนะหรือหมายเลขบัตร","columns":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"pending":"รอรับ","replaceFirst":"เลือกแทนที่รายชื่อเดิมเพื่อใช้เฉพาะรายการและน้ำหนักที่เพิ่งวาง","openWithout":"เปิดเครื่องมือโดยไม่โอนรายชื่อหรือไม่","csv":"ส่งออก CSV","excel":"บันทึกทั้งหมดเป็น Excel","error":"ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ","nameLimit":"แต่ละตัวเลือกใช้ 1 ถึง 80 ตัวอักษร","weighted-wheel":"ใส่ 1 ถึง 200 ตัวเลือก","presentation-order":"ใส่ชื่อคนหรือทีม 1 ถึง 200 รายการ บรรทัดละหนึ่งชื่อ"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">วางจาก Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">คอลัมน์ที่จะนำเข้า</label><select id="rp-sheet-primary" data-all="ทุกเซลล์"></select></div>

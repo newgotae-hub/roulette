@@ -299,7 +299,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/ar.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/ar.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -369,7 +369,7 @@
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="pt-3 pb-2 md:pt-8 md:pb-5 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
       <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">مولد أرقام عشوائية</h1>
-      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">اسحب أرقامًا من 1 إلى 100 أو أنشئ نطاق تذاكر واستبعد الأرقام الناقصة. يمكنك لصق قائمة من Excel أو سحب 6 من 45.</p>
+      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">حدّد نطاق الأرقام أو الصق أرقام التذاكر من Excel.</p>
     </section><!--activity-demo--><div id="rp-session-demo" dir="rtl" hidden>
 <div class="ac-inside"><details><summary><strong>مثال · سحب الجوائز</strong> <span>50 تذكرة · 9 فائزين (⁦1 + 3 + 5⁩)</span></summary>
 <p>ترتبط التذاكر من 001 إلى 050 بأسماء وهمية. اعرض الأرقام فقط. اسحب فائزًا واحدًا بالجائزة الأولى واحفظ ملف الجلسة دون الأسماء. أعد فتح الملف واسحب 3 فائزين بالجائزة الثانية و5 بالثالثة. تأكد من فوز 9 أرقام مختلفة وبقاء 41 تذكرة.</p><div class="ac-more"><a href="/ar/guides/#activities" target="_blank" rel="noopener">نماذج للحصص والفعاليات<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
@@ -497,7 +497,7 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ticket-guide--><article class="ticket-guide"><h2>استبعاد التذاكر التي لم توزّعها</h2><p>للتذاكر من <bdi dir="ltr">A-0101</bdi> إلى <bdi dir="ltr">A-0120</bdi> أدخل 0101 و0120 مع البادئة <bdi dir="ltr">A-</bdi>. استبعد 104 ومن 108 إلى 110 لتبقى 16 تذكرة من أصل 20. بعد سحب تذكرتين يتبقى 14. إذا أعدت إنشاء القائمة فاختر استبعاد الفائزين السابقين. التذكرتان <bdi dir="ltr">A-0104</bdi> و<bdi dir="ltr">B-0104</bdi> مختلفتان.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>كيف أسحب عدة جوائز دون أن تفوز التذكرة نفسها مرتين؟</h2><p>إذا كان لديك 50 تذكرة، فحدّد فائزًا واحدًا للجائزة الأولى وثلاثة للثانية. اسحب التذكرة الأولى وتحقّق من النتيجة. عند الضغط مجددًا تُسحب ثلاث تذاكر من أصل 49 تذكرة متبقية. يمكنك تعديل الجوائز المتبقية مع الاحتفاظ بالنتائج السابقة. يضمّ كل صف في ملف Excel فائزًا وجائزته.</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>كيف أسحب الأرقام من دون عرض الأسماء؟</h2><p>الصق عمودين من Excel في القائمة المخصصة واختر عرض الأرقام فقط. التذكرتان 007 و008 منفصلتان حتى لو تطابق الاسمان. تظهر الأسماء أثناء اختيار الأعمدة، لذا شارك الشاشة بعد إتمام الإعداد. إذا فازت التذكرة 007 فراجع ورقة «أسماء الفائزين». تأكد من ظهور 007 في Excel قبل النسخ للحفاظ على الأصفار في البداية.</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>كيف أتابع من الجائزة التالية بعد الاستراحة؟</h2><p>بعد سحب الجائزة الأولى من بين 50 تذكرة، احفظ التقدم من سجل السحب. افتح الملف على جهاز آخر وتأكد من بقاء 49 تذكرة قبل المتابعة. للاحتفاظ بالأسماء المرتبطة بالتذاكر، حدد هذا الخيار عند الحفظ. لا يمكن استعادة الأسماء التي لم تُحفظ من الملف.</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">الأسئلة الشائعة</h2>
         <div class="mt-6 space-y-3">
@@ -521,70 +521,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">طريقة الاستخدام</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>إذا وزعت التذاكر من 101 إلى 110 باستثناء 104 فالنطاق المتصل يشمل تذكرة غير موزعة.</li>
-            <li>الصق الأرقام التسعة الموزعة فقط في القائمة المخصصة واضبط عدد السحوبات على 2.</li>
-            <li>طابق الرقمين الفائزين مع سجل التوزيع واحفظ ملف CSV.</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">إدخال 101 مرتين يحتسب مرة واحدة. أعط تذكرتين للشخص نفسه رقمين مختلفين.</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="luckydraw">
+          <h2>كم تذكرة من الرقم 101 إلى 150؟</h2>
+          <p>عند احتساب الرقمين الأول والأخير يكون المجموع 50 تذكرة. إذا لم توزّع التذكرتين 120 و135 فاستبعدهما وتأكد من بقاء 48 تذكرة. وضّح قبل السحب إن كان بإمكان حامل عدة تذاكر الفوز مرتين.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">جرّب أدوات أخرى</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ar/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">العجلة</a>
-            <a href="/ar/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">السلم</a>
-            <a href="/ar/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">العملة</a>
-            <a href="/ar/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">النرد</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="luckydraw" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">دليل الاستخدام العملي</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">تكون اداة سحب الارقام اوضح من عجلة الاسماء عندما يجب ان تكون النتيجة رقما لتذكرة او مقعد او رمزا.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">متى تكون مناسبة</h3>
-              <p class="mt-2 leading-6">هي مناسبة للرافلات وارقام الانتظار والمقاعد والقسائم عندما يجب توضيح النطاق الصحيح وسياسة التكرار منذ البداية.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">متى تكون أداة اخرى افضل</h3>
-              <p class="mt-2 leading-6">اذا كان المستخدمون يحتاجون الى رؤية قائمة المشاركين نفسها او متابعة مطابقة واحد لواحد، فعادة ما تكون العجلة او السلم اوضح.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">ما يجب مراجعته قبل البدء</h3>
-              <p class="mt-2 leading-6">حدد الحد الادنى والحد الاقصى، وقرر ما اذا كان التكرار مسموحا، واشرح حالات اعادة السحب، وتاكد من تطابق النطاق الفعلي مع بيانات الحدث الحقيقية.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">أخطاء شائعة</h3>
-              <p class="mt-2 leading-6">النطاقات الخاطئة، والخلط بين رقم التذكرة وعدد المشاركين، وتجاهل الاصفار في البداية من اكثر اسباب الاعتراض شيوعا.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">أدلة ذات صلة</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/ar/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">ما الأداة العشوائية المناسبة؟</a><a href="/ar/guides/winner-records/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">لماذا يجب حفظ سجلات الفائزين</a><a href="/ar/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">قائمة فحص لسحب الفعاليات</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">تمت المراجعة والتحديث: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">الأدلة والسياسات</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">إذا كنت ستستخدم هذه الأداة في سحب عام أو فصل دراسي أو فعالية، فراجع أولاً مركز الأدلة المحلي وصفحات سياسات الموقع.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ar/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">مركز الأدلة</a>
-            <a href="/ar/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">حول الموقع</a>
-            <a href="/ar/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">سياسة الخصوصية</a>
-            <a href="/ar/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">اتصل بنا</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="أدلة ذات صلة">
+          <h2><a href="/ar/guides/">أدلة ذات صلة<span aria-hidden="true">←</span></a></h2>
+          <ul><li><a href="/ar/guides/which-random-tool-to-use/">ما الأداة العشوائية المناسبة؟</a></li><li><a href="/ar/guides/winner-records/">لماذا يجب حفظ سجلات الفائزين</a></li><li><a href="/ar/guides/event-draw-checklist/">قائمة فحص لسحب الفعاليات</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="ألعاب القرعة"><a href="/ar/party/">ألعاب القرعة</a><a href="/ar/pinball-picker/">قرعة الكرات</a><a href="/ar/random-group-game/">توزيع المجموعات</a><a href="/ar/duck-race/">سباق البط</a><a href="/ar/random-order/">ترتيب الأسماء عشوائيًا</a><a href="/ar/circle-escape/">سباق الأعلام</a><a href="/ar/marble-race/">سباق الكرات بالأسماء</a><a href="/ar/seating-chart/">توزيع مقاعد الطلاب في الصف</a><a href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a><a href="/ar/round-robin/">الدوري</a><a href="/ar/bingo-card-generator/">بينغو</a><a href="/ar/presentation-order/">ترتيب العروض</a><a href="/ar/weighted-wheel/">عجلة مرجّحة</a><a href="/ar/classroom-jobs/">مهام الصف</a><a href="/ar/group-stage/">دور المجموعات</a><a href="/ar/raffle-tickets/">إنشاء تذاكر</a><a href="/ar/team-scoreboard/">لوحة النقاط</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>أدوات وألعاب أخرى</summary><nav class="draw-links" aria-label="ألعاب القرعة"><a href="/ar/party/">ألعاب القرعة</a><a href="/ar/pinball-picker/">قرعة الكرات</a><a href="/ar/random-group-game/">توزيع المجموعات</a><a href="/ar/duck-race/">سباق البط</a><a href="/ar/random-order/">ترتيب الأسماء عشوائيًا</a><a href="/ar/circle-escape/">سباق الأعلام</a><a href="/ar/marble-race/">سباق الكرات بالأسماء</a><a href="/ar/seating-chart/">توزيع مقاعد الطلاب في الصف</a><a href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a><a href="/ar/round-robin/">الدوري</a><a href="/ar/bingo-card-generator/">بينغو</a><a href="/ar/presentation-order/">ترتيب العروض</a><a href="/ar/weighted-wheel/">عجلة مرجّحة</a><a href="/ar/classroom-jobs/">مهام الصف</a><a href="/ar/group-stage/">دور المجموعات</a><a href="/ar/raffle-tickets/">إنشاء تذاكر</a><a href="/ar/team-scoreboard/">لوحة النقاط</a><a data-reading-tool href="/ar/">عجلة الحظ لاختيار الأسماء</a><a data-reading-tool href="/ar/ladder/">قرعة السلم</a><a data-reading-tool href="/ar/team-generator/">تقسيم الفرق عشوائيًا</a><a data-reading-tool href="/ar/coinflip/">رمي عملة معدنية</a><a data-reading-tool href="/ar/dice/">رمي النرد</a><a data-reading-tool href="/ar/games/">ألعاب قصيرة مجانية</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">

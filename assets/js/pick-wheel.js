@@ -49,7 +49,7 @@
     '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'</div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2 id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'<b id="participant-count" aria-live="polite"></b></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
-    '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea></div>'+
+    '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
@@ -265,6 +265,20 @@
   const repeats=$('rp-repeats');
   const tally=$('participant-count');
   text.placeholder=copy.textareaPlaceholder;
+  const listError=$('rp-list-error');
+  listError.textContent=copy.noParticipants;
+  function setListError(show){
+    listError.hidden=!show;
+    if(show){
+      text.setAttribute('aria-invalid','true');
+      text.setAttribute('aria-describedby',listError.id);
+      text.focus();
+      listError.scrollIntoView({block:'nearest'});
+    }else{
+      text.removeAttribute('aria-invalid');
+      text.removeAttribute('aria-describedby');
+    }
+  }
   function setList(list,example=false,updateText=true){
     if(state.busy)return;
     state.example=example;state.raw=list.slice();
@@ -275,6 +289,7 @@
     repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
     const count=state.entries.length;tally.textContent=count;
+    if(!listError.hidden && (count || updateText))setListError(false);
     editor.classList.toggle('has-entries',count>0);
     $('rp-to-teams').disabled=count<2;$('rp-shuffle').disabled=count<2;$('reset-list').disabled=!text.value;
     $('rp-sample').hidden=!!count&&!example;$('rp-sample').disabled=example;
@@ -396,7 +411,7 @@
   function spin(){
     if(state.busy||pendingAward||award.open)return;
     const n=state.entries.length;
-    if(!n){sayStatus(copy.noParticipants,'error');text.focus();return}
+    if(!n){setListError(true);return}
     document.dispatchEvent(new Event('rp:tool-start'));
     lock(true);sayStatus(copy.spinning);chime([440,554,659]);
     const auto=exclude.checked,seconds=Number($('spin-duration').value);
@@ -410,8 +425,14 @@
       history(true);lock(false);sayStatus(result,'winner');
       const last=auto&&n===1;
       $('rp-result').textContent=result;
-      $('rp-round').textContent=last?completeLabel:auto?
-        renderString(remainingLabel,'count',(n-1).toLocaleString(lang)):repeatLabel;
+      // Check eligible slices only. A repeated row in a deduplicated roster cannot win again.
+      const others=dup.checked && n>1 ? state.entries.reduce((total,entry)=>total+(entry===name),-1) : 0;
+      let note=last?completeLabel:auto?remainingLabel:repeatLabel;
+      if(others>0 && copy.duplicateAuto && copy.duplicateManual){
+        note=auto?copy.duplicateAuto:copy.duplicateManual;
+        if(auto && others===n-1 && copy.onlySame)note=copy.onlySame;
+      }
+      $('rp-round').textContent=renderString(renderString(note,'count',(n-1).toLocaleString(lang)),'same',others.toLocaleString(lang));
       $('rp-remove').hidden=auto;
       $('rp-again').disabled=last;$('rp-again').hidden=last;
       $('rp-finish').hidden=!last;

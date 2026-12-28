@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ru.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ru.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Колесо фортуны с именами</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Вставьте список из Excel и нажмите на центр колеса.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="Использовать список в другом инструменте"><a href="/ru/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Колесо с весами</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/ru/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Выступления</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Использовать список в другом инструменте"><a href="/ru/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Колесо с весами</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/ru/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Выступления</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Гид по колесу</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Добавьте список, запустите колесо и сохраните историю победителей.</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Как использовать</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Вставьте список участников или введите его вручную.</li>
-            <li>Настройте время, звук и исключение победителя под задачу.</li>
-            <li>Запустите колесо, проверьте результат и накапливайте историю победителей.</li>
-            <li>Экспортируйте историю в CSV для журнала мероприятия.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Одно имя в двух секторах из трёх</h2>
+          <p>Введите имена Анна, Анна и Иван. Если повторы разрешены, при первом вращении у Анны два шанса из трёх. Без повторов шансы равны. Если участвуют две разные Анны, добавьте фамилию каждой в ту же ячейку Excel, что и имя.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Что это за инструмент?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Случайное колесо — это веб-инструмент, который выбирает один элемент из списка случайным образом. Подходит для розыгрышей, распределения по командам и выбора выступающего, когда нужно быстрое и честное решение.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Список и состояние розыгрыша обрабатываются в браузере и обновляются мгновенно, без установки, на мобильных и десктопе.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Что если одно и то же имя встречается несколько раз?</summary>
-              <p class="mt-2 text-sm text-slate-600">Каждая запись учитывается отдельно, поэтому дубли увеличивают шанс пропорционально количеству повторов.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Исключение победителя применяется сразу?</summary>
-              <p class="mt-2 text-sm text-slate-600">Да. Победитель автоматически исключается уже со следующего раунда.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">На мобильном работает так же?</summary>
-              <p class="mt-2 text-sm text-slate-600">Да. Макет автоматически подстраивается под ширину мобильного экрана.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Где хранится история?</summary>
-              <p class="mt-2 text-sm text-slate-600">История ведется на странице и может быть сохранена в CSV.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Попробуйте другие инструменты</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ru/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Лото/выбор номера</a>
-            <a href="/ru/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Лестничная жеребьевка</a>
-            <a href="/ru/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Подбрасывание монеты</a>
-            <a href="/ru/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Бросок кубиков</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Практическое руководство</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Колесо лучше всего подходит, когда всем нужно видеть полный список участников и наблюдать публичный выбор одного имени.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Когда инструмент подходит</h3>
-              <p class="mt-2 leading-6">Оно удобно для розыгрышей, выбора выступающего, очередности в классе и любых сценариев, где видимый список так же важен, как и результат.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Когда лучше другой инструмент</h3>
-              <p class="mt-2 leading-6">Если на самом деле нужно тянуть диапазон чисел или связывать людей с результатами, номерной выбор или лестница объясняются проще.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Что проверить до запуска</h3>
-              <p class="mt-2 leading-6">Проверьте дубли имён, заранее объясните правила исключения и повторного выбора и сохраняйте историю, если проводится несколько раундов.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Частые ошибки</h3>
-              <p class="mt-2 leading-6">Анимация не меняет вероятность, повторяющиеся имена работают как дополнительные билеты, а редактирование списка после результата усложняет разговор о честности.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Связанные руководства</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/ru/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Какой случайный инструмент выбрать</a><a href="/ru/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Как провести честный случайный розыгрыш</a><a href="/ru/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Как использовать случайные выборы в классе</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Проверено и обновлено: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Руководства и политики</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Если вы используете этот инструмент для публичных розыгрышей, занятий или мероприятий, сначала откройте локальный центр руководств и страницы политик сайта.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ru/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Центр руководств</a>
-            <a href="/ru/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">О сервисе</a>
-            <a href="/ru/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Политика конфиденциальности</a>
-            <a href="/ru/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Контакты</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Связанные руководства">
+          <h2><a href="/ru/guides/">Связанные руководства<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/ru/guides/which-random-tool-to-use/">Какой случайный инструмент выбрать</a></li><li><a href="/ru/guides/fair-random-draw/">Как провести честный случайный розыгрыш</a></li><li><a href="/ru/guides/classroom-random-picker/">Как использовать случайные выборы в классе</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Игры для жеребьёвки"><a href="/ru/party/">Игры для жеребьёвки</a><a href="/ru/pinball-picker/">Розыгрыш с шариками</a><a href="/ru/random-group-game/">Случайные группы</a><a href="/ru/duck-race/">Утиные гонки</a><a href="/ru/random-order/">Порядок выступлений</a><a href="/ru/circle-escape/">Гонка флагов</a><a href="/ru/marble-race/">Гонка шариков с именами</a><a href="/ru/seating-chart/">Рассадка учеников в классе</a><a href="/ru/bracket-maker/">Создать турнирную сетку</a><a href="/ru/round-robin/">Лига</a><a href="/ru/bingo-card-generator/">Бинго</a><a href="/ru/presentation-order/">Выступления</a><a href="/ru/weighted-wheel/">Колесо с весами</a><a href="/ru/classroom-jobs/">Дежурства</a><a href="/ru/group-stage/">Групповой этап</a><a href="/ru/raffle-tickets/">Билеты для розыгрыша</a><a href="/ru/team-scoreboard/">Табло</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Другие инструменты и игры</summary><nav class="draw-links" aria-label="Игры для жеребьёвки"><a href="/ru/party/">Игры для жеребьёвки</a><a href="/ru/pinball-picker/">Розыгрыш с шариками</a><a href="/ru/random-group-game/">Случайные группы</a><a href="/ru/duck-race/">Утиные гонки</a><a href="/ru/random-order/">Порядок выступлений</a><a href="/ru/circle-escape/">Гонка флагов</a><a href="/ru/marble-race/">Гонка шариков с именами</a><a href="/ru/seating-chart/">Рассадка учеников в классе</a><a href="/ru/bracket-maker/">Создать турнирную сетку</a><a href="/ru/round-robin/">Лига</a><a href="/ru/bingo-card-generator/">Бинго</a><a href="/ru/presentation-order/">Выступления</a><a href="/ru/weighted-wheel/">Колесо с весами</a><a href="/ru/classroom-jobs/">Дежурства</a><a href="/ru/group-stage/">Групповой этап</a><a href="/ru/raffle-tickets/">Билеты для розыгрыша</a><a href="/ru/team-scoreboard/">Табло</a><a data-reading-tool href="/ru/luckydraw/">Генератор случайных чисел</a><a data-reading-tool href="/ru/ladder/">Жеребьёвка по лестнице</a><a data-reading-tool href="/ru/team-generator/">Разделить на команды</a><a data-reading-tool href="/ru/coinflip/">Подбросить монету</a><a data-reading-tool href="/ru/dice/">Бросить кубики</a><a data-reading-tool href="/ru/games/">Бесплатные мини-игры</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Колесо имён для случайного выбора | Randomly Pick","metaDescription":"Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.","metaOgTitle":"Колесо имён для случайного выбора | Randomly Pick","metaOgDescription":"Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.","metaTwitterTitle":"Колесо имён для случайного выбора | Randomly Pick","metaTwitterDescription":"Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.","navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","navGuide":"Гид","languageButton":"Язык","languageSearchPh":"Поиск языка","spinButtonLabel":"Старт","heroTitle":"Колесо Случайного Выбора","heroSubtitle":"Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.","rosterTitle":"Участники","resetLabel":"Сброс","applyLabel":"Применить","autoExcludeLabel":"Автоисключение победителей","allowDuplicatesLabel":"Разрешить дубликаты","soundLabel":"Звуковые эффекты","durationLabel":"Длительность вращения","historyTitle":"История победителей","exportLabel":"Экспорт CSV","guideTitle":"Гид по колесу","guideSubtitle":"Добавьте список, запустите колесо и сохраните историю победителей.","guideStep1Title":"1. Введите списки","guideStep1Body":"Поддерживаются пробелы, запятые, переносы строк, табы и другие разделители.","guideStep2Title":"2. Создайте и запустите","guideStep2Body":"Настройте сложность и скорость, затем выберите участника или запустите всех.","guideStep3Title":"3. Проверьте результаты","guideStep3Body":"Порядок и время розыгрыша видны в истории. Сохраните в Excel, чтобы не потерять нули в начале номера 007. Можно также скачать CSV.","faqTitle":"FAQ","faq1Q":"Какие форматы ввода поддерживаются?","faq1A":"При вводе разделяйте имена пробелами, запятыми или переносами строк. Чтобы «Анна Смирнова» считалась одним участником, поместите каждое полное имя в отдельную ячейку Excel и вставьте весь диапазон. Пустые ячейки пропускаются.","faq2Q":"Можно автоматически исправить несоответствие количества?","faq2A":"Да. Используйте заполнение или обрезку, чтобы быстро выровнять количество.","faq3Q":"Можно ли сохранить результаты?","faq3A":"Порядок и время розыгрыша видны в истории. Сохраните в Excel, чтобы не потерять нули в начале номера 007. Можно также скачать CSV.","faq4Q":"Что такое лестничная жеребьевка?","faq4A":"Это способ случайного сопоставления участников и результатов через горизонтальные связи.","faq5Q":"Как это работает?","faq5A":"Создайте лестницу, выберите участника, и путь приведет к конечному результату.","faq6Q":"Как повторы имени влияют на шанс победы?","faq6A":"Браузер случайно выбирает начальную скорость. Когда колесо остановится, победит сектор под стрелкой. Шансы секторов равны. Если имя занимает 2 сектора из 4, шанс победы равен 50 %. Автоматически удаляется только один сектор. Чтобы имя выиграло лишь раз, отключите и повторы.","faq7Q":"Подходит для розыгрышей на мероприятиях?","faq7A":"Да, подходит для игр, мероприятий, занятий и giveaway-розыгрышей.","faq8Q":"Как обрабатываются мои данные?","faq8A":"Данные обрабатываются локально в браузере и не отправляются на внешние серверы.","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","textareaPlaceholder":"Вставьте список из Excel или введите по имени в строке.","bannerReady":"Примените список и нажмите SPIN для старта.","count":"{count} записей","seconds":"{value}с","wheelEmptyTitle":"Введите участников","wheelEmptySub":"Введите или вставьте имена слева","historyEmpty":"Победителей пока нет.","historyDeleteAria":"Удалить запись истории","resetDone":"Список сброшен.","needAtLeastOne":"Введите минимум одного участника.","applied":"Применено {count} записей. Нажмите SPIN для старта.","noParticipants":"Нет участников для розыгрыша. Сначала примените список.","spinning":"Вращение...","winner":"Победитель: {name}","noExport":"Нет истории для экспорта.","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается в этом браузере.","fullscreenFailed":"Не удалось переключить полноэкранный режим.","undoRecord":"Отменить"}</script>
+    <script type="application/json" id="rp-copy">{"title":"Колесо имён для случайного выбора | Randomly Pick","metaDescription":"Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.","metaOgTitle":"Колесо имён для случайного выбора | Randomly Pick","metaOgDescription":"Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.","metaTwitterTitle":"Колесо имён для случайного выбора | Randomly Pick","metaTwitterDescription":"Вставьте имена из Excel и крутите колесо. Можно автоматически исключать победителей и сохранять результаты в формате Excel или CSV.","navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","navGuide":"Гид","languageButton":"Язык","languageSearchPh":"Поиск языка","spinButtonLabel":"Старт","heroTitle":"Колесо Случайного Выбора","heroSubtitle":"Вставьте список из Excel и нажмите на центр колеса.","rosterTitle":"Участники","resetLabel":"Сброс","applyLabel":"Применить","autoExcludeLabel":"Автоисключение победителей","allowDuplicatesLabel":"Разрешить дубликаты","soundLabel":"Звуковые эффекты","durationLabel":"Длительность вращения","historyTitle":"История победителей","exportLabel":"Экспорт CSV","guideTitle":"Гид по колесу","guideSubtitle":"Добавьте список, запустите колесо и сохраните историю победителей.","guideStep1Title":"1. Введите списки","guideStep1Body":"Поддерживаются пробелы, запятые, переносы строк, табы и другие разделители.","guideStep2Title":"2. Создайте и запустите","guideStep2Body":"Настройте сложность и скорость, затем выберите участника или запустите всех.","guideStep3Title":"3. Проверьте результаты","guideStep3Body":"Порядок и время розыгрыша видны в истории. Сохраните в Excel, чтобы не потерять нули в начале номера 007. Можно также скачать CSV.","faqTitle":"FAQ","faq1Q":"Какие форматы ввода поддерживаются?","faq1A":"При вводе разделяйте имена пробелами, запятыми или переносами строк. Чтобы «Анна Смирнова» считалась одним участником, поместите каждое полное имя в отдельную ячейку Excel и вставьте весь диапазон. Пустые ячейки пропускаются.","faq2Q":"Можно автоматически исправить несоответствие количества?","faq2A":"Да. Используйте заполнение или обрезку, чтобы быстро выровнять количество.","faq3Q":"Можно ли сохранить результаты?","faq3A":"Порядок и время розыгрыша видны в истории. Сохраните в Excel, чтобы не потерять нули в начале номера 007. Можно также скачать CSV.","faq4Q":"Что такое лестничная жеребьевка?","faq4A":"Это способ случайного сопоставления участников и результатов через горизонтальные связи.","faq5Q":"Как это работает?","faq5A":"Создайте лестницу, выберите участника, и путь приведет к конечному результату.","faq6Q":"Как повторы имени влияют на шанс победы?","faq6A":"Браузер случайно выбирает начальную скорость. Когда колесо остановится, победит сектор под стрелкой. Шансы секторов равны. Если имя занимает 2 сектора из 4, шанс победы равен 50 %. Автоматически удаляется только один сектор. Чтобы имя выиграло лишь раз, отключите и повторы.","faq7Q":"Подходит для розыгрышей на мероприятиях?","faq7A":"Да, подходит для игр, мероприятий, занятий и giveaway-розыгрышей.","faq8Q":"Как обрабатываются мои данные?","faq8A":"Данные обрабатываются локально в браузере и не отправляются на внешние серверы.","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","textareaPlaceholder":"Вставьте список из Excel или введите по имени в строке.","bannerReady":"Примените список и нажмите SPIN для старта.","count":"{count} записей","seconds":"{value}с","wheelEmptyTitle":"Введите участников","wheelEmptySub":"Введите или вставьте имена слева","historyEmpty":"Победителей пока нет.","historyDeleteAria":"Удалить запись истории","resetDone":"Список сброшен.","needAtLeastOne":"Введите минимум одного участника.","applied":"Применено {count} записей. Нажмите SPIN для старта.","noParticipants":"Введите имя или вставьте список.","spinning":"Вращение...","winner":"Победитель: {name}","noExport":"Нет истории для экспорта.","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается в этом браузере.","fullscreenFailed":"Не удалось переключить полноэкранный режим.","undoRecord":"Отменить","duplicateManual":"Даже без этого сектора имя может выпасть снова.","duplicateAuto":"Осталось секторов — {count}, с тем же именем — {same}.","onlySame":"Осталось только это имя · {count}"}</script>
 <nav aria-label="Похожие инструменты" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Похожие инструменты</strong>
     <a href="/ru/" style="margin-right:12px">Колесо</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"ru","winner":"Победитель или билет","columns":["Раунд","Код участника","Время","Приз","Выдача"],"pending":"Ожидает","replaceFirst":"Выберите замену списка, чтобы использовать только что вставленные строки и их веса.","openWithout":"Открыть инструмент без переноса списка?","csv":"Экспорт CSV","excel":"Сохранить всё в Excel","error":"Проверьте столбцы и коды. Не более 20 000 записей.","nameLimit":"Длина варианта от 1 до 80 символов.","weighted-wheel":"Введите от 1 до 200 вариантов.","presentation-order":"Введите от 1 до 200 человек или команд по одному в строке."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Вставить из Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Столбец для импорта</label><select id="rp-sheet-primary" data-all="Все ячейки"></select></div>

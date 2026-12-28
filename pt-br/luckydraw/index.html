@@ -299,7 +299,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/pt-br.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/pt-br.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -369,7 +369,7 @@
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="pt-3 pb-2 md:pt-8 md:pb-5 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
       <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Sorteador de números</h1>
-      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">Sorteie de 1 a 100 ou crie bilhetes e exclua os números ausentes. Cole uma lista do Excel ou sorteie 6 de 45.</p>
+      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">Escolha o intervalo ou cole os números do Excel.</p>
     </section><!--activity-demo--><div id="rp-session-demo" dir="ltr" hidden>
 <div class="ac-inside"><details><summary><strong>Exemplo · Sorteio de prêmios</strong> <span>50 números · 9 ganhadores (1 + 3 + 5)</span></summary>
 <p>Os números de 001 a 050 têm nomes fictícios. Mostre só os números. Sorteie 1 primeiro prêmio e salve o arquivo da sessão sem nomes. Reabra o arquivo, sorteie 3 segundos prêmios e 5 terceiros prêmios. Confira se há 9 números vencedores diferentes e se restam 41.</p><div class="ac-more"><a href="/pt-br/guides/#activities" target="_blank" rel="noopener">Exemplos para aulas e eventos<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
@@ -497,7 +497,7 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ticket-guide--><article class="ticket-guide"><h2>Como excluir bilhetes que não foram entregues</h2><p>Para bilhetes de <bdi dir="ltr">A-0101</bdi> a <bdi dir="ltr">A-0120</bdi>, digite 0101 e 0120 com o prefixo <bdi dir="ltr">A-</bdi>. Exclua 104 e <bdi dir="ltr">108-110</bdi>. Dos 20 bilhetes, sobram 16. Ao sortear dois, restam 14 para a próxima rodada. Se refizer a lista, marque a opção do histórico para excluir os vencedores anteriores. <bdi dir="ltr">A-0104</bdi> e <bdi dir="ltr">B-0104</bdi> são bilhetes diferentes.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>Como sortear vários prêmios sem repetir bilhetes?</h2><p>Se houver 50 bilhetes, defina um ganhador para o primeiro prêmio e três para o segundo. Faça o primeiro sorteio e confira o resultado. No próximo clique, serão escolhidos três dos 49 bilhetes restantes. Você pode editar os próximos prêmios sem perder os resultados anteriores. A planilha do Excel mostra cada ganhador e seu prêmio em uma linha.</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>Como sortear números sem mostrar os nomes?</h2><p>Na entrada personalizada, cole duas colunas do Excel e escolha mostrar só os números. Os bilhetes 007 e 008 participam separadamente mesmo que os nomes sejam iguais. Os nomes ficam visíveis durante a escolha das colunas. Termine essa etapa antes de compartilhar a tela. Se sair o 007, consulte a aba Nomes dos ganhadores. Para manter os zeros, confira se o Excel mostra 007 antes de copiar.</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>Como retomar o sorteio a partir do próximo prêmio?</h2><p>Depois de sortear o primeiro prêmio entre 50 bilhetes, salve o progresso pelo histórico. Abra o arquivo em outro dispositivo e confirme que restam 49 antes de continuar. Para manter a associação entre nomes e números, marque essa opção ao salvar. Os nomes omitidos não podem ser recuperados pelo arquivo.</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">Perguntas frequentes</h2>
         <div class="mt-6 space-y-3">
@@ -521,70 +521,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Como usar</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Se você distribuiu os bilhetes de 101 a 110 menos o 104, um intervalo contínuo incluiria um bilhete não entregue.</li>
-            <li>Cole só os nove números entregues na lista personalizada e escolha 2 números para sortear.</li>
-            <li>Confira os dois números sorteados no registro de entrega e salve o CSV.</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Digitar 101 duas vezes gera uma entrada. Use números diferentes para dois bilhetes da mesma pessoa.</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="luckydraw">
+          <h2>Quantos bilhetes há do 101 ao 150?</h2>
+          <p>Incluindo o primeiro e o último, são 50 bilhetes. Se os números 120 e 135 não foram distribuídos, exclua os dois e confira se restaram 48. Antes do sorteio, avise se quem tem vários bilhetes pode ganhar duas vezes.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Experimente outras ferramentas</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/pt-br/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Roleta</a>
-            <a href="/pt-br/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Escada</a>
-            <a href="/pt-br/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Moeda</a>
-            <a href="/pt-br/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Dados</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="luckydraw" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guia pratico de uso</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">O sorteador de numeros e mais claro do que uma roleta de nomes quando o resultado precisa ser um numero de bilhete, assento ou codigo.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Quando faz sentido</h3>
-              <p class="mt-2 leading-6">Ele serve para rifas, filas, assentos e cupons quando a faixa valida e a regra de repeticao precisam ficar explicitas desde o inicio.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Quando outra ferramenta e melhor</h3>
-              <p class="mt-2 leading-6">Se os usuarios precisam ver a lista de participantes ou acompanhar uma correspondencia um a um, a roleta ou a escada costumam ser mais intuitivas.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Antes de começar</h3>
-              <p class="mt-2 leading-6">Defina minimo e maximo, decida se repeticoes sao permitidas, explique quando refazer o sorteio e confira se a faixa ativa bate com os dados reais do evento.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Erros comuns</h3>
-              <p class="mt-2 leading-6">Faixas numericas erradas, confundir numero de bilhete com quantidade de participantes e ignorar zeros a esquerda costumam gerar contestacao.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Guias relacionados</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/pt-br/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Qual ferramenta aleatória usar</a><a href="/pt-br/guides/winner-records/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Por que guardar registros de vencedores</a><a href="/pt-br/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Checklist para sorteios em eventos</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Revisado e atualizado: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guias e políticas</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Se você vai usar esta ferramenta em sorteios públicos, aulas ou eventos, veja primeiro o hub de guias local e as páginas de políticas do site.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/pt-br/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Hub de guias</a>
-            <a href="/pt-br/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Sobre</a>
-            <a href="/pt-br/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Política de privacidade</a>
-            <a href="/pt-br/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Contato</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Guias relacionados">
+          <h2><a href="/pt-br/guides/">Guias relacionados<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/pt-br/guides/which-random-tool-to-use/">Qual ferramenta aleatória usar</a></li><li><a href="/pt-br/guides/winner-records/">Por que guardar registros de vencedores</a></li><li><a href="/pt-br/guides/event-draw-checklist/">Checklist para sorteios em eventos</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Jogos de sorteio"><a href="/pt-br/party/">Jogos de sorteio</a><a href="/pt-br/pinball-picker/">Sorteio com bolinhas</a><a href="/pt-br/random-group-game/">Sorteio de grupos</a><a href="/pt-br/duck-race/">Corrida de patos</a><a href="/pt-br/random-order/">Ordem aleatória</a><a href="/pt-br/circle-escape/">Fuga das bandeiras</a><a href="/pt-br/marble-race/">Corrida de bolinhas com nomes</a><a href="/pt-br/seating-chart/">Mapa de sala e sorteio de lugares</a><a href="/pt-br/bracket-maker/">Gerador de chaves de torneio</a><a href="/pt-br/round-robin/">Liga</a><a href="/pt-br/bingo-card-generator/">Bingo</a><a href="/pt-br/presentation-order/">Apresentações</a><a href="/pt-br/weighted-wheel/">Roleta com pesos</a><a href="/pt-br/classroom-jobs/">Tarefas da turma</a><a href="/pt-br/group-stage/">Fase de grupos</a><a href="/pt-br/raffle-tickets/">Bilhetes de rifa</a><a href="/pt-br/team-scoreboard/">Placar</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Outras ferramentas e jogos</summary><nav class="draw-links" aria-label="Jogos de sorteio"><a href="/pt-br/party/">Jogos de sorteio</a><a href="/pt-br/pinball-picker/">Sorteio com bolinhas</a><a href="/pt-br/random-group-game/">Sorteio de grupos</a><a href="/pt-br/duck-race/">Corrida de patos</a><a href="/pt-br/random-order/">Ordem aleatória</a><a href="/pt-br/circle-escape/">Fuga das bandeiras</a><a href="/pt-br/marble-race/">Corrida de bolinhas com nomes</a><a href="/pt-br/seating-chart/">Mapa de sala e sorteio de lugares</a><a href="/pt-br/bracket-maker/">Gerador de chaves de torneio</a><a href="/pt-br/round-robin/">Liga</a><a href="/pt-br/bingo-card-generator/">Bingo</a><a href="/pt-br/presentation-order/">Apresentações</a><a href="/pt-br/weighted-wheel/">Roleta com pesos</a><a href="/pt-br/classroom-jobs/">Tarefas da turma</a><a href="/pt-br/group-stage/">Fase de grupos</a><a href="/pt-br/raffle-tickets/">Bilhetes de rifa</a><a href="/pt-br/team-scoreboard/">Placar</a><a data-reading-tool href="/pt-br/">Roleta de nomes para sorteio</a><a data-reading-tool href="/pt-br/ladder/">Sorteio de escadas</a><a data-reading-tool href="/pt-br/team-generator/">Sorteador de times</a><a data-reading-tool href="/pt-br/coinflip/">Cara ou coroa</a><a data-reading-tool href="/pt-br/dice/">Dados online</a><a data-reading-tool href="/pt-br/games/">Minijogos grátis</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">

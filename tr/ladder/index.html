@@ -184,7 +184,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/tr.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/tr.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -373,10 +373,10 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ladplan-how--><article class="lp-guide"><h2>Sekiz kişiye dört ödül</h2><p>Excel’den sekiz ad yapıştırıp “Sonuç başına kişi sayısı” seçeneğini açın. Birincilik ödülünü bir kişiye, ikincilik ödülünü üç kişiye ayırın. Kalan dört kişiye ödül çıkmaz. Merdiveni oluşturup adlara tek tek dokunun veya kalan yolların tümünü birden gösterin. Yollar değişmez. Dört teslimi takip etmek için listeye yalnızca iki ödül türünü aktarın. Aynı adı taşıyan kişileri numara ekleyerek ayırt edin.</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Merdiven Çekilişi Rehberi</h2>
-        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Hızlı liste girişi ve net sonuç takibi için tasarlandı.</p>
+        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">İsimleri ve sonuçları girip merdiveni oluşturun.</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">1. Listeleri girin</h3>
@@ -429,70 +429,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Nasıl kullanılır</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Excel’den tek sütun halinde dört ad yapıştırın. Aynı adlı kişileri numarayla ayırın.</li>
-            <li>Sonuçlara iki kez Hazırlık ve iki kez Temizlik yazın. Her görev ayrı satırda olsun.</li>
-            <li>Dört başlangıç ve dört bitiş noktası olduğunu kontrol edin. Çizgileri izleyip görevleri CSV olarak kaydedin.</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Aynı adlar birleşir ancak tekrarlanan görevler ayrı yer tutar. Biri yoksa bir görev de çıkarın.</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="ladder">
+          <h2>Altı kişi için üç görev</h2>
+          <p>Karşılama için iki, not tutmak için bir ve sunum için üç kişi gerekiyorsa görev sayılarını 2, 1 ve 3 olarak girin. Her görevi bir kez yazarsanız üç yer eksik kalır. Yolları açmadan önce üstte altı isim ve altta altı yer olduğunu kontrol edin.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Diğer araçları deneyin</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/tr/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Çark</a>
-            <a href="/tr/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Çekiliş</a>
-            <a href="/tr/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Yazı tura</a>
-            <a href="/tr/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Zar</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="ladder" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Pratik kullanim rehberi</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Merdiven cekilisi, katilimcilari ve sonuclari tek bir gorunur harita icinde baglamaniz gerektiginde en guclu hale gelir.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Uygun oldugu durumlar</h3>
-              <p class="mt-2 leading-6">Odul, ceza, konusma sirasi ve rol atamalarinda her kisinin hangi sonuca gittiginin gorulmesi gerektiginde iyi calisir.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Baska bir arac daha iyi oldugunda</h3>
-              <p class="mt-2 leading-6">Sadece tek kazanan ya da basit bir sayi sonucu gerekiyorsa, cark veya sayi secici daha az kurulum ister ve daha sadedir.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Baslamadan once</h3>
-              <p class="mt-2 leading-6">Katilimci sayisi ile sonuc sayisini esit tutun, etiketleri baslamadan once sabitleyin ve surec herkese aciksa tum tahtayi gorunur halde tutun.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Yaygin hatalar</h3>
-              <p class="mt-2 leading-6">Sonuc aciklandiktan sonra etiketi degistirmek, sayilari esitlemeden baslamak veya gorunur yolu gizlemek guveni sonuctan daha hizli bozar.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">İlgili rehberler</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/tr/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Hangi rastgele araç kullanılmalı</a><a href="/tr/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Etkinlik çekilişi kontrol listesi</a><a href="/tr/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Adil bir rastgele çekiliş nasıl yapılır</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Gözden geçirildi ve güncellendi: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Rehberler ve politikalar</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Bu aracı herkese açık çekilişler, sınıflar veya etkinlikler için kullanacaksanız önce yerel rehber merkezini ve sitenin politika sayfalarını inceleyin.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/tr/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Rehber merkezi</a>
-            <a href="/tr/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Hakkımızda</a>
-            <a href="/tr/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Gizlilik Politikası</a>
-            <a href="/tr/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">İletişim</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="İlgili rehberler">
+          <h2><a href="/tr/guides/">İlgili rehberler<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/tr/guides/which-random-tool-to-use/">Hangi rastgele araç kullanılmalı</a></li><li><a href="/tr/guides/event-draw-checklist/">Etkinlik çekilişi kontrol listesi</a></li><li><a href="/tr/guides/fair-random-draw/">Adil bir rastgele çekiliş nasıl yapılır</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Çekiliş oyunları"><a href="/tr/party/">Çekiliş oyunları</a><a href="/tr/pinball-picker/">Bilye çekilişi</a><a href="/tr/random-group-game/">Rastgele grup oluştur</a><a href="/tr/duck-race/">Ördek yarışı</a><a href="/tr/random-order/">Rastgele sıralama</a><a href="/tr/circle-escape/">Bayrak yarışı</a><a href="/tr/marble-race/">İsimli misket yarışı</a><a href="/tr/seating-chart/">Sınıf oturma planı oluşturucu</a><a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a><a href="/tr/round-robin/">Lig</a><a href="/tr/bingo-card-generator/">Bingo</a><a href="/tr/presentation-order/">Sunum sırası</a><a href="/tr/weighted-wheel/">Ağırlıklı çark</a><a href="/tr/classroom-jobs/">Sınıf nöbeti</a><a href="/tr/group-stage/">Grup aşaması</a><a href="/tr/raffle-tickets/">Çekiliş bileti</a><a href="/tr/team-scoreboard/">Skor tablosu</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Diğer araçlar ve oyunlar</summary><nav class="draw-links" aria-label="Çekiliş oyunları"><a href="/tr/party/">Çekiliş oyunları</a><a href="/tr/pinball-picker/">Bilye çekilişi</a><a href="/tr/random-group-game/">Rastgele grup oluştur</a><a href="/tr/duck-race/">Ördek yarışı</a><a href="/tr/random-order/">Rastgele sıralama</a><a href="/tr/circle-escape/">Bayrak yarışı</a><a href="/tr/marble-race/">İsimli misket yarışı</a><a href="/tr/seating-chart/">Sınıf oturma planı oluşturucu</a><a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a><a href="/tr/round-robin/">Lig</a><a href="/tr/bingo-card-generator/">Bingo</a><a href="/tr/presentation-order/">Sunum sırası</a><a href="/tr/weighted-wheel/">Ağırlıklı çark</a><a href="/tr/classroom-jobs/">Sınıf nöbeti</a><a href="/tr/group-stage/">Grup aşaması</a><a href="/tr/raffle-tickets/">Çekiliş bileti</a><a href="/tr/team-scoreboard/">Skor tablosu</a><a data-reading-tool href="/tr/">İsim çekilişi için çark çevir</a><a data-reading-tool href="/tr/luckydraw/">Rastgele sayı üretici</a><a data-reading-tool href="/tr/team-generator/">Rastgele takım oluştur</a><a data-reading-tool href="/tr/coinflip/">Yazı tura</a><a data-reading-tool href="/tr/dice/">Zar at</a><a data-reading-tool href="/tr/games/">Ücretsiz mini oyunlar</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
@@ -543,7 +493,7 @@
 <script type="application/json" id="lp-strings">{"open":"Sonuç başına kişi sayısı","label":"Sonuç adı","count":"Kişi","add":"Sonuç ekle","rest":"Kalan kişiler","first":"Birincilik ödülü","second":"İkincilik ödülü","again":"Ödül yok","prize":"Ödül örneği","current":"Mevcut liste","check":"Her satıra bir ad ve en az 1 olan bir tam sayı girin.","same":"Aynı adlı sonuçları tek satırda birleştirin.","over":"Katılımcı sayısından {n} fazla yer var. Sayıyı azaltın.","bound":"Önce 2 ile 40 arasında katılımcı girin.","reveal":"Tümünü göster","restart":"Açıklanan sonuçlar silinip yeni bir merdiven oluşturulsun mu?","select":"Teslim listesine aktarılacak ödülleri seçin. Burada yalnızca açıklanan sonuçlar görünür.","a":"A takımı","b":"B takımı","live":"Devam","out":"Elendi","del":"Sil","dups":"Kaldırılan tekrar · {n}","exportError":"Sütunları ve kodları kontrol edin. En fazla 20.000 kayıt eklenebilir."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
-<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Kazananları yönet" data-href="/tr/guides/winner-records/#records" data-blocked="Sonuçları aktarmak için site verilerinin depolanmasına izin ver." data-limit="Sütunları ve kodları kontrol edin. En fazla 20.000 kayıt eklenebilir."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=550a047d59"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Kazananları yönet" data-href="/tr/guides/winner-records/#records" data-blocked="Sonuçları aktarmak için site verilerinin depolanmasına izin ver." data-limit="Sütunları ve kodları kontrol edin. En fazla 20.000 kayıt eklenebilir."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=3d8fcc8102"></script>
   <nav aria-label="İlgili araçlar" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">İlgili araçlar</strong>
     <a href="/tr/" style="margin-right:12px">Çark</a>

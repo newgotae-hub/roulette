@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/fr.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/fr.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Roue des noms pour tirage au sort</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Collez la liste depuis Excel et appuyez au centre de la roue.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="Utiliser cette liste dans un autre outil"><a href="/fr/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Roue pondérée</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/fr/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Exposés</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Utiliser cette liste dans un autre outil"><a href="/fr/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Roue pondérée</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/fr/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Exposés</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guide de la roue aleatoire</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Conçu pour la saisie rapide et le suivi clair des résultats sur un seul écran.</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Mode d’emploi</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Collez la liste des participants ou saisissez-la manuellement.</li>
-            <li>Réglez la durée, le son et l’exclusion des gagnants selon vos besoins.</li>
-            <li>Lancez la roue, vérifiez le résultat et cumulez l’historique des gagnants.</li>
-            <li>Exportez l’historique en CSV pour conserver le journal de l’événement.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Deux cases portent le même prénom</h2>
+          <p>Saisissez Léa, Léa et Sam. Avec les doublons, Léa a deux chances sur trois de gagner au premier tour. Sans doublons, elle a une chance sur deux. Si deux personnes s’appellent Léa, ajoutez leur nom de famille dans la même cellule Excel que le prénom.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Qu’est-ce que cet outil ?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">La roue aléatoire est un outil web qui sélectionne un élément au hasard dans une liste. Elle convient aux tirages de lots, à l’attribution d’équipes et au choix d’intervenants, rapidement et équitablement.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">La liste et l’état du tirage sont traités dans le navigateur et mis à jour instantanément, sans installation, sur mobile et desktop.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Que se passe-t-il si le même nom apparaît plusieurs fois ?</summary>
-              <p class="mt-2 text-sm text-slate-600">Chaque entrée est comptée séparément ; les doublons augmentent la probabilité de façon proportionnelle.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">L’exclusion des gagnants s’applique-t-elle immédiatement ?</summary>
-              <p class="mt-2 text-sm text-slate-600">Oui. Le gagnant est exclu automatiquement dès le tour suivant.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Fonctionne-t-il de la même façon sur mobile ?</summary>
-              <p class="mt-2 text-sm text-slate-600">Oui. La mise en page s’adapte à la largeur mobile.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Où l’historique est-il stocké ?</summary>
-              <p class="mt-2 text-sm text-slate-600">L’historique est géré sur la page et téléchargeable en CSV.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Essayer d’autres outils</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/fr/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Loto/Tirage de numéros</a>
-            <a href="/fr/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Tirage échelle</a>
-            <a href="/fr/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Pile ou face</a>
-            <a href="/fr/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lanceur de dés</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guide d'utilisation pratique</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">La roue est la plus utile quand il faut afficher toute la liste des participants et montrer publiquement quel nom est choisi.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Quand cet outil convient</h3>
-              <p class="mt-2 leading-6">Elle convient aux cadeaux, aux tours de parole, aux choix d'intervenant et a toute situation ou la liste visible compte autant que le resultat.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Quand un autre outil est preferable</h3>
-              <p class="mt-2 leading-6">Si le vrai besoin est de tirer une plage de numeros ou de relier des personnes a des resultats, un tirage numerique ou une echelle aleatoire se justifie mieux.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">A verifier avant de commencer</h3>
-              <p class="mt-2 leading-6">Verifiez les doublons, annoncez les regles d'exclusion et de nouveau tirage avant le premier lancement, et gardez un historique si plusieurs tours sont prevus.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Erreurs frequentes</h3>
-              <p class="mt-2 leading-6">L'animation ne change pas la probabilite, les noms repetes agissent comme des billets supplementaires, et modifier la liste apres le resultat fragilise l'argument d'equite.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Guides associés</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/fr/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Quel outil aléatoire faut-il choisir ?</a><a href="/fr/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Comment organiser un tirage aléatoire équitable</a><a href="/fr/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Comment utiliser les sélecteurs aléatoires en classe</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Révisé et mis à jour : 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guides et politiques</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Si vous utilisez cet outil pour un tirage public, un cours ou un événement, consultez d’abord le hub de guides local et les pages de politique du site.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/fr/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Hub des guides</a>
-            <a href="/fr/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">À propos</a>
-            <a href="/fr/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Politique de confidentialité</a>
-            <a href="/fr/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Contact</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Guides associés">
+          <h2><a href="/fr/guides/">Guides associés<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/fr/guides/which-random-tool-to-use/">Quel outil aléatoire faut-il choisir ?</a></li><li><a href="/fr/guides/fair-random-draw/">Comment organiser un tirage aléatoire équitable</a></li><li><a href="/fr/guides/classroom-random-picker/">Comment utiliser les sélecteurs aléatoires en classe</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Jeux de tirage"><a href="/fr/party/">Jeux de tirage</a><a href="/fr/pinball-picker/">Tirage de billes</a><a href="/fr/random-group-game/">Groupes aléatoires</a><a href="/fr/duck-race/">Course de canards</a><a href="/fr/random-order/">Ordre de passage</a><a href="/fr/circle-escape/">Course de drapeaux</a><a href="/fr/marble-race/">Course de billes avec prénoms</a><a href="/fr/seating-chart/">Plan de classe aléatoire</a><a href="/fr/bracket-maker/">Créer un tableau de tournoi</a><a href="/fr/round-robin/">Championnat</a><a href="/fr/bingo-card-generator/">Bingo</a><a href="/fr/presentation-order/">Exposés</a><a href="/fr/weighted-wheel/">Roue pondérée</a><a href="/fr/classroom-jobs/">Services de classe</a><a href="/fr/group-stage/">Phase de groupes</a><a href="/fr/raffle-tickets/">Billets de tombola</a><a href="/fr/team-scoreboard/">Tableau des scores</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Autres outils et jeux</summary><nav class="draw-links" aria-label="Jeux de tirage"><a href="/fr/party/">Jeux de tirage</a><a href="/fr/pinball-picker/">Tirage de billes</a><a href="/fr/random-group-game/">Groupes aléatoires</a><a href="/fr/duck-race/">Course de canards</a><a href="/fr/random-order/">Ordre de passage</a><a href="/fr/circle-escape/">Course de drapeaux</a><a href="/fr/marble-race/">Course de billes avec prénoms</a><a href="/fr/seating-chart/">Plan de classe aléatoire</a><a href="/fr/bracket-maker/">Créer un tableau de tournoi</a><a href="/fr/round-robin/">Championnat</a><a href="/fr/bingo-card-generator/">Bingo</a><a href="/fr/presentation-order/">Exposés</a><a href="/fr/weighted-wheel/">Roue pondérée</a><a href="/fr/classroom-jobs/">Services de classe</a><a href="/fr/group-stage/">Phase de groupes</a><a href="/fr/raffle-tickets/">Billets de tombola</a><a href="/fr/team-scoreboard/">Tableau des scores</a><a data-reading-tool href="/fr/luckydraw/">Générateur de nombres aléatoires</a><a data-reading-tool href="/fr/ladder/">Tirage au sort par échelles</a><a data-reading-tool href="/fr/team-generator/">Équipes aléatoires</a><a data-reading-tool href="/fr/coinflip/">Pile ou face</a><a data-reading-tool href="/fr/dice/">Lancer de dés en ligne</a><a data-reading-tool href="/fr/games/">Mini-jeux gratuits</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Roue des noms pour tirage au sort | Randomly Pick","metaDescription":"Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.","metaOgTitle":"Roue des noms pour tirage au sort | Randomly Pick","metaOgDescription":"Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.","metaTwitterTitle":"Roue des noms pour tirage au sort | Randomly Pick","metaTwitterDescription":"Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.","navSpin":"Roulette","navLotto":"Tirage","navHistory":"Échelle","navCoin":"Pile ou Face","navDice":"Dés","navGuide":"Guide","languageButton":"Langue","languageSearchPh":"Rechercher une langue","spinButtonLabel":"Lancer","heroTitle":"Roue de tirage au sort","heroSubtitle":"Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.","rosterTitle":"Participants","resetLabel":"Reinitialiser","applyLabel":"Appliquer","autoExcludeLabel":"Exclure automatiquement les gagnants","allowDuplicatesLabel":"Autoriser les doublons","soundLabel":"Effets sonores","durationLabel":"Duree du tirage","historyTitle":"Historique des gagnants","exportLabel":"Exporter CSV","guideTitle":"Guide de la roue aleatoire","guideSubtitle":"Conçu pour la saisie rapide et le suivi clair des résultats sur un seul écran.","guideStep1Title":"1. Saisir les listes","guideStep1Body":"Supporte espaces, virgules, retours ligne, tabulations et autres séparateurs.","guideStep2Title":"2. Générer et lancer","guideStep2Body":"Réglez complexité et vitesse, puis cliquez un participant ou lancez tout.","guideStep3Title":"3. Vérifier les résultats","guideStep3Body":"Consultez l’ordre et l’heure des tirages dans l’historique. Enregistrez au format Excel pour garder les zéros au début de numéros comme 007. Le format CSV est aussi disponible.","faqTitle":"FAQ","faq1Q":"Quels formats d'entrée sont pris en charge ?","faq1A":"Séparez les noms par une espace, une virgule ou un saut de ligne. Pour conserver « Jean Dupont » en une seule entrée, placez chaque nom complet dans une cellule Excel et collez la plage. Les cellules vides sont ignorées.","faq2Q":"Puis-je corriger un décalage automatiquement ?","faq2A":"Oui. Utilisez compléter ou réduire pour aligner les quantités instantanément.","faq3Q":"Puis-je sauvegarder les résultats ?","faq3A":"Consultez l’ordre et l’heure des tirages dans l’historique. Enregistrez au format Excel pour garder les zéros au début de numéros comme 007. Le format CSV est aussi disponible.","faq4Q":"Qu'est-ce qu'un tirage en échelle ?","faq4A":"C'est une méthode qui associe participants et résultats via des connexions horizontales aléatoires.","faq5Q":"Comment ça fonctionne ?","faq5A":"Générez l'échelle, sélectionnez un participant et son trajet mènera au résultat final.","faq6Q":"Que se passe-t-il si un nom apparaît deux fois ?","faq6A":"Le navigateur choisit au hasard la vitesse initiale. La flèche désigne la case gagnante à l’arrêt. Les chances sont égales par case. Avec 2 cases sur 4, Léa a 50 % de chances de gagner. Le retrait automatique ne supprime qu’une case. Désactivez aussi les doublons pour limiter chaque nom à un gain.","faq7Q":"Puis-je l'utiliser pour des événements ?","faq7A":"Oui, pour jeux, événements, cours et tirages type giveaway.","faq8Q":"Comment mes données sont-elles traitées ?","faq8A":"Les données sont traitées localement dans le navigateur et non envoyées à des serveurs externes.","footerTerms":"Conditions d'utilisation","footerPrivacy":"Politique de confidentialité","footerContact":"Contact","textareaPlaceholder":"Collez une liste Excel ou saisissez un nom par ligne.","bannerReady":"Appliquez la liste puis appuyez sur SPIN pour commencer.","count":"{count} entrées","seconds":"{value}s","wheelEmptyTitle":"Entrez des participants","wheelEmptySub":"Saisissez ou collez des noms à gauche","historyEmpty":"Aucun gagnant pour le moment.","historyDeleteAria":"Supprimer un élément","resetDone":"La liste a été réinitialisée.","needAtLeastOne":"Veuillez entrer au moins un participant.","applied":"{count} entrées appliquées. Appuyez sur SPIN pour démarrer.","noParticipants":"Aucun participant à tirer. Appliquez d’abord une liste.","spinning":"Rotation en cours...","winner":"Gagnant : {name}","noExport":"Aucun historique à exporter.","fullscreenHint":"Appuyez sur plein écran pour le mode focus.","fullscreen":"Plein écran","fullscreenExit":"Quitter le plein écran","fullscreenUnsupported":"Le plein écran n’est pas pris en charge sur ce navigateur.","fullscreenFailed":"Échec du basculement en plein écran.","undoRecord":"Annuler"}</script>
+    <script type="application/json" id="rp-copy">{"title":"Roue des noms pour tirage au sort | Randomly Pick","metaDescription":"Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.","metaOgTitle":"Roue des noms pour tirage au sort | Randomly Pick","metaOgDescription":"Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.","metaTwitterTitle":"Roue des noms pour tirage au sort | Randomly Pick","metaTwitterDescription":"Collez les noms depuis Excel et lancez la roue. Vous pouvez retirer les gagnants automatiquement et enregistrer les résultats au format Excel ou CSV.","navSpin":"Roulette","navLotto":"Tirage","navHistory":"Échelle","navCoin":"Pile ou Face","navDice":"Dés","navGuide":"Guide","languageButton":"Langue","languageSearchPh":"Rechercher une langue","spinButtonLabel":"Lancer","heroTitle":"Roue de tirage au sort","heroSubtitle":"Collez la liste depuis Excel et appuyez au centre de la roue.","rosterTitle":"Participants","resetLabel":"Reinitialiser","applyLabel":"Appliquer","autoExcludeLabel":"Exclure automatiquement les gagnants","allowDuplicatesLabel":"Autoriser les doublons","soundLabel":"Effets sonores","durationLabel":"Duree du tirage","historyTitle":"Historique des gagnants","exportLabel":"Exporter CSV","guideTitle":"Guide de la roue aleatoire","guideSubtitle":"Conçu pour la saisie rapide et le suivi clair des résultats sur un seul écran.","guideStep1Title":"1. Saisir les listes","guideStep1Body":"Supporte espaces, virgules, retours ligne, tabulations et autres séparateurs.","guideStep2Title":"2. Générer et lancer","guideStep2Body":"Réglez complexité et vitesse, puis cliquez un participant ou lancez tout.","guideStep3Title":"3. Vérifier les résultats","guideStep3Body":"Consultez l’ordre et l’heure des tirages dans l’historique. Enregistrez au format Excel pour garder les zéros au début de numéros comme 007. Le format CSV est aussi disponible.","faqTitle":"FAQ","faq1Q":"Quels formats d'entrée sont pris en charge ?","faq1A":"Séparez les noms par une espace, une virgule ou un saut de ligne. Pour conserver « Jean Dupont » en une seule entrée, placez chaque nom complet dans une cellule Excel et collez la plage. Les cellules vides sont ignorées.","faq2Q":"Puis-je corriger un décalage automatiquement ?","faq2A":"Oui. Utilisez compléter ou réduire pour aligner les quantités instantanément.","faq3Q":"Puis-je sauvegarder les résultats ?","faq3A":"Consultez l’ordre et l’heure des tirages dans l’historique. Enregistrez au format Excel pour garder les zéros au début de numéros comme 007. Le format CSV est aussi disponible.","faq4Q":"Qu'est-ce qu'un tirage en échelle ?","faq4A":"C'est une méthode qui associe participants et résultats via des connexions horizontales aléatoires.","faq5Q":"Comment ça fonctionne ?","faq5A":"Générez l'échelle, sélectionnez un participant et son trajet mènera au résultat final.","faq6Q":"Que se passe-t-il si un nom apparaît deux fois ?","faq6A":"Le navigateur choisit au hasard la vitesse initiale. La flèche désigne la case gagnante à l’arrêt. Les chances sont égales par case. Avec 2 cases sur 4, Léa a 50 % de chances de gagner. Le retrait automatique ne supprime qu’une case. Désactivez aussi les doublons pour limiter chaque nom à un gain.","faq7Q":"Puis-je l'utiliser pour des événements ?","faq7A":"Oui, pour jeux, événements, cours et tirages type giveaway.","faq8Q":"Comment mes données sont-elles traitées ?","faq8A":"Les données sont traitées localement dans le navigateur et non envoyées à des serveurs externes.","footerTerms":"Conditions d'utilisation","footerPrivacy":"Politique de confidentialité","footerContact":"Contact","textareaPlaceholder":"Collez une liste Excel ou saisissez un nom par ligne.","bannerReady":"Appliquez la liste puis appuyez sur SPIN pour commencer.","count":"{count} entrées","seconds":"{value}s","wheelEmptyTitle":"Entrez des participants","wheelEmptySub":"Saisissez ou collez des noms à gauche","historyEmpty":"Aucun gagnant pour le moment.","historyDeleteAria":"Supprimer un élément","resetDone":"La liste a été réinitialisée.","needAtLeastOne":"Veuillez entrer au moins un participant.","applied":"{count} entrées appliquées. Appuyez sur SPIN pour démarrer.","noParticipants":"Saisissez un nom ou collez une liste.","spinning":"Rotation en cours...","winner":"Gagnant : {name}","noExport":"Aucun historique à exporter.","fullscreenHint":"Appuyez sur plein écran pour le mode focus.","fullscreen":"Plein écran","fullscreenExit":"Quitter le plein écran","fullscreenUnsupported":"Le plein écran n’est pas pris en charge sur ce navigateur.","fullscreenFailed":"Échec du basculement en plein écran.","undoRecord":"Annuler","duplicateManual":"Même sans cette case, ce nom peut encore sortir.","duplicateAuto":"Cases restantes portant ce nom · {same} sur {count}","onlySame":"Seul ce nom reste en jeu · {count}"}</script>
 <nav aria-label="Outils associés" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Outils associés</strong>
     <a href="/fr/" style="margin-right:12px">Roulette</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"fr","winner":"Gagnant ou billet","columns":["Tour","Code de participation","Heure","Lot","Remise"],"pending":"En attente","replaceFirst":"Choisissez de remplacer la liste pour utiliser uniquement les lignes et les poids que vous venez de coller.","openWithout":"Ouvrir cet outil sans transférer la liste ?","csv":"Exporter CSV","excel":"Tout enregistrer dans Excel","error":"Vérifiez les codes et les colonnes. Limite de 20 000 lignes.","nameLimit":"Utilisez 1 à 80 caractères par choix.","weighted-wheel":"Entrez de 1 à 200 choix.","presentation-order":"Saisissez de 1 à 200 personnes ou équipes, une par ligne."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Coller depuis Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Colonne à importer</label><select id="rp-sheet-primary" data-all="Toutes les cellules"></select></div>

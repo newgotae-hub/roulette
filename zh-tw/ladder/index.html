@@ -184,7 +184,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-tw.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-tw.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -373,10 +373,10 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ladplan-how--><article class="lp-guide"><h2>8 人抽 4 份獎品怎麼設定？</h2><p>從 Excel 貼上 8 個姓名，開啟「設定各項人數」。頭獎設為 1 人，二獎設為 3 人，其餘 4 人會顯示「未中獎」。產生梯子後，點姓名可逐一查看，也能按「一次揭曉」沿著原路線顯示剩下的結果。只將頭獎和二獎送到領獎紀錄，就能核對這 4 人是否領取獎品。同名的人請加上編號。</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">梯子抽籤指南</h2>
-        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">重視輸入效率與結果可讀性的線上梯子抽籤工具。</p>
+        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">輸入參加者和結果，建立爬梯抽籤圖。</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">1. 輸入名單</h3>
@@ -429,70 +429,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">使用方式</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>從 Excel 的一欄貼上四個姓名。同名者請加上學號區分。</li>
-            <li>兩人布置、兩人清理，在結果欄分四行輸入布置、布置、清理、清理。</li>
-            <li>確認起點與終點各有四個，沿線查看分配結果並存成 CSV。</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">相同姓名會合併，重複的任務則各占一席。若一人缺席，也要刪掉一個任務名額。</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="ladder">
+          <h2>六個人分擔三種工作</h2>
+          <p>接待需要兩人、記錄需要一人、主持需要三人，就把各項人數設為 2、1、3。每種工作只填一次會少三個位置。公布路線前，核對上方的六個姓名和下方的六個位置。</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">試試其他工具</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/zh-tw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">轉盤抽籤</a>
-            <a href="/zh-tw/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">號碼抽籤</a>
-            <a href="/zh-tw/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">擲硬幣</a>
-            <a href="/zh-tw/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">擲骰子</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="ladder" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">實際使用指南</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">梯子抽籤最強的地方在於，它能把參與者與結果放在同一張可視化路徑圖裡呈現。</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">適合的場景</h3>
-              <p class="mt-2 leading-6">它適合獎品分配、懲罰分配、發言順序與角色對應等，需要看清每個人最後連到哪裡的場景。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">更適合其他工具的場景</h3>
-              <p class="mt-2 leading-6">如果你只需要抽出一個人，或只需要單純的數字結果，轉盤與號碼抽籤通常更簡單，準備成本也更低。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">開始前檢查</h3>
-              <p class="mt-2 leading-6">確保參與人數與結果數量一致，開始前固定標籤，如果是公開操作，就讓大家能看到完整路徑板。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">常見誤解</h3>
-              <p class="mt-2 leading-6">公布後再改標籤、人數與結果數不一致、或跳過可視路徑，都會比隨機結果本身更快破壞信任。</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">相關指南</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/zh-tw/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">該選哪一種隨機工具</a><a href="/zh-tw/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">活動抽籤檢查清單</a><a href="/zh-tw/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">如何進行公平的隨機抽籤</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">審核與更新: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">指南與政策連結</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">如果你要把這個工具用於公開抽籤、課堂或活動，請先查看本語言的指南中心與網站政策頁面。</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/zh-tw/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">指南中心</a>
-            <a href="/zh-tw/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">關於</a>
-            <a href="/zh-tw/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">隱私權政策</a>
-            <a href="/zh-tw/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">聯絡我們</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="相關指南">
+          <h2><a href="/zh-tw/guides/">相關指南<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/zh-tw/guides/which-random-tool-to-use/">該選哪一種隨機工具</a></li><li><a href="/zh-tw/guides/event-draw-checklist/">活動抽籤檢查清單</a></li><li><a href="/zh-tw/guides/fair-random-draw/">如何進行公平的隨機抽籤</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽籤遊戲"><a href="/zh-tw/party/">抽籤遊戲</a><a href="/zh-tw/pinball-picker/">彈珠抽獎</a><a href="/zh-tw/random-group-game/">隨機分組遊戲</a><a href="/zh-tw/duck-race/">小鴨競賽</a><a href="/zh-tw/random-order/">隨機排序</a><a href="/zh-tw/circle-escape/">國旗球逃出圓環</a><a href="/zh-tw/marble-race/">彈珠賽跑抽籤排序</a><a href="/zh-tw/seating-chart/">教室隨機排座位與座位表產生器</a><a href="/zh-tw/bracket-maker/">淘汰賽對戰表產生器</a><a href="/zh-tw/round-robin/">循環賽</a><a href="/zh-tw/bingo-card-generator/">賓果</a><a href="/zh-tw/presentation-order/">發表順序</a><a href="/zh-tw/weighted-wheel/">機率轉盤</a><a href="/zh-tw/classroom-jobs/">值日表</a><a href="/zh-tw/group-stage/">分組賽</a><a href="/zh-tw/raffle-tickets/">製作抽獎券</a><a href="/zh-tw/team-scoreboard/">團隊計分板</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>其他抽籤工具與遊戲</summary><nav class="draw-links" aria-label="抽籤遊戲"><a href="/zh-tw/party/">抽籤遊戲</a><a href="/zh-tw/pinball-picker/">彈珠抽獎</a><a href="/zh-tw/random-group-game/">隨機分組遊戲</a><a href="/zh-tw/duck-race/">小鴨競賽</a><a href="/zh-tw/random-order/">隨機排序</a><a href="/zh-tw/circle-escape/">國旗球逃出圓環</a><a href="/zh-tw/marble-race/">彈珠賽跑抽籤排序</a><a href="/zh-tw/seating-chart/">教室隨機排座位與座位表產生器</a><a href="/zh-tw/bracket-maker/">淘汰賽對戰表產生器</a><a href="/zh-tw/round-robin/">循環賽</a><a href="/zh-tw/bingo-card-generator/">賓果</a><a href="/zh-tw/presentation-order/">發表順序</a><a href="/zh-tw/weighted-wheel/">機率轉盤</a><a href="/zh-tw/classroom-jobs/">值日表</a><a href="/zh-tw/group-stage/">分組賽</a><a href="/zh-tw/raffle-tickets/">製作抽獎券</a><a href="/zh-tw/team-scoreboard/">團隊計分板</a><a data-reading-tool href="/zh-tw/">線上抽籤轉盤</a><a data-reading-tool href="/zh-tw/luckydraw/">亂數產生器</a><a data-reading-tool href="/zh-tw/team-generator/">隨機分隊</a><a data-reading-tool href="/zh-tw/coinflip/">線上擲硬幣</a><a data-reading-tool href="/zh-tw/dice/">線上擲骰子</a><a data-reading-tool href="/zh-tw/games/">線上小遊戲</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
@@ -543,7 +493,7 @@
 <script type="application/json" id="lp-strings">{"open":"設定各項人數","label":"結果名稱","count":"人數","add":"新增結果","rest":"其餘人員","first":"頭獎","second":"二獎","again":"未中獎","prize":"獎項範例","current":"目前結果","check":"請輸入結果名稱及大於或等於 1 的整數。","same":"名稱相同的結果請合併在同一列。","over":"名額比參加人數多 {n} 個，請調低人數。","bound":"請先輸入 2 到 40 位參加者。","reveal":"一次揭曉","restart":"要清除已揭曉的結果並重新產生梯子嗎？","select":"請選擇要送到領獎紀錄的獎項。這裡只列出已揭曉的結果。","a":"A 隊","b":"B 隊","live":"晉級","out":"淘汰","del":"刪除","dups":"已移除 {n} 個重複項目","exportError":"請確認欄位與代碼。最多可管理20,000筆紀錄。"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
-<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中獎紀錄" data-href="/zh-tw/guides/winner-records/#records" data-blocked="請允許網站儲存資料以傳送結果。" data-limit="請確認欄位與代碼。最多可管理20,000筆紀錄。"></script><!--/record-entry--><script src="/assets/js/ladder.js?v=550a047d59"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="管理中獎紀錄" data-href="/zh-tw/guides/winner-records/#records" data-blocked="請允許網站儲存資料以傳送結果。" data-limit="請確認欄位與代碼。最多可管理20,000筆紀錄。"></script><!--/record-entry--><script src="/assets/js/ladder.js?v=3d8fcc8102"></script>
   <nav aria-label="相關工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相關工具</strong>
     <a href="/zh-tw/" style="margin-right:12px">轉盤</a>

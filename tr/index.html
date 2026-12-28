@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/tr.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/tr.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">İsim çekilişi için çark çevir</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Listeyi Excel’den yapıştırıp çarkın ortasına basın.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="Bu listeyi başka bir araçta kullan"><a href="/tr/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Ağırlıklı çark</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/tr/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Sunum sırası</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Bu listeyi başka bir araçta kullan"><a href="/tr/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Ağırlıklı çark</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/tr/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Sunum sırası</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Çark Rehberi</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">İsim listesini ekleyin, çarkı döndürün ve kazanan geçmişini kaydedin.</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Nasıl kullanılır</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Katılımcı listesini yapıştırın veya elle girin.</li>
-            <li>Çekiliş süresi, ses efektleri ve kazanan hariç tutma seçeneklerini ihtiyaca göre ayarlayın.</li>
-            <li>Çarkı çevirin, sonucu kontrol edin ve kazanan geçmişini biriktirin.</li>
-            <li>Etkinlik kaydı için geçmişi CSV olarak dışa aktarın.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Üç dilimin ikisinde aynı isim varsa</h2>
+          <p>Ece, Ece ve Can yazın. Tekrarlara izin verirseniz ilk turda Ece’nin çıkma olasılığı 3’te 2, tekrarları kaldırırsanız 2’de 1 olur. İki farklı Ece varsa her birinin soyadını Excel’de adıyla aynı hücreye ekleyin.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Bu araç nedir?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Rastgele çark seçici, listedeki bir öğeyi rastgele seçen web aracıdır. Hızlı ve adil seçim gereken hediye çekilişi, takım ataması ve sunumcu seçimi gibi durumlar için uygundur.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Liste ve çekiliş durumu tarayıcıda işlenir ve anında yansıtılır; kurulum olmadan mobil ve masaüstünde kullanılabilir.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">SSS</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Aynı isim birden fazla kez varsa ne olur?</summary>
-              <p class="mt-2 text-sm text-slate-600">Her giriş ayrı sayılır; yinelenen adlar olasılığı orantılı şekilde artırır.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Kazananı hariç tutma hemen uygulanır mı?</summary>
-              <p class="mt-2 text-sm text-slate-600">Evet. Kazanan, seçildikten hemen sonra sonraki turdan otomatik çıkarılır.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Mobilde de aynı şekilde çalışır mı?</summary>
-              <p class="mt-2 text-sm text-slate-600">Evet. Yerleşim mobil genişliğe otomatik uyum sağlar.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Geçmiş nerede tutulur?</summary>
-              <p class="mt-2 text-sm text-slate-600">Geçmiş sayfada tutulur ve CSV olarak indirilebilir.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Diğer araçları deneyin</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/tr/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Loto/Sayı seçici</a>
-            <a href="/tr/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Merdiven çekilişi</a>
-            <a href="/tr/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Yazı tura</a>
-            <a href="/tr/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Zar atma</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Pratik kullanim rehberi</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Cark, herkesin tam katilimci listesini gormesi ve bir ismin acik sekilde secildigini izlemesi gerektiginde en uygun arac olur.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Uygun oldugu durumlar</h3>
-              <p class="mt-2 leading-6">Cekilisler, sunucu secimi, sinif sirasi ve gorunen listenin sonuc kadar onemli oldugu tum durumlarda iyi calisir.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Baska bir arac daha iyi oldugunda</h3>
-              <p class="mt-2 leading-6">Asil is sayi araligi cekmek ya da kisileri sonuclarla eslestirmekse, sayi secici veya merdiven cekilisi genelde daha kolay anlatilir.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Baslamadan once</h3>
-              <p class="mt-2 leading-6">Cift isimleri kontrol edin, ilk dondurmadan once dislama ve yeniden cekme kurallarini aciklayin, birden fazla tur varsa gecmis kaydini saklayin.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Yaygin hatalar</h3>
-              <p class="mt-2 leading-6">Animasyon olasiligi degistirmez, tekrar eden isimler ekstra bilet gibi calisir ve sonuc ciktiktan sonra listeyi degistirmek adalet savunmasini zorlastirir.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">İlgili rehberler</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/tr/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Hangi rastgele araç kullanılmalı</a><a href="/tr/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Adil bir rastgele çekiliş nasıl yapılır</a><a href="/tr/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Sınıfta rastgele seçiciler nasıl kullanılır</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Gözden geçirildi ve güncellendi: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Rehberler ve politikalar</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Bu aracı herkese açık çekilişler, sınıflar veya etkinlikler için kullanacaksanız önce yerel rehber merkezini ve sitenin politika sayfalarını inceleyin.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/tr/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Rehber merkezi</a>
-            <a href="/tr/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Hakkımızda</a>
-            <a href="/tr/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Gizlilik Politikası</a>
-            <a href="/tr/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">İletişim</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="İlgili rehberler">
+          <h2><a href="/tr/guides/">İlgili rehberler<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/tr/guides/which-random-tool-to-use/">Hangi rastgele araç kullanılmalı</a></li><li><a href="/tr/guides/fair-random-draw/">Adil bir rastgele çekiliş nasıl yapılır</a></li><li><a href="/tr/guides/classroom-random-picker/">Sınıfta rastgele seçiciler nasıl kullanılır</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Çekiliş oyunları"><a href="/tr/party/">Çekiliş oyunları</a><a href="/tr/pinball-picker/">Bilye çekilişi</a><a href="/tr/random-group-game/">Rastgele grup oluştur</a><a href="/tr/duck-race/">Ördek yarışı</a><a href="/tr/random-order/">Rastgele sıralama</a><a href="/tr/circle-escape/">Bayrak yarışı</a><a href="/tr/marble-race/">İsimli misket yarışı</a><a href="/tr/seating-chart/">Sınıf oturma planı oluşturucu</a><a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a><a href="/tr/round-robin/">Lig</a><a href="/tr/bingo-card-generator/">Bingo</a><a href="/tr/presentation-order/">Sunum sırası</a><a href="/tr/weighted-wheel/">Ağırlıklı çark</a><a href="/tr/classroom-jobs/">Sınıf nöbeti</a><a href="/tr/group-stage/">Grup aşaması</a><a href="/tr/raffle-tickets/">Çekiliş bileti</a><a href="/tr/team-scoreboard/">Skor tablosu</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Diğer araçlar ve oyunlar</summary><nav class="draw-links" aria-label="Çekiliş oyunları"><a href="/tr/party/">Çekiliş oyunları</a><a href="/tr/pinball-picker/">Bilye çekilişi</a><a href="/tr/random-group-game/">Rastgele grup oluştur</a><a href="/tr/duck-race/">Ördek yarışı</a><a href="/tr/random-order/">Rastgele sıralama</a><a href="/tr/circle-escape/">Bayrak yarışı</a><a href="/tr/marble-race/">İsimli misket yarışı</a><a href="/tr/seating-chart/">Sınıf oturma planı oluşturucu</a><a href="/tr/bracket-maker/">Eleme usulü turnuva şeması oluştur</a><a href="/tr/round-robin/">Lig</a><a href="/tr/bingo-card-generator/">Bingo</a><a href="/tr/presentation-order/">Sunum sırası</a><a href="/tr/weighted-wheel/">Ağırlıklı çark</a><a href="/tr/classroom-jobs/">Sınıf nöbeti</a><a href="/tr/group-stage/">Grup aşaması</a><a href="/tr/raffle-tickets/">Çekiliş bileti</a><a href="/tr/team-scoreboard/">Skor tablosu</a><a data-reading-tool href="/tr/luckydraw/">Rastgele sayı üretici</a><a data-reading-tool href="/tr/ladder/">Merdiven kurası</a><a data-reading-tool href="/tr/team-generator/">Rastgele takım oluştur</a><a data-reading-tool href="/tr/coinflip/">Yazı tura</a><a data-reading-tool href="/tr/dice/">Zar at</a><a data-reading-tool href="/tr/games/">Ücretsiz mini oyunlar</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.","metaOgTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaOgDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.","metaTwitterTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaTwitterDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.","navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","navGuide":"Rehber","languageButton":"Dil","languageSearchPh":"Dil ara","spinButtonLabel":"Başlat","heroTitle":"Rastgele Çekiliş Çarkı","heroSubtitle":"Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.","rosterTitle":"Katılımcılar","resetLabel":"Sıfırla","applyLabel":"Uygula","autoExcludeLabel":"Kazananları otomatik çıkar","allowDuplicatesLabel":"Tekrara izin ver","soundLabel":"Ses efektleri","durationLabel":"Dönüş süresi","historyTitle":"Kazanan geçmişi","exportLabel":"CSV dışa aktar","guideTitle":"Çark Rehberi","guideSubtitle":"İsim listesini ekleyin, çarkı döndürün ve kazanan geçmişini kaydedin.","guideStep1Title":"1. Listeleri girin","guideStep1Body":"Boşluk, virgül, satır sonu, tab ve diğer ayraçları destekler.","guideStep2Title":"2. Oluştur ve çalıştır","guideStep2Body":"Karmaşıklık ve hızı ayarlayın, sonra katılımcı seçin veya hepsini oynatın.","guideStep3Title":"3. Sonuçları kontrol edin","guideStep3Body":"Geçmişte çekiliş sırasını ve saatini kontrol edin. 007 gibi numaraların başındaki sıfırları korumak için Excel olarak kaydedin. CSV de indirebilirsiniz.","faqTitle":"SSS","faq1Q":"Hangi giriş formatları destekleniyor?","faq1A":"Adları boşluk, virgül veya satır sonuyla ayırın. Ayşe Yılmaz’ın tek kişi sayılması için Excel’de her hücreye bir tam ad yazıp hücre aralığını yapıştırın. Boş hücreler atlanır.","faq2Q":"Sayı uyumsuzluğunu otomatik düzeltebilir miyim?","faq2A":"Evet. Doldur veya kırp ile sayıları anında eşleyebilirsiniz.","faq3Q":"Sonuçları kaydedebilir miyim?","faq3A":"Geçmişte çekiliş sırasını ve saatini kontrol edin. 007 gibi numaraların başındaki sıfırları korumak için Excel olarak kaydedin. CSV de indirebilirsiniz.","faq4Q":"Merdiven çekilişi nedir?","faq4A":"Katılımcıları rastgele yatay bağlantılarla sonuçlara eşleyen bir yöntemdir.","faq5Q":"Nasıl çalışır?","faq5A":"Merdiveni oluşturun, katılımcı seçin, yol izlenerek nihai sonuç gösterilir.","faq6Q":"Aynı adı iki kez yazmak kazanma şansını nasıl etkiler?","faq6A":"Tarayıcı başlangıç hızını rastgele seçer. Çark durduğunda okun gösterdiği dilim kazanır. Her dilimin şansı eşittir. Aynı ad 4 dilimin 2’sinde yer alırsa kazanma şansı %50 olur. Otomatik çıkarma yalnızca bir dilimi siler. Her adın bir kez kazanması için tekrarları da kapatın.","faq7Q":"Etkinlik çekilişlerinde kullanılabilir mi?","faq7A":"Evet, oyun, etkinlik, sınıf ve hediye çekilişleri için uygundur.","faq8Q":"Verilerim nasıl işleniyor?","faq8A":"Veriler tarayıcıda yerel işlenir ve dış sunuculara gönderilmez.","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","textareaPlaceholder":"Excel’den yapıştırın veya her satıra bir ad yazın.","bannerReady":"Listeyi uygulayın ve başlamak için SPIN'e basın.","count":"{count} giriş","seconds":"{value}sn","wheelEmptyTitle":"Katılımcıları girin","wheelEmptySub":"İsimleri soldan yazın veya yapıştırın","historyEmpty":"Henüz kazanan yok.","historyDeleteAria":"Geçmiş öğesini sil","resetDone":"Liste sıfırlandı.","needAtLeastOne":"Lütfen en az bir katılımcı girin.","applied":"{count} giriş uygulandı. Başlamak için SPIN’e basın.","noParticipants":"Çekiliş için katılımcı yok. Önce bir liste uygulayın.","spinning":"Çeviriliyor...","winner":"Kazanan: {name}","noExport":"Dışa aktarılacak geçmiş yok.","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcıda tam ekran desteklenmiyor.","fullscreenFailed":"Tam ekran geçişi başarısız.","undoRecord":"Geri al"}</script>
+    <script type="application/json" id="rp-copy">{"title":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.","metaOgTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaOgDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.","metaTwitterTitle":"İsim çarkı ile rastgele çekiliş | Randomly Pick","metaTwitterDescription":"Excel’den isimleri yapıştırıp çarkı çevirin. Kazananları otomatik çıkarabilir ve sonuçları Excel veya CSV olarak kaydedebilirsiniz.","navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","navGuide":"Rehber","languageButton":"Dil","languageSearchPh":"Dil ara","spinButtonLabel":"Başlat","heroTitle":"Rastgele Çekiliş Çarkı","heroSubtitle":"Listeyi Excel’den yapıştırıp çarkın ortasına basın.","rosterTitle":"Katılımcılar","resetLabel":"Sıfırla","applyLabel":"Uygula","autoExcludeLabel":"Kazananları otomatik çıkar","allowDuplicatesLabel":"Tekrara izin ver","soundLabel":"Ses efektleri","durationLabel":"Dönüş süresi","historyTitle":"Kazanan geçmişi","exportLabel":"CSV dışa aktar","guideTitle":"Çark Rehberi","guideSubtitle":"İsim listesini ekleyin, çarkı döndürün ve kazanan geçmişini kaydedin.","guideStep1Title":"1. Listeleri girin","guideStep1Body":"Boşluk, virgül, satır sonu, tab ve diğer ayraçları destekler.","guideStep2Title":"2. Oluştur ve çalıştır","guideStep2Body":"Karmaşıklık ve hızı ayarlayın, sonra katılımcı seçin veya hepsini oynatın.","guideStep3Title":"3. Sonuçları kontrol edin","guideStep3Body":"Geçmişte çekiliş sırasını ve saatini kontrol edin. 007 gibi numaraların başındaki sıfırları korumak için Excel olarak kaydedin. CSV de indirebilirsiniz.","faqTitle":"SSS","faq1Q":"Hangi giriş formatları destekleniyor?","faq1A":"Adları boşluk, virgül veya satır sonuyla ayırın. Ayşe Yılmaz’ın tek kişi sayılması için Excel’de her hücreye bir tam ad yazıp hücre aralığını yapıştırın. Boş hücreler atlanır.","faq2Q":"Sayı uyumsuzluğunu otomatik düzeltebilir miyim?","faq2A":"Evet. Doldur veya kırp ile sayıları anında eşleyebilirsiniz.","faq3Q":"Sonuçları kaydedebilir miyim?","faq3A":"Geçmişte çekiliş sırasını ve saatini kontrol edin. 007 gibi numaraların başındaki sıfırları korumak için Excel olarak kaydedin. CSV de indirebilirsiniz.","faq4Q":"Merdiven çekilişi nedir?","faq4A":"Katılımcıları rastgele yatay bağlantılarla sonuçlara eşleyen bir yöntemdir.","faq5Q":"Nasıl çalışır?","faq5A":"Merdiveni oluşturun, katılımcı seçin, yol izlenerek nihai sonuç gösterilir.","faq6Q":"Aynı adı iki kez yazmak kazanma şansını nasıl etkiler?","faq6A":"Tarayıcı başlangıç hızını rastgele seçer. Çark durduğunda okun gösterdiği dilim kazanır. Her dilimin şansı eşittir. Aynı ad 4 dilimin 2’sinde yer alırsa kazanma şansı %50 olur. Otomatik çıkarma yalnızca bir dilimi siler. Her adın bir kez kazanması için tekrarları da kapatın.","faq7Q":"Etkinlik çekilişlerinde kullanılabilir mi?","faq7A":"Evet, oyun, etkinlik, sınıf ve hediye çekilişleri için uygundur.","faq8Q":"Verilerim nasıl işleniyor?","faq8A":"Veriler tarayıcıda yerel işlenir ve dış sunuculara gönderilmez.","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","textareaPlaceholder":"Excel’den yapıştırın veya her satıra bir ad yazın.","bannerReady":"Listeyi uygulayın ve başlamak için SPIN'e basın.","count":"{count} giriş","seconds":"{value}sn","wheelEmptyTitle":"Katılımcıları girin","wheelEmptySub":"İsimleri soldan yazın veya yapıştırın","historyEmpty":"Henüz kazanan yok.","historyDeleteAria":"Geçmiş öğesini sil","resetDone":"Liste sıfırlandı.","needAtLeastOne":"Lütfen en az bir katılımcı girin.","applied":"{count} giriş uygulandı. Başlamak için SPIN’e basın.","noParticipants":"Bir ad girin veya listeyi yapıştırın.","spinning":"Çeviriliyor...","winner":"Kazanan: {name}","noExport":"Dışa aktarılacak geçmiş yok.","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcıda tam ekran desteklenmiyor.","fullscreenFailed":"Tam ekran geçişi başarısız.","undoRecord":"Geri al","duplicateManual":"Bu dilimi çıkarsanız da aynı ad {same} dilimde kalır.","duplicateAuto":"Kalan {count} dilimin {same} tanesinde aynı ad var.","onlySame":"Kalan {count} dilimde de bu ad var."}</script>
 <nav aria-label="İlgili araçlar" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">İlgili araçlar</strong>
     <a href="/tr/" style="margin-right:12px">Çark</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"tr","winner":"Kazanan veya bilet","columns":["Tur","Katılım kodu","Saat","Ödül","Teslim"],"pending":"Bekliyor","replaceFirst":"Yalnızca yapıştırdığınız satırları ve ağırlıkları kullanmak için mevcut listeyi değiştirme seçeneğini işaretleyin.","openWithout":"Listeyi aktarmadan aracı açmak istiyor musunuz?","csv":"CSV dışa aktar","excel":"Tümünü Excel’e kaydet","error":"Sütunları ve kodları kontrol edin. En fazla 20.000 kayıt eklenebilir.","nameLimit":"Her seçenek 1 ile 80 karakter arasında olmalı.","weighted-wheel":"1 ile 200 arasında seçenek girin.","presentation-order":"Her satıra bir kişi veya takım yazın. 1 ile 200 arasında giriş yapın."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Excel’den yapıştır</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">İçe aktarılacak sütun</label><select id="rp-sheet-primary" data-all="Tüm hücreler"></select></div>

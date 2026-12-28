@@ -184,7 +184,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -373,10 +373,10 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ladplan-how--><article class="lp-guide"><h2>8人に4つの賞品を配るには</h2><p>Excelから8人分の名前を貼り付け、「結果ごとの人数を設定」を開きます。1等を1人、2等を3人にすると、残り4人は「はずれ」になります。あみだくじを作り、名前を押すと1人ずつ確認できます。「一括で表示」でも同じ線をたどります。1等と2等だけを受取記録に送ると、4人への受け渡しを確認できます。同姓同名の人には番号を添えてください。</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">あみだくじガイド</h2>
-        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">入力しやすさと結果の見やすさに特化した、実用的なあみだくじ抽選です。</p>
+        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">参加者と結果を入力し、あみだくじを作ります。</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">1. リスト入力</h3>
@@ -429,70 +429,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">使い方</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Excelの一列から4人の名前を貼り付けます。同姓同名は名簿番号で区別します。</li>
-            <li>準備と片付けを2人ずつにするには、結果欄に「準備」「準備」「片付け」「片付け」を一行ずつ入力します。</li>
-            <li>出発点と到着点が各4つあることを確かめ、線をたどって割り当てをCSVに保存します。</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">同じ名前は一つにまとまりますが、同じ係は入力した数だけ残ります。欠席が一人なら係も一枠減らします。</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="ladder">
+          <h2>6人で3種類の係を分担する場合</h2>
+          <p>受付2人、記録1人、進行3人なら、係ごとの人数を2、1、3に設定します。係の名前を1回ずつ入れただけでは3人分足りません。上の名前と下の割り当てがどちらも6つあることを確認しましょう。</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">他のツールも使ってみる</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ja/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ルーレット</a>
-            <a href="/ja/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">番号抽選</a>
-            <a href="/ja/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">コイン投げ</a>
-            <a href="/ja/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">サイコロ</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="ladder" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">実務運用ガイド</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">あみだくじは、参加者と結果を一度に見える形で結び付けたいときに説明力が高い公開抽選です。</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">向いている場面</h3>
-              <p class="mt-2 leading-6">景品配分、罰ゲーム割り当て、発表順、役割決めのように、誰がどの結果につながったかを一画面で示したい場面に向いています。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">別のツールがよい場面</h3>
-              <p class="mt-2 leading-6">単純に一人だけ選びたい場合や数字結果だけが必要な場合は、ルーレットや番号抽選の方が準備が軽く済みます。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">開始前の確認</h3>
-              <p class="mt-2 leading-6">参加者数と結果数をそろえ、ラベルを開始前に確定し、公開運用なら全体の盤面が見える状態で始めるのが安全です。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">よくある誤解</h3>
-              <p class="mt-2 leading-6">公開後にラベルを変えたり、人数と結果数がずれたり、経路表示を省くと、抽選結果そのものより先に信頼を失います。</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">関連ガイド</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/ja/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">どのランダム抽選ツールを使うべきか</a><a href="/ja/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">イベント抽選のチェックリスト</a><a href="/ja/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">公平なランダム抽選を進める方法</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">更新・確認日: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ガイドとポリシー</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">公開抽選や授業、イベントで使う前に、この言語のガイド集とサイトのポリシーページを確認してください。</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ja/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ガイド集</a>
-            <a href="/ja/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">サイト紹介</a>
-            <a href="/ja/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">プライバシーポリシー</a>
-            <a href="/ja/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">お問い合わせ</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="関連ガイド">
+          <h2><a href="/ja/guides/">関連ガイド<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/ja/guides/which-random-tool-to-use/">どのランダム抽選ツールを使うべきか</a></li><li><a href="/ja/guides/event-draw-checklist/">イベント抽選のチェックリスト</a></li><li><a href="/ja/guides/fair-random-draw/">公平なランダム抽選を進める方法</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>ほかの抽選ツールとゲーム</summary><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a><a data-reading-tool href="/ja/">ルーレット抽選・二択ルーレット</a><a data-reading-tool href="/ja/luckydraw/">乱数生成・番号抽選</a><a data-reading-tool href="/ja/team-generator/">ランダムチーム分け</a><a data-reading-tool href="/ja/coinflip/">コイントス</a><a data-reading-tool href="/ja/dice/">サイコロを振る</a><a data-reading-tool href="/ja/games/">無料ミニゲーム</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
@@ -543,7 +493,7 @@
 <script type="application/json" id="lp-strings">{"open":"結果ごとの人数を設定","label":"結果名","count":"人数","add":"結果を追加","rest":"残りの人","first":"1等","second":"2等","again":"はずれ","prize":"賞品の例","current":"現在の結果","check":"結果名と1以上の整数を入力してください。","same":"同じ結果名は1行にまとめてください。","over":"参加者より{n}人多くなっています。人数を減らしてください。","bound":"先に参加者を2～40人入力してください。","reveal":"一括で表示","restart":"表示済みの結果を消して、新しいあみだくじを作りますか？","select":"受取記録に送る結果を選んでください。表示済みの結果だけが対象です。","a":"Aチーム","b":"Bチーム","live":"勝ち残り","out":"脱落","del":"削除","dups":"重複を{n}件除外","exportError":"列とコードを確認してください。最大20,000件までです。"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
-<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="当選記録を管理" data-href="/ja/guides/winner-records/#records" data-blocked="結果を移すにはサイトのデータ保存を許可してください。" data-limit="列とコードを確認してください。最大20,000件までです。"></script><!--/record-entry--><script src="/assets/js/ladder.js?v=550a047d59"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="当選記録を管理" data-href="/ja/guides/winner-records/#records" data-blocked="結果を移すにはサイトのデータ保存を許可してください。" data-limit="列とコードを確認してください。最大20,000件までです。"></script><!--/record-entry--><script src="/assets/js/ladder.js?v=3d8fcc8102"></script>
   <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>

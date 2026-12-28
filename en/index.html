@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/en.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/en.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -244,11 +244,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Wheel of Names</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Paste a list from Excel and press the center of the wheel.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="Use this list in another tool"><a href="/en/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Weighted wheel</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/en/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Talk order</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Use this list in another tool"><a href="/en/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Weighted wheel</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/en/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Talk order</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">How to Use the Wheel of Names</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Use Randomly Pick as a wheel of names, random name picker, and raffle wheel with fast input, full-screen spinning, and winner history export.</p>
@@ -304,140 +304,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">How to Use</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Paste the participant list or enter names manually.</li>
-            <li>Adjust spin time, sound effects, and winner exclusion options as needed.</li>
-            <li>Spin the wheel, review the result, and accumulate winner history.</li>
-            <li>Export records as CSV to keep an event log.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Two slices with the same name</h2>
+          <p>Enter Alex, Alex and Sam. With duplicates on, Alex has a 2 in 3 chance on the first spin. Turn duplicates off and each name has a 1 in 2 chance. For two different people named Alex, add a surname or an ID in the same Excel cell as each name.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">What Is This Tool?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">The random roulette picker is a web tool that selects one item from your list at random. It is suitable for situations that require quick and fair choices, such as giveaway prizes, team assignments, and presenter selection.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Your list and draw state are processed in the browser and reflected instantly, so you can use it immediately on mobile and desktop without installing anything.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">What happens if the same name appears multiple times?</summary>
-              <p class="mt-2 text-sm text-slate-600">Each entry is treated as a separate ticket, so duplicated names increase their chance proportionally.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Does winner exclusion apply immediately?</summary>
-              <p class="mt-2 text-sm text-slate-600">Yes. The winner is excluded automatically from the next round right after selection.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Does it work the same on mobile?</summary>
-              <p class="mt-2 text-sm text-slate-600">Yes. The layout adapts to mobile width and keeps the same workflow.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Where is history stored?</summary>
-              <p class="mt-2 text-sm text-slate-600">History is managed on the page and can be downloaded as CSV for storage.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Draw Operation Guides</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Tool features alone do not explain how to run a trustworthy draw. These English guides now cover tool selection, participant-list checks, exclusion rules, public process, classroom usage, balanced team splits, and winner records.</p>
-          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            <a href="/en/guides/which-random-tool-to-use/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">Which Random Tool Should You Use?</strong>
-              <span class="mt-2 block">Choose between wheel, number draw, ladder, team split, coin flip, and dice by use case.</span>
-            </a>
-            <a href="/en/guides/fair-random-draw/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">How to Run a Fair Random Draw</strong>
-              <span class="mt-2 block">Confirm the list, explain exclusion rules, and keep the process visible.</span>
-            </a>
-            <a href="/en/guides/event-draw-checklist/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">Event Draw Checklist</strong>
-              <span class="mt-2 block">Use a pre-draw checklist for giveaways, classrooms, streams, and event hosts.</span>
-            </a>
-            <a href="/en/guides/winner-records/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">Why Winner Records Matter</strong>
-              <span class="mt-2 block">See why CSV logs and result history reduce disputes after a draw.</span>
-            </a>
-            <a href="/en/guides/classroom-random-picker/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">How to Use Random Pickers in Classrooms</strong>
-              <span class="mt-2 block">Use random tools in lessons without slowing the class or hurting trust.</span>
-            </a>
-            <a href="/en/guides/balanced-team-generator/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">What to Check Before Using a Balanced Team Generator</strong>
-              <span class="mt-2 block">Know when balance helps, when random is enough, and how to explain the method.</span>
-            </a>
-          </div>
-          <a href="/en/guides/" class="inline-flex mt-4 text-sm font-semibold text-slate-900 hover:text-slate-700 transition-colors">View all English guides</a>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Which Tool Fits the Job?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">The right random tool depends on what users need to see. A visible roster, a number range, a matching path, a balanced team split, a binary choice, and a game result are different jobs, so they should not all share the same explanation.</p>
-          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 text-sm">
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">Pick one name from a list</strong><span class="mt-2 block"><a href="/en/" class="font-semibold text-slate-900">Wheel of Names</a> works best when the roster should stay visible.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">Draw numbers or tickets</strong><span class="mt-2 block"><a href="/en/luckydraw/" class="font-semibold text-slate-900">Number Picker</a> is better when sorting and reviewing numbers matters.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">Match people to outcomes</strong><span class="mt-2 block"><a href="/en/ladder/" class="font-semibold text-slate-900">Ladder Draw</a> makes the path and pairing easy to follow.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">Build balanced or random teams</strong><span class="mt-2 block"><a href="/en/team-generator/" class="font-semibold text-slate-900">Team Split</a> fits both casual and score-aware group splits.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">Make a 50:50 decision</strong><span class="mt-2 block"><a href="/en/coinflip/" class="font-semibold text-slate-900">Coin Flip</a> is the clearest option for two outcomes.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">Produce a game result</strong><span class="mt-2 block"><a href="/en/dice/" class="font-semibold text-slate-900">Dice Roller</a> makes sense when totals and repeated rounds matter.</span></div>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Why the Site Includes Guides and Policy Pages</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Randomly Pick is not meant to be only a collection of buttons. The site also exposes operator information, original operation guides, privacy disclosures, terms, and a direct contact path so users can understand how the tools are meant to be used.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/en/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">About</a>
-            <a href="/en/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Guide Hub</a>
-            <a href="/en/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Privacy Policy</a>
-            <a href="/en/terms/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Terms</a>
-            <a href="/en/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Contact</a>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Try Other Tools</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/en/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lotto/Number Picker</a>
-            <a href="/en/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Ladder Draw</a>
-            <a href="/en/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Coin Flip</a>
-            <a href="/en/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Dice Roller</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Practical use guide</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">The wheel works best when people need to see the full participant list and watch one name get selected in public.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Best fit</h3>
-              <p class="mt-2 leading-6">It suits giveaways, presenter picks, classroom turns, and any draw where the visible roster matters as much as the result.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Use another tool when</h3>
-              <p class="mt-2 leading-6">If the real job is drawing number ranges or matching people to outcomes, a number picker or ladder draw is easier to explain.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Before you start</h3>
-              <p class="mt-2 leading-6">Confirm duplicate names, explain exclusion and redraw rules before the first spin, and keep result history if you are running multiple rounds.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Common mistakes</h3>
-              <p class="mt-2 leading-6">Spin animation does not change probability, repeated names act like extra tickets, and editing the roster after a result makes fairness harder to defend.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Related guides</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/en/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Which Random Tool Should You Use?</a><a href="/en/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">How to Run a Fair Random Draw</a><a href="/en/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">How to Use Random Pickers in Classrooms</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Reviewed and updated: 2026-03-18</p>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Related guides">
+          <h2><a href="/en/guides/">Related guides<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/en/guides/which-random-tool-to-use/">Which Random Tool Should You Use?</a></li><li><a href="/en/guides/fair-random-draw/">How to Run a Fair Random Draw</a></li><li><a href="/en/guides/event-draw-checklist/">Event Draw Checklist</a></li><li><a href="/en/guides/winner-records/">Why Winner Records Matter</a></li><li><a href="/en/guides/classroom-random-picker/">How to Use Random Pickers in Classrooms</a></li><li><a href="/en/guides/balanced-team-generator/">What to Check Before Using a Balanced Team Generator</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>More tools and games</summary><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a><a data-reading-tool href="/en/luckydraw/">Random Number Generator</a><a data-reading-tool href="/en/ladder/">Online Ladder Draw</a><a data-reading-tool href="/en/team-generator/">Random Team Generator</a><a data-reading-tool href="/en/coinflip/">Flip a Coin</a><a data-reading-tool href="/en/dice/">Online Dice Roller</a><a data-reading-tool href="/en/games/">Free Mini Games</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -471,7 +351,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaDescription":"Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.","metaOgTitle":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaOgDescription":"Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.","metaTwitterTitle":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaTwitterDescription":"Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.","navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","navGuide":"Guide","languageButton":"LANGUAGE","languageSearchPh":"Search language","spinButtonLabel":"Spin the wheel","heroTitle":"Wheel of Names","heroSubtitle":"Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.","rosterTitle":"Entries","resetLabel":"Clear all","applyLabel":"Apply","autoExcludeLabel":"Auto-exclude winners","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Sound effects","durationLabel":"Spin duration","historyTitle":"Winners","exportLabel":"Save CSV","guideTitle":"How to Use the Wheel of Names","guideSubtitle":"Use Randomly Pick as a wheel of names, random name picker, and raffle wheel with fast input, full-screen spinning, and winner history export.","guideStep1Title":"1. Enter names","guideStep1Body":"Supports spaces, commas, line breaks, tabs, and more delimiters. The wheel updates in real time.","guideStep2Title":"2. Spin the wheel","guideStep2Body":"Combine spin duration, sound effects, and auto-exclude to match your preferred draw flow.","guideStep3Title":"3. Save results","guideStep3Body":"Check the draw order and time in History. Save as Excel to keep leading zeros in entries like 007, or download a CSV.","faqTitle":"FAQ","faq1Q":"What input formats are supported?","faq1A":"When typing, separate entries with a space, comma or line break. To keep Sam Lee together, put each full name in one Excel cell and paste the range. Empty cells are skipped.","faq2Q":"Can I auto-exclude winners?","faq2A":"Yes. Turn on auto-exclude winners to remove selected names from the next spins.","faq3Q":"Can I open the results in Excel?","faq3A":"Check the draw order and time in History. Save as Excel to keep leading zeros in entries like 007, or download a CSV.","faq4Q":"What is a wheel of names?","faq4A":"A wheel of names is a random wheel that spins through your entries and selects one result fairly at random.","faq5Q":"How does it work?","faq5A":"Enter names or options, spin the wheel, and one result is selected automatically. Real-time updates and winner exclusion are supported.","faq6Q":"How do duplicate names affect the odds?","faq6A":"The browser randomizes the starting speed. The pointer picks the winning slice when the wheel stops. Each slice has equal odds, so Alex has a 50% chance with Alex, Alex, Mia and Sam. Auto-removal removes one slice per win. Turn off duplicates too for one win per name.","faq7Q":"Can I use it for giveaways?","faq7A":"Yes. It is suitable for giveaways and contests, and you can export winner history as CSV.","faq8Q":"How is my input data handled?","faq8A":"Your list and draw state are processed locally in your browser only and are never sent to or stored on external servers.","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","textareaPlaceholder":"Paste from Excel or type one name per line.","bannerReady":"Apply your list and press SPIN to start.","count":"{count} entries","seconds":"{value}s","wheelEmptyTitle":"Enter participants","wheelEmptySub":"Type or paste names on the left","historyEmpty":"No winners yet.","historyDeleteAria":"Remove history item","resetDone":"List has been reset.","needAtLeastOne":"Please enter at least one participant.","applied":"{count} entries applied. Press SPIN to start.","noParticipants":"No participants to draw. Please apply a list first.","spinning":"Spinning...","winner":"Winner: {name}","noExport":"There is no history to export.","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen.","undoRecord":"Undo"}</script>
+    <script type="application/json" id="rp-copy">{"title":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaDescription":"Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.","metaOgTitle":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaOgDescription":"Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.","metaTwitterTitle":"Wheel of Names – Random Name Picker & Lucky Draw | Randomly Pick","metaTwitterDescription":"Paste a column from Excel and spin the wheel to pick one name. Exclude winners automatically and save the results as an Excel workbook or CSV file.","navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","navGuide":"Guide","languageButton":"LANGUAGE","languageSearchPh":"Search language","spinButtonLabel":"Spin the wheel","heroTitle":"Wheel of Names","heroSubtitle":"Paste a list from Excel and press the center of the wheel.","rosterTitle":"Entries","resetLabel":"Clear all","applyLabel":"Apply","autoExcludeLabel":"Auto-exclude winners","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Sound effects","durationLabel":"Spin duration","historyTitle":"Winners","exportLabel":"Save CSV","guideTitle":"How to Use the Wheel of Names","guideSubtitle":"Use Randomly Pick as a wheel of names, random name picker, and raffle wheel with fast input, full-screen spinning, and winner history export.","guideStep1Title":"1. Enter names","guideStep1Body":"Supports spaces, commas, line breaks, tabs, and more delimiters. The wheel updates in real time.","guideStep2Title":"2. Spin the wheel","guideStep2Body":"Combine spin duration, sound effects, and auto-exclude to match your preferred draw flow.","guideStep3Title":"3. Save results","guideStep3Body":"Check the draw order and time in History. Save as Excel to keep leading zeros in entries like 007, or download a CSV.","faqTitle":"FAQ","faq1Q":"What input formats are supported?","faq1A":"When typing, separate entries with a space, comma or line break. To keep Sam Lee together, put each full name in one Excel cell and paste the range. Empty cells are skipped.","faq2Q":"Can I auto-exclude winners?","faq2A":"Yes. Turn on auto-exclude winners to remove selected names from the next spins.","faq3Q":"Can I open the results in Excel?","faq3A":"Check the draw order and time in History. Save as Excel to keep leading zeros in entries like 007, or download a CSV.","faq4Q":"What is a wheel of names?","faq4A":"A wheel of names is a random wheel that spins through your entries and selects one result fairly at random.","faq5Q":"How does it work?","faq5A":"Enter names or options, spin the wheel, and one result is selected automatically. Real-time updates and winner exclusion are supported.","faq6Q":"How do duplicate names affect the odds?","faq6A":"The browser randomizes the starting speed. The pointer picks the winning slice when the wheel stops. Each slice has equal odds, so Alex has a 50% chance with Alex, Alex, Mia and Sam. Auto-removal removes one slice per win. Turn off duplicates too for one win per name.","faq7Q":"Can I use it for giveaways?","faq7A":"Yes. It is suitable for giveaways and contests, and you can export winner history as CSV.","faq8Q":"How is my input data handled?","faq8A":"Your list and draw state are processed locally in your browser only and are never sent to or stored on external servers.","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","textareaPlaceholder":"Paste from Excel or type one name per line.","bannerReady":"Apply your list and press SPIN to start.","count":"{count} entries","seconds":"{value}s","wheelEmptyTitle":"Enter participants","wheelEmptySub":"Type or paste names on the left","historyEmpty":"No winners yet.","historyDeleteAria":"Remove history item","resetDone":"List has been reset.","needAtLeastOne":"Please enter at least one participant.","applied":"{count} entries applied. Press SPIN to start.","noParticipants":"Enter a name or paste a list.","spinning":"Spinning...","winner":"Winner: {name}","noExport":"There is no history to export.","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen.","undoRecord":"Undo","duplicateManual":"Even if you remove this slice, the same name can win again.","duplicateAuto":"Remaining slices with this name · {same} of {count}","onlySame":"Only this name remains · {count}"}</script>
 <nav aria-label="Related tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Related tools</strong>
     <a href="/en/" style="margin-right:12px">Wheel of Names</a>
@@ -506,7 +386,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"en","winner":"Winner or ticket","columns":["Round","Entry code","Draw time","Prize","Collection"],"pending":"Pending","replaceFirst":"Select “Replace the current list” to use only the rows and weights you just pasted.","openWithout":"Open this tool without transferring the list?","csv":"Save CSV","excel":"Save all to Excel","error":"Check the columns and codes. The limit is 20,000 records.","nameLimit":"Use 1–80 characters for each choice.","weighted-wheel":"Enter 1–200 choices.","presentation-order":"Enter 1–200 speakers or teams, one per line."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Paste from Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Column to import</label><select id="rp-sheet-primary" data-all="All cells"></select></div>

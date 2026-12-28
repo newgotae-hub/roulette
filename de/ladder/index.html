@@ -184,7 +184,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/de.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/de.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -373,10 +373,10 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ladplan-how--><article class="lp-guide"><h2>Vier Preise für acht Personen</h2><p>Füge acht Namen aus Excel ein und öffne „Anzahl je Ergebnis“. Vergib den ersten Preis einmal und den zweiten dreimal. Für die übrigen vier Personen bleibt „Kein Preis“. Erstelle die Leiter. Tippe auf einzelne Namen oder decke alle übrigen Wege auf einmal auf. Die Wege ändern sich dabei nicht. Übertrage nur die beiden Preisarten, um vier Ausgaben abzuhaken. Gleiche Namen lassen sich durch Nummern unterscheiden.</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Leiterziehung Anleitung</h2>
-        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Für schnelle Listeneingabe und klar nachvollziehbare Ergebnisse entwickelt.</p>
+        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Namen und Ergebnisse eintragen und die Leiter erstellen.</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">1. Listen eingeben</h3>
@@ -429,70 +429,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">So funktioniert es</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Füge vier Namen aus einer Excel-Spalte ein. Unterscheide Namensgleiche durch Nummern.</li>
-            <li>Trage bei den Ergebnissen zweimal Aufbau und zweimal Abbau in je einer eigenen Zeile ein.</li>
-            <li>Prüfe, ob es vier Start- und vier Zielpunkte gibt. Folge den Linien und speichere die Zuordnung als CSV.</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Gleiche Namen werden zusammengefasst, wiederholte Aufgaben belegen je einen Platz. Fehlt jemand, streiche auch einen Platz.</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="ladder">
+          <h2>Drei Aufgaben für sechs Personen</h2>
+          <p>Zwei Personen am Empfang, eine fürs Protokoll und drei für die Moderation ergeben sechs Plätze. Gib für die Aufgaben die Anzahlen 2, 1 und 3 ein. Steht jede Aufgabe nur einmal da, fehlen drei Plätze. Prüfe vor dem Aufdecken beide Summen.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Weitere Tools ausprobieren</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/de/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Rad</a>
-            <a href="/de/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Ziehung</a>
-            <a href="/de/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Münze</a>
-            <a href="/de/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Würfel</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="ladder" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Praxisleitfaden</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Die Leiterziehung ist besonders stark, wenn Teilnehmer und Ergebnisse in einem sichtbaren Ablauf zusammengefuhrt werden sollen.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Geeignete Einsatze</h3>
-              <p class="mt-2 leading-6">Sie eignet sich fur Preiszuweisungen, Strafen, Reihenfolgen und Rollen, wenn der Weg jeder Person zum Ergebnis sichtbar bleiben soll.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Wann ein anderes Tool besser ist</h3>
-              <p class="mt-2 leading-6">Wenn Sie nur einen Gewinner oder ein einfaches Zahlenergebnis brauchen, sind Rad oder Nummernziehung einfacher und schneller vorbereitet.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Vor dem Start prufen</h3>
-              <p class="mt-2 leading-6">Stimmen Sie Teilnehmerzahl und Ergebniszahl aufeinander ab, frieren Sie die Beschriftungen vor dem Start ein und halten Sie das gesamte Brett sichtbar, wenn der Prozess offentlich ist.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Haufige Missverstandnisse</h3>
-              <p class="mt-2 leading-6">Nachtraglich geanderte Labels, ungleiche Anzahlen oder ein ubersprungener sichtbarer Pfad zerstoren Vertrauen schneller als das Zufallsergebnis selbst.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Relevante Leitfäden</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/de/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Welches Zufallstool solltest du verwenden?</a><a href="/de/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Checkliste für Event-Ziehungen</a><a href="/de/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Wie man eine faire Zufallsziehung durchführt</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Geprüft und aktualisiert: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Leitfäden und Richtlinien</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Wenn du dieses Tool für öffentliche Auslosungen, Unterricht oder Events nutzt, prüfe zuerst den lokalen Guide-Hub und die Richtlinienseiten der Website.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/de/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Guide-Hub</a>
-            <a href="/de/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Über uns</a>
-            <a href="/de/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Datenschutzerklärung</a>
-            <a href="/de/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Kontakt</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Relevante Leitfäden">
+          <h2><a href="/de/guides/">Relevante Leitfäden<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/de/guides/which-random-tool-to-use/">Welches Zufallstool solltest du verwenden?</a></li><li><a href="/de/guides/event-draw-checklist/">Checkliste für Event-Ziehungen</a></li><li><a href="/de/guides/fair-random-draw/">Wie man eine faire Zufallsziehung durchführt</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Losspiele"><a href="/de/party/">Losspiele</a><a href="/de/pinball-picker/">Kugelverlosung</a><a href="/de/random-group-game/">Gruppen auslosen</a><a href="/de/duck-race/">Entenrennen</a><a href="/de/random-order/">Reihenfolge auslosen</a><a href="/de/circle-escape/">Flaggen im Ring</a><a href="/de/marble-race/">Murmelrennen mit Namen</a><a href="/de/seating-chart/">Sitzplan für die Klasse erstellen</a><a href="/de/bracket-maker/">Turnierbaum erstellen</a><a href="/de/round-robin/">Liga</a><a href="/de/bingo-card-generator/">Bingo</a><a href="/de/presentation-order/">Vorträge</a><a href="/de/weighted-wheel/">Gewichtetes Rad</a><a href="/de/classroom-jobs/">Klassendienste</a><a href="/de/group-stage/">Gruppenphase</a><a href="/de/raffle-tickets/">Tombolalose</a><a href="/de/team-scoreboard/">Punktetafel</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Weitere Tools und Spiele</summary><nav class="draw-links" aria-label="Losspiele"><a href="/de/party/">Losspiele</a><a href="/de/pinball-picker/">Kugelverlosung</a><a href="/de/random-group-game/">Gruppen auslosen</a><a href="/de/duck-race/">Entenrennen</a><a href="/de/random-order/">Reihenfolge auslosen</a><a href="/de/circle-escape/">Flaggen im Ring</a><a href="/de/marble-race/">Murmelrennen mit Namen</a><a href="/de/seating-chart/">Sitzplan für die Klasse erstellen</a><a href="/de/bracket-maker/">Turnierbaum erstellen</a><a href="/de/round-robin/">Liga</a><a href="/de/bingo-card-generator/">Bingo</a><a href="/de/presentation-order/">Vorträge</a><a href="/de/weighted-wheel/">Gewichtetes Rad</a><a href="/de/classroom-jobs/">Klassendienste</a><a href="/de/group-stage/">Gruppenphase</a><a href="/de/raffle-tickets/">Tombolalose</a><a href="/de/team-scoreboard/">Punktetafel</a><a data-reading-tool href="/de/">Glücksrad mit Namen</a><a data-reading-tool href="/de/luckydraw/">Zufallszahlengenerator</a><a data-reading-tool href="/de/team-generator/">Zufällige Teams bilden</a><a data-reading-tool href="/de/coinflip/">Münze werfen</a><a data-reading-tool href="/de/dice/">Online würfeln</a><a data-reading-tool href="/de/games/">Kostenlose Minispiele</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
@@ -543,7 +493,7 @@
 <script type="application/json" id="lp-strings">{"open":"Anzahl je Ergebnis","label":"Ergebnis","count":"Anzahl","add":"Ergebnis hinzufügen","rest":"Übrige Personen","first":"1. Preis","second":"2. Preis","again":"Kein Preis","prize":"Preisbeispiel","current":"Aktuelle Liste","check":"Pro Zeile sind ein Name und eine ganze Zahl ab 1 nötig.","same":"Fasse gleichnamige Ergebnisse in einer Zeile zusammen.","over":"Es gibt {n} Plätze zu viel. Verringere die Anzahl.","bound":"Gib zuerst 2 bis 40 Personen ein.","reveal":"Alle aufdecken","restart":"Bisherige Ergebnisse löschen und eine neue Leiter erstellen?","select":"Wähle die Preise für die Ausgabeliste aus. Hier stehen nur bereits aufgedeckte Ergebnisse.","a":"Team A","b":"Team B","live":"Weiter","out":"Aus","del":"Löschen","dups":"Duplikate entfernt · {n}","exportError":"Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
-<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gewinner verwalten" data-href="/de/guides/winner-records/#records" data-blocked="Erlaube das Speichern von Websitedaten, um die Ergebnisse zu übertragen." data-limit="Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=550a047d59"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gewinner verwalten" data-href="/de/guides/winner-records/#records" data-blocked="Erlaube das Speichern von Websitedaten, um die Ergebnisse zu übertragen." data-limit="Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=3d8fcc8102"></script>
   <nav aria-label="Verwandte Tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Verwandte Tools</strong>
     <a href="/de/" style="margin-right:12px">Rad</a>

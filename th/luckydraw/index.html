@@ -299,7 +299,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -369,7 +369,7 @@
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="pt-3 pb-2 md:pt-8 md:pb-5 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
       <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">สุ่มตัวเลข</h1>
-      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">สุ่มเลข 1 ถึง 100 หรือสร้างช่วงเลขบัตรและข้ามเลขที่ขาดไป วางรายการจาก Excel หรือสุ่ม 6 จาก 45 ได้</p>
+      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">กำหนดช่วงหรือวางหมายเลขบัตรจาก Excel</p>
     </section><!--activity-demo--><div id="rp-session-demo" dir="ltr" hidden>
 <div class="ac-inside"><details><summary><strong>ตัวอย่าง · จับรางวัล</strong> <span>50 ใบ · 9 รางวัล (1 + 3 + 5)</span></summary>
 <p>หมายเลข 001 ถึง 050 จับคู่กับชื่อสมมติไว้แล้ว แสดงเฉพาะหมายเลข จับรางวัลที่ 1 จำนวน 1 รางวัล แล้วบันทึกไฟล์การจับรางวัลโดยไม่รวมชื่อ เปิดไฟล์อีกครั้ง จับรางวัลที่ 2 จำนวน 3 รางวัล และรางวัลที่ 3 จำนวน 5 รางวัล ตรวจสอบว่าเลขที่ถูกรางวัลทั้ง 9 เลขไม่ซ้ำกัน และเหลือ 41 ใบ</p><div class="ac-more"><a href="/th/guides/#activities" target="_blank" rel="noopener">ตัวอย่างสำหรับชั้นเรียนและกิจกรรม<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
@@ -497,7 +497,7 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ticket-guide--><article class="ticket-guide"><h2>วิธีข้ามบัตรที่ยังไม่ได้แจก</h2><p>สำหรับบัตร <bdi dir="ltr">A-0101</bdi> ถึง <bdi dir="ltr">A-0120</bdi> ให้ใส่ 0101 และ 0120 โดยมี <bdi dir="ltr">A-</bdi> นำหน้า ข้าม 104 และ <bdi dir="ltr">108-110</bdi> จะเหลือ 16 ใบจาก 20 ใบ หลังจับสองใบจะเหลือ 14 ใบ หากสร้างรายการใหม่ ให้เลือกข้ามผู้ชนะในประวัติด้วย <bdi dir="ltr">A-0104</bdi> กับ <bdi dir="ltr">B-0104</bdi> เป็นบัตรคนละใบ</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>จับหลายรางวัลโดยไม่ให้บัตรใบเดิมชนะซ้ำได้อย่างไร</h2><p>ถ้ามีบัตร 50 ใบ ให้กำหนดผู้ชนะรางวัลที่หนึ่ง 1 คน และรางวัลที่สอง 3 คน จับครั้งแรกแล้วตรวจผล เมื่อกดอีกครั้ง ระบบจะเลือก 3 ใบจาก 49 ใบที่เหลือ คุณแก้ไขรางวัลถัดไปได้โดยผลเดิมยังอยู่ ไฟล์ Excel จะแสดงผู้ชนะแต่ละคนพร้อมรางวัลในแต่ละแถว</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>จะจับรางวัลด้วยหมายเลขโดยไม่แสดงชื่อได้อย่างไร</h2><p>วางข้อมูลสองคอลัมน์จาก Excel ในรายการที่กำหนดเอง แล้วเลือกแสดงเฉพาะหมายเลข แม้ชื่อซ้ำกัน บัตร 007 และ 008 ก็ยังเป็นคนละใบ ระหว่างเลือกคอลัมน์จะเห็นชื่อ จึงควรแชร์หน้าจอหลังตั้งค่าเสร็จ หาก 007 ชนะ ให้ดูชีตชื่อผู้ชนะ หากต้องการเก็บเลขศูนย์นำหน้า ให้ตรวจว่า Excel แสดง 007 ก่อนคัดลอก</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>หลังพักจะจับรางวัลถัดไปต่ออย่างไร</h2><p>เมื่อจับรางวัลที่หนึ่งจากบัตร 50 ใบแล้ว ให้บันทึกความคืบหน้าในส่วนประวัติ เปิดไฟล์ในอีกอุปกรณ์และตรวจว่าเหลือบัตร 49 ใบก่อนจับต่อ หากต้องการเก็บชื่อที่เชื่อมกับหมายเลขบัตร ให้เลือกตัวเลือกนี้ตอนบันทึก ชื่อที่ไม่ได้บันทึกจะกู้คืนจากไฟล์ไม่ได้</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
@@ -521,70 +521,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">วิธีใช้งาน</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>ถ้าแจกบัตร 101 ถึง 110 ยกเว้น 104 การสุ่มแบบช่วงต่อเนื่องจะรวมบัตรที่ไม่ได้แจกด้วย</li>
-            <li>วางเฉพาะเก้าหมายเลขที่แจกจริงในรายการกำหนดเองแล้วตั้งจำนวนที่สุ่มเป็น 2</li>
-            <li>ตรวจเลขที่ชนะทั้งสองกับทะเบียนแจกบัตรแล้วบันทึก CSV</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">ใส่ 101 ซ้ำสองครั้งจะนับครั้งเดียว หากคนเดียวถือสองใบให้ใช้หมายเลขต่างกัน</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="luckydraw">
+          <h2>หมายเลข 101 ถึง 150 มีบัตรกี่ใบ</h2>
+          <p>เมื่อนับรวมเลขแรกและเลขสุดท้ายจะมีบัตร 50 ใบ หากไม่ได้แจกบัตรหมายเลข 120 และ 135 ให้ตัดสองเลขนี้ออกแล้วตรวจว่าเหลือ 48 ใบ ก่อนจับรางวัลให้ตกลงกันว่าคนที่ถือบัตรหลายใบจะรับรางวัลซ้ำได้ไหม</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ลองใช้เครื่องมืออื่น</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/th/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">วงล้อ</a>
-            <a href="/th/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">บันได</a>
-            <a href="/th/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">เหรียญ</a>
-            <a href="/th/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ลูกเต๋า</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="luckydraw" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">แนวทางใช้งานจริง</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">เครื่องมือสุ่มตัวเลขชัดเจนกว่าวงล้อชื่อเมื่อผลลัพธ์ควรเป็นหมายเลขบัตร หมายเลขที่นั่ง หรือรหัส</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">สถานการณ์ที่เหมาะ</h3>
-              <p class="mt-2 leading-6">เหมาะกับ raffle คิว หมายเลขที่นั่ง และคูปองที่ต้องอธิบายช่วงตัวเลขที่ใช้ได้และนโยบายการซ้ำตั้งแต่ต้น</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">เมื่อเครื่องมืออื่นเหมาะกว่า</h3>
-              <p class="mt-2 leading-6">ถ้าผู้ใช้ต้องเห็นรายชื่อผู้เข้าร่วมหรือเข้าใจการจับคู่แบบหนึ่งต่อหนึ่ง วงล้อหรือบันไดสุ่มมักตรงไปตรงมากว่า</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">ตรวจก่อนเริ่ม</h3>
-              <p class="mt-2 leading-6">กำหนดค่าต่ำสุดและสูงสุด ตัดสินใจว่าจะอนุญาตให้ซ้ำหรือไม่ อธิบายเงื่อนไขการสุ่มใหม่ และตรวจว่าช่วงตัวเลขตรงกับข้อมูลจริงของงาน</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">ความเข้าใจผิดที่พบบ่อย</h3>
-              <p class="mt-2 leading-6">ช่วงตัวเลขผิด สับสนระหว่างเลขบัตรกับจำนวนผู้เข้าร่วม และมองข้ามเลขศูนย์นำหน้า เป็นสาเหตุของการโต้แย้งที่พบบ่อยมาก</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">คู่มือที่เกี่ยวข้อง</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/th/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">ควรใช้เครื่องมือสุ่มแบบไหน</a><a href="/th/guides/winner-records/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">ทำไมควรเก็บบันทึกผู้ชนะ</a><a href="/th/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">เช็กลิสต์ก่อนสุ่มในงานอีเวนต์</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">ตรวจทานและอัปเดต: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">คู่มือและนโยบาย</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">หากคุณจะใช้เครื่องมือนี้กับการจับรางวัลสาธารณะ ห้องเรียน หรืออีเวนต์ ควรดูศูนย์คู่มือภาษาท้องถิ่นและหน้านโยบายของเว็บไซต์ก่อน</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/th/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ศูนย์คู่มือ</a>
-            <a href="/th/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">เกี่ยวกับ</a>
-            <a href="/th/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">นโยบายความเป็นส่วนตัว</a>
-            <a href="/th/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ติดต่อ</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="คู่มือที่เกี่ยวข้อง">
+          <h2><a href="/th/guides/">คู่มือที่เกี่ยวข้อง<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/th/guides/which-random-tool-to-use/">ควรใช้เครื่องมือสุ่มแบบไหน</a></li><li><a href="/th/guides/winner-records/">ทำไมควรเก็บบันทึกผู้ชนะ</a></li><li><a href="/th/guides/event-draw-checklist/">เช็กลิสต์ก่อนสุ่มในงานอีเวนต์</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="เกมจับฉลาก"><a href="/th/party/">เกมจับฉลาก</a><a href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><a href="/th/random-group-game/">สุ่มแบ่งกลุ่ม</a><a href="/th/duck-race/">แข่งเป็ด</a><a href="/th/random-order/">สุ่มลำดับ</a><a href="/th/circle-escape/">แข่งธงหนีวงแหวน</a><a href="/th/marble-race/">แข่งลูกแก้วสุ่มลำดับตามชื่อ</a><a href="/th/seating-chart/">สุ่มที่นั่งและจัดผังห้องเรียน</a><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/round-robin/">ลีก</a><a href="/th/bingo-card-generator/">บิงโก</a><a href="/th/presentation-order/">ลำดับนำเสนอ</a><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก</a><a href="/th/classroom-jobs/">เวรประจำวัน</a><a href="/th/group-stage/">รอบแบ่งกลุ่ม</a><a href="/th/raffle-tickets/">ทำฉลากจับรางวัล</a><a href="/th/team-scoreboard/">กระดานคะแนน</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>เครื่องมือและเกมอื่น ๆ</summary><nav class="draw-links" aria-label="เกมจับฉลาก"><a href="/th/party/">เกมจับฉลาก</a><a href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><a href="/th/random-group-game/">สุ่มแบ่งกลุ่ม</a><a href="/th/duck-race/">แข่งเป็ด</a><a href="/th/random-order/">สุ่มลำดับ</a><a href="/th/circle-escape/">แข่งธงหนีวงแหวน</a><a href="/th/marble-race/">แข่งลูกแก้วสุ่มลำดับตามชื่อ</a><a href="/th/seating-chart/">สุ่มที่นั่งและจัดผังห้องเรียน</a><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/round-robin/">ลีก</a><a href="/th/bingo-card-generator/">บิงโก</a><a href="/th/presentation-order/">ลำดับนำเสนอ</a><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก</a><a href="/th/classroom-jobs/">เวรประจำวัน</a><a href="/th/group-stage/">รอบแบ่งกลุ่ม</a><a href="/th/raffle-tickets/">ทำฉลากจับรางวัล</a><a href="/th/team-scoreboard/">กระดานคะแนน</a><a data-reading-tool href="/th/">วงล้อสุ่มชื่อ</a><a data-reading-tool href="/th/ladder/">จับฉลากบันได</a><a data-reading-tool href="/th/team-generator/">สุ่มแบ่งทีม</a><a data-reading-tool href="/th/coinflip/">โยนเหรียญ</a><a data-reading-tool href="/th/dice/">ทอยลูกเต๋า</a><a data-reading-tool href="/th/games/">มินิเกมฟรี</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">

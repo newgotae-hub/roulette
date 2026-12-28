@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/de.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/de.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Glücksrad mit Namen</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Liste aus Excel einfügen und auf die Radmitte drücken.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="Diese Liste in einem anderen Werkzeug verwenden"><a href="/de/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Gewichtetes Rad</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/de/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Vorträge</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Diese Liste in einem anderen Werkzeug verwenden"><a href="/de/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Gewichtetes Rad</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/de/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Vorträge</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guide fuer das Zufallsrad</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Für schnelle Listeneingabe und klar nachvollziehbare Ergebnisse entwickelt.</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">So funktioniert es</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Teilnehmerliste einfügen oder manuell eingeben.</li>
-            <li>Ziehungsdauer, Sound und Gewinnerausschluss nach Bedarf einstellen.</li>
-            <li>Rad drehen, Ergebnis prüfen und Gewinnerhistorie aufbauen.</li>
-            <li>Verlauf als CSV exportieren und als Event-Log speichern.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Zwei Felder mit demselben Namen</h2>
+          <p>Gib Mia, Mia und Ben ein. Sind doppelte Einträge erlaubt, gewinnt Mia beim ersten Dreh mit einer Wahrscheinlichkeit von zwei Dritteln. Ohne Dopplungen liegt sie bei der Hälfte. Heißen zwei Personen Mia, ergänze den Nachnamen in derselben Excel-Zelle.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Was ist dieses Tool?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Das Zufallsrad ist ein Web-Tool, das einen Eintrag zufällig aus einer Liste auswählt. Es eignet sich für Giveaways, Teamzuweisungen und Sprecherauswahl, wenn schnelle und faire Entscheidungen nötig sind.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Liste und Ziehungsstatus werden im Browser verarbeitet und sofort aktualisiert, ohne Installation auf Mobilgeräten und Desktop.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Was passiert bei mehrfach vorkommenden Namen?</summary>
-              <p class="mt-2 text-sm text-slate-600">Jeder Eintrag zählt separat; doppelte Namen erhöhen die Chance entsprechend.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Wirkt der Gewinnerausschluss sofort?</summary>
-              <p class="mt-2 text-sm text-slate-600">Ja. Direkt nach der Auswahl wird der Gewinner in der nächsten Runde ausgeschlossen.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Funktioniert es auf Mobilgeräten gleich?</summary>
-              <p class="mt-2 text-sm text-slate-600">Ja. Das Layout passt sich automatisch an mobile Breiten an.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Wo wird der Verlauf gespeichert?</summary>
-              <p class="mt-2 text-sm text-slate-600">Der Verlauf wird auf der Seite verwaltet und kann als CSV gespeichert werden.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Weitere Tools ausprobieren</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/de/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lotto/Zahlenpicker</a>
-            <a href="/de/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Leiterziehung</a>
-            <a href="/de/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Münzwurf</a>
-            <a href="/de/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Würfelwurf</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Praxisleitfaden</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Das Rad passt am besten, wenn alle die komplette Teilnehmerliste sehen und nachvollziehen sollen, welcher Name offentlich ausgewahlt wird.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Geeignete Einsatze</h3>
-              <p class="mt-2 leading-6">Es eignet sich fur Gewinnspiele, Sprecherauswahl, Unterrichtsreihenfolgen und alle Ziehungen, bei denen die sichtbare Liste genauso wichtig ist wie das Ergebnis.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Wann ein anderes Tool besser ist</h3>
-              <p class="mt-2 leading-6">Wenn eigentlich Zahlenbereiche gezogen oder Personen eindeutig mit Ergebnissen verknupft werden sollen, lassen sich Nummernziehung oder Leiterziehung besser erklaren.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Vor dem Start prufen</h3>
-              <p class="mt-2 leading-6">Prufen Sie doppelte Namen, erklaren Sie Ausschluss- und Neuziehungsregeln vor dem ersten Dreh und speichern Sie eine Historie, wenn mehrere Runden geplant sind.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Haufige Missverstandnisse</h3>
-              <p class="mt-2 leading-6">Die Animation andert die Wahrscheinlichkeit nicht, doppelte Namen wirken wie Zusatzlose, und nachtragliche Listenanderungen machen Fairness nur schwer nachvollziehbar.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Relevante Leitfäden</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/de/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Welches Zufallstool solltest du verwenden?</a><a href="/de/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Wie man eine faire Zufallsziehung durchführt</a><a href="/de/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Zufallstools sinnvoll im Unterricht einsetzen</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Geprüft und aktualisiert: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Leitfäden und Richtlinien</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Wenn du dieses Tool für öffentliche Auslosungen, Unterricht oder Events nutzt, prüfe zuerst den lokalen Guide-Hub und die Richtlinienseiten der Website.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/de/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Guide-Hub</a>
-            <a href="/de/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Über uns</a>
-            <a href="/de/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Datenschutzerklärung</a>
-            <a href="/de/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Kontakt</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Relevante Leitfäden">
+          <h2><a href="/de/guides/">Relevante Leitfäden<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/de/guides/which-random-tool-to-use/">Welches Zufallstool solltest du verwenden?</a></li><li><a href="/de/guides/fair-random-draw/">Wie man eine faire Zufallsziehung durchführt</a></li><li><a href="/de/guides/classroom-random-picker/">Zufallstools sinnvoll im Unterricht einsetzen</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Losspiele"><a href="/de/party/">Losspiele</a><a href="/de/pinball-picker/">Kugelverlosung</a><a href="/de/random-group-game/">Gruppen auslosen</a><a href="/de/duck-race/">Entenrennen</a><a href="/de/random-order/">Reihenfolge auslosen</a><a href="/de/circle-escape/">Flaggen im Ring</a><a href="/de/marble-race/">Murmelrennen mit Namen</a><a href="/de/seating-chart/">Sitzplan für die Klasse erstellen</a><a href="/de/bracket-maker/">Turnierbaum erstellen</a><a href="/de/round-robin/">Liga</a><a href="/de/bingo-card-generator/">Bingo</a><a href="/de/presentation-order/">Vorträge</a><a href="/de/weighted-wheel/">Gewichtetes Rad</a><a href="/de/classroom-jobs/">Klassendienste</a><a href="/de/group-stage/">Gruppenphase</a><a href="/de/raffle-tickets/">Tombolalose</a><a href="/de/team-scoreboard/">Punktetafel</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Weitere Tools und Spiele</summary><nav class="draw-links" aria-label="Losspiele"><a href="/de/party/">Losspiele</a><a href="/de/pinball-picker/">Kugelverlosung</a><a href="/de/random-group-game/">Gruppen auslosen</a><a href="/de/duck-race/">Entenrennen</a><a href="/de/random-order/">Reihenfolge auslosen</a><a href="/de/circle-escape/">Flaggen im Ring</a><a href="/de/marble-race/">Murmelrennen mit Namen</a><a href="/de/seating-chart/">Sitzplan für die Klasse erstellen</a><a href="/de/bracket-maker/">Turnierbaum erstellen</a><a href="/de/round-robin/">Liga</a><a href="/de/bingo-card-generator/">Bingo</a><a href="/de/presentation-order/">Vorträge</a><a href="/de/weighted-wheel/">Gewichtetes Rad</a><a href="/de/classroom-jobs/">Klassendienste</a><a href="/de/group-stage/">Gruppenphase</a><a href="/de/raffle-tickets/">Tombolalose</a><a href="/de/team-scoreboard/">Punktetafel</a><a data-reading-tool href="/de/luckydraw/">Zufallszahlengenerator</a><a data-reading-tool href="/de/ladder/">Leiterspiel zur Auslosung</a><a data-reading-tool href="/de/team-generator/">Zufällige Teams bilden</a><a data-reading-tool href="/de/coinflip/">Münze werfen</a><a data-reading-tool href="/de/dice/">Online würfeln</a><a data-reading-tool href="/de/games/">Kostenlose Minispiele</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.","metaOgTitle":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaOgDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.","metaTwitterTitle":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaTwitterDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.","navSpin":"Rad","navLotto":"Auslosung","navHistory":"Leiter","navCoin":"Münzwurf","navDice":"Würfel","navGuide":"Anleitung","languageButton":"Sprache","languageSearchPh":"Sprache suchen","spinButtonLabel":"Starten","heroTitle":"Glücksrad mit Namen","heroSubtitle":"Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.","rosterTitle":"Teilnehmer","resetLabel":"Zuruecksetzen","applyLabel":"Anwenden","autoExcludeLabel":"Gewinner automatisch ausschliessen","allowDuplicatesLabel":"Duplikate erlauben","soundLabel":"Soundeffekte","durationLabel":"Drehdauer","historyTitle":"Gewinnerverlauf","exportLabel":"CSV exportieren","guideTitle":"Guide fuer das Zufallsrad","guideSubtitle":"Für schnelle Listeneingabe und klar nachvollziehbare Ergebnisse entwickelt.","guideStep1Title":"1. Listen eingeben","guideStep1Body":"Unterstützt Leerzeichen, Kommas, Zeilenumbrüche, Tabs und weitere Trennzeichen.","guideStep2Title":"2. Erstellen und starten","guideStep2Body":"Komplexität und Geschwindigkeit einstellen, dann Teilnehmer anklicken oder alles abspielen.","guideStep3Title":"3. Ergebnisse prüfen","guideStep3Body":"Im Verlauf siehst du Reihenfolge und Uhrzeit. Speichere als Excel-Datei, damit führende Nullen wie bei 007 erhalten bleiben. Auch CSV ist verfügbar.","faqTitle":"FAQ","faq1Q":"Welche Eingabeformate werden unterstützt?","faq1A":"Trenne Namen bei der Eingabe durch Leerzeichen, Kommas oder Zeilenumbrüche. Damit „Anna Müller“ ein Eintrag bleibt, schreibe jeden vollständigen Namen in eine Excel-Zelle und füge den Bereich ein. Leere Zellen werden übersprungen.","faq2Q":"Kann ich eine Mengenabweichung automatisch korrigieren?","faq2A":"Ja. Mit Auffüllen oder Kürzen sind die Mengen sofort angepasst.","faq3Q":"Kann ich Ergebnisse speichern?","faq3A":"Im Verlauf siehst du Reihenfolge und Uhrzeit. Speichere als Excel-Datei, damit führende Nullen wie bei 007 erhalten bleiben. Auch CSV ist verfügbar.","faq4Q":"Was ist eine Leiterziehung?","faq4A":"Eine Methode, bei der Teilnehmer über zufällige horizontale Verbindungen Ergebnissen zugeordnet werden.","faq5Q":"Wie funktioniert das?","faq5A":"Leiter erzeugen, Teilnehmer wählen und der Pfad führt automatisch zum Endergebnis.","faq6Q":"Wie verändern doppelte Namen die Gewinnchance?","faq6A":"Der Browser wählt die Startgeschwindigkeit zufällig. Beim Stillstand gewinnt das Feld unter dem Zeiger. Alle Felder haben die gleiche Chance. Steht Mia auf 2 von 4 Feldern, gewinnt sie mit 50 % Wahrscheinlichkeit. Automatisch entfernt wird jeweils nur ein Feld. Deaktiviere auch Duplikate, damit jeder Name nur einmal gewinnt.","faq7Q":"Kann ich das für Events nutzen?","faq7A":"Ja, geeignet für Spiele, Events, Unterricht und Giveaway-Auslosungen.","faq8Q":"Wie werden meine Daten verarbeitet?","faq8A":"Die Verarbeitung erfolgt lokal im Browser, ohne Übertragung an externe Server.","footerTerms":"Nutzungsbedingungen","footerPrivacy":"Datenschutzerklärung","footerContact":"Kontakt","textareaPlaceholder":"Aus Excel einfügen oder einen Namen pro Zeile eingeben.","bannerReady":"Liste anwenden und SPIN drücken, um zu starten.","count":"{count} Einträge","seconds":"{value} Sek.","wheelEmptyTitle":"Teilnehmer eingeben","wheelEmptySub":"Namen links eingeben oder einfügen","historyEmpty":"Noch keine Gewinner.","historyDeleteAria":"Verlaufseintrag löschen","resetDone":"Die Liste wurde zurückgesetzt.","needAtLeastOne":"Bitte mindestens einen Teilnehmer eingeben.","applied":"{count} Einträge angewendet. Mit SPIN starten.","noParticipants":"Keine Teilnehmer für die Ziehung. Bitte zuerst eine Liste anwenden.","spinning":"Dreht...","winner":"Gewinner: {name}","noExport":"Kein Verlauf zum Exportieren.","fullscreenHint":"Drücke Vollbild für den Fokusmodus.","fullscreen":"Vollbild","fullscreenExit":"Vollbild beenden","fullscreenUnsupported":"Vollbild wird in diesem Browser nicht unterstützt.","fullscreenFailed":"Vollbild konnte nicht umgeschaltet werden.","undoRecord":"Rückgängig"}</script>
+    <script type="application/json" id="rp-copy">{"title":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.","metaOgTitle":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaOgDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.","metaTwitterTitle":"Glücksrad mit Namen – online auslosen | Randomly Pick","metaTwitterDescription":"Füge Namen aus Excel ein und drehe das Glücksrad. Du kannst Gewinner automatisch ausschließen und die Ergebnisse als Excel- oder CSV-Datei speichern.","navSpin":"Rad","navLotto":"Auslosung","navHistory":"Leiter","navCoin":"Münzwurf","navDice":"Würfel","navGuide":"Anleitung","languageButton":"Sprache","languageSearchPh":"Sprache suchen","spinButtonLabel":"Starten","heroTitle":"Glücksrad mit Namen","heroSubtitle":"Liste aus Excel einfügen und auf die Radmitte drücken.","rosterTitle":"Teilnehmer","resetLabel":"Zuruecksetzen","applyLabel":"Anwenden","autoExcludeLabel":"Gewinner automatisch ausschliessen","allowDuplicatesLabel":"Duplikate erlauben","soundLabel":"Soundeffekte","durationLabel":"Drehdauer","historyTitle":"Gewinnerverlauf","exportLabel":"CSV exportieren","guideTitle":"Guide fuer das Zufallsrad","guideSubtitle":"Für schnelle Listeneingabe und klar nachvollziehbare Ergebnisse entwickelt.","guideStep1Title":"1. Listen eingeben","guideStep1Body":"Unterstützt Leerzeichen, Kommas, Zeilenumbrüche, Tabs und weitere Trennzeichen.","guideStep2Title":"2. Erstellen und starten","guideStep2Body":"Komplexität und Geschwindigkeit einstellen, dann Teilnehmer anklicken oder alles abspielen.","guideStep3Title":"3. Ergebnisse prüfen","guideStep3Body":"Im Verlauf siehst du Reihenfolge und Uhrzeit. Speichere als Excel-Datei, damit führende Nullen wie bei 007 erhalten bleiben. Auch CSV ist verfügbar.","faqTitle":"FAQ","faq1Q":"Welche Eingabeformate werden unterstützt?","faq1A":"Trenne Namen bei der Eingabe durch Leerzeichen, Kommas oder Zeilenumbrüche. Damit „Anna Müller“ ein Eintrag bleibt, schreibe jeden vollständigen Namen in eine Excel-Zelle und füge den Bereich ein. Leere Zellen werden übersprungen.","faq2Q":"Kann ich eine Mengenabweichung automatisch korrigieren?","faq2A":"Ja. Mit Auffüllen oder Kürzen sind die Mengen sofort angepasst.","faq3Q":"Kann ich Ergebnisse speichern?","faq3A":"Im Verlauf siehst du Reihenfolge und Uhrzeit. Speichere als Excel-Datei, damit führende Nullen wie bei 007 erhalten bleiben. Auch CSV ist verfügbar.","faq4Q":"Was ist eine Leiterziehung?","faq4A":"Eine Methode, bei der Teilnehmer über zufällige horizontale Verbindungen Ergebnissen zugeordnet werden.","faq5Q":"Wie funktioniert das?","faq5A":"Leiter erzeugen, Teilnehmer wählen und der Pfad führt automatisch zum Endergebnis.","faq6Q":"Wie verändern doppelte Namen die Gewinnchance?","faq6A":"Der Browser wählt die Startgeschwindigkeit zufällig. Beim Stillstand gewinnt das Feld unter dem Zeiger. Alle Felder haben die gleiche Chance. Steht Mia auf 2 von 4 Feldern, gewinnt sie mit 50 % Wahrscheinlichkeit. Automatisch entfernt wird jeweils nur ein Feld. Deaktiviere auch Duplikate, damit jeder Name nur einmal gewinnt.","faq7Q":"Kann ich das für Events nutzen?","faq7A":"Ja, geeignet für Spiele, Events, Unterricht und Giveaway-Auslosungen.","faq8Q":"Wie werden meine Daten verarbeitet?","faq8A":"Die Verarbeitung erfolgt lokal im Browser, ohne Übertragung an externe Server.","footerTerms":"Nutzungsbedingungen","footerPrivacy":"Datenschutzerklärung","footerContact":"Kontakt","textareaPlaceholder":"Aus Excel einfügen oder einen Namen pro Zeile eingeben.","bannerReady":"Liste anwenden und SPIN drücken, um zu starten.","count":"{count} Einträge","seconds":"{value} Sek.","wheelEmptyTitle":"Teilnehmer eingeben","wheelEmptySub":"Namen links eingeben oder einfügen","historyEmpty":"Noch keine Gewinner.","historyDeleteAria":"Verlaufseintrag löschen","resetDone":"Die Liste wurde zurückgesetzt.","needAtLeastOne":"Bitte mindestens einen Teilnehmer eingeben.","applied":"{count} Einträge angewendet. Mit SPIN starten.","noParticipants":"Namen eingeben oder Liste einfügen.","spinning":"Dreht...","winner":"Gewinner: {name}","noExport":"Kein Verlauf zum Exportieren.","fullscreenHint":"Drücke Vollbild für den Fokusmodus.","fullscreen":"Vollbild","fullscreenExit":"Vollbild beenden","fullscreenUnsupported":"Vollbild wird in diesem Browser nicht unterstützt.","fullscreenFailed":"Vollbild konnte nicht umgeschaltet werden.","undoRecord":"Rückgängig","duplicateManual":"Auch ohne dieses Feld kann der Name erneut gewinnen.","duplicateAuto":"Übrige Felder mit diesem Namen · {same} von {count}","onlySame":"Nur dieser Name bleibt übrig · {count}"}</script>
 <nav aria-label="Verwandte Tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Verwandte Tools</strong>
     <a href="/de/" style="margin-right:12px">Rad</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"de","winner":"Gewinner oder Los","columns":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"pending":"Offen","replaceFirst":"Wähle „Aktuelle Liste ersetzen“, um nur die gerade eingefügten Einträge und Gewichte zu verwenden.","openWithout":"Dieses Werkzeug ohne die Liste öffnen?","csv":"CSV exportieren","excel":"Alle als Excel speichern","error":"Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich.","nameLimit":"Verwende je Eintrag 1 bis 80 Zeichen.","weighted-wheel":"Gib 1 bis 200 Einträge ein.","presentation-order":"Gib 1 bis 200 Personen oder Teams mit einem Eintrag pro Zeile ein."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Aus Excel einfügen</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Spalte importieren</label><select id="rp-sheet-primary" data-all="Alle Zellen"></select></div>

@@ -184,7 +184,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -373,10 +373,10 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ladplan-how--><article class="lp-guide"><h2>แบ่งรางวัล 4 รางวัลให้ผู้เข้าร่วม 8 คน</h2><p>วางรายชื่อ 8 คนจาก Excel แล้วเปิด “จำนวนคนต่อผลลัพธ์” กำหนดรางวัลที่ 1 ให้ 1 คน และรางวัลที่ 2 ให้ 3 คน อีก 4 คนจะไม่ได้รางวัล สร้างบันไดแล้วแตะชื่อทีละคนหรือเปิดเส้นทางที่เหลือพร้อมกันก็ได้ เส้นทางยังคงเดิม เลือกส่งเฉพาะรางวัลทั้งสองประเภทไปยังบันทึกเพื่อตรวจว่าทั้ง 4 คนรับรางวัลแล้วหรือยัง หากชื่อซ้ำกันให้เพิ่มหมายเลขกำกับ</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">คู่มือสุ่มบันได</h2>
-        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">ออกแบบมาเพื่อกรอกรายชื่อเร็วและติดตามผลได้ชัดเจน</p>
+        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">กรอกชื่อและผลลัพธ์แล้วสร้างบันได</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">1. กรอกรายการ</h3>
@@ -429,70 +429,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">วิธีใช้งาน</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>วางชื่อสี่คนจากคอลัมน์เดียวใน Excel ใส่รหัสกำกับคนที่ชื่อซ้ำกัน</li>
-            <li>ในช่องผลลัพธ์ให้ใส่ เตรียมงาน สองครั้ง และ เก็บงาน สองครั้ง แยกบรรทัดละงาน</li>
-            <li>ตรวจว่ามีจุดเริ่มและปลายทางอย่างละสี่จุด ตามเส้นแล้วบันทึกการแบ่งงานเป็น CSV</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">ชื่อที่เหมือนกันจะรวมกัน แต่งานที่ซ้ำกันยังแยกช่อง หากขาดหนึ่งคนให้ลบงานหนึ่งช่องด้วย</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="ladder">
+          <h2>แบ่งหน้าที่สามอย่างให้หกคน</h2>
+          <p>หากต้องการคนต้อนรับสองคน คนจดบันทึกหนึ่งคน และพิธีกรสามคน ให้กรอกจำนวน 2, 1 และ 3 ตามลำดับ ถ้ากรอกแต่ละหน้าที่เพียงครั้งเดียวจะขาดไปสามที่ ก่อนเปิดเส้นทางให้ตรวจว่าด้านบนมีหกชื่อและด้านล่างมีหกตำแหน่ง</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ลองใช้เครื่องมืออื่น</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/th/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">วงล้อ</a>
-            <a href="/th/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">สุ่มเลข</a>
-            <a href="/th/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">เหรียญ</a>
-            <a href="/th/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ลูกเต๋า</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="ladder" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">แนวทางใช้งานจริง</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">บันไดสุ่มแข็งแรงที่สุดเมื่อคุณต้องเชื่อมผู้เข้าร่วมกับผลลัพธ์ภายในแผนผังที่มองเห็นได้ในหน้าจอเดียว</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">สถานการณ์ที่เหมาะ</h3>
-              <p class="mt-2 leading-6">เหมาะกับการแจกของรางวัล บทลงโทษ ลำดับการพูด และการจับคู่บทบาท เมื่อเส้นทางจากแต่ละคนไปสู่ผลลัพธ์ควรถูกมองเห็นได้ชัด</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">เมื่อเครื่องมืออื่นเหมาะกว่า</h3>
-              <p class="mt-2 leading-6">ถ้าคุณต้องการเพียงผู้ชนะคนเดียวหรือผลลัพธ์ตัวเลขง่าย ๆ วงล้อหรือเครื่องมือสุ่มตัวเลขจะง่ายกว่าและใช้การเตรียมน้อยกว่า</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">ตรวจก่อนเริ่ม</h3>
-              <p class="mt-2 leading-6">ทำให้จำนวนผู้เข้าร่วมเท่ากับจำนวนผลลัพธ์ ตรึงป้ายกำกับก่อนเริ่ม และถ้าเป็นการดำเนินการสาธารณะให้เห็นกระดานทั้งหมด</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">ความเข้าใจผิดที่พบบ่อย</h3>
-              <p class="mt-2 leading-6">การเปลี่ยนป้ายหลังประกาศผล การเริ่มด้วยจำนวนที่ไม่ตรงกัน หรือการซ่อนเส้นทางที่มองเห็นได้ จะทำลายความเชื่อถือเร็วกว่าผลสุ่มเสียอีก</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">คู่มือที่เกี่ยวข้อง</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/th/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">ควรใช้เครื่องมือสุ่มแบบไหน</a><a href="/th/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">เช็กลิสต์ก่อนสุ่มในงานอีเวนต์</a><a href="/th/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">วิธีดำเนินการสุ่มแบบยุติธรรม</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">ตรวจทานและอัปเดต: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">คู่มือและนโยบาย</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">หากคุณจะใช้เครื่องมือนี้กับการจับรางวัลสาธารณะ ห้องเรียน หรืออีเวนต์ ควรดูศูนย์คู่มือภาษาท้องถิ่นและหน้านโยบายของเว็บไซต์ก่อน</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/th/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ศูนย์คู่มือ</a>
-            <a href="/th/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">เกี่ยวกับ</a>
-            <a href="/th/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">นโยบายความเป็นส่วนตัว</a>
-            <a href="/th/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ติดต่อ</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="คู่มือที่เกี่ยวข้อง">
+          <h2><a href="/th/guides/">คู่มือที่เกี่ยวข้อง<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/th/guides/which-random-tool-to-use/">ควรใช้เครื่องมือสุ่มแบบไหน</a></li><li><a href="/th/guides/event-draw-checklist/">เช็กลิสต์ก่อนสุ่มในงานอีเวนต์</a></li><li><a href="/th/guides/fair-random-draw/">วิธีดำเนินการสุ่มแบบยุติธรรม</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="เกมจับฉลาก"><a href="/th/party/">เกมจับฉลาก</a><a href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><a href="/th/random-group-game/">สุ่มแบ่งกลุ่ม</a><a href="/th/duck-race/">แข่งเป็ด</a><a href="/th/random-order/">สุ่มลำดับ</a><a href="/th/circle-escape/">แข่งธงหนีวงแหวน</a><a href="/th/marble-race/">แข่งลูกแก้วสุ่มลำดับตามชื่อ</a><a href="/th/seating-chart/">สุ่มที่นั่งและจัดผังห้องเรียน</a><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/round-robin/">ลีก</a><a href="/th/bingo-card-generator/">บิงโก</a><a href="/th/presentation-order/">ลำดับนำเสนอ</a><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก</a><a href="/th/classroom-jobs/">เวรประจำวัน</a><a href="/th/group-stage/">รอบแบ่งกลุ่ม</a><a href="/th/raffle-tickets/">ทำฉลากจับรางวัล</a><a href="/th/team-scoreboard/">กระดานคะแนน</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>เครื่องมือและเกมอื่น ๆ</summary><nav class="draw-links" aria-label="เกมจับฉลาก"><a href="/th/party/">เกมจับฉลาก</a><a href="/th/pinball-picker/">จับฉลากลูกแก้ว</a><a href="/th/random-group-game/">สุ่มแบ่งกลุ่ม</a><a href="/th/duck-race/">แข่งเป็ด</a><a href="/th/random-order/">สุ่มลำดับ</a><a href="/th/circle-escape/">แข่งธงหนีวงแหวน</a><a href="/th/marble-race/">แข่งลูกแก้วสุ่มลำดับตามชื่อ</a><a href="/th/seating-chart/">สุ่มที่นั่งและจัดผังห้องเรียน</a><a href="/th/bracket-maker/">สร้างตารางแข่งขันแบบแพ้คัดออก</a><a href="/th/round-robin/">ลีก</a><a href="/th/bingo-card-generator/">บิงโก</a><a href="/th/presentation-order/">ลำดับนำเสนอ</a><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก</a><a href="/th/classroom-jobs/">เวรประจำวัน</a><a href="/th/group-stage/">รอบแบ่งกลุ่ม</a><a href="/th/raffle-tickets/">ทำฉลากจับรางวัล</a><a href="/th/team-scoreboard/">กระดานคะแนน</a><a data-reading-tool href="/th/">วงล้อสุ่มชื่อ</a><a data-reading-tool href="/th/luckydraw/">สุ่มตัวเลข</a><a data-reading-tool href="/th/team-generator/">สุ่มแบ่งทีม</a><a data-reading-tool href="/th/coinflip/">โยนเหรียญ</a><a data-reading-tool href="/th/dice/">ทอยลูกเต๋า</a><a data-reading-tool href="/th/games/">มินิเกมฟรี</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
@@ -543,7 +493,7 @@
 <script type="application/json" id="lp-strings">{"open":"จำนวนคนต่อผลลัพธ์","label":"ชื่อผลลัพธ์","count":"จำนวนคน","add":"เพิ่มผลลัพธ์","rest":"คนที่เหลือ","first":"รางวัลที่ 1","second":"รางวัลที่ 2","again":"ไม่ได้รางวัล","prize":"ตัวอย่างการแบ่งรางวัล","current":"รายการปัจจุบัน","check":"ใส่ชื่อและจำนวนเต็มตั้งแต่ 1 ขึ้นไปในแต่ละแถว","same":"รวมผลลัพธ์ที่ชื่อเหมือนกันไว้ในแถวเดียว","over":"จำนวนสิทธิ์เกินจำนวนคนอยู่ {n} สิทธิ์ โปรดลดจำนวนลง","bound":"กรุณาใส่ชื่อผู้เข้าร่วม 2 ถึง 40 คนก่อน","reveal":"เปิดผลทั้งหมด","restart":"ล้างผลที่เปิดแล้วและสร้างบันไดใหม่ไหม","select":"เลือกรางวัลที่จะส่งไปยังบันทึกการรับรางวัล ที่นี่จะแสดงเฉพาะผลที่เปิดแล้ว","a":"ทีม A","b":"ทีม B","live":"เข้ารอบ","out":"ตกรอบ","del":"ลบ","dups":"ตัดรายการซ้ำ · {n}","exportError":"ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
-<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="จัดการผู้ชนะ" data-href="/th/guides/winner-records/#records" data-blocked="อนุญาตให้เว็บไซต์จัดเก็บข้อมูลเพื่อส่งต่อผล" data-limit="ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"></script><!--/record-entry--><script src="/assets/js/ladder.js?v=550a047d59"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="จัดการผู้ชนะ" data-href="/th/guides/winner-records/#records" data-blocked="อนุญาตให้เว็บไซต์จัดเก็บข้อมูลเพื่อส่งต่อผล" data-limit="ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"></script><!--/record-entry--><script src="/assets/js/ladder.js?v=3d8fcc8102"></script>
   <nav aria-label="เครื่องมือที่เกี่ยวข้อง" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">เครื่องมือที่เกี่ยวข้อง</strong>
     <a href="/th/" style="margin-right:12px">วงล้อ</a>

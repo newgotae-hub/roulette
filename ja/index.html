@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">ルーレット抽選・二択ルーレット</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Excelの名簿を貼り付けて、中央のボタンを押します。</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="同じリストを別のツールで使う"><a href="/ja/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>確率ルーレット</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/ja/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>発表順</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="同じリストを別のツールで使う"><a href="/ja/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>確率ルーレット</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/ja/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>発表順</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ルーレット抽選ガイド</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">名簿入力から抽選、履歴保存までを1画面で完了できます。</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">使い方</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>参加者リストを貼り付けるか直接入力します。</li>
-            <li>抽選時間、効果音、当選者除外オプションを用途に合わせて調整します。</li>
-            <li>ルーレットを回して結果を確認し、当選履歴を蓄積します。</li>
-            <li>記録をCSVで保存してイベントログを管理します。</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>同じ名前が3枠のうち2枠を占める場合</h2>
+          <p>「葵、葵、蓮」と入力して重複を許可すると、1回目に葵が当たる確率は3分の2です。重複を除くと、それぞれ2分の1になります。同名の別人なら、Excelで名前とクラスを同じセルに入れて区別しましょう。</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">このツールとは？</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">ランダムルーレット抽選は、リストから1項目を無作為に選ぶWebツールです。景品抽選、チーム分け、発表者選びなど、素早く公平な選択が必要な場面に適しています。</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">入力リストと抽選状態はブラウザ内で処理され即時反映されるため、インストール不要でモバイル/デスクトップですぐ使えます。</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">同じ名前が複数あるとどうなりますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">入力項目単位で抽選されるため、同名が複数あるほどその分当選確率が上がります。</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">当選者除外はすぐ反映されますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">はい。当選直後から次ラウンドで自動除外されます。</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">モバイルでも同じように使えますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">はい。モバイル幅に合わせてレイアウトが自動調整されます。</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">履歴はどこに保存されますか？</summary>
-              <p class="mt-2 text-sm text-slate-600">履歴はページ内で管理され、CSVとして保存できます。</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">他のツールも使ってみる</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ja/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ロト/番号抽選</a>
-            <a href="/ja/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">あみだくじ</a>
-            <a href="/ja/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">コイン投げ</a>
-            <a href="/ja/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">サイコロ</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">実務運用ガイド</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">ルーレットは、参加者リストを見せたまま公開で一人を選ぶ必要があるときに最も説明しやすい抽選方法です。</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">向いている場面</h3>
-              <p class="mt-2 leading-6">景品抽選、発表者選び、授業の順番決めなど、候補一覧が見えていること自体が大切な場面に向いています。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">別のツールがよい場面</h3>
-              <p class="mt-2 leading-6">本当の目的が番号範囲の抽選や参加者と結果の対応付けなら、番号抽選やあみだくじの方が説明しやすくなります。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">開始前の確認</h3>
-              <p class="mt-2 leading-6">重複名が意図したものか確認し、除外ルールと再抽選ルールを開始前に示し、複数ラウンドなら結果記録も残してください。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">よくある誤解</h3>
-              <p class="mt-2 leading-6">回転アニメーションは確率を変えず、同じ名前を増やせば当選確率も増え、結果後に名簿を直すと公平性の説明が難しくなります。</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">関連ガイド</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/ja/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">どのランダム抽選ツールを使うべきか</a><a href="/ja/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">公平なランダム抽選を進める方法</a><a href="/ja/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">授業でランダム抽選ツールを使うコツ</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">更新・確認日: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ガイドとポリシー</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">公開抽選や授業、イベントで使う前に、この言語のガイド集とサイトのポリシーページを確認してください。</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ja/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ガイド集</a>
-            <a href="/ja/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">サイト紹介</a>
-            <a href="/ja/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">プライバシーポリシー</a>
-            <a href="/ja/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">お問い合わせ</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="関連ガイド">
+          <h2><a href="/ja/guides/">関連ガイド<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/ja/guides/which-random-tool-to-use/">どのランダム抽選ツールを使うべきか</a></li><li><a href="/ja/guides/fair-random-draw/">公平なランダム抽選を進める方法</a></li><li><a href="/ja/guides/classroom-random-picker/">授業でランダム抽選ツールを使うコツ</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>ほかの抽選ツールとゲーム</summary><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a><a data-reading-tool href="/ja/luckydraw/">乱数生成・番号抽選</a><a data-reading-tool href="/ja/ladder/">あみだくじ</a><a data-reading-tool href="/ja/team-generator/">ランダムチーム分け</a><a data-reading-tool href="/ja/coinflip/">コイントス</a><a data-reading-tool href="/ja/dice/">サイコロを振る</a><a data-reading-tool href="/ja/games/">無料ミニゲーム</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","metaOgTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaOgDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","metaTwitterTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaTwitterDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"ランダム抽選ルーレット","heroSubtitle":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","rosterTitle":"参加者リスト","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"当選者を自動除外","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"当選履歴","exportLabel":"CSV出力","guideTitle":"ルーレット抽選ガイド","guideSubtitle":"名簿入力から抽選、履歴保存までを1画面で完了できます。","guideStep1Title":"1. 名簿を入力","guideStep1Body":"空白、カンマ、改行、タブなどを自動認識します。","guideStep2Title":"2. ルーレットを回す","guideStep2Body":"回転時間・効果音・当選者除外を好みに合わせて設定できます。","guideStep3Title":"3. 結果を保存","guideStep3Body":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"手入力では空白、カンマ、改行で名前を区切ります。「山田 太郎」のように空白を含む場合は、Excelで1人ずつ別のセルに入力し、範囲をまとめて貼り付けてください。空のセルは飛ばします。","faq2Q":"当選者を自動で除外できますか？","faq2A":"はい。自動除外をオンにすると次回抽選から除外されます。","faq3Q":"結果をExcelで開けますか？","faq3A":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","faq4Q":"ランダムルーレットとは？","faq4A":"入力した候補から1つを無作為に選ぶデジタル抽選ツールです。","faq5Q":"使い方は？","faq5A":"候補を入力して回すと、システムが当選者を1名選びます。","faq6Q":"同じ名前を2回入れると当選確率はどうなりますか？","faq6A":"ブラウザが初速をランダムに決め、停止時に矢印が指すマスが当たります。各マスは同じ確率なので、4マスのうち2マスが同じ名前なら当選確率は50%です。自動除外で消えるのは1マスだけです。同じ名前の再当選を防ぐには重複もオフにしてください。","faq7Q":"プレゼント企画にも使えますか？","faq7A":"はい。イベント、授業、抽選会など幅広く使えます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"Excelから貼り付けるか、1行に1人ずつ入力します。","bannerReady":"リストを適用してSPINを押してください。","count":"合計 {count} 件","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ当選履歴がありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"抽選対象がありません。先にリストを適用してください。","spinning":"抽選中...","winner":"当選: {name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。","undoRecord":"元に戻す"}</script>
+    <script type="application/json" id="rp-copy">{"title":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","metaOgTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaOgDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","metaTwitterTitle":"ルーレット抽選・名前をランダムに選択 | Randomly Pick","metaTwitterDescription":"Excelの名簿を貼り付けてルーレットを回します。二択なら候補を2つ入力。当選者を自動で除外し、結果をExcelまたはCSV形式で保存できます。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"ランダム抽選ルーレット","heroSubtitle":"Excelの名簿を貼り付けて、中央のボタンを押します。","rosterTitle":"参加者リスト","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"当選者を自動除外","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"当選履歴","exportLabel":"CSV出力","guideTitle":"ルーレット抽選ガイド","guideSubtitle":"名簿入力から抽選、履歴保存までを1画面で完了できます。","guideStep1Title":"1. 名簿を入力","guideStep1Body":"空白、カンマ、改行、タブなどを自動認識します。","guideStep2Title":"2. ルーレットを回す","guideStep2Body":"回転時間・効果音・当選者除外を好みに合わせて設定できます。","guideStep3Title":"3. 結果を保存","guideStep3Body":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"手入力では空白、カンマ、改行で名前を区切ります。「山田 太郎」のように空白を含む場合は、Excelで1人ずつ別のセルに入力し、範囲をまとめて貼り付けてください。空のセルは飛ばします。","faq2Q":"当選者を自動で除外できますか？","faq2A":"はい。自動除外をオンにすると次回抽選から除外されます。","faq3Q":"結果をExcelで開けますか？","faq3A":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","faq4Q":"ランダムルーレットとは？","faq4A":"入力した候補から1つを無作為に選ぶデジタル抽選ツールです。","faq5Q":"使い方は？","faq5A":"候補を入力して回すと、システムが当選者を1名選びます。","faq6Q":"同じ名前を2回入れると当選確率はどうなりますか？","faq6A":"ブラウザが初速をランダムに決め、停止時に矢印が指すマスが当たります。各マスは同じ確率なので、4マスのうち2マスが同じ名前なら当選確率は50%です。自動除外で消えるのは1マスだけです。同じ名前の再当選を防ぐには重複もオフにしてください。","faq7Q":"プレゼント企画にも使えますか？","faq7A":"はい。イベント、授業、抽選会など幅広く使えます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"Excelから貼り付けるか、1行に1人ずつ入力します。","bannerReady":"リストを適用してSPINを押してください。","count":"合計 {count} 件","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ当選履歴がありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"名前を入力するか、名簿を貼り付けてください。","spinning":"抽選中...","winner":"当選: {name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。","undoRecord":"元に戻す","duplicateManual":"このマスを除いても、同じ名前があと{same}マス残ります。","duplicateAuto":"残り{count}マスのうち、{same}マスが同じ名前です。","onlySame":"残りの{count}マスはすべて同じ名前です。"}</script>
 <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"ja","winner":"当選者または番号","columns":["回","参加コード","抽選時刻","景品","受取状況"],"pending":"保留","replaceFirst":"貼り付けた表の項目と重みだけを使うには、リストの置き換えを選択してください。","openWithout":"リストを引き継がずにツールを開きますか？","csv":"CSV出力","excel":"全件をExcelで保存","error":"列とコードを確認してください。最大20,000件までです。","nameLimit":"項目は1〜80文字で入力してください。","weighted-wheel":"1〜200項目を入力してください。","presentation-order":"1行に1人または1チームずつ、200組まで入力してください。"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Excelから貼り付け</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">取り込む列</label><select id="rp-sheet-primary" data-all="すべてのセル"></select></div>

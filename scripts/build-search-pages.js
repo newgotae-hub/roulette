@@ -163,6 +163,7 @@ function build(lang,{titles,copy}) {
     if(i===4||i===5)page=page.replace(/^ +(?:document.title = t\('title'\)|ui.meta(?:Og|Twitter)Title.setAttribute\('content', t\('[^']+'\)\)|ui.heroTitle.textContent = t\('heroTitle'\));\n/gm,'');
     if(i===4||i===5)page=require('./chance-panel').add(page,lang,i===4);
     if(i===1||i===3)page=require('./activity-guide').enhance(page,lang,i===1?'draw':'quiz');
+    if(i<=2)page=require('./tool-reading').refine(page,lang,i);
     write(dir,page);
   });
 }

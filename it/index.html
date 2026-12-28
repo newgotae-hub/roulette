@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/it.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/it.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Ruota dei nomi</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Incolla l’elenco da Excel e premi al centro della ruota.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="Usa questo elenco in un altro strumento"><a href="/it/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Ruota ponderata</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/it/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Presentazioni</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Usa questo elenco in un altro strumento"><a href="/it/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Ruota ponderata</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/it/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Presentazioni</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guida alla Ruota Casuale</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Inserisci i nomi, gira la ruota e salva lo storico risultati nella stessa schermata.</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Come usare</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Incolla la lista dei partecipanti oppure inseriscila manualmente.</li>
-            <li>Regola durata, effetti audio ed esclusione vincitori in base alle esigenze.</li>
-            <li>Gira la ruota, controlla il risultato e accumula la cronologia dei vincitori.</li>
-            <li>Esporta la cronologia in CSV per conservare il log evento.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Due spicchi con lo stesso nome</h2>
+          <p>Inserisci Anna, Anna e Luca. Con i duplicati attivi, Anna ha 2 possibilità su 3 di vincere al primo giro. Senza duplicati ne ha 1 su 2. Se ci sono due persone di nome Anna, aggiungi il cognome di ciascuna nella stessa cella di Excel del nome.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Che cos’è questo strumento?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Il selettore roulette casuale è uno strumento web che sceglie un elemento a caso dalla lista. È adatto a giveaway, assegnazione team e scelta del relatore quando serve una decisione rapida ed equa.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Lista e stato dell’estrazione vengono elaborati nel browser e aggiornati subito, senza installazione, su mobile e desktop.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Cosa succede se lo stesso nome compare più volte?</summary>
-              <p class="mt-2 text-sm text-slate-600">Ogni voce è considerata separatamente: i nomi duplicati aumentano la probabilità in proporzione.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">L’esclusione vincitori si applica subito?</summary>
-              <p class="mt-2 text-sm text-slate-600">Sì. Il vincitore viene escluso automaticamente dal turno successivo.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Funziona allo stesso modo su mobile?</summary>
-              <p class="mt-2 text-sm text-slate-600">Sì. Il layout si adatta automaticamente alla larghezza mobile.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Dove viene salvata la cronologia?</summary>
-              <p class="mt-2 text-sm text-slate-600">La cronologia è gestita nella pagina ed esportabile in CSV.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Prova altri strumenti</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/it/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lotto/Selettore numeri</a>
-            <a href="/it/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Estrazione a scala</a>
-            <a href="/it/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lancio moneta</a>
-            <a href="/it/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lancio dadi</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guida pratica all'uso</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">La ruota funziona meglio quando tutti devono vedere l'elenco completo dei partecipanti e osservare pubblicamente quale nome viene scelto.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Quando funziona bene</h3>
-              <p class="mt-2 leading-6">E adatta a giveaway, scelta del relatore, turni in classe e a ogni situazione in cui l'elenco visibile conta quanto il risultato.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Quando e meglio un altro strumento</h3>
-              <p class="mt-2 leading-6">Se il vero compito e estrarre intervalli numerici o collegare persone e risultati, un estrattore di numeri o la scala casuale si spiegano meglio.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Da controllare prima di iniziare</h3>
-              <p class="mt-2 leading-6">Controlla i nomi duplicati, spiega le regole di esclusione e di nuova estrazione prima del primo giro e conserva lo storico se ci saranno piu round.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Errori frequenti</h3>
-              <p class="mt-2 leading-6">L'animazione non cambia la probabilita, i nomi ripetuti agiscono come biglietti extra e modificare la lista dopo il risultato rende molto piu difficile difendere l'equita.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Guide correlate</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/it/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Quale strumento casuale conviene usare</a><a href="/it/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Come gestire un sorteggio casuale corretto</a><a href="/it/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Come usare i selettori casuali in classe</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Revisionato e aggiornato: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guide e politiche</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Se userai questo strumento per estrazioni pubbliche, lezioni o eventi, consulta prima il centro guide locale e le pagine di policy del sito.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/it/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Centro guide</a>
-            <a href="/it/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Chi siamo</a>
-            <a href="/it/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Informativa sulla privacy</a>
-            <a href="/it/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Contatti</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Guide correlate">
+          <h2><a href="/it/guides/">Guide correlate<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/it/guides/which-random-tool-to-use/">Quale strumento casuale conviene usare</a></li><li><a href="/it/guides/fair-random-draw/">Come gestire un sorteggio casuale corretto</a></li><li><a href="/it/guides/classroom-random-picker/">Come usare i selettori casuali in classe</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Giochi a sorte"><a href="/it/party/">Giochi a sorte</a><a href="/it/pinball-picker/">Sorteggio con biglie</a><a href="/it/random-group-game/">Gruppi casuali</a><a href="/it/duck-race/">Gara di paperelle</a><a href="/it/random-order/">Ordine casuale</a><a href="/it/circle-escape/">Corsa delle bandiere</a><a href="/it/marble-race/">Gara di biglie con nomi</a><a href="/it/seating-chart/">Generatore di posti in classe</a><a href="/it/bracket-maker/">Crea un tabellone per tornei</a><a href="/it/round-robin/">Girone</a><a href="/it/bingo-card-generator/">Bingo</a><a href="/it/presentation-order/">Presentazioni</a><a href="/it/weighted-wheel/">Ruota ponderata</a><a href="/it/classroom-jobs/">Incarichi</a><a href="/it/group-stage/">Fase a gironi</a><a href="/it/raffle-tickets/">Biglietti numerati</a><a href="/it/team-scoreboard/">Tabellone</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Altri strumenti e giochi</summary><nav class="draw-links" aria-label="Giochi a sorte"><a href="/it/party/">Giochi a sorte</a><a href="/it/pinball-picker/">Sorteggio con biglie</a><a href="/it/random-group-game/">Gruppi casuali</a><a href="/it/duck-race/">Gara di paperelle</a><a href="/it/random-order/">Ordine casuale</a><a href="/it/circle-escape/">Corsa delle bandiere</a><a href="/it/marble-race/">Gara di biglie con nomi</a><a href="/it/seating-chart/">Generatore di posti in classe</a><a href="/it/bracket-maker/">Crea un tabellone per tornei</a><a href="/it/round-robin/">Girone</a><a href="/it/bingo-card-generator/">Bingo</a><a href="/it/presentation-order/">Presentazioni</a><a href="/it/weighted-wheel/">Ruota ponderata</a><a href="/it/classroom-jobs/">Incarichi</a><a href="/it/group-stage/">Fase a gironi</a><a href="/it/raffle-tickets/">Biglietti numerati</a><a href="/it/team-scoreboard/">Tabellone</a><a data-reading-tool href="/it/luckydraw/">Generatore di numeri casuali</a><a data-reading-tool href="/it/ladder/">Sorteggio con scale</a><a data-reading-tool href="/it/team-generator/">Squadre casuali</a><a data-reading-tool href="/it/coinflip/">Testa o croce online</a><a data-reading-tool href="/it/dice/">Dadi online</a><a data-reading-tool href="/it/games/">Minigiochi gratis</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Ruota dei nomi per estrazioni casuali | Randomly Pick","metaDescription":"Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.","metaOgTitle":"Ruota dei nomi per estrazioni casuali | Randomly Pick","metaOgDescription":"Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.","metaTwitterTitle":"Ruota dei nomi per estrazioni casuali | Randomly Pick","metaTwitterDescription":"Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.","navSpin":"Ruota","navLotto":"Sorteggio","navHistory":"Scala","navCoin":"Moneta","navDice":"Dadi","navGuide":"Guida","languageButton":"Lingua","languageSearchPh":"Cerca lingua","spinButtonLabel":"Avvia","heroTitle":"Ruota Estrazione Casuale","heroSubtitle":"Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.","rosterTitle":"Partecipanti","resetLabel":"Reimposta","applyLabel":"Applica","autoExcludeLabel":"Escludi automaticamente i vincitori","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Effetti audio","durationLabel":"Durata rotazione","historyTitle":"Storico vincitori","exportLabel":"Esporta CSV","guideTitle":"Guida alla Ruota Casuale","guideSubtitle":"Inserisci i nomi, gira la ruota e salva lo storico risultati nella stessa schermata.","guideStep1Title":"1. Inserisci i nomi","guideStep1Body":"Supporta spazi, virgole, righe nuove, tab e altri separatori.","guideStep2Title":"2. Gira la ruota","guideStep2Body":"Imposta durata, audio ed esclusione automatica in base al tuo flusso.","guideStep3Title":"3. Salva i risultati","guideStep3Body":"Controlla l’ordine e l’ora delle estrazioni nella cronologia. Salva in Excel per conservare gli zeri iniziali di numeri come 007. Puoi anche scaricare un CSV.","faqTitle":"FAQ","faq1Q":"Quali formati di input sono supportati?","faq1A":"Separa i nomi con spazi, virgole o a capo. Per mantenere «Anna Rossi» come voce unica, scrivi un nome completo per cella in Excel e incolla l’intervallo. Le celle vuote vengono ignorate.","faq2Q":"Posso escludere automaticamente i vincitori?","faq2A":"Sì, attiva l'opzione per rimuovere il nome dalle estrazioni successive.","faq3Q":"Posso aprire i risultati in Excel?","faq3A":"Controlla l’ordine e l’ora delle estrazioni nella cronologia. Salva in Excel per conservare gli zeri iniziali di numeri come 007. Puoi anche scaricare un CSV.","faq4Q":"Cos'è una ruota casuale?","faq4A":"Una ruota digitale che seleziona in modo casuale una voce dalla tua lista.","faq5Q":"Come funziona?","faq5A":"Inserisci i nomi, avvia la rotazione e il sistema sceglie un vincitore automaticamente.","faq6Q":"Come cambiano le probabilità se ripeto un nome?","faq6A":"Il browser sceglie a caso la velocità iniziale. Quando la ruota si ferma vince lo spicchio indicato dalla freccia. Ogni spicchio ha la stessa probabilità. Se Anna occupa 2 spicchi su 4, ha il 50% di probabilità di vincere. La rimozione automatica elimina un solo spicchio. Disattiva anche i duplicati per limitare ogni nome a una vittoria.","faq7Q":"Posso usarla per giveaway?","faq7A":"Sì, è ideale per giveaway, eventi, lezioni e attività di gruppo.","faq8Q":"Come vengono gestiti i miei dati?","faq8A":"I dati restano nel browser e non vengono inviati a server esterni.","footerTerms":"Termini di servizio","footerPrivacy":"Informativa sulla privacy","footerContact":"Contatti","textareaPlaceholder":"Incolla da Excel o scrivi un nome per riga.","bannerReady":"Applica la lista e premi SPIN per iniziare.","count":"{count} voci","seconds":"{value}s","wheelEmptyTitle":"Inserisci partecipanti","wheelEmptySub":"Digita o incolla i nomi a sinistra","historyEmpty":"Nessun vincitore per ora.","historyDeleteAria":"Rimuovi voce storico","resetDone":"La lista è stata reimpostata.","needAtLeastOne":"Inserisci almeno un partecipante.","applied":"{count} voci applicate. Premi SPIN per iniziare.","noParticipants":"Nessun partecipante da estrarre. Applica prima una lista.","spinning":"Estrazione in corso...","winner":"Vincitore: {name}","noExport":"Non ci sono dati da esportare.","fullscreenHint":"Tocca Schermo intero per la modalità focus.","fullscreen":"Schermo intero","fullscreenExit":"Esci da schermo intero","fullscreenUnsupported":"Il fullscreen non è supportato in questo browser.","fullscreenFailed":"Impossibile attivare il fullscreen.","undoRecord":"Annulla"}</script>
+    <script type="application/json" id="rp-copy">{"title":"Ruota dei nomi per estrazioni casuali | Randomly Pick","metaDescription":"Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.","metaOgTitle":"Ruota dei nomi per estrazioni casuali | Randomly Pick","metaOgDescription":"Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.","metaTwitterTitle":"Ruota dei nomi per estrazioni casuali | Randomly Pick","metaTwitterDescription":"Incolla i nomi da Excel e gira la ruota per estrarne uno. Escludi automaticamente i vincitori e salva i risultati in formato Excel o CSV.","navSpin":"Ruota","navLotto":"Sorteggio","navHistory":"Scala","navCoin":"Moneta","navDice":"Dadi","navGuide":"Guida","languageButton":"Lingua","languageSearchPh":"Cerca lingua","spinButtonLabel":"Avvia","heroTitle":"Ruota Estrazione Casuale","heroSubtitle":"Incolla l’elenco da Excel e premi al centro della ruota.","rosterTitle":"Partecipanti","resetLabel":"Reimposta","applyLabel":"Applica","autoExcludeLabel":"Escludi automaticamente i vincitori","allowDuplicatesLabel":"Allow duplicates","soundLabel":"Effetti audio","durationLabel":"Durata rotazione","historyTitle":"Storico vincitori","exportLabel":"Esporta CSV","guideTitle":"Guida alla Ruota Casuale","guideSubtitle":"Inserisci i nomi, gira la ruota e salva lo storico risultati nella stessa schermata.","guideStep1Title":"1. Inserisci i nomi","guideStep1Body":"Supporta spazi, virgole, righe nuove, tab e altri separatori.","guideStep2Title":"2. Gira la ruota","guideStep2Body":"Imposta durata, audio ed esclusione automatica in base al tuo flusso.","guideStep3Title":"3. Salva i risultati","guideStep3Body":"Controlla l’ordine e l’ora delle estrazioni nella cronologia. Salva in Excel per conservare gli zeri iniziali di numeri come 007. Puoi anche scaricare un CSV.","faqTitle":"FAQ","faq1Q":"Quali formati di input sono supportati?","faq1A":"Separa i nomi con spazi, virgole o a capo. Per mantenere «Anna Rossi» come voce unica, scrivi un nome completo per cella in Excel e incolla l’intervallo. Le celle vuote vengono ignorate.","faq2Q":"Posso escludere automaticamente i vincitori?","faq2A":"Sì, attiva l'opzione per rimuovere il nome dalle estrazioni successive.","faq3Q":"Posso aprire i risultati in Excel?","faq3A":"Controlla l’ordine e l’ora delle estrazioni nella cronologia. Salva in Excel per conservare gli zeri iniziali di numeri come 007. Puoi anche scaricare un CSV.","faq4Q":"Cos'è una ruota casuale?","faq4A":"Una ruota digitale che seleziona in modo casuale una voce dalla tua lista.","faq5Q":"Come funziona?","faq5A":"Inserisci i nomi, avvia la rotazione e il sistema sceglie un vincitore automaticamente.","faq6Q":"Come cambiano le probabilità se ripeto un nome?","faq6A":"Il browser sceglie a caso la velocità iniziale. Quando la ruota si ferma vince lo spicchio indicato dalla freccia. Ogni spicchio ha la stessa probabilità. Se Anna occupa 2 spicchi su 4, ha il 50% di probabilità di vincere. La rimozione automatica elimina un solo spicchio. Disattiva anche i duplicati per limitare ogni nome a una vittoria.","faq7Q":"Posso usarla per giveaway?","faq7A":"Sì, è ideale per giveaway, eventi, lezioni e attività di gruppo.","faq8Q":"Come vengono gestiti i miei dati?","faq8A":"I dati restano nel browser e non vengono inviati a server esterni.","footerTerms":"Termini di servizio","footerPrivacy":"Informativa sulla privacy","footerContact":"Contatti","textareaPlaceholder":"Incolla da Excel o scrivi un nome per riga.","bannerReady":"Applica la lista e premi SPIN per iniziare.","count":"{count} voci","seconds":"{value}s","wheelEmptyTitle":"Inserisci partecipanti","wheelEmptySub":"Digita o incolla i nomi a sinistra","historyEmpty":"Nessun vincitore per ora.","historyDeleteAria":"Rimuovi voce storico","resetDone":"La lista è stata reimpostata.","needAtLeastOne":"Inserisci almeno un partecipante.","applied":"{count} voci applicate. Premi SPIN per iniziare.","noParticipants":"Inserisci un nome o incolla un elenco.","spinning":"Estrazione in corso...","winner":"Vincitore: {name}","noExport":"Non ci sono dati da esportare.","fullscreenHint":"Tocca Schermo intero per la modalità focus.","fullscreen":"Schermo intero","fullscreenExit":"Esci da schermo intero","fullscreenUnsupported":"Il fullscreen non è supportato in questo browser.","fullscreenFailed":"Impossibile attivare il fullscreen.","undoRecord":"Annulla","duplicateManual":"Anche senza questo spicchio, il nome può uscire di nuovo.","duplicateAuto":"Spicchi rimasti con questo nome · {same} su {count}","onlySame":"Resta solo questo nome · {count}"}</script>
 <nav aria-label="Strumenti correlati" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Strumenti correlati</strong>
     <a href="/it/" style="margin-right:12px">Ruota</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"it","winner":"Vincitore o biglietto","columns":["Turno","Codice","Ora","Premio","Consegna"],"pending":"In attesa","replaceFirst":"Scegli di sostituire l’elenco per usare solo le voci e i pesi appena incollati.","openWithout":"Vuoi aprire questo strumento senza trasferire l’elenco?","csv":"Esporta CSV","excel":"Salva tutto in Excel","error":"Controlla codici e colonne. Massimo 20.000 righe.","nameLimit":"Usa da 1 a 80 caratteri per scelta.","weighted-wheel":"Inserisci da 1 a 200 scelte.","presentation-order":"Inserisci da 1 a 200 persone o gruppi, uno per riga."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Incolla da Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Colonna da importare</label><select id="rp-sheet-primary" data-all="Tutte le celle"></select></div>

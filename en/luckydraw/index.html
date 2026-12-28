@@ -299,7 +299,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/en.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/en.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -369,7 +369,7 @@
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="pt-3 pb-2 md:pt-8 md:pb-5 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
       <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Random Number Generator</h1>
-      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">Draw numbers from 1 to 100 or create a ticket range and skip missing numbers. Paste an Excel list or draw 6 from 45.</p>
+      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">Set a range or paste ticket numbers from Excel.</p>
     </section><!--activity-demo--><div id="rp-session-demo" dir="ltr" hidden>
 <div class="ac-inside"><details><summary><strong>Example · Prize draw</strong> <span>50 entries · 9 winners (1 + 3 + 5)</span></summary>
 <p>Tickets 001–050 have sample names. Display only numbers. Draw 1 first prize, then save the session file without names. Reopen the file and draw 3 second prizes and 5 third prizes. Check for 9 different winning numbers and 41 unused tickets.</p><div class="ac-more"><a href="/en/guides/#activities" target="_blank" rel="noopener">Class and event plans<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
@@ -497,7 +497,7 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ticket-guide--><article class="ticket-guide"><h2>How to leave out tickets you never handed out</h2><p>For tickets <bdi dir="ltr">A-0101</bdi> through <bdi dir="ltr">A-0120</bdi>, enter 0101 and 0120 with the prefix <bdi dir="ltr">A-</bdi>. Skip 104 and <bdi dir="ltr">108-110</bdi> to keep 16 of the 20 tickets. Drawing two leaves 14 for the next round. If you rebuild the list, select the history option to skip earlier winners. <bdi dir="ltr">A-0104</bdi> and <bdi dir="ltr">B-0104</bdi> count as different tickets.</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>How do I draw several prizes without repeat winners?</h2><p>With 50 tickets, set one winner for first prize and three for second. Draw once to reveal the first winner. Press again to pick three from the 49 tickets left. Editing the remaining prizes keeps earlier results. The Excel file lists each winner and their prize on a separate row.</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>How can I draw numbers and keep names off the screen?</h2><p>In Custom, paste two Excel columns and choose “Show numbers only and save names in Excel”. Tickets 007 and 008 enter separately even if the names match. Wait until you finish choosing columns to share your screen, as the names are visible during setup. If 007 wins, check the Winner names sheet. To keep leading zeros, make sure Excel displays 007 before copying.</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>How do I pause and resume at the next prize?</h2><p>After drawing first prize from 50 tickets, use Save or open in the history panel to save your progress. Open the file on another device and check that 49 tickets remain before continuing. To keep the links between tickets and names, select that option when saving. You cannot recover omitted names from the file.</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
@@ -521,70 +521,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">How to Use</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Suppose you issued tickets 101–110 except 104. A continuous range would include an unissued ticket.</li>
-            <li>Paste just the nine issued numbers into the custom list and set the draw count to 2.</li>
-            <li>Check the two winning numbers against the ticket register and save the CSV.</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Entering 101 twice creates one entry. Give someone holding two tickets two distinct numbers.</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="luckydraw">
+          <h2>How many tickets run from 101 to 150?</h2>
+          <p>Both ends count, so there are 50 tickets. If nobody received 120 or 135, exclude both and check that 48 tickets remain. If someone holds more than one ticket, decide before the draw whether they can win twice.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Try Other Tools</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/en/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Roulette Picker</a>
-            <a href="/en/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Ladder Draw</a>
-            <a href="/en/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Coin Flip</a>
-            <a href="/en/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Dice Roller</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="luckydraw" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Practical use guide</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">The number picker is clearer than a name wheel when the result should be a ticket number, seat number, or coded entry.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Best fit</h3>
-              <p class="mt-2 leading-6">It fits raffles, queue numbers, seat assignments, and coupon draws where the valid range and duplicate policy need to be explicit.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Use another tool when</h3>
-              <p class="mt-2 leading-6">If users need to see the participant roster itself or follow a one-to-one pairing, the wheel or ladder draw is usually more intuitive.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Before you start</h3>
-              <p class="mt-2 leading-6">Lock the minimum and maximum values, decide whether repeats are allowed, define redraw conditions, and verify that the live range matches the real event data.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Common mistakes</h3>
-              <p class="mt-2 leading-6">Wrong number ranges, confusion between ticket IDs and participant counts, and ignoring leading-zero formatting are common sources of disputes.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Related guides</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/en/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Which Random Tool Should You Use?</a><a href="/en/guides/winner-records/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Why Winner Records Matter</a><a href="/en/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Event Draw Checklist</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Reviewed and updated: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guides and policy links</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Review the guide hub and site policies before using this tool for public draws, classrooms, or events.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/en/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Guide Hub</a>
-            <a href="/en/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">About</a>
-            <a href="/en/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Privacy Policy</a>
-            <a href="/en/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Contact</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Related guides">
+          <h2><a href="/en/guides/">Related guides<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/en/guides/which-random-tool-to-use/">Which Random Tool Should You Use?</a></li><li><a href="/en/guides/winner-records/">Why Winner Records Matter</a></li><li><a href="/en/guides/event-draw-checklist/">Event Draw Checklist</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>More tools and games</summary><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a><a data-reading-tool href="/en/">Wheel of Names</a><a data-reading-tool href="/en/ladder/">Online Ladder Draw</a><a data-reading-tool href="/en/team-generator/">Random Team Generator</a><a data-reading-tool href="/en/coinflip/">Flip a Coin</a><a data-reading-tool href="/en/dice/">Online Dice Roller</a><a data-reading-tool href="/en/games/">Free Mini Games</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">

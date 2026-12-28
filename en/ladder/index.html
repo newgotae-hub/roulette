@@ -184,7 +184,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/en.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--draft-css--><link rel="stylesheet" href="/assets/css/roster-draft.css?v=49f94731f5"><!--/draft-css--><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ladplan-style--><link rel="stylesheet" href="/assets/css/ladder-panel.css?v=c9deaa4726"><!--/ladplan-style--><!--rp-app-head--><link rel="manifest" href="/assets/app/en.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="ladder" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -373,10 +373,10 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ladplan-how--><article class="lp-guide"><h2>Four prizes for eight people</h2><p>Paste eight names from Excel and open “Set outcome counts”. Give one person first prize and three people second prize. The other four slots become “No prize”. Create the ladder and tap individual names or reveal all remaining paths at once. Both use the same ladder. Select just the two prizes for the prize log to track four collections. Add an ID to tell people with the same name apart.</p></article><!--/ladplan-how--><h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Ladder Draw Guide</h2>
-        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Randomly Pick Ladder Draw is built for fast list input and clear result tracking on one screen.</p>
+        <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Enter the names and outcomes, then create the ladder.</p>
         <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
           <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
             <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">1. Enter lists</h3>
@@ -429,70 +429,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">How to Use</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Paste four names from one Excel column. Distinguish namesakes with IDs like Sam1 and Sam2.</li>
-            <li>To split setup and cleanup evenly, enter Setup, Setup, Cleanup, Cleanup on separate lines in the results box.</li>
-            <li>Check for four starts and four destinations, trace the paths and save the assignments as CSV.</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Identical names merge, but each copy of a duty gets a slot. If one person is absent, remove a duty slot too.</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="ladder">
+          <h2>Three roles for six people</h2>
+          <p>For two greeters, one note-taker and three hosts, set the counts to 2, 1 and 3. Entering each role just once leaves three places empty. Check that the six names at the top match the six places at the bottom before revealing any paths.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Try Other Tools</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/en/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Roulette Picker</a>
-            <a href="/en/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lucky Draw</a>
-            <a href="/en/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Coin Flip</a>
-            <a href="/en/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Dice Roller</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="ladder" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Practical use guide</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Ladder draw is strongest when you need to connect participants and outcomes in one visible result map.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Best fit</h3>
-              <p class="mt-2 leading-6">It works well for prize assignments, penalties, speaking order, and role matching when the path from each participant to the outcome should stay visible.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Use another tool when</h3>
-              <p class="mt-2 leading-6">If you only need one winner or a raw number result, a wheel or number picker is simpler and creates less setup overhead.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Before you start</h3>
-              <p class="mt-2 leading-6">Make the participant count and outcome count match, freeze labels before starting, and keep the full board visible if the process is public.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Common mistakes</h3>
-              <p class="mt-2 leading-6">Changing labels after reveal, starting with mismatched counts, or skipping the visible path breaks trust faster than the random result itself.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Related guides</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/en/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Which Random Tool Should You Use?</a><a href="/en/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Event Draw Checklist</a><a href="/en/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">How to Run a Fair Random Draw</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Reviewed and updated: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guides and policy links</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Review the guide hub and site policies before using this tool for public draws, classrooms, or events.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/en/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Guide Hub</a>
-            <a href="/en/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">About</a>
-            <a href="/en/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Privacy Policy</a>
-            <a href="/en/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Contact</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Related guides">
+          <h2><a href="/en/guides/">Related guides<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/en/guides/which-random-tool-to-use/">Which Random Tool Should You Use?</a></li><li><a href="/en/guides/event-draw-checklist/">Event Draw Checklist</a></li><li><a href="/en/guides/fair-random-draw/">How to Run a Fair Random Draw</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>More tools and games</summary><nav class="draw-links" aria-label="Party draws"><a href="/en/party/">Party draws</a><a href="/en/pinball-picker/">Plinko Name Picker</a><a href="/en/random-group-game/">Random Group Generator</a><a href="/en/duck-race/">Duck Race</a><a href="/en/random-order/">Random Order Generator</a><a href="/en/circle-escape/">Flag Circle Escape</a><a href="/en/marble-race/">Marble Race Picker</a><a href="/en/seating-chart/">Classroom Seating Chart Maker</a><a href="/en/bracket-maker/">Tournament Bracket Maker</a><a href="/en/round-robin/">League</a><a href="/en/bingo-card-generator/">Bingo</a><a href="/en/presentation-order/">Talk order</a><a href="/en/weighted-wheel/">Weighted wheel</a><a href="/en/classroom-jobs/">Classroom jobs</a><a href="/en/group-stage/">Group stage</a><a href="/en/raffle-tickets/">Raffle tickets</a><a href="/en/team-scoreboard/">Team scoreboard</a><a data-reading-tool href="/en/">Wheel of Names</a><a data-reading-tool href="/en/luckydraw/">Random Number Generator</a><a data-reading-tool href="/en/team-generator/">Random Team Generator</a><a data-reading-tool href="/en/coinflip/">Flip a Coin</a><a data-reading-tool href="/en/dice/">Online Dice Roller</a><a data-reading-tool href="/en/games/">Free Mini Games</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex items-center justify-between">
@@ -543,7 +493,7 @@
 <script type="application/json" id="lp-strings">{"open":"Set outcome counts","label":"Outcome","count":"People","add":"Add outcome","rest":"Everyone else","first":"1st prize","second":"2nd prize","again":"No prize","prize":"Prize example","current":"Current list","check":"Give each outcome a name and a whole number of at least 1.","same":"Use one row per outcome name.","over":"There are {n} more slots than people. Reduce a count.","bound":"Enter 2 to 40 participants first.","reveal":"Reveal all now","restart":"Clear the revealed results and make a new ladder?","select":"Select outcomes for the prize log. Only revealed matches appear here.","a":"Team A","b":"Team B","live":"Stay in","out":"Out","del":"Delete","dups":"Duplicates removed · {n}","exportError":"Check the columns and codes. The limit is 20,000 records."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/ladder-plan.js?v=cc91d7fd9e"></script>
-<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Manage winners" data-href="/en/guides/winner-records/#records" data-blocked="Allow site storage to transfer the results." data-limit="Check the columns and codes. The limit is 20,000 records."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=550a047d59"></script>
+<script src="/assets/js/ladder-panel.js?v=6aad730d73"></script><!--/ladplan-ui--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Manage winners" data-href="/en/guides/winner-records/#records" data-blocked="Allow site storage to transfer the results." data-limit="Check the columns and codes. The limit is 20,000 records."></script><!--/record-entry--><script src="/assets/js/ladder.js?v=3d8fcc8102"></script>
   <nav aria-label="Related tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Related tools</strong>
     <a href="/en/" style="margin-right:12px">Wheel of Names</a>

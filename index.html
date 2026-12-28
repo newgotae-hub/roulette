@@ -244,7 +244,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ko.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ko.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -318,11 +318,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">룰렛 돌리기</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">엑셀 명단을 붙여넣고 가운데 시작을 누르세요.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="명단 그대로 다른 도구 쓰기"><a href="/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>확률 룰렛</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>발표 순서</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="명단 그대로 다른 도구 쓰기"><a href="/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>확률 룰렛</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>발표 순서</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">룰렛 사용법</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">발표 순서부터 경품 추첨까지, 한 번에 한 명씩 뽑을 수 있어요.</p>
@@ -333,7 +333,7 @@
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                         <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">추첨 설정</h3>
-                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">한 사람이 두 번 당첨되면 안 되는 행사라면 중복 허용을 끄고 당첨자 자동 제외를 켜세요.</p>
+                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">한 번씩만 당첨되게 하려면 ‘중복 참여’를 끄고 ‘당첨자 자동 제외’를 켜세요.</p>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
                         <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">결과 저장</h3>
@@ -378,106 +378,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">추첨 운영 가이드</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">버튼만 누르는 추첨보다 중요한 것은 운영 방식입니다. 아래 가이드는 도구 선택, 명단 확정, 규칙 공개, 결과 기록, 수업 활용, 팀 밸런스 같은 실전 기준을 정리한 문서입니다.</p>
-          <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            <a href="/guides/which-random-tool-to-use/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">어떤 랜덤 추첨 도구를 써야 할까?</strong>
-              <span class="mt-2 block">룰렛, 번호 추첨기, 사다리, 팀 나누기 중 어떤 도구가 맞는지 비교합니다.</span>
-            </a>
-            <a href="/guides/fair-random-draw/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">공정한 랜덤 추첨을 운영하는 방법</strong>
-              <span class="mt-2 block">명단 확정, 제외 규칙, 화면 공개 원칙을 정리했습니다.</span>
-            </a>
-            <a href="/guides/event-draw-checklist/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">이벤트 추첨 전 체크리스트</strong>
-              <span class="mt-2 block">행사 직전에 놓치기 쉬운 점검 항목을 한 번에 확인할 수 있습니다.</span>
-            </a>
-            <a href="/guides/winner-records/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">당첨 기록을 남겨야 하는 이유</strong>
-              <span class="mt-2 block">CSV 기록이 분쟁 대응과 재검토 요청에 왜 중요한지 설명합니다.</span>
-            </a>
-            <a href="/guides/classroom-random-picker/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">수업에서 랜덤 추첨 도구를 쓸 때 운영 팁</strong>
-              <span class="mt-2 block">교실에서 학생 신뢰를 지키며 랜덤 도구를 쓰는 흐름을 정리했습니다.</span>
-            </a>
-            <a href="/guides/balanced-team-generator/" class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">
-              <strong class="block text-slate-900">균형 팀 나누기를 쓸 때 확인할 점</strong>
-              <span class="mt-2 block">완전 랜덤 팀과 점수 기반 균형 팀 중 언제 무엇이 맞는지 설명합니다.</span>
-            </a>
-          </div>
-          <a href="/guides/" class="inline-flex mt-4 text-sm font-semibold text-slate-900 hover:text-slate-700 transition-colors">가이드 모음 보기</a>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>세 칸 중 두 칸이 같은 이름이라면</h2>
+          <p>지우, 지우, 하늘을 넣고 ‘중복 참여’를 켜면 지우가 첫 번째로 뽑힐 확률은 3분의 2입니다. 끄면 두 이름이 한 칸씩 차지해 확률이 반반입니다. 동명이인이라면 ‘지우 1반’, ‘지우 2반’처럼 엑셀의 한 셀에 구분해서 적으세요.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">어떤 도구를 쓰면 좋은가요?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">같은 랜덤이라도 공개 추첨인지, 숫자 관리인지, 결과 매칭인지에 따라 적합한 도구가 다릅니다. 목적에 맞는 도구를 고르면 설명도 짧아지고, 참가자도 결과를 확인하기 쉽습니다.</p>
-          <div class="mt-4 grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-3 text-sm">
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">목록에서 한 명 뽑기</strong><span class="mt-2 block">명단이 보여야 하면 <a href="/" class="font-semibold text-slate-900">룰렛</a>이 가장 직관적입니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">번호·응모권 추첨</strong><span class="mt-2 block">숫자를 정렬하고 확인하려면 <a href="/luckydraw/" class="font-semibold text-slate-900">번호 추첨기</a>가 맞습니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">참가자와 결과 매칭</strong><span class="mt-2 block">여러 결과를 한 번에 배정하려면 <a href="/ladder/" class="font-semibold text-slate-900">사다리타기</a>가 좋습니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">팀 편성</strong><span class="mt-2 block">친목용 랜덤 또는 점수 기반 균형 배정은 <a href="/team-generator/" class="font-semibold text-slate-900">팀 나누기</a>가 적합합니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">두 선택지 중 하나</strong><span class="mt-2 block">50:50 결정을 빠르게 끝내려면 <a href="/coinflip/" class="font-semibold text-slate-900">코인 던지기</a>를 쓰는 편이 낫습니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">게임용 숫자 결과</strong><span class="mt-2 block">합계, 평균, 홀짝이 중요하면 <a href="/dice/" class="font-semibold text-slate-900">주사위 굴리기</a>가 자연스럽습니다.</span></div>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">운영 정보와 콘텐츠 기준</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Randomly Pick은 단순 도구 모음으로 끝나지 않도록 직접 작성한 운영 가이드, 공개된 운영자 정보, 개인정보처리방침, 이용약관, 문의 경로를 함께 제공합니다. 심층 설명은 아래 페이지에서 확인할 수 있습니다.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">소개</a>
-            <a href="/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">가이드 허브</a>
-            <a href="/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">개인정보처리방침</a>
-            <a href="/terms/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">이용약관</a>
-            <a href="/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">문의</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">실전 운영 기준</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">룰렛은 참가자 명단을 화면에 그대로 보여 주면서 한 명씩 뽑아야 할 때 가장 설명이 쉬운 추첨 방식입니다.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">잘 맞는 상황</h3>
-              <p class="mt-2 leading-6">행사 경품, 발표자 선정, 질문 순서처럼 누가 후보였는지를 모두가 함께 봐야 하는 상황에 잘 맞습니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">다른 도구가 나은 상황</h3>
-              <p class="mt-2 leading-6">좌석번호·응모권처럼 숫자 범위가 핵심이거나, 참가자와 결과를 한 번에 매칭해야 하면 번호 추첨기나 사다리타기가 더 적합합니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">운영 전 체크</h3>
-              <p class="mt-2 leading-6">중복 이름이 실제 중복 참여인지 확인하고, 당첨자 제외와 재추첨 규칙을 시작 전에 공지한 뒤, 여러 라운드면 기록을 저장해 두는 편이 좋습니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">자주 생기는 오해</h3>
-              <p class="mt-2 leading-6">애니메이션 길이가 확률을 바꾸는 것은 아니며, 같은 이름을 여러 번 넣으면 그만큼 확률이 올라가고, 결과 후 명단을 바꾸면 공정성 설명이 어려워집니다.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">관련 가이드</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">어떤 랜덤 추첨 도구를 써야 할까?</a><a href="/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">공정한 랜덤 추첨을 운영하는 방법</a><a href="/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">수업에서 랜덤 추첨 도구를 쓸 때 운영 팁</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">검토 및 업데이트: 2026-03-18</p>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">다른 도구도 함께 사용해 보세요</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">로또/번호 추첨기</a>
-            <a href="/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">사다리타기</a>
-            <a href="/team-generator/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">팀 나누기</a>
-            <a href="/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">코인 던지기</a>
-            <a href="/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">주사위 굴리기</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="관련 가이드">
+          <h2><a href="/guides/">관련 가이드<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/guides/which-random-tool-to-use/">어떤 랜덤 추첨 도구를 써야 할까?</a></li><li><a href="/guides/fair-random-draw/">공정한 랜덤 추첨을 운영하는 방법</a></li><li><a href="/guides/event-draw-checklist/">이벤트 추첨 전 체크리스트</a></li><li><a href="/guides/winner-records/">당첨 기록을 남겨야 하는 이유</a></li><li><a href="/guides/classroom-random-picker/">수업에서 랜덤 추첨 도구를 쓸 때 운영 팁</a></li><li><a href="/guides/balanced-team-generator/">균형 팀 나누기를 쓸 때 확인할 점</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>다른 추첨 도구와 게임</summary><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a><a data-reading-tool href="/luckydraw/">랜덤 번호 추첨기</a><a data-reading-tool href="/ladder/">사다리타기 게임</a><a data-reading-tool href="/team-generator/">랜덤 팀 나누기</a><a data-reading-tool href="/coinflip/">동전 던지기</a><a data-reading-tool href="/dice/">주사위 굴리기</a><a data-reading-tool href="/games/">미니게임 모음</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -511,7 +425,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaDescription":"엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.","metaOgTitle":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaOgDescription":"엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.","metaTwitterTitle":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaTwitterDescription":"엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.","navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","navGuide":"제비뽑기","languageButton":"언어","languageSearchPh":"언어 검색","spinButtonLabel":"룰렛 돌리기","heroTitle":"랜덤 룰렛","heroSubtitle":"엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.","rosterTitle":"참가자","resetLabel":"전체 삭제","applyLabel":"적용하기","autoExcludeLabel":"당첨자 자동 제외","allowDuplicatesLabel":"중복 허용","soundLabel":"효과음","durationLabel":"추첨 시간","historyTitle":"당첨 내역","exportLabel":"CSV 저장","guideTitle":"룰렛 사용법","guideSubtitle":"발표 순서부터 경품 추첨까지, 한 번에 한 명씩 뽑을 수 있어요.","guideStep1Title":"명단 준비","guideStep1Body":"엑셀에서 여러 칸을 복사해 붙여넣으면 한 칸이 한 명이 됩니다. 빈칸은 건너뜁니다.","guideStep2Title":"추첨 설정","guideStep2Body":"한 사람이 두 번 당첨되면 안 되는 행사라면 중복 허용을 끄고 당첨자 자동 제외를 켜세요.","guideStep3Title":"결과 저장","guideStep3Body":"당첨 내역에서 순번과 시각을 확인하세요. 007처럼 앞에 0이 있는 번호는 Excel로 저장하면 그대로 남아요. CSV도 받을 수 있어요.","faqTitle":"자주 묻는 질문","faq1Q":"룰렛 명단은 어떤 형식을 지원하나요?","faq1A":"직접 입력할 때는 공백이나 쉼표, 줄바꿈으로 이름을 구분하세요. ‘봄 하늘’처럼 이름에 띄어쓰기가 있으면 엑셀에서 한 칸에 한 명씩 적고 여러 칸을 함께 복사하세요. 빈칸은 건너뜁니다.","faq2Q":"당첨자를 다음 추첨에서 자동 제외할 수 있나요?","faq2A":"명단 아래에서 당첨자 자동 제외를 켜면 이미 뽑은 항목은 다음 추첨에서 빠집니다.","faq3Q":"추첨 기록을 엑셀에서 볼 수 있나요?","faq3A":"당첨 내역에서 순번과 시각을 확인하세요. 007처럼 앞에 0이 있는 번호는 Excel로 저장하면 그대로 남아요. CSV도 받을 수 있어요.","faq4Q":"랜덤 휠이 무엇인가요?","faq4A":"랜덤 휠은 입력한 목록 중 하나를 무작위로 선택해 주는 디지털 돌림판입니다.","faq5Q":"어떻게 동작하나요?","faq5A":"이름이나 항목을 입력한 뒤 휠을 돌리면 한 항목이 자동 선택됩니다. 실시간 목록 반영과 당첨자 제외 기능도 지원합니다.","faq6Q":"같은 이름을 두 번 넣으면 당첨 확률은 얼마인가요?","faq6A":"브라우저가 시작 속도를 무작위로 정하고, 룰렛이 멈췄을 때 화살표가 가리키는 칸이 당첨됩니다. 각 칸의 확률은 같습니다. 중복 참여를 켜고 민수, 민수, 지아, 준을 넣으면 민수는 50%입니다. 당첨자 자동 제외는 한 칸만 지우므로 한 사람당 한 번만 뽑으려면 중복 참여도 끄세요.","faq7Q":"이벤트 경품 추첨에도 사용할 수 있나요?","faq7A":"네. 경품 이벤트, 행사, 콘텐츠 추첨에 사용할 수 있고 당첨 내역을 CSV로 저장해 기록할 수 있습니다.","faq8Q":"내가 입력한 데이터가 어떻게 처리되나요?","faq8A":"입력한 명단과 추첨 상태는 브라우저에서만 처리되며 외부 서버로 전송되거나 저장되지 않습니다.","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","textareaPlaceholder":"엑셀 명단을 붙여넣거나 한 줄에 한 명씩 입력하세요.","bannerReady":"명단을 적용한 뒤 시작을 눌러 추첨하세요.","count":"총 {count}명","seconds":"{value}초","wheelEmptyTitle":"명단을 입력하세요","wheelEmptySub":"왼쪽에서 이름을 입력/붙여넣기","historyEmpty":"아직 추첨 내역이 없습니다.","historyDeleteAria":"내역 삭제","resetDone":"명단이 초기화되었습니다.","needAtLeastOne":"최소 1명 이상 입력해 주세요.","applied":"{count}명 적용 완료. 시작을 눌러 추첨을 시작하세요.","noParticipants":"이름이나 항목을 먼저 입력해 주세요.","spinning":"추첨 중...","winner":"{name} 당첨!","noExport":"내보낼 추첨 내역이 없습니다.","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다.","undoRecord":"실행 취소"}</script>
+    <script type="application/json" id="rp-copy">{"title":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaDescription":"엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.","metaOgTitle":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaOgDescription":"엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.","metaTwitterTitle":"룰렛 돌리기 · 랜덤 이름 추첨기 | Randomly Pick","metaTwitterDescription":"엑셀에서 명단을 붙여넣고 원판을 돌려 한 명씩 뽑으세요. 당첨자를 자동으로 제외하고 결과를 엑셀이나 CSV로 저장할 수 있어요.","navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","navGuide":"제비뽑기","languageButton":"언어","languageSearchPh":"언어 검색","spinButtonLabel":"룰렛 돌리기","heroTitle":"랜덤 룰렛","heroSubtitle":"엑셀 명단을 붙여넣고 가운데 시작을 누르세요.","rosterTitle":"참가자","resetLabel":"전체 삭제","applyLabel":"적용하기","autoExcludeLabel":"당첨자 자동 제외","allowDuplicatesLabel":"중복 허용","soundLabel":"효과음","durationLabel":"추첨 시간","historyTitle":"당첨 내역","exportLabel":"CSV 저장","guideTitle":"룰렛 사용법","guideSubtitle":"발표 순서부터 경품 추첨까지, 한 번에 한 명씩 뽑을 수 있어요.","guideStep1Title":"명단 준비","guideStep1Body":"엑셀에서 여러 칸을 복사해 붙여넣으면 한 칸이 한 명이 됩니다. 빈칸은 건너뜁니다.","guideStep2Title":"추첨 설정","guideStep2Body":"한 번씩만 당첨되게 하려면 ‘중복 참여’를 끄고 ‘당첨자 자동 제외’를 켜세요.","guideStep3Title":"결과 저장","guideStep3Body":"당첨 내역에서 순번과 시각을 확인하세요. 007처럼 앞에 0이 있는 번호는 Excel로 저장하면 그대로 남아요. CSV도 받을 수 있어요.","faqTitle":"자주 묻는 질문","faq1Q":"룰렛 명단은 어떤 형식을 지원하나요?","faq1A":"직접 입력할 때는 공백이나 쉼표, 줄바꿈으로 이름을 구분하세요. ‘봄 하늘’처럼 이름에 띄어쓰기가 있으면 엑셀에서 한 칸에 한 명씩 적고 여러 칸을 함께 복사하세요. 빈칸은 건너뜁니다.","faq2Q":"당첨자를 다음 추첨에서 자동 제외할 수 있나요?","faq2A":"명단 아래에서 당첨자 자동 제외를 켜면 이미 뽑은 항목은 다음 추첨에서 빠집니다.","faq3Q":"추첨 기록을 엑셀에서 볼 수 있나요?","faq3A":"당첨 내역에서 순번과 시각을 확인하세요. 007처럼 앞에 0이 있는 번호는 Excel로 저장하면 그대로 남아요. CSV도 받을 수 있어요.","faq4Q":"랜덤 휠이 무엇인가요?","faq4A":"랜덤 휠은 입력한 목록 중 하나를 무작위로 선택해 주는 디지털 돌림판입니다.","faq5Q":"어떻게 동작하나요?","faq5A":"이름이나 항목을 입력한 뒤 휠을 돌리면 한 항목이 자동 선택됩니다. 실시간 목록 반영과 당첨자 제외 기능도 지원합니다.","faq6Q":"같은 이름을 두 번 넣으면 당첨 확률은 얼마인가요?","faq6A":"브라우저가 시작 속도를 무작위로 정하고, 룰렛이 멈췄을 때 화살표가 가리키는 칸이 당첨됩니다. 각 칸의 확률은 같습니다. 중복 참여를 켜고 민수, 민수, 지아, 준을 넣으면 민수는 50%입니다. 당첨자 자동 제외는 한 칸만 지우므로 한 사람당 한 번만 뽑으려면 중복 참여도 끄세요.","faq7Q":"이벤트 경품 추첨에도 사용할 수 있나요?","faq7A":"네. 경품 이벤트, 행사, 콘텐츠 추첨에 사용할 수 있고 당첨 내역을 CSV로 저장해 기록할 수 있습니다.","faq8Q":"내가 입력한 데이터가 어떻게 처리되나요?","faq8A":"입력한 명단과 추첨 상태는 브라우저에서만 처리되며 외부 서버로 전송되거나 저장되지 않습니다.","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","textareaPlaceholder":"엑셀 명단을 붙여넣거나 한 줄에 한 명씩 입력하세요.","bannerReady":"명단을 적용한 뒤 시작을 눌러 추첨하세요.","count":"총 {count}명","seconds":"{value}초","wheelEmptyTitle":"명단을 입력하세요","wheelEmptySub":"왼쪽에서 이름을 입력/붙여넣기","historyEmpty":"아직 추첨 내역이 없습니다.","historyDeleteAria":"내역 삭제","resetDone":"명단이 초기화되었습니다.","needAtLeastOne":"최소 1명 이상 입력해 주세요.","applied":"{count}명 적용 완료. 시작을 눌러 추첨을 시작하세요.","noParticipants":"이름을 입력하거나 명단을 붙여넣으세요.","spinning":"추첨 중...","winner":"{name} 당첨!","noExport":"내보낼 추첨 내역이 없습니다.","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다.","undoRecord":"실행 취소","duplicateManual":"이 칸을 빼도 같은 이름이 {same}칸 남아요.","duplicateAuto":"남은 {count}칸 중 {same}칸이 같은 이름이에요.","onlySame":"같은 이름만 {count}칸 남았어요."}</script>
   <script src="/assets/js/pick-paste.js?v=54a18b36f0"></script>
   <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
   <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="당첨 기록 관리" data-href="/guides/winner-records/#records" data-blocked="다른 도구로 옮기려면 사이트 저장을 허용해 주세요." data-limit="입력 열과 코드를 확인하세요. 최대 20,000건까지 관리할 수 있어요."></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
@@ -538,7 +452,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"ko","winner":"당첨자 또는 번호","columns":["회차","참가 코드","추첨 시각","경품","수령 상태"],"pending":"대기","replaceFirst":"붙여넣은 표의 가중치만 사용하려면 기존 명단 바꾸기를 선택하세요.","openWithout":"명단을 옮기지 않고 도구를 열까요?","csv":"CSV 저장","excel":"전체 엑셀 저장","error":"입력 열과 코드를 확인하세요. 최대 20,000건까지 관리할 수 있어요.","nameLimit":"항목은 1~80자로 적으세요.","weighted-wheel":"항목을 1~200개 입력하세요.","presentation-order":"한 줄에 한 명 또는 한 팀씩 최대 200개를 입력하세요."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">엑셀 붙여넣기</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">가져올 열</label><select id="rp-sheet-primary" data-all="모든 칸"></select></div>

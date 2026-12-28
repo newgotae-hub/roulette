@@ -170,7 +170,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/id.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/id.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
 
@@ -242,11 +242,11 @@
     <main class="flex-grow flex flex-col">
         <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
             <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Roda putar untuk acak nama</h1>
-            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.</p>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Tempel daftar dari Excel lalu tekan bagian tengah roda.</p>
         </section>
 
         <section id="roulette" class="rp-wheel-layout"></section>
-        <!--wa-nav--><nav id="rp-next-tools" aria-label="Gunakan daftar ini di alat lain"><a href="/id/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Roda berbobot</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/id/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Urutan presentasi</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Gunakan daftar ini di alat lain"><a href="/id/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Roda berbobot</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/id/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Urutan presentasi</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
                 <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Panduan Roda Nama</h2>
                 <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">Masukkan daftar, putar roda, lalu simpan riwayat hasil.</p>
@@ -302,96 +302,20 @@
             </div>
         </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Cara penggunaan</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Tempel daftar peserta atau isi secara manual.</li>
-            <li>Atur durasi undian, efek suara, dan pengecualian pemenang sesuai kebutuhan.</li>
-            <li>Putar roda, cek hasil, lalu akumulasi riwayat pemenang.</li>
-            <li>Ekspor riwayat ke CSV untuk menyimpan log acara.</li>
-          </ul>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Dua dari tiga bidang berisi nama yang sama</h2>
+          <p>Masukkan Rani, Rani dan Budi. Jika nama ganda diizinkan, peluang Rani pada putaran pertama adalah 2 dari 3. Tanpa nama ganda, peluangnya 1 dari 2. Jika ada dua orang bernama Rani, sertakan kelas atau nomor peserta dalam sel Excel yang sama.</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Apa itu alat ini?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Pemilih roulette acak adalah alat web yang memilih satu item dari daftar secara acak. Cocok untuk giveaway, pembagian tim, dan pemilihan presenter saat butuh keputusan cepat dan adil.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Daftar input dan status undian diproses di browser dan diperbarui seketika, tanpa instalasi, di ponsel maupun desktop.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Apa yang terjadi jika nama yang sama muncul beberapa kali?</summary>
-              <p class="mt-2 text-sm text-slate-600">Setiap entri dihitung terpisah, jadi nama duplikat meningkatkan peluang secara proporsional.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Apakah pengecualian pemenang berlaku langsung?</summary>
-              <p class="mt-2 text-sm text-slate-600">Ya. Pemenang langsung dikecualikan otomatis pada ronde berikutnya.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Apakah berjalan sama di ponsel?</summary>
-              <p class="mt-2 text-sm text-slate-600">Ya. Tata letak menyesuaikan otomatis untuk lebar layar ponsel.</p>
-            </details>
-<details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">Di mana riwayat disimpan?</summary>
-              <p class="mt-2 text-sm text-slate-600">Riwayat dikelola di halaman dan bisa diunduh sebagai CSV.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Coba alat lain</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/id/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lotto/Pemilih angka</a>
-            <a href="/id/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Undian tangga</a>
-            <a href="/id/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lempar koin</a>
-            <a href="/id/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Lempar dadu</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="roulette" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Panduan penggunaan praktis</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Roda undian paling cocok saat semua orang perlu melihat daftar peserta lengkap dan menyaksikan satu nama dipilih secara terbuka.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Saat alat ini cocok</h3>
-              <p class="mt-2 leading-6">Alat ini cocok untuk giveaway, memilih pembicara, giliran kelas, dan situasi lain ketika daftar yang terlihat sama pentingnya dengan hasil.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Saat alat lain lebih tepat</h3>
-              <p class="mt-2 leading-6">Jika pekerjaan sebenarnya adalah mengambil rentang angka atau memasangkan orang dengan hasil, pengacak angka atau ladder draw biasanya lebih mudah dijelaskan.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Sebelum mulai</h3>
-              <p class="mt-2 leading-6">Periksa nama ganda, jelaskan aturan pengecualian dan pengundian ulang sebelum putaran pertama, dan simpan riwayat jika ada beberapa ronde.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Kesalahan yang sering terjadi</h3>
-              <p class="mt-2 leading-6">Animasi putaran tidak mengubah peluang, nama yang diulang bertindak seperti tiket tambahan, dan mengedit daftar setelah hasil keluar membuat keadilan lebih sulit dijelaskan.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Panduan terkait</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/id/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Alat acak mana yang sebaiknya dipakai</a><a href="/id/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Cara menjalankan undian acak yang adil</a><a href="/id/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Cara memakai pemilih acak di kelas</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Ditinjau dan diperbarui: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Panduan dan kebijakan</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Jika alat ini akan dipakai untuk undian publik, kelas, atau acara, lihat dulu pusat panduan lokal dan halaman kebijakan situs.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/id/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Pusat panduan</a>
-            <a href="/id/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Tentang</a>
-            <a href="/id/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Kebijakan privasi</a>
-            <a href="/id/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Kontak</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="Panduan terkait">
+          <h2><a href="/id/guides/">Panduan terkait<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/id/guides/which-random-tool-to-use/">Alat acak mana yang sebaiknya dipakai</a></li><li><a href="/id/guides/fair-random-draw/">Cara menjalankan undian acak yang adil</a></li><li><a href="/id/guides/classroom-random-picker/">Cara memakai pemilih acak di kelas</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Permainan undian"><a href="/id/party/">Permainan undian</a><a href="/id/pinball-picker/">Undian kelereng</a><a href="/id/random-group-game/">Acak kelompok</a><a href="/id/duck-race/">Balap bebek</a><a href="/id/random-order/">Acak urutan</a><a href="/id/circle-escape/">Balap bendera</a><a href="/id/marble-race/">Balap kelereng dengan nama</a><a href="/id/seating-chart/">Pengacak tempat duduk kelas</a><a href="/id/bracket-maker/">Buat bagan turnamen sistem gugur</a><a href="/id/round-robin/">Liga</a><a href="/id/bingo-card-generator/">Bingo</a><a href="/id/presentation-order/">Urutan presentasi</a><a href="/id/weighted-wheel/">Roda berbobot</a><a href="/id/classroom-jobs/">Piket kelas</a><a href="/id/group-stage/">Fase grup</a><a href="/id/raffle-tickets/">Buat kupon undian</a><a href="/id/team-scoreboard/">Papan skor</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>Alat dan permainan lainnya</summary><nav class="draw-links" aria-label="Permainan undian"><a href="/id/party/">Permainan undian</a><a href="/id/pinball-picker/">Undian kelereng</a><a href="/id/random-group-game/">Acak kelompok</a><a href="/id/duck-race/">Balap bebek</a><a href="/id/random-order/">Acak urutan</a><a href="/id/circle-escape/">Balap bendera</a><a href="/id/marble-race/">Balap kelereng dengan nama</a><a href="/id/seating-chart/">Pengacak tempat duduk kelas</a><a href="/id/bracket-maker/">Buat bagan turnamen sistem gugur</a><a href="/id/round-robin/">Liga</a><a href="/id/bingo-card-generator/">Bingo</a><a href="/id/presentation-order/">Urutan presentasi</a><a href="/id/weighted-wheel/">Roda berbobot</a><a href="/id/classroom-jobs/">Piket kelas</a><a href="/id/group-stage/">Fase grup</a><a href="/id/raffle-tickets/">Buat kupon undian</a><a href="/id/team-scoreboard/">Papan skor</a><a data-reading-tool href="/id/luckydraw/">Pengacak angka</a><a data-reading-tool href="/id/ladder/">Undian tangga</a><a data-reading-tool href="/id/team-generator/">Pembagi tim acak</a><a data-reading-tool href="/id/coinflip/">Lempar koin</a><a data-reading-tool href="/id/dice/">Lempar dadu online</a><a data-reading-tool href="/id/games/">Gim mini gratis</a></nav></details><!--/draw-links--></main>
 
     <footer class="border-t border-slate-200/60 bg-white mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -425,7 +349,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"Roda undian nama acak online | Randomly Pick","metaDescription":"Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.","metaOgTitle":"Roda undian nama acak online | Randomly Pick","metaOgDescription":"Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.","metaTwitterTitle":"Roda undian nama acak online | Randomly Pick","metaTwitterDescription":"Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.","navSpin":"Roda","navLotto":"Undian","navHistory":"Tangga","navCoin":"Koin","navDice":"Dadu","navGuide":"Panduan","languageButton":"Bahasa","languageSearchPh":"Cari bahasa","spinButtonLabel":"Mulai","heroTitle":"Roda Undian Acak","heroSubtitle":"Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.","rosterTitle":"Peserta","resetLabel":"Atur ulang","applyLabel":"Terapkan","autoExcludeLabel":"Keluarkan pemenang otomatis","allowDuplicatesLabel":"Izinkan duplikat","soundLabel":"Efek suara","durationLabel":"Durasi putar","historyTitle":"Riwayat pemenang","exportLabel":"Ekspor CSV","guideTitle":"Panduan Roda Nama","guideSubtitle":"Masukkan daftar, putar roda, lalu simpan riwayat hasil.","guideStep1Title":"1. Masukkan daftar","guideStep1Body":"Mendukung spasi, koma, baris baru, tab, dan pemisah lainnya.","guideStep2Title":"2. Buat dan jalankan","guideStep2Body":"Atur kompleksitas dan kecepatan, lalu klik peserta atau jalankan semua.","guideStep3Title":"3. Cek hasil","guideStep3Body":"Lihat urutan dan waktu undian di riwayat. Simpan dalam format Excel agar angka nol di depan nomor seperti 007 tetap ada. CSV juga tersedia.","faqTitle":"FAQ","faq1Q":"Format input apa yang didukung?","faq1A":"Pisahkan nama dengan spasi, koma, atau baris baru. Agar Budi Santoso dihitung sebagai satu peserta, tulis setiap nama lengkap dalam satu sel Excel lalu tempel rentang selnya. Sel kosong akan dilewati.","faq2Q":"Bisa perbaiki jumlah yang tidak cocok otomatis?","faq2A":"Bisa. Gunakan isi atau pangkas untuk menyesuaikan jumlah dengan cepat.","faq3Q":"Bisakah menyimpan hasil?","faq3A":"Lihat urutan dan waktu undian di riwayat. Simpan dalam format Excel agar angka nol di depan nomor seperti 007 tetap ada. CSV juga tersedia.","faq4Q":"Apa itu ladder draw?","faq4A":"Metode yang menghubungkan peserta ke hasil lewat jalur horizontal acak.","faq5Q":"Cara kerjanya bagaimana?","faq5A":"Buat ladder, pilih peserta, lalu jalur akan ditelusuri sampai hasil akhir.","faq6Q":"Apa pengaruh nama ganda terhadap peluang menang?","faq6A":"Peramban memilih kecepatan awal secara acak. Saat roda berhenti, petak yang ditunjuk panah menang. Peluang tiap petak sama. Jika satu nama mengisi 2 dari 4 petak, peluangnya 50%. Penghapusan otomatis hanya menghapus satu petak. Nonaktifkan juga duplikat agar tiap nama hanya menang sekali.","faq7Q":"Cocok untuk event giveaway?","faq7A":"Ya, cocok untuk game, event, kelas, dan undian hadiah.","faq8Q":"Bagaimana data saya diproses?","faq8A":"Data diproses lokal di browser dan tidak dikirim ke server eksternal.","footerTerms":"Ketentuan penggunaan","footerPrivacy":"Kebijakan privasi","footerContact":"Kontak","textareaPlaceholder":"Tempel dari Excel atau ketik satu nama per baris.","bannerReady":"Terapkan daftar lalu tekan SPIN untuk mulai.","count":"{count} entri","seconds":"{value}d","wheelEmptyTitle":"Masukkan peserta","wheelEmptySub":"Ketik atau tempel nama di sisi kiri","historyEmpty":"Belum ada pemenang.","historyDeleteAria":"Hapus item riwayat","resetDone":"Daftar telah direset.","needAtLeastOne":"Masukkan minimal satu peserta.","applied":"{count} entri diterapkan. Tekan SPIN untuk mulai.","noParticipants":"Tidak ada peserta untuk diundi. Terapkan daftar terlebih dahulu.","spinning":"Sedang berputar...","winner":"Pemenang: {name}","noExport":"Tidak ada riwayat untuk diekspor.","fullscreenHint":"Tekan layar penuh untuk mode fokus.","fullscreen":"Layar penuh","fullscreenExit":"Keluar layar penuh","fullscreenUnsupported":"Layar penuh tidak didukung di browser ini.","fullscreenFailed":"Gagal beralih ke layar penuh.","undoRecord":"Urungkan"}</script>
+    <script type="application/json" id="rp-copy">{"title":"Roda undian nama acak online | Randomly Pick","metaDescription":"Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.","metaOgTitle":"Roda undian nama acak online | Randomly Pick","metaOgDescription":"Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.","metaTwitterTitle":"Roda undian nama acak online | Randomly Pick","metaTwitterDescription":"Tempel nama dari Excel dan putar roda untuk memilih satu nama. Keluarkan pemenang otomatis dan simpan riwayat dalam format Excel atau CSV.","navSpin":"Roda","navLotto":"Undian","navHistory":"Tangga","navCoin":"Koin","navDice":"Dadu","navGuide":"Panduan","languageButton":"Bahasa","languageSearchPh":"Cari bahasa","spinButtonLabel":"Mulai","heroTitle":"Roda Undian Acak","heroSubtitle":"Tempel daftar dari Excel lalu tekan bagian tengah roda.","rosterTitle":"Peserta","resetLabel":"Atur ulang","applyLabel":"Terapkan","autoExcludeLabel":"Keluarkan pemenang otomatis","allowDuplicatesLabel":"Izinkan duplikat","soundLabel":"Efek suara","durationLabel":"Durasi putar","historyTitle":"Riwayat pemenang","exportLabel":"Ekspor CSV","guideTitle":"Panduan Roda Nama","guideSubtitle":"Masukkan daftar, putar roda, lalu simpan riwayat hasil.","guideStep1Title":"1. Masukkan daftar","guideStep1Body":"Mendukung spasi, koma, baris baru, tab, dan pemisah lainnya.","guideStep2Title":"2. Buat dan jalankan","guideStep2Body":"Atur kompleksitas dan kecepatan, lalu klik peserta atau jalankan semua.","guideStep3Title":"3. Cek hasil","guideStep3Body":"Lihat urutan dan waktu undian di riwayat. Simpan dalam format Excel agar angka nol di depan nomor seperti 007 tetap ada. CSV juga tersedia.","faqTitle":"FAQ","faq1Q":"Format input apa yang didukung?","faq1A":"Pisahkan nama dengan spasi, koma, atau baris baru. Agar Budi Santoso dihitung sebagai satu peserta, tulis setiap nama lengkap dalam satu sel Excel lalu tempel rentang selnya. Sel kosong akan dilewati.","faq2Q":"Bisa perbaiki jumlah yang tidak cocok otomatis?","faq2A":"Bisa. Gunakan isi atau pangkas untuk menyesuaikan jumlah dengan cepat.","faq3Q":"Bisakah menyimpan hasil?","faq3A":"Lihat urutan dan waktu undian di riwayat. Simpan dalam format Excel agar angka nol di depan nomor seperti 007 tetap ada. CSV juga tersedia.","faq4Q":"Apa itu ladder draw?","faq4A":"Metode yang menghubungkan peserta ke hasil lewat jalur horizontal acak.","faq5Q":"Cara kerjanya bagaimana?","faq5A":"Buat ladder, pilih peserta, lalu jalur akan ditelusuri sampai hasil akhir.","faq6Q":"Apa pengaruh nama ganda terhadap peluang menang?","faq6A":"Peramban memilih kecepatan awal secara acak. Saat roda berhenti, petak yang ditunjuk panah menang. Peluang tiap petak sama. Jika satu nama mengisi 2 dari 4 petak, peluangnya 50%. Penghapusan otomatis hanya menghapus satu petak. Nonaktifkan juga duplikat agar tiap nama hanya menang sekali.","faq7Q":"Cocok untuk event giveaway?","faq7A":"Ya, cocok untuk game, event, kelas, dan undian hadiah.","faq8Q":"Bagaimana data saya diproses?","faq8A":"Data diproses lokal di browser dan tidak dikirim ke server eksternal.","footerTerms":"Ketentuan penggunaan","footerPrivacy":"Kebijakan privasi","footerContact":"Kontak","textareaPlaceholder":"Tempel dari Excel atau ketik satu nama per baris.","bannerReady":"Terapkan daftar lalu tekan SPIN untuk mulai.","count":"{count} entri","seconds":"{value}d","wheelEmptyTitle":"Masukkan peserta","wheelEmptySub":"Ketik atau tempel nama di sisi kiri","historyEmpty":"Belum ada pemenang.","historyDeleteAria":"Hapus item riwayat","resetDone":"Daftar telah direset.","needAtLeastOne":"Masukkan minimal satu peserta.","applied":"{count} entri diterapkan. Tekan SPIN untuk mulai.","noParticipants":"Masukkan nama atau tempel daftar.","spinning":"Sedang berputar...","winner":"Pemenang: {name}","noExport":"Tidak ada riwayat untuk diekspor.","fullscreenHint":"Tekan layar penuh untuk mode fokus.","fullscreen":"Layar penuh","fullscreenExit":"Keluar layar penuh","fullscreenUnsupported":"Layar penuh tidak didukung di browser ini.","fullscreenFailed":"Gagal beralih ke layar penuh.","undoRecord":"Urungkan","duplicateManual":"Jika petak ini dihapus, masih ada {same} petak dengan nama ini.","duplicateAuto":"Dari {count} petak yang tersisa, {same} memuat nama ini.","onlySame":"Hanya nama ini yang tersisa · {count} petak"}</script>
 <nav aria-label="Alat terkait" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Alat terkait</strong>
     <a href="/id/" style="margin-right:12px">Roda</a>
@@ -460,7 +384,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"id","winner":"Pemenang atau kupon","columns":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"pending":"Menunggu","replaceFirst":"Pilih opsi untuk mengganti daftar jika ingin memakai hanya baris dan bobot yang baru ditempel.","openWithout":"Buka alat ini tanpa membawa daftar?","csv":"Ekspor CSV","excel":"Simpan semua ke Excel","error":"Periksa kolom dan kode. Batas 20.000 catatan.","nameLimit":"Gunakan 1 sampai 80 karakter per pilihan.","weighted-wheel":"Masukkan 1 hingga 200 pilihan.","presentation-order":"Masukkan 1 hingga 200 pembicara atau tim, satu per baris."}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=be68c7e8ab"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">Tempel dari Excel</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Kolom yang diimpor</label><select id="rp-sheet-primary" data-all="Semua sel"></select></div>

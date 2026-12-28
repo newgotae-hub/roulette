@@ -393,7 +393,7 @@
     ui.fullscreenHintText.textContent = t("fullscreenHint");
     ui.heroSub.textContent = t("heroSub");
     ui.guideTitle.textContent = t("guideTitle");
-    ui.guideSubtitle.textContent = t("guideSubtitle");
+    if (!ui.guideSubtitle.textContent.trim()) ui.guideSubtitle.textContent = t("guideSubtitle");
     ui.guideStep1Title.textContent = t("guideStep1Title");
     ui.guideStep1Body.textContent = t("guideStep1Body");
     ui.guideStep2Title.textContent = t("guideStep2Title");

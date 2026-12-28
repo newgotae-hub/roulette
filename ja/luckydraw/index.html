@@ -299,7 +299,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -369,7 +369,7 @@
   <main class="flex-grow flex flex-col">
     <section data-rp-heading class="pt-3 pb-2 md:pt-8 md:pb-5 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
       <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">乱数生成・番号抽選</h1>
-      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">1〜100の番号を引くほか、抽選券の範囲を指定して欠番を除外できます。Excelの名簿貼り付けや45個から6個の抽選にも対応。</p>
+      <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500">範囲を指定するか、Excelから抽選番号を貼り付けます。</p>
     </section><!--activity-demo--><div id="rp-session-demo" dir="ltr" hidden>
 <div class="ac-inside"><details><summary><strong>例 · 景品の抽選</strong> <span>50人・当選9人・残り41人 (1 + 3 + 5)</span></summary>
 <p>001〜050番に架空の名前を割り当ててあります。番号だけを表示し、1等を1人引いたら名前を含めずに進行状況を保存します。 ファイルを開き直して2等を3人、3等を5人引きます。当選番号9個に重複がなく、残りが41個か確認します。</p><div class="ac-more"><a href="/ja/guides/#activities" target="_blank" rel="noopener">授業やイベントの進行例<svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg></a>
@@ -497,7 +497,7 @@
       </div>
     </section>
 
-    <section id="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+    <section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
       <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
         <!--ticket-guide--><article class="ticket-guide"><h2>配っていない抽選券を除く方法</h2><p>抽選券が<bdi dir="ltr">A-0101</bdi>から<bdi dir="ltr">A-0120</bdi>なら、開始を0101、終了を0120、接頭辞を<bdi dir="ltr">A-</bdi>にします。未配布の104と<bdi dir="ltr">108-110</bdi>を除けば20枚中16枚が残り、2枚引くと次回は14枚です。リストを作り直すときは当選履歴の除外を選択してください。<bdi dir="ltr">A-0104</bdi>と<bdi dir="ltr">B-0104</bdi>は別の券です。</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>同じ番号が重複しないように複数の賞品を抽選するには？</h2><p>応募券が50枚の場合、1等を1人、2等を3人に設定します。最初の抽選で1人の当選を確認してから、もう一度押すと残り49枚から3枚を選べます。残りの賞品を編集しても抽選済みの記録は残ります。Excelには当選者と賞品が1人ずつ別の行に保存されます。</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>名前を公開せずに番号で抽選するには？</h2><p>直接入力でExcelの2列を貼り付け、番号だけを表示する設定を選びます。同姓同名でも007と008は別の抽選券です。列の選択中は名前が見えるので、設定を済ませてから画面を共有しましょう。007が当たったら「当選者名」シートで確認します。先頭の0を残すにはコピー前にExcelでも007と表示させます。</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>休憩の後、次の賞から抽選を再開するには？</h2><p>50枚から1等を1枚引いたら、抽選履歴の保存・開くボタンから進行状況を保存します。別の端末でファイルを開き、残りが49枚か確かめてから続けます。番号と名前の紐付けを残すには、保存時に名前も含めてください。省いた名前は復元できません。</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">よくある質問</h2>
         <div class="mt-6 space-y-3">
@@ -521,70 +521,20 @@
       </div>
     </section>
         <!-- adsense-content-start -->
-    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">使い方</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>101〜110番のうち104番が未配布なら、連番で抽選すると未配布の券も対象になります。</li>
-            <li>配布した9つの番号だけをカスタムリストに貼り付け、抽選数を2にします。</li>
-            <li>当選した2つの番号を配布記録と照合し、CSVを保存します。</li>
-          </ul>
-          <p class="mt-3 text-sm md:text-base text-slate-600">101を2回入力しても一口です。一人に2枚渡す場合は異なる番号を付けます。</p>
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="luckydraw">
+          <h2>101番から150番までの抽選券は何枚？</h2>
+          <p>両端の番号を含めて50枚です。120番と135番を配らなかった場合は、この2枚を除いて残りが48枚か確認します。複数枚持っている人が2回当選してもよいか、抽選前に決めておきましょう。</p>
         </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">他のツールも使ってみる</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ja/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ルーレット</a>
-            <a href="/ja/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">あみだくじ</a>
-            <a href="/ja/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">コイン投げ</a>
-            <a href="/ja/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">サイコロ</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="luckydraw" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">実務運用ガイド</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">番号抽選は、名前よりも番号そのものが結果の基準になる場面で使う方が分かりやすいツールです。</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">向いている場面</h3>
-              <p class="mt-2 leading-6">応募券番号、座席番号、整理番号、クーポンコードなど、範囲と重複可否を先に示す必要がある抽選に向いています。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">別のツールがよい場面</h3>
-              <p class="mt-2 leading-6">参加者一覧そのものを見せたい場合や、結果と商品や罰ゲームを対応付けたい場合は、ルーレットやあみだくじの方が直感的です。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">開始前の確認</h3>
-              <p class="mt-2 leading-6">最小値と最大値、重複可否、再抽選条件を先に確定し、実際の番号範囲と一致しているか本番前に確認してください。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">よくある誤解</h3>
-              <p class="mt-2 leading-6">番号範囲の設定ミス、チケット番号と参加人数の混同、先頭ゼロの扱い忘れは現場での異議につながりやすいポイントです。</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">関連ガイド</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/ja/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">どのランダム抽選ツールを使うべきか</a><a href="/ja/guides/winner-records/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">当選記録を残すべき理由</a><a href="/ja/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">イベント抽選のチェックリスト</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">更新・確認日: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ガイドとポリシー</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">公開抽選や授業、イベントで使う前に、この言語のガイド集とサイトのポリシーページを確認してください。</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/ja/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">ガイド集</a>
-            <a href="/ja/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">サイト紹介</a>
-            <a href="/ja/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">プライバシーポリシー</a>
-            <a href="/ja/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">お問い合わせ</a>
-          </div>
-        </div>
+        <nav class="rp-reading-links" aria-label="関連ガイド">
+          <h2><a href="/ja/guides/">関連ガイド<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/ja/guides/which-random-tool-to-use/">どのランダム抽選ツールを使うべきか</a></li><li><a href="/ja/guides/winner-records/">当選記録を残すべき理由</a></li><li><a href="/ja/guides/event-draw-checklist/">イベント抽選のチェックリスト</a></li></ul>
+        </nav>
       </div>
     </section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a></nav><!--/draw-links--></main>
+  <!--draw-links--><details class="rp-related"><summary>ほかの抽選ツールとゲーム</summary><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a><a data-reading-tool href="/ja/">ルーレット抽選・二択ルーレット</a><a data-reading-tool href="/ja/ladder/">あみだくじ</a><a data-reading-tool href="/ja/team-generator/">ランダムチーム分け</a><a data-reading-tool href="/ja/coinflip/">コイントス</a><a data-reading-tool href="/ja/dice/">サイコロを振る</a><a data-reading-tool href="/ja/games/">無料ミニゲーム</a></nav></details><!--/draw-links--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
