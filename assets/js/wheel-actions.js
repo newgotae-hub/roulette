@@ -49,6 +49,47 @@
       return text.includes('"')?'"'+text.replaceAll('"','""')+'"':text;
     }).join('\r\n')+'\r\n';
   }
+  function bindWinnerCopy(t,copy,anchor,manualId,readRows){
+    const status=document.createElement('span');
+    copy.type='button';copy.title=t.copyOrder;
+    copy.setAttribute('aria-label',t.copyNames);
+    status.setAttribute('role','status');status.textContent=t.copyNames;
+    copy.append(status);
+    const manual=document.createElement('textarea');
+    manual.readOnly=true;manual.hidden=true;manual.className='rp-manual-winners';manual.id=manualId;
+    manual.setAttribute('aria-label',t.copyPrompt);
+    manual.setAttribute('data-clarity-mask','true');manual.dir='auto';
+    anchor.after(manual);
+    let resetTimer,attempt=0;
+    function resetCopy(){
+      attempt++;
+      clearTimeout(resetTimer);
+      status.textContent=t.copyNames;
+      manual.value='';manual.hidden=true;
+    }
+    manual.onblur=resetCopy;
+    manual.onkeydown=event=>{
+      if(event.key==='Escape'){event.preventDefault();copy.focus()}
+    };
+    copy.onclick=async()=>{
+      const rows=readRows();
+      if(!rows?.length)return;
+      resetCopy();
+      const id=attempt,text=winnerColumn(rows);
+      try{
+        await navigator.clipboard.writeText(text);
+        if(id!==attempt)return;
+        status.textContent=t.copied;
+        resetTimer=setTimeout(resetCopy,2200);
+      }catch{
+        if(id!==attempt)return;
+        status.textContent=t.copyPrompt;
+        manual.value=text;manual.hidden=false;manual.focus();manual.select();
+      }
+    };
+    return resetCopy;
+  }
+
   function attach({state,base,notify,blocked}){
     const $=id=>document.getElementById(id);
     const t=JSON.parse($('wheel-actions-copy').textContent);
@@ -62,42 +103,9 @@
     excel.parentElement.after(group);group.append(excel,csv);
     csv.setAttribute('aria-label',/csv/i.test(t.csv)?t.csv:'CSV · '+t.csv);
     csv.textContent='CSV';csv.title=t.csv;
-    const copy=document.createElement('button'),status=document.createElement('span');
-    copy.type='button';copy.id='rp-copy-winners';copy.title=t.copyOrder;
-    copy.setAttribute('aria-label',t.copyNames);
-    status.setAttribute('role','status');status.textContent=t.copyNames;
-    copy.append(status);group.prepend(copy);
-    const manual=document.createElement('textarea');
-    manual.readOnly=true;manual.hidden=true;manual.id='rp-manual-winners';
-    manual.setAttribute('aria-label',t.copyPrompt);
-    manual.setAttribute('data-clarity-mask','true');manual.dir='auto';
-    group.after(manual);
-    let resetTimer,attempt=0;
-    function resetCopy(){
-      attempt++;
-      clearTimeout(resetTimer);
-      status.textContent=t.copyNames;
-      manual.value='';manual.hidden=true;
-    }
-    manual.onblur=resetCopy;
-    manual.onkeydown=event=>{
-      if(event.key==='Escape'){event.preventDefault();copy.focus()}
-    };
-    copy.onclick=async()=>{
-      if(state.busy||!state.history.length)return;
-      resetCopy();
-      const id=attempt,text=winnerColumn(state.history);
-      try{
-        await navigator.clipboard.writeText(text);
-        if(id!==attempt)return;
-        status.textContent=t.copied;
-        resetTimer=setTimeout(resetCopy,2200);
-      }catch{
-        if(id!==attempt)return;
-        status.textContent=t.copyPrompt;
-        manual.value=text;manual.hidden=false;manual.focus();manual.select();
-      }
-    };
+    const copy=document.createElement('button');
+    copy.id='rp-copy-winners';group.prepend(copy);
+    const resetCopy=bindWinnerCopy(t,copy,group,'rp-manual-winners',()=>state.busy?null:state.history);
     excel.onclick=()=>{
       if(state.busy||!state.history.length)return;
       try{window.PickWorkbook.download(workbook(state.history,t),'randomly-pick-wheel-'+Date.now())}
@@ -140,6 +148,9 @@
     });
     const api={
       update,
+      bindSeries(button,readRows){
+        return bindWinnerCopy(t,button,button.parentElement,'rp-manual-series',readRows);
+      },
       sheet({data,primary,prefix,skip,swap,isReplacement,dialog}){
         const action=$('rp-sheet-weighted'),error=$('rp-sheet-weighted-error');
         const head=sheetHeader(data.rows[0]);

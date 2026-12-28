@@ -378,5 +378,11 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #roulette #history-card .rp-exports button{min-height:44px;min-width:0;justify-content:center;padding-inline:8px}
 #roulette #history-card .rp-exports button:disabled{background:#fafbfd;border:1px solid #e8ebf1;color:#617083}
 #history-card #rp-copy-winners span{overflow-wrap:anywhere;white-space:normal;text-align:center}
-#history-card #rp-manual-winners{display:block;box-sizing:border-box;width:calc(100% - 28px);margin:8px 14px;min-height:84px;font:inherit;font-size:16px;color:inherit;background:white;border:1px solid #8192aa;border-radius:8px;padding:8px}
-#history-card #rp-manual-winners[hidden]{display:none}
+#roulette .rp-manual-winners{display:block;box-sizing:border-box;width:calc(100% - 28px);margin:8px 14px;min-height:84px;font:inherit;font-size:16px;color:inherit;background:white;border:1px solid #8192aa;border-radius:8px;padding:8px}
+#roulette .rp-manual-winners[hidden]{display:none}
+
+.rp-series-actions{display:flex;align-items:stretch;flex-wrap:wrap;gap:8px}
+#roulette #rp-series-report .rp-series-actions .rp-primary{flex:2 1 175px;min-width:0;width:auto;overflow-wrap:anywhere}
+#rp-copy-series{flex:1 1 110px;border:1px solid #cbd4de;border-radius:11px;font-size:15px;font-weight:650;min-height:48px;padding:8px;color:#243043;overflow-wrap:anywhere}
+#rp-copy-series:hover{background:#f0f4f7}
+#rp-copy-series:focus-visible{outline:2px solid #406695;outline-offset:2px}

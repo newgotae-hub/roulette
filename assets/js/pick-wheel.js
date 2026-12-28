@@ -65,7 +65,8 @@
     '<dialog id="rp-series-report" aria-labelledby="rp-report-title" aria-describedby="rp-series-total" data-clarity-mask="true">'+
     '<div class="rp-dialog-top"><h2 id="rp-report-title">'+copy.historyTitle+' <small id="rp-series-total" dir="ltr"></small></h2>'+close+'</div>'+
     '<ol id="rp-series-list" tabindex="0" aria-label="'+copy.historyTitle+'"></ol>'+
-    '<button type="button" class="rp-primary" id="rp-series-excel">'+say('download',18)+copy.series.excel+'</button>'+
+    '<div class="rp-series-actions"><button type="button" id="rp-copy-series"></button>'+
+    '<button type="button" class="rp-primary" id="rp-series-excel">'+say('download',18)+copy.series.excel+'</button></div>'+
     '<p role="alert" id="rp-series-error" hidden></p><button type="button" id="rp-series-restore">'+say('rotate-ccw',16)+copy.series.restore+'</button></dialog>'+
     '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
     '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button>'+
@@ -516,6 +517,8 @@
   const amount=$('rp-series-count'), halt=$('rp-stop'), pointerName=$('rp-pointer-name');
   let series=null;
   let completed=null;
+  const resetSeriesCopy=nextTools?.panel?.bindSeries?.($('rp-copy-series'),()=>completed?.rows);
+  if(!resetSeriesCopy)$('rp-copy-series').hidden=true;
   for(const dialog of [setup,report]){
     dialog.querySelector('[data-close]').onclick=()=>dialog.close();
     if(lang==='ar')dialog.dir='rtl';
@@ -529,7 +532,9 @@
   }
   function changeAmount(by){
     const max=Number(amount.max);
-    amount.value=String(Math.max(1,Math.min(max,(amount.valueAsNumber||0)+by)));
+    const value=amount.valueAsNumber||0;
+    const next=by>0?Math.floor(value)+1:Math.ceil(value)-1;
+    amount.value=String(Math.max(1,Math.min(max,next)));
     updateAmount();
   }
   $('rp-series-minus').onclick=()=>changeAmount(-1);
@@ -638,6 +643,7 @@
   };
   report.onclose=()=>{
     completed=null;
+    resetSeriesCopy?.();
     $('rp-series-list').replaceChildren();
     launch.focus({preventScroll:true});
   };

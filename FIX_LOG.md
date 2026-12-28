@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Series results
+
+- Copy only the current series from its report, including when stopped early. Keep the full history copy separate. Recover from fractional winner counts with the next or previous integer.
+
 ### Copy wheel winners
 
 - Copy the current history as a single column in draw order, preserving repeat entries and guarding spreadsheet formulas. Offer selected text if clipboard access is unavailable. Keep Excel and CSV and match the two card headings in all 18 locales.
