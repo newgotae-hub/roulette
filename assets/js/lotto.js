@@ -2429,6 +2429,8 @@
       if(!state.prizes[0].count)state.prizes.shift();
     }
     renderHistory();
+    // Reveal a new draw without moving the page or disrupting edits to older rows.
+    if(save.length)ui.historyList.scrollTop=0;
     state.availableIds = [...available];
     const displayed = new Map(state.balls.map(b => [b.id, b]));
     state.balls = available.slice(0, 160).map(id => displayed.get(id) || new Ball(id, state.pool[id], getBallRadius(available.length)));

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Number draw history
+
+- Reveal the newest row after a successful draw when the history panel was scrolled to older results. Keep the page position and the existing undo behavior.
+
 ### Similar long wheel names
 
 - Retain final numbers and distinguish identical abbreviations using the differing middle characters. Keep complete names for the results, exports and selection. Respect grapheme boundaries when supported.
