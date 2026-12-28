@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Preview separators before changing a typed roster
+
+- Choose line breaks, commas or spaces, preview and undo. Keep pasted spreadsheet cells and duplicate counts intact.
+
 ### Handle local digits in regular draws
 
 - Use the same digit conversion for wheel series and number draw counts as for prize tiers. Preserve keyboard arrows and reject invalid counts. Accept Thai and Devanagari weights in the weighted wheel.

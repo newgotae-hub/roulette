@@ -994,8 +994,70 @@
   undoPaste.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
   $('rp-import').append(undoPaste);
   let lastInput=null,pasteCheckpoint=null;
+  const splitText=JSON.parse($('wheel-actions-copy').textContent).split;
+  const splitOpen=document.createElement('button');
+  splitOpen.type='button';splitOpen.id='rp-split';splitOpen.hidden=true;
+  splitOpen.textContent=splitText[0];splitOpen.setAttribute('aria-haspopup','dialog');
+  $('rp-import').append(splitOpen);
+  function offerSplit(){
+    splitOpen.hidden=state.example||!!pasteCheckpoint||!!beforeExclusions||
+      text.dataset.sheet==='1'||!/[^\s][ \u3000,;|/\\·•ㆍ،，、؛；]+[^\s]/u.test(text.value.trim());
+  }
+  splitOpen.onclick=()=>{
+    if(state.busy||award.open||pendingAward||splitOpen.hidden)return;
+    const before=lastInput,raw=text.value;
+    const modal=document.createElement('dialog');
+    modal.id='rp-separators';modal.setAttribute('aria-labelledby','rp-separator-title');
+    modal.setAttribute('data-clarity-mask','true');
+    if(lang==='ar')modal.dir='rtl';
+    modal.innerHTML='<div class="rp-dialog-top"><h2 id="rp-separator-title"></h2>'+close+'</div>'+
+      '<div role="radiogroup" aria-labelledby="rp-separator-title"></div>'+
+      '<p role="status"></p><ol tabindex="0"></ol><button type="button" class="rp-primary"></button>';
+    const get=s=>modal.querySelector(s),list=get('ol'),use=get('.rp-primary');
+    get('h2').textContent=splitText[0];use.textContent=splitText[4];
+    get('[data-close]').onclick=()=>modal.close();
+    const formats=[/[\n\t\r]+/u,/[\n\t\r,;،，、؛；]+/u,/[\s,;|/\\·•ㆍ،，、؛；]+/u];
+    const choices=formats.map(pattern=>raw.split(pattern).map(v=>v.trim()).filter(Boolean));
+    let proposed;
+    function preview(values){
+      proposed=values;
+      const count=dup.checked?values.length:new Set(values).size;
+      get('p').textContent=renderString(copy.count,'count',count.toLocaleString(lang));
+      list.replaceChildren();
+      for(const name of values.slice(0,100)){
+        const item=document.createElement('li'),label=document.createElement('bdi');
+        label.textContent=name;item.append(label);list.append(item);
+      }
+      if(values.length>100){
+        const tail=document.createElement('li');
+        tail.textContent='… +'+(values.length-100).toLocaleString(lang);list.append(tail);
+      }
+      list.scrollTop=0;
+      use.disabled=!values.length||values.length===state.raw.length&&values.every((v,i)=>v===state.raw[i])&&raw===values.join('\n');
+    }
+    const initial=/[,;،，、؛；]/u.test(raw)?1:/[\n\t]/.test(raw)?2:0;
+    choices.forEach((values,i)=>{
+      const label=document.createElement('label'),radio=document.createElement('input');
+      radio.type='radio';radio.name='rp-separator';radio.checked=i===initial;
+      radio.onchange=()=>preview(values);
+      label.append(radio,document.createTextNode(splitText[i+1]));
+      get('[role=radiogroup]').append(label);
+    });
+    modal.onclose=()=>modal.remove();
+    use.onclick=()=>{
+      if(!modal.open||state.busy||before!==lastInput||raw!==text.value||!proposed?.length)return;
+      modal.close();
+      setList(proposed);
+      pasteCheckpoint=before;
+      undoPaste.lastChild.textContent=copy.undoRecord;
+      undoPaste.hidden=false;splitOpen.hidden=true;
+      text.focus({preventScroll:true});
+    };
+    app.append(modal);preview(choices[initial]);modal.showModal();
+  };
+
   function forgetPaste(){
-    pasteCheckpoint=null;undoPaste.hidden=true;
+    pasteCheckpoint=null;undoPaste.hidden=true;undoPaste.lastChild.textContent=copy.undoPaste;
   }
   undoPaste.onclick=()=>{
     if(!pasteCheckpoint||state.busy||pendingAward||award.open)return;
@@ -1046,6 +1108,7 @@
       $('reset-list').disabled=!text.value;
     }
     restoreList.hidden=!beforeExclusions;
+    offerSplit();
     rangeOpen.hidden=!!text.value||!!beforeExclusions;
     $('reset-list').hidden=!rangeOpen.hidden;
     $('rp-sample').hidden=!!beforeExclusions||!!count&&!example;$('rp-sample').disabled=state.busy||example;
@@ -1217,7 +1280,7 @@
     state.busy=busy;
     query.disabled=ranges.disabled=busy;
     repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;
-    rangeOpen.disabled=exact.disabled=limitExport.disabled=busy;
+    splitOpen.disabled=rangeOpen.disabled=exact.disabled=limitExport.disabled=busy;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
     review.disabled=busy;
