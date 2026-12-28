@@ -442,3 +442,9 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-peek bdi{overflow-wrap:anywhere;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden}
 #rp-peek span{font-variant-numeric:tabular-nums;color:#465467;font-weight:550;white-space:nowrap}
 .rp-disc:has(#rp-peek:not([hidden])) #rp-slice-hint{display:none}
+
+#roulette #rp-import>span:has(#rp-repeats[hidden]),#rp-duplicates-filter[hidden]{display:none}
+#roulette #rp-repeats{min-height:40px;text-decoration:underline;text-decoration-color:#ba9971;text-underline-offset:3px}
+#rp-duplicates-filter{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
+#rp-duplicates-filter input{width:18px;height:18px;accent-color:#192437}
+#rp-matches th small{display:block;color:#586677;font-size:12px;font-weight:450}

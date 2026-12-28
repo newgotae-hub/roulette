@@ -41,7 +41,7 @@
   const close='<button type="button" class="rp-close" data-close aria-label="'+L[8]+'">'+say('x')+'</button>';
   const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" id="'+name+'" '+(checked?'checked':'')+'></label>';
   const ko=lang==='ko';
-  const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames,tapHint]=copy.odds;
+  const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames,tapHint,repeatOnly,listedTimes]=copy.odds;
   app.innerHTML=
     '<div class="rp-stage" data-clarity-mask="true" id="roulette-center">'+
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
@@ -50,7 +50,7 @@
     '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
-    '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
+    '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
@@ -58,6 +58,7 @@
     '<dialog id="rp-odds" aria-labelledby="rp-odds-title" data-clarity-mask="true">'+
     '<div class="rp-dialog-top"><h2 id="rp-odds-title">'+oddsTitle+'</h2>'+close+'</div>'+
     '<input type="search" id="rp-name-search" autocomplete="off" spellcheck="false" placeholder="'+searchName+'" aria-label="'+searchName+'">'+
+    '<label id="rp-duplicates-filter" hidden><input type="checkbox" id="rp-only-repeated">'+repeatOnly+'</label>'+
     '<div id="rp-odds-scroll" tabindex="0"><table aria-labelledby="rp-odds-title"><thead><tr><th scope="col">'+nameTitle+'</th><th scope="col">'+ticketsTitle+'</th><th scope="col">'+chanceTitle+'</th></tr></thead><tbody id="rp-matches"></tbody></table>'+
     '<p role="status" id="rp-no-names" hidden>'+noNames+'</p><button id="rp-more-names" type="button" hidden>'+moreNames+'</button></div></dialog>'+
     '<dialog id="rp-series-setup" aria-labelledby="rp-setup-title" aria-describedby="rp-rule">'+
@@ -456,7 +457,14 @@
       "Overgeslagen: #"
     ]
   };
-  const repeats=$('rp-repeats');
+  const repeats=$('rp-repeats'),onlyRepeated=$('rp-only-repeated');
+  const listed=new Map(),listedNumber=new Intl.NumberFormat(lang);
+  onlyRepeated.onchange=()=>findNames();
+  repeats.onclick=()=>{
+    if(state.busy||repeats.hidden||odds.open)return;
+    onlyRepeated.checked=true;
+    inspect.click();
+  };
   const tally=$('participant-count');
   const odds=$('rp-odds'),inspect=$('rp-inspect'),filter=$('rp-name-search');
   const matches=$('rp-matches'),more=$('rp-more-names'),empty=$('rp-no-names');
@@ -469,6 +477,12 @@
       const {name,count}=filtered[shown];
       const row=matches.insertRow(),label=document.createElement('th');
       label.scope='row';label.dir='auto';label.textContent=name;
+      if(onlyRepeated.checked){
+        const detail=document.createElement('small');
+        detail.dir=lang==='ar'?'rtl':'ltr';
+        detail.textContent=listedTimes.replace('{n}',listedNumber.format(listed.get(name)));
+        label.append(detail);
+      }
       row.append(label);
       const tickets=row.insertCell();
       tickets.dir='ltr';tickets.textContent=count+' / '+total;
@@ -481,6 +495,7 @@
     const query=filter.value.trim().toLocaleLowerCase(lang);
     // Search the grouped, eligible tickets. Filtering never changes the denominator.
     filtered=query?sectors.filter(s=>s.name.toLocaleLowerCase(lang).includes(query)):sectors;
+    if(onlyRepeated.checked)filtered=filtered.filter(s=>listed.get(s.name)>1);
     if(typeof preferred==='string'){
       const index=filtered.findIndex(s=>s.name===preferred);
       if(index>0)filtered.unshift(...filtered.splice(index,1));
@@ -580,7 +595,7 @@
   };
   odds.onclose=()=>{
     if(odds.open)return;
-    filter.value='';filtered=[];matches.replaceChildren();
+    onlyRepeated.checked=false;filter.value='';filtered=[];matches.replaceChildren();
   };
   text.placeholder=copy.textareaPlaceholder;
   const listError=$('rp-list-error');
@@ -613,10 +628,13 @@
   }
   function applyList(list,example,updateText){
     state.example=example;state.raw=list.slice();
-    const unique=new Set(state.raw);
-    state.entries=dup.checked?state.raw.slice():[...unique];
+    listed.clear();
+    for(const name of state.raw)listed.set(name,(listed.get(name)||0)+1);
+    state.entries=dup.checked?state.raw.slice():[...listed.keys()];
     groupDial(state.entries);
-    const extra=state.raw.length-unique.size;
+    const extra=state.raw.length-listed.size;
+    onlyRepeated.parentElement.hidden=!extra;
+    onlyRepeated.checked=false;
     repeats.hidden=!extra;
     repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
@@ -709,7 +727,7 @@
   function lock(busy){
     hidePeek();
     state.busy=busy;
-    restoreList.disabled=back.disabled=clearLog.disabled=busy;
+    repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;
     $('export-history').disabled=busy||!state.history.length;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;

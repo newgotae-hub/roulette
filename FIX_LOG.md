@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Inspect repeated roster names before a spin
+
+- Open the duplicate count to see just repeated names and their original frequencies next to the eligible share. Toggling the filter or searching does not edit the roster or the odds. Tested both duplicate rules, search, reset and 320 px fit in all 18 languages.
+
 ### Fit numbered wheel labels to available space
 
 - Measure the actual type before shortening long labels with a numeric ending. Keep short names and reserved labels separate, retain leading zeros, and slightly lift the label cap only on the narrowest dials. Verified 216 numbered-label checks and 108 mixed-language rosters across all 18 locales.
