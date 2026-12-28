@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep short mobile wheel labels readable
+
+- Fit short outer names near 12 CSS pixels on compact screens, backing off on longer labels to avoid extra horizontal compression. Keep desktop font, dial size and pointer mechanics unchanged.
+
 ### Export weighted winners as a separate Excel sheet
 
 - Provide a history-only workbook with original weights, totals and numeric percentages. Preserve leading zeros and formula-like labels as text, even after subsequent edits. Read direction from the Arabic main element for sheets and detail navigation.

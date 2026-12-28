@@ -289,7 +289,9 @@
     if(!pieces)drawDial();
     const showNames=n>0&&pieces<=165;
     const reserved=showNames?new Set(sectors.flatMap(s=>[s.name,s.label])):null;
-    const cap=innerWidth<=830?Math.min(56,Math.max(48,Math.round(12800/(canvas.clientWidth||300)))):43;
+    // Keep short mobile labels near 12 CSS pixels, without enlarging
+    // the disc or changing the desktop face. The arc still limits width.
+    const cap=innerWidth<=830?Math.min(68,Math.max(48,Math.round(15360/(canvas.clientWidth||300)))):43;
     const ring=showNames?ringLayout(a):n?{radius:493,marks:dialMarks(sectors,a)}:{radius:639};
     // On small screens a visible outer label can still be too small to read.
     const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
@@ -343,6 +345,13 @@
         ctx.fillStyle='#172033';ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
         ctx.textAlign='center';ctx.textBaseline='middle';
         const val=fitRingLabel(ctx,sector,maxWidth,reserved);
+        if(size>56){
+          const width=ctx.measureText(val).width;
+          if(width>maxWidth*1.05){
+            const fitted=Math.max(56,Math.floor(size*maxWidth/width));
+            ctx.font='650 '+fitted+'px "Pretendard Variable",sans-serif';
+          }
+        }
         ctx.translate(radial?radius+20+maxWidth/2:550,0);
         if(radial){
           if(Math.sin(angle)<0)ctx.rotate(Math.PI);
