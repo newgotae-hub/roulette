@@ -1,4 +1,4 @@
-/* This page keeps the ledger in memory. Only the selected spreadsheet is written. */
+/* In memory except for explicit, single-use transfers in the same tab. */
 (()=>{
   'use strict';
   const R=window.RecordSheet,book=window.PickWorkbook;
@@ -165,10 +165,40 @@
     if(!rows.length)return;
     book.download({columns:t.headers,rows:R.exportRows(rows,t.states),widths:[16,32,23,36,27],rtl:lang==='ar'},'Randomly-Pick-'+Date.now());
   };
+  const resumeKey='rp:ledger:resume';
+  const snapshot=()=>({rows,page,status:$('state').value,search:$('search').value});
+  const valid=state=>state&&Array.isArray(state.rows)&&(!state.rows.length||R.ready(state.rows))&&
+    Number.isSafeInteger(state.page)&&state.page>=0&&typeof state.search==='string'&&['-1','0','1','2'].includes(state.status);
+  document.addEventListener('click',event=>{
+    const link=event.target.closest?.('#rp-languages a[hreflang]');
+    if(!link||event.defaultPrevented||event.button!==0||event.ctrlKey||event.metaKey||event.altKey||event.shiftKey||
+      link.origin!==location.origin||link.pathname===location.pathname||link.target&&link.target!=='_self')return;
+    if(!rows.length&&!$('data').value&&!prior)return;
+    const draft={created:Date.now(),path:link.pathname,state:snapshot(),prior,
+      open:$('edit').open,value:$('data').value,skip:$('skip').checked};
+    try{
+      sessionStorage.setItem(resumeKey,JSON.stringify(draft));
+    }catch{
+      if(!rows.length&&!$('data').value)return;
+      event.preventDefault();event.stopImmediatePropagation();window.alert(t.blocked);
+    }
+  },true);
+  let open=false;
   try{
     const raw=sessionStorage.getItem(R.key);
     sessionStorage.removeItem(R.key);
+    const saved=sessionStorage.getItem(resumeKey);
+    sessionStorage.removeItem(resumeKey);
     if(raw)rows=R.receive(raw,Date.now())||[];
+    if(!rows.length&&saved){
+      const draft=JSON.parse(saved),age=Date.now()-draft.created;
+      if(draft.path===location.pathname&&age>=0&&age<90000&&valid(draft.state)&&typeof draft.value==='string'){
+        const state=draft.state;
+        rows=state.rows;page=state.page;prior=valid(draft.prior)?draft.prior:null;
+        $('search').value=state.search;$('state').value=state.status;
+        $('data').value=draft.value;$('skip').checked=draft.skip===true;open=draft.open===true;
+      }
+    }
   }catch{}
-  $('edit').open=!rows.length;refresh();
+  $('edit').open=open||!rows.length;refresh();
 })();

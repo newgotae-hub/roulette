@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep prize claim progress during language changes
+
+- Carry the ledger, pending edits, filters, page and undo through a one-time same-tab transfer. Stay on the current page if storage is blocked.
+
 ### Send weighted wheel winners to prize records
 
 - Transfer finished draws in order, omitting participant drafts and weights. Reuse the same-tab handoff and check all 198 localized entry points.

@@ -21,7 +21,8 @@
     "empty": "표시할 기록이 없습니다.",
     "export": "전체 엑셀 저장",
     "tip": "미응답자가 나오면 원래 기록은 남기고 예비 당첨자를 다음 회차에 추가하세요. 필터를 걸어도 엑셀에는 전체 기록이 들어갑니다. 이 화면을 떠나기 전에 저장하세요.",
-    "sign": "서명"
+    "sign": "서명",
+    "blocked": "기록을 옮길 수 없어 현재 화면을 유지했습니다. 언어를 바꾸기 전에 엑셀로 저장하세요."
   },
   "en": {
     "send": "Manage winners",
@@ -45,7 +46,8 @@
     "empty": "No records to show.",
     "export": "Save all to Excel",
     "tip": "If a winner does not respond, keep the original entry and add the alternate in the next round. Excel includes all rows even when a filter is active. Save before leaving this page.",
-    "sign": "Signature"
+    "sign": "Signature",
+    "blocked": "Your records couldn’t be transferred. Save them to Excel before changing languages."
   },
   "ja": {
     "send": "当選記録を管理",
@@ -69,7 +71,8 @@
     "empty": "表示する記録はありません。",
     "export": "全件をExcelで保存",
     "tip": "返答がない場合は元の記録を残し、次の回に補欠当選者を追加します。絞り込み中でもExcelには全件が入ります。ページを離れる前に保存してください。",
-    "sign": "受取サイン"
+    "sign": "受取サイン",
+    "blocked": "記録を引き継げませんでした。言語を変更する前にExcelに保存してください。"
   },
   "zh-cn": {
     "send": "管理中奖记录",
@@ -93,7 +96,8 @@
     "empty": "没有可显示的记录。",
     "export": "全部保存到 Excel",
     "tip": "中奖者未回复时，保留原记录，在下一轮添加候补者。即使筛选了列表，Excel 也会包含全部记录。离开页面前请保存。",
-    "sign": "签名"
+    "sign": "签名",
+    "blocked": "无法转移记录。请先保存为 Excel 文件，再切换语言。"
   },
   "zh-tw": {
     "send": "管理中獎紀錄",
@@ -117,7 +121,8 @@
     "empty": "目前沒有符合的紀錄。",
     "export": "全部儲存為 Excel",
     "tip": "中獎者未回覆時，保留原紀錄並在下一輪加入候補者。即使套用篩選，Excel 仍會包含所有紀錄。離開頁面前請先儲存。",
-    "sign": "簽名"
+    "sign": "簽名",
+    "blocked": "無法轉移紀錄。請先儲存為 Excel 檔案，再切換語言。"
   },
   "es": {
     "send": "Gestionar ganadores",
@@ -141,7 +146,8 @@
     "empty": "No hay registros para mostrar.",
     "export": "Guardar todo en Excel",
     "tip": "Si alguien no responde, conserva su registro y añade al suplente en la ronda siguiente. El archivo incluye todas las filas, incluso con un filtro activo. Guarda antes de salir.",
-    "sign": "Firma"
+    "sign": "Firma",
+    "blocked": "No se pudieron transferir los registros. Guárdalos en Excel antes de cambiar de idioma."
   },
   "pt-br": {
     "send": "Gerenciar vencedores",
@@ -165,7 +171,8 @@
     "empty": "Nenhum registro para mostrar.",
     "export": "Salvar tudo no Excel",
     "tip": "Se alguém não responder, mantenha o registro e inclua o suplente na rodada seguinte. A planilha inclui todas as linhas mesmo com filtros. Salve antes de sair.",
-    "sign": "Assinatura"
+    "sign": "Assinatura",
+    "blocked": "Não foi possível transferir os registros. Salve-os no Excel antes de mudar o idioma."
   },
   "fr": {
     "send": "Gérer les gagnants",
@@ -189,7 +196,8 @@
     "empty": "Aucune ligne à afficher.",
     "export": "Tout enregistrer dans Excel",
     "tip": "En cas de silence, gardez la ligne initiale et ajoutez le suppléant au tour suivant. Excel contient toutes les lignes, même avec un filtre actif. Enregistrez avant de quitter la page.",
-    "sign": "Signature"
+    "sign": "Signature",
+    "blocked": "Le transfert a échoué. Enregistrez les données dans Excel avant de changer de langue."
   },
   "de": {
     "send": "Gewinner verwalten",
@@ -213,7 +221,8 @@
     "empty": "Keine passenden Einträge.",
     "export": "Alle als Excel speichern",
     "tip": "Bleibt eine Antwort aus, behalte die erste Zeile und trage die Ersatzperson in der nächsten Runde ein. Die Excel-Datei enthält auch bei aktivem Filter alle Zeilen. Speichere vor dem Verlassen der Seite.",
-    "sign": "Unterschrift"
+    "sign": "Unterschrift",
+    "blocked": "Die Einträge konnten nicht übernommen werden. Speichere sie vor dem Sprachwechsel als Excel-Datei."
   },
   "it": {
     "send": "Gestisci vincitori",
@@ -237,7 +246,8 @@
     "empty": "Nessun dato da mostrare.",
     "export": "Salva tutto in Excel",
     "tip": "Se un vincitore non risponde, conserva la riga e aggiungi la riserva al turno seguente. Il file include tutte le righe anche con i filtri attivi. Salva prima di uscire.",
-    "sign": "Firma"
+    "sign": "Firma",
+    "blocked": "Impossibile trasferire i dati. Salvali in Excel prima di cambiare lingua."
   },
   "nl": {
     "send": "Winnaars beheren",
@@ -261,7 +271,8 @@
     "empty": "Geen regels om te tonen.",
     "export": "Alles in Excel opslaan",
     "tip": "Als een winnaar niet reageert, bewaar dan de regel en voeg de reservewinnaar toe in de volgende ronde. Ook met een filter bevat het Excel-bestand alle regels. Sla op voordat je vertrekt.",
-    "sign": "Handtekening"
+    "sign": "Handtekening",
+    "blocked": "De gegevens konden niet worden overgezet. Sla ze op in Excel voordat je de taal wijzigt."
   },
   "ar": {
     "send": "إدارة الفائزين",
@@ -285,7 +296,8 @@
     "empty": "لا توجد سجلات لعرضها.",
     "export": "حفظ الكل في Excel",
     "tip": "إذا لم يردّ الفائز، احتفظ بسجله وأضف البديل في الجولة التالية. يتضمن ملف Excel جميع الصفوف حتى بعد التصفية. احفظ الملف قبل مغادرة الصفحة.",
-    "sign": "التوقيع"
+    "sign": "التوقيع",
+    "blocked": "تعذّر نقل السجلات. احفظها في ملف Excel قبل تغيير اللغة."
   },
   "hi": {
     "send": "विजेताओं का रिकॉर्ड",
@@ -309,7 +321,8 @@
     "empty": "दिखाने के लिए कोई रिकॉर्ड नहीं।",
     "export": "सब Excel में सहेजें",
     "tip": "विजेता का जवाब न आए तो उसका रिकॉर्ड रखें और अगले दौर में वैकल्पिक विजेता जोड़ें। फ़िल्टर लगा हो तब भी Excel में सभी पंक्तियाँ आती हैं। पेज छोड़ने से पहले सहेजें।",
-    "sign": "हस्ताक्षर"
+    "sign": "हस्ताक्षर",
+    "blocked": "रिकॉर्ड ट्रांसफ़र नहीं हो सके। भाषा बदलने से पहले उन्हें Excel में सेव करें।"
   },
   "ru": {
     "send": "Учёт победителей",
@@ -333,7 +346,8 @@
     "empty": "Нет записей для показа.",
     "export": "Сохранить всё в Excel",
     "tip": "Если победитель не ответил, оставьте его запись и добавьте резервного победителя в следующем туре. В файл попадут все строки, даже при включённом фильтре. Сохраните его до ухода со страницы.",
-    "sign": "Подпись"
+    "sign": "Подпись",
+    "blocked": "Не удалось перенести записи. Сохраните их в Excel перед сменой языка."
   },
   "id": {
     "send": "Kelola pemenang",
@@ -357,7 +371,8 @@
     "empty": "Tidak ada catatan untuk ditampilkan.",
     "export": "Simpan semua ke Excel",
     "tip": "Jika pemenang tidak merespons, simpan catatannya dan tambahkan cadangan pada putaran berikutnya. File Excel berisi semua baris meski ada filter. Simpan sebelum keluar.",
-    "sign": "Tanda tangan"
+    "sign": "Tanda tangan",
+    "blocked": "Catatan tidak dapat dipindahkan. Simpan ke Excel sebelum mengganti bahasa."
   },
   "tr": {
     "send": "Kazananları yönet",
@@ -381,7 +396,8 @@
     "empty": "Gösterilecek kayıt yok.",
     "export": "Tümünü Excel’e kaydet",
     "tip": "Kazanan yanıt vermezse kaydını koruyun ve yedek kişiyi sonraki tura ekleyin. Filtre açıkken de tüm satırlar Excel’e aktarılır. Sayfadan ayrılmadan önce kaydedin.",
-    "sign": "İmza"
+    "sign": "İmza",
+    "blocked": "Kayıtlar aktarılamadı. Dili değiştirmeden önce Excel’e kaydedin."
   },
   "vi": {
     "send": "Quản lý người trúng",
@@ -405,7 +421,8 @@
     "empty": "Không có bản ghi để hiển thị.",
     "export": "Lưu tất cả vào Excel",
     "tip": "Nếu người trúng không trả lời, giữ bản ghi cũ và thêm người dự bị ở lượt sau. Tệp Excel chứa mọi dòng kể cả khi đang lọc. Hãy lưu trước khi rời trang.",
-    "sign": "Chữ ký"
+    "sign": "Chữ ký",
+    "blocked": "Không thể chuyển dữ liệu. Hãy lưu vào Excel trước khi đổi ngôn ngữ."
   },
   "th": {
     "send": "จัดการผู้ชนะ",
@@ -429,6 +446,7 @@
     "empty": "ไม่มีรายการที่จะแสดง",
     "export": "บันทึกทั้งหมดเป็น Excel",
     "tip": "หากผู้ชนะไม่ตอบกลับ ให้เก็บรายการเดิมแล้วเพิ่มผู้ชนะสำรองในรอบถัดไป ไฟล์ Excel มีครบทุกแถวแม้เปิดตัวกรองอยู่ บันทึกก่อนออกจากหน้า",
-    "sign": "ลายเซ็น"
+    "sign": "ลายเซ็น",
+    "blocked": "โอนข้อมูลไม่ได้ โปรดบันทึกเป็นไฟล์ Excel ก่อนเปลี่ยนภาษา"
   }
 }
