@@ -492,8 +492,8 @@
         <!--ticket-guide--><article class="ticket-guide"><h2>配っていない抽選券を除く方法</h2><p>抽選券が<bdi dir="ltr">A-0101</bdi>から<bdi dir="ltr">A-0120</bdi>なら、開始を0101、終了を0120、接頭辞を<bdi dir="ltr">A-</bdi>にします。未配布の104と<bdi dir="ltr">108-110</bdi>を除けば20枚中16枚が残り、2枚引くと次回は14枚です。リストを作り直すときは当選履歴の除外を選択してください。<bdi dir="ltr">A-0104</bdi>と<bdi dir="ltr">B-0104</bdi>は別の券です。</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>同じ番号が重複しないように複数の賞品を抽選するには？</h2><p>応募券が50枚の場合、1等を1人、2等を3人に設定します。最初の抽選で1人の当選を確認してから、もう一度押すと残り49枚から3枚を選べます。残りの賞品を編集しても抽選済みの記録は残ります。Excelには当選者と賞品が1人ずつ別の行に保存されます。</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>名前を公開せずに番号で抽選するには？</h2><p>直接入力でExcelの2列を貼り付け、番号だけを表示する設定を選びます。同姓同名でも007と008は別の抽選券です。列の選択中は名前が見えるので、設定を済ませてから画面を共有しましょう。007が当たったら「当選者名」シートで確認します。先頭の0を残すにはコピー前にExcelでも007と表示させます。</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>休憩の後、次の賞から抽選を再開するには？</h2><p>50枚から1等を1枚引いたら、抽選履歴の保存・開くボタンから進行状況を保存します。別の端末でファイルを開き、残りが49枚か確かめてから続けます。番号と名前の紐付けを残すには、保存時に名前も含めてください。省いた名前は復元できません。</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">よくある質問</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
-            <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">101番から150番までを抽選するには？</summary>
-            <p id="faq1-a" class="mt-2 text-sm text-slate-600">開始番号に101、終了番号に150を入力すると、両端を含む50個が対象です。001から始めると先頭のゼロも残ります。</p>
+            <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">007のように先頭にゼロを付けるには？</summary>
+            <p id="faq1-a" class="mt-2 text-sm text-slate-600">開始番号に007、終了番号に12を入力してください。007から012までの6枚が、すべて3桁で表示されます。</p>
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq2-q" class="cursor-pointer text-sm font-medium text-slate-900">同じ番号がもう一度出ることはありますか？</summary>
@@ -630,7 +630,7 @@
 </section>
 <p id="draw-file-error" hidden role="alert" data-bad="この抽選ツールで保存したJSONファイルを選んでください。現在の抽選に変更はありません。" data-limit="4MBまで、リストと履歴は各10,000件までです。長すぎる項目は短くしてください。"></p>
 </dialog>
-<script src="/assets/js/draw-file.js?v=792f368552"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="当選記録を管理" data-href="/ja/guides/winner-records/#records" data-blocked="結果を移すにはサイトのデータ保存を許可してください。" data-limit="列とコードを確認してください。最大20,000件までです。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=843f3b717b"></script>
+<script src="/assets/js/draw-file.js?v=792f368552"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="当選記録を管理" data-href="/ja/guides/winner-records/#records" data-blocked="結果を移すにはサイトのデータ保存を許可してください。" data-limit="列とコードを確認してください。最大20,000件までです。"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=64a294b0b6"></script>
   <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>

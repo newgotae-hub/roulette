@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-28
 
+### Number draw FAQ follow-up
+
+- Use a zero-padded 007 to 12 example in all 18 locales, leaving the separate 101–150 worked example to cover ticket exclusions. Test that the displayed range contains six values ending at 012.
+- Verified the localized HTML against the draw dictionary, the range test, and search metadata.
+
 ### Direct number ranges and a large results view
 
 - Draw from two inclusive endpoints (0 through 999999, up to 10,000 values). Preserve leading zeros on tickets and in draw files. Keep numeric winners excluded across formatting changes. Show a count adjustment when fewer entries remain than requested.

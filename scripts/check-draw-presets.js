@@ -79,7 +79,7 @@ console.log('Number presets:',ALL_LOCALES.length,'locales,',passed,'range change
 const {readRange}=vm.runInNewContext(segment('function readRange(', 'function preparePool(')+'\n({readRange})');
 const files=require('../assets/js/draw-file');
 for(const [a,b,first,last,size] of [
-  ['0','0','0','0',1],['001','010','001','010',10],['90','0100','0090','0100',11],
+  ['007','12','007','012',6],['0','0','0','0',1],['001','010','001','010',10],['90','0100','0090','0100',11],
   ['٠٠٧','٠١٠','007','010',4],['００７','010','007','010',4],['०१','३','01','03',3],
   ['๐๑','๓','01','03',3],['999','1002','999','1002',4],['990000','999999','990000','999999',10000]
 ]){
