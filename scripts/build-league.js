@@ -1,4 +1,4 @@
-const {generate,esc,icon,button,roster,columns,confirmDialog,fileControls,guideSections}=require('./event-page');
+const {generate,esc,icon,button,roster,columns,confirmDialog,tournamentFiles,guideSections}=require('./event-page');
 const bracket=require('./bracket-copy.json'),league=require('./league-copy.json');
 const copy={};
 for(const [lang,words] of Object.entries(league)){
@@ -7,7 +7,7 @@ for(const [lang,words] of Object.entries(league)){
   copy[lang]={...Object.fromEntries(keys.map(key=>[key,common[key]])),...words,playoff:common.send,exampleTeams:common.exampleTeams.slice(0,5)};
 }
 generate({
-  slug:'round-robin',copy,css:['pick-league'],scripts:['league-engine','pick-league'],
+  slug:'round-robin',copy,css:['tournament-sheets','pick-league'],scripts:['pick-workbook','tournament-sheets','league-engine','pick-league'],
   view(ctx){
     const {t}=ctx;
     const options=`<div class="ev-options">
@@ -19,7 +19,7 @@ ${button('league-draw',t.draw,'shuffle',false,'ev-main')}</div>`;
     return `${roster(ctx,options)}
 <section class="ev-panel" id="league" aria-labelledby="league-title">
 <div class="ev-toolbar"><h2 id="league-title">${icon('trophy',20)}<span aria-live="polite"></span></h2>
-<div class="ev-actions">${button('lg-undo',t.undo,'rotate-ccw',true)}${button('lg-reset',t.reset,'trash-2',true)}${fileControls(t)}</div></div>
+<div class="ev-actions">${button('lg-undo',t.undo,'rotate-ccw',true)}${button('lg-reset',t.reset,'trash-2',true)}${tournamentFiles(t,ctx.lang)}</div></div>
 <div class="lg-setup">
 <label>${esc(t.courts)}<select id="lg-courts"></select></label>
 <label>${esc(t.start)}<input type="time" id="lg-start" step="60" value="09:00" required></label>

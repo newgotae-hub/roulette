@@ -1,0 +1,6 @@
+
+.ev-app .ev-files{flex-wrap:wrap}
+.ev-app .ev-files #ev-excel{min-height:44px;color:#164d42}
+@media(max-width:580px){
+  .ev-app .ev-files #ev-excel{grid-column:1/-1;grid-row:2;justify-content:center}
+}

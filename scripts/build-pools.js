@@ -1,5 +1,5 @@
 'use strict';
-const {generate,esc,icon,button,roster,columns,confirmDialog,fileControls,guideSections}=require('./event-page');
+const {generate,esc,icon,button,roster,columns,confirmDialog,tournamentFiles,guideSections}=require('./event-page');
 const bracket=require('./bracket-copy.json'),league=require('./league-copy.json'),pools=require('./pools-copy.json');
 const copy={};
 for(const [lang,words] of Object.entries(pools)){
@@ -9,7 +9,7 @@ for(const [lang,words] of Object.entries(pools)){
   copy[lang]={...common,...Object.fromEntries(fields.map(k=>[k,league[lang][k]])),...words};
 }
 generate({
-  slug:'group-stage',copy,css:['pick-league','pick-pools'],scripts:['bracket-engine','league-engine','pools-engine','pick-pools'],
+  slug:'group-stage',copy,css:['tournament-sheets','pick-league','pick-pools'],scripts:['pick-workbook','tournament-sheets','bracket-engine','league-engine','pools-engine','pick-pools'],
   view(ctx){
     const {t}=ctx;
     const options=`<div class="ev-options po-options">
@@ -23,7 +23,7 @@ ${button('po-draw',t.draw,'shuffle',false,'ev-main')}</div>`;
     return `${roster(ctx,options)}
 <section class="ev-panel" id="po-panel" aria-label="${esc(t.title)}">
 <div class="ev-toolbar"><h2>${icon('trophy',20)}<span>${esc(t.matches)}</span> <bdi id="po-score" aria-live="polite"></bdi></h2>
-<div class="ev-actions">${button('po-undo',t.undo,'rotate-ccw',true)}${button('po-reset',t.reset,'trash-2',true)}${fileControls(t)}</div></div>
+<div class="ev-actions">${button('po-undo',t.undo,'rotate-ccw',true)}${button('po-reset',t.reset,'trash-2',true)}${tournamentFiles(t,ctx.lang)}</div></div>
 <div id="po-body">
 <div class="ev-line po-tabs">
 <div class="ev-choice" role="group" aria-label="${esc(t.nav)}">${['poolTab','timetable','standings','knockout'].map((k,i)=>button('po-tab-'+i,t[k])).join('')}</div>

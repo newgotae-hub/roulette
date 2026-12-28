@@ -206,7 +206,7 @@
     $('ev-validation').textContent=ok?'':t.range;
     $('lg-error').hidden=true;
     draw=ok?L.draw(order,legs):null;
-    for(const id of ['ev-csv','ev-save','ev-print','league-draw','show-table','league-one','league-two'])$(id).disabled=!ok;
+    for(const id of ['ev-csv','ev-excel','ev-save','ev-print','league-draw','show-table','league-one','league-two'])$(id).disabled=!ok;
     $('league-one').setAttribute('aria-pressed',legs===1);
     $('league-two').setAttribute('aria-pressed',legs===2);
     $('league-points').value=win;
@@ -261,19 +261,33 @@
     submit.onclick=()=>{const chosen=picks();if(chosen.length===needed){dlg.close();playoff(fixed.concat(chosen))}};
     $('lg-cancel').onclick=()=>dlg.close();
   };
-  function exportRows(){
-    const out=[[t.timetable,t.start,t.interval,t.courts,t.end],[t.nav,L.time(state.start),state.minutes,state.courts,L.time(plan.end)],[],
-      [t.timetable,'#',t.start,t.courts,t.roster+' A','A','B',t.roster+' B',t.rest]];
+  function tables(){
+    const meta=[[t.timetable,t.start,t.interval,t.courts,t.end],[t.nav,L.time(state.start),state.minutes,state.courts,L.time(plan.end)]];
+    const fixtures=[[t.timetable,'#',t.start,t.courts,t.roster+' A','A','B',t.roster+' B',t.rest]];
     for(const r of plan.rounds)for(const [i,m] of r.matches.entries()){
       const s=state.values[m.number]||['',''];
-      out.push([number(t.round,r.number),m.number,L.time(m.start),m.court,label(m.a),s[0],s[1],label(m.b),!i&&r.bye!==null?label(r.bye):'']);
+      fixtures.push([number(t.round,r.number),m.number,L.time(m.start),m.court,label(m.a),s[0],s[1],label(m.b),!i&&r.bye!==null?label(r.bye):'']);
     }
-    out.push([],[t.standings,t.wins,state.win,t.draws,1,t.losses,0]);
+    const scale=[t.standings,t.wins,state.win,t.draws,1,t.losses,0];
     const keys=['rank','roster','points','played','wins','draws','losses','for','against','diff'];
-    out.push(keys.map(k=>t[k]));
-    for(const row of stats.rows)out.push(keys.map(k=>k==='roster'?label(row.id):k==='rank'&&!stats.completed?'':row[k]));
-    return out;
+    const standings=[keys.map(k=>t[k])];
+    for(const row of stats.rows)standings.push(keys.map(k=>k==='roster'?label(row.id):k==='rank'&&!stats.completed?'':row[k]));
+    return {meta,fixtures,scale,standings};
   }
+  function exportRows(){
+    const parts=tables();
+    return [...parts.meta,[],...parts.fixtures,[],parts.scale,...parts.standings];
+  }
+  window.PickTournamentSheets('League',sheet=>{
+    if(!draw)return [];
+    const {fixtures,standings}=tables();
+    return [
+      sheet(t.timetable,fixtures,[1,3,5,6],[4,7,8]),
+      sheet(t.standings,standings,[0,2,3,4,5,6,7,8,9],[1]),
+      sheet(t.nav,[[t.start,t.end,t.interval,t.courts,t.wins,t.draws,t.losses],
+        [L.time(state.start),L.time(plan.end),state.minutes,state.courts,state.win,1,0]],[2,3,4,5,6])
+    ];
+  });
   E.files({snapshot,exportRows,open:obj=>{
     const next=read(obj);
     if(!next)return false;

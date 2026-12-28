@@ -323,7 +323,7 @@
     $('ev-count').textContent=state.names.length;
     $('ev-validation').hidden=ok;$('ev-validation').textContent=ok?'':t.range;
     $('po-body').hidden=!ok;
-    for(const el of [count,advance,points,...['list','seed','draw'].map(k=>$('po-'+k)),$('ev-save'),$('ev-csv'),$('ev-print')])el.disabled=!ok;
+    for(const el of [count,advance,points,...['list','seed','draw'].map(k=>$('po-'+k)),$('ev-save'),$('ev-csv'),$('ev-excel'),$('ev-print')])el.disabled=!ok;
     if(!ok){
       draw=plan=stats=null;
       for(const id of ['po-split','po-games','po-tables','po-finals','po-ties','po-paper'])$(id).replaceChildren();
@@ -374,9 +374,12 @@
     $('po-page').textContent=t[tabs[tab]]+(only>=0?' · '+group(only):'');
     $('po-paper').replaceChildren(...grid(tab,only).map(table=>matrix(table)));
   });
-  function exportRows(){
-    const result=[[t.groups,t.advance,t.wins,t.draws,t.losses,t.courts,t.start,t.interval,t.end],
+  function settingsRows(){
+    return [[t.groups,t.advance,t.wins,t.draws,t.losses,t.courts,t.start,t.interval,t.end],
       [state.groups,state.qualify,state.win,1,0,state.courts,L.time(state.start),state.minutes,L.time(plan.end)]];
+  }
+  function exportRows(){
+    const result=settingsRows();
     for(let v=0;v<tabs.length;v++){
       result.push([],[t[tabs[v]]]);
       for(const table of grid(v))result.push(...table,[]);
@@ -384,6 +387,18 @@
     return result;
   }
   $('ev-print').setAttribute('aria-label',t.print);$('ev-print').title=t.print;
+  window.PickTournamentSheets('Groups',sheet=>{
+    if(!draw)return [];
+    const table=[ [t.poolTab,...fields.map(k=>t[k])] ];
+    stats.tables.forEach((part,g)=>{for(const line of rows(part))table.push([group(g),...line])});
+    return [
+      sheet(t.poolTab,grid(0)[0],[],draw.pools.map((_,i)=>i)),
+      sheet(t.timetable,grid(1)[0],[0,2,4,6,7],[5,8]),
+      sheet(t.standings,table,[1,3,4,5,6,7,8,9,10],[2]),
+      sheet(t.knockout,grid(3)[0],[0],[2,4]),
+      sheet(t.nav,settingsRows(),[0,1,2,3,4,5,7])
+    ];
+  });
   E.files({snapshot,exportRows,open:obj=>{
     const valid=P.read(obj);if(!valid)return false;
     change(()=>assign(valid));return true;

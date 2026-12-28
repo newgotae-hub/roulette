@@ -216,7 +216,7 @@
     $('br-invalid').hidden=!error;
     $('br-standalone').hidden=!board?.third||plan.courts<2;
     $('br-end').hidden=!selected;
-    for(const id of ['ev-csv','ev-save','ev-print'])$(id).disabled=!board||error;
+    for(const id of ['ev-csv','ev-excel','ev-save','ev-print'])$(id).disabled=!board||error;
     $('next-match').disabled=!board||board.played===board.count||error;
     if(!selected){
       scheduleArea.replaceChildren();
@@ -297,7 +297,7 @@
     $('undo').disabled=!history.length;
     $('reset').disabled=!board?.played;
     $('bronze').checked=bronze;$('bronze').disabled=names.length<4||!ok;
-    for(const id of ['draw','list-order','seed-order','ev-csv','ev-save','ev-print'])$(id).disabled=!ok;
+    for(const id of ['draw','list-order','seed-order','ev-csv','ev-excel','ev-save','ev-print'])$(id).disabled=!ok;
     $('seed-order').setAttribute('aria-pressed',mode==='seed');
     $('list-order').setAttribute('aria-pressed',mode==='list');
     $('draw').setAttribute('aria-pressed',mode==='draw');
@@ -403,6 +403,12 @@
     if(choice<0){radios[0].focus();return}
     dialog.close();play(board.matches[activeScore-1],choice,values);
   };
+  window.PickTournamentSheets('Bracket',sheet=>{
+    if(!board||state.timed&&!B.validPlan(planValue()))return [];
+    const results=sheet(t.nav,resultRows(),[1,3,4],[2,5,6]);
+    const schedule=sheet(t.timetable,planRows(),[3,5,6],[4,7,8]);
+    return state.timed?[schedule,results]:[results,schedule];
+  });
   E.files({snapshot,exportRows,open:obj=>{
     const next=read(obj);
     if(!next)return false;

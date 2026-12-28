@@ -114,7 +114,12 @@ function fileControls(t,extra=''){
   return `<div class="ev-files">${button('ev-open',t.load,'open',true)}${button('ev-save',t.save,'save',true)}${extra}${button('ev-csv','CSV','download')}${button('ev-print',t.print,'print')}</div>
 <input type="file" id="ev-file" accept=".json,application/json" hidden>`;
 }
+function tournamentFiles(t,lang){
+  const failure=esc(require('./team-editor-copy.json')[lang].fail);
+  const excel=button('ev-excel','Excel','download').replace('<button ','<button data-error="'+failure+'" ');
+  return fileControls(t,excel);
+}
 function guideSections(entries){
   return entries.map(([label,p])=>`<div><h2>${esc(label)}</h2><p>${esc(p)}</p></div>`).join('\n');
 }
-module.exports={generate,icon,button,esc,columns,confirmDialog,roster,fileControls,guideSections,write,asset,prefix};
+module.exports={generate,icon,button,esc,columns,confirmDialog,roster,fileControls,tournamentFiles,guideSections,write,asset,prefix};

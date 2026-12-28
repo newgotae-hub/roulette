@@ -1,4 +1,4 @@
-const {generate,icon,button,esc,columns,confirmDialog,roster,fileControls,guideSections}=require('./event-page');
+const {generate,icon,button,esc,columns,confirmDialog,roster,tournamentFiles,guideSections}=require('./event-page');
 const bracket=require('./bracket-copy.json'),league=require('./league-copy.json');
 const plans=require('./bracket-schedule-copy.json');
 const copy={};
@@ -7,7 +7,7 @@ for(const [lang,labels] of Object.entries(bracket)){
   copy[lang]={...labels,court,courts,start,end,interval,timetable:lang==='ko'?'경기 시간표':timetable,...plans[lang]};
 }
 generate({
-  slug:'bracket-maker', copy,css:['pick-bracket'],scripts:['bracket-engine','pick-bracket'],
+  slug:'bracket-maker', copy,css:['tournament-sheets','pick-bracket'],scripts:['pick-workbook','tournament-sheets','bracket-engine','pick-bracket'],
   view(ctx){
     const {t}=ctx;
     const settings=`<div class="ev-options">
@@ -20,7 +20,7 @@ ${button('draw',t.draw,'shuffle',false,'ev-main')}
     return `${roster(ctx,settings)}
 <section id="bracket" class="ev-panel" aria-labelledby="ev-progress">
 <div class="ev-toolbar"><h2 id="ev-progress">${icon('trophy',20)}<span aria-live="polite"></span></h2>
-<div class="ev-actions">${button('undo',t.undo,'rotate-ccw',true)}${button('reset',t.reset,'trash-2',true)}${fileControls(t)}</div></div>
+<div class="ev-actions">${button('undo',t.undo,'rotate-ccw',true)}${button('reset',t.reset,'trash-2',true)}${tournamentFiles(t,ctx.lang)}</div></div>
 <div class="br-navigation">
 <div class="ev-choice" role="group" aria-label="${esc(t.title)}">
 ${button('br-tree-mode',t.nav,'trophy')}${button('br-time-mode',t.timetable,'timer')}

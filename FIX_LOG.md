@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Add multi-sheet workbooks for tournaments
+
+- Export bracket fixtures, round robin tables and group-stage results on dedicated localized sheets. Keep team names as text, blank scores empty and team member rosters private.
+
 ### Review revealed ladder paths without a second draw
 
 - Open a compact read-only diagram from a revealed name or result. Show both column positions, names, the actual path and original reveal time. Navigate revealed routes only with localized buttons or arrow keys.
