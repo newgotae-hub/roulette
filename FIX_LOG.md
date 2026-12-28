@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-28
 
+### Group repeated names on the wheel
+
+- Draw one proportional sector with a count for repeated names. Map the pointer back to the original ticket for removal, preserving input order and per-ticket odds.
+
 ### Roulette winner history
 
 - Show ten complete rows before scrolling on desktop and mobile. Retain older draws and the full export in all 18 languages.

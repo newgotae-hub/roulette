@@ -97,8 +97,24 @@
   const renderString=(value,key,repl)=>value.replace('{'+key+'}',()=>String(repl));
   const paste=window.RPickPaste;
   const sayStatus=(message,kind='')=>{const el=$('winner-banner');el.textContent=message;el.dataset.tone=kind};
+  // Preserve roster indices for exports and single-ticket removal. Only the
+  // dial groups equal names, in order of first appearance.
+  let sectors=[],ticketOrder=[];
+  function groupDial(entries){
+    const groups=new Map();
+    entries.forEach((name,index)=>{
+      if(!groups.has(name))groups.set(name,[]);
+      groups.get(name).push(index);
+    });
+    ticketOrder=[];
+    sectors=Array.from(groups,([name,indices])=>{
+      const start=ticketOrder.length;
+      for(const index of indices)ticketOrder.push(index);
+      return {name,start,count:indices.length};
+    });
+  }
   function color(i){
-    const pal=palettes[state.palette],last=i>0&&i===state.entries.length-1;
+    const pal=palettes[state.palette],last=i>0&&i===sectors.length-1;
     if(!state.palette)return pal[last&&i%2===0?2:i%2];
     return pal[last&&i%pal.length===0?3:i%pal.length];
   }
@@ -117,35 +133,39 @@
     ctx.restore();
   }
   function draw(){
-    const list=state.entries, n=list.length, pieces=n||(state.palette?8:0), a=2*Math.PI/(pieces||1);
+    const n=state.entries.length, pieces=sectors.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
     const rotation=-Math.PI/2-a/2;
     for(let i=0;i<pieces;i++){
-      const start=rotation+i*a;
-      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,639,start,start+a);ctx.closePath();
+      const start=rotation+(sectors[i]?.start??i)*a;
+      const span=(sectors[i]?.count??1)*a;
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,639,start,start+span);ctx.closePath();
       ctx.fillStyle=color(i);ctx.fill();
-      if(pieces<=140&&n!==1){ctx.lineWidth=pieces<25?4:1.7;ctx.strokeStyle='#fff';ctx.stroke()}
+      if(pieces<=140&&pieces!==1){ctx.lineWidth=pieces<25?4:1.7;ctx.strokeStyle='#fff';ctx.stroke()}
     }
     for(let i=0;i<pieces;i++){
-      ctx.save();ctx.rotate(-Math.PI/2+i*a);
+      const sector=sectors[i];
+      const center=sector?(sector.start+(sector.count-1)/2)*a:i*a;
+      ctx.save();ctx.rotate(-Math.PI/2+center);
       if(pieces<45){
         ctx.beginPath();ctx.arc(598,0,state.palette?8:6,0,Math.PI*2);
         ctx.fillStyle=state.palette?'#ffffffd9':'#95a1b2';ctx.fill();
       }
-      if(n&&n<=165){
-        const size=Math.min(innerWidth<=830?74:64,Math.floor(2000/n)), label=Array.from(list[i]);
+      if(n&&pieces<=165){
+        const size=Math.min(innerWidth<=830?74:64,Math.floor(2000/pieces)), label=Array.from(sector.name);
         ctx.fillStyle=color(i)==='#766bfa'?'#fff':'#111827';ctx.font='710 '+size+'px "Pretendard Variable",sans-serif';
         ctx.textAlign='center';ctx.textBaseline='middle';
         const maxLen=pieces<=10?8:12;
-        let val=label.length>maxLen?label.slice(0,maxLen-1).join('')+'…':list[i];
+        let val=label.length>maxLen?label.slice(0,maxLen-1).join('')+'…':sector.name;
+        if(sector.count>1)val+=' ×'+sector.count.toLocaleString(lang);
         ctx.translate(391,0);
         // Resolve orientation when the wheel comes to rest, including after a respin.
-        const angle=i*a+state.rotation*Math.PI/180;
+        const angle=center+state.rotation*Math.PI/180;
         if(pieces<11){
           const side=Math.abs(Math.cos(angle))<.18;
           ctx.rotate(side?Math.PI/2-angle:Math.PI/2+(Math.cos(angle)<0?Math.PI:0));
-          ctx.fillText(val,0,0,Math.min(320,Math.max(160,1880/n)));
+          ctx.fillText(val,0,0,Math.min(320,Math.max(160,1880/pieces)));
         }else{
           if(Math.sin(angle)<0)ctx.rotate(Math.PI);ctx.fillText(val,0,0,372);
         }
@@ -300,6 +320,7 @@
     state.example=example;state.raw=list.slice();
     const unique=new Set(state.raw);
     state.entries=dup.checked?state.raw.slice():[...unique];
+    groupDial(state.entries);
     const extra=state.raw.length-unique.size;
     repeats.hidden=!extra;
     repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
@@ -546,7 +567,7 @@
   // Shared by the transient readout and the final decision.
   function atPointer(){
     const n=state.entries.length;
-    return Math.floor((360-state.rotation%360)*n/360+.5)%n;
+    return ticketOrder[Math.floor((360-state.rotation%360)*n/360+.5)%n];
   }
   function physicalSpin(seconds,reduced,complete){
     // Angles are clockwise degrees. The dynamics never use names or segment count.
@@ -570,7 +591,7 @@
         requestAnimationFrame(frame);
         return;
       }
-      // Segment 0 is centered at twelve o'clock on the unrotated canvas.
+      // Ticket 0 is centered at twelve o'clock on the unrotated canvas.
       // Read the local angle exactly beneath that fixed pointer.
       state.rotation%=360;
       const winner=atPointer();
