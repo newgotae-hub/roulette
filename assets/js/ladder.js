@@ -1396,6 +1396,11 @@
     });
   }
 
+  // Preserve repeated rows here. Duplicates are counted by updateCounts().
+  window.RPickPaste?.setManualParser?.(ui.inputParticipants, text =>
+    parseLadderEntries(text, {allowDuplicates: true}));
+  window.RPickPaste?.setManualParser?.(ui.inputResults, text =>
+    parseResultEntries(text, {allowDuplicates: true}));
   setupBoard();
   panel = window.LadderPanel.mount({
     state, participants: parsedParticipants, results: parsedResults,

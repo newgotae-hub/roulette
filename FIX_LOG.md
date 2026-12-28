@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Mixed ladder lists
+
+- Parse manual names and prize quantities on both sides of an Excel insertion. Keep each imported cell literal, including commas, spaces and parentheses, and preserve duplicate counts.
+
 ### Dice result action
 
 - Ignore trailing clicks from the reveal gesture and repeated Enter keydowns. Keep independent quick rolls immediate and preserve held dice.

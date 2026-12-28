@@ -43,6 +43,9 @@
     el.dataset.sheet='1';el.value=values.join('\n');
     if(example)el.dataset.example='1';else delete el.dataset.example;
   }
+  // A tool may have its own manual separators or quantity notation.
+  const manualParsers=new WeakMap();
+  function setManualParser(field,parse){manualParsers.set(field,parse)}
   function bind(el,host,mode='list'){
     if(!el||!host)return;
     const btn=document.createElement('button');
@@ -73,11 +76,12 @@
         const cells=selected||matrix.flat().filter(Boolean);
         if(!cells.length)return false;
         block=cells.join('\n');
-        if(mode==='list'&&!all&&el.dataset.sheet!=='1'&&!/[\n\t]/.test(old)){
+        const parse=manualParsers.get(el)||(mode==='list'&&!/[\n\t]/.test(old)?singleLine:null);
+        if(parse&&!all&&el.dataset.sheet!=='1'){
           // Split the original text before switching to one literal cell per line.
           // Preserve the selection even when separators collapse or disappear.
-          const before=singleLine(old.slice(0,first)).join('\n');
-          const after=singleLine(old.slice(last)).join('\n');
+          const before=parse(old.slice(0,first)).join('\n');
+          const after=parse(old.slice(last)).join('\n');
           el.value=before+after;
           first=last=before.length;
         }
@@ -135,5 +139,5 @@
       return Number.isInteger(winners)&&winners>=1&&winners<=names.length?data:null;
     }catch{return null}
   }
-  window.RPickPaste={rows,entries,replace,bind,fromChooser};
+  window.RPickPaste={rows,entries,replace,bind,setManualParser,fromChooser};
 })();
