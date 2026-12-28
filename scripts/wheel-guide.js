@@ -6,8 +6,8 @@ const words=require('./wheel-series-copy.json');
 // Keep the visible guide and the runtime dictionary aligned. The search
 // builder derives FAQ schema from the resulting questions, where present.
 function refine(html,lang){
-  const {title,count,rule,stop,stopping,restore,excel,...guide}=words[lang];
-  const series={title,count,rule,stop,stopping,restore,excel};
+  const {title,count,rule,stop,stopping,restore,excel,pause,next,finish,...guide}=words[lang];
+  const series={title,count,rule,stop,stopping,restore,excel,pause,next,finish};
   const obsolete=[2,7];
   let page=html.replace(/<script type="application\/json" id="rp-copy">([^<]+)<\/script>/,(_,raw)=>{
     const copy=Object.assign(JSON.parse(raw),guide,{series,clearLog:require('./wheel-clear-copy.json')[lang],odds:require('./wheel-odds-copy.json')[lang]});

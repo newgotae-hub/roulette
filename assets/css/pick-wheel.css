@@ -448,3 +448,14 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-duplicates-filter{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px}
 #rp-duplicates-filter input{width:18px;height:18px;accent-color:#192437}
 #rp-matches th small{display:block;color:#586677;font-size:12px;font-weight:450}
+
+#rp-series-setup #rp-step-option{flex-wrap:nowrap;justify-content:start;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+#rp-series-setup #rp-step-option[hidden]{display:none}
+#rp-step-option input{flex:none;width:18px;height:18px;accent-color:#1e3048}
+#rp-step-option:has(:disabled){opacity:.6;cursor:default}
+#roulette #rp-step{text-align:center;padding:20px;overflow:auto;overscroll-behavior:contain}
+#rp-step-position{color:#516075;font-size:14px;font-variant-numeric:tabular-nums}
+#rp-step-winner{font-size:clamp(24px,3vw,36px);line-height:1.35;font-weight:720;margin:10px 0 20px;max-height:35dvh;overflow:auto;overflow-wrap:anywhere}
+#rp-step button{width:100%;min-height:46px;padding:10px;border-radius:10px;font-size:16px;line-height:1.4;overflow-wrap:anywhere}
+#rp-step-finish{margin-top:6px;color:#364a62;font-weight:600}
+#rp-step :focus-visible,#rp-step-option input:focus-visible{outline:2px solid #376195;outline-offset:2px}

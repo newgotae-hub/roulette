@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Offer a host-controlled pause between consecutive spins
+
+- Keep automatic play as the default. When selected, show the current winner and position until the host continues or finishes. Escape ends with the results so far. Both paths share the same physical spin and name exclusion logic. Verified 18 locales, guarded double activation, partial reports, restoration, default play and a real-motion keyboard exit.
+
 ### Inspect repeated roster names before a spin
 
 - Open the duplicate count to see just repeated names and their original frequencies next to the eligible share. Toggling the filter or searching does not edit the roster or the odds. Tested both duplicate rules, search, reset and 320 px fit in all 18 languages.

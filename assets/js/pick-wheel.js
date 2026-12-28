@@ -67,8 +67,13 @@
     '<div class="rp-number"><button type="button" id="rp-series-minus" aria-label="'+copy.series.count+' −1">−</button>'+
     '<input type="number" inputmode="numeric" step="1" required min="1" id="rp-series-count" aria-describedby="rp-series-limit rp-rule">'+
     '<button type="button" id="rp-series-plus" aria-label="'+copy.series.count+' +1">+</button></div>'+
+    '<label id="rp-step-option"><input type="checkbox" id="rp-step-mode"><span>'+copy.series.pause+'</span></label>'+
     '<p id="rp-rule">'+copy.series.rule+'</p>'+
     '<button class="rp-primary" type="submit" id="rp-series-start">'+copy.spinButtonLabel+'</button></form></dialog>'+
+    '<dialog id="rp-step" aria-labelledby="rp-step-winner" aria-describedby="rp-step-position" data-clarity-mask="true">'+
+    '<p id="rp-step-position" dir="ltr"></p><h2 id="rp-step-winner" dir="auto"></h2>'+
+    '<button type="button" id="rp-step-next" class="rp-primary">'+copy.series.next+'</button>'+
+    '<button type="button" id="rp-step-finish">'+copy.series.finish+'</button></dialog>'+
     '<dialog id="rp-series-report" aria-labelledby="rp-report-title" aria-describedby="rp-series-total" data-clarity-mask="true">'+
     '<div class="rp-dialog-top"><h2 id="rp-report-title">'+copy.historyTitle+' <small id="rp-series-total" dir="ltr"></small></h2>'+close+'</div>'+
     '<ol id="rp-series-list" tabindex="0" aria-label="'+copy.historyTitle+'"></ol>'+
@@ -754,6 +759,22 @@
   let completed=null;
   const resetSeriesCopy=nextTools?.panel?.bindSeries?.($('rp-copy-series'),()=>completed?.rows);
   if(!resetSeriesCopy)$('rp-copy-series').hidden=true;
+  const step=$('rp-step'),manual=$('rp-step-mode'),winner=$('rp-step-winner');
+  if(lang==='ar')step.dir='rtl';
+  $('rp-step-finish').onclick=()=>step.close();
+  step.onclose=()=>{
+    if(step.open)return;
+    winner.textContent='';
+    if(!series?.manual||!series.waiting)return;
+    if(step.returnValue!=='next'){finishSeries();return}
+    halt.focus({preventScroll:true});
+    advance(series);
+  };
+  $('rp-step-next').onclick=()=>{
+    if(!step.open||!series?.waiting||!series.manual)return;
+    step.close('next');
+  };
+  step.onkeydown=e=>{if(e.repeat&&(e.key==='Enter'||e.key===' '))e.preventDefault()};
   for(const dialog of [setup,report]){
     dialog.querySelector('[data-close]').onclick=()=>dialog.close();
     if(lang==='ar')dialog.dir='rtl';
@@ -761,6 +782,8 @@
   function updateAmount(){
     const n=amount.valueAsNumber, valid=amount.validity.valid;
     $('rp-series-start').disabled=!valid;
+    manual.disabled=!valid||n<2;
+    manual.parentElement.hidden=Number(amount.max)<2;
     amount.setAttribute('aria-invalid',String(!valid));
     $('rp-series-minus').disabled=valid&&n<=1;
     $('rp-series-plus').disabled=valid&&n>=Number(amount.max);
@@ -790,7 +813,7 @@
     if(!setup.open||state.busy||!amount.validity.valid)return;
     const goal=amount.valueAsNumber;
     if(goal>new Set(state.entries).size)return;
-    series={goal,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
+    series={goal,manual:goal>1&&manual.checked,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
     setup.close();
     app.classList.add('rp-running');
     halt.disabled=false;
@@ -811,6 +834,12 @@
       halt.disabled=true;
     }
   };
+  function advance(run){
+    if(series!==run||!run.waiting)return;
+    const name=run.rows.at(-1).name;
+    applyList(state.raw.filter(entry=>entry!==name),run.example,true);
+    runRound();
+  }
   function runRound(){
     const run=series;
     run.waiting=false;
@@ -831,11 +860,13 @@
       document.dispatchEvent(new Event('rp:tool-result'));
       if(run.stop||number===run.goal){finishSeries();return}
       // Leave the pointer on the winning slice for a moment before redrawing.
-      run.timer=setTimeout(()=>{
-        if(series!==run)return;
-        applyList(state.raw.filter(entry=>entry!==name),run.example,true);
-        runRound();
-      },reduced?500:1250);
+      if(run.manual){
+        $('rp-step-position').textContent=fraction;
+        winner.textContent=name;
+        step.returnValue='';
+        step.showModal();
+        step.scrollTop=winner.scrollTop=0;
+      }else run.timer=setTimeout(()=>advance(run),reduced?500:1250);
     });
   }
   function finishSeries(){
