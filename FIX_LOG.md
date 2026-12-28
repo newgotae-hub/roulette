@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Paste outcome names and counts into the ladder allocation dialog
+
+- Read two Excel columns in the draft editor, support localized reversed headings and repeated headers, and allow undo before applying. Reject invalid or duplicate rows visibly. Reopen in entry order while the actual ladder stays shuffled. Checked 198 import cases, 270 recovery cases and 57,330 route traces.
+
 ### Keep the spin control inside a short portrait viewport
 
 - Trim 15 px of vertical whitespace on short portrait screens with a language suggestion and a two-line title. Keep all type, dial and hit sizes unchanged. Checked 18 languages at 8 viewport sizes with duplicate names in the editor.

@@ -8,7 +8,8 @@
   function mount({state,participants,results,apply,labels,instant}){
     const ui={plan:$('plan'),choose:$('choose'),rows:$('rows')};
     const latest=()=>L.revealed(state);
-    let total=0;
+    let total=0,appliedOrder=null;
+    document.getElementById('input-results').addEventListener('input',()=>{appliedOrder=null});
     function counts(){
       const items=Array.from(ui.rows.children,row=>({
         label:row.children[0].value,count:row.children[1].valueAsNumber
@@ -38,18 +39,57 @@
     function append({label='',count=1}={}){
       const row=el('div');row.className='lp-row';
       const name=el('input'),size=el('input'),del=el('button','×');
+      name.setAttribute('aria-describedby','lp-table-hint');
       name.type='text';name.autocomplete='off';name.value=label;name.dir='auto';name.placeholder=t.label;
       name.spellcheck=false;size.type='number';size.min=1;size.max=L.max;size.inputMode='numeric';size.value=count;
       del.type='button';del.title=t.del;
       del.onclick=()=>{
         const target=row.nextElementSibling||row.previousElementSibling;
-        row.remove();numberRows();status();target?.firstElementChild.focus();
+        resetPaste();row.remove();numberRows();status();target?.firstElementChild.focus();
       };
       row.append(name,size,del);ui.rows.append(row);
       return name;
     }
+    const revert=$('undo-table'),warning=$('table-error');
+    let prior=null;
+    function resetPaste(){
+      prior=null;
+      revert.hidden=warning.hidden=true;
+      warning.textContent='';
+    }
+    function writeRows(items){
+      ui.rows.replaceChildren();
+      items.forEach(append);numberRows();status();
+      ui.rows.firstElementChild.firstElementChild.focus();
+    }
+    revert.onclick=()=>{
+      if(!prior)return;
+      const previous=prior;
+      resetPaste();writeRows(previous);
+    };
+    ui.rows.addEventListener('paste',event=>{
+      const raw=event.clipboardData?.getData('text/plain');
+      if(event.defaultPrevented||!raw||!raw.includes('\t')||!window.RPickPaste)return;
+      event.preventDefault();
+      const result=L.table(window.RPickPaste.rows(raw),t);
+      if(result.error){
+        warning.textContent=t[result.error];warning.hidden=false;
+        $('apply').disabled=true;
+        return;
+      }
+      prior=Array.from(ui.rows.children,row=>({label:row.children[0].value,count:row.children[1].value}));
+      warning.hidden=true;revert.hidden=false;
+      writeRows(result.items);
+    });
+    ui.plan.addEventListener('close',()=>{if(!ui.plan.open)resetPaste()});
     function populate(example){
+      resetPaste();
       let items=example?L.example(total,t):L.group(results()).filter(x=>x.label!==state.remainder);
+      if(!example&&appliedOrder){
+        const ordered=appliedOrder.map(label=>items.find(row=>row.label===label));
+        if(ordered.length===items.length&&ordered.every(Boolean))items=ordered;
+        else appliedOrder=null;
+      }
       if(!items.length)items=[{label:'',count:1}];
       ui.rows.replaceChildren();
       items.slice(0,L.max).forEach(append);
@@ -66,13 +106,16 @@
     };
     $('prizes').onclick=()=>populate(true);
     $('list').onclick=()=>populate(false);
-    $('add').onclick=()=>{const field=append();numberRows();status();field.focus()};
-    ui.plan.oninput=status;
+    $('add').onclick=()=>{resetPaste();const field=append();numberRows();status();field.focus()};
+    ui.plan.oninput=()=>{resetPaste();status()};
     $('cancel').onclick=()=>ui.plan.close();
     $('apply').onclick=()=>{
       const model=status();
       if(model.error||total!==participants().length)return;
-      if(apply(model))ui.plan.close();
+      if(apply(model)){
+        appliedOrder=Array.from(ui.rows.children,row=>row.firstElementChild.value.trim());
+        ui.plan.close();
+      }
     };
     $('reveal').onclick=instant;
 

@@ -112,3 +112,7 @@ html[lang=ko] :is(.lp-guide,.lp-dialog){word-break:keep-all;overflow-wrap:anywhe
 #results-card #ladder-copy.lp-copied{position:relative;color:transparent}
 #ladder-copy.lp-copied::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#19452f;font-size:16px}
 #lp-copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+
+#lp-plan #lp-table-hint{font-size:13px;margin:8px 0;line-height:1.45}
+#lp-plan #lp-table-error{color:#96381e;font-weight:620}
+#lp-plan #lp-undo-table{min-height:44px;margin-bottom:6px}

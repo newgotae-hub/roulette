@@ -66,6 +66,11 @@ for(const lang of langs){
   const t=copy[lang],dict=context.window.RLTI18N[lang];
   const path='.'+prefix(lang)+'ladder/index.html',doc=read(path);
   assert.deepEqual(Object.keys(t),Object.keys(copy.ko));
+  const table=[[t.count,t.label],['١',t.first],[t.count,t.label],['３',t.second]];
+  assert.deepEqual(L.table(table,t).items,[{label:t.first,count:1},{label:t.second,count:3}]);
+  assert.equal(L.table([['Test','1.5']],t).error,'check');
+  assert.equal(L.table([['Test','²']],t).error,'check');
+  assert.equal(L.table([['Test','1'],['Test','3']],t).error,'same');
   assert(t.over.includes('{n}')&&t.bound.includes('40'));
   assert(Object.values(t).every(v=>v.trim().length));
   if(!['ja','ko','zh-cn','zh-tw'].includes(lang))assert(!foreign.test(JSON.stringify(t)),lang);

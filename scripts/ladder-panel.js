@@ -16,6 +16,9 @@ function add(page,lang){
   const markup=wrap('ui',`<dialog class="lp-dialog" id="lp-plan" dir="${direction}" aria-labelledby="lp-title" data-clarity-mask="true">
 <div class="lp-head"><h2 id="lp-title">${w('open')}</h2><b id="lp-total"></b></div>
 <div class="lp-templates"><button type="button" id="lp-prizes">${w('prize')}</button><button type="button" id="lp-list">${w('current')}</button></div>
+<p id="lp-table-hint">${w('tableHint')}</p>
+<button type="button" id="lp-undo-table" hidden>${w('undo')}</button>
+<p id="lp-table-error" role="alert" hidden></p>
 <div class="lp-row lp-heading" aria-hidden="true"><span>${w('label')}</span><span>${w('count')}</span></div>
 <div id="lp-rows"></div>
 <button type="button" id="lp-add"><span aria-hidden="true">＋</span> ${w('add')}</button>
