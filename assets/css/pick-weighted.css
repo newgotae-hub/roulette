@@ -116,3 +116,6 @@
   .ww-data th{position:static}
   .ww-data :is(td,th),#ww-history li{padding:1.3mm}
 }
+
+#ww-help.ww-invalid{color:#a13321;overflow-wrap:anywhere}
+#ww-choose label[hidden]{display:none}

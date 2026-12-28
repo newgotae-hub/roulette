@@ -36,7 +36,10 @@
     ],
     "setup": "퀴즈 5, 자유 독서 3, 그림 그리기 2로 두면 전체 가중치는 10입니다. 퀴즈는 10칸 중 5칸과 같은 넓이라 한 번 돌릴 때 뽑힐 확률이 50%예요. 합계를 100에 맞출 필요는 없어요. 가중치를 0으로 바꾸면 항목을 지우지 않고 잠시 뺄 수 있어요.",
     "fair": "엑셀에서 활동과 가중치 두 열을 복사하세요. 첫 줄에 제목이 있으면 제외하고, 항목만 가져올 때는 모두 1로 설정하세요. 이름이 같으면 줄 번호로 구분해요. 돌림판이 멈출 때 위쪽 화살표 아래의 칸이 당첨됩니다. 추첨 기록에는 그때의 확률을 남깁니다.",
-    "learn": "같은 설정으로 세 번 돌리면 퀴즈가 한 번도 나오지 않을 확률은 0.5 × 0.5 × 0.5로 12.5%입니다. 따라서 한 번 이상 나올 확률은 87.5%예요. 1,000번 실험은 매번 새로 뽑은 횟수를 보여 줍니다. 실제 추첨 기록은 바뀌지 않아요."
+    "learn": "같은 설정으로 세 번 돌리면 퀴즈가 한 번도 나오지 않을 확률은 0.5 × 0.5 × 0.5로 12.5%입니다. 따라서 한 번 이상 나올 확률은 87.5%예요. 1,000번 실험은 매번 새로 뽑은 횟수를 보여 줍니다. 실제 추첨 기록은 바뀌지 않아요.",
+    "append": "기존 항목에 추가",
+    "sheetRow": "{n}행",
+    "sameColumn": "항목과 가중치는 서로 다른 열을 선택하세요."
   },
   "en": {
     "nav": "Weighted wheel",
@@ -75,7 +78,10 @@
     ],
     "setup": "Give a quiz 5 shares, reading 3 and drawing 2. There are 10 shares in total, so the quiz occupies half the wheel and has a 50% chance on one spin. Weights do not have to add up to 100. Set a weight to zero to leave a choice out temporarily.",
     "fair": "Copy the choice and weight columns from Excel. Skip the first row if it contains headings. For a single column of choices, use equal weights. Matching names show their row numbers. When the wheel stops, the pointer at the top identifies the winning slice. History keeps its odds at that moment.",
-    "learn": "With unchanged weights, the chance of missing the quiz on three independent spins is 0.5 × 0.5 × 0.5, or 12.5%. That leaves an 87.5% chance of seeing it at least once. Run 1,000 spins for a fresh count of hits. The experiment leaves your draw history intact."
+    "learn": "With unchanged weights, the chance of missing the quiz on three independent spins is 0.5 × 0.5 × 0.5, or 12.5%. That leaves an 87.5% chance of seeing it at least once. Run 1,000 spins for a fresh count of hits. The experiment leaves your draw history intact.",
+    "append": "Add to existing entries",
+    "sheetRow": "Row {n}",
+    "sameColumn": "Choose different columns for names and weights."
   },
   "ja": {
     "nav": "確率ルーレット",
@@ -114,7 +120,10 @@
     ],
     "setup": "クイズを5、読書を3、お絵描きを2にすると、重みの合計は10です。クイズは全体の半分を占め、1回の抽選で当たる確率は50%です。合計を100にそろえる必要はありません。重みを0にすると項目を残したまま一時的に除外できます。",
     "fair": "Excelで項目と重みの2列をコピーしてください。見出しがある場合は先頭行を除きます。項目だけを使う場合は重みをすべて1にします。同じ名前には行番号が付きます。停止時に上の矢印が指す項目が当選し、抽選時の確率が履歴に残ります。",
-    "learn": "同じ設定で独立に3回回したとき、クイズが一度も当たらない確率は0.5 × 0.5 × 0.5で12.5%です。したがって1回以上当たる確率は87.5%になります。1,000回の実験では毎回新しく抽選して出た回数を示します。実際の抽選履歴は変わりません。"
+    "learn": "同じ設定で独立に3回回したとき、クイズが一度も当たらない確率は0.5 × 0.5 × 0.5で12.5%です。したがって1回以上当たる確率は87.5%になります。1,000回の実験では毎回新しく抽選して出た回数を示します。実際の抽選履歴は変わりません。",
+    "append": "現在の項目に追加",
+    "sheetRow": "{n}行目",
+    "sameColumn": "項目と重みには別々の列を選択してください。"
   },
   "zh-cn": {
     "nav": "概率转盘",
@@ -153,7 +162,10 @@
     ],
     "setup": "给答题、阅读、画画分别设置 5、3、2 的权重。总权重为 10，答题占转盘的一半，转一次抽中的概率为 50%。权重之和不必等于 100。想暂时跳过某个选项时，可以把它的权重设为 0，保留原来的文字。",
     "fair": "从 Excel 复制选项和权重两列。如果首行是标题，请勾选跳过首行。只复制了选项时，可将权重全部设为 1。重名项会显示各自的行号。转盘停下后，顶部指针指向的扇区就是结果，记录里会保留这次抽取时的概率。",
-    "learn": "权重保持不变时，独立旋转三次都没抽中答题的概率是 0.5 × 0.5 × 0.5，也就是 12.5%。因此至少抽中一次的概率为 87.5%。模拟 1,000 次会重新抽取并统计每项出现的次数，不影响原来的抽取记录。"
+    "learn": "权重保持不变时，独立旋转三次都没抽中答题的概率是 0.5 × 0.5 × 0.5，也就是 12.5%。因此至少抽中一次的概率为 87.5%。模拟 1,000 次会重新抽取并统计每项出现的次数，不影响原来的抽取记录。",
+    "append": "追加到现有项目",
+    "sheetRow": "第{n}行",
+    "sameColumn": "请为项目和权重选择不同的列。"
   },
   "zh-tw": {
     "nav": "機率轉盤",
@@ -192,7 +204,10 @@
     ],
     "setup": "將問答、閱讀、畫畫的權重分別設為 5、3、2。總權重是 10，問答占轉盤的一半，每轉一次抽中的機率就是 50%。權重加起來不必等於 100。暫時不想抽某個選項，可以把權重改成 0，文字仍會保留。",
     "fair": "從 Excel 複製選項與權重兩欄。有標題時請跳過第一列。只有選項的話，可以把權重全部設為 1。重複的名稱會附上各自的列號。轉盤停下時，頂端指針指向的區塊就是結果，抽籤紀錄會保留當時的機率。",
-    "learn": "權重不變且每次獨立抽籤時，連續三次沒抽到問答的機率為 0.5 × 0.5 × 0.5，也就是 12.5%。所以至少抽中一次的機率是 87.5%。每次模擬 1,000 次都會重新抽籤並統計次數，原來的抽籤紀錄不會改變。"
+    "learn": "權重不變且每次獨立抽籤時，連續三次沒抽到問答的機率為 0.5 × 0.5 × 0.5，也就是 12.5%。所以至少抽中一次的機率是 87.5%。每次模擬 1,000 次都會重新抽籤並統計次數，原來的抽籤紀錄不會改變。",
+    "append": "加入現有項目",
+    "sheetRow": "第{n}列",
+    "sameColumn": "請為項目和權重選擇不同的欄。"
   },
   "es": {
     "nav": "Ruleta con pesos",
@@ -231,7 +246,10 @@
     ],
     "setup": "Asigna 5 partes a las preguntas, 3 a la lectura y 2 al dibujo. En total hay 10 partes. Las preguntas ocupan la mitad de la ruleta y tienen un 50 % de probabilidad en cada giro. La suma de los pesos no tiene que ser 100. Usa cero para dejar una opción fuera temporalmente.",
     "fair": "Copia las columnas de opciones y pesos de Excel. Omite la primera fila si contiene títulos. Si solo tienes una columna de opciones, pon todos los pesos a 1. Los nombres repetidos llevan su número de fila. Al parar, gana el sector que marca la flecha superior. El historial conserva la probabilidad de ese giro.",
-    "learn": "Con los mismos pesos en tres giros independientes, la probabilidad de que no salgan las preguntas es 0,5 × 0,5 × 0,5, o un 12,5 %. Por tanto, hay un 87,5 % de que salgan al menos una vez. La simulación de 1.000 giros genera un recuento nuevo sin modificar el historial."
+    "learn": "Con los mismos pesos en tres giros independientes, la probabilidad de que no salgan las preguntas es 0,5 × 0,5 × 0,5, o un 12,5 %. Por tanto, hay un 87,5 % de que salgan al menos una vez. La simulación de 1.000 giros genera un recuento nuevo sin modificar el historial.",
+    "append": "Añadir a las opciones actuales",
+    "sheetRow": "Fila {n}",
+    "sameColumn": "Elige columnas distintas para las opciones y los pesos."
   },
   "fr": {
     "nav": "Roue pondérée",
@@ -270,7 +288,10 @@
     ],
     "setup": "Donnez 5 parts au quiz, 3 à la lecture et 2 au dessin. Sur 10 parts au total, le quiz occupe la moitié de la roue et a 50 % de chances de sortir à chaque tour. La somme des poids peut être différente de 100. Un poids nul écarte un choix temporairement.",
     "fair": "Copiez les colonnes des choix et des poids depuis Excel. Ignorez les titres en première ligne. Pour une seule colonne, mettez tous les poids à 1. Les noms identiques portent leur numéro de ligne. À l’arrêt, la flèche du haut indique le secteur gagnant. L’historique conserve la probabilité au moment du tirage.",
-    "learn": "À poids constants, la probabilité de manquer le quiz lors de trois tirages indépendants vaut 0,5 × 0,5 × 0,5, soit 12,5 %. Il a donc 87,5 % de chances de sortir au moins une fois. Chaque simulation de 1 000 tours produit un nouveau décompte sans modifier l’historique."
+    "learn": "À poids constants, la probabilité de manquer le quiz lors de trois tirages indépendants vaut 0,5 × 0,5 × 0,5, soit 12,5 %. Il a donc 87,5 % de chances de sortir au moins une fois. Chaque simulation de 1 000 tours produit un nouveau décompte sans modifier l’historique.",
+    "append": "Ajouter aux choix actuels",
+    "sheetRow": "Ligne {n}",
+    "sameColumn": "Choisissez deux colonnes différentes pour les choix et les poids."
   },
   "pt-br": {
     "nav": "Roleta com pesos",
@@ -309,7 +330,10 @@
     ],
     "setup": "Dê 5 partes ao quiz, 3 à leitura e 2 ao desenho. Com 10 partes no total, o quiz ocupa metade da roleta e tem 50% de chance a cada giro. A soma dos pesos não precisa ser 100. Use peso zero para tirar uma opção temporariamente.",
     "fair": "Copie as colunas de opções e pesos do Excel. Pule a primeira linha se ela contiver títulos. Com apenas uma coluna de opções, use peso 1 para todas. Os nomes repetidos mostram o número da linha. Quando a roleta para, a seta de cima indica a fatia vencedora. O histórico guarda a chance daquele giro.",
-    "learn": "Sem mudar os pesos, a chance de o quiz não sair em três giros independentes é 0,5 × 0,5 × 0,5, ou 12,5%. A chance de sair pelo menos uma vez é de 87,5%. Simule 1.000 giros para obter uma contagem nova sem alterar o histórico."
+    "learn": "Sem mudar os pesos, a chance de o quiz não sair em três giros independentes é 0,5 × 0,5 × 0,5, ou 12,5%. A chance de sair pelo menos uma vez é de 87,5%. Simule 1.000 giros para obter uma contagem nova sem alterar o histórico.",
+    "append": "Adicionar aos itens atuais",
+    "sheetRow": "Linha {n}",
+    "sameColumn": "Escolha colunas diferentes para os itens e os pesos."
   },
   "de": {
     "nav": "Gewichtetes Rad",
@@ -348,7 +372,10 @@
     ],
     "setup": "Gib dem Quiz 5 Anteile, dem Lesen 3 und dem Zeichnen 2. Zusammen sind das 10 Anteile. Das Quiz belegt die Hälfte des Rads und hat bei jeder Drehung eine Chance von 50 %. Die Summe muss nicht 100 sein. Mit Gewicht null lässt du einen Eintrag vorübergehend aus.",
     "fair": "Kopiere die Spalten mit Einträgen und Gewichten aus Excel. Überspringe eine etwaige Kopfzeile. Bei nur einer Spalte setzt du alle Gewichte auf 1. Gleiche Namen erhalten ihre Zeilennummer. Wenn das Rad steht, zeigt der Pfeil oben auf den Treffer. Der Verlauf hält die damalige Chance fest.",
-    "learn": "Bei gleichbleibenden Gewichten beträgt die Chance, das Quiz dreimal unabhängig zu verfehlen, 0,5 × 0,5 × 0,5 oder 12,5 %. Damit liegt die Chance auf mindestens einen Treffer bei 87,5 %. Die Simulation zählt 1.000 neue Drehungen und lässt den Verlauf unverändert."
+    "learn": "Bei gleichbleibenden Gewichten beträgt die Chance, das Quiz dreimal unabhängig zu verfehlen, 0,5 × 0,5 × 0,5 oder 12,5 %. Damit liegt die Chance auf mindestens einen Treffer bei 87,5 %. Die Simulation zählt 1.000 neue Drehungen und lässt den Verlauf unverändert.",
+    "append": "Zur vorhandenen Liste hinzufügen",
+    "sheetRow": "Zeile {n}",
+    "sameColumn": "Wähle für Namen und Gewichte unterschiedliche Spalten."
   },
   "it": {
     "nav": "Ruota ponderata",
@@ -387,7 +414,10 @@
     ],
     "setup": "Assegna 5 parti al quiz, 3 alla lettura e 2 al disegno. In tutto sono 10 parti. Il quiz occupa metà ruota e ha il 50% di probabilità a ogni giro. La somma dei pesi può essere diversa da 100. Con peso zero escludi una scelta per il momento.",
     "fair": "Copia da Excel le colonne delle scelte e dei pesi. Salta la prima riga se contiene intestazioni. Se hai solo le scelte, imposta tutti i pesi a 1. I nomi uguali mostrano il numero di riga. Quando la ruota si ferma, vince il settore sotto la freccia. La cronologia conserva la probabilità di quel giro.",
-    "learn": "Con pesi invariati, la probabilità che il quiz non esca in tre giri indipendenti è 0,5 × 0,5 × 0,5, cioè il 12,5%. Quindi ha l’87,5% di probabilità di uscire almeno una volta. La simulazione di 1.000 giri calcola un nuovo conteggio senza cambiare la cronologia."
+    "learn": "Con pesi invariati, la probabilità che il quiz non esca in tre giri indipendenti è 0,5 × 0,5 × 0,5, cioè il 12,5%. Quindi ha l’87,5% di probabilità di uscire almeno una volta. La simulazione di 1.000 giri calcola un nuovo conteggio senza cambiare la cronologia.",
+    "append": "Aggiungi alle voci esistenti",
+    "sheetRow": "Riga {n}",
+    "sameColumn": "Scegli colonne diverse per i nomi e i pesi."
   },
   "nl": {
     "nav": "Gewogen rad",
@@ -426,7 +456,10 @@
     ],
     "setup": "Geef de quiz 5 delen, lezen 3 en tekenen 2. Van de 10 delen neemt de quiz precies de helft in. De kans per draai is dus 50%. De gewichten hoeven samen geen 100 te zijn. Met gewicht nul sla je een keuze tijdelijk over.",
     "fair": "Kopieer de kolommen met keuzes en gewichten uit Excel. Sla de bovenste rij over als er koppen in staan. Heb je alleen keuzes, geef ze dan allemaal gewicht 1. Bij gelijke namen staat het rijnummer. Als het rad stilstaat, wijst de pijl bovenaan het winnende vak aan. De geschiedenis bewaart de kans van die draai.",
-    "learn": "Bij gelijke instellingen is de kans om de quiz drie keer achter elkaar te missen 0,5 × 0,5 × 0,5, ofwel 12,5%. De kans op minstens één quiz in die drie draaien is dus 87,5%. De simulatie telt 1.000 nieuwe draaien en houdt je eigen trekkingen apart."
+    "learn": "Bij gelijke instellingen is de kans om de quiz drie keer achter elkaar te missen 0,5 × 0,5 × 0,5, ofwel 12,5%. De kans op minstens één quiz in die drie draaien is dus 87,5%. De simulatie telt 1.000 nieuwe draaien en houdt je eigen trekkingen apart.",
+    "append": "Toevoegen aan de huidige lijst",
+    "sheetRow": "Rij {n}",
+    "sameColumn": "Kies verschillende kolommen voor namen en gewichten."
   },
   "ru": {
     "nav": "Колесо с весами",
@@ -465,7 +498,10 @@
     ],
     "setup": "Дайте викторине 5 долей, чтению 3, рисованию 2. Всего 10 долей, и викторина занимает половину колеса. Вероятность её выпадения за одно вращение равна 50%. Сумма весов может отличаться от 100. Нулевой вес временно исключает вариант.",
     "fair": "Скопируйте из Excel столбцы вариантов и весов. Пропустите первую строку с заголовками. Если есть только названия, задайте всем вес 1. При одинаковых названиях появятся номера строк. После остановки верхняя стрелка укажет результат. В истории останется вероятность на момент розыгрыша.",
-    "learn": "При неизменных весах шанс, что за три независимых вращения викторина ни разу не выпадет, равен 0,5 × 0,5 × 0,5 или 12,5%. Значит, шанс увидеть её хотя бы раз составляет 87,5%. Моделирование 1 000 вращений даёт новый подсчёт и не меняет историю."
+    "learn": "При неизменных весах шанс, что за три независимых вращения викторина ни разу не выпадет, равен 0,5 × 0,5 × 0,5 или 12,5%. Значит, шанс увидеть её хотя бы раз составляет 87,5%. Моделирование 1 000 вращений даёт новый подсчёт и не меняет историю.",
+    "append": "Добавить к текущему списку",
+    "sheetRow": "Строка {n}",
+    "sameColumn": "Выберите разные столбцы для названий и весов."
   },
   "hi": {
     "nav": "भार वाला पहिया",
@@ -504,7 +540,10 @@
     ],
     "setup": "प्रश्नोत्तरी को 5 हिस्से, पढ़ने को 3 और चित्रकारी को 2 हिस्से दें। कुल 10 हिस्सों में प्रश्नोत्तरी को आधा पहिया मिलता है। एक बार में उसकी संभावना 50% है। सभी भारों का जोड़ 100 होना ज़रूरी नहीं है। किसी विकल्प को कुछ समय के लिए हटाने के लिए उसका भार शून्य रखें।",
     "fair": "Excel से विकल्प और भार के कॉलम कॉपी करें। पहली पंक्ति में शीर्षक हो तो उसे छोड़ दें। सिर्फ़ विकल्प हों तो सभी का भार 1 रखें। एक जैसे नामों के साथ पंक्ति नंबर दिखेगा। पहिया रुकने पर ऊपर का तीर नतीजा बताता है। रिकॉर्ड में उसी समय की संभावना रहती है।",
-    "learn": "भार बदले बिना तीन स्वतंत्र बार घुमाने पर प्रश्नोत्तरी कभी न आने की संभावना 0.5 × 0.5 × 0.5 यानी 12.5% है। इसलिए कम से कम एक बार आने की संभावना 87.5% है। 1,000 बार के प्रयोग में नई गिनती दिखती है और पिछले नतीजे सुरक्षित रहते हैं।"
+    "learn": "भार बदले बिना तीन स्वतंत्र बार घुमाने पर प्रश्नोत्तरी कभी न आने की संभावना 0.5 × 0.5 × 0.5 यानी 12.5% है। इसलिए कम से कम एक बार आने की संभावना 87.5% है। 1,000 बार के प्रयोग में नई गिनती दिखती है और पिछले नतीजे सुरक्षित रहते हैं।",
+    "append": "मौजूदा सूची में जोड़ें",
+    "sheetRow": "पंक्ति {n}",
+    "sameColumn": "नाम और भार के लिए अलग-अलग कॉलम चुनें।"
   },
   "ar": {
     "nav": "عجلة مرجّحة",
@@ -543,7 +582,10 @@
     ],
     "setup": "خصص 5 حصص للمسابقة و3 للقراءة وحصتين للرسم. المجموع 10 حصص فتشغل المسابقة نصف العجلة واحتمال ظهورها في كل دورة 50٪. لا يشترط أن يكون مجموع الأوزان 100. لاستبعاد خيار مؤقتًا اجعل وزنه صفرًا.",
     "fair": "انسخ عمودي الخيارات والأوزان من Excel. تخطَّ الصف الأول إذا كان يحتوي على عناوين. إذا كان لديك عمود خيارات فقط فاجعل كل الأوزان 1. يظهر رقم الصف بجانب الأسماء المتطابقة. عند توقف العجلة يحدد السهم العلوي القطاع الفائز ويحفظ السجل احتمال الفوز في تلك اللحظة.",
-    "learn": "مع ثبات الأوزان يكون احتمال عدم ظهور المسابقة في ثلاث دورات مستقلة 0.5 × 0.5 × 0.5 أي 12.5٪. لذلك فإن احتمال ظهورها مرة واحدة على الأقل هو 87.5٪. تعرض محاكاة 1,000 دورة إحصاءً جديدًا دون تعديل سجل السحب."
+    "learn": "مع ثبات الأوزان يكون احتمال عدم ظهور المسابقة في ثلاث دورات مستقلة 0.5 × 0.5 × 0.5 أي 12.5٪. لذلك فإن احتمال ظهورها مرة واحدة على الأقل هو 87.5٪. تعرض محاكاة 1,000 دورة إحصاءً جديدًا دون تعديل سجل السحب.",
+    "append": "إضافة إلى العناصر الحالية",
+    "sheetRow": "الصف {n}",
+    "sameColumn": "اختر عمودين مختلفين للأسماء والأوزان."
   },
   "id": {
     "nav": "Roda berbobot",
@@ -582,7 +624,10 @@
     ],
     "setup": "Beri kuis 5 bagian, membaca 3 dan menggambar 2. Dari total 10 bagian, kuis menempati separuh roda dan memiliki peluang 50% pada setiap putaran. Jumlah bobot tidak harus 100. Atur bobot menjadi nol untuk mengeluarkan suatu pilihan sementara.",
     "fair": "Salin kolom pilihan dan bobot dari Excel. Lewati baris pertama jika berisi judul. Untuk satu kolom pilihan saja, beri semua bobot 1. Nama yang sama menampilkan nomor baris. Saat roda berhenti, panah di atas menunjukkan pemenang. Riwayat mencatat peluang saat itu.",
-    "learn": "Dengan bobot tetap, peluang kuis tidak muncul dalam tiga putaran independen adalah 0,5 × 0,5 × 0,5 atau 12,5%. Jadi peluang kuis muncul setidaknya sekali adalah 87,5%. Simulasi 1.000 putaran menghitung hasil baru tanpa mengubah riwayat undian."
+    "learn": "Dengan bobot tetap, peluang kuis tidak muncul dalam tiga putaran independen adalah 0,5 × 0,5 × 0,5 atau 12,5%. Jadi peluang kuis muncul setidaknya sekali adalah 87,5%. Simulasi 1.000 putaran menghitung hasil baru tanpa mengubah riwayat undian.",
+    "append": "Tambahkan ke daftar saat ini",
+    "sheetRow": "Baris {n}",
+    "sameColumn": "Pilih kolom yang berbeda untuk nama dan bobot."
   },
   "tr": {
     "nav": "Ağırlıklı çark",
@@ -621,7 +666,10 @@
     ],
     "setup": "Bilgi yarışmasına 5, okumaya 3, resme 2 pay verin. Toplam 10 payın yarısı bilgi yarışmasına aittir ve her turda seçilme olasılığı %50 olur. Ağırlıkların toplamının 100 olması gerekmez. Bir seçeneği geçici olarak dışarıda bırakmak için ağırlığını sıfırlayın.",
     "fair": "Excel'den seçenek ve ağırlık sütunlarını kopyalayın. İlk satırda başlık varsa atlayın. Yalnızca seçenek sütununu kullanıyorsanız tüm ağırlıkları 1 yapın. Aynı adlar satır numaralarıyla ayrılır. Çark durduğunda üstteki ok sonucu gösterir. O andaki olasılık geçmişte saklanır.",
-    "learn": "Ağırlıklar değişmediğinde birbirinden bağımsız üç turda bilgi yarışmasının hiç çıkmama olasılığı 0,5 × 0,5 × 0,5 yani %12,5 olur. En az bir kez çıkma olasılığı %87,5'tir. 1.000 turluk deneme yeni sonuçları sayar ve çekiliş geçmişini değiştirmez."
+    "learn": "Ağırlıklar değişmediğinde birbirinden bağımsız üç turda bilgi yarışmasının hiç çıkmama olasılığı 0,5 × 0,5 × 0,5 yani %12,5 olur. En az bir kez çıkma olasılığı %87,5'tir. 1.000 turluk deneme yeni sonuçları sayar ve çekiliş geçmişini değiştirmez.",
+    "append": "Mevcut listeye ekle",
+    "sheetRow": "{n}. satır",
+    "sameColumn": "Ad ve ağırlık için farklı sütunlar seçin."
   },
   "vi": {
     "nav": "Vòng quay có trọng số",
@@ -660,7 +708,10 @@
     ],
     "setup": "Chia 5 phần cho đố vui, 3 phần cho đọc sách và 2 phần cho vẽ tranh. Trong tổng số 10 phần, đố vui chiếm nửa vòng quay và có xác suất 50% mỗi lần quay. Tổng trọng số không cần bằng 100. Đặt trọng số bằng 0 để tạm bỏ qua một lựa chọn.",
     "fair": "Sao chép cột lựa chọn và cột trọng số từ Excel. Bỏ qua dòng đầu nếu có tiêu đề. Khi chỉ có một cột lựa chọn, đặt mọi trọng số bằng 1. Tên trùng được phân biệt bằng số dòng. Khi vòng quay dừng, mũi tên phía trên chỉ vào kết quả. Lịch sử giữ lại xác suất lúc quay.",
-    "learn": "Nếu giữ nguyên trọng số, xác suất cả ba lượt quay độc lập đều không trúng đố vui là 0,5 × 0,5 × 0,5 hay 12,5%. Vậy xác suất trúng ít nhất một lần là 87,5%. Mô phỏng 1.000 lượt tạo thống kê mới và giữ nguyên lịch sử quay."
+    "learn": "Nếu giữ nguyên trọng số, xác suất cả ba lượt quay độc lập đều không trúng đố vui là 0,5 × 0,5 × 0,5 hay 12,5%. Vậy xác suất trúng ít nhất một lần là 87,5%. Mô phỏng 1.000 lượt tạo thống kê mới và giữ nguyên lịch sử quay.",
+    "append": "Thêm vào danh sách hiện tại",
+    "sheetRow": "Hàng {n}",
+    "sameColumn": "Chọn hai cột khác nhau cho tên và trọng số."
   },
   "th": {
     "nav": "วงล้อถ่วงน้ำหนัก",
@@ -699,6 +750,9 @@
     ],
     "setup": "กำหนดให้ตอบคำถามมี 5 ส่วน อ่านหนังสือ 3 ส่วน และวาดภาพ 2 ส่วน รวมเป็น 10 ส่วน กิจกรรมตอบคำถามจึงมีพื้นที่ครึ่งวงล้อและมีโอกาสออก 50% ต่อการหมุน น้ำหนักรวมไม่จำเป็นต้องเป็น 100 ถ้าจะพักตัวเลือกใดชั่วคราวให้ตั้งน้ำหนักเป็นศูนย์",
     "fair": "คัดลอกคอลัมน์ตัวเลือกและน้ำหนักจาก Excel ข้ามแถวแรกหากเป็นหัวตาราง ถ้ามีเฉพาะคอลัมน์ตัวเลือกให้ตั้งน้ำหนักทั้งหมดเป็น 1 ชื่อที่ซ้ำกันจะมีหมายเลขแถวกำกับ เมื่อวงล้อหยุด ลูกศรด้านบนจะชี้ผลลัพธ์ ประวัติจะเก็บโอกาส ณ เวลาที่หมุนไว้",
-    "learn": "เมื่อใช้น้ำหนักเดิมและหมุนอย่างอิสระสามครั้ง โอกาสที่ตอบคำถามจะไม่ออกเลยคือ 0.5 × 0.5 × 0.5 หรือ 12.5% ดังนั้นโอกาสออกอย่างน้อยหนึ่งครั้งคือ 87.5% การจำลอง 1,000 ครั้งจะนับผลชุดใหม่โดยไม่เปลี่ยนประวัติการสุ่ม"
+    "learn": "เมื่อใช้น้ำหนักเดิมและหมุนอย่างอิสระสามครั้ง โอกาสที่ตอบคำถามจะไม่ออกเลยคือ 0.5 × 0.5 × 0.5 หรือ 12.5% ดังนั้นโอกาสออกอย่างน้อยหนึ่งครั้งคือ 87.5% การจำลอง 1,000 ครั้งจะนับผลชุดใหม่โดยไม่เปลี่ยนประวัติการสุ่ม",
+    "append": "เพิ่มในรายการเดิม",
+    "sheetRow": "แถวที่ {n}",
+    "sameColumn": "เลือกคอลัมน์ชื่อและน้ำหนักแยกกัน"
   }
 }

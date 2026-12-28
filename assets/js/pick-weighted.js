@@ -203,15 +203,32 @@
   times.onchange=renderStats;
   $('ww-run').onclick=()=>{observed=W.experiment(model,1000,RLTRandom.index);renderStats()};
   const dialog=$('ww-choose'),nameCol=$('ww-name-col'),weightCol=$('ww-weight-col'),skip=$('ww-skip'),bulk=$('ww-bulk');
+  const append=$('ww-append'),help=$('ww-help');
   let data=[];
-  const imported=()=>W.importRows(data,Number(nameCol.value),Number(weightCol.value),skip.checked);
+  function importPlan(){
+    const a=Number(nameCol.value),b=Number(weightCol.value);
+    if(!data.length)return {};
+    if(a===b)return {error:t.sameColumn};
+    const current=append.checked?inputs():[];
+    const lines=[],values=W.importRows(data,a,b,skip.checked,lines);
+    if(!values.length||current.length+values.length>W.limit)return {error:t.range};
+    const next=current.concat(values);
+    const problem=W.compile(next).errors[0];
+    if(problem){
+      const source=lines[problem.i-current.length];
+      const label=source?t.sheetRow.replace('{n}',source)+' · ':problem.i!=null?t.item+' '+(problem.i+1)+' · ':'';
+      return {error:label+t[problem.key]};
+    }
+    return {next};
+  }
   function showImportSize(){
-    const list=imported(),ok=list.length>=1&&list.length<=W.limit;
-    $('ww-apply').disabled=!ok;
-    $('ww-help').textContent=ok?t.item+' · '+list.length:data.length?t.range:'';
+    const {next,error}=importPlan();
+    $('ww-apply').disabled=!next;
+    help.textContent=error||(next?t.item+' · '+next.length:'');
+    help.classList.toggle('ww-invalid',!!error);
   }
   function mapSheet(){
-    data=RPickPaste.rows(bulk.value).filter(row=>row.some(Boolean));
+    data=RPickPaste.rows(bulk.value).map((row,i)=>Object.assign(row,{line:i+1})).filter(row=>row.some(Boolean));
     const top=data[0]||[],width=data.reduce((n,row)=>Math.max(n,row.length),1);
     const fields=top.map(value=>value.trim().toLocaleLowerCase());
     const common=/^(?:항목|이름|선택지|이벤트|항목명|참가자|name|choice|entry|label|item|option|名前|項目|选项|選項|姓名|ชื่อ|nombre|nom)$/iu;
@@ -235,15 +252,17 @@
   }
   function paste(text){
     if(busy||dialog.open)return;
+    append.checked=false;
+    append.parentElement.hidden=example||!rows.children.length;
     bulk.value=text;mapSheet();dialog.showModal();
     if(!text)bulk.focus();
   }
   bulk.oninput=mapSheet;
-  nameCol.onchange=weightCol.onchange=skip.onchange=showImportSize;
+  nameCol.onchange=weightCol.onchange=skip.onchange=append.onchange=showImportSize;
   $('ww-cancel').onclick=()=>dialog.close();
   $('ww-apply').onclick=()=>{
-    const next=imported();
-    if(!next.length||next.length>W.limit)return;
+    const {next}=importPlan();
+    if(!next||busy||!dialog.open)return;
     checkpoint();dialog.close();replace(next);rows.scrollTop=0;
   };
   dialog.onclose=()=>{bulk.value='';data=[];nameCol.replaceChildren();weightCol.replaceChildren()};

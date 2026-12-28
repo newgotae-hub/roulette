@@ -40,6 +40,7 @@ ${button('ww-run',t.experiment,'shuffle')}</div></div>
 <textarea id="ww-bulk" dir="auto" aria-label="${esc(t.paste)}" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>${esc(t.nameCol)}<select id="ww-name-col"></select></label><label>${esc(t.weightCol)}<select id="ww-weight-col"></select></label>
 <label class="ev-check"><input type="checkbox" id="ww-skip">${esc(t.skip)}</label>
+<label class="ev-check" hidden><input type="checkbox" id="ww-append">${esc(t.append)}</label>
 <p id="ww-help" role="status"></p>
 <div class="ev-actions">${button('ww-cancel',t.cancel)}${button('ww-apply',t.apply,'check',false,'ev-main')}</div></dialog>
 ${confirmDialog(t)}`;

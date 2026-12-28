@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Review weighted Excel imports before replacing entries
+
+- Flag missing names, invalid weights, identical columns and over-limit imports before applying changes. Preserve source line numbers, omit repeated headers only when requested, and support optional appending with undo in all 18 languages. Verified 234 mobile checks and 49,824 pointer cases.
+
 ### Clear and undo number draw records independently of the pool
 
 - Confirm bulk deletion with the number of rounds. Allow multiple undos even after new draws, preserving order, export state and remaining eligibility. Verified 198 assertions across 18 languages and three viewport widths.

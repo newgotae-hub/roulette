@@ -74,10 +74,19 @@
     }
     return counts;
   }
-  function importRows(data,nameCol,weightCol,skip){
+  function importRows(data,nameCol,weightCol,skip,lines=[]){
     if(!Array.isArray(data)||nameCol===weightCol||nameCol<0)return [];
-    return data.slice(skip?1:0).filter(row=>row[nameCol]?.trim())
-      .map(row=>({name:row[nameCol].trim(),weight:weightCol<0?'1':(row[weightCol]||'').trim()}));
+    const header=data[0],values=[];
+    for(let i=skip?1:0;i<data.length;i++){
+      const row=data[i];
+      if(skip&&row.length===header.length&&row.every((x,j)=>x===header[j]))continue;
+      const name=(row[nameCol]||'').trim(),weight=weightCol<0?'1':(row[weightCol]||'').trim();
+      // Never discard a weight just because its label is missing.
+      if(!name&&(weightCol<0||!weight))continue;
+      values.push({name,weight});lines.push(row.line??i+1);
+      if(values.length>limit)break;
+    }
+    return values;
   }
   function read(raw){
     if(!raw||!Array.isArray(raw.rows)||raw.rows.length>limit||!raw.rows.every(r=>r&&typeof r.name==='string'&&typeof r.weight==='string'&&r.weight.length<=64))return null;

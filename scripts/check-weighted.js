@@ -39,7 +39,7 @@ for(const [t,v] of [['1',100],['1.2',120],['.05',5],['0',0],['1,25',125],['５�
   ['0.001',null],['1e3',null],['1,000',null],['',null],['-1',null],['∞',null],['10000.01',null],['+2',null],['2%%',null]]){
   assert.equal(W.ticks(t),v);
 }
-assert.deepEqual(W.importRows([['Weight','Name'],['2','Lee A'],['2',''],['','Lee B']],1,0,true),[{name:'Lee A',weight:'2'},{name:'Lee B',weight:''}]);
+assert.deepEqual(W.importRows([['Weight','Name'],['2','Lee A'],['2',''],['','Lee B']],1,0,true),[{name:'Lee A',weight:'2'},{name:'',weight:'2'},{name:'Lee B',weight:''}]);
 assert.deepEqual(W.importRows(data,0,-1,false).map(r=>r.weight),['1','1','1']);
 assert.equal(W.compile([{name:'X',weight:'0'}]).errors[0].key,'zero');
 assert.equal(W.compile([{name:'X',weight:'3'},{name:'X',weight:'2'}]).items[1].label,'2 · X');
@@ -51,3 +51,9 @@ const saved={rows:a,history:[{label:'A',units:500,total:1000}],duration:5};
 assert.deepEqual(W.read(saved),saved);
 for(const bad of [{rows:[]},{rows:[{name:'',weight:'0'}]},{duration:19},{history:[{label:'x',units:9,total:7}]}])assert.equal(W.read({...saved,...bad}),null);
 console.log('Weighted wheel:',draws,'pointer checks, decimal parsing, 200 sectors, exact odds, independent experiments and file validation passed.');
+
+const header=['Weight','Name'],lines=[];
+const imported=W.importRows([header,['2','A'],['',''],header,['3','']],1,0,true,lines);
+assert.deepEqual(lines,[2,5]);
+assert.deepEqual(W.compile(imported).errors,[{key:'invalidName',i:1}]);
+assert.equal(W.importRows([header,header],1,0,false).length,2);
