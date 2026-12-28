@@ -765,6 +765,9 @@
   }
 
   function renderSummary(result) {
+    dismissManual();
+    shareOption.hidden=!result||!(result.parsed.scoredCount||state.memberScoreInputs.some(team=>team.some(v=>v.trim())));
+    if(shareOption.hidden)includeScores.checked=false;
     ensureScoreUi();
     updateScoreToggleButton();
     let note = document.getElementById("team-result-note");
@@ -793,6 +796,7 @@
   }
 
   function renderTeams(result) {
+    includeScores.checked=false;
     if (!result) {
       ui.emptyState.classList.remove("hidden");
       ui.teamGrid.innerHTML = "";
@@ -1189,6 +1193,7 @@
   function exportCsv() {
     if (!state.result) return;
     const scoreboard = computeScoreboard(state.result);
+    const include=includeScores.checked;
     const rows = [["team_no", "team_label", "member_name", "score", "score_input", "team_size", "team_total", "mode", "generated_at", "member_match_score", "team_match_average", "team_match_total", "winner_status"]];
     state.result.teams.forEach((team, index) => {
       const teamStat = scoreboard.teamStats[index];
@@ -1200,16 +1205,16 @@
           index + 1,
           formatTeamLabel(index),
           member.name,
-          member.score,
-          member.hasScore ? "yes" : "no",
+          include?member.score:"",
+          include?(member.hasScore?"yes":"no"):"",
           team.members.length,
-          team.total,
+          include?team.total:"",
           state.exchanged ? "manual" : state.result.effectiveMode,
           state.result.generatedAt,
-          teamStat.memberValues[memberIndex] === null ? "" : teamStat.memberValues[memberIndex],
-          teamStat.average === null ? "" : teamStat.average,
-          teamStat.enteredCount > 0 ? teamStat.total : "",
-          winnerStatus
+          !include||teamStat.memberValues[memberIndex] === null ? "" : teamStat.memberValues[memberIndex],
+          !include||teamStat.average === null ? "" : teamStat.average,
+          include&&teamStat.enteredCount > 0 ? teamStat.total : "",
+          include?winnerStatus:""
         ]);
       });
     });
@@ -1218,31 +1223,44 @@
     showToast(t("toastCsvSaved"));
   }
 
-  function fallbackCopy(text) {
-    const area = document.createElement("textarea");
-    area.value = text;
-    area.setAttribute("readonly", "readonly");
-    area.style.position = "fixed";
-    area.style.top = "-9999px";
-    document.body.appendChild(area);
-    area.select();
-    document.execCommand("copy");
-    area.remove();
+  const includeScores=document.createElement('input');
+  const shareOption=document.createElement('label');
+  const manualLabel=document.createElement('label');
+  const manual=document.createElement('textarea');
+  includeScores.id='tm-copy-scores';includeScores.type='checkbox';
+  includeScores.autocomplete='off';includeScores.checked=false;
+  shareOption.id='tm-score-setting';shareOption.hidden=true;
+  shareOption.append(includeScores,editorText.copyScores);
+  manual.id='tm-manual';manual.readOnly=true;manual.dir='auto';
+  manual.dataset.clarityMask='true';
+  manualLabel.id='tm-manual-label';manualLabel.hidden=true;
+  manualLabel.append(editorText.copyPrompt,manual);
+  ui.teamGrid.before(shareOption,manualLabel);
+  let copyVersion=0;
+  function dismissManual(){
+    copyVersion++;
+    manualLabel.hidden=true;manual.value='';
   }
+  manual.onblur=dismissManual;
+  manual.onkeydown=event=>{
+    if(event.key==='Escape'){event.preventDefault();ui.copyBtn.focus()}
+  };
+  includeScores.onchange=dismissManual;
 
   async function copyResults() {
-    if (!state.result) return;
-    const text = buildPlainText(state.result);
-    try {
-      if (navigator.clipboard && window.isSecureContext) {
-        await navigator.clipboard.writeText(text);
-      } else {
-        fallbackCopy(text);
-      }
-      showToast(t("toastCopied"));
-    } catch (error) {
-      fallbackCopy(text);
-      showToast(t("toastCopied"));
+    if(!state.result)return;
+    dismissManual();
+    const version=copyVersion;
+    const text=includeScores.checked?buildPlainText(state.result):state.result.teams.map((team,i)=>
+      [formatTeamLabel(i),...team.members.map(member=>'• '+member.name)].join('\n')
+    ).join('\n\n');
+    try{
+      await navigator.clipboard.writeText(text);
+      if(version===copyVersion)showToast(t("toastCopied"));
+    }catch{
+      if(version!==copyVersion)return;
+      manual.value=text;manualLabel.hidden=false;
+      manual.focus();manual.select();
     }
   }
 

@@ -253,3 +253,10 @@ html[lang=ko] :is(.tm-dialog,.tm-guide){word-break:keep-all;overflow-wrap:anywhe
 }
 
 #team-grid input[data-member-score-input][aria-invalid="true"]{border:2px solid #a83722;background:#fff7f4;color:#852d1e}
+
+#team-results-panel :is(#tm-score-setting,#tm-manual-label)[hidden]{display:none}
+#tm-score-setting,#tm-manual-label{color:#37475b;font-size:14px;line-height:1.45}
+#tm-score-setting{display:flex;align-items:center;gap:9px;min-height:44px;margin-top:5px;cursor:pointer}
+#tm-copy-scores{flex:none;width:18px;height:18px;accent-color:#24364e}
+#tm-manual-label{display:block;margin-block:8px}
+#tm-manual{display:block;margin-top:6px;width:100%;min-height:124px;padding:10px;border:1px solid #b9c4ce;border-radius:10px;font-size:16px}

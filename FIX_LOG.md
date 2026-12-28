@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Team sharing defaults
+
+- Copy only team titles and names by default, and leave score columns empty in CSV. Offer explicit opt-in for scores. When clipboard access is denied, select the actual text instead of reporting success.
+
 ### Read local team scores
 
 - Read full-width, Arabic, Persian, Devanagari and Thai digits in score cells. Recognize grouped decimals and flag malformed match scores in 18 languages instead of merging separators into an unintended number.
