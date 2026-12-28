@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Filter claim sheets and export all matching rows
+
+- Add exact lookup and repeated-code filters with undo and language continuity. Keep full Excel separate from filtered Excel and reuse the print selection across pages.
+
 ### Use concrete roster and numbered wheel examples
 
 - Describe names with spaces and a 26-entry wheel in each locale using the actual controls.

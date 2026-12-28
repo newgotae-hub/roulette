@@ -28,7 +28,7 @@ function guide(lang){
 <input type="search" id="rec-search" placeholder="${esc(t.search)}" aria-label="${esc(t.search)}" autocomplete="off" spellcheck="false">
 <select id="rec-state" aria-label="${esc(t.claim)}"><option value="-1">${esc(t.all)}</option>${options}</select>
 </div>
-<p id="rec-repeat" hidden></p>
+<div class="gp-actions rec-options"><label><input id="rec-exact" type="checkbox">${esc(require("./exact-match.json")[lang])}</label><label id="rec-dups" hidden><input id="rec-only" type="checkbox"><span id="rec-repeat"></span></label><button type="button" id="rec-filtered" hidden></button></div>
 <div class="rec-head" aria-hidden="true"><span>${esc(r[1])} · ${esc(r[3])}</span><span>${esc(r[2])}</span><span>${esc(t.prize)}</span><span>${esc(t.claim)}</span></div>
 <ol id="rec-rows"></ol>
 <p id="rec-none" hidden>${esc(t.empty)}</p>

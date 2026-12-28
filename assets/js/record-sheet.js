@@ -55,12 +55,17 @@
     }
     return {counts,duplicates,next:last+1};
   }
-  function filter(rows,needle,status,lang){
+  function filter(rows,needle,status,lang,exact=false,repeated=false){
+    const duplicates=repeated?count(rows).duplicates:null;
     const query=needle.trim().toLocaleLowerCase(lang);
     const indices=[];
     rows.forEach(([round,code,time,prize,claim],i)=>{
       if(status!==-1&&status!==claim)return;
-      if(query&&![code,prize].some(v=>v.toLocaleLowerCase(lang).includes(query)))return;
+      if(duplicates&&!duplicates.has(code))return;
+      if(query&&![code,prize].some(v=>{
+        const term=v.toLocaleLowerCase(lang);
+        return exact?term.trim()===query:term.includes(query);
+      }))return;
       indices.push(i);
     });
     return indices;

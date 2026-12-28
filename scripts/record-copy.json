@@ -20,9 +20,10 @@
     "sample": "예시 불러오기",
     "empty": "표시할 기록이 없습니다.",
     "export": "전체 엑셀 저장",
-    "tip": "미응답자가 나오면 원래 기록은 남기고 예비 당첨자를 다음 회차에 추가하세요. 필터를 걸어도 엑셀에는 전체 기록이 들어갑니다. 이 화면을 떠나기 전에 저장하세요.",
+    "tip": "미응답자가 나오면 원래 기록은 남기고 예비 당첨자를 다음 회차에 추가하세요. 이 화면을 떠나기 전에 저장하세요.",
     "sign": "서명",
-    "blocked": "기록을 옮길 수 없어 현재 화면을 유지했습니다. 언어를 바꾸기 전에 엑셀로 저장하세요."
+    "blocked": "기록을 옮길 수 없어 현재 화면을 유지했습니다. 언어를 바꾸기 전에 엑셀로 저장하세요.",
+    "filtered": "검색 결과만 엑셀 저장"
   },
   "en": {
     "send": "Manage winners",
@@ -45,9 +46,10 @@
     "sample": "Try an example",
     "empty": "No records to show.",
     "export": "Save all to Excel",
-    "tip": "If a winner does not respond, keep the original entry and add the alternate in the next round. Excel includes all rows even when a filter is active. Save before leaving this page.",
+    "tip": "If a winner does not respond, keep the original entry and add the alternate in the next round. Save before leaving this page.",
     "sign": "Signature",
-    "blocked": "Your records couldn’t be transferred. Save them to Excel before changing languages."
+    "blocked": "Your records couldn’t be transferred. Save them to Excel before changing languages.",
+    "filtered": "Export matches to Excel"
   },
   "ja": {
     "send": "当選記録を管理",
@@ -70,9 +72,10 @@
     "sample": "例を試す",
     "empty": "表示する記録はありません。",
     "export": "全件をExcelで保存",
-    "tip": "返答がない場合は元の記録を残し、次の回に補欠当選者を追加します。絞り込み中でもExcelには全件が入ります。ページを離れる前に保存してください。",
+    "tip": "返答がない場合は元の記録を残し、次の回に補欠当選者を追加します。ページを離れる前に保存してください。",
     "sign": "受取サイン",
-    "blocked": "記録を引き継げませんでした。言語を変更する前にExcelに保存してください。"
+    "blocked": "記録を引き継げませんでした。言語を変更する前にExcelに保存してください。",
+    "filtered": "絞り込み結果をExcelで保存"
   },
   "zh-cn": {
     "send": "管理中奖记录",
@@ -95,9 +98,10 @@
     "sample": "加载示例",
     "empty": "没有可显示的记录。",
     "export": "全部保存到 Excel",
-    "tip": "中奖者未回复时，保留原记录，在下一轮添加候补者。即使筛选了列表，Excel 也会包含全部记录。离开页面前请保存。",
+    "tip": "中奖者未回复时，保留原记录，在下一轮添加候补者。离开页面前请保存。",
     "sign": "签名",
-    "blocked": "无法转移记录。请先保存为 Excel 文件，再切换语言。"
+    "blocked": "无法转移记录。请先保存为 Excel 文件，再切换语言。",
+    "filtered": "将筛选结果导出为 Excel"
   },
   "zh-tw": {
     "send": "管理中獎紀錄",
@@ -120,9 +124,10 @@
     "sample": "載入範例",
     "empty": "目前沒有符合的紀錄。",
     "export": "全部儲存為 Excel",
-    "tip": "中獎者未回覆時，保留原紀錄並在下一輪加入候補者。即使套用篩選，Excel 仍會包含所有紀錄。離開頁面前請先儲存。",
+    "tip": "中獎者未回覆時，保留原紀錄並在下一輪加入候補者。離開頁面前請先儲存。",
     "sign": "簽名",
-    "blocked": "無法轉移紀錄。請先儲存為 Excel 檔案，再切換語言。"
+    "blocked": "無法轉移紀錄。請先儲存為 Excel 檔案，再切換語言。",
+    "filtered": "將篩選結果匯出為 Excel"
   },
   "es": {
     "send": "Gestionar ganadores",
@@ -145,9 +150,10 @@
     "sample": "Ver ejemplo",
     "empty": "No hay registros para mostrar.",
     "export": "Guardar todo en Excel",
-    "tip": "Si alguien no responde, conserva su registro y añade al suplente en la ronda siguiente. El archivo incluye todas las filas, incluso con un filtro activo. Guarda antes de salir.",
+    "tip": "Si alguien no responde, conserva su registro y añade al suplente en la ronda siguiente. Guarda antes de salir.",
     "sign": "Firma",
-    "blocked": "No se pudieron transferir los registros. Guárdalos en Excel antes de cambiar de idioma."
+    "blocked": "No se pudieron transferir los registros. Guárdalos en Excel antes de cambiar de idioma.",
+    "filtered": "Exportar resultados a Excel"
   },
   "pt-br": {
     "send": "Gerenciar vencedores",
@@ -170,9 +176,10 @@
     "sample": "Ver exemplo",
     "empty": "Nenhum registro para mostrar.",
     "export": "Salvar tudo no Excel",
-    "tip": "Se alguém não responder, mantenha o registro e inclua o suplente na rodada seguinte. A planilha inclui todas as linhas mesmo com filtros. Salve antes de sair.",
+    "tip": "Se alguém não responder, mantenha o registro e inclua o suplente na rodada seguinte. Salve antes de sair.",
     "sign": "Assinatura",
-    "blocked": "Não foi possível transferir os registros. Salve-os no Excel antes de mudar o idioma."
+    "blocked": "Não foi possível transferir os registros. Salve-os no Excel antes de mudar o idioma.",
+    "filtered": "Exportar resultados para Excel"
   },
   "fr": {
     "send": "Gérer les gagnants",
@@ -195,9 +202,10 @@
     "sample": "Voir un exemple",
     "empty": "Aucune ligne à afficher.",
     "export": "Tout enregistrer dans Excel",
-    "tip": "En cas de silence, gardez la ligne initiale et ajoutez le suppléant au tour suivant. Excel contient toutes les lignes, même avec un filtre actif. Enregistrez avant de quitter la page.",
+    "tip": "En cas de silence, gardez la ligne initiale et ajoutez le suppléant au tour suivant. Enregistrez avant de quitter la page.",
     "sign": "Signature",
-    "blocked": "Le transfert a échoué. Enregistrez les données dans Excel avant de changer de langue."
+    "blocked": "Le transfert a échoué. Enregistrez les données dans Excel avant de changer de langue.",
+    "filtered": "Exporter les résultats vers Excel"
   },
   "de": {
     "send": "Gewinner verwalten",
@@ -220,9 +228,10 @@
     "sample": "Beispiel laden",
     "empty": "Keine passenden Einträge.",
     "export": "Alle als Excel speichern",
-    "tip": "Bleibt eine Antwort aus, behalte die erste Zeile und trage die Ersatzperson in der nächsten Runde ein. Die Excel-Datei enthält auch bei aktivem Filter alle Zeilen. Speichere vor dem Verlassen der Seite.",
+    "tip": "Bleibt eine Antwort aus, behalte die erste Zeile und trage die Ersatzperson in der nächsten Runde ein. Speichere vor dem Verlassen der Seite.",
     "sign": "Unterschrift",
-    "blocked": "Die Einträge konnten nicht übernommen werden. Speichere sie vor dem Sprachwechsel als Excel-Datei."
+    "blocked": "Die Einträge konnten nicht übernommen werden. Speichere sie vor dem Sprachwechsel als Excel-Datei.",
+    "filtered": "Treffer als Excel-Datei speichern"
   },
   "it": {
     "send": "Gestisci vincitori",
@@ -245,9 +254,10 @@
     "sample": "Prova esempio",
     "empty": "Nessun dato da mostrare.",
     "export": "Salva tutto in Excel",
-    "tip": "Se un vincitore non risponde, conserva la riga e aggiungi la riserva al turno seguente. Il file include tutte le righe anche con i filtri attivi. Salva prima di uscire.",
+    "tip": "Se un vincitore non risponde, conserva la riga e aggiungi la riserva al turno seguente. Salva prima di uscire.",
     "sign": "Firma",
-    "blocked": "Impossibile trasferire i dati. Salvali in Excel prima di cambiare lingua."
+    "blocked": "Impossibile trasferire i dati. Salvali in Excel prima di cambiare lingua.",
+    "filtered": "Esporta i risultati in Excel"
   },
   "nl": {
     "send": "Winnaars beheren",
@@ -270,9 +280,10 @@
     "sample": "Voorbeeld laden",
     "empty": "Geen regels om te tonen.",
     "export": "Alles in Excel opslaan",
-    "tip": "Als een winnaar niet reageert, bewaar dan de regel en voeg de reservewinnaar toe in de volgende ronde. Ook met een filter bevat het Excel-bestand alle regels. Sla op voordat je vertrekt.",
+    "tip": "Als een winnaar niet reageert, bewaar dan de regel en voeg de reservewinnaar toe in de volgende ronde. Sla op voordat je vertrekt.",
     "sign": "Handtekening",
-    "blocked": "De gegevens konden niet worden overgezet. Sla ze op in Excel voordat je de taal wijzigt."
+    "blocked": "De gegevens konden niet worden overgezet. Sla ze op in Excel voordat je de taal wijzigt.",
+    "filtered": "Filterresultaten opslaan in Excel"
   },
   "ar": {
     "send": "إدارة الفائزين",
@@ -295,9 +306,10 @@
     "sample": "عرض مثال",
     "empty": "لا توجد سجلات لعرضها.",
     "export": "حفظ الكل في Excel",
-    "tip": "إذا لم يردّ الفائز، احتفظ بسجله وأضف البديل في الجولة التالية. يتضمن ملف Excel جميع الصفوف حتى بعد التصفية. احفظ الملف قبل مغادرة الصفحة.",
+    "tip": "إذا لم يردّ الفائز، احتفظ بسجله وأضف البديل في الجولة التالية. احفظ الملف قبل مغادرة الصفحة.",
     "sign": "التوقيع",
-    "blocked": "تعذّر نقل السجلات. احفظها في ملف Excel قبل تغيير اللغة."
+    "blocked": "تعذّر نقل السجلات. احفظها في ملف Excel قبل تغيير اللغة.",
+    "filtered": "تصدير النتائج المصفّاة إلى Excel"
   },
   "hi": {
     "send": "विजेताओं का रिकॉर्ड",
@@ -320,9 +332,10 @@
     "sample": "उदाहरण देखें",
     "empty": "दिखाने के लिए कोई रिकॉर्ड नहीं।",
     "export": "सब Excel में सहेजें",
-    "tip": "विजेता का जवाब न आए तो उसका रिकॉर्ड रखें और अगले दौर में वैकल्पिक विजेता जोड़ें। फ़िल्टर लगा हो तब भी Excel में सभी पंक्तियाँ आती हैं। पेज छोड़ने से पहले सहेजें।",
+    "tip": "विजेता का जवाब न आए तो उसका रिकॉर्ड रखें और अगले दौर में वैकल्पिक विजेता जोड़ें। पेज छोड़ने से पहले सहेजें।",
     "sign": "हस्ताक्षर",
-    "blocked": "रिकॉर्ड ट्रांसफ़र नहीं हो सके। भाषा बदलने से पहले उन्हें Excel में सेव करें।"
+    "blocked": "रिकॉर्ड ट्रांसफ़र नहीं हो सके। भाषा बदलने से पहले उन्हें Excel में सेव करें।",
+    "filtered": "फ़िल्टर किए गए नतीजे Excel में सहेजें"
   },
   "ru": {
     "send": "Учёт победителей",
@@ -345,9 +358,10 @@
     "sample": "Загрузить пример",
     "empty": "Нет записей для показа.",
     "export": "Сохранить всё в Excel",
-    "tip": "Если победитель не ответил, оставьте его запись и добавьте резервного победителя в следующем туре. В файл попадут все строки, даже при включённом фильтре. Сохраните его до ухода со страницы.",
+    "tip": "Если победитель не ответил, оставьте его запись и добавьте резервного победителя в следующем туре. Сохраните файл до ухода со страницы.",
     "sign": "Подпись",
-    "blocked": "Не удалось перенести записи. Сохраните их в Excel перед сменой языка."
+    "blocked": "Не удалось перенести записи. Сохраните их в Excel перед сменой языка.",
+    "filtered": "Сохранить выбранные фильтром строки в Excel"
   },
   "id": {
     "send": "Kelola pemenang",
@@ -370,9 +384,10 @@
     "sample": "Coba contoh",
     "empty": "Tidak ada catatan untuk ditampilkan.",
     "export": "Simpan semua ke Excel",
-    "tip": "Jika pemenang tidak merespons, simpan catatannya dan tambahkan cadangan pada putaran berikutnya. File Excel berisi semua baris meski ada filter. Simpan sebelum keluar.",
+    "tip": "Jika pemenang tidak merespons, simpan catatannya dan tambahkan cadangan pada putaran berikutnya. Simpan sebelum keluar.",
     "sign": "Tanda tangan",
-    "blocked": "Catatan tidak dapat dipindahkan. Simpan ke Excel sebelum mengganti bahasa."
+    "blocked": "Catatan tidak dapat dipindahkan. Simpan ke Excel sebelum mengganti bahasa.",
+    "filtered": "Ekspor hasil filter ke Excel"
   },
   "tr": {
     "send": "Kazananları yönet",
@@ -395,9 +410,10 @@
     "sample": "Örnek yükle",
     "empty": "Gösterilecek kayıt yok.",
     "export": "Tümünü Excel’e kaydet",
-    "tip": "Kazanan yanıt vermezse kaydını koruyun ve yedek kişiyi sonraki tura ekleyin. Filtre açıkken de tüm satırlar Excel’e aktarılır. Sayfadan ayrılmadan önce kaydedin.",
+    "tip": "Kazanan yanıt vermezse kaydını koruyun ve yedek kişiyi sonraki tura ekleyin. Sayfadan ayrılmadan önce kaydedin.",
     "sign": "İmza",
-    "blocked": "Kayıtlar aktarılamadı. Dili değiştirmeden önce Excel’e kaydedin."
+    "blocked": "Kayıtlar aktarılamadı. Dili değiştirmeden önce Excel’e kaydedin.",
+    "filtered": "Filtrelenenleri Excel’e aktar"
   },
   "vi": {
     "send": "Quản lý người trúng",
@@ -420,9 +436,10 @@
     "sample": "Xem ví dụ",
     "empty": "Không có bản ghi để hiển thị.",
     "export": "Lưu tất cả vào Excel",
-    "tip": "Nếu người trúng không trả lời, giữ bản ghi cũ và thêm người dự bị ở lượt sau. Tệp Excel chứa mọi dòng kể cả khi đang lọc. Hãy lưu trước khi rời trang.",
+    "tip": "Nếu người trúng không trả lời, giữ bản ghi cũ và thêm người dự bị ở lượt sau. Hãy lưu trước khi rời trang.",
     "sign": "Chữ ký",
-    "blocked": "Không thể chuyển dữ liệu. Hãy lưu vào Excel trước khi đổi ngôn ngữ."
+    "blocked": "Không thể chuyển dữ liệu. Hãy lưu vào Excel trước khi đổi ngôn ngữ.",
+    "filtered": "Xuất kết quả lọc sang Excel"
   },
   "th": {
     "send": "จัดการผู้ชนะ",
@@ -445,8 +462,9 @@
     "sample": "ลองตัวอย่าง",
     "empty": "ไม่มีรายการที่จะแสดง",
     "export": "บันทึกทั้งหมดเป็น Excel",
-    "tip": "หากผู้ชนะไม่ตอบกลับ ให้เก็บรายการเดิมแล้วเพิ่มผู้ชนะสำรองในรอบถัดไป ไฟล์ Excel มีครบทุกแถวแม้เปิดตัวกรองอยู่ บันทึกก่อนออกจากหน้า",
+    "tip": "หากผู้ชนะไม่ตอบกลับ ให้เก็บรายการเดิมแล้วเพิ่มผู้ชนะสำรองในรอบถัดไป บันทึกก่อนออกจากหน้า",
     "sign": "ลายเซ็น",
-    "blocked": "โอนข้อมูลไม่ได้ โปรดบันทึกเป็นไฟล์ Excel ก่อนเปลี่ยนภาษา"
+    "blocked": "โอนข้อมูลไม่ได้ โปรดบันทึกเป็นไฟล์ Excel ก่อนเปลี่ยนภาษา",
+    "filtered": "บันทึกผลที่กรองเป็น Excel"
   }
 }

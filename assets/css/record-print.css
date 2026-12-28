@@ -1,3 +1,6 @@
+.rec-options [hidden]{display:none!important}
+#records .rec-options label{margin:0;cursor:pointer;min-height:36px;display:inline-flex;align-items:center;gap:6px}
+#records #rec-filtered{margin-inline-start:auto;overflow-wrap:anywhere;max-width:100%;white-space:normal;height:auto;min-height:40px}
 .rec-paper{display:none}
 #records .gp-bar .gp-actions{margin:0;flex-wrap:wrap}
 @media print{
