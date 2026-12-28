@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep finished races on deliberate locale changes
+
+- Recover completed simulations once in the same tab using the original start slots and seed. Require identical arrival IDs, times and lanes before showing them. Preserve winner counts and custom prize labels.
+
 ### Choose a winner cutoff before ranked races
 
 - Mark the first N ranked entries from actual simulation results and carry only those entries to the claim sheet. Retain the cutoff on replay and include the marks in exports. Default ranking-only output is unchanged.

@@ -634,36 +634,81 @@
       roster.after(undoPaste);
     }
   });
+  // Restore only a finished round from an intentional same-tab locale change.
+  // No random draws are made here. A subsequent new race always starts fresh.
+  const marks=game=>game.arrivals.map(a=>[a.entry.id,a.lane??null,a.time]);
+  function saveFinish(){
+    if(!round?.done||playing)return null;
+    return {mode,seed:round.config.seed,slots:round.config.entries.map(e=>e.id),
+      results:marks(round),winners:round.winners||0,follow:Number(select.value),
+      rows,rowLabels,sample:!!roster.dataset.example};
+  }
+  function recoverFinish(saved){
+    if(!saved||saved.mode!==mode||problem())return;
+    const {seed,slots,results,winners,follow}=saved,n=list.length;
+    if(!Number.isInteger(seed)||seed<0||seed>0xffffffff||
+       !Array.isArray(slots)||slots.length!==n||new Set(slots).size!==n||
+       !slots.every(i=>Number.isInteger(i)&&i>=0&&i<n)||
+       !Number.isInteger(winners)||winners<0||winners>(ranked()?n:0)||
+       !Array.isArray(results)||!Array.isArray(saved.rows)||saved.rows.length!==n||
+       !saved.rows.every(i=>Number.isInteger(i)&&i>0&&i<=60))return;
+    const labels=saved.rowLabels||report.labels(list,saved.rows);
+    if(!Array.isArray(labels)||labels.length!==n||!labels.every((s,i)=>s===list[i]||s==='#'+saved.rows[i]+' · '+list[i]))return;
+    const entries=slots.map(id=>({id,name:labels[id],row:saved.rows[id],raw:list[id],color:palette[id%palette.length]}));
+    const game=make(false,{...preview.config,entries,seed});
+    for(let i=0;i<5500&&!game.done;i++)game.step();
+    if(!game.done||JSON.stringify(marks(game))!==JSON.stringify(results))return;
+    rows=saved.rows;rowLabels=saved.rowLabels||null;
+    if(mode==='marble'&&Number.isInteger(follow)&&follow>=0&&follow<n){
+      select.value=String(follow);game.follow=follow;
+    }
+    game.winners=winners;
+    round=game;finish(true);
+  }
   // Same-tab language changes keep a user's list off the URL.
   for(const a of document.querySelectorAll('#rp-languages a, .party-modes a, .draw-links a, .rp-header a[href$="/party/"]'))a.addEventListener('click',e=>{
-    if(playing && a.closest('.party-modes')){e.preventDefault();return}
+    if(playing && a.closest('.party-modes,#rp-languages')){e.preventDefault();return}
     if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
     if(a.origin!==location.origin||!copy.routes.includes(a.pathname.split('/').filter(Boolean).at(-1)))return;
-    try{sessionStorage.setItem('rp:party',JSON.stringify({created:Date.now(),ring,speed,sound,busAuto,marketAuto,bus:busAuto&&!renamed.has('bus')?null:groups.bus,market:marketAuto&&!renamed.has('market')?null:groups.market,names:roster.dataset.example?null:list}))}catch{}
+    const locale=a.closest('#rp-languages'),finished=locale?saveFinish():null;
+    try{sessionStorage.setItem('rp:party',JSON.stringify({created:Date.now(),path:a.pathname,
+      finished,places:Object.fromEntries(places),ring,speed,sound,busAuto,marketAuto,bus:busAuto&&!renamed.has('bus')?null:groups.bus,market:marketAuto&&!renamed.has('market')?null:groups.market,names:roster.dataset.example&&!finished?null:list}))}catch{
+      if(locale&&(finished||!roster.dataset.example)){
+        e.preventDefault();setStatus(copy.blocked,true);
+      }
+    }
   });
-  let initial=null;
+  let initial=null,finished=null;
   try{
     const value=sessionStorage.getItem('rp:party');sessionStorage.removeItem('rp:party');
     if(value){
       const saved=JSON.parse(value);
       const {names,created,ring:rule}=saved;
-      if(Date.now()-created<90000){
-        if([.5,1,2,3].includes(saved.speed)){$('speed').textContent=saved.speed+'×';speed=saved.speed}
-        if(typeof saved.sound==='boolean')sound=saved.sound;
-        for(const key of ['market','bus']){
-          const rows=saved[key];
-          if(!Array.isArray(rows)||!rows.length||rows.length>(key==='market'?5:60))continue;
-          if(!rows.every(g=>typeof g?.name==='string'&&Number.isInteger(g.n)&&g.n>0&&g.n<=60))continue;
-          groups[key]=rows;renamed.add(key);
-          if(key==='market')marketAuto=saved.marketAuto===true;else busAuto=saved.busAuto===true&&rows.length===2;
+      const age=Date.now()-created;
+      if(!(age>=0&&age<90000)||saved.path&&saved.path!==location.pathname)throw Error('Expired handoff');
+      if(saved.path===location.pathname){
+        finished=saved.finished;
+        for(const key of ['marble','race','orbit']){
+          const value=saved.places?.[key];
+          if(Number.isInteger(value)&&value>=0&&value<=60)places.set(key,value);
         }
       }
-      if(Date.now()-created<90000&&['escape','triple','survival'].includes(rule))ring=rule;
-      if(Date.now()-created<90000&&Array.isArray(names)&&names.every(x=>typeof x==='string'))initial=names;
+      if([.5,1,2,3].includes(saved.speed)){$('speed').textContent=saved.speed+'×';speed=saved.speed}
+      if(typeof saved.sound==='boolean')sound=saved.sound;
+      for(const key of ['market','bus']){
+        const rows=saved[key];
+        if(!Array.isArray(rows)||!rows.length||rows.length>(key==='market'?5:60))continue;
+        if(!rows.every(g=>typeof g?.name==='string'&&Number.isInteger(g.n)&&g.n>0&&g.n<=60))continue;
+        groups[key]=rows;renamed.add(key);
+        if(key==='market')marketAuto=saved.marketAuto===true;else busAuto=saved.busAuto===true&&rows.length===2;
+      }
+      if(['escape','triple','survival'].includes(rule))ring=rule;
+      if(Array.isArray(names)&&names.every(x=>typeof x==='string'))initial=names;
     }
   }catch{}
-  paste.replace(roster,initial||sample,!initial);
+  paste.replace(roster,initial||sample,!initial||finished?.sample===true);
   soundUI();update();
+  if(initial&&finished)recoverFinish(finished);
   window.addEventListener('load',()=>{if(!playing&&!round)paint(preview)});
   document.fonts.ready.then(()=>{if(!playing&&!round)paint(preview,0)});
 })();
