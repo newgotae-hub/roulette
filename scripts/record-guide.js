@@ -7,7 +7,7 @@ function format(lang){
 }
 function guide(lang){
   const t=record[lang],s=seating[lang],r=examples[lang].record;
-  const data={...t,print:s.print,...format(lang),books:Object.keys(record).filter(k=>k!==lang).map(format)};
+  const data={...t,line:require("./raffle-copy.json")[lang].lines[0],print:s.print,...format(lang),books:Object.keys(record).filter(k=>k!==lang).map(format)};
   const options=data.states.map((text,i)=>`<option value="${i}">${esc(text)}</option>`).join('');
   const meter=data.states.map((text,i)=>`<span>${esc(text)} <b id="rec-n${i}">0</b></span>`).join('');
   const button=(id,text,primary=false)=>`<button type="button" id="rec-${id}"${primary?' class="gp-primary"':''}>${esc(text)}</button>`;

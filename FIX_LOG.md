@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Combine exported claim sheets without importing headings
+
+- Recognize each workbook language and honor repeated header rows only when explicitly skipped for simple codes. Show the original Excel row on invalid input. Test all 324 language pairs.
+
 ### Filter claim sheets and export all matching rows
 
 - Add exact lookup and repeated-code filters with undo and language continuity. Keep full Excel separate from filtered Excel and reuse the print selection across pages.

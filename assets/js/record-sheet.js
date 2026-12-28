@@ -22,27 +22,35 @@
     }catch{}
     return null;
   }
-  function parse(matrix,{skip,headers,states,round,books=[]}){
-    const rows=matrix.filter(r=>r.some(c=>c.trim()));
-    const fromBook=rows[0]?.length===5&&[{headers,states},...books].find(
-      fmt=>fmt.headers.length===5&&fmt.headers.every((h,i)=>rows[0][i]===h));
-    if(fromBook)states=fromBook.states;
-    if(fromBook||skip)rows.shift();
-    if(!rows.length||rows.length>limit)return null;
-    const data=[],full=!!fromBook||rows[0].length===5;
-    for(const r of rows){
-      if(full!==(r.length===5))return null;
+  function parse(matrix,{skip,headers,states,round,books=[],onError,capacity=limit}){
+    const fail=line=>{onError?.(line);return null};
+    const data=[],formats=[{headers,states},...books];
+    let first=true,full=null,header=null;
+    for(let index=0;index<matrix.length;index++){
+      const r=matrix[index];
+      if(!r.some(c=>c.trim()))continue;
+      // An exported workbook can be followed by another in a different language.
+      const format=r.length===5&&full!==false&&!/^[1-9][0-9]*$/.test(r[0])&&
+        formats.find(fmt=>fmt.headers.length===5&&fmt.headers.every((h,i)=>r[i]===h));
+      if(format){
+        first=false;full=true;states=format.states;continue;
+      }
+      if(first&&skip){header=r;first=false;continue}
+      first=false;
+      if(header&&header.length===r.length&&r.every((v,i)=>v===header[i]))continue;
+      if(full===null)full=r.length===5;
+      if(full!==(r.length===5)||data.length>=Math.min(capacity,limit))return fail(index+1);
       let entry;
-      if(r.length===5){
-        if(!/^[1-9][0-9]*$/.test(r[0]))return null;
+      if(full){
+        if(!/^[1-9][0-9]*$/.test(r[0]))return fail(index+1);
         entry=[Number(r[0]),r[1],r[2],r[3],states.indexOf(r[4])];
       }else if(r.length===1||r.length===2){
         entry=[round,r[0],'',r[1]||'',0];
-      }else return null;
-      if(!valid(entry))return null;
+      }else return fail(index+1);
+      if(!valid(entry))return fail(index+1);
       data.push(entry);
     }
-    return data;
+    return data.length?data:null;
   }
   function count(rows){
     const counts=[0,0,0],seen=new Set(),duplicates=new Set();

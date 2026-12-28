@@ -16,9 +16,9 @@
     if(cls)el.className=cls;
     return el;
   };
-  const warn=(flag)=>{
+  const warn=(flag,line=0)=>{
     $('warning').hidden=!flag;
-    $('warning').textContent=flag?t.error:'';
+    $('warning').textContent=flag?(line?t.line.replace('{n}',fmt(line))+' · ':'')+t.error:'';
   };
   const options=()=>({exact:$('exact').checked,only:$('only').checked});
   function restoreOptions(state){
@@ -138,7 +138,9 @@
   }
   $('add').onclick=()=>{
     const cells=window.RPickPaste.rows($('data').value);
-    const block=R.parse(cells,{skip:$('skip').checked,headers:t.headers,states:t.states,books:t.books,round:R.count(rows).next});
+    let line=0;
+    const block=R.parse(cells,{capacity:R.limit-rows.length,onError:n=>{line=n},skip:$('skip').checked,headers:t.headers,states:t.states,books:t.books,round:R.count(rows).next});
+    if(!block){warn(true,line);return}
     append(block);
   };
   $('data').oninput=()=>warn(false);

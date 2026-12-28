@@ -31,6 +31,8 @@ for(const source of Object.values(opts)){
   const tsv=[source.headers,...R.exportRows(data,source.states)].map(row=>row.join('\t')).join('\r\n');
   for(const target of Object.values(opts)){
     assert.deepEqual(R.parse(rows(tsv),target),data);
+    const block=[target.headers,...R.exportRows(data,target.states)];
+    assert.deepEqual(R.parse([...rows(tsv),...block],target),[...data,...data]);
     paths++;
   }
 }
@@ -41,6 +43,16 @@ for(const raw of ['','\tA','\r','1\t2\t3','0\tA\t3\t4\t대기','1\tA\t3\t4\t???'
   '1\tA\t3\t4\t대기\nONE','ONE\n1\tA\t3\t4\t대기','x'.repeat(32768)]){
   assert.equal(R.parse(rows(raw),c),null);
 }
+const stacked=[['code','gift'],['007','X'],[''],['code','gift'],['007','X']];
+const imported=R.parse(stacked,{...c,skip:true});
+assert.deepEqual(imported,[[4,'007','','X',0],[4,'007','','X',0]]);
+assert.equal(R.parse(stacked,c).length,4);
+let bad=0;
+assert.equal(R.parse(stacked,{...c,skip:true,capacity:1,onError:i=>bad=i}),null);
+assert.equal(bad,5);
+assert.equal(R.parse([...stacked,['','A']],{...c,skip:true,onError:i=>bad=i}),null);
+assert.equal(bad,6);
+assert.deepEqual(R.filter([...imported,[4,'1007','','X',0]],'007',0,'ko',true,true),[0,1]);
 const {counts,duplicates,next}=R.count(data);
 assert.deepEqual(counts,[1,1,1]);assert.deepEqual([...duplicates],['004']);assert.equal(next,3);
 assert.deepEqual(R.filter(data,'004',-1,'ko'),[0,2]);
