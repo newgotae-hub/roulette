@@ -23,7 +23,33 @@
     checkpoints.push({...snapshot(),example,landed});
     if(checkpoints.length>25)checkpoints.shift();
   }
+  const exclude=$('ww-exclude');
+  let excludedAt=null;
+  exclude.onclick=()=>{
+    if(busy||detail.open||exclude.hidden)return;
+    if(excludedAt&&excludedAt===checkpoints.at(-1)){
+      restore(checkpoints.pop());
+    }else{
+      if(landed===null||model.items.length<2)return;
+      const hit=W.readPointer(model,landed),last=history.at(-1);
+      if(!last||hit.label!==last.label||hit.units!==last.units||last.total!==model.total)return;
+      checkpoint();
+      // Zero only the winning row. Equal labels and their positions survive.
+      rows.children[hit.i].querySelector('.ww-weight').value='0';
+      example=false;
+      preview();
+      announce(t.excluded,last.label);
+      excludedAt=checkpoints.at(-1);
+      exclude.textContent=t.undo;
+      exclude.hidden=false;
+    }
+    if(exclude.hidden)spin.focus({preventScroll:true});
+    else exclude.focus({preventScroll:true});
+  };
   function announce(title='',text=''){
+    excludedAt=null;
+    exclude.hidden=!text||landed===null||model.items.length<2;
+    exclude.textContent=t.excludeWin;
     status.replaceChildren();
     if(title)status.append(make('span','',title));
     if(text)status.append(make('bdi','',text));

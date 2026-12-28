@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Exclude the exact winning row on the weighted wheel
+
+- Offer an explicit post-spin action to zero only the selected row. Keep the original recorded odds and restore the weight and pointer on undo. Leave at least one active entry.
+
 ### Export matching rounds from number draw history
 
 - Let organizers opt into all winners of matching rounds in Excel, CSV and prize claims. Show the selected winner count, support small prize plans and keep private names out of search and public records.

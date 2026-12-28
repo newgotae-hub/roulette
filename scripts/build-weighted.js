@@ -25,7 +25,10 @@ ${button('ww-small-spin',t.spin,'play',false,'ev-main')}
 <button type="button" id="ww-inspect" class="ev-button" aria-haspopup="dialog" aria-controls="ww-detail" aria-label="${esc(t.item+' · '+t.chance)}" title="${esc(t.item+' · '+t.chance)}">${icon('list')}</button>
 <button type="button" id="ww-spin" dir="auto">${esc(t.spin)}</button>
 </div>
+<div class="ww-outcome">
 <output id="ww-status" aria-live="polite"></output>
+<button type="button" id="ww-exclude" class="ev-button" hidden></button>
+</div>
 </section>
 <section class="ev-panel ww-results" aria-labelledby="ww-heading-results">
 <div class="ev-line"><h2 id="ww-heading-results">${icon('history')}\n${esc(t.history)} <small id="ww-draws"></small></h2>

@@ -139,3 +139,8 @@
 #ww-excel-error{font-size:14px;color:#99331e;margin-bottom:9px}
 #ww-records[hidden],#ww-excel[hidden]{display:none}
 @media print{#ww-excel,#ww-excel-error{display:none}}
+
+.ww-outcome{display:flex;align-items:center;justify-content:center;gap:6px 12px;flex-wrap:wrap;min-width:0;margin-top:8px}
+.ww-outcome #ww-status{margin:0;min-width:0}
+#ww-exclude{min-height:44px;max-width:100%;font-size:14px;white-space:normal;overflow-wrap:anywhere}
+@media print{#ww-exclude{display:none!important}}
