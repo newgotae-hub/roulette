@@ -77,7 +77,7 @@
     '<dialog id="rp-series-report" aria-labelledby="rp-report-title" aria-describedby="rp-series-total" data-clarity-mask="true">'+
     '<div class="rp-dialog-top"><h2 id="rp-report-title">'+copy.historyTitle+' <small id="rp-series-total" dir="ltr"></small></h2>'+close+'</div>'+
     '<ol id="rp-series-list" tabindex="0" aria-label="'+copy.historyTitle+'"></ol>'+
-    '<div class="rp-series-actions"><button type="button" id="rp-copy-series"></button>'+
+    '<button type="button" id="rp-resume-series" class="rp-primary" hidden></button><div class="rp-series-actions"><button type="button" id="rp-copy-series"></button>'+
     '<button type="button" class="rp-primary" id="rp-series-excel">'+say('download',18)+copy.series.excel+'</button></div>'+
     '<p role="alert" id="rp-series-error" hidden></p><button type="button" id="rp-series-restore">'+say('rotate-ccw',16)+copy.series.restore+'</button></dialog>'+
     '<dialog id="rp-record-detail" aria-labelledby="rp-record-heading" aria-describedby="rp-record-name" data-clarity-mask="true">'+
@@ -952,6 +952,7 @@
   // Keep one in-memory checkpoint for a run of exclusions. Replacing or
   // editing the roster must never bring an earlier class back into view.
   const restoreList=$('rp-restore-list');
+  let continuation=null;
   let beforeExclusions=null;
   restoreList.onclick=()=>{
     if(!beforeExclusions||state.busy||pendingAward||award.open||report.open)return;
@@ -993,6 +994,7 @@
     applyList(list,example,updateText);
   }
   function applyList(list,example,updateText){
+    continuation=null;
     stopLocating();positions.clear();
     state.example=example;state.raw=list.slice();
     listed.clear();
@@ -1229,6 +1231,10 @@
     if(goal>new Set(state.entries).size)return;
     series={goal,tiers:plan?.tiers,manual:goal>1&&manual.checked,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
     setup.close();
+    startSeries();
+  };
+  function startSeries(){
+    continuation=null;
     app.classList.add('rp-running');
     halt.disabled=false;
     halt.textContent=seriesText.stop;
@@ -1236,7 +1242,7 @@
     stage.scrollIntoView({block:'nearest'});
     halt.focus({preventScroll:true});
     runRound();
-  };
+  }
   halt.onclick=()=>{
     if(!series)return;
     series.stop=true;
@@ -1298,7 +1304,7 @@
     const left=state.raw.filter(entry=>entry!==last);
     // The roster control covers every exclusion since the last manual edit.
     // The report restores only the batch just completed.
-    const previous=!!beforeExclusions;
+    const previous=!!beforeExclusions&&beforeExclusions.names!==run.before;
     beforeExclusions??={names:run.before,example:run.example};
     $('rp-series-restore').lastChild.textContent=previous?seriesText.restoreSeries:seriesText.restore;
     applyList(left,run.example&&left.length>0,true);
@@ -1307,10 +1313,26 @@
     const count=run.rows.length.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
     sayStatus(completeLabel+' · '+count,'winner');
     lastBatch={rows:run.rows,goal:run.goal};
+    if(run.rows.length<run.goal)continuation=run;
     syncBatch();
     showBatch(run);
   }
+  // Resume only a contiguous, untouched batch. Never reconstruct eligibility
+  // or a prize plan from a saved history file.
+  const resumeButton=$('rp-resume-series');
+  function canResume(run){
+    return !!continuation&&run?.rows===continuation.rows&&!!batchRange()&&
+      run.rows.at(-1)===state.history.at(-1)&&listed.size>=run.goal-run.rows.length;
+  }
+  resumeButton.onclick=()=>{
+    if(state.busy||!report.open||!canResume(completed))return;
+    series={...continuation,rows:continuation.rows.slice(),stop:false,waiting:false};
+    report.close();
+    startSeries();
+  };
   function showBatch(run){
+    resumeButton.hidden=!canResume(run);
+    resumeButton.textContent=resumeButton.hidden?'':seriesText.resume+' · '+(run.rows.length+1).toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
     $('rp-series-restore').hidden=!run.before;
     $('rp-series-total').textContent=run.rows.length.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
     const list=$('rp-series-list');
@@ -1349,9 +1371,10 @@
     completed=null;
     resetSeriesCopy?.();
     $('rp-series-list').replaceChildren();
-    source.focus({preventScroll:true});
+    if(!state.busy)source.focus({preventScroll:true});
   };
   function recordWinner(name,prize){
+    continuation=null;
     const entry={draw:++lastDraw,name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
     if(prize)entry.prize=prize;
     state.history.push(entry);
@@ -1511,7 +1534,7 @@
   });
   const planned=paste.fromChooser?.('wheel');
   if(planned){
-    lastBatch=null;removals.length=0;state.history=[];lastDraw=0;
+    continuation=null;lastBatch=null;removals.length=0;state.history=[];lastDraw=0;
     setList(planned.names);history();
     document.dispatchEvent(new Event('rp:tool-handoff'));
   }

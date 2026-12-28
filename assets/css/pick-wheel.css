@@ -557,3 +557,6 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 #roulette #history-list .rp-record-open:has(.rp-record-prize) strong{flex:none;display:block;font-size:15px}
 #roulette #history-list .rp-record-open:has(.rp-record-prize) :is(strong,bdi){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
 .rp-record-prize{font-size:12px;color:#516079;line-height:1.25}
+
+#roulette #rp-resume-series[hidden]{display:none}
+#roulette #rp-resume-series{margin-block:8px;overflow-wrap:anywhere}

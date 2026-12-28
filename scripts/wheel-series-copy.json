@@ -9,7 +9,7 @@
     "restore": "명단 복원",
     "excel": "이번 결과 엑셀 저장",
     "faq4Q": "중간에 멈추면 어떻게 되나요?",
-    "faq4A": "돌고 있는 룰렛은 끝까지 돌아갑니다. 다음 회차는 시작하지 않고, 지금까지 뽑힌 순서대로 결과를 보여 줍니다.",
+    "faq4A": "돌고 있는 룰렛이 멈추면 지금까지 뽑힌 순서대로 결과를 보여 줍니다. 결과창에서 ‘이어서 추첨’을 누르면 앞선 당첨자를 제외하고 다음 순서부터 뽑습니다.",
     "faq5Q": "같은 명단으로 다시 뽑으려면?",
     "faq5A": "당첨자를 제외한 뒤 명단 위의 ‘명단 복원’을 누르세요. 연속 추첨 결과창에서도 복원할 수 있습니다. 당첨 내역은 남습니다. 명단을 수정하기 전에 복원하세요.",
     "guideTitle": "룰렛 사용법",
@@ -23,7 +23,8 @@
     "pause": "한 명씩 확인하고 다음 추첨",
     "next": "다음 추첨",
     "finish": "여기서 마치기",
-    "restoreSeries": "이번 연속 추첨 전으로 명단 복원"
+    "restoreSeries": "이번 연속 추첨 전으로 명단 복원",
+    "resume": "이어서 추첨"
   },
   "en": {
     "review": "Last batch results",
@@ -35,7 +36,7 @@
     "restore": "Restore list",
     "excel": "Save this draw to Excel",
     "faq4Q": "What happens if I stop early?",
-    "faq4A": "The current spin finishes. You’ll see the winners in draw order, and no further spins will start.",
+    "faq4A": "The wheel finishes the current spin and lists the winners in order. Select Resume drawing in the results to continue with the next spin. Previous winners stay out.",
     "faq5Q": "How do I reuse the same list?",
     "faq5A": "After excluding a winner, choose Restore list above the names or in the multi-spin results. Your draw history stays intact. Restore the list before editing it.",
     "guideTitle": "How to use the wheel",
@@ -49,7 +50,8 @@
     "pause": "Wait for me after each winner",
     "next": "Spin for the next winner",
     "finish": "Finish here",
-    "restoreSeries": "Restore entries from before this series"
+    "restoreSeries": "Restore entries from before this series",
+    "resume": "Resume drawing"
   },
   "ja": {
     "review": "直近の連続抽選の結果",
@@ -61,7 +63,7 @@
     "restore": "名簿を戻す",
     "excel": "今回の結果をExcelに保存",
     "faq4Q": "途中で止めるとどうなりますか？",
-    "faq4A": "回転中の抽選が終わると、次の抽選には進まず、当選者が順番に表示されます。",
+    "faq4A": "今の回転が終わると、当選者が順に表示されます。結果画面で「抽選を再開」を押すと、当選済みの名前を除いて次の回から再開します。",
     "faq5Q": "同じ名簿でもう一度抽選するには？",
     "faq5A": "当選者を除外したら、名簿の上か連続抽選の結果画面で「名簿を戻す」を押します。当選履歴は残ります。名簿を編集する前に戻してください。",
     "guideTitle": "ルーレットの使い方",
@@ -75,7 +77,8 @@
     "pause": "当選者を一人ずつ確認して進む",
     "next": "次の抽選へ",
     "finish": "ここで終了",
-    "restoreSeries": "今回の連続抽選前の名簿に戻す"
+    "restoreSeries": "今回の連続抽選前の名簿に戻す",
+    "resume": "抽選を再開"
   },
   "zh-cn": {
     "review": "上次连续抽取结果",
@@ -87,7 +90,7 @@
     "restore": "恢复名单",
     "excel": "本次结果导出到 Excel",
     "faq4Q": "中途停止会怎样？",
-    "faq4A": "转盘会完成当前这一轮，然后按抽中顺序显示中奖名单，不再开始下一轮。",
+    "faq4A": "本轮结束后，中奖名单按顺序显示。在结果页选择“继续抽奖”即可开始下一轮，已中奖的名字不会再参与。",
     "faq5Q": "如何用同一份名单再抽一次？",
     "faq5A": "移除中奖者后，在名单上方或连续抽奖结果中选择“恢复名单”。中奖记录会保留。请在编辑名单前恢复。",
     "guideTitle": "转盘使用方法",
@@ -101,7 +104,8 @@
     "pause": "每次确认中奖者后再继续",
     "next": "继续抽取",
     "finish": "结束抽取",
-    "restoreSeries": "恢复本轮连续抽奖前的名单"
+    "restoreSeries": "恢复本轮连续抽奖前的名单",
+    "resume": "继续抽奖"
   },
   "zh-tw": {
     "review": "上次連續抽籤結果",
@@ -113,7 +117,7 @@
     "restore": "還原名單",
     "excel": "本次結果匯出至 Excel",
     "faq4Q": "中途停止會怎樣？",
-    "faq4A": "轉盤會完成目前這一輪，再依抽中的順序顯示中獎名單，不會開始下一輪。",
+    "faq4A": "這一輪結束後，會依序列出中獎名單。在結果畫面選「繼續抽獎」就能接著抽，已中獎的名字不會再次參加。",
     "faq5Q": "如何用同一份名單再抽一次？",
     "faq5A": "移除中獎者後，在名單上方或連續抽獎結果中選擇「還原名單」。中獎紀錄會保留。請在編輯名單前還原。",
     "guideTitle": "轉盤使用方法",
@@ -127,7 +131,8 @@
     "pause": "每次確認得獎者後再繼續",
     "next": "繼續抽獎",
     "finish": "結束抽獎",
-    "restoreSeries": "還原這輪連續抽獎前的名單"
+    "restoreSeries": "還原這輪連續抽獎前的名單",
+    "resume": "繼續抽獎"
   },
   "es": {
     "review": "Última serie de sorteos",
@@ -139,7 +144,7 @@
     "restore": "Restaurar lista",
     "excel": "Guardar este sorteo en Excel",
     "faq4Q": "¿Qué pasa si paro antes de tiempo?",
-    "faq4A": "El giro en curso termina y se muestran los nombres en el orden en que salieron. No habrá otro giro.",
+    "faq4A": "Al terminar el giro actual, verás los nombres en orden. Pulsa «Continuar el sorteo» en los resultados para pasar al siguiente giro sin incluir a quienes ya ganaron.",
     "faq5Q": "¿Cómo vuelvo a usar la lista?",
     "faq5A": "Tras excluir a un ganador, pulsa «Restaurar lista» encima de los nombres o en los resultados de la serie. El historial se conserva. Hazlo antes de editar la lista.",
     "guideTitle": "Cómo usar la ruleta",
@@ -153,7 +158,8 @@
     "pause": "Pausar después de cada ganador",
     "next": "Sortear el siguiente",
     "finish": "Terminar aquí",
-    "restoreSeries": "Restaurar la lista anterior a esta serie"
+    "restoreSeries": "Restaurar la lista anterior a esta serie",
+    "resume": "Continuar el sorteo"
   },
   "fr": {
     "review": "Dernière série de tirages",
@@ -165,7 +171,7 @@
     "restore": "Rétablir la liste",
     "excel": "Enregistrer ce tirage dans Excel",
     "faq4Q": "Que se passe-t-il si j’arrête la série ?",
-    "faq4A": "La roue termine le tour en cours. Les noms s’affichent dans l’ordre du tirage et aucun autre tour ne démarre.",
+    "faq4A": "À la fin du tour en cours, les gagnants s’affichent dans l’ordre. Dans les résultats, choisissez « Reprendre le tirage » pour passer au tour suivant sans les gagnants précédents.",
     "faq5Q": "Comment réutiliser la même liste ?",
     "faq5A": "Après avoir retiré un gagnant, choisissez « Rétablir la liste » au-dessus des noms ou dans les résultats de la série. L’historique est conservé. Faites-le avant de modifier la liste.",
     "guideTitle": "Comment utiliser la roue",
@@ -179,7 +185,8 @@
     "pause": "Faire une pause après chaque tirage",
     "next": "Tirage suivant",
     "finish": "Terminer ici",
-    "restoreSeries": "Rétablir la liste d’avant cette série"
+    "restoreSeries": "Rétablir la liste d’avant cette série",
+    "resume": "Reprendre le tirage"
   },
   "de": {
     "review": "Letzte Ziehungsserie",
@@ -191,7 +198,7 @@
     "restore": "Liste wiederherstellen",
     "excel": "Diese Ziehung in Excel speichern",
     "faq4Q": "Was passiert, wenn ich vorzeitig stoppe?",
-    "faq4A": "Das Rad dreht sich noch bis zum Stillstand. Dann siehst du die Namen in der Reihenfolge der Ziehung. Es startet kein weiterer Dreh.",
+    "faq4A": "Nach dem laufenden Dreh siehst du die Gewinner in der Reihenfolge der Ziehung. Mit „Ziehung fortsetzen“ startest du den nächsten Dreh. Bereits gezogene Namen bleiben ausgeschlossen.",
     "faq5Q": "Wie nutze ich dieselbe Liste erneut?",
     "faq5A": "Nach dem Ausschluss eines Gewinners findest du „Liste wiederherstellen“ über den Namen und im Ergebnis der Mehrfachziehung. Der Verlauf bleibt erhalten. Stelle die Liste vor dem Bearbeiten wieder her.",
     "guideTitle": "So nutzt du das Glücksrad",
@@ -205,7 +212,8 @@
     "pause": "Nach jeder Ziehung pausieren",
     "next": "Nächste Ziehung",
     "finish": "Jetzt beenden",
-    "restoreSeries": "Liste vor dieser Serie wiederherstellen"
+    "restoreSeries": "Liste vor dieser Serie wiederherstellen",
+    "resume": "Ziehung fortsetzen"
   },
   "pt-br": {
     "review": "Última série de sorteios",
@@ -217,7 +225,7 @@
     "restore": "Restaurar lista",
     "excel": "Salvar este sorteio no Excel",
     "faq4Q": "O que acontece se eu parar antes?",
-    "faq4A": "A roleta termina o giro atual e mostra os nomes na ordem do sorteio. Não começa outro giro.",
+    "faq4A": "Quando o giro terminar, você verá os nomes na ordem do sorteio. Nos resultados, escolha “Continuar o sorteio” para iniciar o próximo giro sem quem já ganhou.",
     "faq5Q": "Como reutilizo a mesma lista?",
     "faq5A": "Após excluir um ganhador, escolha “Restaurar lista” acima dos nomes ou nos resultados da série. O histórico é mantido. Restaure a lista antes de editá-la.",
     "guideTitle": "Como usar a roleta",
@@ -231,7 +239,8 @@
     "pause": "Pausar após cada sorteio",
     "next": "Próximo sorteio",
     "finish": "Encerrar aqui",
-    "restoreSeries": "Restaurar a lista anterior a esta série"
+    "restoreSeries": "Restaurar a lista anterior a esta série",
+    "resume": "Continuar o sorteio"
   },
   "hi": {
     "review": "पिछली ड्रॉ श्रृंखला के नतीजे",
@@ -243,7 +252,7 @@
     "restore": "सूची वापस लाएँ",
     "excel": "इस ड्रॉ का नतीजा Excel में सहेजें",
     "faq4Q": "बीच में रोकने पर क्या होगा?",
-    "faq4A": "पहिया मौजूदा दौर पूरा करेगा। फिर विजेताओं के नाम उसी क्रम में दिखेंगे जिसमें वे चुने गए थे। अगला दौर शुरू नहीं होगा।",
+    "faq4A": "मौजूदा दौर पूरा होने पर विजेताओं के नाम क्रम से दिखेंगे। नतीजों में “ड्रॉ जारी रखें” चुनकर अगला दौर शुरू करें। पहले जीत चुके नाम दोबारा शामिल नहीं होंगे।",
     "faq5Q": "उसी सूची का फिर से उपयोग कैसे करूँ?",
     "faq5A": "विजेता को हटाने के बाद नामों के ऊपर या लगातार ड्रॉ के नतीजों में ‘सूची वापस लाएँ’ चुनें। ड्रॉ का इतिहास बना रहता है। सूची में बदलाव करने से पहले उसे वापस लाएँ।",
     "guideTitle": "पहिए से नाम कैसे चुनें",
@@ -257,7 +266,8 @@
     "pause": "हर विजेता के बाद रुकें",
     "next": "अगला विजेता चुनें",
     "finish": "यहीं समाप्त करें",
-    "restoreSeries": "इस शृंखला से पहले की सूची वापस लाएँ"
+    "restoreSeries": "इस शृंखला से पहले की सूची वापस लाएँ",
+    "resume": "ड्रॉ जारी रखें"
   },
   "ar": {
     "review": "نتائج آخر سلسلة سحوبات",
@@ -269,7 +279,7 @@
     "restore": "استعادة القائمة",
     "excel": "حفظ هذا السحب في Excel",
     "faq4Q": "ماذا يحدث إذا أوقفت السحب مبكرًا؟",
-    "faq4A": "تُكمل العجلة الدورة الحالية ثم تعرض أسماء الفائزين بالترتيب، ولا تبدأ دورة أخرى.",
+    "faq4A": "بعد انتهاء الدورة الحالية تظهر أسماء الفائزين بالترتيب. اختر «متابعة السحب» في النتائج لبدء الدورة التالية من دون الأسماء التي فازت بالفعل.",
     "faq5Q": "كيف أستخدم القائمة نفسها مرة أخرى؟",
     "faq5A": "بعد استبعاد الفائز، اختر «استعادة القائمة» فوق الأسماء أو في نتائج السحب المتتالي. يبقى سجل النتائج محفوظًا. استعد القائمة قبل تعديلها.",
     "guideTitle": "طريقة استخدام عجلة السحب",
@@ -283,7 +293,8 @@
     "pause": "توقّف بعد كل فائز",
     "next": "اسحب الفائز التالي",
     "finish": "إنهاء السحب هنا",
-    "restoreSeries": "استعادة القائمة قبل هذه السلسلة"
+    "restoreSeries": "استعادة القائمة قبل هذه السلسلة",
+    "resume": "متابعة السحب"
   },
   "ru": {
     "review": "Последняя серия розыгрышей",
@@ -295,7 +306,7 @@
     "restore": "Вернуть список",
     "excel": "Сохранить серию в Excel",
     "faq4Q": "Что будет, если остановить серию?",
-    "faq4A": "Колесо завершит текущее вращение. Имена появятся в порядке выпадения, и новый розыгрыш не начнётся.",
+    "faq4A": "После текущего вращения вы увидите победителей по порядку. Нажмите «Продолжить розыгрыш» в окне результатов, чтобы начать следующий тур без тех, кто уже выиграл.",
     "faq5Q": "Как снова использовать тот же список?",
     "faq5A": "После исключения победителя нажмите «Вернуть список» над именами или в результатах серии. История сохранится. Восстановите список до его редактирования.",
     "guideTitle": "Как пользоваться колесом",
@@ -309,7 +320,8 @@
     "pause": "Пауза после каждого победителя",
     "next": "Следующий розыгрыш",
     "finish": "Завершить",
-    "restoreSeries": "Вернуть список до этой серии"
+    "restoreSeries": "Вернуть список до этой серии",
+    "resume": "Продолжить розыгрыш"
   },
   "id": {
     "review": "Hasil undian beruntun terakhir",
@@ -321,7 +333,7 @@
     "restore": "Pulihkan daftar",
     "excel": "Simpan hasil ini ke Excel",
     "faq4Q": "Apa yang terjadi jika saya berhenti lebih awal?",
-    "faq4A": "Roda menyelesaikan putaran saat ini. Nama pemenang muncul sesuai urutan pengundian tanpa memulai putaran baru.",
+    "faq4A": "Setelah putaran ini selesai, nama pemenang muncul sesuai urutan. Pilih “Lanjutkan undian” di hasil untuk memulai putaran berikutnya tanpa nama yang sudah menang.",
     "faq5Q": "Bagaimana cara memakai daftar yang sama lagi?",
     "faq5A": "Setelah mengeluarkan pemenang, pilih “Pulihkan daftar” di atas nama atau di hasil putaran beruntun. Riwayat tetap ada. Pulihkan daftar sebelum mengeditnya.",
     "guideTitle": "Cara memakai roda undian",
@@ -335,7 +347,8 @@
     "pause": "Jeda setelah setiap pemenang",
     "next": "Undi pemenang berikutnya",
     "finish": "Selesai di sini",
-    "restoreSeries": "Pulihkan daftar sebelum rangkaian ini"
+    "restoreSeries": "Pulihkan daftar sebelum rangkaian ini",
+    "resume": "Lanjutkan undian"
   },
   "tr": {
     "review": "Son seri çekiliş sonuçları",
@@ -347,7 +360,7 @@
     "restore": "Listeyi geri yükle",
     "excel": "Bu çekilişi Excel’e kaydet",
     "faq4Q": "Erken durdurursam ne olur?",
-    "faq4A": "Çark o turu tamamlar. Kazananlar çekiliş sırasıyla gösterilir ve yeni bir tur başlamaz.",
+    "faq4A": "Tur bitince kazananlar sırayla gösterilir. Sonuçlarda “Çekilişe devam et” seçeneğiyle bir sonraki turu başlatabilirsiniz. Daha önce kazanan isimler bu tura katılmaz.",
     "faq5Q": "Aynı listeyi nasıl tekrar kullanırım?",
     "faq5A": "Kazananı çıkardıktan sonra adların üstünde veya seri çekiliş sonuçlarında “Listeyi geri yükle”yi seçin. Çekiliş geçmişi korunur. Listeyi düzenlemeden önce geri yükleyin.",
     "guideTitle": "Çark nasıl kullanılır?",
@@ -361,7 +374,8 @@
     "pause": "Her kazanandan sonra duraklat",
     "next": "Sıradaki kazananı seç",
     "finish": "Burada bitir",
-    "restoreSeries": "Bu seriden önceki listeyi geri yükle"
+    "restoreSeries": "Bu seriden önceki listeyi geri yükle",
+    "resume": "Çekilişe devam et"
   },
   "it": {
     "review": "Ultima serie di estrazioni",
@@ -373,7 +387,7 @@
     "restore": "Ripristina elenco",
     "excel": "Salva questa estrazione in Excel",
     "faq4Q": "Cosa succede se interrompo la serie?",
-    "faq4A": "La ruota completa il giro in corso. I nomi appaiono nell’ordine di estrazione e non parte un altro giro.",
+    "faq4A": "Al termine del giro in corso vedrai i vincitori in ordine. Scegli “Riprendi l’estrazione” nei risultati per iniziare il giro successivo senza chi ha già vinto.",
     "faq5Q": "Come riutilizzo lo stesso elenco?",
     "faq5A": "Dopo aver escluso un vincitore, scegli «Ripristina elenco» sopra i nomi o nei risultati della serie. La cronologia resta invariata. Ripristina l’elenco prima di modificarlo.",
     "guideTitle": "Come usare la ruota",
@@ -387,7 +401,8 @@
     "pause": "Fai una pausa dopo ogni estrazione",
     "next": "Prossima estrazione",
     "finish": "Termina qui",
-    "restoreSeries": "Ripristina l’elenco precedente a questa serie"
+    "restoreSeries": "Ripristina l’elenco precedente a questa serie",
+    "resume": "Riprendi l’estrazione"
   },
   "vi": {
     "review": "Kết quả lượt quay liên tiếp gần nhất",
@@ -399,7 +414,7 @@
     "restore": "Khôi phục danh sách",
     "excel": "Lưu kết quả đợt này vào Excel",
     "faq4Q": "Nếu dừng sớm thì sao?",
-    "faq4A": "Vòng quay sẽ chạy hết lượt hiện tại rồi hiển thị tên theo thứ tự trúng. Lượt tiếp theo sẽ không bắt đầu.",
+    "faq4A": "Khi lượt quay hiện tại kết thúc, danh sách người trúng sẽ hiện theo thứ tự. Chọn “Quay tiếp” trong phần kết quả để bắt đầu lượt sau, không gồm các tên đã trúng.",
     "faq5Q": "Làm sao để dùng lại danh sách cũ?",
     "faq5A": "Sau khi loại người trúng, chọn “Khôi phục danh sách” phía trên các tên hoặc trong kết quả quay liên tiếp. Lịch sử vẫn được giữ lại. Hãy khôi phục trước khi sửa danh sách.",
     "guideTitle": "Cách dùng vòng quay",
@@ -413,7 +428,8 @@
     "pause": "Tạm dừng sau mỗi lần quay",
     "next": "Quay tiếp",
     "finish": "Kết thúc tại đây",
-    "restoreSeries": "Khôi phục danh sách trước lượt quay liên tiếp này"
+    "restoreSeries": "Khôi phục danh sách trước lượt quay liên tiếp này",
+    "resume": "Quay tiếp"
   },
   "th": {
     "review": "ผลการสุ่มต่อเนื่องครั้งล่าสุด",
@@ -425,7 +441,7 @@
     "restore": "คืนรายชื่อเดิม",
     "excel": "บันทึกผลชุดนี้ลง Excel",
     "faq4Q": "ถ้าหยุดกลางคันจะเกิดอะไรขึ้น",
-    "faq4A": "วงล้อจะหมุนจนจบรอบปัจจุบัน แล้วแสดงรายชื่อผู้ชนะตามลำดับที่ออกโดยไม่เริ่มรอบใหม่",
+    "faq4A": "วงล้อจะหมุนจนจบรอบนี้แล้วแสดงชื่อผู้ชนะตามลำดับ เลือก “จับรางวัลต่อ” ในหน้าผลเพื่อเริ่มรอบถัดไปโดยไม่รวมชื่อที่ชนะแล้ว",
     "faq5Q": "ใช้รายชื่อเดิมอีกครั้งได้อย่างไร",
     "faq5A": "หลังนำชื่อผู้ชนะออก ให้เลือก “คืนรายชื่อเดิม” เหนือรายชื่อหรือในหน้าผลการหมุนต่อเนื่อง ประวัติยังคงอยู่ ให้คืนรายชื่อก่อนแก้ไข",
     "guideTitle": "วิธีใช้วงล้อ",
@@ -439,7 +455,8 @@
     "pause": "หยุดรอหลังได้ผู้ชนะแต่ละคน",
     "next": "หมุนหาผู้ชนะคนถัดไป",
     "finish": "จบการสุ่ม",
-    "restoreSeries": "คืนรายชื่อก่อนสุ่มชุดนี้"
+    "restoreSeries": "คืนรายชื่อก่อนสุ่มชุดนี้",
+    "resume": "จับรางวัลต่อ"
   },
   "nl": {
     "review": "Laatste reeks trekkingen",
@@ -451,7 +468,7 @@
     "restore": "Lijst herstellen",
     "excel": "Deze trekking opslaan in Excel",
     "faq4Q": "Wat gebeurt er als ik eerder stop?",
-    "faq4A": "Het rad maakt de huidige draai af. Je ziet de winnaars in de volgorde waarin ze zijn getrokken. Er start geen nieuwe ronde.",
+    "faq4A": "Na de huidige draai zie je de winnaars in volgorde. Kies ‘Trekking hervatten’ in de resultaten om verder te gaan met de volgende ronde. Wie al gewonnen heeft, doet niet meer mee.",
     "faq5Q": "Hoe gebruik ik dezelfde lijst opnieuw?",
     "faq5A": "Kies na het uitsluiten van een winnaar ‘Lijst herstellen’ boven de namen of bij de uitslag van de reeks. De geschiedenis blijft behouden. Herstel de lijst voordat je die bewerkt.",
     "guideTitle": "Zo gebruik je het rad",
@@ -465,6 +482,7 @@
     "pause": "Pauze na elke winnaar",
     "next": "Volgende trekking",
     "finish": "Nu stoppen",
-    "restoreSeries": "Herstel de lijst van vóór deze reeks"
+    "restoreSeries": "Herstel de lijst van vóór deze reeks",
+    "resume": "Trekking hervatten"
   }
 }

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Resume an interrupted wheel series
+
+- Retain prizes, earlier winners and the original roster during repeated stops in the same page. Hide resume after a roster change or another draw.
+
 ### Keep existing jobs during Excel paste and isolate personal schedules
 
 - Replace only selected roles, checkpoint before pasting and keep swaps on same-size edits. Print, CSV and workbook views can now be limited to one roster ID, with zero-duty and RTL layouts.
