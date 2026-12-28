@@ -215,9 +215,9 @@ html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] #hero-title{
 #party-report[hidden],#party-restore[hidden]{display:none}
 #party-report p{text-align:center;margin:0;font-variant-numeric:tabular-nums}
 #party-report bdi{color:#162237;font-weight:750}
-#party-report button,#party-restore{min-height:40px;border:1px solid #dce3ec;border-radius:12px;padding:7px 10px;font-size:14px;font-weight:670;line-height:1.4;color:#263954;background:white;overflow-wrap:anywhere}
+#party-report button,#party-restore,#party-undo-paste{min-height:40px;border:1px solid #dce3ec;border-radius:12px;padding:7px 10px;font-size:14px;font-weight:670;line-height:1.4;color:#263954;background:white;overflow-wrap:anywhere}
 #party-report button:first-of-type{background:#1a2639;color:white;border-color:#1a2639}
-#party-report button:hover,#party-restore:hover{filter:brightness(.94)}
+#party-report button:hover,#party-restore:hover,#party-undo-paste:hover{filter:brightness(.94)}
 #party-report:not([hidden])+#party-finish{border-top:0;padding-top:8px}
 #party-finish button{padding:5px 6px;min-width:0;overflow-wrap:anywhere;line-height:1.35}
 #party-restore{font-size:13px;min-height:35px}

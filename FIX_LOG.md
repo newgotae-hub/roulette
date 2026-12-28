@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Recover completed races after an accidental roster paste
+
+- Return the prior roster, quotas, original row IDs, spectator choice and completed simulation references in memory only. Undo does not play another round or emit start or result events. Drop it on edits, game changes and new starts.
+
 ### Keep short mobile wheel labels readable
 
 - Fit short outer names near 12 CSS pixels on compact screens, backing off on longer labels to avoid extra horizontal compression. Keep desktop font, dial size and pointer mechanics unchanged.

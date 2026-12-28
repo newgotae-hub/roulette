@@ -302,6 +302,8 @@
   }
   function update(keepRows=false){
     if(playing)return;
+    forgetPaste();
+    previousInput={value:roster.value,sheet:roster.dataset.sheet==='1',example:roster.dataset.example==='1'};
     const current=paste.entries(roster);
     const changed=current.length!==list.length||current.some((name,i)=>name!==list[i]);
     if(changed)completed.clear();
@@ -329,6 +331,7 @@
     invalidate();
   }
   function invalidate(){
+    forgetPaste();
     completed.delete(mode);round=null;controls();emptyResults();
     const error=problem();
     $('sum').textContent=error||T('총 '+sum()+'명 / 참가자 '+list.length+'명',sum()+' of '+list.length+' participants');
@@ -406,6 +409,7 @@
   }
   function play(replay=false){
     if(playing||problem())return;
+    forgetPaste();
     round=make(true,replay?round.config:null);completed.delete(mode);shown=0;
     playing=true;remaining=0;last=performance.now();$('progress').value=0;
     controls();emptyResults();paint(round);
@@ -503,7 +507,61 @@
     if(playing||e.defaultPrevented||e.target.isContentEditable||e.target.closest('input,textarea,select,dialog'))return;
     roster.setSelectionRange(roster.value.length,roster.value.length);onPaste(e);
   });
-  roster.addEventListener('input',update);
+  // The result object contains the finished simulation. Restore it by
+  // reference in this tab, never by launching a replacement race.
+  const undoPaste=document.createElement('button');
+  undoPaste.type='button';undoPaste.id='party-undo-paste';
+  undoPaste.textContent=copy.undoPaste;
+  undoPaste.setAttribute('aria-controls',roster.id);
+  undoPaste.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
+  let previousInput=null,checkpoint=null;
+  function forgetPaste(){
+    checkpoint=null;
+    undoPaste.remove();
+  }
+  function capture(){
+    return {
+      input:previousInput,list,rows,rowLabels,prior,follow:select.value,
+      bus:groups.bus.map(g=>({...g})),market:groups.market.map(g=>({...g})),
+      results:new Map(completed)
+    };
+  }
+  undoPaste.onclick=()=>{
+    if(!checkpoint||playing)return;
+    const saved=checkpoint;
+    forgetPaste();
+    roster.value=saved.input.value;
+    for(const key of ['sheet','example']){
+      if(saved.input[key])roster.dataset[key]='1';else delete roster.dataset[key];
+    }
+    list=saved.list;rows=saved.rows;rowLabels=saved.rowLabels;prior=saved.prior;
+    groups.bus=saved.bus;groups.market=saved.market;
+    completed.clear();
+    saved.results.forEach((result,key)=>completed.set(key,result));
+    update(true);
+    if(mode==='marble'){
+      select.value=saved.follow;
+      select.onchange();
+    }
+    roster.focus({preventScroll:true});
+    roster.setSelectionRange(roster.value.length,roster.value.length);
+  };
+  roster.addEventListener('keydown',event=>{
+    if(!checkpoint||event.defaultPrevented||event.isComposing||event.altKey||event.shiftKey||event.repeat)return;
+    if((event.ctrlKey||event.metaKey)&&event.code==='KeyZ'){
+      event.preventDefault();
+      undoPaste.click();
+    }
+  });
+  roster.addEventListener('input',event=>{
+    const saved=event.inputType==='insertFromPaste'&&previousInput&&previousInput.value!==roster.value&&
+      (completed.size||!previousInput.example&&list.length)?capture():null;
+    update();
+    if(saved){
+      checkpoint=saved;
+      roster.after(undoPaste);
+    }
+  });
   // Same-tab language changes keep a user's list off the URL.
   for(const a of document.querySelectorAll('#rp-languages a, .party-modes a, .draw-links a, .rp-header a[href$="/party/"]'))a.addEventListener('click',e=>{
     if(playing && a.closest('.party-modes')){e.preventDefault();return}
