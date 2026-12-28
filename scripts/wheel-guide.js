@@ -10,7 +10,7 @@ function refine(html,lang){
   const series={title,count,rule,stop,stopping,restore,excel};
   const obsolete=[2,7];
   let page=html.replace(/<script type="application\/json" id="rp-copy">([^<]+)<\/script>/,(_,raw)=>{
-    const copy=Object.assign(JSON.parse(raw),guide,{series});
+    const copy=Object.assign(JSON.parse(raw),guide,{series,odds:require('./wheel-odds-copy.json')[lang]});
     delete copy.guideSubtitle;
     for(const i of obsolete){
       delete copy['faq'+i+'Q'];

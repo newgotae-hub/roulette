@@ -41,6 +41,7 @@
   const close='<button type="button" class="rp-close" data-close aria-label="'+L[8]+'">'+say('x')+'</button>';
   const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" id="'+name+'" '+(checked?'checked':'')+'></label>';
   const ko=lang==='ko';
+  const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames]=copy.odds;
   app.innerHTML=
     '<div class="rp-stage" data-clarity-mask="true" id="roulette-center">'+
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
@@ -48,12 +49,17 @@
     '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
     '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
-    '<div class="rp-card-head"><h2 id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'<b id="participant-count" aria-live="polite"></b></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
+    '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
     '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
     '<div id="rp-bridge"><button type="button" id="rp-to-party">'+say('party-popper',17)+'<span>'+(ko?'게임으로 뽑기':toolNames[2])+'</span>'+say('arrow-right',16)+'</button><button type="button" id="rp-to-teams">'+say('users-round',17)+'<span>'+L[13]+'</span>'+say('arrow-right',16)+'</button></div>'+
+    '<dialog id="rp-odds" aria-labelledby="rp-odds-title" data-clarity-mask="true">'+
+    '<div class="rp-dialog-top"><h2 id="rp-odds-title">'+oddsTitle+'</h2>'+close+'</div>'+
+    '<input type="search" id="rp-name-search" autocomplete="off" spellcheck="false" placeholder="'+searchName+'" aria-label="'+searchName+'">'+
+    '<div id="rp-odds-scroll" tabindex="0"><table aria-labelledby="rp-odds-title"><thead><tr><th scope="col">'+nameTitle+'</th><th scope="col">'+ticketsTitle+'</th><th scope="col">'+chanceTitle+'</th></tr></thead><tbody id="rp-matches"></tbody></table>'+
+    '<p role="status" id="rp-no-names" hidden>'+noNames+'</p><button id="rp-more-names" type="button" hidden>'+moreNames+'</button></div></dialog>'+
     '<dialog id="rp-series-setup" aria-labelledby="rp-setup-title" aria-describedby="rp-rule">'+
     '<div class="rp-dialog-top"><h2 id="rp-setup-title">'+copy.series.title+'</h2>'+close+'</div>'+
     '<form id="rp-series-form"><label for="rp-series-count">'+copy.series.count+' <small id="rp-series-limit" dir="ltr"></small></label>'+
@@ -381,6 +387,47 @@
   };
   const repeats=$('rp-repeats');
   const tally=$('participant-count');
+  const odds=$('rp-odds'),inspect=$('rp-inspect'),filter=$('rp-name-search');
+  const matches=$('rp-matches'),more=$('rp-more-names'),empty=$('rp-no-names');
+  const percent=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:4});
+  let filtered=[],shown=0;
+  function addNames(){
+    const until=Math.min(filtered.length,shown+50);
+    const total=state.entries.length;
+    for(;shown<until;shown++){
+      const {name,count}=filtered[shown];
+      const row=matches.insertRow(),label=document.createElement('th');
+      label.scope='row';label.dir='auto';label.textContent=name;
+      row.append(label);
+      const tickets=row.insertCell();
+      tickets.dir='ltr';tickets.textContent=count+' / '+total;
+      row.insertCell().textContent=percent.format(count/total);
+    }
+    more.hidden=shown>=filtered.length;
+    empty.hidden=filtered.length>0;
+  }
+  function findNames(){
+    const query=filter.value.trim().toLocaleLowerCase(lang);
+    // Search the grouped, eligible tickets. Filtering never changes the denominator.
+    filtered=query?sectors.filter(s=>s.name.toLocaleLowerCase(lang).includes(query)):sectors;
+    shown=0;matches.replaceChildren();addNames();
+    $('rp-odds-scroll').scrollTop=0;
+  }
+  inspect.onclick=()=>{
+    if(state.busy||!state.entries.length)return;
+    findNames();odds.showModal();
+  };
+  filter.oninput=findNames;
+  more.onclick=()=>{
+    const start=shown;
+    addNames();
+    const first=matches.rows[start];
+    if(first){first.tabIndex=-1;first.focus();first.scrollIntoView({block:'nearest'})}
+  };
+  odds.onclose=()=>{
+    if(odds.open)return;
+    filter.value='';filtered=[];matches.replaceChildren();
+  };
   text.placeholder=copy.textareaPlaceholder;
   const listError=$('rp-list-error');
   listError.textContent=copy.noParticipants;
@@ -410,6 +457,8 @@
     repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
     const count=state.entries.length;tally.textContent=count;
+    inspect.disabled=state.busy||!count;
+    inspect.setAttribute('aria-label',count+' · '+oddsTitle);
     if(!listError.hidden && (count || updateText))setListError(false);
     editor.classList.toggle('has-entries',count>0);
     if(!state.busy){
@@ -497,6 +546,7 @@
     $('export-history').disabled=busy||!state.history.length;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
+    inspect.disabled=busy||!state.entries.length;
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
     filePanel?.lock(busy);
     nextTools?.panel?.update();
@@ -701,7 +751,7 @@
     if(shift)window.scrollBy({top:shift,behavior:'instant'});
   }
   function spin(){
-    if(state.busy||pendingAward||award.open||setup.open||report.open)return;
+    if(state.busy||pendingAward||award.open||setup.open||report.open||odds.open)return;
     const n=state.entries.length;
     if(!n){setListError(true);return}
     document.dispatchEvent(new Event('rp:tool-start'));

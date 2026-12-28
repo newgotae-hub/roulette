@@ -386,3 +386,29 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-copy-series{flex:1 1 110px;border:1px solid #cbd4de;border-radius:11px;font-size:15px;font-weight:650;min-height:48px;padding:8px;color:#243043;overflow-wrap:anywhere}
 #rp-copy-series:hover{background:#f0f4f7}
 #rp-copy-series:focus-visible{outline:2px solid #406695;outline-offset:2px}
+
+/* The count opens a read-only view of the next spin. */
+#roulette #rp-inspect{gap:0;min-height:34px;min-width:32px}
+#roulette #rp-inspect:disabled svg{display:none}
+#roulette #rp-inspect:hover:enabled b{background:#354968}
+#roulette #rp-odds{width:min(470px,calc(100% - 24px));padding:18px;overflow:auto;overscroll-behavior:contain}
+#rp-odds .rp-close{min-width:44px;min-height:44px;flex:none}
+#rp-odds h2{font-size:19px;line-height:1.35;overflow-wrap:anywhere}
+#rp-name-search{width:100%;border:1px solid #c7d0dc;border-radius:9px;padding:9px 12px;font-size:16px;min-height:44px}
+#rp-odds-scroll{max-height:52dvh;overflow:auto;margin-top:10px}
+#rp-odds table{width:100%;font-size:14px;line-height:1.45;font-variant-numeric:tabular-nums;border-collapse:separate;border-spacing:0}
+#rp-odds :is(td,th){padding:10px 5px;text-align:end;border-bottom:1px solid #e6eaf0}
+#rp-odds th{overflow-wrap:anywhere;font-weight:560}
+#rp-odds th:first-child{text-align:start;width:46%}
+#rp-odds thead th{position:sticky;top:0;background:#f6f8fb;color:#475569;font-size:13px}
+#rp-odds td{white-space:nowrap}
+#rp-odds tbody tr{scroll-margin-top:62px}
+#rp-odds tbody tr:focus{outline:2px solid #536480;outline-offset:-2px}
+#rp-no-names,#rp-more-names{width:100%;text-align:center;padding:12px 0;color:#475569;font-size:15px}
+#rp-more-names{font-weight:650;min-height:44px}
+@media(max-width:400px){
+  #roulette #rp-odds{padding:12px}
+  #rp-odds table{font-size:13px}
+  #rp-odds th:first-child{width:35%}
+}
+#rp-list-title{display:inline-flex;align-items:center;gap:7px;min-width:0}

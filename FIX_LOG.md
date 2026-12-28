@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Inspect next-spin odds
+
+- Open the active count to search grouped names, eligible tickets and next-spin probabilities in 18 languages. Search does not change odds or expose a saved list. Sync the shared German file size warning on number draw.
+
 ### Winner copy instructions
 
 - Distinguish the current series from the full history in 18 guides. Use consistent informal German in the file dialog and instructions.
