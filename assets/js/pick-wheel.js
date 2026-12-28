@@ -307,6 +307,28 @@
   if(nextTools)nextTools.panel=nextTools.attach({state,base,notify:message=>sayStatus(message,'error'),blocked:storageError});
   const records=window.RPRecords?.attach($('history-list'),()=>state.history.map(({name,time},i)=>[i+1,name,time,'',0]));
   const log=$('history-list'),back=document.createElement('button');
+  // A result belongs to the exact history entry, even with equal names.
+  // After exclusion the wheel is different, so only the announcement survives.
+  let shownRecord=null;
+  function showSingleWinner(entry,excluded){
+    shownRecord={entry,excluded};
+    const title=renderString(copy.winner,'name',entry.name);
+    sayStatus(excluded&&!state.entries.length?completeLabel+' · '+title:title,'winner');
+  }
+  function restoreTurn(angle){
+    const last=state.history.at(-1);
+    if(!last)return;
+    if(angle===null){
+      if(beforeExclusions)showSingleWinner(last,true);
+      return;
+    }
+    if(!state.entries.length||!Number.isFinite(angle)||angle<0||angle>=360)return;
+    state.rotation=angle;
+    if(state.entries[atPointer()]!==last.name){state.rotation=0;return}
+    canvas.style.transform='rotate('+angle+'deg)';
+    draw();
+    showSingleWinner(last,false);
+  }
   function clearWinnerStatus(){
     if($('winner-banner').dataset.tone==='winner'){
       sayStatus(state.entries.length?renderString(copy.count,'count',state.entries.length):'');
@@ -367,6 +389,7 @@
     state.history=state.history.slice(0,pos).concat(items,state.history.slice(pos));
     const restored=pos+items.length-1;
     history(false,restored);
+    if(shownRecord&&state.history.at(-1)===shownRecord.entry&&items.includes(shownRecord.entry))showSingleWinner(shownRecord.entry,shownRecord.excluded);
     log.querySelector('[data-index="'+restored+'"]')?.lastElementChild?.focus();
   };
   function history(newWinner=false,restoreAt=null){
@@ -777,6 +800,7 @@
     }
     restoreList.hidden=!beforeExclusions;
     $('rp-sample').hidden=!!beforeExclusions||!!count&&!example;$('rp-sample').disabled=state.busy||example;
+    shownRecord=null;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
     draw();sayStatus(example?L[9]:count?renderString(copy.count,'count',count):'');
   }
@@ -1085,6 +1109,8 @@
       // Ticket 0 is centered at twelve o'clock on the unrotated canvas.
       // Read the local angle exactly beneath that fixed pointer.
       state.rotation%=360;
+      // Use the same single-turn value for the painted pointer and a locale restore.
+      canvas.style.transform='rotate('+state.rotation+'deg)';
       const winner=atPointer();
       setTimeout(()=>{
         pointerName.textContent='';
@@ -1114,9 +1140,9 @@
     function finish(winner){
       const name=state.entries[winner];
       const result=renderString(copy.winner,'name',name);
-      recordWinner(name);
-      pendingAward={winner,auto,result};
-      lock(false);sayStatus(result,'winner');
+      const entry=recordWinner(name);
+      pendingAward={winner,auto,entry};
+      lock(false);showSingleWinner(entry,false);
       const last=auto&&n===1;
       $('rp-result').textContent=result;
       // Check eligible slices only. A repeated row in a deduplicated roster cannot win again.
@@ -1140,13 +1166,13 @@
   // must use the updated roster before starting the next spin.
   function endAward(action){
     if(!pendingAward)return;
-    const {winner,auto,result}=pendingAward;
+    const {winner,auto,entry}=pendingAward;
     pendingAward=null;
     if(auto||action==='remove'){
       const left=without(winner);
       beforeExclusions??={names:state.raw,example:state.example};
       setList(left,state.example&&left.length>0,true,true);
-      sayStatus(left.length?result:completeLabel+' · '+result,'winner');
+      showSingleWinner(entry,true);
     }
     if(award.open)award.close();
     if(action==='again'&&state.entries.length){spin();return}
@@ -1178,10 +1204,11 @@
   filePanel=window.RPWheelFile?.mount({
     lang,closeLabel:L[8],
     locked:()=>state.busy||award.open,
-    read:()=>({before:beforeExclusions,names:state.raw,history:state.history,sound:sound.checked,example:state.example,settings:{
+    read:()=>({angle:shownRecord&&shownRecord.entry===state.history.at(-1)?(shownRecord.excluded?null:state.rotation):undefined,
+      before:beforeExclusions,names:state.raw,history:state.history,sound:sound.checked,example:state.example,settings:{
       duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
     }}),
-    apply:({settings,names,before,history:past,sound:soundOn,example=false})=>{
+    apply:({settings,names,before,angle,history:past,sound:soundOn,example=false})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
       if(!names)return;
@@ -1193,6 +1220,7 @@
       setList(names,example,true,true);
       if(!names.length)delete text.dataset.sheet;
       history();
+      restoreTurn(angle);
     }
   });
   const planned=paste.fromChooser?.('wheel');

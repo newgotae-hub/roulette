@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep the main wheel aligned after a language switch
+
+- Validate the last single result against the pointer before restoring the stopped angle. For an excluded winner keep the announcement on the remaining wheel. Restore the banner on undo of its exact history entry. Never use a saved file to supply an angle.
+
 ### Restore the weighted winner and dial together
 
 - Keep the completed angle only in undo and locale transitions, validating the pointer against the last record before display. Reset on edits. Fit ten single-line results on narrow screens and prepend each new record without rebuilding the list.
