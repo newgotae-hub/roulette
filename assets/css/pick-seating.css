@@ -55,6 +55,7 @@
 .exports button{min-height:44px}
 #shuffle{padding:0 23px;color:white;background:var(--rp-ink);border-color:transparent;font-size:15px}
 #shuffle:enabled:hover{background:#33415a}
+#fit-seats{min-height:44px;margin:-6px 0 16px;color:#154e79;border-color:#a2bdd4}
 #waiting{margin:0 0 16px;color:#a0381c;overflow-wrap:anywhere}
 .seat-app [hidden]{display:none!important}
 .seat-check{display:flex;align-items:center;gap:8px;min-height:36px;line-height:1.4;font-size:14px;font-weight:560;color:#36475f;cursor:pointer}

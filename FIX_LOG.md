@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Recover short seating charts without moving fixed desks
+
+- Offer the next fitting room size when students are waiting. Keep blocked seats, fixed assignments, privacy mode and rotation, support undo, and explain the 120-seat limit in all 18 locales.
+
 ### Team sharing defaults
 
 - Copy only team titles and names by default, and leave score columns empty in CSV. Offer explicit opt-in for scores. When clipboard access is denied, select the actual text instead of reporting success.

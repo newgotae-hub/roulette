@@ -10,7 +10,10 @@
     "badFile": "여기서 저장한 배치표 파일을 선택하세요. 기존 배치는 그대로예요.",
     "tipMove": "지금 보이는 배치가 기준이에요. 자리 피하기를 켜면 고정한 사람을 제외하고 모두 다른 자리로 옮겨요. 옆자리는 같은 줄에서 바로 왼쪽과 오른쪽만 봐요. 그 사이에 통로가 있으면 옆자리로 세지 않아요.",
     "tipBook": "엑셀 첫 시트에는 칠판 방향에 맞춘 배치도, 둘째 시트에는 명단 순서대로 좌석 번호와 행·열이 나와요. 번호만 표시하면 화면과 인쇄물, 엑셀과 CSV에서 이름을 숨겨요. 번호는 빈 줄을 뺀 명단 순서예요.",
-    "tipFile": "다음 달에도 같은 반이라면 명단을 포함해 JSON 파일로 저장하세요. 이름과 고정석이 담겨 있으니 선생님만 보관하세요. 다른 반과 교실을 같이 쓰면 빈 교실 양식에 행·열, 통로, 칠판 방향만 남겨 두고 새 명단을 붙여넣으세요."
+    "tipFile": "다음 달에도 같은 반이라면 명단을 포함해 JSON 파일로 저장하세요. 이름과 고정석이 담겨 있으니 선생님만 보관하세요. 다른 반과 교실을 같이 쓰면 빈 교실 양식에 행·열, 통로, 칠판 방향만 남겨 두고 새 명단을 붙여넣으세요.",
+    "expand": "늘리기",
+    "limit": "한 교실에 최대 120명까지 배치할 수 있어요.",
+    "reopen": "최대 크기에서도 자리가 {n}개 부족해요. 비워 둔 자리를 풀어 주세요."
   },
   "en": {
     "move": "Avoid the same seat",
@@ -23,7 +26,10 @@
     "badFile": "Choose a chart saved here. The current plan is unchanged.",
     "tipMove": "The chart on screen is the starting point. The first rule moves everyone except students in locked seats. Neighbors are students immediately to the left or right in the same row. An aisle breaks that connection.",
     "tipBook": "The first Excel sheet follows the board on screen. The second lists seat, row and column in roster order. Number mode hides names on screen and in print, Excel and CSV. Numbers follow the nonblank lines of your list.",
-    "tipFile": "For the same class next month, save a JSON file with names and locked seats. Keep it private. For another class, save an empty room with the same rows, columns, aisles and board position, then paste a fresh roster."
+    "tipFile": "For the same class next month, save a JSON file with names and locked seats. Keep it private. For another class, save an empty room with the same rows, columns, aisles and board position, then paste a fresh roster.",
+    "expand": "Expand to",
+    "limit": "A classroom can seat up to 120 students.",
+    "reopen": "Even at full size, you need {n} more seats. Reopen some blocked seats."
   },
   "ja": {
     "move": "前回と同じ席を避ける",
@@ -36,7 +42,10 @@
     "badFile": "ここで保存した座席表を選んでください。現在の配置は変わっていません。",
     "tipMove": "画面の座席表を基準にします。同じ席を避ける設定では、固定した人以外は全員移動します。隣の人とは同じ列のすぐ左か右にいる人です。間に通路があれば隣とはみなしません。",
     "tipBook": "Excelの1枚目は黒板の向きに合わせた座席表です。2枚目には名簿順に座席番号と行・列を記載します。番号表示では画面、印刷、Excel、CSVの氏名を隠します。空行を除いた名簿順の番号です。",
-    "tipFile": "来月も同じクラスで使う場合は名簿と固定席を含むJSONファイルを保存し、先生の手元で保管してください。別のクラスでは行・列、通路、黒板の位置を残した空の教室に新しい名簿を貼り付けます。"
+    "tipFile": "来月も同じクラスで使う場合は名簿と固定席を含むJSONファイルを保存し、先生の手元で保管してください。別のクラスでは行・列、通路、黒板の位置を残した空の教室に新しい名簿を貼り付けます。",
+    "expand": "広げる",
+    "limit": "1教室に配置できるのは120人までです。",
+    "reopen": "最大まで広げてもあと{n}席必要です。使用しない席の指定を解除してください。"
   },
   "zh-cn": {
     "move": "避开上次的座位",
@@ -49,7 +58,10 @@
     "badFile": "请选择在这里保存的座位表文件。当前座位表未更改。",
     "tipMove": "以屏幕上的座位表为准。避开原座位时，除固定座位的学生外，每个人都要换座。邻座只算同一排紧挨着的左右两人，隔着过道不算。",
     "tipBook": "Excel 第一张表按屏幕上的黑板方向排列，第二张表按名单顺序列出座位号、行和列。只显示编号时，屏幕、打印件、Excel 和 CSV 都会隐藏姓名。编号按名单顺序生成，跳过空行。",
-    "tipFile": "下个月同一个班再换座时，可以打开含名单和固定座位的 JSON 文件，请由老师妥善保管。多个班共用一间教室时，可以保存空教室模板，保留行列、过道和黑板方向，再粘贴新名单。"
+    "tipFile": "下个月同一个班再换座时，可以打开含名单和固定座位的 JSON 文件，请由老师妥善保管。多个班共用一间教室时，可以保存空教室模板，保留行列、过道和黑板方向，再粘贴新名单。",
+    "expand": "扩大到",
+    "limit": "每间教室最多容纳120人。",
+    "reopen": "扩大到最大尺寸后仍缺{n}个座位。请解除部分座位的禁用状态。"
   },
   "zh-tw": {
     "move": "避開上次的座位",
@@ -62,7 +74,10 @@
     "badFile": "請選擇在這裡儲存的座位表檔案。目前的座位表並未變動。",
     "tipMove": "以畫面上的座位表為準。避開原座位時，除了固定座位的學生，每個人都會換座位。鄰座只算同一排緊鄰的左右同學，隔著走道不算。",
     "tipBook": "Excel 第一張工作表依畫面的黑板方向排列，第二張依名單順序列出座位號碼、列與欄。只顯示編號時，畫面、列印、Excel 和 CSV 都會隱藏姓名。編號依名單順序產生，略過空白列。",
-    "tipFile": "下個月同班再換座位時，可開啟含名單與固定座位的 JSON 檔，請由老師妥善保管。多個班共用教室時，儲存空教室範本便能保留列、欄、走道和黑板位置，再貼上新名單。"
+    "tipFile": "下個月同班再換座位時，可開啟含名單與固定座位的 JSON 檔，請由老師妥善保管。多個班共用教室時，儲存空教室範本便能保留列、欄、走道和黑板位置，再貼上新名單。",
+    "expand": "擴大至",
+    "limit": "每間教室最多容納120人。",
+    "reopen": "擴大到最大尺寸後仍缺{n}個座位。請重新開放部分停用的座位。"
   },
   "es": {
     "move": "Evitar el mismo asiento",
@@ -75,7 +90,10 @@
     "badFile": "Elige un plano guardado aquí. El actual sigue intacto.",
     "tipMove": "Se toma como referencia el plano en pantalla. La primera regla mueve a todos salvo a quienes tienen asiento fijo. Solo cuentan como vecinos quienes se sientan justo a la izquierda o a la derecha en la misma fila, sin pasillo de por medio.",
     "tipBook": "La primera hoja de Excel respeta la orientación de la pizarra. La segunda indica asiento, fila y columna por orden de lista. El modo numérico oculta los nombres en pantalla, al imprimir y en Excel y CSV. Se numeran las líneas no vacías.",
-    "tipFile": "Para el mes que viene, guarda el archivo JSON con los nombres y asientos fijos y mantenlo en privado. Si otra clase usa el aula, guarda la plantilla vacía con filas, columnas, pasillos y pizarra y pega una lista nueva."
+    "tipFile": "Para el mes que viene, guarda el archivo JSON con los nombres y asientos fijos y mantenlo en privado. Si otra clase usa el aula, guarda la plantilla vacía con filas, columnas, pasillos y pizarra y pega una lista nueva.",
+    "expand": "Ampliar a",
+    "limit": "El aula admite hasta 120 personas.",
+    "reopen": "Incluso con el aula al máximo, faltan plazas ({n}). Habilita algunos asientos bloqueados."
   },
   "fr": {
     "move": "Éviter la même place",
@@ -88,7 +106,10 @@
     "badFile": "Choisissez un plan enregistré ici. Le plan actuel reste intact.",
     "tipMove": "Le plan affiché sert de référence. La première règle déplace tous les élèves sauf ceux dont la place est fixe. Seuls comptent les voisins immédiats à gauche et à droite sur la même rangée, sans allée entre les deux places.",
     "tipBook": "La première feuille Excel reprend le sens du tableau. La seconde indique place, rangée et colonne dans l’ordre de la liste. Le mode numéroté masque les noms à l’écran, à l’impression et dans les fichiers Excel et CSV. Les lignes vides ne comptent pas.",
-    "tipFile": "Pour retrouver la même classe le mois prochain, gardez le fichier JSON contenant les noms et places fixes en lieu sûr. Pour une autre classe, enregistrez la salle vide avec les rangées, colonnes, allées et le tableau, puis collez la nouvelle liste."
+    "tipFile": "Pour retrouver la même classe le mois prochain, gardez le fichier JSON contenant les noms et places fixes en lieu sûr. Pour une autre classe, enregistrez la salle vide avec les rangées, colonnes, allées et le tableau, puis collez la nouvelle liste.",
+    "expand": "Agrandir la classe",
+    "limit": "La classe peut accueillir 120 élèves au maximum.",
+    "reopen": "Places manquantes même au format maximal : {n}. Réactivez des places inutilisées."
   },
   "de": {
     "move": "Bisherigen Platz meiden",
@@ -101,7 +122,10 @@
     "badFile": "Wähle einen hier gespeicherten Sitzplan. Der aktuelle Plan bleibt unverändert.",
     "tipMove": "Ausgangspunkt ist der angezeigte Plan. Die erste Regel weist allen außer den Personen mit festem Sitz einen anderen Platz zu. Als Nachbarn zählen nur die Personen direkt links und rechts in derselben Reihe. Ein Gang trennt die Plätze.",
     "tipBook": "Das erste Excel-Blatt zeigt den Plan in der gewählten Tafelrichtung. Im zweiten stehen Platz, Reihe und Spalte in Listenreihenfolge. Im Nummernmodus entfallen Namen auf dem Bildschirm, im Ausdruck und in Excel und CSV. Leerzeilen werden nicht mitgezählt.",
-    "tipFile": "Für dieselbe Klasse im nächsten Monat kannst du eine JSON-Datei mit Namen und festen Plätzen privat aufbewahren. Für eine andere Klasse speicherst du den leeren Raum mit Reihen, Spalten, Gängen und Tafel und fügst die neue Liste ein."
+    "tipFile": "Für dieselbe Klasse im nächsten Monat kannst du eine JSON-Datei mit Namen und festen Plätzen privat aufbewahren. Für eine andere Klasse speicherst du den leeren Raum mit Reihen, Spalten, Gängen und Tafel und fügst die neue Liste ein.",
+    "expand": "Raum vergrößern",
+    "limit": "Pro Raum sind bis zu 120 Personen möglich.",
+    "reopen": "Fehlende Plätze bei maximaler Raumgröße: {n}. Gib gesperrte Plätze frei."
   },
   "pt-br": {
     "move": "Evitar o mesmo lugar",
@@ -114,7 +138,10 @@
     "badFile": "Escolha um mapa salvo aqui. O mapa atual foi mantido.",
     "tipMove": "O mapa na tela serve de referência. A primeira regra muda todos de lugar, exceto quem tem assento fixo. Só contam os colegas imediatamente à esquerda e à direita na mesma fileira. Um corredor separa os lugares.",
     "tipBook": "A primeira planilha do Excel mantém a posição do quadro. A segunda mostra assento, fileira e coluna na ordem da lista. O modo numérico oculta os nomes na tela, na impressão, no Excel e no CSV. A numeração pula as linhas em branco.",
-    "tipFile": "Para a mesma turma no mês seguinte, guarde em local privado o arquivo JSON com os nomes e lugares fixos. Para outra turma, salve a sala vazia com as fileiras, colunas, corredores e o quadro e cole uma lista nova."
+    "tipFile": "Para a mesma turma no mês seguinte, guarde em local privado o arquivo JSON com os nomes e lugares fixos. Para outra turma, salve a sala vazia com as fileiras, colunas, corredores e o quadro e cole uma lista nova.",
+    "expand": "Ampliar para",
+    "limit": "A sala comporta até 120 pessoas.",
+    "reopen": "Lugares que faltam mesmo com a sala no tamanho máximo: {n}. Libere alguns lugares bloqueados."
   },
   "it": {
     "move": "Evita lo stesso posto",
@@ -127,7 +154,10 @@
     "badFile": "Scegli una pianta salvata qui. Quella attuale è rimasta invariata.",
     "tipMove": "La pianta sullo schermo è il punto di partenza. La prima regola sposta tutti tranne chi ha il posto fisso. I vicini sono solo le persone subito a destra e a sinistra nella stessa fila. Un corridoio separa i posti.",
     "tipBook": "Il primo foglio Excel segue la posizione della lavagna. Il secondo riporta posto, fila e colonna in ordine di elenco. La modalità numerica nasconde i nomi sullo schermo, in stampa, in Excel e nel CSV. La numerazione salta le righe vuote.",
-    "tipFile": "Per la stessa classe il mese prossimo, conserva in privato il file JSON con nomi e posti fissi. Per altre classi, salva l’aula vuota con file, colonne, corridoi e lavagna e incolla un nuovo elenco."
+    "tipFile": "Per la stessa classe il mese prossimo, conserva in privato il file JSON con nomi e posti fissi. Per altre classi, salva l’aula vuota con file, colonne, corridoi e lavagna e incolla un nuovo elenco.",
+    "expand": "Amplia a",
+    "limit": "L’aula può ospitare fino a 120 persone.",
+    "reopen": "Posti mancanti anche con l’aula al massimo: {n}. Riattiva alcuni posti bloccati."
   },
   "nl": {
     "move": "Vermijd dezelfde plek",
@@ -140,7 +170,10 @@
     "badFile": "Kies een hier opgeslagen bestand. De huidige indeling is niet gewijzigd.",
     "tipMove": "De indeling op het scherm is het uitgangspunt. De eerste regel verplaatst iedereen zonder vaste plek. Alleen leerlingen direct links en rechts in dezelfde rij tellen als buren. Een gangpad onderbreekt de rij.",
     "tipBook": "Het eerste Excel-blad volgt de positie van het bord. Het tweede vermeldt stoel, rij en kolom in de volgorde van de lijst. De nummerweergave verbergt namen op het scherm, op papier en in Excel en CSV. Lege regels tellen niet mee.",
-    "tipFile": "Bewaar het JSON-bestand met namen en vaste plekken voor volgende maand op een afgeschermde plek. Voor een andere klas kun je het lege lokaal met rijen, kolommen, gangpaden en bord opslaan en een nieuwe lijst plakken."
+    "tipFile": "Bewaar het JSON-bestand met namen en vaste plekken voor volgende maand op een afgeschermde plek. Voor een andere klas kun je het lege lokaal met rijen, kolommen, gangpaden en bord opslaan en een nieuwe lijst plakken.",
+    "expand": "Vergroten naar",
+    "limit": "Er passen maximaal 120 leerlingen in een lokaal.",
+    "reopen": "Zelfs bij de grootste indeling kom je {n} plekken tekort. Geef enkele geblokkeerde plekken vrij."
   },
   "ru": {
     "move": "Не сажать на прежнее место",
@@ -153,7 +186,10 @@
     "badFile": "Выберите схему, сохранённую здесь. Текущая рассадка не изменилась.",
     "tipMove": "За основу берётся схема на экране. Первое условие меняет места всем, кроме учеников с закреплёнными местами. Соседи — только те, кто сидит вплотную слева или справа в том же ряду. Места через проход не считаются соседними.",
     "tipBook": "На первом листе Excel схема ориентирована по доске. На втором указаны место, ряд и столбец по порядку списка. Режим номеров скрывает имена на экране, при печати и в Excel и CSV. Пустые строки не нумеруются.",
-    "tipFile": "Для этого же класса сохраните файл JSON с именами и закреплёнными местами и ограничьте доступ к нему. Для другого класса сохраните пустой кабинет с рядами, столбцами, проходами и доской, а затем вставьте новый список."
+    "tipFile": "Для этого же класса сохраните файл JSON с именами и закреплёнными местами и ограничьте доступ к нему. Для другого класса сохраните пустой кабинет с рядами, столбцами, проходами и доской, а затем вставьте новый список.",
+    "expand": "Увеличить до",
+    "limit": "В классе можно разместить до 120 человек.",
+    "reopen": "Даже при максимальном размере не хватает мест: {n}. Откройте часть заблокированных мест."
   },
   "ar": {
     "move": "تجنّب المقعد السابق",
@@ -166,7 +202,10 @@
     "badFile": "اختر مخططًا محفوظًا من هنا. لم يتغيّر المخطط الحالي.",
     "tipMove": "نبدأ من المخطط المعروض. ينقل الشرط الأول كل طالب من مقعده إلا من كان مقعده مثبتًا. الجيران هم الجالسون مباشرة على اليمين أو اليسار في الصف نفسه، ولا يُعدّ من يفصله ممر جارًا.",
     "tipBook": "تتبع ورقة Excel الأولى اتجاه السبورة، وتعرض الثانية المقعد والصف والعمود بترتيب القائمة. يخفي وضع الأرقام الأسماء على الشاشة وعند الطباعة وفي ملفي Excel وCSV. يتجاهل الترقيم الأسطر الفارغة.",
-    "tipFile": "للصف نفسه في الشهر المقبل، احتفظ بملف JSON الذي يضم الأسماء والمقاعد المثبتة في مكان خاص. لصف آخر، احفظ القاعة فارغة مع الصفوف والأعمدة والممرات واتجاه السبورة ثم الصق قائمة جديدة."
+    "tipFile": "للصف نفسه في الشهر المقبل، احتفظ بملف JSON الذي يضم الأسماء والمقاعد المثبتة في مكان خاص. لصف آخر، احفظ القاعة فارغة مع الصفوف والأعمدة والممرات واتجاه السبورة ثم الصق قائمة جديدة.",
+    "expand": "توسيع الصف",
+    "limit": "يتسع الصف لـ 120 طالبًا كحد أقصى.",
+    "reopen": "عدد المقاعد الناقصة حتى بعد توسيع الصف لأقصى حد هو {n}. أعد فتح بعض المقاعد المغلقة."
   },
   "hi": {
     "move": "पिछली सीट से बचें",
@@ -179,7 +218,10 @@
     "badFile": "यहाँ सहेजी गई फ़ाइल चुनें। मौजूदा नक्शा नहीं बदला है।",
     "tipMove": "स्क्रीन पर दिख रहा नक्शा आधार है। पहली शर्त में लॉक की गई सीटों को छोड़कर सभी की सीट बदलती है। एक ही पंक्ति में ठीक दाएँ या बाएँ बैठने वाले बच्चे ही पड़ोसी माने जाते हैं। बीच में रास्ता हो तो वे पड़ोसी नहीं हैं।",
     "tipBook": "Excel की पहली शीट में बोर्ड की दिशा स्क्रीन जैसी है। दूसरी में सूची के क्रम से सीट, पंक्ति और कॉलम हैं। केवल नंबर दिखाने पर स्क्रीन, प्रिंट, Excel और CSV में नाम छिप जाते हैं। नंबर देते समय खाली पंक्तियाँ छोड़ दी जाती हैं।",
-    "tipFile": "अगले महीने इसी कक्षा के लिए नाम और लॉक की गई सीटों वाली JSON फ़ाइल निजी रखें। दूसरी कक्षा के लिए पंक्तियों, कॉलम, रास्तों और बोर्ड की दिशा के साथ खाली कमरा सहेजें और नई सूची पेस्ट करें।"
+    "tipFile": "अगले महीने इसी कक्षा के लिए नाम और लॉक की गई सीटों वाली JSON फ़ाइल निजी रखें। दूसरी कक्षा के लिए पंक्तियों, कॉलम, रास्तों और बोर्ड की दिशा के साथ खाली कमरा सहेजें और नई सूची पेस्ट करें।",
+    "expand": "कमरा बढ़ाएँ",
+    "limit": "एक कक्षा में अधिकतम 120 विद्यार्थी बैठ सकते हैं।",
+    "reopen": "कमरे का आकार पूरा बढ़ाने पर भी {n} सीटें कम हैं। कुछ बंद सीटें खोलें।"
   },
   "id": {
     "move": "Hindari kursi sebelumnya",
@@ -192,7 +234,10 @@
     "badFile": "Pilih berkas denah yang disimpan di sini. Denah saat ini tidak berubah.",
     "tipMove": "Denah di layar menjadi acuan. Aturan pertama memindahkan semua siswa kecuali yang kursinya dikunci. Teman di sebelah hanya yang tepat di kiri atau kanan dalam satu baris tanpa lorong di antaranya.",
     "tipBook": "Lembar Excel pertama mengikuti arah papan tulis. Lembar kedua memuat kursi, baris, dan kolom sesuai urutan daftar. Mode nomor menyembunyikan nama di layar, hasil cetak, Excel, dan CSV. Nomor melewati baris kosong.",
-    "tipFile": "Untuk kelas yang sama bulan depan, simpan berkas JSON berisi nama dan kursi terkunci di tempat pribadi. Untuk kelas lain, simpan ruang kosong beserta baris, kolom, lorong, dan posisi papan tulis, lalu tempel daftar baru."
+    "tipFile": "Untuk kelas yang sama bulan depan, simpan berkas JSON berisi nama dan kursi terkunci di tempat pribadi. Untuk kelas lain, simpan ruang kosong beserta baris, kolom, lorong, dan posisi papan tulis, lalu tempel daftar baru.",
+    "expand": "Perbesar kelas",
+    "limit": "Satu kelas dapat menampung hingga 120 siswa.",
+    "reopen": "Pada ukuran maksimum pun masih kurang {n} kursi. Buka kembali beberapa kursi yang diblokir."
   },
   "tr": {
     "move": "Önceki yeri tekrarlama",
@@ -205,7 +250,10 @@
     "badFile": "Burada kaydettiğiniz bir plan seçin. Mevcut plan değişmedi.",
     "tipMove": "Başlangıç noktası ekrandaki plandır. İlk kural, yeri sabit öğrenciler dışında herkesin yerini değiştirir. Yalnızca aynı sırada hemen sağda ve solda oturan öğrenciler komşu sayılır. Arada koridor varsa bu kural uygulanmaz.",
     "tipBook": "İlk Excel sayfasında tahtanın yönü ekrandaki gibidir. İkinci sayfada liste sırasına göre yer, sıra ve sütun bulunur. Numara modu ekranda, çıktıda, Excel ve CSV dosyalarında isimleri gizler. Boş satırlara numara verilmez.",
-    "tipFile": "Aynı sınıf için adları ve sabit yerleri içeren JSON dosyasını gelecek aya kadar güvenli bir yerde saklayın. Başka bir sınıf için sıra, sütun, koridor ve tahta yönünü içeren boş düzeni kaydedip yeni listeyi yapıştırın."
+    "tipFile": "Aynı sınıf için adları ve sabit yerleri içeren JSON dosyasını gelecek aya kadar güvenli bir yerde saklayın. Başka bir sınıf için sıra, sütun, koridor ve tahta yönünü içeren boş düzeni kaydedip yeni listeyi yapıştırın.",
+    "expand": "Sınıfı genişlet",
+    "limit": "Bir sınıfa en fazla 120 öğrenci yerleştirilebilir.",
+    "reopen": "En büyük düzende bile {n} yer eksik. Kullanıma kapalı bazı sıraları açın."
   },
   "vi": {
     "move": "Tránh chỗ cũ",
@@ -218,7 +266,10 @@
     "badFile": "Chọn tệp sơ đồ đã lưu tại đây. Sơ đồ hiện tại không thay đổi.",
     "tipMove": "Sơ đồ trên màn hình là điểm xuất phát. Điều kiện đầu tiên đổi chỗ cho mọi người trừ những bạn có chỗ cố định. Chỉ tính bạn ngồi sát bên trái hoặc bên phải trong cùng hàng, không tính chỗ cách nhau một lối đi.",
     "tipBook": "Trang Excel đầu tiên giữ hướng bảng như trên màn hình. Trang thứ hai ghi số ghế, hàng và cột theo thứ tự danh sách. Chế độ số ẩn tên trên màn hình, bản in, Excel và CSV. Số thứ tự bỏ qua các dòng trống.",
-    "tipFile": "Để xếp lại cùng lớp vào tháng tới, hãy giữ riêng tệp JSON có tên và chỗ cố định. Nếu lớp khác dùng chung phòng, hãy lưu phòng trống với hàng, cột, lối đi và hướng bảng rồi dán danh sách mới."
+    "tipFile": "Để xếp lại cùng lớp vào tháng tới, hãy giữ riêng tệp JSON có tên và chỗ cố định. Nếu lớp khác dùng chung phòng, hãy lưu phòng trống với hàng, cột, lối đi và hướng bảng rồi dán danh sách mới.",
+    "expand": "Mở rộng lớp",
+    "limit": "Mỗi lớp có tối đa 120 học sinh.",
+    "reopen": "Ngay cả khi mở rộng hết mức vẫn thiếu {n} chỗ. Hãy mở lại một số chỗ đã khóa để trống."
   },
   "th": {
     "move": "ไม่ซ้ำที่นั่งเดิม",
@@ -231,6 +282,9 @@
     "badFile": "เลือกไฟล์ผังที่บันทึกจากหน้านี้ ผังปัจจุบันยังเหมือนเดิม",
     "tipMove": "ใช้ผังบนหน้าจอเป็นจุดเริ่มต้น เงื่อนไขแรกจะย้ายทุกคนยกเว้นคนที่ล็อกที่นั่งไว้ เพื่อนข้างกันหมายถึงคนที่นั่งติดกันทางซ้ายหรือขวาในแถวเดียวกัน ถ้ามีทางเดินคั่นจะไม่นับ",
     "tipBook": "แผ่นงานแรกใน Excel จัดตามทิศของกระดานบนหน้าจอ แผ่นที่สองแสดงเลขที่นั่ง แถว และคอลัมน์ตามลำดับรายชื่อ โหมดตัวเลขจะซ่อนชื่อบนหน้าจอ งานพิมพ์ Excel และ CSV โดยไม่นับบรรทัดว่าง",
-    "tipFile": "ถ้าจะใช้กับชั้นเดิมเดือนหน้า ให้เก็บไฟล์ JSON ที่มีชื่อและที่นั่งที่ล็อกไว้เป็นการส่วนตัว สำหรับชั้นอื่นให้บันทึกผังห้องว่างพร้อมแถว คอลัมน์ ทางเดิน และตำแหน่งกระดาน แล้ววางรายชื่อใหม่"
+    "tipFile": "ถ้าจะใช้กับชั้นเดิมเดือนหน้า ให้เก็บไฟล์ JSON ที่มีชื่อและที่นั่งที่ล็อกไว้เป็นการส่วนตัว สำหรับชั้นอื่นให้บันทึกผังห้องว่างพร้อมแถว คอลัมน์ ทางเดิน และตำแหน่งกระดาน แล้ววางรายชื่อใหม่",
+    "expand": "ขยายห้อง",
+    "limit": "ห้องเรียนรองรับนักเรียนได้สูงสุด 120 คน",
+    "reopen": "แม้ขยายห้องจนสุดแล้วยังขาดอีก {n} ที่นั่ง โปรดเปิดใช้ที่นั่งที่ปิดไว้บางส่วน"
   }
 }

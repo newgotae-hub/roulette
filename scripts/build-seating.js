@@ -52,6 +52,7 @@ for(const [lang,baseCopy] of Object.entries(copy)){
 <p id="tip" role="status"></p>
 <div class="room"><div class="board">${t.board}</div><div class="view"><div id="desks" dir="ltr"></div></div></div>
 <p id="waiting" role="alert" hidden></p>
+<button id="fit-seats" type="button" hidden></button>
 <div class="seat-rules">${['move','apart'].map(id=>`<label class="seat-check"><input id="${id}" type="checkbox">${esc(t[id])}</label>`).join('')}</div>
 <p id="mix-error" role="alert" hidden></p>
 <div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="xlsx">${icon('download')}Excel</button><button id="csv">CSV</button><button id="print">${icon('print')}${t.print}</button><button id="shuffle">${icon('shuffle')}${t.shuffle}</button></div></div>

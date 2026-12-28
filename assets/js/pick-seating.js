@@ -58,6 +58,18 @@
     $('occupied').textContent=t.seat+'  '+(students.size-waiting.length)+' / '+capacity;
     $('waiting').hidden=!waiting.length;
     $('waiting').textContent=waiting.length?t.waiting+' +'+waiting.length+' · '+waiting.slice(0,10).map(id=>display.get(id)).join(', ')+(waiting.length>10?' …':''):'';
+    const fit=$('fit-seats');
+    fit.hidden=true;
+    if(waiting.length){
+      const missing=students.size+blocked.size-120;
+      if(missing>0){
+        $('waiting').textContent+=' · '+(students.size>120?t.limit:t.reopen.replace('{n}',missing));
+      }else{
+        const [r,c]=roomFor(students.size);
+        fit.textContent=t.expand+'  \u2066'+r+' × '+c+'\u2069';
+        fit.hidden=false;
+      }
+    }
     for(const id of ['shuffle','print','csv','xlsx'])$(id).disabled=!!waiting.length||!students.size;
     $('undo').disabled=!history.length;
     $('flip').setAttribute('aria-pressed',flipped);
@@ -150,10 +162,18 @@
   }
   for(const key of ['rows','cols'])$(key).onchange=()=>resize(key,+$(key).value);
   document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>resize(b.dataset.step,+$(b.dataset.step).value+Number(b.dataset.d)));
-  function fitRoster(size){
-    while(rows<12&&rows*cols-blocked.size<size)rows++;
-    while(cols<10&&rows*cols-blocked.size<size)cols++;
+  function roomFor(size){
+    let r=rows,c=cols;
+    while(r<12&&r*c-blocked.size<size)r++;
+    while(c<10&&r*c-blocked.size<size)c++;
+    return [r,c];
   }
+  function fitRoster(size){[rows,cols]=roomFor(size)}
+  $('fit-seats').onclick=()=>{
+    if(!waiting.length||students.size+blocked.size>120)return;
+    save();selected=null;fitRoster(students.size);update();
+    $('shuffle').focus();
+  };
   function fill(names,sample=false){
     if(sample){rows=4;cols=6;blocked.clear();flipped=false}
     editing=false;
