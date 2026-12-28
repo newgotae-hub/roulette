@@ -22,6 +22,8 @@ function run(game,config){
 
 const report=require(asset('report')),copy=require('./party-report-copy.json');
 assert.equal(Object.keys(copy).length,18);
+assert.equal(report.clipboard([['1','=2+3'],['@slot','A "B"']]),"1\t'=2+3\r\n'@slot\t\"A \"\"B\"\"\"");
+assert.equal(report.clipboard([['Round 2','A\nB\tC']]),'Round 2\tA B C');
 for(const [locale,labels] of Object.entries(copy)){
   assert.deepEqual(Object.keys(labels),Object.keys(copy.ko));
   assert(labels.left.includes('{n}'));

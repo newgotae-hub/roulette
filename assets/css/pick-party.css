@@ -308,3 +308,6 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
 #party-quota-review button{min-height:44px;padding:8px 14px;border-radius:9px;font-weight:600;overflow-wrap:anywhere}
 #party-quota-review button:last-child{background:#192338;color:white}
 #party-quota-review button[hidden]{display:none}
+
+#party-copy-help:not([hidden]){display:grid;gap:6px;padding:10px 14px;font-size:14px;color:#354567}
+#party-manual-copy{width:100%;min-width:0;min-height:96px;max-height:24dvh;white-space:pre;overflow:auto;tab-size:8;border:1px solid #bcc8db;padding:8px;font:16px/1.45 system-ui;border-radius:10px;resize:vertical}

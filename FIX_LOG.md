@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Copy race and group results as two consistent columns
+
+- Use the same tab-separated labels and outcomes on the clipboard and in a selectable fallback. Protect formula-like labels and double quotes, and clear stale feedback on a new run. Checked all 126 localized entry points and replay parity.
+
 ### Preview pasted prize and stall counts before replacing game settings
 
 - Reuse the ladder’s localized two-column parser in the bus and market editors. Validate counts, lengths and limits, show the entire draft, and leave current settings intact on cancellation. No changes to physics. Checked 292 game UI cases, 198 ladder cases, 60 simulations and their replays.

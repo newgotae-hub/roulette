@@ -283,6 +283,7 @@
     $('sound').setAttribute('aria-pressed',String(sound));
   }
   function controls(){
+    clearCopy();
     for(const el of [...modes,...$('rules').children,roster,$('clear'),$('example'),$('equal'),...$('quotas').querySelectorAll('input')])el.disabled=playing;
     $('minus').disabled=playing||data().length<=(mode==='market'?2:1);
     $('plus').disabled=playing||data().length>=maxGroups();
@@ -451,15 +452,37 @@
     const rows=exportRows().map(r=>r.map(report.encode).join(',')).join('\r\n');
     const a=document.createElement('a');a.href=URL.createObjectURL(new Blob(['\uFEFF',rows],{type:'text/csv;charset=utf-8'}));a.download='randomly-pick-'+mode+'-'+Date.now()+'.csv';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1500);
   };
+  const copyHelp=document.createElement('label'),manual=document.createElement('textarea');
+  copyHelp.id='party-copy-help';copyHelp.hidden=true;
+  manual.id='party-manual-copy';manual.dir='auto';manual.readOnly=true;
+  manual.dataset.clarityMask='true';
+  copyHelp.append(copy.copyPrompt,manual);
+  $('finish').after(copyHelp);
+  let copyVersion=0;
+  function clearCopy(){
+    copyVersion++;
+    clearTimeout(copyTimer);
+    $('copy').textContent=T('결과 복사','Copy results');
+    manual.value='';copyHelp.hidden=true;
+  }
+  manual.onblur=clearCopy;
+  manual.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();$('copy').focus()}
+  };
   $('copy').onclick=async()=>{
-    if(!round||playing)return;
-    const value=results().map(r=>r.join('  ')).join('\n');
-    try{await navigator.clipboard.writeText(value);
-      $('copy').textContent=T('복사 완료','Copied');clearTimeout(copyTimer);
-      copyTimer=setTimeout(()=>$('copy').textContent=T('결과 복사','Copy results'),1800);
+    if(!round?.done||playing)return;
+    clearCopy();
+    const version=copyVersion,value=report.clipboard(results());
+    try{
+      await navigator.clipboard.writeText(value);
+      if(version!==copyVersion)return;
+      $('copy').textContent=T('복사 완료','Copied');
+      copyTimer=setTimeout(clearCopy,1800);
     }catch{
-      const range=document.createRange();range.selectNodeContents($('results'));
-      getSelection().removeAllRanges();getSelection().addRange(range);setStatus(T('선택한 결과를 Ctrl+C로 복사하세요.','Press Ctrl+C to copy the selection.'));
+      if(version!==copyVersion)return;
+      manual.value=value;
+      copyHelp.hidden=false;
+      manual.focus();manual.select();
     }
   };
   if(!entry)for(const b of modes)b.onclick=()=>change(b.dataset.game);

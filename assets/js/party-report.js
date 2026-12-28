@@ -45,6 +45,14 @@
     if(/^(?:[\t\r\n]|\s*[=+\-@＝＋－＠])/u.test(s))s="'"+s;
     return '"'+s.replaceAll('"','""')+'"';
   }
+  // Tab-separated text for pasting into a spreadsheet. Keep quoted cells
+  // together and prevent a label from being interpreted as a formula.
+  function clipboard(rows){
+    return rows.map(row=>row.map(value=>{
+      const cell=String(value).replace(/[\r\n\t]+/g,' ').replace(/^(?=\s*[=+\-@＝＋－＠])/u,"'");
+      return cell.includes('"')?'"'+cell.replaceAll('"','""')+'"':cell;
+    }).join('\t')).join('\r\n');
+  }
   function workbook(rows,grouped,rtl){
     const [columns,...results]=rows;
     const start=grouped?3:2;
@@ -52,5 +60,5 @@
     return {columns,rtl,numericColumns,widths:columns.map((v,i)=>i===0?12:i<start?33:24),
       rows:results.map(row=>row.map((value,i)=>numericColumns.includes(i)?Number(value):value))};
   }
-  return {labels,ordered,summary,encode,workbook};
+  return {labels,ordered,summary,encode,clipboard,workbook};
 });
