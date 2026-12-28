@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Match a distributed PDF batch to Excel and the draw
+
+- For runs over 1,000 tickets, opt in to sending just the selected PDF batch to Excel and the number picker. The full list remains the default. Update both counts on page changes, reset on roster edits and start the selected workbook at page 1. Checked transfers and export inputs in all 18 locales.
+
 ### Offer a host-controlled pause between consecutive spins
 
 - Keep automatic play as the default. When selected, show the current winner and position until the host continues or finishes. Escape ends with the results so far. Both paths share the same physical spin and name exclusion logic. Verified 18 locales, guarded double activation, partial reports, restoration, default play and a real-motion keyboard exit.

@@ -44,6 +44,7 @@ ${input('note',t.note,'maxlength="36"')}
 <div class="rt-options">
 <div class="rt-final">
 <label id="rt-batch" hidden><span>${esc(t.part)}</span><select id="rt-part"></select></label>
+<label hidden id="rt-scope"><input type="checkbox" id="rt-subset"><span>${esc(t.scope)}</span></label>
 <div class="ev-actions">
 ${b('pdf','PDF','download','ev-main') }${b('xlsx','Excel','download') }
 ${b('send',t.toDraw,'arrow-right') }

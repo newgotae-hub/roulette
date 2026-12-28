@@ -23,13 +23,14 @@
     "how": "행사에서 번호가 겹치지 않게 준비하는 법",
     "exampleIDs": "오전에는 A-, 오후에는 B-를 앞에 붙여 보세요. 시작 0001, 끝 0030에서 4와 18-20을 빼면 26매가 됩니다. 엑셀에 번호와 이름이 섞여 있다면 번호 열만 골라야 이름이 인쇄되지 않아요. 앞자리 0이 필요하면 엑셀에서 해당 열을 텍스트로 설정하세요.",
     "printHelp": "A4나 Letter 용지 한 쪽에 10매씩 배치합니다. 26매라면 세 번째 쪽에 6매가 남아요. 원본 크기로 한 장을 시험 인쇄하고 바깥선을 따라 자르세요. 번호가 양쪽에 같은지 확인한 다음 점선으로 나눠 한쪽을 참가자에게 주세요. 1,000매가 넘으면 PDF를 나눠 저장할 수 있어요.",
-    "handoff": "인쇄 전에 엑셀 파일을 저장해 두세요. 배부하지 않은 번호를 제외한 뒤 추첨기로 보내면 현재 목록 전체가 넘어갑니다. PDF 일부만 출력했다면 실제로 배부한 번호만 엑셀에서 다시 붙여넣으세요. 추첨 기록은 당첨자 관리 화면에서 확인할 수 있어요.",
+    "handoff": "인쇄 전에 엑셀 파일을 저장해 두세요. PDF 한 묶음을 전부 배부했다면 해당 묶음을 선택하고 엑셀과 추첨에도 같은 번호를 사용하세요. 일부만 배부했다면 엑셀에서 실제 배부한 번호만 붙여넣으세요. 추첨 기록은 당첨자 관리 화면에서 확인할 수 있어요.",
     "tones": [
       "청록색",
       "파란색",
       "와인색",
       "짙은 회색"
-    ]
+    ],
+    "scope": "엑셀과 추첨에도 이 PDF의 번호만 사용"
   },
   "en": {
     "nav": "Raffle tickets",
@@ -55,13 +56,14 @@
     "how": "How to prevent duplicate tickets at an event",
     "exampleIDs": "Use A- for the morning and B- for the afternoon. A run from 0001 to 0030 omitting 4 and 18-20 gives 26 tickets. If your spreadsheet includes names, select just the ID column to keep them off the tickets. Format that column as text in Excel to retain leading zeros.",
     "printHelp": "Each A4 or Letter page holds ten tickets, so 26 tickets leave six on page three. Print a test page at actual size. Cut along the outer borders, check both numbers and tear on the dotted line. Give the larger half to the guest. Over 1,000 tickets, save the PDF in batches.",
-    "handoff": "Save a copy in Excel before printing. Remove unissued IDs before sending the entire list to the number picker. If you printed only part of the run, paste just the issued IDs from Excel. Use the winner tracker to log which prizes were collected.",
+    "handoff": "Save a copy in Excel before printing. If you handed out a whole PDF batch, select it and use its IDs for Excel and the draw. If you handed out fewer tickets, paste only the issued IDs from Excel. Use the winner tracker to log which prizes were collected.",
     "tones": [
       "Teal",
       "Blue",
       "Maroon",
       "Charcoal"
-    ]
+    ],
+    "scope": "Use only this PDF’s IDs for Excel and the draw"
   },
   "ja": {
     "nav": "抽選券作成",
@@ -87,13 +89,14 @@
     "how": "イベントで抽選番号が重ならないようにするには",
     "exampleIDs": "午前はA-、午後はB-を先頭に付けます。0001から0030で4と18-20を除くと26枚です。表に名前があれば番号の列だけを選びます。先頭の0を残すにはExcelで列の形式を文字列にしてください。",
     "printHelp": "A4またはLetter用紙に10枚ずつ並び、26枚なら3ページ目は6枚です。まず実際のサイズで1ページ試し刷りします。外枠で切り、両側の番号を確認し、点線で分けて大きい方を参加者に渡します。1,000枚を超える場合はPDFを分割して保存できます。",
-    "handoff": "印刷前にExcelでも保存しておきましょう。未配布の番号を除いてから抽選画面に送ると、現在の一覧全体が移ります。一部しか印刷していない場合は、配布した番号だけをExcelから貼り付けます。賞品の受け渡しは当選者の管理画面で記録できます。",
+    "handoff": "印刷前にExcelでも保存しておきましょう。PDF 1冊分をすべて配った場合は、その範囲を選んでExcelと抽選にも使えます。一部だけ配った場合は、配布した番号だけをExcelから貼り付けてください。賞品の受け渡しは当選者の管理画面で記録できます。",
     "tones": [
       "青緑",
       "青",
       "えんじ",
       "濃いグレー"
-    ]
+    ],
+    "scope": "Excelと抽選にもこのPDFの番号だけを使う"
   },
   "zh-cn": {
     "nav": "制作抽奖券",
@@ -119,13 +122,14 @@
     "how": "活动中如何避免抽奖券重号",
     "exampleIDs": "上午场加前缀 A-，下午场加 B-。从 0001 到 0030，排除 4 和 18-20 后可生成 26 张券。如果表格中有姓名，只选编号列就不会印出姓名。要保留开头的 0，请先将 Excel 中该列设为文本。",
     "printHelp": "A4 和 Letter 纸每页排 10 张，26 张券的第三页有 6 张。先按实际大小试印一页。沿外框剪开，核对正券和存根号码，再沿虚线分开，将较大的一联交给参与者。超过 1,000 张时可分批保存 PDF。",
-    "handoff": "打印前先保存一份 Excel。排除没有发出的编号后，将当前全部号码发送到抽奖工具。如果只打印了一部分，请从 Excel 重新粘贴实际发出的号码。领奖情况可在中奖记录管理中登记。",
+    "handoff": "打印前先保存一份 Excel。发完一整份 PDF 的票券后，可选中该批次，将同一批号码用于 Excel 和抽奖。若只发了一部分，请从 Excel 粘贴实际发出的号码。领奖情况可在中奖记录管理中登记。",
     "tones": [
       "深青色",
       "蓝色",
       "酒红色",
       "深灰色"
-    ]
+    ],
+    "scope": "Excel 和抽奖只使用这份 PDF 的号码"
   },
   "zh-tw": {
     "nav": "製作抽獎券",
@@ -151,13 +155,14 @@
     "how": "活動當天如何避免抽獎券重號",
     "exampleIDs": "上午場加上前綴 A-，下午場加 B-。從 0001 到 0030 排除 4 和 18-20 後可製作 26 張。表格裡若有姓名，只選編號欄才不會印出姓名。要保留開頭的 0，先將 Excel 中該欄設為文字。",
     "printHelp": "A4 或 Letter 紙每頁可排 10 張，26 張券的第 3 頁有 6 張。先用實際大小試印一頁。沿外框裁切，核對兩聯的號碼，再沿虛線分開，將較大的一聯交給參加者。超過 1,000 張時可分批儲存 PDF。",
-    "handoff": "列印前先另存一份 Excel。排除未發出的號碼，再把目前完整清單送到抽獎工具。若只印了部分票券，請從 Excel 重新貼上實際發出的號碼。可在中獎紀錄管理中登記領獎情形。",
+    "handoff": "列印前先另存一份 Excel。若已發完整份 PDF 的票券，可選取該批次，讓 Excel 和抽獎使用相同號碼。若只發了部分票券，請從 Excel 貼上實際發出的號碼。可在中獎紀錄管理中登記領獎情形。",
     "tones": [
       "深青色",
       "藍色",
       "酒紅色",
       "深灰色"
-    ]
+    ],
+    "scope": "Excel 和抽獎只用這份 PDF 的號碼"
   },
   "es": {
     "nav": "Boletos de rifa",
@@ -183,13 +188,14 @@
     "how": "Cómo evitar que dos boletos tengan el mismo número",
     "exampleIDs": "Usa A- por la mañana y B- por la tarde. Del 0001 al 0030, sin el 4 ni el intervalo 18-20, quedan 26 boletos. Si la hoja incluye nombres, elige solo la columna del código para no imprimirlos. Dale formato de texto en Excel para conservar los ceros iniciales.",
     "printHelp": "En cada hoja A4 o Carta caben diez boletos. Con 26, la tercera hoja lleva seis. Haz una impresión de prueba a tamaño real. Recorta por el borde, comprueba que coincidan los números y separa por la línea de puntos. Entrega la parte grande al participante. A partir de 1.001 boletos, guarda varios PDF.",
-    "handoff": "Guarda una copia en Excel antes de imprimir. Retira los números no entregados antes de enviar la lista completa al sorteo. Si solo imprimiste una parte, pega desde Excel los números que repartiste. Puedes anotar la entrega de premios en el registro de ganadores.",
+    "handoff": "Guarda una copia en Excel antes de imprimir. Si repartiste todos los boletos de un PDF, selecciona ese lote para Excel y el sorteo. Si solo repartiste una parte, pega desde Excel los números entregados. Puedes anotar la entrega de premios en el registro de ganadores.",
     "tones": [
       "Verde azulado",
       "Azul",
       "Granate",
       "Gris oscuro"
-    ]
+    ],
+    "scope": "Usar solo los números de este PDF en Excel y en el sorteo"
   },
   "fr": {
     "nav": "Billets de tombola",
@@ -215,13 +221,14 @@
     "how": "Comment éviter les doublons le jour de la tombola",
     "exampleIDs": "Utilisez A- le matin et B- l’après-midi. La série de 0001 à 0030 sans le 4 ni les numéros 18-20 donne 26 billets. Si le tableau contient des noms, ne sélectionnez que la colonne des codes. Dans Excel, choisissez le format Texte pour garder les zéros initiaux.",
     "printHelp": "Une feuille A4 ou Lettre contient dix billets. Avec 26 billets, la troisième feuille en compte six. Testez une page en taille réelle. Découpez le contour, comparez les deux numéros puis séparez les parties sur les pointillés. Donnez la grande partie au participant. Au-delà de 1 000 billets, enregistrez plusieurs PDF.",
-    "handoff": "Gardez une copie Excel avant d’imprimer. Écartez les numéros non distribués avant d’envoyer toute la liste au tirage. Si vous n’avez imprimé qu’une partie des billets, collez seulement les codes distribués depuis Excel. Notez la remise des lots dans le suivi des gagnants.",
+    "handoff": "Gardez une copie Excel avant d’imprimer. Si vous avez distribué tous les billets d’un PDF, sélectionnez ce lot pour Excel et le tirage. Sinon, collez depuis Excel les seuls numéros distribués. Notez la remise des lots dans le suivi des gagnants.",
     "tones": [
       "Vert canard",
       "Bleu",
       "Bordeaux",
       "Gris anthracite"
-    ]
+    ],
+    "scope": "Limiter Excel et le tirage aux numéros de ce PDF"
   },
   "de": {
     "nav": "Tombolalose",
@@ -247,13 +254,14 @@
     "how": "Doppelte Losnummern bei einer Veranstaltung vermeiden",
     "exampleIDs": "Nutzen Sie morgens A- und nachmittags B- als Präfix. Von 0001 bis 0030 ergeben sich ohne 4 und 18-20 genau 26 Lose. Wählen Sie nur die Nummernspalte aus, wenn Namen nicht mitgedruckt werden sollen. Das Textformat in Excel erhält führende Nullen.",
     "printHelp": "Auf ein Blatt A4 oder Letter passen zehn Lose. Bei 26 Losen stehen auf dem dritten Blatt sechs. Drucken Sie eine Probeseite in Originalgröße. Schneiden Sie am Rand entlang, vergleichen Sie die Nummern und trennen Sie die Teile an der gestrichelten Linie. Der Gast erhält den großen Teil. Speichern Sie mehr als 1.000 Lose in mehreren PDF-Dateien.",
-    "handoff": "Speichern Sie vor dem Druck eine Excel-Kopie. Entfernen Sie nicht verteilte Lose, bevor Sie die komplette Liste zur Ziehung senden. Haben Sie nur einen Teil gedruckt, fügen Sie nur die ausgegebenen Nummern aus Excel ein. Die Preisausgabe lässt sich in der Gewinnerliste vermerken.",
+    "handoff": "Speichern Sie vor dem Druck eine Excel-Kopie. Wenn Sie alle Lose einer PDF verteilt haben, wählen Sie diesen Bereich für Excel und die Ziehung. Bei einer Teilausgabe fügen Sie nur die verteilten Nummern aus Excel ein. Die Preisausgabe lässt sich in der Gewinnerliste vermerken.",
     "tones": [
       "Petrol",
       "Blau",
       "Weinrot",
       "Anthrazit"
-    ]
+    ],
+    "scope": "Für Excel und Ziehung nur Nummern aus dieser PDF verwenden"
   },
   "pt-br": {
     "nav": "Bilhetes de rifa",
@@ -279,13 +287,14 @@
     "how": "Como evitar bilhetes repetidos no evento",
     "exampleIDs": "Use A- de manhã e B- à tarde. De 0001 a 0030, sem o 4 e o intervalo 18-20, sobram 26 bilhetes. Se a planilha tiver nomes, selecione apenas a coluna de códigos. No Excel, formate a coluna como texto para manter os zeros à esquerda.",
     "printHelp": "Cada folha A4 ou Carta comporta dez bilhetes. Com 26, ficam seis na terceira folha. Imprima uma página de teste em tamanho real. Recorte o contorno, confira os dois números e destaque na linha pontilhada. Entregue a parte maior ao participante. Acima de 1.000 bilhetes, salve o PDF em lotes.",
-    "handoff": "Antes de imprimir, salve uma cópia em Excel. Retire os números não distribuídos antes de enviar a lista inteira ao sorteio. Se só imprimiu uma parte, cole do Excel apenas os números entregues. Registre a retirada dos prêmios na lista de ganhadores.",
+    "handoff": "Antes de imprimir, salve uma cópia em Excel. Se distribuiu todos os bilhetes de um PDF, escolha esse lote para o Excel e o sorteio. Se distribuiu apenas parte deles, cole do Excel só os números entregues. Registre a retirada dos prêmios na lista de ganhadores.",
     "tones": [
       "Verde-petróleo",
       "Azul",
       "Vinho",
       "Cinza-escuro"
-    ]
+    ],
+    "scope": "Usar só os números deste PDF no Excel e no sorteio"
   },
   "it": {
     "nav": "Biglietti numerati",
@@ -311,13 +320,14 @@
     "how": "Come evitare numeri doppi durante un evento",
     "exampleIDs": "Usa A- al mattino e B- al pomeriggio. Da 0001 a 0030, escludendo il 4 e l’intervallo 18-20, restano 26 biglietti. Se il foglio include nomi, scegli solo la colonna dei codici. In Excel usa il formato testo per conservare gli zeri iniziali.",
     "printHelp": "Ogni foglio A4 o Letter contiene dieci biglietti. Con 26 biglietti ne restano sei sulla terza pagina. Prova una stampa in dimensioni reali. Ritaglia i bordi, controlla che i numeri coincidano e separa lungo la linea tratteggiata. Consegna la parte più grande al partecipante. Oltre 1.000 biglietti, salva più PDF.",
-    "handoff": "Salva una copia Excel prima di stampare. Elimina i codici non distribuiti prima di inviare l’intero elenco all’estrazione. Se hai stampato solo una parte, incolla da Excel i numeri consegnati. Annota il ritiro dei premi nel registro dei vincitori.",
+    "handoff": "Salva una copia Excel prima di stampare. Se hai distribuito tutti i biglietti di un PDF, seleziona quel gruppo per Excel e il sorteggio. Se ne hai distribuiti solo alcuni, incolla da Excel solo i numeri consegnati. Annota il ritiro dei premi nel registro dei vincitori.",
     "tones": [
       "Verde petrolio",
       "Blu",
       "Bordeaux",
       "Grigio antracite"
-    ]
+    ],
+    "scope": "Usa solo i numeri di questo PDF per Excel e il sorteggio"
   },
   "nl": {
     "nav": "Lootjes maken",
@@ -343,13 +353,14 @@
     "how": "Zo voorkom je dubbele lotnummers",
     "exampleIDs": "Gebruik A- in de ochtend en B- in de middag. De reeks 0001 tot en met 0030 zonder 4 en 18-20 levert 26 loten op. Bevat het werkblad namen, kies dan alleen de codekolom. Gebruik in Excel de opmaak Tekst om voorloopnullen te behouden.",
     "printHelp": "Op elk vel A4 of Letter passen tien loten. Bij 26 loten staan er zes op het derde vel. Maak een proefafdruk op ware grootte. Knip langs de buitenrand, controleer beide nummers en scheur de delen los langs de stippellijn. Geef het grote deel aan de deelnemer. Sla meer dan 1.000 loten in aparte pdf’s op.",
-    "handoff": "Bewaar voor het afdrukken een kopie in Excel. Verwijder niet-uitgedeelde nummers voor je de hele lijst naar de trekking stuurt. Als je maar een deel hebt afgedrukt, plak dan alleen de uitgedeelde nummers uit Excel. Houd in de winnaarslijst bij wie een prijs heeft opgehaald.",
+    "handoff": "Bewaar voor het afdrukken een kopie in Excel. Heb je alle loten uit één pdf uitgedeeld? Kies die reeks voor Excel en de trekking. Heb je er minder uitgedeeld, plak dan alleen de uitgedeelde nummers uit Excel. Houd in de winnaarslijst bij wie een prijs heeft opgehaald.",
     "tones": [
       "Petrolgroen",
       "Blauw",
       "Bordeauxrood",
       "Antraciet"
-    ]
+    ],
+    "scope": "Alleen nummers uit deze PDF gebruiken voor Excel en de trekking"
   },
   "ru": {
     "nav": "Билеты для розыгрыша",
@@ -375,13 +386,14 @@
     "how": "Как избежать повторов при выдаче билетов",
     "exampleIDs": "Добавьте A- к утренним билетам и B- к дневным. В серии с 0001 по 0030 без номеров 4 и 18-20 останется 26 билетов. Если в таблице есть имена, выберите только столбец кодов. Задайте в Excel текстовый формат, чтобы не потерять начальные нули.",
     "printHelp": "На лист A4 или Letter помещается десять билетов. При тираже 26 билетов на третьем листе будет шесть. Сделайте пробную печать в натуральную величину. Вырежьте билеты по контуру, сверьте номера и разорвите по пунктиру. Большую часть отдайте участнику. Тираж более 1 000 билетов сохраните в нескольких PDF.",
-    "handoff": "Перед печатью сохраните копию в Excel. Удалите невыданные номера и отправьте список целиком на розыгрыш. Если напечатана лишь часть, вставьте из Excel только выданные номера. Получение призов можно отмечать в списке победителей.",
+    "handoff": "Перед печатью сохраните копию в Excel. Если вы раздали все билеты из одного PDF, выберите эту партию для Excel и розыгрыша. Если раздали лишь часть, вставьте из Excel только выданные номера. Получение призов можно отмечать в списке победителей.",
     "tones": [
       "Бирюзовый",
       "Синий",
       "Бордовый",
       "Графитовый"
-    ]
+    ],
+    "scope": "Использовать в Excel и розыгрыше только номера из этого PDF"
   },
   "hi": {
     "nav": "टिकट बनाएँ",
@@ -407,13 +419,14 @@
     "how": "एक ही नंबर के दो टिकट बनने से कैसे बचें",
     "exampleIDs": "सुबह के टिकटों में शुरुआत में A- और दोपहर के टिकटों में B- लगाएँ। 0001 से 0030 में 4 और 18-20 हटाने पर 26 टिकट बचते हैं। अगर शीट में नाम हैं, तो सिर्फ़ नंबर वाला कॉलम चुनें। शुरुआती शून्य बनाए रखने के लिए Excel में कॉलम को टेक्स्ट के रूप में सेट करें।",
     "printHelp": "A4 या Letter के हर पन्ने पर दस टिकट आते हैं। 26 टिकटों में से छह तीसरे पेज पर होंगे। पहले एक पेज असली आकार में प्रिंट करें। बाहरी किनारे पर काटें, दोनों नंबर मिलाएँ और बिंदीदार रेखा पर पर्ची अलग करें। बड़ा हिस्सा प्रतिभागी को दें। 1,000 से अधिक टिकट हों तो अलग PDF बनाएँ।",
-    "handoff": "प्रिंट करने से पहले Excel में कॉपी रख लें। पूरी सूची ड्रॉ में भेजने से पहले वे नंबर हटा दें जो बाँटे नहीं गए। अगर कुछ ही टिकट प्रिंट किए हैं, तो Excel से केवल बाँटे गए नंबर पेस्ट करें। विजेता सूची में इनाम मिलने की स्थिति दर्ज करें।",
+    "handoff": "प्रिंट करने से पहले Excel में कॉपी रख लें। अगर आपने एक PDF के सभी टिकट बाँटे हैं, तो Excel और ड्रॉ के लिए वही बैच चुनें। अगर कुछ ही टिकट बाँटे हैं, तो Excel से सिर्फ़ उनके नंबर पेस्ट करें। विजेता सूची में इनाम मिलने की स्थिति दर्ज करें।",
     "tones": [
       "हरा-नीला",
       "नीला",
       "मैरून",
       "गहरा स्लेटी"
-    ]
+    ],
+    "scope": "Excel और ड्रॉ में सिर्फ़ इस PDF के नंबर लें"
   },
   "ar": {
     "nav": "إنشاء تذاكر",
@@ -439,13 +452,14 @@
     "how": "كيف تتجنب تكرار أرقام التذاكر في الفعالية؟",
     "exampleIDs": "ضع البادئة A- للفترة الصباحية وB- للفترة المسائية. عند اختيار الأرقام من 0001 إلى 0030 واستبعاد 4 والأرقام من 18 إلى 20 يبقى 26 تذكرة. اختر عمود الرموز وحده حتى لا تُطبع الأسماء. استخدم تنسيق النص في Excel للحفاظ على الأصفار في البداية.",
     "printHelp": "تتسع ورقة A4 أو Letter لعشر تذاكر، فتبقى ست تذاكر في الصفحة الثالثة من أصل 26. جرّب طباعة صفحة بالحجم الفعلي أولًا. قص الحواف وتحقق من تطابق الرقمين ثم افصل الجزأين عند الخط المنقّط. أعطِ الجزء الأكبر للمشارك. إذا تجاوز العدد 1,000 فاحفظ عدة ملفات PDF.",
-    "handoff": "احفظ نسخة Excel قبل الطباعة. استبعد التذاكر التي لم توزّعها قبل إرسال القائمة كاملة إلى السحب. إذا طبعت جزءًا فقط فألصق من Excel الأرقام الموزعة وحدها. يمكنك تسجيل استلام الجوائز في قائمة الفائزين.",
+    "handoff": "احفظ نسخة Excel قبل الطباعة. إذا وزّعت كل تذاكر ملف PDF واحد، فاختر تلك الدفعة لملف Excel والسحب. وإذا وزّعت بعضها فقط، فألصق من Excel الأرقام الموزّعة وحدها. يمكنك تسجيل استلام الجوائز في قائمة الفائزين.",
     "tones": [
       "أخضر مزرق",
       "أزرق",
       "عنابي",
       "رمادي داكن"
-    ]
+    ],
+    "scope": "استخدم أرقام ملف PDF هذا فقط في Excel والسحب"
   },
   "id": {
     "nav": "Buat kupon undian",
@@ -471,13 +485,14 @@
     "how": "Cara mencegah nomor ganda saat acara",
     "exampleIDs": "Gunakan awalan A- untuk pagi dan B- untuk siang. Dari 0001 hingga 0030 tanpa nomor 4 dan 18-20 tersisa 26 kupon. Jika lembar kerja memuat nama, pilih kolom kode saja. Atur format kolom di Excel ke teks agar angka nol di depan tidak hilang.",
     "printHelp": "Setiap kertas A4 atau Letter memuat sepuluh kupon. Dari 26 kupon, enam ada di halaman ketiga. Cetak satu halaman uji dengan ukuran asli. Potong tepi luar, cocokkan kedua nomor lalu sobek di garis putus-putus. Berikan bagian besar kepada peserta. Simpan lebih dari 1.000 kupon dalam beberapa PDF.",
-    "handoff": "Simpan salinan Excel sebelum mencetak. Hapus nomor yang belum dibagikan sebelum mengirim seluruh daftar ke pengundian. Jika hanya mencetak sebagian, tempel dari Excel nomor yang sudah dibagikan saja. Catat pengambilan hadiah di daftar pemenang.",
+    "handoff": "Simpan salinan Excel sebelum mencetak. Jika semua tiket dari satu PDF sudah dibagikan, pilih kelompok itu untuk Excel dan undian. Jika baru sebagian, tempel dari Excel hanya nomor yang sudah dibagikan. Catat pengambilan hadiah di daftar pemenang.",
     "tones": [
       "Hijau kebiruan",
       "Biru",
       "Merah marun",
       "Abu-abu tua"
-    ]
+    ],
+    "scope": "Gunakan hanya nomor PDF ini untuk Excel dan undian"
   },
   "tr": {
     "nav": "Çekiliş bileti",
@@ -503,13 +518,14 @@
     "how": "Etkinlikte aynı bilet numarasını iki kez vermemek için",
     "exampleIDs": "Sabah için A-, öğleden sonra için B- ön ekini kullanın. 0001 ile 0030 arasından 4 ve 18-20 çıkarılınca 26 bilet kalır. Tabloda adlar varsa yalnızca kod sütununu seçin. Baştaki sıfırları korumak için Excel’de sütunu metin olarak biçimlendirin.",
     "printHelp": "Her A4 veya Letter sayfasına on bilet sığar. 26 biletin altısı üçüncü sayfadadır. Önce bir sayfayı gerçek boyutta yazdırın. Dış kenarı kesin, numaraları karşılaştırın ve kesik çizgiden ayırın. Büyük parçayı katılımcıya verin. 1.000 bileti aşınca PDF’leri gruplar halinde kaydedin.",
-    "handoff": "Yazdırmadan önce bir Excel kopyası kaydedin. Tüm listeyi çekilişe göndermeden önce dağıtılmayan numaraları çıkarın. Yalnızca bir kısmını yazdırdıysanız Excel’den sadece dağıttığınız numaraları yapıştırın. Teslim edilen ödülleri kazanan listesine işleyin.",
+    "handoff": "Yazdırmadan önce bir Excel kopyası kaydedin. Bir PDF’deki tüm biletleri dağıttıysanız Excel ve çekiliş için o grubu seçin. Yalnızca bir kısmını dağıttıysanız sadece o numaraları Excel’den yapıştırın. Teslim edilen ödülleri kazanan listesine işleyin.",
     "tones": [
       "Petrol yeşili",
       "Mavi",
       "Bordo",
       "Koyu gri"
-    ]
+    ],
+    "scope": "Excel ve çekiliş için yalnızca bu PDF’deki numaraları kullan"
   },
   "vi": {
     "nav": "Tạo phiếu bốc thăm",
@@ -535,13 +551,14 @@
     "how": "Cách tránh trùng số khi phát phiếu",
     "exampleIDs": "Thêm A- cho buổi sáng và B- cho buổi chiều. Từ 0001 đến 0030, bỏ số 4 và dãy 18-20 thì còn 26 phiếu. Nếu bảng có họ tên, chỉ chọn cột mã để tránh in tên. Định dạng cột trong Excel là văn bản để giữ số 0 ở đầu.",
     "printHelp": "Mỗi tờ A4 hoặc Letter có mười phiếu. Với 26 phiếu, trang ba còn sáu phiếu. In thử một trang theo kích thước thực. Cắt theo viền, kiểm tra hai số giống nhau rồi tách theo nét đứt. Giao phần lớn cho người tham dự. Nếu có hơn 1.000 phiếu, hãy lưu thành nhiều tệp PDF.",
-    "handoff": "Lưu một bản Excel trước khi in. Bỏ các số chưa phát trước khi gửi toàn bộ danh sách sang công cụ bốc thăm. Nếu chỉ in một phần, hãy dán từ Excel đúng các mã đã phát. Ghi tình trạng nhận giải trong danh sách người trúng.",
+    "handoff": "Lưu một bản Excel trước khi in. Nếu đã phát hết vé trong một tệp PDF, hãy chọn lô đó cho Excel và lượt quay. Nếu chỉ phát một phần, hãy dán từ Excel những số đã phát. Ghi tình trạng nhận giải trong danh sách người trúng.",
     "tones": [
       "Xanh cổ vịt",
       "Xanh dương",
       "Đỏ rượu",
       "Xám đậm"
-    ]
+    ],
+    "scope": "Chỉ dùng số trong PDF này cho Excel và lượt quay"
   },
   "th": {
     "nav": "ทำฉลากจับรางวัล",
@@ -567,12 +584,13 @@
     "how": "ป้องกันบัตรเลขซ้ำในงานอย่างไร",
     "exampleIDs": "ใช้ A- นำหน้ารอบเช้าและ B- นำหน้ารอบบ่าย ช่วง 0001 ถึง 0030 เมื่อตัด 4 และ 18-20 ออกจะเหลือ 26 ใบ หากตารางมีชื่อ ให้เลือกเฉพาะคอลัมน์รหัสเพื่อไม่ให้พิมพ์ชื่อ ตั้งรูปแบบคอลัมน์ใน Excel เป็นข้อความเพื่อเก็บเลขศูนย์ด้านหน้า",
     "printHelp": "กระดาษ A4 หรือ Letter หนึ่งแผ่นพิมพ์ได้สิบใบ ถ้ามี 26 ใบ หน้าที่สามจะมีหกใบ ลองพิมพ์จริงหนึ่งหน้าด้วยขนาดต้นฉบับ ตัดตามขอบ ตรวจเลขให้ตรงกันแล้วฉีกตามเส้นประ ให้ส่วนใหญ่แก่ผู้ร่วมงาน หากเกิน 1,000 ใบ ให้แบ่งบันทึก PDF เป็นชุด",
-    "handoff": "บันทึกสำเนา Excel ก่อนพิมพ์ ตัดเลขที่ยังไม่ได้แจกออกก่อนส่งรายชื่อทั้งหมดไปจับรางวัล หากพิมพ์เพียงบางส่วน ให้วางจาก Excel เฉพาะเลขที่แจกแล้ว บันทึกการรับรางวัลได้ในรายชื่อผู้ชนะ",
+    "handoff": "บันทึกสำเนา หากแจกบัตรครบทั้งไฟล์ PDF ให้เลือกชุดนั้นสำหรับ Excel และการจับรางวัล หากแจกเพียงบางส่วน ให้วางเฉพาะเลขที่แจกแล้วจาก Excel บันทึกการรับรางวัลได้ในรายชื่อผู้ชนะ",
     "tones": [
       "สีเขียวอมฟ้า",
       "สีน้ำเงิน",
       "สีแดงเลือดหมู",
       "สีเทาเข้ม"
-    ]
+    ],
+    "scope": "ใช้เฉพาะเลขใน PDF นี้สำหรับ Excel และการจับรางวัล"
   }
 }

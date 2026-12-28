@@ -84,3 +84,7 @@ html[lang=ko] :is(.rt-body,.rt-form,.ev-guide){word-break:keep-all;overflow-wrap
   #rt-show{min-height:140px;padding:13px 8px}
   .rt-form,.rt-overview,.rt-options{padding:14px}
 }
+
+#rt-scope:not([hidden]){display:flex;align-items:center;gap:9px;min-height:44px;margin-bottom:8px;font-size:14px;line-height:1.45;cursor:pointer}
+#rt-scope #rt-subset{width:18px;height:18px;min-height:0;flex:none;accent-color:#192437}
+#rt-scope span{min-width:0;overflow-wrap:anywhere}

@@ -19,6 +19,21 @@
     $('card').setAttribute('aria-label',[title.trim()||t.sample,note,id].filter(Boolean).join(' · '));
     for(const b of $('slots').children)b.setAttribute('aria-pressed',String(+b.dataset.idx===index));
   }
+  function pdfIDs(){
+    const part=parts[Number($('part').value)];
+    return part?names.slice(part.start-1,part.end):[];
+  }
+  function selectedIDs(){
+    return parts.length>1&&$('subset').checked?pdfIDs():names;
+  }
+  function scope(){
+    const multi=parts.length>1;
+    $('scope').hidden=!multi;
+    const count=multi?' ('+fmt(selectedIDs().length)+')':'';
+    $('send').querySelector('span').textContent=t.toDraw+count;
+    $('xlsx').querySelector('span').textContent='Excel'+count;
+  }
+  $('subset').onchange=scope;
   function go(n,keep=false){
     const slice=sheet.paginate(names,n);
     page=slice.page;
@@ -36,7 +51,7 @@
     });
     $('slots').replaceChildren(slots);
     $('part').value=String(Math.floor(index/sheet.batch));
-    card();
+    scope();card();
   }
   function preview(){
     const data=sheet.source(item()),ok=!data.error;
@@ -50,9 +65,8 @@
     for(const k of ['card','slots','nav'])$(k).hidden=!ok;
     for(const k of ['pdf','xlsx','send'])$(k).disabled=!ok||busy;
     $('batch').hidden=parts.length<2;
-    const all=parts.length>1?' ('+fmt(names.length)+')':'';
-    $('send').querySelector('span').textContent=t.toDraw+all;
-    $('xlsx').querySelector('span').textContent='Excel'+all;
+    $('subset').checked=false;
+    scope();
     $('part').replaceChildren(...parts.map(({start,end},i)=>new Option(fmt(start)+' – '+fmt(end),String(i))));
     if(ok)go(1);
     else {$('slots').replaceChildren();$('card').removeAttribute('aria-label')}
@@ -92,7 +106,7 @@
   function lock(flag){
     busy=flag;
     document.querySelector('.rt-form').inert=flag;
-    $('nav').inert=$('batch').inert=$('slots').inert=flag;
+    $('scope').inert=$('nav').inert=$('batch').inert=$('slots').inert=flag;
     for(const k of ['pdf','xlsx','send'])$(k).disabled=flag||!names.length;
     $('busy').hidden=!flag;
     $('show').setAttribute('aria-busy',String(flag));
@@ -103,7 +117,7 @@
       document.dispatchEvent(new Event('rp:tool-start'));
       window.PickWorkbook.download({
         columns:[t.ticket,t.page,t.event,t.note],
-        rows:names.map((id,i)=>[id,1+Math.floor(i/sheet.perSheet),$('title').value.trim()||t.sample,$('note').value.trim()]),
+        rows:selectedIDs().map((id,i)=>[id,1+Math.floor(i/sheet.perSheet),$('title').value.trim()||t.sample,$('note').value.trim()]),
         widths:[31,14,35,35],rtl:lang==='ar'
       },'randomly-pick-tickets-'+Date.now());
       document.dispatchEvent(new Event('rp:tool-result'));
@@ -113,7 +127,7 @@
     if(busy||!names.length)return;
     document.dispatchEvent(new Event('rp:tool-start'));
     const part=parts[Number($('part').value)];if(!part)return;
-    const subset=names.slice(part.start-1,part.end);
+    const subset=pdfIDs();
     const paper=$('paper').value;
     $('error').hidden=true;$('busy').textContent='PDF …';lock(true);
     let next=performance.now()+65;
@@ -137,7 +151,7 @@
     if(!names.length||busy)return;
     try{
       document.dispatchEvent(new Event('rp:tool-start'));
-      if(!sheet.transfer(names,sheet.keys.out,sessionStorage,Date.now()))throw Error('transfer');
+      if(!sheet.transfer(selectedIDs(),sheet.keys.out,sessionStorage,Date.now()))throw Error('transfer');
       document.dispatchEvent(new Event('rp:tool-result'));
       location.assign(base+'luckydraw/');
     }catch{fail(t.blocked)}
@@ -157,10 +171,11 @@
     if([0,1,2,3].includes(saved.tone))tone=saved.tone;
     mode=saved.mode==='codes'?'codes':'range';
   }
-  keepOnLocaleChange(()=>({...item(),index}));
+  keepOnLocaleChange(()=>({...item(),index,subset:$('subset').checked}));
   change(mode);coloring(tone);
   if(incoming&&names.length===incoming.length)document.dispatchEvent(new Event('rp:tool-handoff'));
   if(!incoming&&Number.isInteger(saved?.index)&&names[saved.index]){
+    $('subset').checked=parts.length>1&&saved.subset===true;
     index=saved.index;go(1+Math.floor(index/sheet.perSheet),true);
   }
 })();
