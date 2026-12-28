@@ -215,12 +215,7 @@
     field.addEventListener('input',()=>{notice.textContent=''});
     field.addEventListener('paste',e=>{
       if(busy)return;
-      const pair=table.pair(e.clipboardData?.getData('text/plain')||'');
-      if(!pair)return;
-      e.preventDefault();
-      if(!pair.length){notice.textContent=labels.two;return;}
-      participants.forEach((input,i)=>{input.value=pair[i]});
-      notice.textContent='';
+      if(table.pasteNames(e,field,participants,()=>notice.textContent=labels.two))notice.textContent='';
     });
   }
   function hint(){$('motion-note').classList.toggle('hidden',!reduced.matches)}

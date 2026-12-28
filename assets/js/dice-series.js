@@ -6,7 +6,7 @@
 })(function () {
   'use strict';
   const goals = [0, 2, 3, 5];
-  const {clean,pair,csv}=typeof module==='object'&&module.exports
+  const {clean,pair,pasteNames,csv}=typeof module==='object'&&module.exports
     ? require('./chance-table') : window.RPChanceTable;
   function begin(target = 0, previous) {
     if (!goals.includes(target)) throw RangeError('Unknown match format');
@@ -169,11 +169,7 @@
       field.addEventListener('input',()=>{notice.textContent='';sync();});
       field.addEventListener('paste',event=>{
         if(locked||field.readOnly) return;
-        const names=pair(event.clipboardData?.getData('text/plain')||'');
-        if(!names)return;
-        event.preventDefault();
-        if(!names.length){notice.textContent=m.two;return;}
-        fields.forEach((input,i)=>input.value=names[i]);
+        if(!pasteNames(event,field,fields,()=>notice.textContent=m.two))return;
         notice.textContent='';
         sync();
       });
