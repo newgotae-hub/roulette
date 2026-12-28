@@ -1473,7 +1473,7 @@
       ui.inpDrawCustom.select();
     });
     ui.btnTicket=open;
-    ui.ledger=window.RPRecords?.attach(ui.historyList,()=>window.PickPrizes.entries(state.history));
+    ui.ledger=window.RPRecords?.attach(ui.historyList,()=>window.PickPrizes.entries(ui.exportHistory()));
     ui.skipLabel=messages.finish;
   }
 
@@ -2586,114 +2586,141 @@
       "번호·경품 검색",
       "저장할 때는 전체 회차가 포함됩니다.",
       "검색 결과가 없습니다.",
-      "당첨 번호 검색"
+      "당첨 번호 검색",
+      "검색된 회차의 당첨자 전원만 내보내기"
     ],
     "en": [
       "Search numbers or prizes",
       "Exports include all rounds.",
       "No matches.",
-      "Search winning tickets"
+      "Search winning tickets",
+      "Export all winners from matching rounds only"
     ],
     "ja": [
       "番号・賞品を検索",
       "保存には全回が含まれます。",
       "該当する結果はありません。",
-      "当選番号を検索"
+      "当選番号を検索",
+      "検索に一致した回の当選者全員のみを書き出す"
     ],
     "zh-cn": [
       "搜索号码或奖品",
       "导出时包括所有轮次。",
       "没有匹配结果。",
-      "搜索中奖号码"
+      "搜索中奖号码",
+      "仅导出匹配轮次的全部中奖者"
     ],
     "zh-tw": [
       "搜尋號碼或獎品",
       "匯出時包含所有輪次。",
       "沒有符合的結果。",
-      "搜尋中獎號碼"
+      "搜尋中獎號碼",
+      "只匯出符合搜尋條件之回合的所有得獎者"
     ],
     "es": [
       "Buscar número o premio",
       "Se exportan todas las rondas.",
       "Sin resultados.",
-      "Buscar número ganador"
+      "Buscar número ganador",
+      "Exportar a todos los ganadores solo de las rondas encontradas"
     ],
     "fr": [
       "Numéro ou lot",
       "L’export inclut tous les tirages.",
       "Aucun résultat.",
-      "Rechercher un numéro gagnant"
+      "Rechercher un numéro gagnant",
+      "Exporter tous les gagnants des tours trouvés uniquement"
     ],
     "de": [
       "Nummer oder Preis suchen",
       "Der Export enthält alle Runden.",
       "Keine Treffer.",
-      "Gewinnnummer suchen"
+      "Gewinnnummer suchen",
+      "Alle Gewinner nur aus den gefundenen Runden exportieren"
     ],
     "pt-br": [
       "Buscar número ou prêmio",
       "A exportação inclui todas as rodadas.",
       "Nenhum resultado.",
-      "Buscar número sorteado"
+      "Buscar número sorteado",
+      "Exportar todos os ganhadores apenas das rodadas encontradas"
     ],
     "hi": [
       "नंबर या इनाम खोजें",
       "फ़ाइल में सभी राउंड शामिल हैं।",
       "कोई नतीजा नहीं मिला।",
-      "विजेता नंबर खोजें"
+      "विजेता नंबर खोजें",
+      "सिर्फ़ खोज में मिले राउंड के सभी विजेता निर्यात करें"
     ],
     "ar": [
       "ابحث عن رقم أو جائزة",
       "يشمل التصدير جميع الجولات.",
       "لا توجد نتائج.",
-      "ابحث عن رقم فائز"
+      "ابحث عن رقم فائز",
+      "تصدير جميع الفائزين من الجولات المطابقة فقط"
     ],
     "ru": [
       "Номер или приз",
       "В файл войдут все розыгрыши.",
       "Нет совпадений.",
-      "Найти выигрышный номер"
+      "Найти выигрышный номер",
+      "Экспортировать всех победителей только из найденных раундов"
     ],
     "id": [
       "Cari nomor atau hadiah",
       "Semua putaran ikut diekspor.",
       "Tidak ada hasil.",
-      "Cari nomor pemenang"
+      "Cari nomor pemenang",
+      "Ekspor semua pemenang hanya dari ronde yang cocok"
     ],
     "tr": [
       "Numara veya ödül ara",
       "Tüm turlar dışa aktarılır.",
       "Sonuç bulunamadı.",
-      "Kazanan numarayı ara"
+      "Kazanan numarayı ara",
+      "Yalnızca eşleşen turlardaki tüm kazananları dışa aktar"
     ],
     "it": [
       "Cerca numero o premio",
       "Il file include tutte le estrazioni.",
       "Nessun risultato.",
-      "Cerca numero vincente"
+      "Cerca numero vincente",
+      "Esporta tutti i vincitori dei soli turni trovati"
     ],
     "vi": [
       "Tìm số hoặc giải thưởng",
       "Tệp xuất gồm tất cả các lượt rút.",
       "Không có kết quả.",
-      "Tìm số trúng thưởng"
+      "Tìm số trúng thưởng",
+      "Chỉ xuất tất cả người trúng trong các lượt tìm thấy"
     ],
     "th": [
       "ค้นหาหมายเลขหรือรางวัล",
       "ไฟล์ที่ส่งออกมีผลทุกรอบ",
       "ไม่พบผลลัพธ์",
-      "ค้นหาหมายเลขที่ถูกรางวัล"
+      "ค้นหาหมายเลขที่ถูกรางวัล",
+      "ส่งออกผู้ชนะทุกคนเฉพาะรอบที่ค้นพบ"
     ],
     "nl": [
       "Zoek nummer of prijs",
       "De export bevat alle rondes.",
       "Geen resultaten.",
-      "Zoek winnend nummer"
+      "Zoek winnend nummer",
+      "Alle winnaars van alleen de gevonden rondes exporteren"
     ]
   };
   const roundTools=document.createElement('div'),roundSearch=document.createElement('input');
   const roundPage=document.createElement('select'),roundHits=document.createElement('output'),roundScope=document.createElement('p');
   const roundSize=100;
+  const exportMatches=document.createElement('input'),exportRounds=document.createElement('label');
+  const exportSummary=document.createElement('span');
+  exportMatches.type='checkbox';exportMatches.id='draw-export-matches';
+  exportRounds.append(exportMatches,exportSummary);
+  let selectedRounds=null;
+  // A matching round always travels with all its winners and corresponding names.
+  // Never filter the private directory, session file or eligibility with this control.
+  ui.exportHistory=()=>selectedRounds&&exportMatches.checked?selectedRounds:state.history;
+  exportMatches.onchange=()=>ui.prizes?.history();
   let pageIndex=0,previousList;
   roundTools.id='draw-log-tools';roundTools.hidden=true;
   roundTools.setAttribute('data-clarity-mask','true');
@@ -2719,7 +2746,11 @@
       roundSearch.value='';pageIndex=0;previousList=state.history;
       ui.historyList.scrollTop=0;
     }
-    roundTools.hidden=state.history.length<=10&&!roundSearch.value;
+    const small=state.history.length<=10;
+    const grouped=small&&state.history.length>1&&(
+      state.history.some(row=>!!row.prize)||state.history.reduce((sum,row)=>sum+row.results.length,0)>10
+    );
+    roundTools.hidden=small&&!grouped&&!roundSearch.value;
     roundSearch.placeholder=search;roundSearch.setAttribute('aria-label',search);
     roundPage.setAttribute('aria-label',t('historyTitle')+' · #');
     const term=fold(roundSearch.value.trim());
@@ -2736,7 +2767,15 @@
     const pages=Math.ceil(size/roundSize);
     pageIndex=Math.max(0,Math.min(pageIndex,pages-1));
     roundHits.hidden=!term;roundHits.textContent=term?size.toLocaleString(state.locale):'';
-    roundScope.hidden=!term&&pages<=1;roundScope.textContent=scope;
+    roundScope.hidden=!term&&pages<=1;
+    selectedRounds=matches?.map(i=>state.history[i])??null;
+    if(!term){
+      exportMatches.checked=false;roundScope.textContent=scope;
+    }else{
+      const n=selectedRounds.reduce((sum,row)=>sum+row.results.length,0);
+      exportSummary.textContent=(roundText[state.locale]||roundText.en)[4]+' ('+n.toLocaleString(state.locale)+')';
+      if(roundScope.firstChild!==exportRounds)roundScope.replaceChildren(exportRounds);
+    }
     roundPage.hidden=pages<=1;
     roundPage.replaceChildren();
     if(pages>1){
@@ -2843,7 +2882,7 @@
 
   function setLocked(flag) {
     state.drawing = flag;
-    roundSearch.disabled=roundPage.disabled=flag;
+    exportMatches.disabled=roundSearch.disabled=roundPage.disabled=flag;
     undoRecord.disabled = clearRecords.disabled = flag;
     for (const button of ui.historyList.querySelectorAll('[data-history-index],[data-round]')) button.disabled = flag;
     ui.btnDraw.disabled = flag;
@@ -2986,12 +3025,13 @@
   }
 
   function exportCsv() {
-    if (!state.history.length) return;
+    const output=ui.exportHistory();
+    if (!output.length||state.drawing) return;
     const labels=JSON.parse(document.getElementById('pdraw-labels').textContent);
-    const awards=state.history.some(row=>row.prize);
+    const awards=output.some(row=>row.prize);
     const header=awards?labels.columns:[labels.columns[0],labels.columns[2],t('resultTitle')];
-    const rows=awards?window.PickPrizes.entries(state.history,labels.pending):
-      state.history.map(item=>[item.draw,item.time,item.results.join(' | ')]);
+    const rows=awards?window.PickPrizes.entries(output,labels.pending):
+      output.map(item=>[item.draw,item.time,item.results.join(' | ')]);
     downloadCsv(`rlt-lotto-${Date.now()}.csv`,[header,...rows]);
   }
 

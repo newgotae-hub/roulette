@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Export matching rounds from number draw history
+
+- Let organizers opt into all winners of matching rounds in Excel, CSV and prize claims. Show the selected winner count, support small prize plans and keep private names out of search and public records.
+
 ### Keep number draw rounds consistent across files and claim sheets
 
 - Retain the issued round on each result across deletion, search, resume and undo. Use that number for public and private workbook sheets, CSV and prize claims while keeping eligibility independent.

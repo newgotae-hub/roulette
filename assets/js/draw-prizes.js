@@ -180,19 +180,21 @@
       else ui.btnReset.focus({preventScroll:true});
     };
     excel.onclick=()=>{
-      if(!state.history.length||state.drawing)return;
+      const output=ui.exportHistory();
+      if(!output.length||state.drawing)return;
       try{
-        window.PickWorkbook.download(workbook(state.history,labels),'randomly-pick-draw');
+        window.PickWorkbook.download(workbook(output,labels),'randomly-pick-draw');
       }catch{window.alert(labels.error)}
     };
     function history(){
-      excel.disabled=state.drawing||!state.history.length;
+      const output=ui.exportHistory();
+      excel.disabled=state.drawing||!output.length;
       const nameNotice=document.getElementById('tn-export');
-      if(nameNotice)nameNotice.hidden=!directory?.listed(state.history);
+      if(nameNotice)nameNotice.hidden=!directory?.listed(output);
       ui.btnExport.disabled=excel.disabled;
       ui.btnExport.setAttribute('aria-label',document.getElementById('label-btn-export').textContent);
       ui.btnExport.title=ui.btnExport.getAttribute('aria-label');
-      if(ui.ledger)ui.ledger.disabled=state.drawing;
+      if(ui.ledger)ui.ledger.disabled=excel.disabled;
     }
     function update(){
       const active=!!state.prizes,now=state.prizes?.[0];

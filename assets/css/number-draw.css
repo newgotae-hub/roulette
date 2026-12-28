@@ -232,3 +232,6 @@ html[lang=ar] #history-list [data-round] span:last-child::after{content:' ‹'}
 #draw-round button:disabled{opacity:.55;cursor:default}
 #draw-round:has(#draw-round-find:not([hidden])) textarea{height:clamp(72px,35dvh,290px);margin-block:8px}
 #draw-round:has(#draw-round-find:not([hidden])) div{flex-wrap:wrap}
+
+#draw-log-tools label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;color:#24334a;font-weight:560}
+#draw-export-matches{margin:0;flex:none;width:18px;height:18px;accent-color:#1a304b}
