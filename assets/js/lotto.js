@@ -2551,6 +2551,153 @@
       "Alle {n} trekkingen uit de geschiedenis wissen? De beschikbare opties voor de volgende trekking blijven gelijk."
     ]
   };
+  const roundText={
+    "ko": [
+      "번호·경품 검색",
+      "저장할 때는 전체 회차가 포함됩니다.",
+      "검색 결과가 없습니다."
+    ],
+    "en": [
+      "Search numbers or prizes",
+      "Exports include all rounds.",
+      "No matches."
+    ],
+    "ja": [
+      "番号・賞品を検索",
+      "保存には全回が含まれます。",
+      "該当する結果はありません。"
+    ],
+    "zh-cn": [
+      "搜索号码或奖品",
+      "导出时包括所有轮次。",
+      "没有匹配结果。"
+    ],
+    "zh-tw": [
+      "搜尋號碼或獎品",
+      "匯出時包含所有輪次。",
+      "沒有符合的結果。"
+    ],
+    "es": [
+      "Buscar número o premio",
+      "Se exportan todas las rondas.",
+      "Sin resultados."
+    ],
+    "fr": [
+      "Numéro ou lot",
+      "L’export inclut tous les tirages.",
+      "Aucun résultat."
+    ],
+    "de": [
+      "Nummer oder Preis suchen",
+      "Der Export enthält alle Runden.",
+      "Keine Treffer."
+    ],
+    "pt-br": [
+      "Buscar número ou prêmio",
+      "A exportação inclui todas as rodadas.",
+      "Nenhum resultado."
+    ],
+    "hi": [
+      "नंबर या इनाम खोजें",
+      "फ़ाइल में सभी राउंड शामिल हैं।",
+      "कोई नतीजा नहीं मिला।"
+    ],
+    "ar": [
+      "ابحث عن رقم أو جائزة",
+      "يشمل التصدير جميع الجولات.",
+      "لا توجد نتائج."
+    ],
+    "ru": [
+      "Номер или приз",
+      "В файл войдут все розыгрыши.",
+      "Нет совпадений."
+    ],
+    "id": [
+      "Cari nomor atau hadiah",
+      "Semua putaran ikut diekspor.",
+      "Tidak ada hasil."
+    ],
+    "tr": [
+      "Numara veya ödül ara",
+      "Tüm turlar dışa aktarılır.",
+      "Sonuç bulunamadı."
+    ],
+    "it": [
+      "Cerca numero o premio",
+      "Il file include tutte le estrazioni.",
+      "Nessun risultato."
+    ],
+    "vi": [
+      "Tìm số hoặc giải thưởng",
+      "Tệp xuất gồm tất cả các lượt rút.",
+      "Không có kết quả."
+    ],
+    "th": [
+      "ค้นหาหมายเลขหรือรางวัล",
+      "ไฟล์ที่ส่งออกมีผลทุกรอบ",
+      "ไม่พบผลลัพธ์"
+    ],
+    "nl": [
+      "Zoek nummer of prijs",
+      "De export bevat alle rondes.",
+      "Geen resultaten."
+    ]
+  };
+  const roundTools=document.createElement('div'),roundSearch=document.createElement('input');
+  const roundPage=document.createElement('select'),roundHits=document.createElement('output'),roundScope=document.createElement('p');
+  const roundSize=100;
+  let pageIndex=0,previousList;
+  roundTools.id='draw-log-tools';roundTools.hidden=true;
+  roundTools.setAttribute('data-clarity-mask','true');
+  roundSearch.type='search';roundSearch.id='draw-log-search';roundSearch.dir='auto';
+  roundSearch.autocomplete='off';roundSearch.spellcheck=false;
+  roundPage.id='draw-log-page';roundPage.dir='ltr';
+  roundHits.setAttribute('for',roundSearch.id);roundHits.dir='ltr';
+  for(const el of [roundSearch,roundPage])el.setAttribute('aria-controls',ui.historyList.id);
+  roundTools.append(roundSearch,roundHits,roundPage,roundScope);
+  ui.historyList.before(roundTools);
+  roundSearch.oninput=()=>{pageIndex=0;renderHistory();ui.historyList.scrollTop=0};
+  roundPage.onchange=()=>{pageIndex=roundPage.selectedIndex;renderHistory();ui.historyList.scrollTop=0};
+  const fold=value=>value.normalize('NFC').toLocaleLowerCase(state.locale);
+  // Codes printed on tickets commonly use ASCII ID even in Turkish.
+  const matchRound=(row,term,code)=>fold(row.prize||'').includes(term)||
+    row.results.some(value=>fold(value).includes(term)||(code&&value.normalize('NFC').toLowerCase().includes(code)));
+  function visibleRounds(append,restore){
+    const [search,scope,empty]=roundText[state.locale]||roundText.en;
+    if(append||previousList!==state.history||!state.history.length){
+      roundSearch.value='';pageIndex=0;previousList=state.history;
+      ui.historyList.scrollTop=0;
+    }
+    roundTools.hidden=state.history.length<=10&&!roundSearch.value;
+    roundSearch.placeholder=search;roundSearch.setAttribute('aria-label',search);
+    roundPage.setAttribute('aria-label',t('historyTitle')+' · #');
+    const term=fold(roundSearch.value.trim());
+    const code=state.locale==='tr'?roundSearch.value.trim().normalize('NFC').toLowerCase():'';
+    // Only visible draws and prize labels are searchable, never private directory names.
+    const matches=term?[]:null;
+    if(matches)state.history.forEach((row,i)=>{if(matchRound(row,term,code))matches.push(i)});
+    const size=matches?matches.length:state.history.length;
+    if(restore!=null){
+      const offset=matches?matches.indexOf(restore):restore;
+      if(offset<0){roundSearch.value='';return visibleRounds(false,restore)}
+      pageIndex=Math.floor((size-1-offset)/roundSize);
+    }
+    const pages=Math.ceil(size/roundSize);
+    pageIndex=Math.max(0,Math.min(pageIndex,pages-1));
+    roundHits.hidden=!term;roundHits.textContent=term?size.toLocaleString(state.locale):'';
+    roundScope.hidden=!term&&pages<=1;roundScope.textContent=scope;
+    roundPage.hidden=pages<=1;
+    roundPage.replaceChildren();
+    if(pages>1){
+      for(let i=size,n=1;i>0;i-=roundSize,n++){
+        roundPage.add(new Option(term?n+' / '+pages:i+'–'+Math.max(1,i-roundSize+1)));
+      }
+      roundPage.selectedIndex=pageIndex;
+    }
+    const ids=[],end=size-pageIndex*roundSize;
+    for(let i=end-1;i>=Math.max(0,end-roundSize);i--)ids.push(matches?matches[i]:i);
+    return {ids,term,empty};
+  }
   const removedRecords=[];
   const actions=document.createElement('div');
   const clearRecords=document.createElement('button');
@@ -2576,15 +2723,16 @@
     const newer=state.history.splice(index);
     for(const row of rows)state.history.push(row);
     for(const row of newer)state.history.push(row);
-    renderHistory();
+    renderHistory(false,index+rows.length-1);
     ui.historyList.querySelector('[data-history-index="'+(index+rows.length-1)+'"]')?.focus();
   };
 
-  function renderHistory(append=false) {
+  function renderHistory(append=false,restore=null) {
+    const {ids,term,empty}=visibleRounds(append,restore);
     if(removedRecords.length&&removedRecords.at(-1).list!==state.history)removedRecords.length=0;
     undoRecord.hidden=!removedRecords.length;
     undoRecord.textContent=undoLabels[state.locale]||undoLabels.en;
-    clearRecords.hidden=!state.history.length;
+    clearRecords.hidden=!!term||!state.history.length;
     clearRecords.textContent=(clearLabels[state.locale]||clearLabels.en)[0];
     actions.hidden=clearRecords.hidden&&undoRecord.hidden;
     ui.btnExport.disabled = !state.history.length;
@@ -2595,10 +2743,16 @@
       ui.historyList.firstElementChild.prepend(window.RLTUtils.drawIcon('clipboard-list', 25));
       return;
     }
+    if(!ids.length){
+      const message=document.createElement('p');
+      message.className='draw-no-rounds';message.textContent=empty;
+      ui.historyList.replaceChildren(message);
+      return;
+    }
     // A new draw leaves all earlier indices intact. Imports, undo and deletion
     // rebuild the rows so the delete controls still refer to the right round.
     const pane=ui.historyList;
-    const single=append&&state.history.length>1&&pane.childElementCount===state.history.length-1;
+    const single=append&&state.history.length>1&&state.history.length<=roundSize&&pane.childElementCount===state.history.length-1&&pane.firstElementChild.querySelector('[data-round]')?.dataset.round===String(state.history.length-2);
     const markup=i=>`
       <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors group">
         <div class="flex items-center gap-3 min-w-0">
@@ -2613,14 +2767,14 @@
       </div>
     `;
     if(single)pane.insertAdjacentHTML('afterbegin',markup(state.history.length-1));
-    else pane.innerHTML=state.history.map((_,i)=>markup(i)).reverse().join('');
+    else pane.innerHTML=ids.map(markup).join('');
     const values=single?[pane.firstElementChild.querySelector('.rp-history-value')]:pane.querySelectorAll('.rp-history-value');
     values.forEach((node,index)=>{
-      const row=state.history[state.history.length - 1 - index];
+      const i=ids[index],row=state.history[i];
       node.textContent=row.results.join(', ');
       node.dir='auto';
       const open=node.parentElement;
-      open.setAttribute('aria-label',t('historyTitle')+' '+(state.history.length-index)+' · '+row.results.slice(0,3).join(', ')+' · '+t('enlarge'));
+      open.setAttribute('aria-label',t('historyTitle')+' '+(i+1)+' · '+row.results.slice(0,3).join(', ')+' · '+t('enlarge'));
       node.nextElementSibling.textContent=row.time+(row.results.length>1?' · '+t('labelDrawCount')+' '+row.results.length:'');
       if(row.prize){
         const badge=document.createElement('strong');
@@ -2633,6 +2787,7 @@
 
   function setLocked(flag) {
     state.drawing = flag;
+    roundSearch.disabled=roundPage.disabled=flag;
     undoRecord.disabled = clearRecords.disabled = flag;
     for (const button of ui.historyList.querySelectorAll('[data-history-index],[data-round]')) button.disabled = flag;
     ui.btnDraw.disabled = flag;

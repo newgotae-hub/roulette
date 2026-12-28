@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Search and page number draw history
+
+- Show at most 100 rounds at once and search ticket values or prizes across pages. Preserve round identity, undo and complete exports without exposing private directory names.
+
 ### Offer one-time removal of a winning name
 
 - Show the matching ticket count in the single-spin result and allow removing all matching entries. Keep one-ticket auto-removal, series rules and roster restore unchanged.
