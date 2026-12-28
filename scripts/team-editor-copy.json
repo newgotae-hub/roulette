@@ -16,7 +16,10 @@
     "jump": "팀 바로가기",
     "scoreError": "점수는 숫자로 입력하세요. 예를 들면 12.5 또는 0입니다.",
     "copyScores": "복사·CSV에 점수 포함",
-    "copyPrompt": "선택된 결과를 복사하세요."
+    "copyPrompt": "선택된 결과를 복사하세요.",
+    "pasteScores": "점수 칸에 엑셀 한 열을 붙이면 그 팀에 위에서부터 입력됩니다. 이름과 점수 두 열을 붙이면 팀 구분 없이 이름으로 찾습니다.",
+    "pasteNames": "이름이 없거나 중복됩니다. 한 사람씩 구분되도록 이름을 확인하세요.",
+    "pasteSize": "이 팀의 남은 칸보다 점수가 많습니다."
   },
   "en": {
     "edit": "Edit teams",
@@ -35,7 +38,10 @@
     "jump": "Go to team",
     "scoreError": "Enter a numeric score, such as 12.5 or 0.",
     "copyScores": "Include scores in copies and CSV files",
-    "copyPrompt": "Copy the selected results."
+    "copyPrompt": "Copy the selected results.",
+    "pasteScores": "Paste a column of scores starting at a player’s field to fill that team. Paste names and scores in two columns to match players across teams.",
+    "pasteNames": "A name is missing or repeated. Check that each name matches exactly one player.",
+    "pasteSize": "There are more scores than remaining fields on this team."
   },
   "ja": {
     "edit": "チームを編集",
@@ -54,7 +60,10 @@
     "jump": "チームに移動",
     "scoreError": "点数は 12.5 や 0 のように数字で入力してください。",
     "copyScores": "コピーとCSVに点数を含める",
-    "copyPrompt": "選択した結果をコピーしてください。"
+    "copyPrompt": "選択した結果をコピーしてください。",
+    "pasteScores": "点数欄に1列貼り付けると、その欄からチーム内の順に入力します。名前と点数の2列なら全チームから名前で照合します。",
+    "pasteNames": "名前が見つからないか重複しています。1人ずつ識別できる名前にしてください。",
+    "pasteSize": "点数の数がこのチームの残りの欄を超えています。"
   },
   "zh-cn": {
     "edit": "编辑队伍",
@@ -73,7 +82,10 @@
     "jump": "跳转到队伍",
     "scoreError": "分数请填数字，例如 12.5 或 0。",
     "copyScores": "复制和导出 CSV 时包含分数",
-    "copyPrompt": "请复制选中的结果。"
+    "copyPrompt": "请复制选中的结果。",
+    "pasteScores": "在分数框中粘贴一列分数，从该位置开始按队内顺序填写。粘贴姓名和分数两列，可跨队按姓名匹配。",
+    "pasteNames": "姓名不存在或重复。请确认每个姓名只对应一人。",
+    "pasteSize": "分数数量超过本队剩余的输入框数。"
   },
   "zh-tw": {
     "edit": "編輯隊伍",
@@ -92,7 +104,10 @@
     "jump": "前往隊伍",
     "scoreError": "分數請輸入數字，例如 12.5 或 0。",
     "copyScores": "複製與匯出 CSV 時包含分數",
-    "copyPrompt": "請複製選取的結果。"
+    "copyPrompt": "請複製選取的結果。",
+    "pasteScores": "在分數欄貼上一欄分數，從該位置開始依隊內順序填入。貼上姓名和分數兩欄，可跨隊依姓名配對。",
+    "pasteNames": "找不到姓名或姓名重複。請確認每個姓名只對應一人。",
+    "pasteSize": "分數筆數超過這隊剩下的欄位。"
   },
   "es": {
     "edit": "Editar equipos",
@@ -111,7 +126,10 @@
     "jump": "Ir al equipo",
     "scoreError": "Escribe una puntuación numérica, como 12,5 o 0.",
     "copyScores": "Incluir puntuaciones al copiar y en el CSV",
-    "copyPrompt": "Copia los resultados seleccionados."
+    "copyPrompt": "Copia los resultados seleccionados.",
+    "pasteScores": "Pega una columna de puntos desde la casilla de un jugador para completar su equipo. Con dos columnas de nombres y puntos se busca en todos los equipos.",
+    "pasteNames": "Falta un nombre o está repetido. Cada nombre debe corresponder a un solo jugador.",
+    "pasteSize": "Hay más puntuaciones que casillas disponibles en el equipo."
   },
   "fr": {
     "edit": "Modifier les équipes",
@@ -130,7 +148,10 @@
     "jump": "Aller à l’équipe",
     "scoreError": "Saisissez un score en chiffres, par exemple 12,5 ou 0.",
     "copyScores": "Inclure les scores dans la copie et le CSV",
-    "copyPrompt": "Copiez les résultats sélectionnés."
+    "copyPrompt": "Copiez les résultats sélectionnés.",
+    "pasteScores": "Collez une colonne de scores à partir de la case d’un joueur pour remplir son équipe. Avec deux colonnes, noms et scores, la recherche couvre toutes les équipes.",
+    "pasteNames": "Un nom manque ou apparaît plusieurs fois. Chaque nom doit correspondre à une seule personne.",
+    "pasteSize": "Il y a plus de scores que de cases restantes dans cette équipe."
   },
   "de": {
     "edit": "Teams bearbeiten",
@@ -149,7 +170,10 @@
     "jump": "Zum Team",
     "scoreError": "Gib die Punktzahl als Zahl ein, zum Beispiel 12,5 oder 0.",
     "copyScores": "Punkte beim Kopieren und in der CSV-Datei einschließen",
-    "copyPrompt": "Kopiere die markierten Ergebnisse."
+    "copyPrompt": "Kopiere die markierten Ergebnisse.",
+    "pasteScores": "Eine Punktespalte füllt das Team ab dem gewählten Feld. Bei zwei Spalten mit Namen und Punkten werden die Namen in allen Teams gesucht.",
+    "pasteNames": "Ein Name fehlt oder ist doppelt. Jeder Name muss genau einer Person entsprechen.",
+    "pasteSize": "Mehr Punktwerte als freie Felder ab dieser Stelle im Team."
   },
   "pt-br": {
     "edit": "Editar equipes",
@@ -168,7 +192,10 @@
     "jump": "Ir à equipe",
     "scoreError": "Digite uma pontuação numérica, como 12,5 ou 0.",
     "copyScores": "Incluir pontuações na cópia e no CSV",
-    "copyPrompt": "Copie os resultados selecionados."
+    "copyPrompt": "Copie os resultados selecionados.",
+    "pasteScores": "Cole uma coluna de pontos a partir do campo de um jogador para preencher a equipe. Com duas colunas de nomes e pontos, a busca inclui todas as equipes.",
+    "pasteNames": "Um nome está ausente ou repetido. Cada nome deve identificar uma única pessoa.",
+    "pasteSize": "Há mais pontuações do que campos restantes nesta equipe."
   },
   "it": {
     "edit": "Modifica squadre",
@@ -187,7 +214,10 @@
     "jump": "Vai alla squadra",
     "scoreError": "Inserisci il punteggio in cifre, ad esempio 12,5 o 0.",
     "copyScores": "Includi i punteggi nella copia e nel CSV",
-    "copyPrompt": "Copia i risultati selezionati."
+    "copyPrompt": "Copia i risultati selezionati.",
+    "pasteScores": "Incolla una colonna di punti nel campo di un giocatore per compilare la sua squadra da lì in poi. Con due colonne di nomi e punti, la ricerca copre tutte le squadre.",
+    "pasteNames": "Un nome manca o è ripetuto. Ogni nome deve identificare una sola persona.",
+    "pasteSize": "Ci sono più punteggi che campi rimanenti in questa squadra."
   },
   "nl": {
     "edit": "Teams bewerken",
@@ -206,7 +236,10 @@
     "jump": "Naar team",
     "scoreError": "Vul de score in als getal, bijvoorbeeld 12,5 of 0.",
     "copyScores": "Scores opnemen bij kopiëren en in het CSV-bestand",
-    "copyPrompt": "Kopieer de geselecteerde resultaten."
+    "copyPrompt": "Kopieer de geselecteerde resultaten.",
+    "pasteScores": "Plak één kolom scores om dit team vanaf het gekozen veld in te vullen. Met twee kolommen voor namen en scores wordt in alle teams op naam gezocht.",
+    "pasteNames": "Een naam ontbreekt of komt meer dan één keer voor. Elke naam moet bij precies één speler horen.",
+    "pasteSize": "Er zijn meer scores dan resterende velden in dit team."
   },
   "ru": {
     "edit": "Изменить команды",
@@ -225,7 +258,10 @@
     "jump": "К команде",
     "scoreError": "Введите число, например 12,5 или 0.",
     "copyScores": "Включать баллы при копировании и в CSV",
-    "copyPrompt": "Скопируйте выделенные результаты."
+    "copyPrompt": "Скопируйте выделенные результаты.",
+    "pasteScores": "Один столбец очков заполняет команду с выбранного поля. Если вставить два столбца с именами и очками, поиск по имени охватит все команды.",
+    "pasteNames": "Имя не найдено или повторяется. Каждому имени должен соответствовать один игрок.",
+    "pasteSize": "Очков больше, чем оставшихся полей в этой команде."
   },
   "hi": {
     "edit": "टीम बदलें",
@@ -244,7 +280,10 @@
     "jump": "टीम पर जाएँ",
     "scoreError": "स्कोर अंकों में लिखें, जैसे १२.५ या ०।",
     "copyScores": "कॉपी और CSV में स्कोर शामिल करें",
-    "copyPrompt": "चुने हुए नतीजे कॉपी करें।"
+    "copyPrompt": "चुने हुए नतीजे कॉपी करें।",
+    "pasteScores": "चुने गए खाने से उसी टीम के अंक भरने के लिए एक कॉलम चिपकाएँ। नाम और अंक के दो कॉलम चिपकाने पर सभी टीमों में नाम मिलाए जाते हैं।",
+    "pasteNames": "नाम नहीं मिला या दोहराया गया है। हर नाम केवल एक खिलाड़ी से मिलना चाहिए।",
+    "pasteSize": "इस टीम के बचे हुए खानों से अधिक अंक दिए गए हैं।"
   },
   "ar": {
     "edit": "تعديل الفرق",
@@ -263,7 +302,10 @@
     "jump": "انتقل إلى الفريق",
     "scoreError": "أدخل النتيجة بالأرقام، مثل ١٢٫٥ أو ٠.",
     "copyScores": "تضمين النقاط عند النسخ وفي ملف CSV",
-    "copyPrompt": "انسخ النتائج المحددة."
+    "copyPrompt": "انسخ النتائج المحددة.",
+    "pasteScores": "الصق عمود نقاط في خانة لاعب لتعبئة فريقه بدءًا منه. عند لصق عمود للأسماء وآخر للنقاط تجري المطابقة في كل الفرق.",
+    "pasteNames": "هناك اسم غير موجود أو مكرر. تأكد أن كل اسم يطابق لاعبًا واحدًا فقط.",
+    "pasteSize": "عدد النتائج أكبر من الخانات المتبقية في هذا الفريق."
   },
   "id": {
     "edit": "Edit tim",
@@ -282,7 +324,10 @@
     "jump": "Ke tim",
     "scoreError": "Masukkan skor berupa angka, misalnya 12,5 atau 0.",
     "copyScores": "Sertakan skor saat menyalin dan di file CSV",
-    "copyPrompt": "Salin hasil yang dipilih."
+    "copyPrompt": "Salin hasil yang dipilih.",
+    "pasteScores": "Tempel satu kolom skor mulai dari kolom pemain untuk mengisi timnya. Tempel dua kolom berisi nama dan skor untuk mencocokkan nama di semua tim.",
+    "pasteNames": "Ada nama yang tidak ditemukan atau berulang. Setiap nama harus cocok dengan tepat satu pemain.",
+    "pasteSize": "Jumlah skor melebihi sisa kolom pemain di tim ini."
   },
   "tr": {
     "edit": "Takımları düzenle",
@@ -301,7 +346,10 @@
     "jump": "Takıma git",
     "scoreError": "Puanı sayı olarak girin, örneğin 12,5 veya 0.",
     "copyScores": "Kopyaya ve CSV dosyasına puanları ekle",
-    "copyPrompt": "Seçili sonuçları kopyalayın."
+    "copyPrompt": "Seçili sonuçları kopyalayın.",
+    "pasteScores": "Bir puan sütunu, seçilen alandan başlayarak o takımı doldurur. Ad ve puan içeren iki sütun yapıştırırsanız tüm takımlarda ada göre eşleştirme yapılır.",
+    "pasteNames": "Bir ad bulunamadı veya tekrarlanıyor. Her ad yalnızca bir oyuncuyla eşleşmelidir.",
+    "pasteSize": "Puan sayısı bu takımda kalan alan sayısını aşıyor."
   },
   "vi": {
     "edit": "Sửa đội",
@@ -320,7 +368,10 @@
     "jump": "Đến đội",
     "scoreError": "Nhập điểm bằng số, ví dụ 12,5 hoặc 0.",
     "copyScores": "Thêm điểm vào bản sao và tệp CSV",
-    "copyPrompt": "Sao chép kết quả đã chọn."
+    "copyPrompt": "Sao chép kết quả đã chọn.",
+    "pasteScores": "Dán một cột điểm để nhập cho đội từ ô đang chọn. Dán hai cột tên và điểm để tìm theo tên trong tất cả các đội.",
+    "pasteNames": "Không tìm thấy tên hoặc tên bị trùng. Mỗi tên phải khớp với đúng một người.",
+    "pasteSize": "Số điểm cần nhập vượt quá số ô còn lại trong đội này."
   },
   "th": {
     "edit": "แก้ไขทีม",
@@ -339,6 +390,9 @@
     "jump": "ไปยังทีม",
     "scoreError": "กรอกคะแนนเป็นตัวเลข เช่น ๑๒.๕ หรือ ๐",
     "copyScores": "รวมคะแนนเมื่อคัดลอกและในไฟล์ CSV",
-    "copyPrompt": "คัดลอกผลลัพธ์ที่เลือก"
+    "copyPrompt": "คัดลอกผลลัพธ์ที่เลือก",
+    "pasteScores": "วางคะแนนหนึ่งคอลัมน์เพื่อกรอกในทีมตั้งแต่ช่องที่เลือก หากวางสองคอลัมน์เป็นชื่อและคะแนน จะจับคู่ชื่อตามรายชื่อทุกทีม",
+    "pasteNames": "หาไม่พบหรือมีชื่อซ้ำ โปรดตรวจสอบว่าแต่ละชื่อตรงกับผู้เล่นเพียงคนเดียว",
+    "pasteSize": "จำนวนคะแนนมากกว่าช่องที่เหลือในทีมนี้"
   }
 }

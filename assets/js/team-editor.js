@@ -276,5 +276,43 @@
       }
     };
   }
-  window.TeamEditor={mount,t};
+  // Build the preview on demand. Its contents never enter the public export.
+  function reviewScores(changes,error,apply){
+    const dialog=node('dialog'),head=node('h2',t.match),footer=node('div'),actions=node('div');
+    dialog.id='tm-score-review';dialog.className='tm-dialog';
+    dialog.dataset.clarityMask='true';dialog.dir=lang==='ar'?'rtl':'ltr';
+    head.id='tm-score-heading';head.tabIndex=-1;head.autofocus=true;
+    dialog.setAttribute('aria-labelledby',head.id);
+    dialog.append(head);
+    const cancel=node('button',$('cancel').textContent);
+    cancel.type='button';cancel.onclick=()=>dialog.close();
+    actions.className='tm-row';actions.append(cancel);
+    if(error){
+      const note=node('p',error);note.id='tm-score-error';
+      dialog.setAttribute('aria-describedby',note.id);
+      dialog.append(note);
+      if(error!==t.pasteScores)dialog.append(node('p',t.pasteScores));
+    }else{
+      const list=node('ul');
+      for(const {team,name,value,old} of changes){
+        const row=node('li'),caption=node('div'),score=node('bdi',value);
+        caption.append(node('small',team),node('bdi',name));
+        if(old){
+          const arrow=node('span',lang==='ar'?'←':'→');
+          arrow.setAttribute('aria-hidden','true');
+          row.append(node('del',old),arrow);
+        }
+        row.prepend(caption);row.append(score);list.append(row);
+      }
+      dialog.append(list);
+      const ok=node('button',$('apply').textContent);
+      ok.type='button';ok.className='tm-primary';ok.id='tm-score-apply';
+      ok.onclick=()=>{dialog.close();apply()};
+      actions.append(ok);
+    }
+    footer.className='tm-bottom';footer.append(actions);dialog.append(footer);
+    dialog.onclose=()=>dialog.remove();
+    document.body.append(dialog);dialog.showModal();
+  }
+  window.TeamEditor={mount,t,reviewScores};
 })();

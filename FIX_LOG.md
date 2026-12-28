@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Preview Excel match scores before applying to teams
+
+- Paste one column from the focused member within one team, or match two columns by unique name across teams. Reject missing, ambiguous or excess rows atomically. A masked, localized preview shows prior and new scores. 414 mobile checks passed. Refresh the shared weighted engine asset stamp on 18 wheel homepages.
+
 ### Review weighted Excel imports before replacing entries
 
 - Flag missing names, invalid weights, identical columns and over-limit imports before applying changes. Preserve source line numbers, omit repeated headers only when requested, and support optional appending with undo in all 18 languages. Verified 234 mobile checks and 49,824 pointer cases.

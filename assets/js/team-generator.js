@@ -264,6 +264,57 @@
     const parsed=Number(value);
     return Number.isFinite(parsed)&&Math.abs(parsed)<=Number.MAX_SAFE_INTEGER?parsed:null;
   }
+  function pasteMatchScores(event){
+    const field=event.target;
+    if(event.defaultPrevented||!state.result||!state.scoreEditorOpen||
+       !field.matches('input[data-member-score-input]'))return;
+    const raw=event.clipboardData?.getData('text/plain');
+    if(!raw||!/[\r\n\t]/.test(raw.replace(/\r?\n$/,'')))return;
+    event.preventDefault();
+    const data=window.RPickPaste.rows(raw);
+    const width=data.reduce((n,row)=>Math.max(n,row.length),0);
+    const review=window.TeamEditor.reviewScores;
+    const fail=(msg,line)=>review([],line?'#'+line+' · '+msg:msg);
+    if(!width||width>2)return fail(editorText.pasteScores);
+    const result=state.result,teams=result.teams,changes=[];
+    const group=Number(field.dataset.teamIndex),start=Number(field.dataset.memberIndex);
+    const header=data[0].map(columnType);
+    const paired=width===2;
+    const skip=header.includes('score')&&(!paired||header.includes('name'));
+    const scoreCol=paired?(skip?header.indexOf('score'):1):0;
+    const lookup=new Map(),seen=new Set();
+    if(paired)teams.forEach((team,g)=>team.members.forEach((person,k)=>{
+      const key=person.name.trim().normalize('NFC');
+      lookup.set(key,lookup.has(key)?null:[g,k]);
+    }));
+    for(let i=Number(skip);i<data.length;i++){
+      const row=data[i];
+      if(!row.some(Boolean))continue;
+      let g=group,k=start+i-Number(skip);
+      if(paired){
+        const key=(row[1-scoreCol]||'').normalize('NFC');
+        const pos=lookup.get(key);
+        if(!pos||seen.has(key))return fail(editorText.pasteNames,i+1);
+        seen.add(key);[g,k]=pos;
+      }else if(k>=teams[g].members.length)return fail(editorText.pasteSize,i+1);
+      const input=row[scoreCol]||'',value=parseScoreToken(input);
+      if(!input||value===null)return fail(editorText.scoreError,i+1);
+      changes.push({g,k,input,team:formatTeamLabel(g),name:teams[g].members[k].name,
+        value:String(value),old:state.memberScoreInputs[g][k]});
+    }
+    if(!changes.length)return fail(editorText.pasteScores);
+    review(changes,null,()=>{
+      if(state.result!==result||!state.scoreEditorOpen||!field.isConnected)return;
+      for(const {g,k,input} of changes){
+        state.memberScoreInputs[g][k]=input;
+        const el=ui.teamGrid.querySelector('[data-member-score-input="'+g+'-'+k+'"]');
+        el.value=input;
+        el.removeAttribute('aria-invalid');el.removeAttribute('aria-describedby');
+      }
+      renderSummary(result);syncRenderedScoreState(result);
+    });
+  }
+
   function invalidScore(value){
     return !!String(value??'').trim()&&parseScoreToken(value)===null;
   }
@@ -672,6 +723,12 @@
   function updateScoreToggleButton() {
     if (!ui.scoreToggleBtn) return;
     const active = !!state.scoreEditorOpen;
+    let tip=document.getElementById('tm-score-paste');
+    if(!tip&&ui.teamGrid){
+      tip=document.createElement('p');tip.id='tm-score-paste';
+      tip.textContent=editorText.pasteScores;ui.teamGrid.before(tip);
+    }
+    if(tip)tip.hidden=!active||!state.result;
     ui.scoreToggleBtn.textContent = t("scoreToggleBtn");
     ui.scoreToggleBtn.setAttribute("aria-expanded", active ? "true" : "false");
     ui.scoreToggleBtn.classList.toggle("bg-slate-900", active);
@@ -1407,6 +1464,7 @@
       });
     }
     if (ui.teamGrid) {
+      ui.teamGrid.addEventListener("paste",pasteMatchScores);
       ui.teamGrid.addEventListener("input", (event) => {
         const target = event.target;
         if (!(target instanceof HTMLInputElement) || !target.hasAttribute("data-member-score-input") || !state.result) return;

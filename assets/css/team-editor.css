@@ -260,3 +260,16 @@ html[lang=ko] :is(.tm-dialog,.tm-guide){word-break:keep-all;overflow-wrap:anywhe
 #tm-copy-scores{flex:none;width:18px;height:18px;accent-color:#24364e}
 #tm-manual-label{display:block;margin-block:8px}
 #tm-manual{display:block;margin-top:6px;width:100%;min-height:124px;padding:10px;border:1px solid #b9c4ce;border-radius:10px;font-size:16px}
+
+#tm-score-paste{font-size:14px;line-height:1.55;color:#435672;margin:10px 0;overflow-wrap:anywhere}
+#tm-score-review{width:min(460px,calc(100% - 28px))}
+#tm-score-review ul{list-style:none;margin:16px 0 0;padding:0}
+#tm-score-review li{display:flex;align-items:center;gap:12px;padding:10px 0;border-top:1px solid #e6ecf2;font-variant-numeric:tabular-nums}
+#tm-score-review li div{flex:1;min-width:0}
+#tm-score-review small{display:block;color:#526078}
+#tm-score-review li>bdi{font-weight:700;max-width:35%}
+#tm-score-review del{color:#626d7b;max-width:30%;unicode-bidi:plaintext}
+#tm-score-review #tm-score-error{color:#9b3522}
+#tm-score-heading:focus{outline:none}
+#tm-score-review del{text-decoration:none}
+#tm-score-review li>span{color:#61718a}
