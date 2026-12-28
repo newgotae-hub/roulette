@@ -31,12 +31,15 @@ function add(page,lang){
       }
       return start+'\n'+JSON.stringify(graph,null,2).replaceAll('<','\\u003c')+'\n'+end;
     });
-  const ui={lang,copyNames:t.copyNames,copied:t.copied,copyOrder:t.copyOrder,copyPrompt:t.copyPrompt,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
+  const {open,invalid,short,first,second,prize,count,del}=prizeData(lang);
+  const {sheet:pasteTiers,add:addPrize,total}=require('./prize-copy.json')[lang];
+  const tiers={skip:require('./seating-copy.json')[lang].skip,open,invalid,short,first,second,prize,count,del,sheet:pasteTiers,add:addPrize,total};
+  const ui={lang,tiers,copyNames:t.copyNames,copied:t.copied,copyOrder:t.copyOrder,copyPrompt:t.copyPrompt,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
     weightLimit:w.invalid,nameLimit:w.invalidName,'weighted-wheel':w.range,'presentation-order':p.range};
   const jump=(route,symbol,name)=>`<a href="${base}${route}/">${icon(symbol,17)}<span>${esc(name)}</span>${icon('arrow-right',16)}</a>`;
   const nav=wrap('nav',`<nav id="rp-next-tools" aria-label="${esc(t.next)}">${jump('weighted-wheel','loader-pinwheel',w.nav)}${jump('presentation-order','timer',p.nav)}</nav>`);
   const js=wrap('js',`<script type="application/json" id="wheel-actions-copy">${JSON.stringify(ui).replaceAll('<','\\u003c')}</script>
-${['pick-workbook','weighted-engine','wheel-actions'].map(name=>`<script src="${asset('/assets/js/'+name+'.js')}"></script>`).join('\n')}`);
+${['pick-workbook','weighted-engine','draw-prizes','wheel-prizes','wheel-actions'].map(name=>`<script src="${asset('/assets/js/'+name+'.js')}"></script>`).join('\n')}`);
   const sheet=wrap('sheet',`<button type="button" id="rp-sheet-weighted" hidden>${icon('loader-pinwheel',17)}<span>${esc(t.withWeights)}</span>${icon('arrow-right',16)}</button><p role="status" id="rp-sheet-weighted-error" hidden></p>`);
   const out=html.replace('<section id="guide"',s=>nav+s)
     .replace('<div class="rp-sheet-actions">',s=>sheet+s)

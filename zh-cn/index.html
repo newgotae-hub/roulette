@@ -169,7 +169,7 @@
     <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
-  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=4b0ba66330">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=831dcbb959">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=9c9e618d79"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-cn.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -376,10 +376,12 @@
 </div>
 <p id="rpf-error" role="alert" hidden data-invalid="请选择此转盘保存的 JSON 文件。当前名单和记录未变。" data-limit="文件上限为 4 MB，名单和记录各限 10,000 条。请缩短过长的条目。"></p>
 </dialog>
-</template><script src="/assets/js/wheel-file.js?v=602f3c6aa6"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"zh-cn","copyNames":"复制姓名","copied":"已复制","copyOrder":"按中奖顺序复制姓名。","copyPrompt":"请复制选中的姓名。","winner":"中奖者或票号","columns":["轮次","参与编号","抽奖时间","奖品","领取状态"],"pending":"待领取","replaceFirst":"如需仅使用刚粘贴的项目和权重，请选择替换现有名单。","openWithout":"不导入名单，直接打开工具吗？","csv":"导出 CSV","excel":"全部保存到 Excel","error":"请检查列和参与码。最多可管理20,000条记录。","weightLimit":"权重应为 0 到 10000 之间的数，最多保留两位小数。","nameLimit":"每个选项请输入 1 到 80 个字符。","weighted-wheel":"请输入 1 到 200 个选项。","presentation-order":"每行输入一人或一组，最多 200 行。"}</script>
+</template><script src="/assets/js/wheel-file.js?v=ac967a3873"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"zh-cn","tiers":{"skip":"第一行是标题","open":"按奖项抽取","invalid":"可设置 1 至 40 行，每行填写奖项名称和大于零的整数。","short":"剩余号码不足，请减少中奖人数。","first":"一等奖","second":"二等奖","prize":"奖品","count":"人数","del":"删除","sheet":"从 Excel 复制并粘贴奖项名称和中奖人数两列。","add":"添加奖项","total":"中奖人数 / 剩余票数"},"copyNames":"复制姓名","copied":"已复制","copyOrder":"按中奖顺序复制姓名。","copyPrompt":"请复制选中的姓名。","winner":"中奖者或票号","columns":["轮次","参与编号","抽奖时间","奖品","领取状态"],"pending":"待领取","replaceFirst":"如需仅使用刚粘贴的项目和权重，请选择替换现有名单。","openWithout":"不导入名单，直接打开工具吗？","csv":"导出 CSV","excel":"全部保存到 Excel","error":"请检查列和参与码。最多可管理20,000条记录。","weightLimit":"权重应为 0 到 10000 之间的数，最多保留两位小数。","nameLimit":"每个选项请输入 1 到 80 个字符。","weighted-wheel":"请输入 1 到 200 个选项。","presentation-order":"每行输入一人或一组，最多 200 行。"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=deff5e9eab"></script>
-<script src="/assets/js/wheel-actions.js?v=d763cf86f4"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=bbc27e3609"></script>
+<script src="/assets/js/draw-prizes.js?v=6cbd61427b"></script>
+<script src="/assets/js/wheel-prizes.js?v=b104e27cde"></script>
+<script src="/assets/js/wheel-actions.js?v=4788ddb646"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=31946b91fd"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">粘贴 Excel 名单</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">导入列</label><select id="rp-sheet-primary" data-all="所有单元格"></select></div>

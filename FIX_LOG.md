@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Allocate prizes during wheel series
+
+- Optional tiers, spreadsheet import, locale-aware counts, prize filtering, workbook and ledger exports. Winners remain determined at the pointer on each spin.
+
 ### Add a wheel-only view for shared displays
 
 - Move the active dial into a native dialog while leaving the roster editor and past records outside. Keep the same spin, pointer and series controls, and restore the layout after device rotation.

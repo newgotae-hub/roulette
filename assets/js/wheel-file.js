@@ -22,7 +22,7 @@
     if(!data||data.type!==TYPE||data.version!==VERSION||!Array.isArray(data.names)||!Array.isArray(data.history))return null;
     const {names,history,settings}=data;
     if(names.length+history.length===0||names.length>MAX_COUNT||history.length>MAX_COUNT||
-       !names.every(n=>text(n,1024))||!history.every(h=>h&&text(h.name,1024)&&text(h.time,64)))return null;
+       !names.every(n=>text(n,1024))||!history.every(h=>h&&text(h.name,1024)&&text(h.time,64)&&(h.prize===undefined||text(h.prize,32767))))return null;
     const clean=settingsOnly(settings);if(!clean)return null;
     // Legacy files contain only names and times. Numbered files must be
     // strictly chronological so a forged duplicate cannot alias another row.
@@ -32,7 +32,7 @@
       if(!Number.isSafeInteger(row.draw)||row.draw<=previous||row.draw>999999999)return null;
       previous=row.draw;
     }
-    const result={type:TYPE,version:VERSION,names:names.slice(),history:history.map(({name,time,draw})=>numbered?{name,time,draw}:{name,time}),settings:clean};
+    const result={type:TYPE,version:VERSION,names:names.slice(),history:history.map(({name,time,draw,prize})=>({name,time,...(numbered?{draw}:{}),...(prize?{prize}:{})})),settings:clean};
     if(data.lastDraw!==undefined){
       if(!Number.isSafeInteger(data.lastDraw)||data.lastDraw<(numbered?previous:history.length)||data.lastDraw>999999999)return null;
       result.lastDraw=data.lastDraw;

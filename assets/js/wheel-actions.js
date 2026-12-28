@@ -46,7 +46,7 @@
   }
   function workbook(history,t){
     return {sheetName:t.winner,columns:t.columns,widths:[13,36,18,28,21],numericColumns:[0],rtl:t.lang==='ar',
-      rows:history.map(({name,time,draw},i)=>[draw??i+1,name,time,'',t.pending])};
+      rows:history.map(({name,time,draw,prize},i)=>[draw??i+1,name,time,prize||'',t.pending])};
   }
 
   function winnerColumn(history){

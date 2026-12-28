@@ -534,3 +534,26 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
   #roulette #rp-wheel-view .rp-disc{width:min(95vw,calc(91dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),880px)}
   #roulette #rp-wheel-view .rp-stage-bar{position:relative;inset:auto;width:min(94%,650px);min-height:52px}
 }
+
+#rp-series-setup :is(.rp-number,label,#rp-tier-panel)[hidden],#rp-active-prize:empty{display:none!important}
+#rp-series-setup :is(#rp-tier-label,#rp-tier-header){justify-content:start;flex-wrap:nowrap;align-items:center;min-height:44px;gap:9px;cursor:pointer}
+#rp-tier-toggle,#rp-tier-skip{width:18px;height:18px;margin:0;accent-color:#203049;flex:none}
+#rp-tier-panel{padding-block:3px 8px;border-bottom:1px solid #dce1e9}
+#rp-tier-panel p{margin:4px 0 8px;font-size:14px;line-height:1.5;color:#435371}
+#rp-tier-panel #rp-tier-note.bad{color:#a43126}
+#rp-tier-rows{max-height:30dvh;overflow-y:auto}
+#rp-tier-rows>div{display:grid;grid-template-columns:minmax(0,1fr) 64px 44px;gap:4px;margin-top:4px}
+#rp-tier-rows input{min-width:0;width:100%;border:1px solid #ccd5e0;border-radius:9px;padding:6px 8px;font-size:16px;background:#fff;color:#1a2639}
+#rp-tier-rows input:nth-child(2){text-align:center}
+#rp-tier-panel button{font-size:14px;min-height:44px;font-weight:630;color:#2b4966}
+#rp-tier-rows button{font-size:21px}
+#rp-tier-panel :focus-visible{outline:2px solid #35598a;outline-offset:-2px}
+#rp-active-prize{font-size:clamp(14px,1.5vw,21px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;min-width:0}
+#rp-active-prize:not(:empty)~#winner-banner{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
+#rp-active-prize:not(:empty)~#rp-pointer-name{max-width:32%}
+#rp-step-position,#rp-record-detail time{overflow-wrap:anywhere;white-space:normal}
+#rp-series-list .rp-series-prize{display:block;font-size:14px;font-weight:530;color:#52627b}
+#roulette #history-list .rp-record-open:has(.rp-record-prize){align-items:stretch;justify-content:center;flex-direction:column;gap:1px}
+#roulette #history-list .rp-record-open:has(.rp-record-prize) strong{flex:none;display:block;font-size:15px}
+#roulette #history-list .rp-record-open:has(.rp-record-prize) :is(strong,bdi){overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rp-record-prize{font-size:12px;color:#516079;line-height:1.25}

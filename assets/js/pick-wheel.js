@@ -47,7 +47,7 @@
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
     '<div id="wheel-shadow"><canvas id="wheel" width="1280" height="1280"></canvas></div>'+
     '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><span id="rp-slice-hint" aria-hidden="true" hidden>'+tapHint+'</span><div id="confetti-layer" aria-hidden="true"></div></div>'+
-    '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
+    '<div class="rp-stage-bar"><bdi id="rp-active-prize"></bdi>'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
     '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
@@ -410,7 +410,7 @@
   const exportRows=()=>matched&&limitExport.checked?matched.map(i=>state.history[i]):state.history;
   const exportCount=()=>matched&&limitExport.checked?matched.length:state.history.length;
   if(nextTools)nextTools.panel=nextTools.attach({state,base,exportRows,exportCount,notify:message=>sayStatus(message,'error'),blocked:storageError});
-  const records=window.RPRecords?.attach($('history-list'),()=>exportRows().map(({name,time,draw},i)=>[draw??i+1,name,time,'',0]));
+  const records=window.RPRecords?.attach($('history-list'),()=>exportRows().map(({name,time,draw,prize},i)=>[draw??i+1,name,time,prize||'',0]));
   const log=$('history-list'),back=document.createElement('button');
   // A result belongs to the exact history entry, even with equal names.
   // After exclusion the wheel is different, so only the announcement survives.
@@ -518,14 +518,17 @@
     if(records)records.hidden=!state.history.length;
     const pane=log;
     if(newWinner||!state.history.length){query.value='';page=0}
-    tools.hidden=state.history.length<=10&&!query.value;
+    const awards=state.history.length>1&&state.history.some(row=>row.prize);
+    const prompt=awards?searchName+' · '+JSON.parse($('wheel-actions-copy').textContent).tiers.prize:searchName;
+    query.placeholder=prompt;query.setAttribute('aria-label',copy.historyTitle+' · '+prompt);
+    tools.hidden=state.history.length<=10&&!query.value&&!awards;
     log.classList.toggle('rp-many-wins',lastDraw>=1000);
     const term=query.value.trim().normalize('NFC').toLocaleLowerCase(lang);
     let indices=null;
     if(term){
       indices=[];
-      state.history.forEach(({name},i)=>{
-        if(name.normalize('NFC').toLocaleLowerCase(lang).includes(term))indices.push(i);
+      state.history.forEach(({name,prize},i)=>{
+        if([name,prize].some(value=>value?.normalize('NFC').toLocaleLowerCase(lang).includes(term)))indices.push(i);
       });
     }
     const size=indices?indices.length:state.history.length;
@@ -563,18 +566,23 @@
       else{empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty)}
       pane.append(empty);return;
     }
-    const addRow=({name,time,draw},i)=>{
+    const addRow=({name,time,draw,prize},i)=>{
       const row=document.createElement('div');row.className='rp-row rp-winner';row.dataset.index=i;
       row.innerHTML='<small></small><button type="button" class="rp-record-open" aria-haspopup="dialog"><strong dir="auto"></strong></button><time></time><button type="button">'+say('x',16)+'</button>';
       row.children[0].textContent=draw;row.children[2].textContent=time;
       const open=row.children[1];
       open.firstChild.textContent=name;open.disabled=state.busy;
+      if(prize){
+        const tag=document.createElement('bdi');
+        tag.className='rp-record-prize';tag.textContent=prize;
+        open.append(tag);open.title=prize+' · '+name;
+      }
       open.onclick=()=>{
         if(state.busy||detail.open)return;
         open.focus({preventScroll:true});
         openedRecord={name,time};
         $('rp-record-heading').textContent=copy.historyTitle+' · '+draw.toLocaleString(lang);
-        fullName.textContent=name;detail.querySelector('time').textContent=time;
+        fullName.textContent=name;detail.querySelector('time').textContent=prize?time+' · '+prize:time;
         detail.showModal();detail.scrollTop=fullName.scrollTop=0;
       };
       row.lastChild.setAttribute('aria-label',copy.historyDeleteAria+' '+draw);row.lastChild.disabled=state.busy;
@@ -1068,7 +1076,10 @@
   $('spin-duration').oninput();
   $('export-history').onclick=()=>{
     if(state.busy||!exportCount())return;
-    const rows=[[lang==='ko'?'순번':'#',copy.rosterTitle,timeLabel],...exportRows().map(({name,time,draw},i)=>[draw??i+1,name,time])];
+    const selected=exportRows(),awards=selected.some(row=>row.prize);
+    const header=[lang==='ko'?'순번':'#',copy.rosterTitle,timeLabel];
+    if(awards)header.push(JSON.parse($('wheel-actions-copy').textContent).tiers.prize);
+    const rows=[header,...selected.map(({name,time,draw,prize},i)=>[draw??i+1,name,time,...(awards?[prize||'']:[])])];
     const csv=rows.map(row=>row.map(x=>'"'+String(x).replace(/^(?=[\t\r\n]|\s*[=+\-@＝＋－＠])/u,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');
     const a=document.createElement('a');a.download='randomly-pick-'+Date.now()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
@@ -1174,8 +1185,13 @@
     dialog.querySelector('[data-close]').onclick=()=>dialog.close();
     if(lang==='ar')dialog.dir='rtl';
   }
+  const tiers=WheelPrizes($('rp-series-form'),updateAmount);
   function updateAmount(){
-    const n=amount.valueAsNumber, valid=amount.validity.valid;
+    const plan=tiers.validate();
+    amount.disabled=!!plan;
+    amount.parentElement.hidden=!!plan;
+    setup.querySelector('label[for="rp-series-count"]').hidden=!!plan;
+    const n=plan?plan.total:amount.valueAsNumber,valid=plan?!plan.error:amount.validity.valid;
     $('rp-series-start').disabled=!valid;
     manual.disabled=!valid||n<2;
     manual.parentElement.hidden=Number(amount.max)<2;
@@ -1197,6 +1213,7 @@
     if(state.busy||pendingAward||award.open||report.open)return;
     const n=new Set(state.entries).size;
     if(!n){dismissView();setListError(true);return}
+    tiers.reset(n);
     amount.max=String(n);
     amount.value=String(Math.min(3,n));
     $('rp-series-limit').textContent=n===1?'1':'1 – '+n.toLocaleString(lang);
@@ -1205,10 +1222,12 @@
   };
   $('rp-series-form').onsubmit=e=>{
     e.preventDefault();
-    if(!setup.open||state.busy||!amount.validity.valid)return;
-    const goal=amount.valueAsNumber;
+    if(!setup.open||state.busy||(!amount.disabled&&!amount.validity.valid))return;
+    const plan=tiers.validate();
+    if(plan?.error)return;
+    const goal=plan?plan.total:amount.valueAsNumber;
     if(goal>new Set(state.entries).size)return;
-    series={goal,manual:goal>1&&manual.checked,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
+    series={goal,tiers:plan?.tiers,manual:goal>1&&manual.checked,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
     setup.close();
     app.classList.add('rp-running');
     halt.disabled=false;
@@ -1240,14 +1259,20 @@
     run.waiting=false;
     const number=run.rows.length+1;
     const fraction=number.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
+    let remaining=number,prize='';
+    for(const item of run.tiers||[]){
+      if(remaining<=item.count){prize=item.name;break}
+      remaining-=item.count;
+    }
+    $('rp-active-prize').textContent=prize;
     spinLabel.textContent=fraction;
     $('spin-button').setAttribute('aria-label',seriesText.title+' '+fraction);
-    sayStatus(copy.spinning+' '+fraction);
+    sayStatus([prize,copy.spinning,fraction].filter(Boolean).join(' · '));
     document.dispatchEvent(new Event('rp:tool-start'));
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     physicalSpin(Number($('spin-duration').value),reduced,index=>{
       const name=state.entries[index];
-      run.rows.push(recordWinner(name));
+      run.rows.push(recordWinner(name,prize));
       draw();
       sayStatus(renderString(copy.winner,'name',name),'winner');
       chime([659,880]);
@@ -1256,7 +1281,7 @@
       if(run.stop||number===run.goal){finishSeries();return}
       // Leave the pointer on the winning slice for a moment before redrawing.
       if(run.manual){
-        $('rp-step-position').textContent=fraction;
+        $('rp-step-position').textContent=prize?fraction+' · '+prize:fraction;
         winner.textContent=name;
         step.returnValue='';
         step.showModal();
@@ -1267,6 +1292,7 @@
   function finishSeries(){
     const run=series,last=run.rows.at(-1).name;
     series=null;
+    $('rp-active-prize').textContent='';
     completed=run;
     app.classList.remove('rp-running');
     const left=state.raw.filter(entry=>entry!==last);
@@ -1289,8 +1315,12 @@
     $('rp-series-total').textContent=run.rows.length.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
     const list=$('rp-series-list');
     list.replaceChildren();
-    for(const {name} of run.rows){
+    for(const {name,prize} of run.rows){
       const row=document.createElement('li'),value=document.createElement('bdi');
+      if(prize){
+        const tag=document.createElement('bdi');
+        tag.className='rp-series-prize';tag.textContent=prize;row.append(tag);
+      }
       value.textContent=name;row.append(value);list.append(row);
     }
     $('rp-series-error').hidden=true;
@@ -1306,7 +1336,7 @@
     if(!completed)return;
     const t=JSON.parse($('wheel-actions-copy').textContent);
     try{
-      const sheet=nextTools.workbook(completed.rows.map(({name,time})=>({name,time})),t);
+      const sheet=nextTools.workbook(completed.rows.map(({name,time,prize})=>({name,time,prize})),t);
       window.PickWorkbook.download(sheet,'randomly-pick-series-'+Date.now());
     }catch{
       $('rp-series-error').textContent=t.error;
@@ -1321,8 +1351,9 @@
     $('rp-series-list').replaceChildren();
     source.focus({preventScroll:true});
   };
-  function recordWinner(name){
+  function recordWinner(name,prize){
     const entry={draw:++lastDraw,name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+    if(prize)entry.prize=prize;
     state.history.push(entry);
     history(true);
     return entry;

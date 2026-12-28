@@ -22,6 +22,10 @@ for(const seconds of [2,3,4,5,6,7,8,9,10])for(const duplicates of [true,false]){
 }
 const settings={seconds:4,duplicates:true,exclude:true,palette:2};
 const data={settings,names,history};
+const awarded={...data,history:[{...history[0],prize:'=Gold'},history[1]]};
+assert.deepEqual(unpack(pack(awarded,true)).history,awarded.history);
+assert.ok(!pack(awarded,false).includes('=Gold'));
+for(const prize of [12,null,{},'','a'.repeat(32768)])assert.equal(pack({...data,history:[{...history[0],prize}]},true),null);
 // Preserve historical draw numbers across deleted rows, never in roster-only files.
 const sparse={...data,history:[{...history[0],draw:2},{...history[1],draw:8}],lastDraw:10};
 const restored=unpack(pack(sparse,true));
