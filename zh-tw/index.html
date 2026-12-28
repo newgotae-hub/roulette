@@ -169,7 +169,7 @@
     <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
-  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=573fed556a">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=029df217f9">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/zh-tw.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -248,20 +248,20 @@
         <section id="roulette" class="rp-wheel-layout"></section>
         <!--wa-nav--><nav id="rp-next-tools" aria-label="在其他工具使用這份名單"><a href="/zh-tw/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>機率轉盤</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/zh-tw/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>發表順序</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
             <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
-                <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">轉盤抽籤指南</h2>
-                <p id="guide-subtitle" class="mt-3 text-sm md:text-base text-slate-600">從名單輸入到抽籤紀錄保存，全部可在同頁完成。</p>
+                <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">轉盤使用方法</h2>
+
                 <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
                     <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-                        <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">1. 輸入名單</h3>
-                        <p id="guide-step1-body" class="mt-2 text-sm text-slate-600">支援空白、逗號、換行、Tab 等分隔符。</p>
+                        <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">輸入名單</h3>
+                        <p id="guide-step1-body" class="mt-2 text-sm text-slate-600">從 Excel 複製名單後貼上，每個儲存格填一人。同名者請加上編號或組別。</p>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-                        <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">2. 開始旋轉</h3>
-                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">可調整旋轉時間、音效與自動排除中選者。</p>
+                        <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">抽一人或多人</h3>
+                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">抽一人時按轉盤中央的按鈕。抽三人時選擇「連續抽獎」，輸入 3。每輪結束後都會移除中獎的名字。</p>
                     </article>
                     <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
-                        <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">3. 儲存結果</h3>
-                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。</p>
+                        <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">儲存結果</h3>
+                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">在連續抽獎的結果視窗可單獨儲存這次的中獎名單。若要匯出所有抽獎紀錄，請在紀錄中選擇 Excel。</p>
                     </article>
                 </div><!--wheel-file-help--><section class="rpf-help"><h3>重複使用名單或繼續抽獎</h3><p>第一次轉動前，從「儲存或開啟」單獨儲存名單。中場休息時，連同中獎紀錄一起儲存，已排除的參加者就不會重新加入。開啟檔案也會還原重複參加、自動排除、轉動時間和配色。音效沿用目前裝置的設定。</p></section><!--/wheel-file-help-->
                 <div class="mt-8">
@@ -270,30 +270,25 @@
                         <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">支援哪些輸入格式？</summary>
                         <p id="faq1-a" class="mt-2 text-sm text-slate-600">手動輸入時，請用空格、逗號或換行分隔姓名。若姓名含空格，例如 Sam Lee，請在 Excel 的每個儲存格輸入一個完整姓名，再複製整個範圍貼上。空白儲存格會略過。</p>
                     </details>
-                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
-                        <summary id="faq2-q" class="cursor-pointer text-sm font-medium text-slate-900">可以自動排除中選者嗎？</summary>
-                        <p id="faq2-a" class="mt-2 text-sm text-slate-600">可以，開啟後下一輪會自動排除已中選姓名。</p>
-                    </details>
+
+
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
                         <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">結果可以用 Excel 開啟嗎？</summary>
                         <p id="faq3-a" class="mt-2 text-sm text-slate-600">在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。</p>
                     </details>
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
-                        <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">什麼是隨機轉盤？</summary>
-                        <p id="faq4-a" class="mt-2 text-sm text-slate-600">隨機轉盤會從你的名單中隨機選出一個結果。</p>
+                        <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">中途停止會怎樣？</summary>
+                        <p id="faq4-a" class="mt-2 text-sm text-slate-600">轉盤會完成目前這一輪，再依抽中的順序顯示中獎名單，不會開始下一輪。</p>
                     </details>
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
-                        <summary id="faq5-q" class="cursor-pointer text-sm font-medium text-slate-900">它怎麼運作？</summary>
-                        <p id="faq5-a" class="mt-2 text-sm text-slate-600">輸入名單後按旋轉，系統會自動選出一位結果。</p>
+                        <summary id="faq5-q" class="cursor-pointer text-sm font-medium text-slate-900">如何用同一份名單再抽一次？</summary>
+                        <p id="faq5-a" class="mt-2 text-sm text-slate-600">在連續抽獎結果中選擇「還原名單」。抽獎前的名單會還原，中獎紀錄會保留。</p>
                     </details>
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
                         <summary id="faq6-q" class="cursor-pointer text-sm font-medium text-slate-900">重複姓名會如何影響中獎機率？</summary>
                         <p id="faq6-a" class="mt-2 text-sm text-slate-600">瀏覽器隨機設定起始轉速，輪盤停止時指針指向的格子中獎。每格機率相同，4 格中同一個名字占 2 格，中獎機率就是 50%。自動移除每次只移除一格。若每個名字只能中一次，請同時關閉重複參加。</p>
                     </details>
-                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
-                        <summary id="faq7-q" class="cursor-pointer text-sm font-medium text-slate-900">可以用於活動抽籤嗎？</summary>
-                        <p id="faq7-a" class="mt-2 text-sm text-slate-600">可以，適用於抽籤、課堂互動與活動現場。</p>
-                    </details>
+
                     <details class="mt-2 rounded-lg border border-slate-200 p-3">
                         <summary id="faq8-q" class="cursor-pointer text-sm font-medium text-slate-900">我的資料如何處理？</summary>
                         <p id="faq8-a" class="mt-2 text-sm text-slate-600">資料只在瀏覽器本機處理，不會傳送到外部伺服器。</p>
@@ -349,7 +344,7 @@
 <script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
 
     <script src="/assets/js/random.js"></script>
-    <script type="application/json" id="rp-copy">{"title":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","metaOgTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaOgDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","metaTwitterTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaTwitterDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","navSpin":"轉盤","navLotto":"幸運抽籤","navHistory":"爬梯抽籤","navCoin":"擲硬幣","navDice":"擲骰子","navGuide":"指南","languageButton":"語言","languageSearchPh":"搜尋語言","spinButtonLabel":"開始","heroTitle":"隨機抽籤轉盤","heroSubtitle":"貼上 Excel 名單，按下轉盤中央的按鈕。","rosterTitle":"參與者名單","resetLabel":"重設","applyLabel":"套用","autoExcludeLabel":"中選者自動排除","allowDuplicatesLabel":"允許重複","soundLabel":"音效","durationLabel":"抽籤時間","historyTitle":"抽籤紀錄","exportLabel":"匯出 CSV","guideTitle":"轉盤抽籤指南","guideSubtitle":"從名單輸入到抽籤紀錄保存，全部可在同頁完成。","guideStep1Title":"1. 輸入名單","guideStep1Body":"支援空白、逗號、換行、Tab 等分隔符。","guideStep2Title":"2. 開始旋轉","guideStep2Body":"可調整旋轉時間、音效與自動排除中選者。","guideStep3Title":"3. 儲存結果","guideStep3Body":"在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。","faqTitle":"常見問題","faq1Q":"支援哪些輸入格式？","faq1A":"手動輸入時，請用空格、逗號或換行分隔姓名。若姓名含空格，例如 Sam Lee，請在 Excel 的每個儲存格輸入一個完整姓名，再複製整個範圍貼上。空白儲存格會略過。","faq2Q":"可以自動排除中選者嗎？","faq2A":"可以，開啟後下一輪會自動排除已中選姓名。","faq3Q":"結果可以用 Excel 開啟嗎？","faq3A":"在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。","faq4Q":"什麼是隨機轉盤？","faq4A":"隨機轉盤會從你的名單中隨機選出一個結果。","faq5Q":"它怎麼運作？","faq5A":"輸入名單後按旋轉，系統會自動選出一位結果。","faq6Q":"重複姓名會如何影響中獎機率？","faq6A":"瀏覽器隨機設定起始轉速，輪盤停止時指針指向的格子中獎。每格機率相同，4 格中同一個名字占 2 格，中獎機率就是 50%。自動移除每次只移除一格。若每個名字只能中一次，請同時關閉重複參加。","faq7Q":"可以用於活動抽籤嗎？","faq7A":"可以，適用於抽籤、課堂互動與活動現場。","faq8Q":"我的資料如何處理？","faq8A":"資料只在瀏覽器本機處理，不會傳送到外部伺服器。","footerTerms":"使用條款","footerPrivacy":"隱私權政策","footerContact":"聯絡我們","textareaPlaceholder":"從 Excel 貼上名單，或每行輸入一個名字。","bannerReady":"請先套用名單，再按 SPIN。","count":"共 {count} 筆","seconds":"{value}秒","wheelEmptyTitle":"請輸入參與者","wheelEmptySub":"在左側輸入或貼上姓名","historyEmpty":"尚無抽籤紀錄。","historyDeleteAria":"刪除紀錄","resetDone":"名單已重設。","needAtLeastOne":"請至少輸入 1 位參與者。","applied":"已套用 {count} 筆，按 SPIN 開始。","noParticipants":"請輸入姓名或貼上名單。","spinning":"抽籤中...","winner":"中選者: {name}","noExport":"沒有可匯出的歷史紀錄。","fullscreenHint":"點擊全螢幕進入專注模式。","fullscreen":"全螢幕","fullscreenExit":"離開全螢幕","fullscreenUnsupported":"此瀏覽器不支援全螢幕。","fullscreenFailed":"切換全螢幕失敗。","undoRecord":"復原","duplicateManual":"移除這一格後，還有 {same} 格是這個名字。","duplicateAuto":"剩下的 {count} 格中，有 {same} 格是這個名字。","onlySame":"只剩這個名字，共 {count} 格。"}</script>
+    <script type="application/json" id="rp-copy">{"title":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","metaOgTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaOgDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","metaTwitterTitle":"隨機抽籤轉盤 · 線上姓名抽獎 | Randomly Pick","metaTwitterDescription":"貼上 Excel 名單，轉動轉盤抽出一個名字。可自動移除已中獎者，並將抽籤紀錄存成 Excel 或 CSV 檔。","navSpin":"轉盤","navLotto":"幸運抽籤","navHistory":"爬梯抽籤","navCoin":"擲硬幣","navDice":"擲骰子","navGuide":"指南","languageButton":"語言","languageSearchPh":"搜尋語言","spinButtonLabel":"開始","heroTitle":"隨機抽籤轉盤","heroSubtitle":"貼上 Excel 名單，按下轉盤中央的按鈕。","rosterTitle":"參與者名單","resetLabel":"重設","applyLabel":"套用","autoExcludeLabel":"中選者自動排除","allowDuplicatesLabel":"允許重複","soundLabel":"音效","durationLabel":"抽籤時間","historyTitle":"抽籤紀錄","exportLabel":"匯出 CSV","guideTitle":"轉盤使用方法","guideStep1Title":"輸入名單","guideStep1Body":"從 Excel 複製名單後貼上，每個儲存格填一人。同名者請加上編號或組別。","guideStep2Title":"抽一人或多人","guideStep2Body":"抽一人時按轉盤中央的按鈕。抽三人時選擇「連續抽獎」，輸入 3。每輪結束後都會移除中獎的名字。","guideStep3Title":"儲存結果","guideStep3Body":"在連續抽獎的結果視窗可單獨儲存這次的中獎名單。若要匯出所有抽獎紀錄，請在紀錄中選擇 Excel。","faqTitle":"常見問題","faq1Q":"支援哪些輸入格式？","faq1A":"手動輸入時，請用空格、逗號或換行分隔姓名。若姓名含空格，例如 Sam Lee，請在 Excel 的每個儲存格輸入一個完整姓名，再複製整個範圍貼上。空白儲存格會略過。","faq4Q":"中途停止會怎樣？","faq4A":"轉盤會完成目前這一輪，再依抽中的順序顯示中獎名單，不會開始下一輪。","faq5Q":"如何用同一份名單再抽一次？","faq5A":"在連續抽獎結果中選擇「還原名單」。抽獎前的名單會還原，中獎紀錄會保留。","faq6Q":"重複姓名會如何影響中獎機率？","faq6A":"瀏覽器隨機設定起始轉速，輪盤停止時指針指向的格子中獎。每格機率相同，4 格中同一個名字占 2 格，中獎機率就是 50%。自動移除每次只移除一格。若每個名字只能中一次，請同時關閉重複參加。","faq8Q":"我的資料如何處理？","faq8A":"資料只在瀏覽器本機處理，不會傳送到外部伺服器。","footerTerms":"使用條款","footerPrivacy":"隱私權政策","footerContact":"聯絡我們","textareaPlaceholder":"從 Excel 貼上名單，或每行輸入一個名字。","bannerReady":"請先套用名單，再按 SPIN。","count":"共 {count} 筆","seconds":"{value}秒","wheelEmptyTitle":"請輸入參與者","wheelEmptySub":"在左側輸入或貼上姓名","historyEmpty":"尚無抽籤紀錄。","historyDeleteAria":"刪除紀錄","resetDone":"名單已重設。","needAtLeastOne":"請至少輸入 1 位參與者。","applied":"已套用 {count} 筆，按 SPIN 開始。","noParticipants":"請輸入姓名或貼上名單。","spinning":"抽籤中...","winner":"中選者: {name}","noExport":"沒有可匯出的歷史紀錄。","fullscreenHint":"點擊全螢幕進入專注模式。","fullscreen":"全螢幕","fullscreenExit":"離開全螢幕","fullscreenUnsupported":"此瀏覽器不支援全螢幕。","fullscreenFailed":"切換全螢幕失敗。","undoRecord":"復原","duplicateManual":"移除這一格後，還有 {same} 格是這個名字。","duplicateAuto":"剩下的 {count} 格中，有 {same} 格是這個名字。","onlySame":"只剩這個名字，共 {count} 格。","series":{"title":"連續抽獎","count":"中獎人數","rule":"每轉一次抽出一人。下一輪前，所有與中獎者同名的格子都會移除。","stop":"停止","stopping":"本輪後停止","restore":"還原名單","excel":"本次結果匯出至 Excel"},"faq3Q":"結果可以用 Excel 開啟嗎？","faq3A":"在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。"}</script>
 <nav aria-label="相關工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相關工具</strong>
     <a href="/zh-tw/" style="margin-right:12px">轉盤</a>
@@ -384,7 +379,7 @@
 </template><script src="/assets/js/wheel-file.js?v=b1f0fb57e2"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"zh-tw","winner":"中獎人或票號","columns":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"pending":"待領取","replaceFirst":"若只想使用剛貼上的項目和權重，請選擇取代原有名單。","openWithout":"要直接開啟工具，不帶入名單嗎？","csv":"匯出 CSV","excel":"全部儲存為 Excel","error":"請確認欄位與代碼。最多可管理20,000筆紀錄。","nameLimit":"每個選項請輸入 1 到 80 個字元。","weighted-wheel":"請輸入 1 到 200 個選項。","presentation-order":"每行輸入一人或一組，最多 200 行。"}</script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=4ea90b0fca"></script>
-<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=e55409d3a3"></script>
+<script src="/assets/js/wheel-actions.js?v=ea4b53036c"></script><!--/wa-js--><script src="/assets/js/pick-wheel.js?v=2a548f5967"></script>
 <!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
 <h2 id="rp-sheet-title">貼上 Excel 名單</h2>
 <div id="rp-sheet-primary-row"><label for="rp-sheet-primary">匯入欄位</label><select id="rp-sheet-primary" data-all="所有儲存格"></select></div>

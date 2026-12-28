@@ -55,6 +55,11 @@ async function main(){
   let paths=0,imports=0;
   for(const l of langs){
     const html=read('.'+prefix(l)+'index.html'),t=weighted[l];
+    const copy=JSON.parse(html.match(/id="rp-copy">([^<]+)/)[1]);
+    const {title,count,rule,stop,stopping,restore,excel,...guide}=require('./wheel-series-copy.json')[l];
+    A.deepEqual(copy.series,{title,count,rule,stop,stopping,restore,excel},l);
+    for(const [key,text] of Object.entries(guide))A.equal(copy[key],text,l+' '+key);
+    A.equal((html.match(/id="faq\d+-q"/g)||[]).length,6,l);
     const labels=JSON.parse(html.match(/id="wheel-actions-copy">(.+?)<\/script>/)[1]);
     A.equal(labels.lang,l);
     A.ok(labels.openWithout&&labels.replaceFirst);

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-28
 
+### Multi-spin draws and wheel instructions
+
+- Keep the three-column wheel, paste handling and single-spin controls. Run multi-spin rounds on the same decelerating wheel. Remove matching names after each win, finish the current spin on stop, and let users restore the roster or export just this series.
+- Show the name under the pointer during standard motion for 30 or more entries. Replace unrelated ladder instructions and repeated FAQ copy with wheel-specific guidance in all 18 locales.
+- Tested 216 viewport and locale combinations and 162 spins in a browser with synthetic rosters, including duplicate names, result order, export rows, stop, restore and single-spin behavior. Checked normal motion on desktop and mobile widths and ran the multilingual regression matrix with reduced motion.
+
 ### Searchable tool menu and practical guides
 
 - Link the eight guide utilities from All tools in all 18 locales. Match localized titles and common Korean names without reading rosters. Support keyboard selection, Escape and narrow right-to-left screens.

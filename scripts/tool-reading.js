@@ -37,7 +37,6 @@ function refine(page, lang, i) {
   const [lead, title, example, feedback] = examples[lang][i];
   const tool = ['roulette', 'luckydraw', 'ladder'][i];
   const style = asset('/assets/css/pick-reading.css');
-  const step = '한 번씩만 당첨되게 하려면 ‘중복 참여’를 끄고 ‘당첨자 자동 제외’를 켜세요.';
   page = page.replace(/<link rel="stylesheet" href="\/assets\/css\/pick-reading\.css[^"]*">/g, '')
     .replace('</head>', `<link rel="stylesheet" href="${style}"></head>`);
   if (i < 2) {
@@ -50,10 +49,9 @@ function refine(page, lang, i) {
       const copy = JSON.parse(data);
       copy.heroSubtitle = lead;
       Object.assign(copy, feedback);
-      if (lang === 'ko') copy.guideStep2Body = step;
       return tag + JSON.stringify(copy).replaceAll('<', '\\u003c') + end;
     });
-    if (lang === 'ko') page = page.replace(/(<p id="guide-step2-body"[^>]*>)[^<]*(<\/p>)/, '$1' + step + '$2');
+    page = require('./wheel-guide').refine(page, lang);
   }
   // The original how-to, worked examples, and FAQ are the publisher content.
   // Keep them disjoint from the input area, results and expandable tool menu.

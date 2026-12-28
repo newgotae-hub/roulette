@@ -46,7 +46,7 @@
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
     '<div id="wheel-shadow"><canvas id="wheel" width="1280" height="1280"></canvas></div>'+
     '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
-    '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'</div></div>'+
+    '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2 id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'<b id="participant-count" aria-live="polite"></b></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
     '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
@@ -54,6 +54,19 @@
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
     '<div id="rp-bridge"><button type="button" id="rp-to-party">'+say('party-popper',17)+'<span>'+(ko?'게임으로 뽑기':toolNames[2])+'</span>'+say('arrow-right',16)+'</button><button type="button" id="rp-to-teams">'+say('users-round',17)+'<span>'+L[13]+'</span>'+say('arrow-right',16)+'</button></div>'+
+    '<dialog id="rp-series-setup" aria-labelledby="rp-setup-title" aria-describedby="rp-rule">'+
+    '<div class="rp-dialog-top"><h2 id="rp-setup-title">'+copy.series.title+'</h2>'+close+'</div>'+
+    '<form id="rp-series-form"><label for="rp-series-count">'+copy.series.count+' <small id="rp-series-limit" dir="ltr"></small></label>'+
+    '<div class="rp-number"><button type="button" id="rp-series-minus" aria-label="'+copy.series.count+' −1">−</button>'+
+    '<input type="number" inputmode="numeric" step="1" required min="1" id="rp-series-count" aria-describedby="rp-series-limit rp-rule">'+
+    '<button type="button" id="rp-series-plus" aria-label="'+copy.series.count+' +1">+</button></div>'+
+    '<p id="rp-rule">'+copy.series.rule+'</p>'+
+    '<button class="rp-primary" type="submit" id="rp-series-start">'+copy.spinButtonLabel+'</button></form></dialog>'+
+    '<dialog id="rp-series-report" aria-labelledby="rp-report-title" aria-describedby="rp-series-total" data-clarity-mask="true">'+
+    '<div class="rp-dialog-top"><h2 id="rp-report-title">'+copy.historyTitle+' <small id="rp-series-total" dir="ltr"></small></h2>'+close+'</div>'+
+    '<ol id="rp-series-list" tabindex="0" aria-label="'+copy.historyTitle+'"></ol>'+
+    '<button type="button" class="rp-primary" id="rp-series-excel">'+say('download',18)+copy.series.excel+'</button>'+
+    '<p role="alert" id="rp-series-error" hidden></p><button type="button" id="rp-series-restore">'+say('rotate-ccw',16)+copy.series.restore+'</button></dialog>'+
     '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
     '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button>'+
     '<button type="button" id="rp-finish" class="rp-primary" hidden>'+historyLabel+'</button></div></dialog>';
@@ -168,7 +181,7 @@
     const appendOnly=newWinner&&state.history.length>1&&pane.childElementCount===state.history.length-1;
     if(!appendOnly)pane.replaceChildren();
     $('rp-wins').textContent=state.history.length;
-    $('export-history').disabled=!state.history.length;
+    $('export-history').disabled=state.busy||!state.history.length;
     nextTools?.panel?.update();
     if(!state.history.length){const empty=document.createElement('div');empty.className='rp-empty';empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty);pane.append(empty);return}
     const addRow=({name,time},i)=>{
@@ -281,6 +294,9 @@
   }
   function setList(list,example=false,updateText=true){
     if(state.busy)return;
+    applyList(list,example,updateText);
+  }
+  function applyList(list,example,updateText){
     state.example=example;state.raw=list.slice();
     const unique=new Set(state.raw);
     state.entries=dup.checked?state.raw.slice():[...unique];
@@ -291,8 +307,12 @@
     const count=state.entries.length;tally.textContent=count;
     if(!listError.hidden && (count || updateText))setListError(false);
     editor.classList.toggle('has-entries',count>0);
-    $('rp-to-teams').disabled=count<2;$('rp-shuffle').disabled=count<2;$('reset-list').disabled=!text.value;
-    $('rp-sample').hidden=!!count&&!example;$('rp-sample').disabled=example;
+    if(!state.busy){
+      $('rp-to-teams').disabled=count<2;
+      $('rp-shuffle').disabled=count<2;
+      $('reset-list').disabled=!text.value;
+    }
+    $('rp-sample').hidden=!!count&&!example;$('rp-sample').disabled=state.busy||example;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
     draw();sayStatus(example?L[9]:count?renderString(copy.count,'count',count):'');
   }
@@ -369,6 +389,9 @@
   function lock(busy){
     state.busy=busy;
     back.disabled=busy;
+    $('export-history').disabled=busy||!state.history.length;
+    $('paste-participant-list').disabled=busy;
+    launch.disabled=busy;
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
     filePanel?.lock(busy);
     nextTools?.panel?.update();
@@ -382,6 +405,149 @@
     const selected=state.entries[index];
     return state.raw.filter((name,i)=>dup.checked?i!==index:name!==selected);
   }
+  // A series uses the same wheel, timer and pointer as an individual spin.
+  // Do not choose the next winner in advance or allow edits between spins.
+  const seriesText=copy.series;
+  const launch=$('rp-series-open'), setup=$('rp-series-setup'), report=$('rp-series-report');
+  const amount=$('rp-series-count'), halt=$('rp-stop'), pointerName=$('rp-pointer-name');
+  let series=null;
+  let completed=null;
+  for(const dialog of [setup,report]){
+    dialog.querySelector('[data-close]').onclick=()=>dialog.close();
+    if(lang==='ar')dialog.dir='rtl';
+  }
+  function updateAmount(){
+    const n=amount.valueAsNumber, valid=amount.validity.valid;
+    $('rp-series-start').disabled=!valid;
+    amount.setAttribute('aria-invalid',String(!valid));
+    $('rp-series-minus').disabled=valid&&n<=1;
+    $('rp-series-plus').disabled=valid&&n>=Number(amount.max);
+  }
+  function changeAmount(by){
+    const max=Number(amount.max);
+    amount.value=String(Math.max(1,Math.min(max,(amount.valueAsNumber||0)+by)));
+    updateAmount();
+  }
+  $('rp-series-minus').onclick=()=>changeAmount(-1);
+  $('rp-series-plus').onclick=()=>changeAmount(1);
+  amount.oninput=updateAmount;
+  launch.onclick=()=>{
+    if(state.busy||pendingAward||award.open||report.open)return;
+    const n=new Set(state.entries).size;
+    if(!n){setListError(true);return}
+    amount.max=String(n);
+    amount.value=String(Math.min(3,n));
+    $('rp-series-limit').textContent=n===1?'1':'1 – '+n.toLocaleString(lang);
+    updateAmount();
+    setup.showModal();
+  };
+  $('rp-series-form').onsubmit=e=>{
+    e.preventDefault();
+    if(!setup.open||state.busy||!amount.validity.valid)return;
+    const goal=amount.valueAsNumber;
+    if(goal>new Set(state.entries).size)return;
+    series={goal,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
+    setup.close();
+    app.classList.add('rp-running');
+    halt.disabled=false;
+    halt.textContent=seriesText.stop;
+    lock(true);
+    stage.scrollIntoView({block:'nearest'});
+    halt.focus({preventScroll:true});
+    runRound();
+  };
+  halt.onclick=()=>{
+    if(!series)return;
+    series.stop=true;
+    if(series.waiting){
+      clearTimeout(series.timer);
+      finishSeries();
+    }else{
+      halt.textContent=seriesText.stopping;
+      halt.disabled=true;
+    }
+  };
+  function runRound(){
+    const run=series;
+    run.waiting=false;
+    const number=run.rows.length+1;
+    const fraction=number.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
+    spinLabel.textContent=fraction;
+    $('spin-button').setAttribute('aria-label',seriesText.title+' '+fraction);
+    sayStatus(copy.spinning+' '+fraction);
+    document.dispatchEvent(new Event('rp:tool-start'));
+    const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+    physicalSpin(Number($('spin-duration').value),reduced,index=>{
+      const name=state.entries[index];
+      run.rows.push(recordWinner(name));
+      draw();
+      sayStatus(renderString(copy.winner,'name',name),'winner');
+      chime([659,880]);
+      run.waiting=true;
+      document.dispatchEvent(new Event('rp:tool-result'));
+      if(run.stop||number===run.goal){finishSeries();return}
+      // Leave the pointer on the winning slice for a moment before redrawing.
+      run.timer=setTimeout(()=>{
+        if(series!==run)return;
+        applyList(state.raw.filter(entry=>entry!==name),run.example,true);
+        runRound();
+      },reduced?500:1250);
+    });
+  }
+  function finishSeries(){
+    const run=series,last=run.rows.at(-1).name;
+    series=null;
+    completed=run;
+    app.classList.remove('rp-running');
+    const left=state.raw.filter(entry=>entry!==last);
+    applyList(left,run.example&&left.length>0,true);
+    lock(false);
+    $('spin-button').setAttribute('aria-label',spinAria);
+    const count=run.rows.length.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
+    sayStatus(completeLabel+' · '+count,'winner');
+    $('rp-series-total').textContent=count;
+    const list=$('rp-series-list');
+    list.replaceChildren();
+    for(const {name} of run.rows){
+      const row=document.createElement('li'),value=document.createElement('bdi');
+      value.textContent=name;row.append(value);list.append(row);
+    }
+    $('rp-series-error').hidden=true;
+    report.showModal();
+    list.scrollTop=0;report.scrollTop=0;
+  }
+  $('rp-series-restore').onclick=()=>{
+    if(!completed)return;
+    setList(completed.before,completed.example);
+    report.close();
+  };
+  $('rp-series-excel').onclick=()=>{
+    if(!completed)return;
+    const t=JSON.parse($('wheel-actions-copy').textContent);
+    try{
+      const sheet=nextTools.workbook(completed.rows,t);
+      window.PickWorkbook.download(sheet,'randomly-pick-series-'+Date.now());
+    }catch{
+      $('rp-series-error').textContent=t.error;
+      $('rp-series-error').hidden=false;
+    }
+  };
+  report.onclose=()=>{
+    completed=null;
+    $('rp-series-list').replaceChildren();
+    launch.focus({preventScroll:true});
+  };
+  function recordWinner(name){
+    const entry={name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+    state.history.push(entry);
+    history(true);
+    return entry;
+  }
+  // Shared by the transient readout and the final decision.
+  function atPointer(){
+    const n=state.entries.length;
+    return Math.floor((360-state.rotation%360)*n/360+.5)%n;
+  }
   function physicalSpin(seconds,reduced,complete){
     // Angles are clockwise degrees. The dynamics never use names or segment count.
     // Speed decays with the square of the remaining time, reaching zero
@@ -389,11 +555,17 @@
     const speed=1188+RLTRandom.float()*1080/seconds;
     const initial=state.rotation, started=performance.now();
     canvas.style.transition='none';
+    const preview=!reduced&&state.entries.length>=30;
+    let lastRead=-Infinity;
     function frame(now){
       const elapsed=reduced?seconds:Math.max(0,Math.min(seconds,(now-started)/1000));
       const remaining=1-elapsed/seconds;
       state.rotation=initial+speed*seconds/3*(1-remaining**3);
       canvas.style.transform='rotate('+state.rotation+'deg)';
+      if(preview&&(now-lastRead>=100||elapsed===seconds)){
+        pointerName.textContent=state.entries[atPointer()];
+        lastRead=now;
+      }
       if(elapsed<seconds){
         requestAnimationFrame(frame);
         return;
@@ -401,15 +573,17 @@
       // Segment 0 is centered at twelve o'clock on the unrotated canvas.
       // Read the local angle exactly beneath that fixed pointer.
       state.rotation%=360;
-      const n=state.entries.length;
-      const winner=Math.floor((360-state.rotation)*n/360+.5)%n;
-      setTimeout(()=>complete(winner),reduced?180:40);
+      const winner=atPointer();
+      setTimeout(()=>{
+        pointerName.textContent='';
+        complete(winner);
+      },reduced?180:40);
     }
     if(reduced)frame(started);
     else requestAnimationFrame(frame);
   }
   function spin(){
-    if(state.busy||pendingAward||award.open)return;
+    if(state.busy||pendingAward||award.open||setup.open||report.open)return;
     const n=state.entries.length;
     if(!n){setListError(true);return}
     document.dispatchEvent(new Event('rp:tool-start'));
@@ -420,9 +594,9 @@
     function finish(winner){
       const name=state.entries[winner];
       const result=renderString(copy.winner,'name',name);
-      state.history.push({name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})});
+      recordWinner(name);
       pendingAward={winner,auto,result};
-      history(true);lock(false);sayStatus(result,'winner');
+      lock(false);sayStatus(result,'winner');
       const last=auto&&n===1;
       $('rp-result').textContent=result;
       // Check eligible slices only. A repeated row in a deduplicated roster cannot win again.
@@ -469,7 +643,8 @@
   $('rp-again').onclick=()=>endAward('again');
   $('rp-finish').onclick=()=>endAward('history');
   $('spin-button').onclick=spin;
-  $('spin-button').setAttribute('aria-label',copy.spinButtonLabel.includes(readyLabel)?copy.spinButtonLabel:readyLabel+' · '+copy.spinButtonLabel);
+  const spinAria=copy.spinButtonLabel.includes(readyLabel)?copy.spinButtonLabel:readyLabel+' · '+copy.spinButtonLabel;
+  $('spin-button').setAttribute('aria-label',spinAria);
   document.addEventListener('keydown',e=>{
     if(!e.repeat&&e.code==='Space'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target===document.body&&app.getBoundingClientRect().bottom>120){
       e.preventDefault();spin();

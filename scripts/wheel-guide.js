@@ -1,0 +1,34 @@
+'use strict';
+
+const {esc}=require('./event-page');
+const words=require('./wheel-series-copy.json');
+
+// Keep the visible guide and the runtime dictionary aligned. The search
+// builder derives FAQ schema from the resulting questions, where present.
+function refine(html,lang){
+  const {title,count,rule,stop,stopping,restore,excel,...guide}=words[lang];
+  const series={title,count,rule,stop,stopping,restore,excel};
+  const obsolete=[2,7];
+  let page=html.replace(/<script type="application\/json" id="rp-copy">([^<]+)<\/script>/,(_,raw)=>{
+    const copy=Object.assign(JSON.parse(raw),guide,{series});
+    delete copy.guideSubtitle;
+    for(const i of obsolete){
+      delete copy['faq'+i+'Q'];
+      delete copy['faq'+i+'A'];
+    }
+    return '<script type="application/json" id="rp-copy">'+JSON.stringify(copy).replaceAll('<','\\u003c')+'</script>';
+  });
+  page=page.replace(/<p id="guide-subtitle"[^>]*>[\s\S]*?<\/p>/,'')
+    .replace(/<details\b[^>]*>\s*<summary id="faq[27]-q"[\s\S]*?<\/details>/g,'')
+    .replace(/^[ \t]+$/gm,'');
+  for(const [key,value] of Object.entries(guide)){
+    const id=key.replace(/[A-Z]/g,m=>'-'+m.toLowerCase());
+    const pattern=new RegExp('(<(?:summary|h2|h3|p) id="'+id+'"[^>]*>)[\\s\\S]*?(</(?:summary|h2|h3|p)>)');
+    if(!pattern.test(page))throw Error(lang+' missing wheel field '+id);
+    page=page.replace(pattern,(_,open,end)=>open+esc(value)+end);
+  }
+  if((page.match(/id="faq\d+-q"/g)||[]).length!==6)throw Error(lang+' wheel FAQ');
+  return page;
+}
+
+module.exports={refine};
