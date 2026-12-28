@@ -78,6 +78,9 @@ for(let i=1;i<1100;i+=5){
       assert(doc.includes('id="rp-sheet-dialog"')&&doc.includes('id="custom-list"'));
       assert(doc.includes(esc(copy[lang].title))&&picker.includes(esc(copy[lang].open)));
       assert.deepEqual(Object.keys(copy[lang]),Object.keys(copy.ko));
+      assert.equal(copy[lang].lines.length,3);
+      assert(copy[lang].lines.every(line=>line.includes('{n}')));
+      assert(doc.includes('id="rt-jump"')&&doc.includes(esc(copy[lang].scope)));
       assert.equal(new Set(copy[lang].tones).size,4);
       for(const tone of copy[lang].tones)assert(doc.includes('title="'+esc(tone)+'"'));
       for(const f of ['ticket-range','raffle-sheet','ticket-paper','pick-raffle','pick-workbook','pick-columns']){

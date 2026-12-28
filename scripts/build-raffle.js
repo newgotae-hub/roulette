@@ -23,7 +23,8 @@ ${input('prefix',t.ids.prefix,'value="A-" maxlength="24"')}
 <div id="rt-paste-fields" hidden>
 <div class="ev-line"><label for="custom-list">${esc(t.ticket)}</label>${button('rt-clear',t.clear,'trash-2',true,'ev-quiet')}</div>
 <div id="rt-paste"></div>
-<textarea id="custom-list" rows="6" autocomplete="off" dir="auto" spellcheck="false" placeholder="A-0001&#10;A-0002&#10;B-0001"></textarea>
+<textarea id="custom-list" wrap="off" rows="6" autocomplete="off" dir="auto" spellcheck="false" placeholder="A-0001&#10;A-0002&#10;B-0001"></textarea>
+<div id="rt-review" hidden><button type="button" id="rt-jump"></button><span id="rt-progress" dir="ltr"></span><button type="button" id="rt-another">${esc(t.next)}</button></div>
 <p>${esc(t.ids.unique)}</p></div>
 <div class="rt-art">
 ${input('title',t.event,'maxlength="40" placeholder="'+esc(t.sample)+'"')}

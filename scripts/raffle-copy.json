@@ -30,7 +30,12 @@
       "와인색",
       "짙은 회색"
     ],
-    "scope": "엑셀과 추첨에도 이 PDF의 번호만 사용"
+    "scope": "엑셀과 추첨에도 이 PDF의 번호만 사용",
+    "lines": [
+      "{n}번째 줄 확인",
+      "{n}번째 줄 중복",
+      "{n}번째 줄부터 1만 장 초과"
+    ]
   },
   "en": {
     "nav": "Raffle tickets",
@@ -63,7 +68,12 @@
       "Maroon",
       "Charcoal"
     ],
-    "scope": "Use only this PDF’s IDs for Excel and the draw"
+    "scope": "Use only this PDF’s IDs for Excel and the draw",
+    "lines": [
+      "Check line {n}",
+      "Duplicate on line {n}",
+      "Over 10,000 from line {n}"
+    ]
   },
   "ja": {
     "nav": "抽選券作成",
@@ -96,7 +106,12 @@
       "えんじ",
       "濃いグレー"
     ],
-    "scope": "Excelと抽選にもこのPDFの番号だけを使う"
+    "scope": "Excelと抽選にもこのPDFの番号だけを使う",
+    "lines": [
+      "{n}行目を確認",
+      "{n}行目が重複",
+      "{n}行目から1万枚を超えます"
+    ]
   },
   "zh-cn": {
     "nav": "制作抽奖券",
@@ -129,7 +144,12 @@
       "酒红色",
       "深灰色"
     ],
-    "scope": "Excel 和抽奖只使用这份 PDF 的号码"
+    "scope": "Excel 和抽奖只使用这份 PDF 的号码",
+    "lines": [
+      "检查第 {n} 行",
+      "第 {n} 行重复",
+      "从第 {n} 行起超过 10,000 张"
+    ]
   },
   "zh-tw": {
     "nav": "製作抽獎券",
@@ -162,7 +182,12 @@
       "酒紅色",
       "深灰色"
     ],
-    "scope": "Excel 和抽獎只用這份 PDF 的號碼"
+    "scope": "Excel 和抽獎只用這份 PDF 的號碼",
+    "lines": [
+      "檢查第 {n} 行",
+      "第 {n} 行重複",
+      "從第 {n} 行起超過 10,000 張"
+    ]
   },
   "es": {
     "nav": "Boletos de rifa",
@@ -195,7 +220,12 @@
       "Granate",
       "Gris oscuro"
     ],
-    "scope": "Usar solo los números de este PDF en Excel y en el sorteo"
+    "scope": "Usar solo los números de este PDF en Excel y en el sorteo",
+    "lines": [
+      "Revisar línea {n}",
+      "Duplicado en la línea {n}",
+      "Más de 10.000 desde la línea {n}"
+    ]
   },
   "fr": {
     "nav": "Billets de tombola",
@@ -228,7 +258,12 @@
       "Bordeaux",
       "Gris anthracite"
     ],
-    "scope": "Limiter Excel et le tirage aux numéros de ce PDF"
+    "scope": "Limiter Excel et le tirage aux numéros de ce PDF",
+    "lines": [
+      "Vérifier la ligne {n}",
+      "Doublon à la ligne {n}",
+      "Plus de 10 000 dès la ligne {n}"
+    ]
   },
   "de": {
     "nav": "Tombolalose",
@@ -261,7 +296,12 @@
       "Weinrot",
       "Anthrazit"
     ],
-    "scope": "Für Excel und Ziehung nur Nummern aus dieser PDF verwenden"
+    "scope": "Für Excel und Ziehung nur Nummern aus dieser PDF verwenden",
+    "lines": [
+      "Zeile {n} prüfen",
+      "Duplikat in Zeile {n}",
+      "Über 10.000 ab Zeile {n}"
+    ]
   },
   "pt-br": {
     "nav": "Bilhetes de rifa",
@@ -294,7 +334,12 @@
       "Vinho",
       "Cinza-escuro"
     ],
-    "scope": "Usar só os números deste PDF no Excel e no sorteio"
+    "scope": "Usar só os números deste PDF no Excel e no sorteio",
+    "lines": [
+      "Verificar linha {n}",
+      "Repetido na linha {n}",
+      "Mais de 10 mil a partir da linha {n}"
+    ]
   },
   "it": {
     "nav": "Biglietti numerati",
@@ -327,7 +372,12 @@
       "Bordeaux",
       "Grigio antracite"
     ],
-    "scope": "Usa solo i numeri di questo PDF per Excel e il sorteggio"
+    "scope": "Usa solo i numeri di questo PDF per Excel e il sorteggio",
+    "lines": [
+      "Controlla la riga {n}",
+      "Duplicato alla riga {n}",
+      "Oltre 10.000 dalla riga {n}"
+    ]
   },
   "nl": {
     "nav": "Lootjes maken",
@@ -360,7 +410,12 @@
       "Bordeauxrood",
       "Antraciet"
     ],
-    "scope": "Alleen nummers uit deze PDF gebruiken voor Excel en de trekking"
+    "scope": "Alleen nummers uit deze PDF gebruiken voor Excel en de trekking",
+    "lines": [
+      "Controleer regel {n}",
+      "Dubbel op regel {n}",
+      "Meer dan 10.000 vanaf regel {n}"
+    ]
   },
   "ru": {
     "nav": "Билеты для розыгрыша",
@@ -393,7 +448,12 @@
       "Бордовый",
       "Графитовый"
     ],
-    "scope": "Использовать в Excel и розыгрыше только номера из этого PDF"
+    "scope": "Использовать в Excel и розыгрыше только номера из этого PDF",
+    "lines": [
+      "Проверить строку {n}",
+      "Повтор в строке {n}",
+      "Свыше 10 000 со строки {n}"
+    ]
   },
   "hi": {
     "nav": "टिकट बनाएँ",
@@ -426,7 +486,12 @@
       "मैरून",
       "गहरा स्लेटी"
     ],
-    "scope": "Excel और ड्रॉ में सिर्फ़ इस PDF के नंबर लें"
+    "scope": "Excel और ड्रॉ में सिर्फ़ इस PDF के नंबर लें",
+    "lines": [
+      "पंक्ति {n} जाँचें",
+      "पंक्ति {n} में दोहराव",
+      "पंक्ति {n} से 10,000 से अधिक"
+    ]
   },
   "ar": {
     "nav": "إنشاء تذاكر",
@@ -459,7 +524,12 @@
       "عنابي",
       "رمادي داكن"
     ],
-    "scope": "استخدم أرقام ملف PDF هذا فقط في Excel والسحب"
+    "scope": "استخدم أرقام ملف PDF هذا فقط في Excel والسحب",
+    "lines": [
+      "تحقق من السطر {n}",
+      "رقم مكرر في السطر {n}",
+      "تجاوز ١٠٬٠٠٠ بدءًا من السطر {n}"
+    ]
   },
   "id": {
     "nav": "Buat kupon undian",
@@ -492,7 +562,12 @@
       "Merah marun",
       "Abu-abu tua"
     ],
-    "scope": "Gunakan hanya nomor PDF ini untuk Excel dan undian"
+    "scope": "Gunakan hanya nomor PDF ini untuk Excel dan undian",
+    "lines": [
+      "Periksa baris {n}",
+      "Duplikat di baris {n}",
+      "Lebih dari 10.000 mulai baris {n}"
+    ]
   },
   "tr": {
     "nav": "Çekiliş bileti",
@@ -525,7 +600,12 @@
       "Bordo",
       "Koyu gri"
     ],
-    "scope": "Excel ve çekiliş için yalnızca bu PDF’deki numaraları kullan"
+    "scope": "Excel ve çekiliş için yalnızca bu PDF’deki numaraları kullan",
+    "lines": [
+      "{n}. satırı kontrol et",
+      "{n}. satırda tekrar",
+      "{n}. satırdan itibaren 10.000 sınırı aşılıyor"
+    ]
   },
   "vi": {
     "nav": "Tạo phiếu bốc thăm",
@@ -558,7 +638,12 @@
       "Đỏ rượu",
       "Xám đậm"
     ],
-    "scope": "Chỉ dùng số trong PDF này cho Excel và lượt quay"
+    "scope": "Chỉ dùng số trong PDF này cho Excel và lượt quay",
+    "lines": [
+      "Kiểm tra dòng {n}",
+      "Trùng ở dòng {n}",
+      "Vượt 10.000 từ dòng {n}"
+    ]
   },
   "th": {
     "nav": "ทำฉลากจับรางวัล",
@@ -591,6 +676,11 @@
       "สีแดงเลือดหมู",
       "สีเทาเข้ม"
     ],
-    "scope": "ใช้เฉพาะเลขใน PDF นี้สำหรับ Excel และการจับรางวัล"
+    "scope": "ใช้เฉพาะเลขใน PDF นี้สำหรับ Excel และการจับรางวัล",
+    "lines": [
+      "ตรวจสอบบรรทัดที่ {n}",
+      "เลขซ้ำที่บรรทัด {n}",
+      "เกิน 10,000 ใบตั้งแต่บรรทัดที่ {n}"
+    ]
   }
 }

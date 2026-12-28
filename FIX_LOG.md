@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Locate invalid and repeated ticket IDs in pasted lists
+
+- Jump to the exact editor line and select an invalid code, then step through the others. Repeated tickets remain valid and can be inspected without changing the list. Select only the first excess ID past 10,000. Checked 18 languages with blank lines, emoji, multiple errors and duplicate values.
+
 ### Match a distributed PDF batch to Excel and the draw
 
 - For runs over 1,000 tickets, opt in to sending just the selected PDF batch to Excel and the number picker. The full list remains the default. Update both counts on page changes, reset on roster edits and start the selected workbook at page 1. Checked transfers and export inputs in all 18 locales.

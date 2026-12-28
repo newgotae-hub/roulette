@@ -53,9 +53,61 @@
     $('part').value=String(Math.floor(index/sheet.batch));
     scope();card();
   }
+  // Use the visible editor's offsets, including blank lines and surrogate
+  // pairs. The original workbook may have had a different row order.
+  const review=$('review'),jump=$('jump');
+  let issues=[],current=0;
+  function showIssue(){
+    const row=issues[current];
+    review.hidden=!row;
+    if(row)box.setAttribute('aria-describedby',row.type===1?'rt-jump':'rt-jump rt-invalid');
+    else box.removeAttribute('aria-describedby');
+    jump.textContent=row?t.lines[row.type].replace('{n}',fmt(row.line)):'';
+    $('progress').textContent=issues.length>1?fmt(current+1)+' / '+fmt(issues.length):'';
+    $('another').hidden=issues.length<2;
+  }
+  function checkLines(data){
+    issues=[];current=0;
+    box.setAttribute('aria-invalid',String(mode==='codes'&&data.error==='invalidIDs'));
+    if(mode==='codes'&&(data.error==='invalidIDs'||data.excluded)){
+      const duplicates=[],seen=new Set();
+      let count=0,line=1;
+      for(const match of box.value.matchAll(/([^\t\n]*)([\t\n]|$)/gu)){
+        const raw=match[1],id=raw.trim();
+        if(id){
+          const from=match.index+raw.indexOf(id);
+          const row={line,from,to:from+id.length};
+          if(++count>window.PickTickets.limit){
+            issues.push({...row,type:2});break;
+          }
+          if(!sheet.good(id))issues.push({...row,type:0});
+          else if(seen.has(id))duplicates.push({...row,type:1});
+          seen.add(id);
+        }
+        if(match[2]==='\n')line++;
+      }
+      if(!issues.length)issues=duplicates;
+    }
+    showIssue();
+  }
+  function locate(){
+    const row=issues[current];
+    if(!row||busy)return;
+    box.focus();
+    box.setSelectionRange(row.from,row.to);
+    box.scrollTop=(row.line-.5)*parseFloat(getComputedStyle(box).lineHeight)-box.clientHeight/2;
+    box.scrollLeft=0;
+  }
+  jump.onclick=locate;
+  $('another').onclick=()=>{
+    if(!issues.length)return;
+    current=(current+1)%issues.length;
+    showIssue();locate();
+  };
   function preview(){
     const data=sheet.source(item()),ok=!data.error;
     $('error').hidden=true;
+    checkLines(data);
     names=ok?data.names:[];parts=sheet.batches(names);
     $('invalid').hidden=ok;
     $('invalid').textContent=ok?'':(t.ids[data.error]||t[data.error])+(data.token?' · '+data.token:'');

@@ -88,3 +88,11 @@ html[lang=ko] :is(.rt-body,.rt-form,.ev-guide){word-break:keep-all;overflow-wrap
 #rt-scope:not([hidden]){display:flex;align-items:center;gap:9px;min-height:44px;margin-bottom:8px;font-size:14px;line-height:1.45;cursor:pointer}
 #rt-scope #rt-subset{width:18px;height:18px;min-height:0;flex:none;accent-color:#192437}
 #rt-scope span{min-width:0;overflow-wrap:anywhere}
+
+#rt-review:not([hidden]){display:flex;align-items:center;flex-wrap:wrap;gap:4px 8px;color:#684511;font-size:14px}
+#rt-review button{min-height:44px;font-weight:620;overflow-wrap:anywhere;text-decoration:underline;text-underline-offset:3px}
+#rt-review #rt-jump{text-align:start;margin-inline-end:auto}
+#rt-progress{font-variant-numeric:tabular-nums}
+#rt-paste-fields [aria-invalid=true]{border-color:#a03e24}
+#rt-paste-fields [aria-invalid=true]+#rt-review{color:#98371c}
+#rt-paste-fields #custom-list{white-space:pre;overflow-wrap:normal;overflow:auto}
