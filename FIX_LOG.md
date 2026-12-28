@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Instant draw rendering
+
+- Reuse unchanged number history rows, render the final board directly on a synchronous draw, and keep the lock for animated draws and early reveal. Verified undo after a later draw in 18 languages.
+
 ### Repeated spreadsheet headers
 
 - When skipping a recognized header, skip exact repeated copies across pasted tables and explain the option in 18 languages. Preserve ordinary repeated entrants, support restoring all rows, and sync the column picker cache key.

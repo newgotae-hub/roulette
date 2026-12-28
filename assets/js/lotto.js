@@ -2310,7 +2310,7 @@
     ui.historyList.querySelector('[data-history-index="' + index + '"]')?.focus();
   };
 
-  function renderHistory() {
+  function renderHistory(append=false) {
     if (removedRecord && removedRecord.list !== state.history) removedRecord = null;
     undoRecord.hidden = !removedRecord;
     undoRecord.textContent = undoLabels[state.locale] || undoLabels.en;
@@ -2322,7 +2322,11 @@
       ui.historyList.firstElementChild.prepend(window.RLTUtils.drawIcon('clipboard-list', 25));
       return;
     }
-    ui.historyList.innerHTML = state.history.map((set, i) => `
+    // A new draw leaves all earlier indices intact. Imports, undo and deletion
+    // rebuild the rows so the delete controls still refer to the right round.
+    const pane=ui.historyList;
+    const single=append&&state.history.length>1&&pane.childElementCount===state.history.length-1;
+    const markup=i=>`
       <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors group">
         <div class="flex items-center gap-3 min-w-0">
           <span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-xs font-medium text-slate-500">${i + 1}</span>
@@ -2335,8 +2339,11 @@
           <span aria-hidden="true">×</span>
         </button>
       </div>
-    `).reverse().join('');
-    ui.historyList.querySelectorAll('.rp-history-value').forEach((node, index) => {
+    `;
+    if(single)pane.insertAdjacentHTML('afterbegin',markup(state.history.length-1));
+    else pane.innerHTML=state.history.map((_,i)=>markup(i)).reverse().join('');
+    const values=single?[pane.firstElementChild.querySelector('.rp-history-value')]:pane.querySelectorAll('.rp-history-value');
+    values.forEach((node,index)=>{
       const row=state.history[state.history.length - 1 - index];
       node.textContent=row.results.join(', ');
       node.dir='auto';
@@ -2397,11 +2404,17 @@
     state.sortMode = 'order';
     state.quickMode=skip;
     state.currentPrize=state.prizes?.[0]?.name||'';
-    setLocked(true);
+    // Instant draws run to completion in one task. Keep the logical guard
+    // but avoid building and measuring a transient empty result board.
+    const instant=skip;
     state.currentResult = [];
-    renderSlots([]);
+    if(instant)state.drawing=true;
+    else {
+      setLocked(true);
+      renderSlots([]);
+    }
 
-    if (window.innerWidth < 1024) {
+    if (!instant && window.innerWidth < 1024) {
       ui.resultSlots.scrollIntoView({ block: 'nearest', behavior:'instant' });
     }
 
@@ -2456,16 +2469,19 @@
       state.prizes[0].count-=save.length;
       if(!state.prizes[0].count)state.prizes.shift();
     }
-    renderHistory();
+    renderHistory(!!save.length);
     // Reveal a new draw without moving the page or disrupting edits to older rows.
-    if(save.length)ui.historyList.scrollTop=0;
+
     state.availableIds = [...available];
     const displayed = new Map(state.balls.map(b => [b.id, b]));
     state.balls = available.slice(0, 160).map(id => displayed.get(id) || new Ball(id, state.pool[id], getBallRadius(available.length)));
     if (!state.raf) loop();
 
-    setLocked(false);
+    if(instant)state.drawing=false;
+    else setLocked(false);
     renderSlots(state.currentResult);
+    if(save.length)ui.historyList.scrollTop=0;
+    if(instant && window.innerWidth<1024)ui.resultSlots.scrollIntoView({block:'nearest',behavior:'instant'});
     if (state.currentResult.length) document.dispatchEvent(new Event('rp:tool-result'));
   }
 
