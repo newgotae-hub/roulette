@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=579b03a15e">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=1d099a8369">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Vòng quay ngẫu nhiên tùy chỉnh xác suất","inLanguage":"vi","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Đặt trọng số cho từng lựa chọn hoặc dán hai cột từ Excel. Vòng quay hiển thị tỉ lệ và xác suất của từng kết quả.","url":"https://randomly-pick.com/vi/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">Vòng quay ngẫu nhiên tùy chỉnh xác suất</a>
@@ -59,6 +59,7 @@
 <div class="ww-disc" dir="ltr">
 <div class="ww-clip"><canvas id="ww-wheel" width="1280" height="1280" aria-hidden="true"></canvas></div>
 <svg aria-hidden="true" width="39" height="44" viewBox="0 0 40 44" class="ww-pointer"><path d="M4 1Q2-1 1 4L17 40Q20 45 23 40L39 4Q38-1 34 1L20 7Z"/></svg>
+<button type="button" id="ww-inspect" class="ev-button" aria-haspopup="dialog" aria-controls="ww-detail" aria-label="Lựa chọn · Xác suất" title="Lựa chọn · Xác suất"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#list"/></svg></button>
 <button type="button" id="ww-spin" dir="auto">Quay</button>
 </div>
 <output id="ww-status" aria-live="polite"></output>
@@ -77,6 +78,13 @@ Lịch sử quay <small id="ww-draws"></small></h2>
 <button type="button" class="ev-button " id="ww-run"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Mô phỏng 1.000 lượt</span></button></div></div>
 <div class="ww-data" tabindex="0"><table><thead><tr><th scope="col">Lựa chọn</th><th scope="col">Trọng số</th><th scope="col">Xác suất</th><th scope="col">Xác suất trúng ít nhất một lần</th><th scope="col">Số lần trúng</th></tr></thead><tbody id="ww-stats"></tbody></table></div>
 </section>
+<dialog id="ww-detail" class="ev-dialog" aria-labelledby="ww-detail-title" aria-describedby="ww-detail-data" data-clarity-mask="true">
+<div class="ev-line"><h2 id="ww-detail-title">Lựa chọn <bdi id="ww-detail-pos"></bdi></h2><button type="button" class="ev-button ev-quiet" id="ww-close" aria-label="Đóng" title="Đóng"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="ww-detail-data" aria-live="polite" aria-atomic="true">
+<bdi id="ww-detail-name"></bdi>
+<dl><dt>Trọng số</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>Xác suất</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
+</div>
+<div class="ev-actions"><button type="button" class="ev-button " id="ww-prev"><span>Trước</span></button><button type="button" class="ev-button " id="ww-next"><span>Sau</span></button></div></dialog>
 <dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Dán từ Excel</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="Dán từ Excel" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>Cột lựa chọn<select id="ww-name-col"></select></label><label>Cột trọng số<select id="ww-weight-col"></select></label>
@@ -103,5 +111,5 @@ Lịch sử quay <small id="ww-draws"></small></h2>
 <script type="application/json" id="rp-directory">{"labels":{"search":"Tìm công cụ","empty":"Không tìm thấy công cụ. Hãy thử từ khác.","events":"Sự kiện và lớp học","find":"Chọn công cụ","odds":"Xác suất trúng","schedule":"Lịch bốc thăm","records":"Theo dõi nhận giải","pairs":"Đổi cặp","time":"Thời lượng giải","balance":"Cân bằng đội","qr":"Tạo bảng mã QR"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Vòng quay may mắn theo tên","luckydraw":"Tạo số ngẫu nhiên","ladder":"Bốc thăm cầu thang","team-generator":"Chia đội ngẫu nhiên","coinflip":"Tung đồng xu","dice":"Gieo xúc xắc","seating-chart":"Sơ đồ chỗ ngồi trong lớp","bracket-maker":"Tạo sơ đồ thi đấu loại trực tiếp","round-robin":"Lập lịch thi đấu vòng tròn và bảng xếp hạng","bingo-card-generator":"Tạo thẻ bingo và bốc thăm","presentation-order":"Bốc thăm thứ tự thuyết trình và bấm giờ","weighted-wheel":"Vòng quay ngẫu nhiên tùy chỉnh xác suất","classroom-jobs":"Tạo lịch trực nhật lớp học","group-stage":"Bốc thăm chia bảng và lập lịch thi đấu","raffle-tickets":"Tạo phiếu bốc thăm đánh số có cuống để in PDF","team-scoreboard":"Bảng điểm theo đội kèm đồng hồ đếm ngược","find":"Công cụ bốc thăm nào phù hợp với nhóm của bạn?","odds":"Tính xác suất trúng thưởng và đặt quy tắc bốc thăm công bằng","schedule":"Lịch bốc thăm trúng thưởng và danh sách kiểm tra","records":"Danh sách người trúng và tình trạng nhận quà","pairs":"Ghép cặp ngẫu nhiên không trùng trong lớp","time":"Giải đấu loại trực tiếp hay vòng tròn kéo dài bao lâu?","balance":"Kiểm tra độ cân bằng và đổi người giữa các đội","qr":"Hướng dẫn tổ chức lớp học, sự kiện và làm áp phích QR","party":"Bốc thăm bằng bi Chia nhóm ngẫu nhiên Đua vịt Xếp thứ tự ngẫu nhiên Đua cờ thoát vòng Đua bi theo tên"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/weighted-engine.js?v=deff5e9eab"></script>
-<script src="/assets/js/pick-weighted.js?v=db8a0f9ca6"></script>
+<script src="/assets/js/pick-weighted.js?v=ddec344bda"></script>
 </body></html>

@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=579b03a15e">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=1d099a8369">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"संभावना तय करके घुमाने वाला चयन चक्र","inLanguage":"hi","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।","url":"https://randomly-pick.com/hi/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">संभावना तय करके घुमाने वाला चयन चक्र</a>
@@ -59,6 +59,7 @@
 <div class="ww-disc" dir="ltr">
 <div class="ww-clip"><canvas id="ww-wheel" width="1280" height="1280" aria-hidden="true"></canvas></div>
 <svg aria-hidden="true" width="39" height="44" viewBox="0 0 40 44" class="ww-pointer"><path d="M4 1Q2-1 1 4L17 40Q20 45 23 40L39 4Q38-1 34 1L20 7Z"/></svg>
+<button type="button" id="ww-inspect" class="ev-button" aria-haspopup="dialog" aria-controls="ww-detail" aria-label="विकल्प · संभावना" title="विकल्प · संभावना"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#list"/></svg></button>
 <button type="button" id="ww-spin" dir="auto">घुमाएँ</button>
 </div>
 <output id="ww-status" aria-live="polite"></output>
@@ -77,6 +78,13 @@
 <button type="button" class="ev-button " id="ww-run"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>1,000 बार आज़माएँ</span></button></div></div>
 <div class="ww-data" tabindex="0"><table><thead><tr><th scope="col">विकल्प</th><th scope="col">भार</th><th scope="col">संभावना</th><th scope="col">कम से कम एक बार चुने जाने की संभावना</th><th scope="col">कितनी बार चुना गया</th></tr></thead><tbody id="ww-stats"></tbody></table></div>
 </section>
+<dialog id="ww-detail" class="ev-dialog" aria-labelledby="ww-detail-title" aria-describedby="ww-detail-data" data-clarity-mask="true">
+<div class="ev-line"><h2 id="ww-detail-title">विकल्प <bdi id="ww-detail-pos"></bdi></h2><button type="button" class="ev-button ev-quiet" id="ww-close" aria-label="बंद करें" title="बंद करें"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="ww-detail-data" aria-live="polite" aria-atomic="true">
+<bdi id="ww-detail-name"></bdi>
+<dl><dt>भार</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>संभावना</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
+</div>
+<div class="ev-actions"><button type="button" class="ev-button " id="ww-prev"><span>पिछला</span></button><button type="button" class="ev-button " id="ww-next"><span>अगला</span></button></div></dialog>
 <dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Excel से पेस्ट करें</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="Excel से पेस्ट करें" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>विकल्प का कॉलम<select id="ww-name-col"></select></label><label>भार का कॉलम<select id="ww-weight-col"></select></label>
@@ -103,5 +111,5 @@
 <script type="application/json" id="rp-directory">{"labels":{"search":"टूल खोजें","empty":"कोई टूल नहीं मिला। दूसरा शब्द आज़माएँ।","events":"कार्यक्रम और कक्षा","find":"टूल चुनें","odds":"जीतने की संभावना","schedule":"ड्रॉ की समयसारणी","records":"इनाम वितरण","pairs":"जोड़ी बदलें","time":"टूर्नामेंट की अवधि","balance":"टीम का संतुलन","qr":"QR पोस्टर बनाएँ"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"नाम चुनने का पहिया","luckydraw":"रैंडम नंबर जनरेटर","ladder":"सीढ़ी से पर्ची निकालें","team-generator":"टीम बनाएँ","coinflip":"सिक्का उछालें","dice":"पासा फेंकें","seating-chart":"कक्षा में बैठने की व्यवस्था","bracket-maker":"नॉकआउट टूर्नामेंट का चार्ट बनाएँ","round-robin":"राउंड रॉबिन मैच शेड्यूल और अंक तालिका","bingo-card-generator":"बिंगो कार्ड बनाएँ और पर्ची निकालें","presentation-order":"प्रस्तुति का क्रम चुनें और टाइमर चलाएँ","weighted-wheel":"संभावना तय करके घुमाने वाला चयन चक्र","classroom-jobs":"कक्षा का ड्यूटी चार्ट बनाएँ","group-stage":"ग्रुप ड्रॉ और मैच तालिका बनाएँ","raffle-tickets":"काउंटरफ़ॉइल वाले क्रमांकित ड्रॉ टिकट की PDF बनाएँ","team-scoreboard":"क्विज़ टाइमर के साथ ऑनलाइन टीम स्कोरबोर्ड","find":"अपने समूह के लिए कौन सा ड्रॉ चुनें?","odds":"ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम","schedule":"इनाम के ड्रॉ का कार्यक्रम और जाँच सूची","records":"विजेता सूची और पुरस्कार प्राप्ति तालिका","pairs":"कक्षा के लिए बिना दोहराव के रैंडम जोड़ी बनाएँ","time":"नॉकआउट या लीग टूर्नामेंट में कितना समय लगेगा?","balance":"टीम का संतुलन जाँचें और खिलाड़ी बदलें","qr":"कक्षा और कार्यक्रम की गाइड और QR पोस्टर","party":"गोलियों से ड्रॉ समूह बनाएँ बत्तखों की दौड़ प्रस्तुति का क्रम झंडों की दौड़ नामों के साथ कंचों की रेस"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/weighted-engine.js?v=deff5e9eab"></script>
-<script src="/assets/js/pick-weighted.js?v=db8a0f9ca6"></script>
+<script src="/assets/js/pick-weighted.js?v=ddec344bda"></script>
 </body></html>

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Inspect weighted sectors without spinning
+
+- Read the visible slice at its rotated location and browse all nonzero entries, including subpixel slices. Show the full label, source row, exact weights and current probability. The keyboard-accessible list starts at the pointer. Keep the draw engine unchanged.
+
 ### Restore the previous lineup after pasting over a team roster
 
 - Add a single undo action for spreadsheet pastes, including Ctrl/Cmd+Z in the input. Restore the prior roster, assigned teams and match scores in memory only. A new edit or draw drops the checkpoint. Share localized paste labels with the wheel.

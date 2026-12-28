@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=579b03a15e">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=1d099a8369">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Weighted Random Wheel and Probability Calculator","inLanguage":"en","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Set a weight for each choice or paste two Excel columns. The wheel shows the share and probability of every outcome.","url":"https://randomly-pick.com/en/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">Weighted Random Wheel and Probability Calculator</a>
@@ -59,6 +59,7 @@
 <div class="ww-disc" dir="ltr">
 <div class="ww-clip"><canvas id="ww-wheel" width="1280" height="1280" aria-hidden="true"></canvas></div>
 <svg aria-hidden="true" width="39" height="44" viewBox="0 0 40 44" class="ww-pointer"><path d="M4 1Q2-1 1 4L17 40Q20 45 23 40L39 4Q38-1 34 1L20 7Z"/></svg>
+<button type="button" id="ww-inspect" class="ev-button" aria-haspopup="dialog" aria-controls="ww-detail" aria-label="Choice · Chance" title="Choice · Chance"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#list"/></svg></button>
 <button type="button" id="ww-spin" dir="auto">Spin</button>
 </div>
 <output id="ww-status" aria-live="polite"></output>
@@ -77,6 +78,13 @@ Draw history <small id="ww-draws"></small></h2>
 <button type="button" class="ev-button " id="ww-run"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#shuffle"/></svg><span>Run 1,000 spins</span></button></div></div>
 <div class="ww-data" tabindex="0"><table><thead><tr><th scope="col">Choice</th><th scope="col">Weight</th><th scope="col">Chance</th><th scope="col">Chance of at least one hit</th><th scope="col">Times drawn</th></tr></thead><tbody id="ww-stats"></tbody></table></div>
 </section>
+<dialog id="ww-detail" class="ev-dialog" aria-labelledby="ww-detail-title" aria-describedby="ww-detail-data" data-clarity-mask="true">
+<div class="ev-line"><h2 id="ww-detail-title">Choice <bdi id="ww-detail-pos"></bdi></h2><button type="button" class="ev-button ev-quiet" id="ww-close" aria-label="Close" title="Close"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="ww-detail-data" aria-live="polite" aria-atomic="true">
+<bdi id="ww-detail-name"></bdi>
+<dl><dt>Weight</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>Chance</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
+</div>
+<div class="ev-actions"><button type="button" class="ev-button " id="ww-prev"><span>Previous</span></button><button type="button" class="ev-button " id="ww-next"><span>Next</span></button></div></dialog>
 <dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Paste from Excel</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="Paste from Excel" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>Choice column<select id="ww-name-col"></select></label><label>Weight column<select id="ww-weight-col"></select></label>
@@ -103,5 +111,5 @@ Draw history <small id="ww-draws"></small></h2>
 <script type="application/json" id="rp-directory">{"labels":{"search":"Search tools","empty":"No matching tools. Try a different word.","events":"Events and classes","find":"Tool finder","odds":"Draw odds","schedule":"Raffle schedule","records":"Prize collection","pairs":"Pair rotation","time":"Match duration","balance":"Team balance","qr":"QR handouts"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Wheel of Names – Random Name Picker","luckydraw":"Random Number Generator","ladder":"Online Ladder Draw","team-generator":"Random Team Generator","coinflip":"Flip a Coin","dice":"Online Dice Roller","seating-chart":"Classroom Seating Chart Maker","bracket-maker":"Tournament Bracket Maker","round-robin":"Round Robin Schedule Generator & Standings","bingo-card-generator":"Bingo Card Generator & Caller","presentation-order":"Random Presentation Order Generator & Timer","weighted-wheel":"Weighted Random Wheel and Probability Calculator","classroom-jobs":"Classroom job chart maker","group-stage":"Group draw and group stage generator","raffle-tickets":"Printable raffle ticket maker with numbered stubs","team-scoreboard":"Online team scoreboard with quiz timer","find":"Which random picker fits your group?","odds":"Raffle odds calculator and fair draw rules","schedule":"Raffle schedule and event checklist","records":"Winner list and prize collection tracker","pairs":"Random partner generator for classroom rotations","time":"How long does a knockout or round-robin tournament take?","balance":"Team balance checker and player swaps","qr":"Classroom and event guides with a printable QR poster","party":"Plinko Name Picker Random Group Generator Duck Race Random Order Generator Flag Circle Escape Marble Race Picker"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/weighted-engine.js?v=deff5e9eab"></script>
-<script src="/assets/js/pick-weighted.js?v=db8a0f9ca6"></script>
+<script src="/assets/js/pick-weighted.js?v=ddec344bda"></script>
 </body></html>

@@ -90,6 +90,7 @@
   }
   function lock(on){
     busy=on;
+    inspect.disabled=on||!model.total;
     document.querySelector('.ww-input').inert=on;
     document.querySelector('.ww-results').inert=on;
     spin.disabled=on||!model.total||history.length>=W.maxHistory;
@@ -177,8 +178,46 @@
     duration.value=data.duration;
     replace(data.rows,!!data.example);historyTable();
   }
+  // Read the fixed clip, since the rotated canvas has a changing bounding box.
+  const detail=$('ww-detail'),inspect=$('ww-inspect'),previous=$('ww-prev'),next=$('ww-next');
+  let activeSector=0;
+  const formatWeight=new Intl.NumberFormat(document.documentElement.lang,{maximumFractionDigits:2}).format;
+  function describe(index){
+    const size=model.items.length;
+    if(busy||!size)return;
+    activeSector=(index+size)%size;
+    const item=model.items[activeSector];
+    $('ww-detail-name').textContent=item.name;
+    $('ww-detail-pos').textContent=String(item.i+1);
+    $('ww-detail-weight').textContent=formatWeight(item.units/100)+' / '+formatWeight(model.total/100);
+    $('ww-detail-chance').textContent=pct(item.units/model.total);
+    $('ww-detail-name').style.setProperty('--sector',color(activeSector,size));
+    previous.hidden=next.hidden=size===1;
+    if(!detail.open)detail.showModal();
+  }
+  previous.onclick=()=>describe(activeSector-1);
+  next.onclick=()=>describe(activeSector+1);
+  $('ww-close').onclick=()=>detail.close();
+  detail.addEventListener('keydown',e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();
+    const forward=(e.key==='ArrowRight')!==(document.documentElement.dir==='rtl');
+    describe(activeSector+(forward?1:-1));
+  });
+  function inspectAt(offset){
+    if(busy||!model.total)return;
+    const item=W.readPointer(model,turns-offset);
+    describe(model.items.indexOf(item));
+  }
+  inspect.onclick=()=>inspectAt(0);
+  wheel.onclick=e=>{
+    const box=wheel.parentElement.getBoundingClientRect();
+    const x=e.clientX-box.left-box.width/2,y=e.clientY-box.top-box.height/2;
+    if(Math.hypot(x,y)>box.width/2)return;
+    inspectAt(Math.atan2(x,-y)/(2*Math.PI));
+  };
   function turn(){
-    if(busy||spin.disabled)return;
+    if(busy||spin.disabled||detail.open)return;
     document.dispatchEvent(new Event('rp:tool-start'));
     if(matchMedia('(max-width:730px)').matches)document.querySelector('.ww-center').scrollIntoView({block:'center'});
     lock(true);announce(t.spinning);
