@@ -13,6 +13,7 @@ function add(page,lang){
   const expr=/(<script type="application\/json" id="rp-copy">)([\s\S]*?)(<\/script>)/;
   const data=JSON.parse(html.match(expr)[2]);
   const description=require('./search-copy.json')[lang].copy[0];
+  data.revealSpin=require('./dice-play-copy.json')[lang].skip;
   data.undoRecord=require('./chance-copy.json')[lang].undo;
   const guide=require('./entry-help.json')[lang];
   data.textareaPlaceholder=guide.placeholder;

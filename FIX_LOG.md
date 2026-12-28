@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Reveal a single spin without drawing again
+
+- Offer an optional localized reveal on the active single spin. Keep normal easing, launch speed and endpoint, exclude series and reduced motion, and test repeated clicks and stale frames.
+
 ### Combine exported claim sheets without importing headings
 
 - Recognize each workbook language and honor repeated header rows only when explicitly skipped for simple codes. Show the original Excel row on invalid input. Test all 324 language pairs.

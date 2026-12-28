@@ -125,3 +125,33 @@ for(const n of [166,199,200,240,499,999,1000,3098,6000,10000]){
   }
 }
 console.log('Dense marks and ticket checks:',markHits);
+
+// A stale animation callback or a second activation must never record another winner.
+const launch=vm.runInNewContext(`(seconds,sample,skip,series=false,reduced=false)=>{
+  const state={entries:Array(57).fill('T'),rotation:123.45},ticketOrder=state.entries.map((_,i)=>i);
+  const reveal={hidden:true},canvas={style:{}},pointerName={},performance={now:()=>0};
+  let next,calls=0,winner=null,results=0;
+  const RLTRandom={float(){calls++;return sample}};
+  function requestAnimationFrame(fn){next=fn;return 1}
+  function cancelAnimationFrame(){}
+  function setTimeout(fn){fn()}
+  ${extract('atPointer','physicalSpin')}
+  ${extract('physicalSpin','revealDial')}
+  physicalSpin(seconds,reduced,i=>{winner=i;results++});
+  const visible=!reveal.hidden;
+  if(!reduced){
+    next(seconds*300);
+    const press=reveal.onclick;
+    if(skip&&press){press();press()}
+    next(seconds*1100);
+  }
+  return {winner,angle:state.rotation,visible,hidden:reveal.hidden,calls,results};
+}`);
+for(const seconds of [1,4,7,12,15])for(let i=0;i<200;i++){
+  const normal=launch(seconds,i/200,false);
+  assert(normal.visible&&normal.hidden&&normal.calls===1&&normal.results===1);
+  assert.deepEqual(launch(seconds,i/200,true),normal);
+  assert.deepEqual({...launch(seconds,i/200,true,true)},{...normal,visible:false});
+  assert.deepEqual({...launch(seconds,i/200,false,false,true)},{...normal,visible:false});
+}
+console.log('Single spin reveal: 1000 speeds across four modes OK');

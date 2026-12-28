@@ -603,3 +603,8 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 #rp-separators .rp-primary{width:100%;padding:8px 14px;min-height:46px;font-size:16px}
 #rp-separators .rp-primary:disabled{opacity:.5}
 #rp-separators :focus-visible,#roulette #rp-split:focus-visible{outline:2px solid #3a6291;outline-offset:2px}
+#rp-reveal-spin[hidden]{display:none}
+#roulette .rp-stage-bar:has(#rp-reveal-spin:not([hidden])) :is(#rp-shuffle,#rp-palette){display:none}
+#roulette .rp-stage-bar:has(#rp-reveal-spin:not([hidden])){justify-content:center;gap:12px}
+#roulette #rp-reveal-spin{background:white;color:var(--rp-ink);border:1px solid #c6d0db;border-radius:12px;font:inherit;font-size:14px;font-weight:610;padding:6px 12px;min-height:44px;max-width:54%;overflow-wrap:anywhere}
+#roulette #rp-reveal-spin:focus-visible{outline:2px solid currentColor;outline-offset:2px}

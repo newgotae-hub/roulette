@@ -1552,6 +1552,10 @@
     history(true);
     return entry;
   }
+  const reveal=document.createElement('button');
+  reveal.type='button';reveal.id='rp-reveal-spin';reveal.hidden=true;
+  reveal.textContent=copy.revealSpin;
+  $('rp-shuffle').after(reveal);
   // Shared by the transient readout and the final decision.
   function atPointer(){
     const n=state.entries.length;
@@ -1565,9 +1569,11 @@
     const initial=state.rotation, started=performance.now();
     canvas.style.transition='none';
     const preview=!reduced&&state.entries.length>=30;
-    let lastRead=-Infinity;
-    function frame(now){
-      const elapsed=reduced?seconds:Math.max(0,Math.min(seconds,(now-started)/1000));
+    let lastRead=-Infinity,animation,settled=false;
+    // Finish the same trajectory at its endpoint. Never roll a second launch speed.
+    function frame(now,immediate=false){
+      if(settled)return;
+      const elapsed=reduced||immediate?seconds:Math.max(0,Math.min(seconds,(now-started)/1000));
       const remaining=1-elapsed/seconds;
       state.rotation=initial+speed*seconds/3*(1-remaining**3);
       canvas.style.transform='rotate('+state.rotation+'deg)';
@@ -1576,9 +1582,10 @@
         lastRead=now;
       }
       if(elapsed<seconds){
-        requestAnimationFrame(frame);
+        animation=requestAnimationFrame(frame);
         return;
       }
+      settled=true;reveal.hidden=true;reveal.onclick=null;
       // Ticket 0 is centered at twelve o'clock on the unrotated canvas.
       // Read the local angle exactly beneath that fixed pointer.
       state.rotation%=360;
@@ -1591,7 +1598,16 @@
       },reduced?180:40);
     }
     if(reduced)frame(started);
-    else requestAnimationFrame(frame);
+    else{
+      if(!series){
+        reveal.hidden=false;
+        reveal.onclick=()=>{
+          cancelAnimationFrame(animation);
+          frame(performance.now(),true);
+        };
+      }
+      animation=requestAnimationFrame(frame);
+    }
   }
   function revealDial(){
     if(projector.open||innerWidth>960)return;
