@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Undo the last applied team edit
+
+- Let the host revert the most recent rename and player exchange from the results panel. Remap later match scores by participant ID and discard the undo point on a new draw. No names or scores go into browser storage for undo.
+
 ### Keep the active tool open when reselecting it in the header
 
 - Avoid a reload or an unintended handoff when activating the current tab, toolbox entry, home logo on the wheel, or the current language. Keep focus on menu triggers and leave other destinations and modified clicks alone.

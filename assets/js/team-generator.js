@@ -514,16 +514,59 @@
     return finalizeTeams(Plan.balanced(players, capacities, Random), true);
   }
 
+  // Keep the last committed edit only for this draw. Match scores can
+  // change after editing, so map the latest inputs back by player ID on undo.
+  const priorEdit = new WeakMap();
+  const undoEdit = document.createElement('button');
+  undoEdit.id = 'tm-undo-edit';
+  undoEdit.type = 'button';
+  undoEdit.className = document.getElementById('reroll-btn').className;
+  undoEdit.textContent = {
+    "ko": "팀 편집 취소",
+    "en": "Undo team edit",
+    "ja": "チーム編集を元に戻す",
+    "zh-cn": "撤销队伍编辑",
+    "zh-tw": "復原隊伍編輯",
+    "es": "Deshacer edición",
+    "fr": "Annuler la modification",
+    "de": "Bearbeitung rückgängig machen",
+    "pt-br": "Desfazer edição",
+    "hi": "टीम में किया बदलाव वापस लें",
+    "ar": "التراجع عن تعديل الفرق",
+    "ru": "Отменить правку команд",
+    "id": "Urungkan perubahan tim",
+    "tr": "Takım düzenlemesini geri al",
+    "it": "Annulla modifica",
+    "vi": "Hoàn tác chỉnh sửa đội",
+    "th": "เลิกทำการแก้ไขทีม",
+    "nl": "Teambewerking ongedaan maken"
+  }[document.documentElement.lang.toLowerCase()] || document.getElementById('tm-undo').textContent;
+  undoEdit.onclick = () => {
+    const prior = priorEdit.get(state.result);
+    if (!prior) return;
+    const scores = Plan.scoreMap(state.result.teams, state.memberScoreInputs);
+    Object.assign(state, prior);
+    state.memberScoreInputs = Plan.relocate(state.result.teams, scores);
+    renderSummary(state.result);
+    renderTeams(state.result);
+    updateActionState();
+    document.getElementById('tm-edit').focus({preventScroll:true});
+  };
+
   function applyChanges(groups, aliases, exchanged) {
     const current = state.result;
     if (!current) return false;
     const teams = Plan.resolve(groups, current.parsed.players, current.capacities);
     if (!teams) return false;
     const scores = Plan.scoreMap(current.teams, state.memberScoreInputs);
+    if (!exchanged && aliases.every((v,i) => v === (state.aliases[i] || ''))) return true;
+    const prior = { result: current, aliases: state.aliases, exchanged: state.exchanged };
+    priorEdit.delete(current);
     state.aliases = aliases;
     state.exchanged = state.exchanged || exchanged;
     state.result = buildResult(current.parsed, teams, current.requestedMode, current.effectiveMode, current.capacities);
     state.result.generatedAt = current.generatedAt;
+    priorEdit.set(state.result, prior);
     state.memberScoreInputs = Plan.relocate(teams, scores);
     renderSummary(state.result);
     renderTeams(state.result);
@@ -987,6 +1030,9 @@
     ui.copyBtn.disabled = !state.result;
     ui.exportBtn.disabled = !state.result;
     editor?.refresh();
+    if (priorEdit.has(state.result)) {
+      if (!undoEdit.isConnected) document.getElementById('tm-edit').after(undoEdit);
+    } else undoEdit.remove();
     const next = document.getElementById('team-next');
     if (next) {
       next.hidden = !state.result;
