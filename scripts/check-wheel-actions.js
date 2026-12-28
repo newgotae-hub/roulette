@@ -10,15 +10,17 @@ vm.runInNewContext(read('assets/js/pick-paste.js'),{window:w,document:{documentE
 const {rows}=w.RPickPaste;
 const people=['007','Jamie Park','Jamie Park','A, Team','=1+1','<script>','김 "별"'];
 const time='10:49:23',history=people.map(name=>({name,time}));
+A.deepEqual(JSON.parse(JSON.stringify(rows(F.winnerColumn(history)))),people.map(x=>[x==='=1+1'?"'=1+1":x]));
+A.equal(F.winnerColumn([{name:'Sam Lee'},{name:'Sam Lee'}]),'Sam Lee\r\nSam Lee\r\n');
 const recipients=langs.map(l=>JSON.parse(read('.'+prefix(l)+'guides/winner-records/index.html').match(/id="rec-copy">(.+?)<\/script>/)[1]));
 const tsv=matrix=>matrix.map(r=>r.map(v=>/["\t\n]/.test(v)?'"'+v.replaceAll('"','""')+'"':v).join('\t')).join('\r\n');
 
 function exerciseTransfers(labels){
   const storage=new Map(),destinations=[],warnings=[],confirmations=[];
-  const node=()=>({setAttribute(){},removeAttribute(){},append(){},before(){},children:[],contains:()=>true});
+  const node=()=>({setAttribute(){},removeAttribute(){},append(){},prepend(){},before(){},after(){},parentElement:{after(){}},children:[],contains:()=>true});
   const parts=Object.fromEntries(['wheel-actions-copy','rp-bridge','export-history','rp-next-tools','rp-sheet-weighted','rp-sheet-weighted-error'].map(k=>[k,node()]));
   parts['wheel-actions-copy'].textContent=JSON.stringify(labels);
-  const listen={},base='/',scope={module:{},window:{RPWeighted:W},
+  const listen={},base='/',scope={clearTimeout,module:{},window:{RPWeighted:W},
     document:{getElementById:k=>parts[k],createElement:node,addEventListener:(k,f)=>listen[k]=f},
     sessionStorage:{setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
     location:{origin:'https://example.test',assign:s=>destinations.push(s)}
@@ -64,7 +66,7 @@ async function main(){
     A.equal(labels.lang,l);
     A.ok(labels.openWithout&&labels.replaceFirst);
     exerciseTransfers(labels);
-    for(const key of ['excel','csv','nameLimit','weighted-wheel','presentation-order','pending'])A.ok(labels[key],key+' '+l);
+    for(const key of ['copyNames','copied','copyOrder','copyPrompt','excel','csv','nameLimit','weighted-wheel','presentation-order','pending'])A.ok(labels[key],key+' '+l);
     A.ok(html.includes(body[l].save));
     A.ok(html.includes(body[l].withWeights));
     A.equal(html.split('id="rp-next-tools"').length,2);

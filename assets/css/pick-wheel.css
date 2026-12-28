@@ -226,9 +226,9 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-next-tools a[aria-disabled="true"]{opacity:.55;cursor:default}
 #rp-next-tools a:focus-visible,#rp-sheet-weighted:focus-visible,.rp-exports button:focus-visible{outline:2px solid #49618b;outline-offset:2px;border-radius:7px}
 .rp-exports{display:flex;flex-wrap:wrap;gap:5px;margin-inline-start:auto}
-.rp-exports :is(#rp-excel,#export-history){color:#334059;background:#f5f7fa;border:1px solid #dfe4eb;border-radius:9px;padding:5px 9px;min-height:35px;font-size:13px;font-weight:630;line-height:1.35}
-.rp-exports :is(#rp-excel,#export-history):enabled:hover{background:#ebeff4}
-.rp-exports :is(#rp-excel,#export-history):disabled{color:#697589;background:#fafbfd;border-color:#e8ebf1}
+.rp-exports :is(#rp-excel,#export-history,#rp-copy-winners){color:#334059;background:#f5f7fa;border:1px solid #dfe4eb;border-radius:9px;padding:5px 9px;min-height:35px;font-size:13px;font-weight:630;line-height:1.35}
+.rp-exports :is(#rp-excel,#export-history,#rp-copy-winners):enabled:hover{background:#ebeff4}
+.rp-exports :is(#rp-excel,#export-history,#rp-copy-winners):disabled{color:#697589;background:#fafbfd;border-color:#e8ebf1}
 #rp-sheet-dialog #rp-sheet-weighted{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:650;line-height:1.4;text-align:start;min-height:44px;margin:14px 0 4px;max-width:100%;color:#294a74;background:none;border:none;overflow-wrap:anywhere}
 #rp-sheet-dialog #rp-sheet-weighted:hover span{text-decoration:underline;text-underline-offset:4px}
 #rp-sheet-dialog :is(#rp-sheet-weighted,#rp-sheet-weighted-error)[hidden]{display:none!important}
@@ -238,7 +238,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   #rp-next-tools{flex:1 1 100%;gap:6px 16px}
   #rp-next-tools a{min-height:42px;font-size:13px;padding-inline:4px}
   #rp-bridge{row-gap:2px}
-  .rp-exports :is(#rp-excel,#export-history){min-height:41px}
+  .rp-exports :is(#rp-excel,#export-history,#rp-copy-winners){min-height:41px}
 }
 
 /* The editor, wheel and results retain their three-column desktop order. */
@@ -372,3 +372,11 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 @media(prefers-reduced-motion:reduce){
   #roulette :is(dialog[open],.rp-new-record){animation:none}
 }
+
+/* Keep the three history actions in one row, including on narrow screens. */
+#history-card .rp-exports{display:grid;grid-template-columns:minmax(0,1fr) auto auto;width:100%;gap:5px;box-sizing:border-box;padding:9px 14px;flex:none}
+#roulette #history-card .rp-exports button{min-height:44px;min-width:0;justify-content:center;padding-inline:8px}
+#roulette #history-card .rp-exports button:disabled{background:#fafbfd;border:1px solid #e8ebf1;color:#617083}
+#history-card #rp-copy-winners span{overflow-wrap:anywhere;white-space:normal;text-align:center}
+#history-card #rp-manual-winners{display:block;box-sizing:border-box;width:calc(100% - 28px);margin:8px 14px;min-height:84px;font:inherit;font-size:16px;color:inherit;background:white;border:1px solid #8192aa;border-radius:8px;padding:8px}
+#history-card #rp-manual-winners[hidden]{display:none}

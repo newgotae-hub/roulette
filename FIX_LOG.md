@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Copy wheel winners
+
+- Copy the current history as a single column in draw order, preserving repeat entries and guarding spreadsheet formulas. Offer selected text if clipboard access is unavailable. Keep Excel and CSV and match the two card headings in all 18 locales.
+
 ### Tournament roster additions
 
 - In brackets, round robins and group stages, allow spreadsheet rows to be added or inserted at the selection. Offer full replacement in the column picker. Keep existing score confirmation and undo paths. Release the temporary preview data after the column dialog closes and refresh shared event script references.

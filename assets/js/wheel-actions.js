@@ -41,6 +41,14 @@
       rows:history.map(({name,time},i)=>[i+1,name,time,'',t.pending])};
   }
 
+  function winnerColumn(history){
+    // One spreadsheet cell per winner, in the same order as the workbook.
+    // Neutralize potential formulas, and keep literal quotes inside a cell.
+    return history.map(({name})=>{
+      const text=name.replace(/[\t\r\n]+/g,' ').replace(/^(?=\s*[=+\-@＝＋－＠])/u,"'");
+      return text.includes('"')?'"'+text.replaceAll('"','""')+'"':text;
+    }).join('\r\n')+'\r\n';
+  }
   function attach({state,base,notify,blocked}){
     const $=id=>document.getElementById(id);
     const t=JSON.parse($('wheel-actions-copy').textContent);
@@ -51,16 +59,53 @@
     csv.before(excel);
     const group=document.createElement('div');
     group.className='rp-exports';
-    excel.before(group);group.append(excel,csv);
+    excel.parentElement.after(group);group.append(excel,csv);
     csv.setAttribute('aria-label',/csv/i.test(t.csv)?t.csv:'CSV · '+t.csv);
     csv.textContent='CSV';csv.title=t.csv;
+    const copy=document.createElement('button'),status=document.createElement('span');
+    copy.type='button';copy.id='rp-copy-winners';copy.title=t.copyOrder;
+    copy.setAttribute('aria-label',t.copyNames);
+    status.setAttribute('role','status');status.textContent=t.copyNames;
+    copy.append(status);group.prepend(copy);
+    const manual=document.createElement('textarea');
+    manual.readOnly=true;manual.hidden=true;manual.id='rp-manual-winners';
+    manual.setAttribute('aria-label',t.copyPrompt);
+    manual.setAttribute('data-clarity-mask','true');manual.dir='auto';
+    group.after(manual);
+    let resetTimer,attempt=0;
+    function resetCopy(){
+      attempt++;
+      clearTimeout(resetTimer);
+      status.textContent=t.copyNames;
+      manual.value='';manual.hidden=true;
+    }
+    manual.onblur=resetCopy;
+    manual.onkeydown=event=>{
+      if(event.key==='Escape'){event.preventDefault();copy.focus()}
+    };
+    copy.onclick=async()=>{
+      if(state.busy||!state.history.length)return;
+      resetCopy();
+      const id=attempt,text=winnerColumn(state.history);
+      try{
+        await navigator.clipboard.writeText(text);
+        if(id!==attempt)return;
+        status.textContent=t.copied;
+        resetTimer=setTimeout(resetCopy,2200);
+      }catch{
+        if(id!==attempt)return;
+        status.textContent=t.copyPrompt;
+        manual.value=text;manual.hidden=false;manual.focus();manual.select();
+      }
+    };
     excel.onclick=()=>{
       if(state.busy||!state.history.length)return;
       try{window.PickWorkbook.download(workbook(state.history,t),'randomly-pick-wheel-'+Date.now())}
       catch{notify(t.error)}
     };
     function update(){
-      excel.disabled=csv.disabled=state.busy||!state.history.length;
+      resetCopy();
+      copy.disabled=excel.disabled=csv.disabled=state.busy||!state.history.length;
       for(const a of nav.children)if(state.busy)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled');
     }
     function send(route,payload){
@@ -125,5 +170,5 @@
     };
     return api;
   }
-  return {packet,workbook,attach,fromSheet,sheetHeader};
+  return {packet,workbook,winnerColumn,attach,fromSheet,sheetHeader};
 });
