@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep weighted draw results safe while correcting a draft
+
+- Both invalid fields on a line are marked and the error links to the first one. History-only CSV stays available during corrections and after clearing entries. Same-tab language switches preserve drafts, trial settings and results without loosening saved-file validation.
+
 ### Preserve grouped ticket counts on the way to the weighted wheel
 
 - A repeated label now becomes a single weighted row in first-seen order. Apply the 200-item limit to distinct eligible names and guard the 10,000 weight cap. Keep explicitly weighted Excel rows separate.

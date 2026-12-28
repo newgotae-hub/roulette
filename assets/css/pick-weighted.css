@@ -119,3 +119,6 @@
 
 #ww-help.ww-invalid{color:#a13321;overflow-wrap:anywhere}
 #ww-choose label[hidden]{display:none}
+.ww-jump{min-height:44px;min-width:44px;padding:4px 7px;border:0;border-radius:7px;background:#fff0ed;color:inherit;font-weight:700;text-decoration:underline;text-underline-offset:3px}
+.ww-row input{scroll-margin-block:6px}
+.ww-results #ev-csv{min-height:44px;min-width:0;overflow-wrap:anywhere}

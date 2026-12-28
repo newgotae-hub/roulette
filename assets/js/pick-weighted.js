@@ -97,27 +97,42 @@
     $('ww-undo').disabled=!checkpoints.length;
     $('ww-run').disabled=on||!model.total;
     $('ww-add').disabled=rows.children.length>=W.limit;
-    $('ev-save').disabled=$('ev-csv').disabled=$('ev-print').disabled=!model.total;
+    $('ev-save').disabled=$('ev-print').disabled=!model.total;
+    // A draft can be invalid while the saved draw probabilities are still valid.
+    const csv=$('ev-csv'),onlyHistory=!model.total&&history.length>0;
+    csv.disabled=!model.total&&!onlyHistory;
+    csv.querySelector('span').textContent=onlyHistory?t.history+' · CSV':'CSV';
   }
-  function warn(text=''){
-    $('ev-validation').hidden=!text;
-    $('ev-validation').textContent=text;
+  function warn(problem){
+    const alert=$('ev-validation');
+    alert.hidden=!problem;
+    alert.replaceChildren();
+    if(!problem)return;
+    if(problem.i==null){alert.textContent=t[problem.key];return}
+    const jump=make('button','ww-jump',t.sheetRow.replace('{n}',problem.i+1));
+    jump.type='button';
+    const field=rows.children[problem.i].querySelector(problem.key==='invalidName'?'.ww-label':'.ww-weight');
+    jump.onclick=()=>{field.focus({preventScroll:true});field.scrollIntoView({block:'nearest'});field.select()};
+    field.setAttribute('aria-describedby',alert.id);
+    alert.append(jump,' ',t[problem.key]);
   }
   function preview(){
     const values=inputs();
     model=W.compile(values);observed=null;turns=0;
     wheel.style.transform='';
     const byRow=new Map(model.items.map((r,i)=>[r.i,{...r,c:color(i,model.items.length)}]));
+    const errors=new Set(model.errors.map(e=>e.i+':'+e.key));
     for(const [i,row] of Array.from(rows.children).entries()){
-      const record=byRow.get(i),problem=model.errors.find(e=>e.i===i);
+      const record=byRow.get(i);
       row.querySelector('.ww-chance').textContent=!model.total?'—':record?pct(record.units/model.total):pct(0);
       row.style.setProperty('--swatch',record?record.c:'#d8dde4');
       for(const input of row.querySelectorAll('input')){
         const key=input.classList.contains('ww-label')?'invalidName':'invalid';
-        input.setAttribute('aria-invalid',problem?.key===key);
+        input.setAttribute('aria-invalid',errors.has(i+':'+key));
+        input.removeAttribute('aria-describedby');
       }
     }
-    warn(values.length&&model.errors.length?t[model.errors[0].key]:'');
+    warn(values.length&&model.errors[0]);
     $('ev-count').textContent=values.length;
     announce();styleWheel();renderStats();lock(false);
   }
@@ -278,13 +293,14 @@
     e.preventDefault();paste(raw);
   });
   function exportRows(){
-    const rows=[[t.item,t.weight,t.chance]];
+    const rows=model.total?[[t.item,t.weight,t.chance]]:[];
     const records=new Map(model.items.map(r=>[r.i,r]));
-    inputs().forEach((item,i)=>{
+    if(model.total)inputs().forEach((item,i)=>{
       const r=records.get(i);
       rows.push(r?[r.label,r.units/100,pct(r.units/model.total)]:[item.name,0,pct(0)]);
     });
-    rows.push([],[t.history,t.winner,t.weight,t.chance]);
+    if(model.total)rows.push([]);
+    rows.push([t.history,t.winner,t.weight,t.chance]);
     history.forEach((r,i)=>rows.push([i+1,r.label,r.units/100,probability(r)]));
     return rows;
   }
@@ -292,8 +308,26 @@
     const next=W.read(raw);if(!next||busy)return false;
     checkpoint();restore(next);return true;
   }});
-  E.keepOnLocaleChange(()=>model.total&&(!example||history.length)&&!busy?snapshot():null);
-  const fromWheel=W.read(E.handoff('wheel')?.data),resume=W.read(E.handoff('resume')?.data);
+  // Do not navigate away mid-spin: a partially rendered turn has no result yet.
+  document.addEventListener('click',e=>{
+    if(!busy||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!e.target.closest('#rp-languages a[hreflang]'))return;
+    e.preventDefault();e.stopPropagation();
+  },true);
+  E.keepOnLocaleChange(()=>busy?null:{...snapshot(),example,times:times.value});
+  const fromWheel=W.read(E.handoff('wheel')?.data),draft=E.handoff('resume')?.data;
+  let resume=null;
+  if(!fromWheel&&draft){
+    // Incomplete entries may move between languages, never through a saved file.
+    // Validate all results and settings as strictly as a normal file.
+    const checked=W.read({...draft,rows:sample()});
+    const safe=(s,n)=>typeof s==='string'&&s.length<=n&&!/[\t\r\n]/.test(s);
+    if(checked&&Array.isArray(draft.rows)&&draft.rows.length<=W.limit&&
+        draft.rows.every(r=>r&&safe(r.name,1024)&&safe(r.weight,128))){
+      const fresh=draft.example===true&&!checked.history.length;
+      resume={...checked,rows:fresh?sample():draft.rows,example:fresh};
+      if([...times.options].some(o=>o.value===draft.times))times.value=draft.times;
+    }
+  }
   restore(fromWheel||resume||{rows:sample(),example:true,duration:5,history:[]});
   if(fromWheel)document.dispatchEvent(new Event('rp:tool-handoff'));
   if(document.fonts)document.fonts.ready.then(()=>{if(!busy)styleWheel()});
