@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Seating chart additions
+
+- Keep existing students and pinned seats when adding spreadsheet entries or editing a selected range. Allow explicit replacement, grow the room for additions and restore the prior layout with Undo. Preserve the list if clipboard access falls back to keyboard paste.
+
 ### Team rosters from multiple tables
 
 - Recognize repeated table headers, including reversed name and score columns, and compute missing scores from all blocks. Add missing local header forms and regression cases for literal names and IDs.

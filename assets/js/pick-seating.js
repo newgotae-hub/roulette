@@ -150,13 +150,16 @@
   }
   for(const key of ['rows','cols'])$(key).onchange=()=>resize(key,+$(key).value);
   document.querySelectorAll('[data-step]').forEach(b=>b.onclick=()=>resize(b.dataset.step,+$(b.dataset.step).value+Number(b.dataset.d)));
+  function fitRoster(size){
+    while(rows<12&&rows*cols-blocked.size<size)rows++;
+    while(cols<10&&rows*cols-blocked.size<size)cols++;
+  }
   function fill(names,sample=false){
     if(sample){rows=4;cols=6;blocked.clear();flipped=false}
     editing=false;
     box.value=names.join('\n');box.scrollTop=0;
     example=sample;slots={};fixed.clear();selected=null;mode='swap';
-    while(rows<12&&rows*cols-blocked.size<names.length)rows++;
-    while(cols<10&&rows*cols-blocked.size<names.length)cols++;
+    fitRoster(names.length);
     update();
   }
   $('example').onclick=()=>{save();fill(t.names,true)};
@@ -178,11 +181,31 @@
   function showError(node,message=''){
     $(node).hidden=!message;$(node).textContent=message;
   }
-  function paste(raw){
+  function paste(raw,atCursor=false){
     const data=RPickPaste.rows(raw).filter(row=>row.some(Boolean));
     if(!data.length||$('numbers').checked)return;
-    const accept=values=>{save();fill(values)};
-    if(window.RPickColumns?.offer(box,data,accept,true))return;
+    const old=box.value;
+    const start=atCursor?box.selectionStart:old.length;
+    const end=atCursor?box.selectionEnd:old.length;
+    const all=example||!old.trim()||(start===0&&end===old.length);
+    const accept=(values,replace=false)=>{
+      if(box.value!==old||$('numbers').checked||!values.length)return;
+      $('hint').textContent=t.hint;
+      save();
+      if(all||replace){fill(values);return}
+      // Preserve existing seats by student identity. Only a full replacement
+      // starts a fresh layout. Treat each incoming cell as a separate line.
+      const prefix=old.slice(0,start).replace(/\n+$/,'');
+      const suffix=old.slice(end).replace(/^\n+/,'');
+      const inserted=(prefix?prefix+'\n':'')+values.join('\n');
+      box.value=inserted+(suffix?'\n'+suffix:'');
+      box.setSelectionRange(inserted.length,inserted.length);
+      if(!suffix)box.scrollTop=box.scrollHeight;
+      editing=false;selected=null;
+      fitRoster(box.value.split('\n').filter(name=>name.trim()).length);
+      update();
+    };
+    if(window.RPickColumns?.offer(box,data,accept,all))return;
     accept(data.flat().filter(Boolean));
   }
   $('numbers').onchange=()=>{
@@ -220,18 +243,24 @@
     }catch{showError('mix-error',t.fail)}
   };
   $('paste').onclick=async()=>{
+    const before=box.value;
     try{
       const raw=await navigator.clipboard.readText();
+      if(box.value!==before||box.disabled)return;
       if(raw.trim()){paste(raw);return}
     }catch{}
-    box.focus();box.select();$('hint').textContent='Ctrl + V / ⌘ V · '+t.hint;
+    if(box.value!==before||box.disabled)return;
+    box.focus();
+    if(!example)box.setSelectionRange(box.value.length,box.value.length);
+    $('hint').textContent='Ctrl + V / ⌘ V · '+t.hint;
   };
   document.addEventListener('paste',e=>{
-    if($('rp-sheet-dialog')?.open||$('numbers').checked||e.target.type==='number')return;
+    if(e.defaultPrevented||document.querySelector('dialog[open]')||$('numbers').checked||e.target.type==='number')return;
     const raw=e.clipboardData?.getData('text/plain');
     if(!raw?.trim())return;
-    if(!example&&e.target===box&&!/[\r\n\t]/.test(raw))return;
-    e.preventDefault();paste(raw);
+    const cell=/<table\b|urn:schemas-microsoft-com:office:excel/i.test(e.clipboardData.getData('text/html'));
+    if(!example&&e.target===box&&!cell&&!/[\r\n\t]/.test(raw))return;
+    e.preventDefault();paste(raw,e.target===box);
   });
   $('print').onclick=()=>window.print();
   $('csv').onclick=()=>{
