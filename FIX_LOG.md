@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Similar long wheel names
+
+- Retain final numbers and distinguish identical abbreviations using the differing middle characters. Keep complete names for the results, exports and selection. Respect grapheme boundaries when supported.
+
 ### Inserting spreadsheet entries
 
 - Preserve manually separated entries on both sides of a pasted range and literal spaces in spreadsheet cells. Add insertion tests. Sync the paste asset across 468 pages and refresh the core references in both shared page generators.

@@ -100,6 +100,44 @@
   // Preserve roster indices for exports and single-ticket removal. Only the
   // dial groups equal names, in order of first appearance.
   let sectors=[],ticketOrder=[];
+  const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+  function ringNames(names){
+    // Only shorten the visible copy. Keep literal short names reserved so
+    // an abbreviation cannot silently impersonate another entry.
+    if(names.every(name=>name.length<=10))return names;
+    const used=new Set(names);
+    const parts=names.map(name=>name.length<=10?null:
+      graphemes?Array.from(graphemes.segment(name),p=>p.segment):Array.from(name));
+    const base=parts.map((p,i)=>{
+      if(!p||p.length<=10)return names[i];
+      // A final short word or bib number is more useful than a cut-off year.
+      let length=1;
+      while(length<4&&!/\s/u.test(p[p.length-length-1]))length++;
+      return p.slice(0,9-length).join('').trimEnd()+'…'+p.slice(-length).join('');
+    });
+    const groups=new Map();
+    base.forEach((label,i)=>{
+      if(label===names[i])return;
+      if(!groups.has(label))groups.set(label,[]);
+      groups.get(label).push(i);
+    });
+    for(const [label,ids] of groups){
+      if(ids.length===1&&!used.has(label)){used.add(label);continue}
+      // Move the window to the first difference in a shared prefix.
+      const ref=parts[ids[0]];
+      let pivot=0;
+      while(pivot<ref.length&&ids.every(i=>parts[i][pivot]===ref[pivot]))pivot++;
+      for(const i of ids){
+        const p=parts[i],start=Math.max(1,Math.min(p.length-9,pivot-3));
+        let candidate='…'+p.slice(start,start+8).join('')+'…';
+        // If even that collides, keep the literal name rather than inventing a suffix.
+        if(used.has(candidate))candidate=names[i];
+        base[i]=candidate;
+        used.add(candidate);
+      }
+    }
+    return base;
+  }
   function groupDial(entries){
     const groups=new Map();
     entries.forEach((name,index)=>{
@@ -112,6 +150,10 @@
       for(const index of indices)ticketOrder.push(index);
       return {name,start,count:indices.length};
     });
+    if(sectors.length<=165){
+      const labels=ringNames(sectors.map(s=>s.name));
+      sectors.forEach((s,i)=>{s.label=labels[i]});
+    }
   }
   function color(i){
     const pal=palettes[state.palette],last=i>0&&i===sectors.length-1;
@@ -202,8 +244,7 @@
         }
         ctx.fillStyle='#172033';ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
         ctx.textAlign='center';ctx.textBaseline='middle';
-        const label=Array.from(sector.name);
-        const val=label.length>10?label.slice(0,9).join('')+'…':sector.name;
+        const val=sector.label;
         ctx.translate(radial?radius+20+maxWidth/2:550,0);
         if(radial){
           if(Math.sin(angle)<0)ctx.rotate(Math.PI);

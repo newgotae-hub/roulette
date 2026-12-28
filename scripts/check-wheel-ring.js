@@ -10,13 +10,22 @@ function extract(name,next){
   return source.slice(from,end);
 }
 const dial=vm.runInNewContext(`let sectors=[],ticketOrder=[],state={};
-  ${extract('groupDial','color')}
+  ${source.slice(source.indexOf('  const graphemes='),source.indexOf('  function color('))}
   ${extract('ringLayout','draw')}
   ${extract('atPointer','physicalSpin')}
   ({load(entries){
     state.entries=entries;groupDial(entries);
     return {sectors,ticketOrder,...ringLayout(2*Math.PI/entries.length)};
   },pick(rotation){state.rotation=rotation;return atPointer()}})`);
+const sample=['체육대회 청팀 참가자 001','체육대회 청팀 참가자 002',
+  'Classroom 2026 01','Classroom 2026 02','123456789AA-2026','123456789BB-2026',
+  '👩‍🚀👩‍🚀👩‍🚀👩‍🚀','12345…6789','12345----6789','مدرسة الربيع ٠٠١','مدرسة الربيع ٠٠٢'];
+const labels=Array.from(dial.load(sample).sectors,s=>s.label);
+assert.equal(new Set(labels).size,sample.length);
+assert(labels[0].endsWith('001')&&labels[1].endsWith('002'));
+assert(labels[2].endsWith('…01')&&labels[3].endsWith('…02'));
+assert.equal(labels[6],sample[6]);
+assert.equal(labels[7],sample[7]);
 let cases=0,tickets=0;
 function verify(entries){
   const {positions,sectors,ticketOrder,radial,radius}=dial.load(entries);
