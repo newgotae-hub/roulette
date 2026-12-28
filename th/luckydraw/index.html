@@ -299,7 +299,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-draw.css?v=857e30dc29">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><link rel="stylesheet" href="/assets/css/number-draw.css?v=26361d4228"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=46b0290581"></script><!--/sheet-deps--><!--ticket-style--><link rel="stylesheet" href="/assets/css/pick-tickets.css?v=e2ab2179a6"><!--/ticket-style--><!--pdraw-css--><link rel="stylesheet" href="/assets/css/draw-prizes.css?v=b2edd2cce8"><!--/pdraw-css--><!--tn-style--><link rel="stylesheet" href="/assets/css/ticket-names.css?v=dd416ba295"><!--/tn-style--><!--df-css--><link rel="stylesheet" href="/assets/css/draw-file.css?v=543eafb428"><!--/df-css--><!--rp-app-head--><link rel="manifest" href="/assets/app/th.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><!--activity-css--><link rel="stylesheet" href="/assets/css/pick-activities.css?v=7d092e4041"><!--/activity-css--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"></head>
 <body data-clarity-mask="true" data-rp-page="luckydraw" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
   <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
@@ -390,18 +390,8 @@
               <div id="custom-list-hint" class="custom-list-hint hidden">Excel หรือรายชื่อ</div>
             </div>
 
-            <div id="tab-basic" class="tab-content active flex-col p-4 space-y-4"><!--range-presets--><div id="draw-presets" role="group" aria-label="ช่วงตัวเลข"><button type="button" data-pool="45" data-picks="6" aria-pressed="true">6 จาก 45</button><button type="button" data-pool="30" data-picks="1" aria-pressed="false">1 จาก 30</button><button type="button" data-pool="100" data-picks="1" aria-pressed="false">1 จาก 100</button></div><!--/range-presets-->
-              <div>
-                <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-total-balls">จำนวนลูกทั้งหมด (1~100)</label>
-                <input type="number" id="input-total-balls" value="45" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
-              </div>
-              <div>
-                <label class="text-xs font-semibold text-slate-700 mb-1.5 block" id="label-draw-count">จำนวนที่สุ่ม</label>
-                <input type="number" id="input-draw-count" value="6" min="1" max="100" class="w-full bg-slate-50 border border-slate-200 rounded-lg p-2.5 text-sm text-slate-900 focus:ring-2 focus:ring-slate-900 focus:outline-none" />
-              </div>
-            </div>
-
-            <div id="tab-custom" class="tab-content flex-col p-4">
+            <div id="tab-basic" class="tab-content active flex-col p-4 space-y-4"><!--range-presets--><div id="draw-presets" role="group" aria-label="ช่วงตัวเลข"><button type="button" data-pool="45" data-picks="6" aria-pressed="true">6 จาก 45</button><button type="button" data-pool="30" data-picks="1" aria-pressed="false">1 จาก 30</button><button type="button" data-pool="100" data-picks="1" aria-pressed="false">1 จาก 100</button></div><!--/range-presets--><div><label for="input-range-start" id="label-range-start">เริ่มต้น</label><input type="text" id="input-range-start" inputmode="numeric" dir="ltr" autocomplete="off" pattern="[0-9０-９٠-٩۰-۹०-९๐-๙]{1,6}" value="1"></div><div><label for="input-total-balls" id="label-total-balls">สิ้นสุด</label><input type="text" id="input-total-balls" inputmode="numeric" dir="ltr" autocomplete="off" pattern="[0-9０-９٠-٩۰-۹०-९๐-๙]{1,6}" value="45"></div><div><label for="input-draw-count" id="label-draw-count">จำนวน</label><input type="number" id="input-draw-count" inputmode="numeric" dir="ltr" autocomplete="off" min="1" max="10000" value="6"></div></div>
+<div id="tab-custom" class="tab-content flex-col p-4">
               <!--ticket-unique--><p id="ticket-unique" role="status" hidden>แต่ละหมายเลขนับเพียงครั้งเดียว เข้าร่วม <b></b></p><!--/ticket-unique--><textarea id="custom-list" class="w-full h-[190px] min-h-[150px] resize-none bg-slate-50 border border-slate-200 rounded-xl p-3 text-sm text-slate-700 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-slate-900" placeholder="กรอกชื่อหรือรายการ ระบบแยกบรรทัดใหม่ เครื่องหมายจุลภาค และช่องว่างอัตโนมัติ"></textarea><!--tn-block--><div id="tn-info" dir="ltr">
 <p id="tn-help">วางคอลัมน์หมายเลขและชื่อจาก Excel เพื่อแสดงเฉพาะหมายเลขตอนจับรางวัล</p>
 <div id="tn-linked" hidden><span id="tn-count" role="status"></span><button type="button" id="tn-unlink">ยกเลิกการจับคู่ชื่อ</button></div>
@@ -502,12 +492,12 @@
         <!--ticket-guide--><article class="ticket-guide"><h2>วิธีข้ามบัตรที่ยังไม่ได้แจก</h2><p>สำหรับบัตร <bdi dir="ltr">A-0101</bdi> ถึง <bdi dir="ltr">A-0120</bdi> ให้ใส่ 0101 และ 0120 โดยมี <bdi dir="ltr">A-</bdi> นำหน้า ข้าม 104 และ <bdi dir="ltr">108-110</bdi> จะเหลือ 16 ใบจาก 20 ใบ หลังจับสองใบจะเหลือ 14 ใบ หากสร้างรายการใหม่ ให้เลือกข้ามผู้ชนะในประวัติด้วย <bdi dir="ltr">A-0104</bdi> กับ <bdi dir="ltr">B-0104</bdi> เป็นบัตรคนละใบ</p></article><!--/ticket-guide--><!--pdraw-example--><article class="ticket-guide" id="prize-draw"><h2>จับหลายรางวัลโดยไม่ให้บัตรใบเดิมชนะซ้ำได้อย่างไร</h2><p>ถ้ามีบัตร 50 ใบ ให้กำหนดผู้ชนะรางวัลที่หนึ่ง 1 คน และรางวัลที่สอง 3 คน จับครั้งแรกแล้วตรวจผล เมื่อกดอีกครั้ง ระบบจะเลือก 3 ใบจาก 49 ใบที่เหลือ คุณแก้ไขรางวัลถัดไปได้โดยผลเดิมยังอยู่ ไฟล์ Excel จะแสดงผู้ชนะแต่ละคนพร้อมรางวัลในแต่ละแถว</p></article><!--/pdraw-example--><!--tn-guide--><article class="ticket-guide" id="number-and-name"><h2>จะจับรางวัลด้วยหมายเลขโดยไม่แสดงชื่อได้อย่างไร</h2><p>วางข้อมูลสองคอลัมน์จาก Excel ในรายการที่กำหนดเอง แล้วเลือกแสดงเฉพาะหมายเลข แม้ชื่อซ้ำกัน บัตร 007 และ 008 ก็ยังเป็นคนละใบ ระหว่างเลือกคอลัมน์จะเห็นชื่อ จึงควรแชร์หน้าจอหลังตั้งค่าเสร็จ หาก 007 ชนะ ให้ดูชีตชื่อผู้ชนะ หากต้องการเก็บเลขศูนย์นำหน้า ให้ตรวจว่า Excel แสดง 007 ก่อนคัดลอก</p></article><!--/tn-guide--><!--df-help--><article class="ticket-guide" id="resume-draw"><h2>หลังพักจะจับรางวัลถัดไปต่ออย่างไร</h2><p>เมื่อจับรางวัลที่หนึ่งจากบัตร 50 ใบแล้ว ให้บันทึกความคืบหน้าในส่วนประวัติ เปิดไฟล์ในอีกอุปกรณ์และตรวจว่าเหลือบัตร 49 ใบก่อนจับต่อ หากต้องการเก็บชื่อที่เชื่อมกับหมายเลขบัตร ให้เลือกตัวเลือกนี้ตอนบันทึก ชื่อที่ไม่ได้บันทึกจะกู้คืนจากไฟล์ไม่ได้</p></article><!--/df-help--><h2 id="guide-title" class="text-xl font-semibold tracking-tight text-slate-900">FAQ</h2>
         <div class="mt-6 space-y-3">
           <details class="rounded-lg border border-slate-200 p-4">
-            <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">ใช้ชื่อหรือเลขที่กำหนดเองได้ไหม?</summary>
-            <p id="faq1-a" class="mt-2 text-sm text-slate-600">ได้ ในแท็บรายการกำหนดเองสามารถกรอกข้อมูลคั่นด้วยช่องว่าง จุลภาค แท็บ หรือขึ้นบรรทัดใหม่</p>
+            <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">จะสุ่มเลขตั้งแต่ 101 ถึง 150 ได้อย่างไร</summary>
+            <p id="faq1-a" class="mt-2 text-sm text-slate-600">ใส่ 101 ในช่องเริ่มต้นและ 150 ในช่องสิ้นสุด เมื่อนับรวมทั้งสองเลขจะได้ 50 หมายเลข เริ่มด้วย 001 เพื่อเก็บเลขศูนย์ด้านหน้าไว้</p>
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
-            <summary id="faq2-q" class="cursor-pointer text-sm font-medium text-slate-900">เรียงผลลัพธ์ได้ไหม?</summary>
-            <p id="faq2-a" class="mt-2 text-sm text-slate-600">ได้ ใช้ปุ่มเรียงจากน้อยไปมากเพื่อเรียงตัวเลข/ข้อความ</p>
+            <summary id="faq2-q" class="cursor-pointer text-sm font-medium text-slate-900">เลขเดิมจะออกซ้ำได้ไหม</summary>
+            <p id="faq2-a" class="mt-2 text-sm text-slate-600">เลขที่ออกแล้วจะถูกตัดออกจากรอบถัดไป กดรีเซ็ตเพื่อนำเลขทั้งหมดกลับมาโดยยังเก็บประวัติไว้</p>
           </details>
           <details class="rounded-lg border border-slate-200 p-4">
             <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">บันทึกประวัติอย่างไร?</summary>
@@ -640,7 +630,7 @@
 </section>
 <p id="draw-file-error" hidden role="alert" data-bad="เลือกไฟล์ JSON ที่บันทึกจากเครื่องมือจับรางวัลนี้ การจับรางวัลปัจจุบันยังเหมือนเดิม" data-limit="ไม่เกิน 4 MB รายการและผลอย่างละไม่เกิน 10,000 รายการ โปรดย่อข้อความที่ยาวเกินไป"></p>
 </dialog>
-<script src="/assets/js/draw-file.js?v=8f19f56fe8"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="จัดการผู้ชนะ" data-href="/th/guides/winner-records/#records" data-blocked="อนุญาตให้เว็บไซต์จัดเก็บข้อมูลเพื่อส่งต่อผล" data-limit="ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=4bd020b494"></script>
+<script src="/assets/js/draw-file.js?v=792f368552"></script><!--/df-body--><!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="จัดการผู้ชนะ" data-href="/th/guides/winner-records/#records" data-blocked="อนุญาตให้เว็บไซต์จัดเก็บข้อมูลเพื่อส่งต่อผล" data-limit="ตรวจสอบคอลัมน์และรหัส เพิ่มได้สูงสุด 20,000 รายการ"></script><!--/record-entry--><script src="/assets/js/lotto.js?v=843f3b717b"></script>
   <nav aria-label="เครื่องมือที่เกี่ยวข้อง" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">เครื่องมือที่เกี่ยวข้อง</strong>
     <a href="/th/" style="margin-right:12px">วงล้อ</a>

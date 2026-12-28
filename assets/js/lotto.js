@@ -32,8 +32,18 @@
       tabBasic: '번호 범위',
       tabCustom: '엑셀·직접 입력',
       quickFor: '{n} 중 {k}',
-      labelTotalBalls: '전체 공 개수 (1~100)',
-      labelDrawCount: '뽑을 개수',
+      labelTotalBalls: "끝 번호",
+      rangeFrom: "시작 번호",
+      enlarge: "크게 보기",
+      closeView: "닫기",
+      previousPage: "이전",
+      nextPage: "다음",
+      rangeDigits: "0부터 999999까지 정수로 입력하세요.",
+      rangeOrder: "끝 번호는 시작 번호와 같거나 커야 합니다.",
+      rangeLimit: "한 번에 최대 10,000개 번호를 넣을 수 있습니다.",
+      adjustCount: "{n}개로 변경",
+      exhausted: "남은 번호가 없습니다. 초기화하면 다시 뽑을 수 있습니다.",
+      labelDrawCount: "개수",
       labelCustomDrawCount: '뽑을 개수',
       customPlaceholder: '이름이나 번호를 입력하세요. 줄바꿈, 쉼표, 공백 자동 인식',
       labelSound: '효과음 재생',
@@ -53,10 +63,10 @@
       btnExport: 'CSV 저장',
       historyEmpty: '아직 기록이 없습니다.',
       guideTitle: '자주 묻는 질문',
-      faq1Q: '원하는 번호나 이름을 넣을 수 있나요?',
-      faq1A: '네. 직접 입력 탭을 선택하고 공백, 쉼표, 줄바꿈 등으로 구분된 항목을 입력하면 해당 명단으로 추첨이 진행됩니다.',
-      faq2Q: '결과를 오름차순으로 볼 수 있나요?',
-      faq2A: '결과 패널의 오름차순 버튼을 누르면 정렬되어 표시됩니다.',
+      faq1Q: "101번부터 150번까지 어떻게 뽑나요?",
+      faq1A: "시작 번호에 101, 끝 번호에 150을 입력하세요. 양쪽 끝을 포함해 50개입니다. 001부터 시작하면 앞자리 0도 유지됩니다.",
+      faq2Q: "같은 번호를 다시 뽑을 수 있나요?",
+      faq2A: "다음 추첨에서는 앞서 나온 번호가 빠집니다. ‘초기화’를 누르면 기록은 남고 모든 번호가 다시 들어갑니다.",
       faq3Q: '추첨 기록은 어떻게 저장하나요?',
       faq3A: "추첨 기록에서 Excel을 누르면 당첨자별 명단과 회차별 집계를 두 시트로 저장해요. 경품별로 뽑으면 CSV에도 당첨자와 경품이 한 줄씩 기록돼요.",
       faq4Q: '입력 데이터는 안전한가요?',
@@ -88,8 +98,18 @@
       tabBasic: 'Number range',
       tabCustom: 'Excel or list',
       quickFor: '{k} of {n}',
-      labelTotalBalls: 'Total Balls (1~100)',
-      labelDrawCount: 'Draw Count',
+      labelTotalBalls: "To",
+      rangeFrom: "From",
+      enlarge: "Large view",
+      closeView: "Close",
+      previousPage: "Previous",
+      nextPage: "Next",
+      rangeDigits: "Enter whole numbers from 0 to 999999.",
+      rangeOrder: "The last number must be at least the first.",
+      rangeLimit: "Use up to 10,000 numbers at a time.",
+      adjustCount: "Set count to {n}",
+      exhausted: "No numbers left. Reset to draw again.",
+      labelDrawCount: "Picks",
       labelCustomDrawCount: 'Draw Count',
       customPlaceholder: 'Enter names or items. New lines, commas, and spaces are detected automatically.',
       labelSound: 'Sound Effects',
@@ -109,10 +129,10 @@
       btnExport: 'Export CSV',
       historyEmpty: 'No history yet.',
       guideTitle: 'FAQ',
-      faq1Q: 'Can I use custom names or numbers?',
-      faq1A: 'Yes. Select Custom List and enter items separated by spaces, commas, tabs, or line breaks.',
-      faq2Q: 'Can I sort the results?',
-      faq2A: 'Yes. Use Ascending to sort results numerically or alphabetically.',
+      faq1Q: "How do I draw from 101 to 150?",
+      faq1A: "Enter 101 in From and 150 in To. Both endpoints count, so there are 50 numbers. Start at 001 to keep leading zeros.",
+      faq2Q: "Can a number come up twice?",
+      faq2A: "Each pick leaves the pool. Reset brings all the numbers back and keeps your draw history.",
       faq3Q: 'How do I save the history?',
       faq3A: "Choose Excel in Draw History for separate sheets of winners and round totals. For prize draws, the CSV also lists one winner and prize per row.",
       faq4Q: 'Is my data safe?',
@@ -146,8 +166,18 @@
     tabBasic: '番号の範囲',
     tabCustom: 'Excel・名簿',
     quickFor: '{n}から{k}',
-    labelTotalBalls: '全体数 (1~100)',
-    labelDrawCount: '抽選数',
+    labelTotalBalls: "終了番号",
+    rangeFrom: "開始番号",
+    enlarge: "拡大表示",
+    closeView: "閉じる",
+    previousPage: "前へ",
+    nextPage: "次へ",
+    rangeDigits: "0～999999の整数を入力してください。",
+    rangeOrder: "終了番号は開始番号以上にしてください。",
+    rangeLimit: "一度に指定できる番号は最大10,000個です。",
+    adjustCount: "{n}個に変更",
+    exhausted: "番号が残っていません。リセットすると再び抽選できます。",
+    labelDrawCount: "抽選数",
     labelCustomDrawCount: '抽選数',
     customPlaceholder: '名前または項目を入力。改行・カンマ・空白を自動認識します。',
     labelSound: '効果音',
@@ -167,10 +197,10 @@
     btnExport: 'CSV保存',
     historyEmpty: '履歴がありません。',
     guideTitle: 'よくある質問',
-    faq1Q: '任意の名前や番号で抽選できますか？',
-    faq1A: 'はい。直接入力タブで改行・空白・カンマ区切りの項目を抽選できます。',
-    faq2Q: '結果を並び替えできますか？',
-    faq2A: '昇順ボタンで数値/文字順に並び替えられます。',
+    faq1Q: "101番から150番までを抽選するには？",
+    faq1A: "開始番号に101、終了番号に150を入力すると、両端を含む50個が対象です。001から始めると先頭のゼロも残ります。",
+    faq2Q: "同じ番号がもう一度出ることはありますか？",
+    faq2A: "当選した番号は次の抽選から外れます。リセットすると履歴を残したまま、すべての番号が戻ります。",
     faq3Q: '履歴は保存できますか？',
     faq3A: "抽選履歴の Excel を押すと、当選者一覧と回別の集計を別々のシートに保存できます。賞品別の抽選では CSV にも当選者と賞品が1人ずつ記録されます。",
     faq4Q: '入力データは安全ですか？',
@@ -203,8 +233,18 @@
     tabBasic: '数字范围',
     tabCustom: 'Excel 或名单',
     quickFor: '{n}选{k}',
-    labelTotalBalls: '总球数 (1~100)',
-    labelDrawCount: '抽取数量',
+    labelTotalBalls: "结束号码",
+    rangeFrom: "起始号码",
+    enlarge: "放大查看",
+    closeView: "关闭",
+    previousPage: "上一页",
+    nextPage: "下一页",
+    rangeDigits: "请输入 0 到 999999 之间的整数。",
+    rangeOrder: "结束号码不能小于起始号码。",
+    rangeLimit: "每次最多可用 10,000 个号码。",
+    adjustCount: "改为 {n} 个",
+    exhausted: "号码已抽完。重置后可重新抽取。",
+    labelDrawCount: "抽取数量",
     labelCustomDrawCount: '抽取数量',
     customPlaceholder: '请输入姓名或项目。自动识别换行、逗号和空格。',
     labelSound: '音效',
@@ -226,10 +266,10 @@
     btnExport: '导出 CSV',
     historyEmpty: '暂无记录。',
     guideTitle: '常见问题',
-    faq1Q: '可以用自定义名字或数字吗？',
-    faq1A: '可以。在自定义名单中，使用空格、逗号、制表符或换行分隔项目即可抽取。',
-    faq2Q: '可以排序结果吗？',
-    faq2A: '可以。点击升序可按数字或字母顺序排列结果。',
+    faq1Q: "如何从 101 到 150 中抽号？",
+    faq1A: "起始号码填 101，结束号码填 150。包含首尾，共 50 个号码。从 001 开始可以保留开头的零。",
+    faq2Q: "同一个号码会重复抽中吗？",
+    faq2A: "抽中的号码会从下一轮移除。重置后所有号码重新加入，抽取记录会保留。",
     faq3Q: '如何保存抽签记录？',
     faq3A: "在抽奖记录中点击 Excel，将中奖名单和各轮汇总保存到两个工作表。按奖项抽取时，CSV 也会逐行列出中奖者和对应奖项。",
     faq4Q: '输入数据安全吗？',
@@ -262,8 +302,18 @@
     tabBasic: '數字範圍',
     tabCustom: 'Excel 或名單',
     quickFor: '{n}選{k}',
-    labelTotalBalls: '總球數 (1~100)',
-    labelDrawCount: '抽取數量',
+    labelTotalBalls: "結束號碼",
+    rangeFrom: "起始號碼",
+    enlarge: "放大檢視",
+    closeView: "關閉",
+    previousPage: "上一頁",
+    nextPage: "下一頁",
+    rangeDigits: "請輸入 0 到 999999 之間的整數。",
+    rangeOrder: "結束號碼不可小於起始號碼。",
+    rangeLimit: "每次最多可用 10,000 個號碼。",
+    adjustCount: "改為 {n} 個",
+    exhausted: "號碼已抽完。重設後可重新抽取。",
+    labelDrawCount: "抽取數量",
     labelCustomDrawCount: '抽取數量',
     customPlaceholder: '請輸入姓名或項目。自動辨識換行、逗號與空白。',
     labelSound: '音效',
@@ -285,10 +335,10 @@
     btnExport: '匯出 CSV',
     historyEmpty: '尚無紀錄。',
     guideTitle: '常見問題',
-    faq1Q: '可以使用自訂名字或數字嗎？',
-    faq1A: '可以。在自訂名單中，以空白、逗號、Tab 或換行分隔項目即可抽取。',
-    faq2Q: '可以排序結果嗎？',
-    faq2A: '可以。點擊遞增可依數字或字母順序排列結果。',
+    faq1Q: "如何從 101 到 150 之間抽號？",
+    faq1A: "起始號碼填 101，結束號碼填 150。包含首尾，共 50 個號碼。從 001 開始可保留開頭的零。",
+    faq2Q: "同一個號碼會重複抽中嗎？",
+    faq2A: "抽中的號碼不會參加下一輪。重設後會放回所有號碼，並保留抽取紀錄。",
     faq3Q: '如何保存抽籤紀錄？',
     faq3A: "在抽獎紀錄按 Excel，將中獎名單和各回合統計存成兩張工作表。分獎項抽獎時，CSV 也會逐列列出中獎人和對應的獎項。",
     faq4Q: '輸入資料安全嗎？',
@@ -321,8 +371,18 @@
           tabBasic: 'Números',
           tabCustom: 'Excel o lista',
           quickFor: '{k} de {n}',
-          labelTotalBalls: 'Total de bolas (1~100)',
-          labelDrawCount: 'Cantidad a sortear',
+          labelTotalBalls: "Hasta",
+          rangeFrom: "Desde",
+          enlarge: "Ampliar",
+          closeView: "Cerrar",
+          previousPage: "Anterior",
+          nextPage: "Siguiente",
+          rangeDigits: "Usa enteros del 0 al 999999.",
+          rangeOrder: "El último número no puede ser menor que el primero.",
+          rangeLimit: "Elige hasta 10.000 números por sorteo.",
+          adjustCount: "Cambiar a {n}",
+          exhausted: "No quedan números. Reinicia para volver a sortear.",
+          labelDrawCount: "Cantidad",
           labelCustomDrawCount: 'Cantidad a sortear',
           customPlaceholder: 'Ingresa nombres o elementos. Se detectan saltos de línea, comas y espacios automáticamente.',
           labelSound: 'Efectos de sonido',
@@ -344,10 +404,10 @@
           btnExport: 'Exportar CSV',
           historyEmpty: 'Aún no hay historial.',
           guideTitle: 'FAQ',
-          faq1Q: '¿Puedo usar nombres o números personalizados?',
-          faq1A: 'Sí. En Lista personalizada, separa elementos por espacios, comas, tabulaciones o saltos de línea.',
-          faq2Q: '¿Puedo ordenar los resultados?',
-          faq2A: 'Sí. Usa Ascendente para ordenar alfabética o numéricamente.',
+          faq1Q: "¿Cómo sorteo números del 101 al 150?",
+          faq1A: "Escribe 101 en «Desde» y 150 en «Hasta». Son 50 números, incluidos ambos extremos. Empieza por 001 para conservar los ceros iniciales.",
+          faq2Q: "¿Puede repetirse un número?",
+          faq2A: "Los números que salen se retiran del sorteo. Al reiniciar vuelven todos y se conserva el historial.",
           faq3Q: '¿Cómo guardo el historial?',
           faq3A: "Pulsa Excel en el historial para guardar los ganadores y el resumen por ronda en dos hojas. En los sorteos por premios, el CSV también muestra un ganador y su premio por fila.",
           faq4Q: '¿Mis datos están seguros?',
@@ -380,8 +440,18 @@
           tabBasic: 'Numéros',
           tabCustom: 'Excel ou liste',
           quickFor: '{k} sur {n}',
-          labelTotalBalls: 'Total de boules (1~100)',
-          labelDrawCount: 'Nombre de tirages',
+          labelTotalBalls: "À",
+          rangeFrom: "De",
+          enlarge: "Agrandir",
+          closeView: "Fermer",
+          previousPage: "Précédent",
+          nextPage: "Suivant",
+          rangeDigits: "Saisissez des entiers de 0 à 999999.",
+          rangeOrder: "Le dernier numéro doit être supérieur ou égal au premier.",
+          rangeLimit: "Limitez la plage à 10 000 numéros.",
+          adjustCount: "Passer à {n}",
+          exhausted: "Tous les numéros sont sortis. Réinitialisez pour recommencer.",
+          labelDrawCount: "Quantité",
           labelCustomDrawCount: 'Nombre de tirages',
           customPlaceholder: 'Entrez des noms ou des éléments. Les retours à la ligne, virgules et espaces sont détectés automatiquement.',
           labelSound: 'Effets sonores',
@@ -403,10 +473,10 @@
           btnExport: 'Exporter CSV',
           historyEmpty: 'Aucun historique pour le moment.',
           guideTitle: 'FAQ',
-          faq1Q: 'Puis-je utiliser des noms ou numéros personnalisés ?',
-          faq1A: 'Oui. Dans Liste personnalisée, séparez les éléments par espaces, virgules, tabulations ou retours ligne.',
-          faq2Q: 'Puis-je trier les résultats ?',
-          faq2A: 'Oui. Utilisez Croissant pour trier par ordre alphabétique ou numérique.',
+          faq1Q: "Comment tirer des numéros entre 101 et 150 ?",
+          faq1A: "Saisissez 101 dans « De » et 150 dans « À ». Les deux bornes sont incluses, soit 50 numéros. Commencez par 001 pour garder les zéros initiaux.",
+          faq2Q: "Un numéro peut-il sortir deux fois ?",
+          faq2A: "Chaque numéro tiré est retiré. La réinitialisation remet tous les numéros en jeu et conserve l’historique.",
           faq3Q: 'Comment enregistrer l\'historique ?',
           faq3A: "Cliquez sur Excel dans l’historique. Une feuille indique les gagnants, l’autre résume les tirages. Pour un tirage par lot, chaque ligne du CSV indique aussi un gagnant et son lot.",
           faq4Q: 'Mes données sont-elles sécurisées ?',
@@ -439,8 +509,18 @@
           tabBasic: 'Zahlen',
           tabCustom: 'Excel oder Liste',
           quickFor: '{k} aus {n}',
-          labelTotalBalls: 'Gesamtzahl Kugeln (1~100)',
-          labelDrawCount: 'Anzahl Ziehungen',
+          labelTotalBalls: "Bis",
+          rangeFrom: "Von",
+          enlarge: "Großansicht",
+          closeView: "Schließen",
+          previousPage: "Zurück",
+          nextPage: "Weiter",
+          rangeDigits: "Gib ganze Zahlen von 0 bis 999999 ein.",
+          rangeOrder: "Die letzte Zahl darf nicht kleiner als die erste sein.",
+          rangeLimit: "Wähle einen Bereich mit höchstens 10.000 Zahlen.",
+          adjustCount: "Auf {n} ändern",
+          exhausted: "Keine Zahlen mehr übrig. Setze die Ziehung zurück, um neu zu beginnen.",
+          labelDrawCount: "Anzahl",
           labelCustomDrawCount: 'Anzahl Ziehungen',
           customPlaceholder: 'Namen oder Einträge eingeben. Zeilenumbrüche, Kommas und Leerzeichen werden automatisch erkannt.',
           labelSound: 'Soundeffekte',
@@ -462,10 +542,10 @@
           btnExport: 'CSV exportieren',
           historyEmpty: 'Noch kein Verlauf.',
           guideTitle: 'FAQ',
-          faq1Q: 'Kann ich eigene Namen oder Zahlen verwenden?',
-          faq1A: 'Ja. In der benutzerdefinierten Liste Elemente per Leerzeichen, Komma, Tab oder Zeilenumbruch trennen.',
-          faq2Q: 'Kann ich Ergebnisse sortieren?',
-          faq2A: 'Ja. Mit Aufsteigend alphabetisch oder numerisch sortieren.',
+          faq1Q: "Wie ziehe ich Zahlen von 101 bis 150?",
+          faq1A: "Gib bei „Von“ 101 und bei „Bis“ 150 ein. Beide zählen mit, also sind es 50 Zahlen. Beginne mit 001, um führende Nullen zu behalten.",
+          faq2Q: "Kann eine Zahl zweimal gezogen werden?",
+          faq2A: "Gezogene Zahlen scheiden aus. Beim Zurücksetzen kommen alle Zahlen wieder in die Auswahl. Der Verlauf bleibt erhalten.",
           faq3Q: 'Wie speichere ich den Verlauf?',
           faq3A: "Klicke im Verlauf auf Excel. Du erhältst ein Blatt mit den Gewinnern und eins mit der Übersicht nach Runden. Bei einer Preisziehung enthält auch die CSV eine Zeile pro Gewinner mit dem jeweiligen Preis.",
           faq4Q: 'Sind meine Daten sicher?',
@@ -500,8 +580,18 @@
     fullscreenHint: "Use a tela cheia para ver o sorteio.",
     fullscreen: "Tela cheia",
     fullscreenExit: "Sair da tela cheia",
-    labelTotalBalls: "Total de bolas (1 a 100)",
-    labelDrawCount: "Quantidade a sortear",
+    labelTotalBalls: "Até",
+    rangeFrom: "De",
+    enlarge: "Ampliar",
+    closeView: "Fechar",
+    previousPage: "Anterior",
+    nextPage: "Próxima",
+    rangeDigits: "Digite números inteiros de 0 a 999999.",
+    rangeOrder: "O último número não pode ser menor que o primeiro.",
+    rangeLimit: "Use no máximo 10.000 números por intervalo.",
+    adjustCount: "Alterar para {n}",
+    exhausted: "Não há mais números. Reinicie para sortear de novo.",
+    labelDrawCount: "Quantidade",
     labelCustomDrawCount: "Quantidade a sortear",
     customPlaceholder: "Digite nomes ou números separados por espaços, vírgulas ou quebras de linha. Você também pode colar uma coluna do Excel.",
     labelSound: "Efeitos sonoros",
@@ -521,10 +611,10 @@
     btnExport: "Salvar CSV",
     historyEmpty: "Ainda não há resultados.",
     guideTitle: "Perguntas frequentes",
-    faq1Q: "Posso sortear nomes ou números da minha lista?",
-    faq1A: "Sim. Abra Lista personalizada e cole uma coluna do Excel ou digite os nomes ou números, um por linha. Cada número repetido conta uma só vez.",
-    faq2Q: "Posso colocar os resultados em ordem crescente?",
-    faq2A: "Sim. Escolha Ordem crescente para organizar os nomes ou números. A opção Ordem do sorteio recupera a sequência original.",
+    faq1Q: "Como sortear de 101 a 150?",
+    faq1A: "Digite 101 em “De” e 150 em “Até”. São 50 números, incluindo o primeiro e o último. Comece com 001 para manter os zeros à esquerda.",
+    faq2Q: "Um número pode sair duas vezes?",
+    faq2A: "Os números sorteados saem da lista. Ao reiniciar, todos voltam e o histórico fica salvo na página.",
     faq3Q: "Como salvo o histórico?",
     faq3A: "Clique em Excel no histórico para salvar uma planilha com os ganhadores e outra com o resumo por rodada. No sorteio por prêmio, o CSV também traz um ganhador e seu prêmio em cada linha.",
     faq4Q: "O que acontece com os dados que eu digito?",
@@ -557,8 +647,18 @@
           tabBasic: 'संख्या सीमा',
           tabCustom: 'Excel या सूची',
           quickFor: '{n} में से {k}',
-          labelTotalBalls: 'कुल बॉल (1~100)',
-          labelDrawCount: 'ड्रॉ संख्या',
+          labelTotalBalls: "अंत",
+          rangeFrom: "शुरुआत",
+          enlarge: "बड़ा देखें",
+          closeView: "बंद करें",
+          previousPage: "पिछला",
+          nextPage: "अगला",
+          rangeDigits: "0 से 999999 तक की पूर्ण संख्या डालें।",
+          rangeOrder: "अंतिम नंबर पहले नंबर से छोटा नहीं हो सकता।",
+          rangeLimit: "एक बार में अधिकतम 10,000 नंबर रखें।",
+          adjustCount: "संख्या {n} करें",
+          exhausted: "सभी नंबर निकल गए हैं। फिर से ड्रॉ करने के लिए रीसेट करें।",
+          labelDrawCount: "कितने",
           labelCustomDrawCount: 'ड्रॉ संख्या',
           customPlaceholder: 'नाम या आइटम दर्ज करें। नई पंक्ति, कॉमा और स्पेस अपने आप पहचाने जाते हैं।',
           labelSound: 'साउंड इफेक्ट',
@@ -580,10 +680,10 @@
           btnExport: 'CSV निर्यात',
           historyEmpty: 'अभी कोई हिस्ट्री नहीं।',
           guideTitle: 'सामान्य प्रश्न',
-          faq1Q: 'क्या मैं कस्टम नाम या नंबर उपयोग कर सकता हूँ?',
-          faq1A: 'हाँ। कस्टम सूची में आइटम स्पेस, कॉमा, टैब या नई पंक्ति से अलग करें।',
-          faq2Q: 'क्या परिणाम क्रमबद्ध कर सकता हूँ?',
-          faq2A: 'हाँ। आरोही चुनकर संख्या या टेक्स्ट क्रम देखें।',
+          faq1Q: "101 से 150 के बीच नंबर कैसे चुनें?",
+          faq1A: "शुरुआत में 101 और अंत में 150 लिखें। दोनों को मिलाकर कुल 50 नंबर होंगे। शुरुआत 001 से करने पर आगे के शून्य बने रहेंगे।",
+          faq2Q: "क्या एक ही नंबर दो बार निकल सकता है?",
+          faq2A: "जो नंबर निकलता है वह अगले ड्रॉ से हट जाता है। रीसेट करने पर सभी नंबर लौट आते हैं और इतिहास बना रहता है।",
           faq3Q: 'हिस्ट्री कैसे सेव करूँ?',
           faq3A: "इतिहास में Excel चुनें। एक शीट में विजेताओं की सूची और दूसरी में हर राउंड का सारांश मिलेगा। इनाम के हिसाब से ड्रॉ करने पर CSV की हर पंक्ति में भी विजेता और उसका इनाम दिखेगा।",
           faq4Q: 'क्या मेरा डेटा सुरक्षित है?',
@@ -616,8 +716,18 @@
           tabBasic: 'نطاق الأرقام',
           tabCustom: 'Excel أو قائمة',
           quickFor: '{k} من {n}',
-          labelTotalBalls: 'إجمالي الكرات (1~100)',
-          labelDrawCount: 'عدد السحوبات',
+          labelTotalBalls: "إلى",
+          rangeFrom: "من",
+          enlarge: "تكبير النتائج",
+          closeView: "إغلاق",
+          previousPage: "السابق",
+          nextPage: "التالي",
+          rangeDigits: "أدخل أعدادًا صحيحة من 0 إلى 999999.",
+          rangeOrder: "يجب ألا يقل الرقم الأخير عن الأول.",
+          rangeLimit: "اختر نطاقًا لا يتجاوز 10,000 رقم.",
+          adjustCount: "تغيير العدد إلى {n}",
+          exhausted: "نفدت الأرقام. أعد الضبط للسحب مجددًا.",
+          labelDrawCount: "العدد",
           labelCustomDrawCount: 'عدد السحوبات',
           customPlaceholder: 'أدخل أسماء أو عناصر. يتم اكتشاف السطر الجديد والفاصلة والمسافة تلقائيًا.',
           labelSound: 'المؤثرات الصوتية',
@@ -639,10 +749,10 @@
           btnExport: 'تصدير CSV',
           historyEmpty: 'لا يوجد سجل بعد.',
           guideTitle: 'الأسئلة الشائعة',
-          faq1Q: 'هل يمكنني استخدام أسماء أو أرقام مخصصة؟',
-          faq1A: 'نعم. في القائمة المخصصة، افصل العناصر بمسافة أو فاصلة أو تبويب أو سطر جديد.',
-          faq2Q: 'هل يمكنني ترتيب النتائج؟',
-          faq2A: 'نعم. استخدم تصاعدي لفرز النتائج نصيًا أو رقميًا.',
+          faq1Q: "كيف أسحب أرقامًا من 101 إلى 150؟",
+          faq1A: "أدخل 101 في خانة «من» و150 في خانة «إلى». يشمل السحب الرقمين، فيكون المجموع 50 رقمًا. ابدأ بـ 001 للاحتفاظ بالأصفار في البداية.",
+          faq2Q: "هل يمكن سحب الرقم نفسه مرتين؟",
+          faq2A: "يُستبعد كل رقم مسحوب من الجولات التالية. تعيد إعادة الضبط جميع الأرقام وتُبقي سجل السحب.",
           faq3Q: 'كيف أحفظ السجل؟',
           faq3A: "اختر Excel من السجل لحفظ قائمة الفائزين وملخص الجولات في ورقتين منفصلتين. في السحب حسب الجائزة يضمّ كل صف في ملف CSV أيضًا فائزًا وجائزته.",
           faq4Q: 'هل بياناتي آمنة؟',
@@ -675,8 +785,18 @@
           tabBasic: 'Числа',
           tabCustom: 'Excel или список',
           quickFor: '{k} из {n}',
-          labelTotalBalls: 'Всего шаров (1~100)',
-          labelDrawCount: 'Количество выборов',
+          labelTotalBalls: "До",
+          rangeFrom: "От",
+          enlarge: "Увеличить",
+          closeView: "Закрыть",
+          previousPage: "Назад",
+          nextPage: "Далее",
+          rangeDigits: "Введите целые числа от 0 до 999999.",
+          rangeOrder: "Последнее число не может быть меньше первого.",
+          rangeLimit: "В диапазоне может быть до 10 000 чисел.",
+          adjustCount: "Выбрать {n}",
+          exhausted: "Чисел не осталось. Сбросьте выбор, чтобы начать заново.",
+          labelDrawCount: "Количество",
           labelCustomDrawCount: 'Количество выборов',
           customPlaceholder: 'Введите имена или элементы. Переносы строк, запятые и пробелы распознаются автоматически.',
           labelSound: 'Звуковые эффекты',
@@ -698,10 +818,10 @@
           btnExport: 'Экспорт CSV',
           historyEmpty: 'История пока пуста.',
           guideTitle: 'FAQ',
-          faq1Q: 'Можно использовать свои имена или числа?',
-          faq1A: 'Да. В режиме списка разделяйте элементы пробелами, запятыми, табами или переносами строк.',
-          faq2Q: 'Можно отсортировать результаты?',
-          faq2A: 'Да. Выберите По возрастанию для сортировки по алфавиту или числам.',
+          faq1Q: "Как выбрать числа от 101 до 150?",
+          faq1A: "Введите 101 в поле «От» и 150 в поле «До». Обе границы входят в диапазон из 50 чисел. Начните с 001, чтобы сохранить нули в начале.",
+          faq2Q: "Может ли число выпасть дважды?",
+          faq2A: "Выпавшие числа исключаются из следующих розыгрышей. Сброс возвращает все числа и сохраняет историю.",
           faq3Q: 'Как сохранить историю?',
           faq3A: "Нажмите Excel в истории. На одном листе будут победители, на другом — сводка по раундам. При розыгрыше по призам каждая строка CSV тоже содержит победителя и его приз.",
           faq4Q: 'Мои данные в безопасности?',
@@ -734,8 +854,18 @@
           tabBasic: 'Angka',
           tabCustom: 'Excel atau daftar',
           quickFor: '{k} dari {n}',
-          labelTotalBalls: 'Total bola (1~100)',
-          labelDrawCount: 'Jumlah undian',
+          labelTotalBalls: "Sampai",
+          rangeFrom: "Dari",
+          enlarge: "Perbesar",
+          closeView: "Tutup",
+          previousPage: "Sebelumnya",
+          nextPage: "Berikutnya",
+          rangeDigits: "Masukkan bilangan bulat dari 0 hingga 999999.",
+          rangeOrder: "Angka terakhir tidak boleh lebih kecil dari angka pertama.",
+          rangeLimit: "Pilih rentang hingga 10.000 angka.",
+          adjustCount: "Ubah ke {n}",
+          exhausted: "Angka sudah habis. Atur ulang untuk mengundi lagi.",
+          labelDrawCount: "Jumlah",
           labelCustomDrawCount: 'Jumlah undian',
           customPlaceholder: 'Masukkan nama atau item. Baris baru, koma, dan spasi terdeteksi otomatis.',
           labelSound: 'Efek suara',
@@ -757,10 +887,10 @@
           btnExport: 'Ekspor CSV',
           historyEmpty: 'Belum ada riwayat.',
           guideTitle: 'FAQ',
-          faq1Q: 'Bisakah memakai nama atau angka kustom?',
-          faq1A: 'Ya. Di daftar kustom, pisahkan item dengan spasi, koma, tab, atau baris baru.',
-          faq2Q: 'Bisakah hasil diurutkan?',
-          faq2A: 'Ya. Pilih Naik untuk urut alfabet atau angka.',
+          faq1Q: "Bagaimana cara mengundi angka 101 sampai 150?",
+          faq1A: "Isi Dari dengan 101 dan Sampai dengan 150. Keduanya ikut diundi sehingga ada 50 angka. Mulai dari 001 agar nol di depan tetap ada.",
+          faq2Q: "Bisakah angka yang sama muncul dua kali?",
+          faq2A: "Angka yang sudah keluar tidak ikut undian berikutnya. Atur ulang untuk mengembalikan semua angka tanpa menghapus riwayat.",
           faq3Q: 'Bagaimana menyimpan riwayat?',
           faq3A: "Pilih Excel di riwayat untuk menyimpan daftar pemenang dan rangkuman per putaran di dua lembar terpisah. Untuk undian per hadiah, setiap baris CSV juga memuat satu pemenang dan hadiahnya.",
           faq4Q: 'Apakah data saya aman?',
@@ -793,8 +923,18 @@
           tabBasic: 'Sayı aralığı',
           tabCustom: 'Excel veya liste',
           quickFor: '{n} içinden {k}',
-          labelTotalBalls: 'Toplam top (1~100)',
-          labelDrawCount: 'Çekiliş sayısı',
+          labelTotalBalls: "Bitiş",
+          rangeFrom: "Başlangıç",
+          enlarge: "Büyüt",
+          closeView: "Kapat",
+          previousPage: "Önceki",
+          nextPage: "Sonraki",
+          rangeDigits: "0 ile 999999 arasında tam sayılar girin.",
+          rangeOrder: "Bitiş sayısı başlangıçtan küçük olamaz.",
+          rangeLimit: "En fazla 10.000 sayılık bir aralık seçin.",
+          adjustCount: "{n} olarak ayarla",
+          exhausted: "Sayı kalmadı. Tekrar çekmek için sıfırlayın.",
+          labelDrawCount: "Adet",
           labelCustomDrawCount: 'Çekiliş sayısı',
           customPlaceholder: 'Ad veya öğe girin. Satır sonu, virgül ve boşluk otomatik algılanır.',
           labelSound: 'Ses efektleri',
@@ -816,10 +956,10 @@
           btnExport: 'CSV dışa aktar',
           historyEmpty: 'Henüz geçmiş yok.',
           guideTitle: 'SSS',
-          faq1Q: 'Özel isim veya sayı kullanabilir miyim?',
-          faq1A: 'Evet. Özel liste modunda öğeleri boşluk, virgül, sekme veya satır sonuyla ayırın.',
-          faq2Q: 'Sonuçları sıralayabilir miyim?',
-          faq2A: 'Evet. Artan seçeneğiyle metin veya sayı sıralaması yapabilirsiniz.',
+          faq1Q: "101 ile 150 arasında nasıl çekiliş yaparım?",
+          faq1A: "Başlangıca 101, bitişe 150 yazın. İki uç da dahil olduğu için toplam 50 sayı vardır. Baştaki sıfırları korumak için 001 ile başlayın.",
+          faq2Q: "Aynı sayı iki kez çıkar mı?",
+          faq2A: "Çıkan sayılar sonraki çekilişe katılmaz. Sıfırladığınızda tüm sayılar geri gelir ve geçmiş korunur.",
           faq3Q: 'Geçmişi nasıl kaydederim?',
           faq3A: "Geçmişte Excel düğmesine basın. Kazananlar ve tur özetleri ayrı sayfalara kaydedilir. Ödüle göre çekilişte CSV dosyasının her satırında da bir kazanan ve ödülü bulunur.",
           faq4Q: 'Verilerim güvenli mi?',
@@ -852,8 +992,18 @@
     tabBasic: 'Numeri',
     tabCustom: 'Excel o elenco',
     quickFor: '{k} su {n}',
-    labelTotalBalls: 'Totale Sfere (1~100)',
-    labelDrawCount: 'Numero Estrazioni',
+    labelTotalBalls: "A",
+    rangeFrom: "Da",
+    enlarge: "Ingrandisci",
+    closeView: "Chiudi",
+    previousPage: "Indietro",
+    nextPage: "Avanti",
+    rangeDigits: "Inserisci numeri interi da 0 a 999999.",
+    rangeOrder: "Il numero finale non può essere inferiore a quello iniziale.",
+    rangeLimit: "Scegli un intervallo di massimo 10.000 numeri.",
+    adjustCount: "Imposta {n}",
+    exhausted: "Non restano numeri. Reimposta per ricominciare.",
+    labelDrawCount: "Quantità",
     labelCustomDrawCount: 'Numero Estrazioni',
     customPlaceholder: 'Inserisci nomi o elementi. Righe, virgole e spazi vengono riconosciuti automaticamente.',
     labelSound: 'Effetti Sonori',
@@ -873,10 +1023,10 @@
     btnExport: 'Esporta CSV',
     historyEmpty: 'Nessuna cronologia.',
     guideTitle: 'FAQ',
-    faq1Q: 'Posso usare nomi o numeri personalizzati?',
-    faq1A: 'Sì. Nella lista personalizzata puoi inserire elementi separati da spazio, virgola, tab o invio.',
-    faq2Q: 'Posso ordinare i risultati?',
-    faq2A: 'Sì. Usa Crescente per ordinare numeri o testo.',
+    faq1Q: "Come estraggo numeri da 101 a 150?",
+    faq1A: "Inserisci 101 in «Da» e 150 in «A». Gli estremi sono inclusi, quindi i numeri sono 50. Inizia da 001 per mantenere gli zeri iniziali.",
+    faq2Q: "Un numero può uscire due volte?",
+    faq2A: "I numeri estratti sono esclusi dalle estrazioni successive. Reimpostando, tutti i numeri tornano disponibili e la cronologia resta intatta.",
     faq3Q: 'Come salvo la cronologia?',
     faq3A: "Scegli Excel nella cronologia per salvare i vincitori e il riepilogo per turno in due fogli. Nelle estrazioni per premio, anche il CSV riporta un vincitore e il suo premio per ogni riga.",
     faq4Q: 'I miei dati sono al sicuro?',
@@ -909,8 +1059,18 @@
     tabBasic: 'Dãy số',
     tabCustom: 'Excel hoặc danh sách',
     quickFor: '{k} trong {n}',
-    labelTotalBalls: 'Tổng bóng (1~100)',
-    labelDrawCount: 'Số lượng rút',
+    labelTotalBalls: "Đến",
+    rangeFrom: "Từ",
+    enlarge: "Phóng to",
+    closeView: "Đóng",
+    previousPage: "Trang trước",
+    nextPage: "Trang sau",
+    rangeDigits: "Nhập số nguyên từ 0 đến 999999.",
+    rangeOrder: "Số cuối phải lớn hơn hoặc bằng số đầu.",
+    rangeLimit: "Mỗi dãy có tối đa 10.000 số.",
+    adjustCount: "Đổi thành {n}",
+    exhausted: "Đã hết số. Đặt lại để quay tiếp.",
+    labelDrawCount: "Số lượng",
     labelCustomDrawCount: 'Số lượng rút',
     customPlaceholder: 'Nhập tên hoặc mục. Tự nhận diện xuống dòng, dấu phẩy và khoảng trắng.',
     labelSound: 'Âm thanh',
@@ -930,10 +1090,10 @@
     btnExport: 'Xuất CSV',
     historyEmpty: 'Chưa có lịch sử.',
     guideTitle: 'FAQ',
-    faq1Q: 'Có thể dùng tên/số tùy chỉnh không?',
-    faq1A: 'Có. Ở tab danh sách tùy chỉnh, nhập mục với khoảng trắng, dấu phẩy, tab hoặc xuống dòng.',
-    faq2Q: 'Có thể sắp xếp kết quả không?',
-    faq2A: 'Có. Chọn tăng dần để sắp xếp số hoặc chữ.',
+    faq1Q: "Cách quay số từ 101 đến 150?",
+    faq1A: "Nhập 101 vào ô Từ và 150 vào ô Đến. Tính cả hai đầu thì có 50 số. Bắt đầu từ 001 để giữ các số 0 ở đầu.",
+    faq2Q: "Một số có thể được chọn hai lần không?",
+    faq2A: "Số đã trúng sẽ bị loại khỏi các lượt sau. Đặt lại để đưa tất cả các số trở lại mà vẫn giữ lịch sử.",
     faq3Q: 'Lưu lịch sử như thế nào?',
     faq3A: "Chọn Excel trong lịch sử để lưu danh sách người trúng và tổng kết từng lượt ở hai trang tính riêng. Khi bốc thăm theo giải, mỗi hàng trong tệp CSV cũng ghi một người trúng và giải thưởng.",
     faq4Q: 'Dữ liệu có an toàn không?',
@@ -966,8 +1126,18 @@
     tabBasic: 'ช่วงตัวเลข',
     tabCustom: 'Excel หรือรายชื่อ',
     quickFor: '{k} จาก {n}',
-    labelTotalBalls: 'จำนวนลูกทั้งหมด (1~100)',
-    labelDrawCount: 'จำนวนที่สุ่ม',
+    labelTotalBalls: "สิ้นสุด",
+    rangeFrom: "เริ่มต้น",
+    enlarge: "ขยายผลลัพธ์",
+    closeView: "ปิด",
+    previousPage: "ก่อนหน้า",
+    nextPage: "ถัดไป",
+    rangeDigits: "กรอกจำนวนเต็มตั้งแต่ 0 ถึง 999999",
+    rangeOrder: "เลขสุดท้ายต้องไม่น้อยกว่าเลขแรก",
+    rangeLimit: "กำหนดช่วงได้สูงสุด 10,000 หมายเลข",
+    adjustCount: "เปลี่ยนเป็น {n}",
+    exhausted: "สุ่มครบทุกหมายเลขแล้ว กดรีเซ็ตเพื่อเริ่มใหม่",
+    labelDrawCount: "จำนวน",
     labelCustomDrawCount: 'จำนวนที่สุ่ม',
     customPlaceholder: 'กรอกชื่อหรือรายการ ระบบแยกบรรทัดใหม่ เครื่องหมายจุลภาค และช่องว่างอัตโนมัติ',
     labelSound: 'เสียงเอฟเฟกต์',
@@ -987,10 +1157,10 @@
     btnExport: 'ส่งออก CSV',
     historyEmpty: 'ยังไม่มีประวัติ',
     guideTitle: 'FAQ',
-    faq1Q: 'ใช้ชื่อหรือเลขที่กำหนดเองได้ไหม?',
-    faq1A: 'ได้ ในแท็บรายการกำหนดเองสามารถกรอกข้อมูลคั่นด้วยช่องว่าง จุลภาค แท็บ หรือขึ้นบรรทัดใหม่',
-    faq2Q: 'เรียงผลลัพธ์ได้ไหม?',
-    faq2A: 'ได้ ใช้ปุ่มเรียงจากน้อยไปมากเพื่อเรียงตัวเลข/ข้อความ',
+    faq1Q: "จะสุ่มเลขตั้งแต่ 101 ถึง 150 ได้อย่างไร",
+    faq1A: "ใส่ 101 ในช่องเริ่มต้นและ 150 ในช่องสิ้นสุด เมื่อนับรวมทั้งสองเลขจะได้ 50 หมายเลข เริ่มด้วย 001 เพื่อเก็บเลขศูนย์ด้านหน้าไว้",
+    faq2Q: "เลขเดิมจะออกซ้ำได้ไหม",
+    faq2A: "เลขที่ออกแล้วจะถูกตัดออกจากรอบถัดไป กดรีเซ็ตเพื่อนำเลขทั้งหมดกลับมาโดยยังเก็บประวัติไว้",
     faq3Q: 'บันทึกประวัติอย่างไร?',
     faq3A: "เลือก Excel ในประวัติเพื่อบันทึกรายชื่อผู้ชนะและสรุปแต่ละรอบแยกกันสองแผ่นงาน หากจับรางวัลตามประเภท ไฟล์ CSV ก็จะแสดงผู้ชนะแต่ละคนพร้อมรางวัลในแต่ละแถว",
     faq4Q: 'ข้อมูลปลอดภัยหรือไม่?',
@@ -1023,8 +1193,18 @@
     tabBasic: 'Getallen',
     tabCustom: 'Excel of lijst',
     quickFor: '{k} uit {n}',
-    labelTotalBalls: 'Totaal ballen (1~100)',
-    labelDrawCount: 'Aantal trekkingen',
+    labelTotalBalls: "Tot en met",
+    rangeFrom: "Van",
+    enlarge: "Vergroten",
+    closeView: "Sluiten",
+    previousPage: "Vorige",
+    nextPage: "Volgende",
+    rangeDigits: "Voer gehele getallen van 0 tot en met 999999 in.",
+    rangeOrder: "Het laatste getal mag niet kleiner zijn dan het eerste.",
+    rangeLimit: "Kies een bereik met maximaal 10.000 getallen.",
+    adjustCount: "Wijzig naar {n}",
+    exhausted: "Alle getallen zijn getrokken. Reset om opnieuw te beginnen.",
+    labelDrawCount: "Aantal",
     labelCustomDrawCount: 'Aantal trekkingen',
     customPlaceholder: 'Voer namen of items in. Nieuwe regels, komma’s en spaties worden automatisch herkend.',
     labelSound: 'Geluidseffecten',
@@ -1044,10 +1224,10 @@
     btnExport: 'Exporteer CSV',
     historyEmpty: 'Nog geen geschiedenis.',
     guideTitle: 'FAQ',
-    faq1Q: 'Kan ik eigen namen of nummers gebruiken?',
-    faq1A: 'Ja. In Eigen lijst kun je items invoeren met spaties, komma’s, tabs of nieuwe regels.',
-    faq2Q: 'Kan ik resultaten sorteren?',
-    faq2A: 'Ja. Gebruik Oplopend om numeriek of alfabetisch te sorteren.',
+    faq1Q: "Hoe trek ik getallen van 101 tot en met 150?",
+    faq1A: "Vul 101 in bij ‘Van’ en 150 bij ‘Tot en met’. Beide tellen mee, dus je hebt 50 getallen. Begin met 001 om de nullen vooraan te behouden.",
+    faq2Q: "Kan hetzelfde getal twee keer vallen?",
+    faq2A: "Getrokken getallen doen niet meer mee. Met een reset komen alle getallen terug en blijft de geschiedenis bewaard.",
     faq3Q: 'Hoe sla ik de geschiedenis op?',
     faq3A: "Kies Excel in de geschiedenis voor een werkblad met winnaars en een met de totalen per ronde. Bij een trekking per prijs staat in het CSV-bestand ook per rij een winnaar met de bijbehorende prijs.",
     faq4Q: 'Zijn mijn gegevens veilig?',
@@ -1166,6 +1346,7 @@
     tabBasic: document.getElementById('tab-basic'),
     tabCustom: document.getElementById('tab-custom'),
     quickRanges: document.querySelectorAll('#draw-presets button'),
+    inpFirst: document.getElementById('input-range-start'),
     inpTotal: document.getElementById('input-total-balls'),
     inpDrawBasic: document.getElementById('input-draw-count'),
     inpCustomList: document.getElementById('custom-list'),
@@ -1278,6 +1459,90 @@
     ui.skipLabel=messages.finish;
   }
 
+  function setupResultView(sort) {
+    const button=(key,id)=>{
+      const element=document.createElement('button');
+      element.type='button';element.textContent=t(key);element.id=id;
+      return element;
+    };
+    const launch=ui.enlarge=button('enlarge','draw-enlarge');
+    launch.setAttribute('aria-haspopup','dialog');
+    sort.after(launch);
+    const dialog=document.createElement('dialog');
+    dialog.id='draw-screen';
+    dialog.dir=state.locale==='ar'?'rtl':'ltr';
+    dialog.dataset.clarityMask='true';
+    dialog.setAttribute('aria-labelledby','draw-screen-title');
+    const head=document.createElement('header'), title=document.createElement('h2');
+    title.id='draw-screen-title';title.dir='auto';
+    const close=button('closeView','draw-screen-close');
+    head.append(title,close);
+    const board=document.createElement('ol'),footer=document.createElement('footer');
+    const previous=button('previousPage','draw-screen-prev'),next=button('nextPage','draw-screen-next');
+    const page=document.createElement('output');
+    page.dir='ltr';page.setAttribute('aria-live','polite');
+    footer.append(previous,page,next);
+    dialog.append(head,board,footer);
+    document.body.append(dialog);
+    let labels=[],offset=0;
+    const perPage=12;
+    function show(start){
+      offset=start;
+      const slice=labels.slice(start,start+perPage);
+      previous.disabled=start===0;next.disabled=start+perPage>=labels.length;
+      page.textContent=(start/perPage+1)+' / '+Math.ceil(labels.length/perPage);
+      board.replaceChildren();
+      board.start=start+1;
+      board.style.setProperty('--columns',slice.length===1?1:slice.length<=4?2:slice.length<=9?3:4);
+      const len=Math.max(...slice.map(s=>s.length));
+      board.className=(len>6?'words ':len>3?'codes ':'')+(slice.length===1?'solo':'');
+      for(const label of slice){
+        const item=document.createElement('li'),value=document.createElement('bdi');
+        value.textContent=label;item.append(value);board.append(item);
+      }
+      board.scrollTop=0;
+    }
+    launch.onclick=()=>{
+      if(state.drawing||!state.currentResult.length)return;
+      // Use only public labels. Never read the private ticket/name lookup.
+      labels=orderedResults(state.currentResult).map(item=>item.label);
+      title.textContent=state.currentPrize||t('resultTitle');
+      footer.hidden=labels.length<=perPage;
+      show(0);
+      dialog.showModal();
+    };
+    previous.onclick=()=>{if(offset)show(offset-perPage)};
+    next.onclick=()=>{if(offset+perPage<labels.length)show(offset+perPage)};
+    close.onclick=()=>dialog.close();
+    dialog.onclose=()=>{labels=[];board.replaceChildren();title.textContent=''};
+    dialog.onkeydown=e=>{
+      if(e.key!=='ArrowLeft'&&e.key!=='ArrowRight')return;
+      e.preventDefault();
+      ((e.key==='ArrowLeft')===(dialog.dir==='rtl')?next:previous).click();
+    };
+  }
+
+  function setupDrawFeedback(){
+    const note=ui.problem=document.createElement('div');
+    note.id='draw-problem';note.hidden=true;
+    const message=ui.problemText=document.createElement('span');
+    message.id='draw-issue';message.setAttribute('role','status');
+    const fix=ui.adjust=document.createElement('button');
+    fix.type='button';
+    fix.onclick=()=>{
+      if(state.drawing||state.prizes||!state.availableIds.length)return;
+      const input=state.mode==='basic'?ui.inpDrawBasic:ui.inpDrawCustom;
+      input.value=String(Math.min(10000,state.availableIds.length));
+      renderSlots(state.currentResult);
+      input.focus({preventScroll:true});
+    };
+    note.append(message,fix);
+    ui.tabCustom.after(note);
+    for(const field of [ui.inpFirst,ui.inpTotal,ui.inpDrawBasic,ui.inpDrawCustom]){
+      field.setAttribute('aria-describedby','draw-issue');
+    }
+  }
+
   function setupDraw() {
     const grid = document.getElementById('lotto-controls-panel').parentNode;
     grid.classList.add('rp-lotto-grid');
@@ -1300,6 +1565,8 @@
     sort.className = 'rp-draw-actions';
     sort.innerHTML = '<button type="button" id="sort-order"></button><button type="button" id="sort-asc"></button>';
     ui.resultSlots.after(sort);
+    setupResultView(sort);
+    setupDrawFeedback();
     ui.btnSortOrder = sort.firstElementChild;
     ui.btnSortAsc = sort.lastElementChild;
     ui.btnCopy = document.getElementById('btn-copy');
@@ -1607,7 +1874,8 @@
       context.font = `bold ${this.r * 0.88}px Pretendard, system-ui, sans-serif`;
       context.textAlign = 'center';
       context.textBaseline = 'middle';
-      context.fillText([...this.label].slice(0, 4).join(''), this.x, this.y + 1, this.r * 1.65);
+      // When only part of a large drum fits, don't suggest only those tickets can win.
+      if(state.availableIds.length<=160 && this.label.length<=6)context.fillText(this.label, this.x, this.y + 1, this.r * 1.65);
     }
   }
 
@@ -1707,13 +1975,34 @@
     preparePool();
   }
 
+  // Keep numeric identity separate from the printed width of a ticket.
+  function readRange(first, last) {
+    const normalize = s => s.trim().replace(/[０-９٠-٩۰-۹०-९๐-๙]/g, ch => {
+      const code = ch.charCodeAt(0);
+      return String(code - [0xff10,0x0e50,0x0966,0x06f0,0x0660].find(n => code >= n));
+    });
+    const a = normalize(first), b = normalize(last);
+    if (!/^\d{1,6}$/.test(a) || !/^\d{1,6}$/.test(b)) return {error:'rangeDigits'};
+    const from = Number(a), to = Number(b), size = to - from + 1;
+    if (size <= 0) return {error:'rangeOrder'};
+    if (size > 10000) return {error:'rangeLimit'};
+    const width = Math.max(a.startsWith('0') ? a.length : 1, b.startsWith('0') ? b.length : 1);
+    return {pool:Array.from({length:size}, (_,i) => String(from+i).padStart(width,'0'))};
+  }
+
   function preparePool() {
     if(state.prizes||state.drawing)return;
     state.currentPrize='';
     state.pool = [];
     if (state.mode === 'basic') {
-      const total = ui.inpTotal.validity.valid && ui.inpTotal.value !== '' ? Number(ui.inpTotal.value) : 0;
-      for (let i = 1; i <= total; i++) state.pool.push(String(i));
+      const range = readRange(ui.inpFirst.value,ui.inpTotal.value);
+      state.rangeError=range.error;
+      state.pool=range.pool||[];
+      // Changing only the printed width must not put a winner back into the drum.
+      if(state.pool.length && state.used.basic.size){
+        const width=state.pool[0].startsWith('0')?state.pool[0].length:1;
+        state.used.basic=new Set(Array.from(state.used.basic,n=>String(Number(n)).padStart(width,'0')));
+      }
     } else {
       state.pool = customPool();
     }
@@ -1752,7 +2041,7 @@
     const {mode,pool,directory,history,prizes}=state;
     const basic=mode==='basic';
     const count=Number(ui.prizes?.regularCount?.(basic)??(basic?ui.inpDrawBasic:ui.inpDrawCustom).value);
-    const drawCount=Number.isSafeInteger(count)&&count>=1&&count<=(basic?100:10000)?count:1;
+    const drawCount=Number.isSafeInteger(count)&&count>=1&&count<=10000?count:1;
     return {mode,pool,used:state.used[mode],directory,history,prizes,drawCount,
       order:state.sortMode,speed:Number(ui.sliderSpeed.value),prize:state.currentPrize,
       last:state.currentResult.map(item=>item.label),customPresent:!!ui.inpCustomList.value.trim()};
@@ -1766,7 +2055,9 @@
     state.directory=null;
     ui.prizes?.update();
     // Files store just the active pool. Clear any stale values on the other tab.
-    ui.inpTotal.value=basic?String(data.pool.length):ui.inpTotal.defaultValue;
+    ui.inpFirst.value=basic?data.pool[0]:ui.inpFirst.defaultValue;
+    ui.inpTotal.value=basic?data.pool.at(-1):ui.inpTotal.defaultValue;
+    state.rangeError=null;
     ui.inpDrawBasic.value=basic?String(data.drawCount):ui.inpDrawBasic.defaultValue;
     ui.inpDrawCustom.value=basic?ui.inpDrawCustom.defaultValue:String(data.drawCount);
     const custom=basic?[]:data.pool;
@@ -1795,7 +2086,7 @@
   }
 
   function matchesRange(button) {
-    return ui.inpTotal.valueAsNumber===Number(button.dataset.pool) &&
+    return ui.inpFirst.value==='1' && ui.inpTotal.value===button.dataset.pool &&
       ui.inpDrawBasic.valueAsNumber===Number(button.dataset.picks);
   }
   function rangeLocked() {
@@ -1809,6 +2100,7 @@
   }
   function chooseRange(button) {
     if(rangeLocked()||matchesRange(button))return;
+    ui.inpFirst.value='1';
     ui.inpTotal.value=button.dataset.pool;
     ui.inpDrawBasic.value=button.dataset.picks;
     // Just like typing the numbers, a preset must keep prior winners excluded.
@@ -1817,17 +2109,29 @@
 
   function updateAvailability() {
     syncRanges();
-    const [, remaining, shortage] = drawLabels[state.locale] || drawLabels.en;
+    for(const input of [ui.inpFirst,ui.inpTotal])input.toggleAttribute('data-wide',input.value.trim().length>=6);
+    const [, remaining] = drawLabels[state.locale] || drawLabels.en;
     const count = getDrawCount();
     const left = state.availableIds.length;
     const finished=state.prizes?.length===0;
-    const error = finished?'':!state.pool.length ? (state.mode === 'custom' && !ui.inpCustomList.value.trim() ? '' : t('statusErrorNum')) :
-      !count ? t('statusErrorNum') :
-      left && count > left ? shortage : '';
+    const basic=state.mode==='basic';
+    const rangeError=basic&&state.rangeError;
+    const limit=Math.min(left,10000);
+    const invalid=!!left&&(!count||count>limit);
+    const exhausted=!!state.pool.length&&!left;
+    const error=finished?'':rangeError?t(rangeError):
+      exhausted?t('exhausted'):invalid?remaining+' '+left+' · '+t(basic?'labelDrawCount':'labelCustomDrawCount')+' 1–'+limit:'';
+    ui.inpFirst.disabled=rangeLocked();
+    ui.enlarge.hidden=!state.currentResult.length||state.drawing;
+    ui.problem.hidden=!error||state.drawing;
+    if(ui.problemText.textContent!==error)ui.problemText.textContent=error;
+    ui.adjust.hidden=!invalid||!!state.prizes;
+    ui.adjust.textContent=t('adjustCount').replace('{n}',String(limit));
+    for(const input of [ui.inpFirst,ui.inpTotal])input.setAttribute('aria-invalid',String(!!rangeError));
+    ui.inpDrawBasic.setAttribute('aria-invalid',String(basic&&invalid));
+    ui.inpDrawCustom.setAttribute('aria-invalid',String(!basic&&invalid));
     ui.remaining.textContent = remaining + ' ' + left + ' / ' + state.pool.length;
-    const done = state.currentResult.length ? t('statusDone') : '';
-    ui.statusBanner.textContent = state.drawing ? t('statusDrawing') : [done,error].filter(Boolean).join(' ');
-    ui.statusBanner.classList.toggle('rp-draw-error', !state.drawing && !!error);
+    ui.statusBanner.textContent = state.drawing ? t('statusDrawing') : '';
     for (const button of [ui.btnDraw, ui.btnDrawMobile]) {
       if (button) button.disabled = state.drawing || finished || !left || !!error;
     }
@@ -1839,7 +2143,7 @@
     ui.directory?.update();
     ui.files?.lock(state.drawing);
     const keep=document.getElementById('draw-file-hint');
-    if(keep)keep.hidden=!!state.prizes||!state.used[state.mode].size;
+    if(keep)keep.hidden=!!state.prizes||!left||state.mode==='basic'||!state.used.custom.size;
   }
 
   function getResultBallVisual(id) {
@@ -1850,7 +2154,7 @@
     const node = document.createElement('div');
     if (!item) {
       node.className = 'result-ball empty';
-      node.textContent = '?';
+      node.setAttribute('aria-hidden','true');
       return node;
     }
     const visual = getResultBallVisual(item.id);
@@ -1868,6 +2172,8 @@
 
     const target = ui.resultSlots.querySelector('.result-ball.empty');
     if (!target) return;
+    const bottom=target.getBoundingClientRect().bottom-ui.resultSlots.getBoundingClientRect().bottom;
+    if(bottom>0)ui.resultSlots.scrollTop+=bottom+4;
 
     const machineRect = ui.machineWrap.getBoundingClientRect();
     const targetRect = target.getBoundingClientRect();
@@ -1938,16 +2244,17 @@
 
   function renderSlots(results) {
     const list = orderedResults(results);
-    const slots = list.length && !state.drawing ? list.length : Math.min(getDrawCount(), 100);
+    const slots = list.length && !state.drawing ? list.length : Math.min(getDrawCount(), state.availableIds.length, 100);
     // A set of short codes (including 007) fits in one row on a phone.
     // Use the full pool so the animation and the finished draw use the same
     // slot geometry. A single longer label keeps the normal text list.
-    const custom = state.mode === 'custom';
+    const custom = state.mode === 'custom' || state.pool.at(-1)?.length>3;
     const shortCode = value => /^\d{1,3}$/.test(value);
     const compact = custom && state.pool.length > 0 && state.pool.every(shortCode)
       && list.every(item => shortCode(item.label));
     ui.resultSlots.classList.toggle('rp-list-slots', custom);
     ui.resultSlots.classList.toggle('rp-code-slots', compact);
+    ui.resultSlots.classList.toggle('rp-number-slots', custom && state.mode==='basic');
     ui.resultSlots.style.setProperty('--slots', Math.max(1, slots));
     ui.btnSortOrder.setAttribute('aria-pressed', String(state.sortMode === 'order'));
     ui.btnSortAsc.setAttribute('aria-pressed', String(state.sortMode === 'asc'));
@@ -2067,7 +2374,7 @@
     renderSlots([]);
 
     if (window.innerWidth < 1024) {
-      ui.resultSlots.parentNode.scrollIntoView({ block: 'nearest' });
+      ui.resultSlots.scrollIntoView({ block: 'nearest', behavior:'instant' });
     }
 
     const available = [...state.availableIds];
@@ -2201,7 +2508,7 @@
     ui.tabCustomBtn.addEventListener('click', () => switchTab('custom'));
 
     ui.quickRanges.forEach(button=>button.addEventListener('click',()=>chooseRange(button)));
-    ui.inpTotal.addEventListener('input', () => !state.drawing && preparePool());
+    for(const input of [ui.inpFirst,ui.inpTotal])input.addEventListener('input', () => !state.drawing && preparePool());
     for (const input of [ui.inpDrawBasic, ui.inpDrawCustom]) {
       input.addEventListener('input', () => { if (!state.drawing) renderSlots(state.currentResult); });
     }

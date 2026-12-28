@@ -27,8 +27,12 @@
     const basic=mode==='basic';
     if(!unique(pool)||!pool.length||!unique(used)||!unique(last)||!array(raw.history)||
       !(prize===''||valid(prize))||(!last.length&&prize))return null;
-    if(basic&&(pool.length>100||pool.some((v,i)=>v!==String(i+1))))return null;
-    if(!integer(drawCount,basic?100:MAX)||!integer(speed,3)||!['asc','order'].includes(order))return null;
+    if(basic){
+      const from=Number(pool[0]), width=pool[0].length;
+      if(!/^[0-9]{1,6}$/.test(pool[0])||from+pool.length-1>999999||
+         pool.some((v,i)=>v!==String(from+i).padStart(width,'0')))return null;
+    }
+    if(!integer(drawCount,MAX)||!integer(speed,3)||!['asc','order'].includes(order))return null;
     const roster=new Set(pool),excluded=new Set(used);
     if(used.some(code=>!roster.has(code))||last.some(code=>!excluded.has(code)))return null;
     const remaining=pool.length-used.length;

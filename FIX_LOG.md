@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-28
 
+### Direct number ranges and a large results view
+
+- Draw from two inclusive endpoints (0 through 999999, up to 10,000 values). Preserve leading zeros on tickets and in draw files. Keep numeric winners excluded across formatting changes. Show a count adjustment when fewer entries remain than requested.
+- Add a keyboard-accessible large results view in the selected order, 12 per page. Use public results only. Keep the Excel roster and prize workflows, simplify the empty screen, and align the history tools.
+- Checked 18 locales at 12 viewport sizes with synthetic tickets, including masked names, file restore and paging. Exercised ordinary and quick draws on a phone layout. Added regression coverage for localized digits, padding, invalid ranges and file validation.
+
 ### Multi-spin draws and wheel instructions
 
 - Keep the three-column wheel, paste handling and single-spin controls. Run multi-spin rounds on the same decelerating wheel. Remove matching names after each win, finish the current spin on stop, and let users restore the roster or export just this series.

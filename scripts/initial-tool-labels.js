@@ -28,6 +28,20 @@ function readyDraw(html,lang){
   html=html.replace(/<!--range-presets-->[\s\S]*?<!--\/range-presets-->/g,'')
     .replace(/<div id="tab-basic"[^>]*>/,tag=>tag+picker);
   if(!html.includes('id="draw-presets"'))throw Error('Missing range presets '+lang);
+  const {asset}=require('./event-page');
+  const css=asset('/assets/css/number-draw.css');
+  html=html.replace(/<link rel="stylesheet" href="\/assets\/css\/number-draw\.css[^"]*">/g,'')
+    .replace('</head>','<link rel="stylesheet" href="'+css+'"></head>');
+  // Render the same input order before and after the draw script starts.
+  const field=(id,label,value,caption,type)=>
+    '<div><label for="'+id+'" id="'+label+'">'+esc(caption)+'</label>'+
+    '<input type="'+type+'" id="'+id+'" inputmode="numeric" dir="ltr" autocomplete="off" '+
+    (type==='text'?'pattern="[0-9０-９٠-٩۰-۹०-९๐-๙]{1,6}"':'min="1" max="10000"')+' value="'+value+'"></div>';
+  const inputs=field('input-range-start','label-range-start','1',m.rangeFrom,'text')+
+    field('input-total-balls','label-total-balls','45',m.labelTotalBalls,'text')+
+    field('input-draw-count','label-draw-count','6',m.labelDrawCount,'number');
+  html=html.replace(/(<!--\/range-presets-->)[\s\S]*?(?=<div id="tab-custom")/,(_,end)=>end+inputs+'</div>\n');
+  if(!html.includes('id="input-range-start"'))throw Error('Missing start number '+lang);
   const text={
     'fullscreen-label':m.fullscreen,'fullscreen-hint-text':m.fullscreenHint,
     'tab-btn-basic':m.tabBasic,'tab-btn-custom':m.tabCustom,'custom-list-hint':m.tabCustom,

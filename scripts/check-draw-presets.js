@@ -34,11 +34,11 @@ for(const lang of ALL_LOCALES) {
   }
   const used=new Set(['7','29','45','99']);
   const state={mode:'basic',history:[17],currentResult:['7'],used:{basic:used}};
-  const ui={quickRanges:choices,inpTotal:field(45),inpDrawBasic:field(6)};
+  const ui={quickRanges:choices,inpFirst:field(1),inpTotal:field(45),inpDrawBasic:field(6)};
   let changes=0;
   const {chooseRange,syncRanges}=vm.runInNewContext(
     segment('function eligibleIds()', 'function syncCustomPoolSmooth')+
-    segment('function preparePool()', 'function switchTab(')+
+    segment('function readRange(', 'function switchTab(')+
     segment('function matchesRange(', 'function updateAvailability(')+
     '\n({chooseRange,syncRanges})',
     {state,ui,window:{PickDrawFile:require('../assets/js/draw-file')},initEngine(){changes++},renderSlots(){syncRanges()}}
@@ -74,3 +74,25 @@ for(const lang of ALL_LOCALES) {
   assert(choices.every(b=>b['aria-pressed']==='false'));
 }
 console.log('Number presets:',ALL_LOCALES.length,'locales,',passed,'range changes keep history and exclusions, manual input and locks.');
+
+// The printed range and the file loader must agree even across a width change.
+const {readRange}=vm.runInNewContext(segment('function readRange(', 'function preparePool(')+'\n({readRange})');
+const files=require('../assets/js/draw-file');
+for(const [a,b,first,last,size] of [
+  ['0','0','0','0',1],['001','010','001','010',10],['90','0100','0090','0100',11],
+  ['٠٠٧','٠١٠','007','010',4],['００７','010','007','010',4],['०१','३','01','03',3],
+  ['๐๑','๓','01','03',3],['999','1002','999','1002',4],['990000','999999','990000','999999',10000]
+]){
+  const pool=Array.from(readRange(a,b).pool);
+  assert.equal(pool.length,size);assert.equal(pool[0],first);assert.equal(pool.at(-1),last);
+  const record={mode:'basic',pool,used:new Set([last]),drawCount:size,speed:2,order:'order',last:[last],prize:'',history:[],prizes:null};
+  const loaded=files.unpack(files.pack(record));
+  assert.deepEqual(loaded.pool,pool);assert.equal(files.recover(loaded).availableIds.length,size-1);
+}
+for(const [a,b] of [['1',''],['-1','0'],['1e4','10001'],['0','10000'],['100','99'],['1.5','5'],['1000000','1000000']]){
+  assert(readRange(a,b).error);
+}
+for(const pool of [['01','3'],['1','1'],['999999','1000000'],['001','02'],['A'],['-1']]){
+  assert.equal(files.pack({mode:'basic',pool,used:new Set(),drawCount:1,speed:1,order:'order',last:[],prize:'',history:[],prizes:null}),null);
+}
+console.log('Range padding, localized digits, file round trips, limits and invalid ranges OK');

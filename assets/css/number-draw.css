@@ -1,0 +1,155 @@
+/* This stylesheet belongs to the number draw only. */
+#lotto-controls-panel #tab-basic.active {
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 7px;
+}
+#tab-basic #draw-presets {grid-column:1/-1}
+#lotto-controls-panel #tab-basic label {font-size:13px;line-height:1.35;margin-block-end:6px}
+#lotto-controls-panel #tab-basic input {
+  display:block;min-width:0;width:100%;height:46px;padding:0 3px;text-align:center;
+  border:1px solid #cfd6df;border-radius:9px;color:#151f30;background:#fff;
+  font-family:inherit;font-size:16px;font-weight:650;
+  font-variant-numeric:tabular-nums;appearance:textfield;
+}
+#tab-basic input::-webkit-inner-spin-button {appearance:none}
+#lotto-controls-panel #tab-basic input:disabled {color:#69788c;background:#f7f8fa}
+#lotto-controls-panel #tab-basic input[aria-invalid=true],
+#lotto-controls-panel #input-custom-draw-count[aria-invalid=true]{border-color:#ad372b}
+#lotto-controls-panel #draw-problem:not([hidden]){
+  display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 10px;
+  font-size:14px;line-height:1.5;color:#963221;overflow-wrap:anywhere;
+}
+#draw-problem button {text-decoration:underline;text-underline-offset:3px;color:#213857;font-weight:650;min-height:40px}
+#lotto-results-panel .pdraw-history-head {
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;
+  padding:10px 13px 12px;
+}
+#lotto-results-panel .pdraw-history-head h2 {padding-block:3px;min-width:0;gap:6px}
+#lotto-results-panel .pdraw-history-head h2 svg {flex-shrink:0}
+#lotto-results-panel .pdraw-history-head :is(#pdraw-excel,#btn-export,#draw-file-toggle) {
+  width:100%;margin:0;min-height:36px;padding-inline:5px;justify-content:center;border-radius:8px;
+  overflow-wrap:anywhere;white-space:normal;font-size:13px;line-height:1.35
+}
+#lotto-results-panel .pdraw-history-head #draw-file-toggle svg {flex-shrink:0}
+#lotto-results-panel .pdraw-history-head #draw-file-toggle {border:none;background:transparent;color:#364860}
+#lotto-results-panel .pdraw-history-head :is(#pdraw-excel,#btn-export):disabled {display:none}
+#lotto-results-panel .pdraw-history-head #draw-file-toggle:hover {background:#edf1f6}
+#lotto-results-panel .pdraw-history-head:has(#pdraw-excel:disabled) {grid-template-columns:1fr 1fr}
+#lotto-results-panel .pdraw-history-head:has(#pdraw-excel:disabled) #draw-file-toggle {justify-self:end;width:auto}
+#lotto-results-panel .rp-slots-header #btn-copy:disabled,
+#lotto-results-panel .rp-draw-actions:has(#sort-order:disabled) {display:none}
+#lotto-results-panel .rp-slots-header {min-height:36px}
+#lotto-results-panel #result-slots .result-ball.empty {
+  background:#f4f6f9;border:1px solid #e8edf3;color:transparent;position:relative
+}
+#lotto-results-panel #result-slots .result-ball.empty::after {
+  position:absolute;content:"";background:#99a6b7;height:2px;width:23%;border-radius:2px
+}
+#lotto-results-panel .result-ball:not(.empty) {color:#131e31!important}
+#lotto-results-panel #draw-enlarge {
+  width:100%;min-height:42px;padding:7px 10px;border:1px solid #c9d2de;
+  font-size:14px;line-height:1.35;font-weight:650;border-radius:9px;color:#233650;
+  background:#fff;overflow-wrap:anywhere
+}
+#lotto-results-panel #draw-enlarge:hover {background:#f1f5fa}
+#lotto-results-panel #draw-enlarge[hidden],#draw-screen [hidden],#draw-problem[hidden],#draw-problem button[hidden]{display:none}
+.rp-lotto-grid :is(button,input,textarea):focus-visible,#draw-screen button:focus-visible {
+  outline:2px solid #3266a6;outline-offset:2px
+}
+#lotto-stage-panel #status-banner:empty {display:none}
+#rp-draw-launch #btn-quick-draw svg {display:none}
+#lotto-controls-panel #draw-presets button {min-height:44px}
+#draw-screen {
+  position:fixed;inset:0;box-sizing:border-box;width:100vw;height:100vh;height:100dvh;
+  max-width:100%;max-height:100%;background:#fafbfc;color:#141e30;
+  border:none;margin:0;padding:clamp(14px,3vw,52px);overflow:hidden;
+  padding-block:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-bottom));
+  font-variant-numeric:tabular-nums
+}
+#draw-screen[open]{display:flex;flex-direction:column}
+html:has(#draw-screen[open]){overflow:hidden}
+#draw-screen header,#draw-screen footer{
+  position:static;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  background:transparent;padding:8px 0;margin:0;border:none;box-shadow:none;color:inherit
+}
+#draw-screen header {border-bottom:1px solid #dbe1e8}
+#draw-screen h2 {font-size:clamp(18px,2.5vw,34px);font-weight:670;line-height:1.3;overflow:auto;max-height:20dvh;overflow-wrap:anywhere}
+#draw-screen button {
+  flex-shrink:0;max-width:42%;overflow-wrap:anywhere;font:inherit;font-weight:600;
+  font-size:15px;color:inherit;background:#fff;padding:8px 16px;min-height:44px;
+  border:1px solid #c4cedb;border-radius:10px
+}
+#draw-screen button:hover:enabled{background:#e9eff5}
+#draw-screen button:disabled{opacity:.4}
+#draw-screen ol {
+  --cols:var(--columns);display:grid;min-height:0;flex:1;align-content:stretch;
+  grid-template-columns:repeat(var(--cols),minmax(0,1fr));list-style:none;
+  gap:1px;overflow:auto;margin:12px 0;padding:0;
+  font-size:clamp(34px,min(15dvh,53vw / var(--cols)),180px);
+  line-height:1.2;font-weight:720;letter-spacing:-.035em;
+}
+#draw-screen li {display:grid;place-items:center;overflow-wrap:anywhere;text-align:center;padding:8px}
+#draw-screen ol.codes {font-size:clamp(24px,min(14dvh,21vw / var(--cols)),150px)}
+#draw-screen ol.words {--cols:min(2,var(--columns));font-size:clamp(24px,4vw,70px);letter-spacing:0}
+#draw-screen ol.solo:not(.words) {font-size:min(34dvh,36vw)}
+#draw-screen ol.solo.codes {font-size:min(32dvh,19vw)}
+@media(max-width:660px){
+  #draw-screen ol {--cols:min(2,var(--columns));font-size:clamp(28px,min(8.2dvh,18vw),80px)}
+  #draw-screen ol.codes {font-size:min(7.5dvh,9vw)}
+  #draw-screen ol.words {--cols:1}
+  #draw-screen button {padding-inline:10px}
+  #lotto-results-panel .pdraw-history-head :is(#pdraw-excel,#btn-export,#draw-file-toggle) {min-height:44px}
+}
+@media(max-width:1023px){
+  #lotto-controls-panel #tab-basic.active {gap:10px 7px}
+  #lotto-controls-panel #tab-basic input {height:44px}
+  #lotto-results-panel #result-slots {scroll-margin-block:72px}
+  #lotto-controls-panel #rp-activity-invite {margin-block:0 6px;min-height:34px}
+  #lotto-controls-panel #draw-extras {margin-bottom:4px}
+  #lotto-controls-panel > div > div:last-child {padding-top:9px}
+  #lotto-results-panel .rp-draw-actions button {min-height:42px}
+}
+@media(min-width:1024px) and (max-width:1150px){
+  #lotto-controls-panel #tab-basic input {font-size:14px}
+}
+
+/* Keep the latest record visible even with all export controls available. */
+#lotto-results-panel #history-list {min-height:104px}
+#lotto-results-panel > div:last-child {min-height:fit-content}
+#lotto-results-panel #history-list {max-height:260px}
+#lotto-results-panel #result-slots.rp-number-slots {
+  grid-template-columns:repeat(min(3,var(--slots)),minmax(0,1fr));gap:6px
+}
+#lotto-results-panel #result-slots.rp-number-slots .result-ball {
+  font-size:15px;white-space:nowrap;letter-spacing:0;padding:10px 2px;min-height:44px
+}
+#lotto-results-panel .rp-slots-header #btn-copy{min-height:38px}
+#lotto-results-panel .rp-slots-header{gap:8px}
+#lotto-results-panel .rp-draw-actions{flex-wrap:wrap}
+#draw-screen ol li {min-width:0}
+#draw-screen ol li bdi {max-width:100%;overflow-wrap:anywhere}
+#draw-screen ol.codes li{padding-inline:2px}
+@media(min-width:1024px) and (max-width:1180px){
+  #lotto-results-panel #result-slots.rp-number-slots {grid-template-columns:repeat(min(2,var(--slots)),minmax(0,1fr))}
+}
+@media(max-width:370px){
+  #lotto-controls-panel #tab-basic.active input {font-size:16px}
+  #lotto-controls-panel #tab-basic.active {gap:9px 4px}
+}
+#guide .ticket-guide + .ticket-guide {margin-block-start:24px;padding-block-start:24px;border-top:1px solid #e6eaf0}
+#guide .ticket-guide h2 {text-wrap:pretty;overflow-wrap:anywhere}
+#guide .ticket-guide:lang(ko) h2 {word-break:keep-all}
+#guide .ticket-guide p {text-wrap:pretty}
+#lotto-controls-panel #tab-basic.active:has(input[data-wide]) {
+  grid-template-columns:minmax(0,1.15fr) minmax(0,1.15fr) minmax(0,1fr);
+}
+#lotto-controls-panel #tab-basic input[data-wide] {padding-inline:0;letter-spacing:-.03em}
+#lotto-controls-panel #tab-basic input[data-wide]:focus {letter-spacing:0}
+@media(min-width:1024px) and (max-width:1180px) {
+  #lotto-controls-panel #tab-basic.active:has(input[data-wide]) {grid-template-columns:repeat(2,minmax(0,1fr))}
+  #lotto-controls-panel #tab-basic.active:has(input[data-wide]) > div:last-child {grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:8px}
+  #lotto-controls-panel #tab-basic.active:has(input[data-wide]) #input-draw-count {width:46%}
+}
+@media(max-width:340px){
+  #lotto-controls-panel #tab-basic.active input[data-wide] {font-size:16px;letter-spacing:-.045em}
+  #lotto-results-panel #result-slots.rp-number-slots .result-ball {font-size:14px}
+}
