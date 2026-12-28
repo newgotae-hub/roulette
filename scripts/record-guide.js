@@ -7,14 +7,14 @@ function format(lang){
 }
 function guide(lang){
   const t=record[lang],s=seating[lang],r=examples[lang].record;
-  const data={...t,...format(lang),books:Object.keys(record).filter(k=>k!==lang).map(format)};
+  const data={...t,print:s.print,...format(lang),books:Object.keys(record).filter(k=>k!==lang).map(format)};
   const options=data.states.map((text,i)=>`<option value="${i}">${esc(text)}</option>`).join('');
   const meter=data.states.map((text,i)=>`<span>${esc(text)} <b id="rec-n${i}">0</b></span>`).join('');
   const button=(id,text,primary=false)=>`<button type="button" id="rec-${id}"${primary?' class="gp-primary"':''}>${esc(text)}</button>`;
   const scripts=['pick-paste','pick-workbook','record-sheet','pick-records'];
   return `<p class="gp-lead">${esc(t.intro)}</p>
 <section class="gp-box" id="records" aria-labelledby="rec-title" data-clarity-mask="true">
-<div class="gp-bar"><h2 id="rec-title">${esc(t.send)}</h2>${button('export',t.export,true)}</div>
+<div class="gp-bar"><h2 id="rec-title">${esc(t.send)}</h2><div class="gp-actions">${button('print',s.print)}${button('export',t.export,true)}</div></div>
 <div class="gp-summary" aria-live="polite">${meter}</div>
 <details id="rec-edit" open>
 <summary>${esc(t.add)}</summary>
@@ -40,4 +40,4 @@ function guide(lang){
 <script type="application/json" id="rec-copy">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>
 ${scripts.map(name=>'<script defer src="'+asset('/assets/js/'+name+'.js')+'"></script>').join('\n')}`;
 }
-module.exports={guide,copy:record};
+module.exports={guide,copy:record,style:"record-print"};

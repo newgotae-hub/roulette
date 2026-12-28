@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Print filtered prize claims
+
+- Print the complete filtered result across ledger pages with a signature column and no unrelated draft or controls. Preserve the existing all-rows XLSX action.
+
 ### Replay the second half of the alpine marble race
 
 - Follow the biggest position gain from the split, breaking ties by the finish order. Reuse the original simulation inputs and fixed steps, seek in short frame slices, restore the spectator choice and skip extra motion for reduced-motion users. No changes to physics, rankings or the other games.

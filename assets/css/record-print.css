@@ -1,0 +1,17 @@
+.rec-paper{display:none}
+#records .gp-bar .gp-actions{margin:0;flex-wrap:wrap}
+@media print{
+  body:has(> .rec-paper)>:not(.rec-paper){display:none!important}
+  body:has(> .rec-paper),html:has(.rec-paper){display:block!important;margin:0;padding:0;height:auto;overflow:visible;background:white}
+  .rec-paper{display:block;color:#111;font-size:10pt;line-height:1.35}
+  .rec-paper h1{font-size:15pt;margin:0 0 5mm;text-align:start;color:inherit}
+  .rec-paper table{table-layout:fixed;width:100%;border-collapse:collapse}
+  .rec-paper thead{display:table-header-group}
+  .rec-paper tr{break-inside:avoid}
+  .rec-paper :is(th,td){border:1px solid #888;padding:1.4mm;text-align:start;overflow-wrap:anywhere;white-space:pre-wrap;height:9mm}
+  .rec-paper th{font-size:9pt;border-bottom:2px solid #333}
+  .rec-paper th:first-child{width:9%}
+  .rec-paper th:nth-child(2){width:22%}
+  .rec-paper th:nth-child(3){width:15%}
+  .rec-paper th:nth-child(4){width:20%}
+}

@@ -38,9 +38,45 @@
     $('footer').hidden=!rows.length&&!prior;
     return info;
   }
+  function printCount(total){
+    $('print').disabled=!total;
+    $('print').textContent=t.print+' ('+fmt(total)+')';
+  }
+  // Build the complete filtered sheet only while printing. Never print draft input or unrelated rows.
+  let paper;
+  function clearPaper(){
+    paper?.remove();paper=null;
+  }
+  function preparePaper(){
+    clearPaper();
+    if(!rows.length)return;
+    const ids=matches();
+    paper=node('section',undefined,'rec-paper');
+    paper.setAttribute('data-clarity-mask','true');
+    paper.append(node('h1',t.title+' ('+fmt(ids.length)+')'));
+    if(!ids.length)paper.append(node('p',t.empty));
+    else{
+      const table=node('table'),head=table.createTHead().insertRow(),body=table.createTBody();
+      for(const label of [...t.headers,t.sign]){
+        const th=node('th',label);th.scope='col';head.append(th);
+      }
+      for(const i of ids){
+        const [draw,id,time,gift,status]=rows[i],tr=body.insertRow();
+        for(const v of [fmt(draw),id,time,gift,t.states[status],'']){
+          tr.insertCell().append(node('bdi',v));
+        }
+      }
+      paper.append(table);
+    }
+    document.body.append(paper);
+  }
+  window.addEventListener('beforeprint',preparePaper);
+  window.addEventListener('afterprint',clearPaper);
+  $('print').onclick=()=>{if(matches().length)window.print()};
   function refresh(){
     editing=null;
     const {duplicates}=counters(),ids=matches(),total=ids.length;
+    printCount(total);
     page=Math.max(0,Math.min(page,Math.ceil(total/pageSize)-1));
     const first=page*pageSize,stop=Math.min(total,first+pageSize);
     $('page').textContent=(total?fmt(first+1)+'–'+fmt(stop):'0')+' / '+fmt(total);
@@ -60,6 +96,7 @@
       prize.oninput=()=>{
         if(editing!==prize){checkpoint();editing=prize}
         rows[i]=[draw,id,time,prize.value,rows[i][4]];
+        if($('search').value.trim())printCount(matches().length);
       };
       prize.onblur=()=>{editing=null};
       const choose=rowControl(node('select'),t.claim,id);
