@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Export classroom jobs as a three-sheet workbook
+
+- Include a dated roster, counts and a filterable list by name in Excel. Keep team members private and preserve manual swaps when correcting an invalid day count.
+
 ### Keep selected classmates apart during classroom shuffles
 
 - Apply optional pair exclusions alongside locked seats, aisles and prior-seat rules. Keep pairs out of numbered displays, print and saved files. Verify 2,048 additional room cases against enumeration.

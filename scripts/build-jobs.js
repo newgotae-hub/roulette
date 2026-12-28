@@ -5,10 +5,10 @@ const seats=require('./seating-copy.json'),labels=require('./jobs-copy.json');
 const copy={};
 for(const [lang,text] of Object.entries(labels)){
   const {members,teamLink,original}=bracket[lang],{shuffle,range}=presentation[lang];
-  copy[lang]={...text,members,teamLink,original,shuffle,range,roster:seats[lang].roster,exampleTeams:seats[lang].names.slice(0,12)};
+  copy[lang]={...text,fail:require('./team-editor-copy.json')[lang].fail,members,teamLink,original,shuffle,range,roster:seats[lang].roster,exampleTeams:seats[lang].names.slice(0,12)};
 }
 generate({
-  slug:'classroom-jobs',copy,category:'EducationalApplication',css:['pick-jobs'],scripts:['jobs-engine','pick-jobs'],
+  slug:'classroom-jobs',copy,category:'EducationalApplication',css:['pick-jobs'],scripts:['pick-workbook','jobs-engine','pick-jobs'],
   view(ctx){
     const {t}=ctx;
     const controls=`<div class="ev-options jb-roles">
@@ -19,11 +19,11 @@ generate({
 <section id="jb-panel" class="ev-panel" aria-label="${esc(t.title)}">
 <div class="ev-toolbar">
 <label class="jb-title">${icon('pencil-line',17)}<input id="jb-caption" dir="auto" maxlength="100" autocomplete="off" placeholder="${esc(t.caption)}" aria-label="${esc(t.caption)}"></label>
-<div class="ev-actions">${button('jb-undo',t.undo,'rotate-ccw',true)}${fileControls(t)}</div>
+<div class="ev-actions">${button('jb-undo',t.undo,'rotate-ccw',true)}${fileControls(t,button('jb-excel','Excel','download'))}</div>
 </div>
 <div id="jb-settings">
 <label>${esc(t.start)}<input id="jb-start" type="date" required min="1900-01-01" max="2197-12-31"></label>
-<label>${esc(t.days)}<input id="jb-days" type="number" required inputmode="numeric" min="1" max="60"></label>
+<label>${esc(t.days)}<input id="jb-days" aria-describedby="jb-error" type="number" required inputmode="numeric" min="1" max="60"></label>
 <div role="group" aria-labelledby="jb-week-label"><div id="jb-week-label">${esc(t.week)}</div><div id="jb-week"></div></div>
 </div>
 <div id="jb-excluded"></div>

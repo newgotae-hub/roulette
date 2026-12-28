@@ -123,3 +123,7 @@
   #jb-print-table tr>:first-child{width:40mm;text-align:start;padding-inline-start:2mm}
   #jb-print-table th{background:#f0f3f6;color:#182233}
 }
+
+#jb-panel .ev-files{flex-wrap:wrap}
+#jb-excel{min-height:44px;color:#164d42}
+@media(max-width:430px){#jb-panel #jb-excel{grid-column:1/-1;grid-row:2}}

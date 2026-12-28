@@ -84,7 +84,7 @@
   caption.oninput=()=>{state={...state,caption:caption.value};if(plan)printTable()};
   start.onchange=()=>{remember();state={...state,start:start.value};render()};
   days.onchange=()=>{
-    const value=days.valueAsNumber,discard=state.changes.some(([i])=>i>=value*state.roles.length);
+    const value=days.valueAsNumber,discard=days.validity.valid&&state.changes.some(([i])=>i>=value*state.roles.length);
     const next={...state,days:value,changes:discard?[]:state.changes};
     if(discard)load(state);
     change(next,discard);
@@ -201,6 +201,33 @@
     if(mode==='day')return [[t.date,...jobs],[plan.calendar[current],...plan.rows[current].map(id=>names[id])]];
     return [[t.date,...jobs],...plan.rows.map((row,i)=>[plan.calendar[i],...row.map(id=>names[id])])];
   }
+  $('jb-excel').onclick=()=>{
+    if(!plan)return;
+    const rtl=lang==='ar';
+    const schedule={
+      sheetName:t.schedule,rtl,columns:[t.date,...jobs],widths:[18,...jobs.map(()=>24)],
+      rows:plan.rows.map((row,i)=>[plan.calendar[i],...row.map(id=>names[id])])
+    };
+    const counts={
+      sheetName:state.teams?t.teamCounts:t.counts,rtl,columns:[t.jobName,...jobs,t.total],
+      widths:[28,...jobs.map(()=>18),16],numericColumns:Array.from({length:jobs.length+1},(_,i)=>i+1),
+      rows:names.map((name,i)=>[name,...plan.counts[i],plan.totals[i]])
+    };
+    // Group by roster identity, then by date. Team members are never exported.
+    const groups=names.map(()=>[]);
+    plan.rows.forEach((day,i)=>day.forEach((id,j)=>{
+      const line=[names[id],plan.calendar[i],jobs[j]];
+      if(state.caption)line.push(state.caption);
+      groups[id].push(line);
+    }));
+    const assignments={
+      sheetName:t.byName,rtl,columns:[t.jobName,t.date,t.duty,...(state.caption?[t.caption]:[])],
+      widths:[28,18,26,30],rows:groups.flat()
+    };
+    try{
+      PickWorkbook.download({sheets:[schedule,counts,assignments]},'Randomly-Pick-'+plan.calendar[0]);
+    }catch{window.alert(t.fail)}
+  };
   function printTable(){
     $('jb-print-title').textContent=[state.caption,viewTitle(),$('jb-dates').textContent].filter(Boolean).join(' · ');
     const table=$('jb-print-table'),[head,...rows]=sheet();
@@ -236,10 +263,11 @@
     $('ev-validation').textContent=$('ev-validation').hidden?'':t.range;
     const error=$('jb-error');
     error.textContent=!J.dates(state)?t.dateError:!J.labels(state.roles,J.maxJobs)||state.roles.length>state.names.length?t.roleError:'';
+    days.setAttribute('aria-invalid',String(!days.validity.valid));
     error.hidden=!error.textContent||!state.names.length;
     $('jb-result').hidden=!plan;
     $('jb-undo').disabled=!history.length;
-    for(const id of ['jb-shuffle','jb-original','ev-print','ev-csv','ev-save'])$(id).disabled=!plan;
+    for(const id of ['jb-shuffle','jb-original','ev-print','ev-csv','ev-save','jb-excel'])$(id).disabled=!plan;
     if(!plan){
       $('jb-print-title').textContent='';$('jb-print-table').replaceChildren();
       $('jb-table').replaceChildren();$('jb-detail').replaceChildren();return;
