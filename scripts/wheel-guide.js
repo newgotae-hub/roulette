@@ -11,7 +11,7 @@ function refine(html,lang){
   const obsolete=[2,7];
   let page=html.replace(/<script type="application\/json" id="rp-copy">([^<]+)<\/script>/,(_,raw)=>{
     const {prev:previousSlice,next:nextSlice}=require('./record-copy.json')[lang];
-    const copy=Object.assign(JSON.parse(raw),guide,{series,previousSlice,nextSlice,locate:require("./wheel-locate.json")[lang],undoPaste:require('./wheel-undo-paste.json')[lang],excludeName:require('./wheel-exclude-name.json')[lang],matchesOnly:require('./wheel-matches-copy.json')[lang],historyScope:require('./wheel-history-copy.json')[lang],clearLog:require('./wheel-clear-copy.json')[lang],odds:require('./wheel-odds-copy.json')[lang]});
+    const copy=Object.assign(JSON.parse(raw),guide,{series,previousSlice,nextSlice,enlarge:require('./wheel-enlarge.json')[lang],locate:require('./wheel-locate.json')[lang],undoPaste:require('./wheel-undo-paste.json')[lang],excludeName:require('./wheel-exclude-name.json')[lang],matchesOnly:require('./wheel-matches-copy.json')[lang],historyScope:require('./wheel-history-copy.json')[lang],clearLog:require('./wheel-clear-copy.json')[lang],odds:require('./wheel-odds-copy.json')[lang]});
     delete copy.guideSubtitle;
     for(const i of obsolete){
       delete copy['faq'+i+'Q'];

@@ -512,3 +512,25 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-locate span{font-size:14px;font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
 #rp-locate button:focus-visible,#rp-odds .rp-find-entry:focus-visible{outline:2px solid #406695;outline-offset:-2px}
 #roster-card:has(#rp-locate:not([hidden])){scroll-margin-block:12px}
+
+/* Optional wheel-only view. All dialogs keep native top-layer focus handling. */
+#roulette :is(#rp-zoom,#rp-zoom-exit){position:absolute;inset-block-start:3px;inset-inline-end:0;display:grid;place-items:center;z-index:4;width:44px;height:44px;border-radius:12px;color:#53627a;background:#fff}
+#roulette :is(#rp-zoom,#rp-zoom-exit):hover{background:#edf2f7;color:var(--rp-ink)}
+#roulette :is(#rp-zoom,#rp-zoom-exit):focus-visible{outline:2px solid #37587b;outline-offset:-2px}
+#roulette #rp-zoom[hidden],#roulette #rp-wheel-view #rp-zoom{display:none}
+#roulette #rp-wheel-view{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;max-height:none;padding:0;border:0;border-radius:0;background:#fff;overflow:auto;overscroll-behavior:contain;animation:none;box-shadow:none}
+#rp-wheel-view::backdrop{background:white}
+html:has(#rp-wheel-view[open]){overflow:hidden}
+#roulette #rp-zoom-exit{inset-block-start:max(6px,env(safe-area-inset-top));inset-inline-end:10px;border:1px solid #dae1ea}
+#rp-wheel-view .rp-stage{min-height:100%;padding:5dvh 0 calc(64px + env(safe-area-inset-bottom));grid-template-rows:1fr;box-sizing:border-box}
+#roulette #rp-wheel-view .rp-disc{width:min(95vw,calc(89dvh - 64px - env(safe-area-inset-bottom)),1050px);min-width:160px}
+#roulette #rp-wheel-view .rp-stage-bar{width:min(94%,840px);margin-inline:auto;bottom:calc(8px + env(safe-area-inset-bottom))}
+#rp-wheel-view #rp-pointer-name,#rp-wheel-view #winner-banner[data-tone=winner]{font-size:clamp(17px,3vw,32px)}
+#rp-wheel-view #spin-button{font-size:clamp(17px,min(5vw,4dvh),38px)}
+#rp-wheel-view #spin-button[disabled]{font-size:clamp(13px,min(4vw,3dvh),26px)}
+
+@media(max-aspect-ratio:4/5){
+  #rp-wheel-view .rp-stage{align-content:center;grid-template-rows:auto 52px;gap:clamp(18px,4dvh,36px);padding:calc(54px + env(safe-area-inset-top)) 0 calc(12px + env(safe-area-inset-bottom))}
+  #roulette #rp-wheel-view .rp-disc{width:min(95vw,calc(91dvh - 128px - env(safe-area-inset-top) - env(safe-area-inset-bottom)),880px)}
+  #roulette #rp-wheel-view .rp-stage-bar{position:relative;inset:auto;width:min(94%,650px);min-height:52px}
+}

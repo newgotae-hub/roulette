@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Add a wheel-only view for shared displays
+
+- Move the active dial into a native dialog while leaving the roster editor and past records outside. Keep the same spin, pointer and series controls, and restore the layout after device rotation.
+
 ### Export classroom jobs as a three-sheet workbook
 
 - Include a dated roster, counts and a filterable list by name in Excel. Keep team members private and preserve manual swaps when correcting an invalid day count.

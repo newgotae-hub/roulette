@@ -92,7 +92,7 @@
   const compact=matchMedia('(max-width:630px)');
   function arrange(){
     if(compact.matches){
-      stage.after(settings);
+      (slot.isConnected?slot:stage).after(settings);
       settings.setAttribute('role','group');
       settings.setAttribute('aria-label',L[5]);
     }else{
@@ -101,6 +101,42 @@
     }
   }
   stage.before(editor);
+  // Reuse the live wheel. A second canvas could disagree with the pointer,
+  // duplicate a spin or lose a pending exclusion on the way back.
+  const projector=document.createElement('dialog'),slot=document.createComment('wheel');
+  const enlarge=document.createElement('button'),leave=document.createElement('button');
+  projector.id='rp-wheel-view';
+  projector.setAttribute('aria-label',copy.enlarge);
+  for(const [button,id,label,icon] of [[enlarge,'rp-zoom',copy.enlarge,'maximize'],[leave,'rp-zoom-exit',L[8],'x']]){
+    button.type='button';button.id=id;button.title=label;
+    button.setAttribute('aria-label',label);button.innerHTML=say(icon,20);
+  }
+  enlarge.setAttribute('aria-haspopup','dialog');
+  enlarge.setAttribute('aria-controls',projector.id);
+  stage.append(enlarge);projector.append(leave);app.append(projector);
+  function returnWheel(){
+    if(!slot.isConnected)return;
+    slot.replaceWith(stage);arrange();draw();
+  }
+  function dismissView(){
+    if(projector.open)projector.close();
+    returnWheel();
+  }
+  enlarge.onclick=()=>{
+    if(projector.open||state.busy||pendingAward||!state.entries.length)return;
+    hidePeek();
+    stage.before(slot);projector.append(stage);
+    projector.showModal();draw();
+    $('spin-button').focus({preventScroll:true});
+  };
+  leave.onclick=dismissView;
+  projector.onclose=()=>{
+    if(projector.open)return;
+    returnWheel();
+    if(document.activeElement===document.body||document.activeElement===leave){
+      (state.entries.length?enlarge:text).focus({preventScroll:true});
+    }
+  };
   arrange();
   compact.addEventListener?.('change',arrange);
   const spinLabel=$('spin-button').querySelector('span'), readyLabel=spinLabel.textContent;
@@ -650,6 +686,7 @@
   let positions=new Map(),hits=[],hit=-1;
   function indexText(){
     positions=new Map();
+    if(projector.open)return;
     const raw=text.value,cells=text.dataset.sheet==='1'||/[\t\n]/.test(raw);
     const parts=cells?/[^\t\n]+/gu:/[^\s,;|/\\·•ㆍ،，、]+/gu;
     let i=0;
@@ -962,6 +999,7 @@
     if(updateText)paste.replace(text,state.raw,example);
     lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions};
     const count=state.entries.length;tally.textContent=count;
+    enlarge.hidden=!count||state.busy;
     inspect.disabled=state.busy||!count;
     inspect.setAttribute('aria-label',count+' · '+oddsTitle);
     if(!listError.hidden && (count || updateText))setListError(false);
@@ -980,7 +1018,7 @@
   }
   const pasteHere=paste.bind(text,$('rp-import'));
   document.addEventListener('paste',e=>{
-    if(state.busy||award.open||e.defaultPrevented||e.target.isContentEditable||e.target.closest('input,textarea,select,dialog')||app.getBoundingClientRect().bottom<0)return;
+    if(projector.open||state.busy||award.open||e.defaultPrevented||e.target.isContentEditable||e.target.closest('input,textarea,select,dialog')||app.getBoundingClientRect().bottom<0)return;
     if(!text.dataset.example)text.setSelectionRange(text.value.length,text.value.length);
     pasteHere(e);if(e.defaultPrevented)text.scrollIntoView({block:'nearest'});
   });
@@ -1066,6 +1104,7 @@
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
     review.disabled=busy;
+    enlarge.hidden=busy||!state.entries.length;
     inspect.disabled=busy||!state.entries.length;
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
     filePanel?.lock(busy);
@@ -1157,7 +1196,7 @@
   launch.onclick=()=>{
     if(state.busy||pendingAward||award.open||report.open)return;
     const n=new Set(state.entries).size;
-    if(!n){setListError(true);return}
+    if(!n){dismissView();setListError(true);return}
     amount.max=String(n);
     amount.value=String(Math.min(3,n));
     $('rp-series-limit').textContent=n===1?'1':'1 – '+n.toLocaleString(lang);
@@ -1330,7 +1369,7 @@
     else requestAnimationFrame(frame);
   }
   function revealDial(){
-    if(innerWidth>960)return;
+    if(projector.open||innerWidth>960)return;
     const {bottom}=stage.querySelector('.rp-disc').getBoundingClientRect();
     const {top}=stage.querySelector('.rp-pointer').getBoundingClientRect();
     if(bottom-top+16>innerHeight)return;
@@ -1340,7 +1379,7 @@
   function spin(){
     if(state.busy||pendingAward||award.open||setup.open||report.open||odds.open||detail.open)return;
     const n=state.entries.length;
-    if(!n){setListError(true);return}
+    if(!n){dismissView();setListError(true);return}
     document.dispatchEvent(new Event('rp:tool-start'));
     lock(true);revealDial();sayStatus(copy.spinning);chime([440,554,659]);
     const auto=exclude.checked,seconds=Number($('spin-duration').value);
@@ -1389,11 +1428,12 @@
     if(award.open)award.close();
     if(action==='again'&&state.entries.length){spin();return}
     if(action==='history'){
+      dismissView();
       log.focus({preventScroll:true});
       $('history-card').scrollIntoView({block:'nearest'});
       return;
     }
-    const target=state.entries.length?$('spin-button'):$('winner-banner');
+    const target=state.entries.length?$('spin-button'):projector.open?leave:$('winner-banner');
     target.focus({preventScroll:true});
     target.scrollIntoView({block:'nearest'});
   }
