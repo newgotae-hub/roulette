@@ -95,6 +95,70 @@
     render();
   }
   const minSize=key=>Math.max(1,...[...fixed].map(k=>key==='rows'?Math.floor(k/10)+1:k%10+1));
+  // Search displayed roster IDs, never a hidden name in number-only mode.
+  const finder=$('seat-finder'),findButton=$('seat-find'),query=$('seat-query');
+  const previous=$('seat-prev'),next=$('seat-next'),summary=$('seat-match');
+  const findCaption=document.createElement('span');findButton.append(findCaption);
+  let activeID=null,found=[],privateMode=false;
+  function dismissFind(){
+    finder.hidden=true;findButton.setAttribute('aria-expanded','false');
+    query.value='';summary.textContent='';activeID=null;found=[];
+    grid.querySelector('.located')?.classList.remove('located');
+  }
+  function locate(delta=0,jump=false){
+    const numbers=$('numbers').checked;
+    if(privateMode!==numbers||!students.size) dismissFind();
+    privateMode=numbers;
+    findButton.disabled=!students.size;
+    findButton.title=numbers?t.findNumber:t.findName;
+    findCaption.textContent=findButton.title;
+    findButton.setAttribute('aria-label',findButton.title);
+    query.placeholder=findButton.title;query.setAttribute('aria-label',findButton.title);
+    if(finder.hidden)return;
+    const lang=document.documentElement.lang;
+    const fold=s=>s.trim().normalize('NFC').toLocaleLowerCase(lang);
+    const term=fold(query.value);
+    found=[];
+    grid.querySelector('.located')?.classList.remove('located');
+    if(term){
+      const code=numbers?term.replace(/^#/,'').replace(/[０-９٠-٩۰-۹०-९๐-๙]/g,c=>{
+        const n=c.charCodeAt(0);
+        return String(n-[0xff10,0x660,0x6f0,0x966,0xe50].find(base=>n>=base&&n<=base+9));
+      }):'';
+      for(const [id,label] of display){
+        if(numbers?/^\d+$/.test(code)&&Number(label.slice(1))===Number(code):fold(label).includes(term))found.push(id);
+      }
+    }
+    next.disabled=previous.disabled=found.length<2;
+    $('seat-jump').disabled=true;
+    if(!found.length){
+      activeID=null;summary.textContent=term?t.noMatches:'';return;
+    }
+    const i=(Math.max(0,found.indexOf(activeID))+delta+found.length)%found.length;
+    activeID=found[i];
+    const target=Array.from(grid.children).find(el=>slots[el.dataset.pos]===activeID);
+    summary.textContent=[found.length>1?(i+1)+' / '+found.length:'',target?.title||t.waiting+' · '+display.get(activeID)].filter(Boolean).join(' · ');
+    $('seat-jump').disabled=!target;
+    target?.classList.add('located');
+    if(target&&jump)target.scrollIntoView({block:'center',inline:'center',behavior:'instant'});
+    else if(target){
+      const pane=grid.parentElement,b=target.getBoundingClientRect(),v=pane.getBoundingClientRect();
+      if(b.left<v.left+5||b.right>v.right-5)pane.scrollBy({left:b.left+b.width/2-v.left-v.width/2,behavior:'instant'});
+    }
+  }
+  findButton.onclick=()=>{
+    if(!finder.hidden){dismissFind();return}
+    finder.hidden=false;findButton.setAttribute('aria-expanded','true');
+    locate();query.focus();
+  };
+  query.oninput=()=>{activeID=null;locate()};
+  previous.onclick=()=>locate(-1);next.onclick=()=>locate(1);
+  $('seat-jump').onclick=()=>{if(activeID!==null){query.blur();locate(0,true)}};
+  query.onkeydown=e=>{
+    if(e.isComposing)return;
+    if(e.key==='Escape'){e.preventDefault();dismissFind();findButton.focus()}
+    if(e.key==='Enter'){e.preventDefault();$('seat-jump').click()}
+  };
   function render(){
     const keys=positions(),capacity=keys.length-blocked.size;
     const focus=document.activeElement?.dataset?.pos,numbers=$('numbers').checked;
@@ -152,7 +216,7 @@
       if(lock)seat.append(modes[1].querySelector('svg').cloneNode(true));
       if(flipped)fragment.prepend(seat);else fragment.append(seat);
     }
-    grid.replaceChildren(fragment);
+    grid.replaceChildren(fragment);locate();
     if(focus!==undefined)grid.querySelector('[data-pos="'+focus+'"]')?.focus({preventScroll:true});
   }
   function setMode(value){mode=value;selected=null;render()}
@@ -228,6 +292,7 @@
     $('shuffle').focus();
   };
   function fill(names,sample=false){
+    dismissFind();
     if(sample){rows=4;cols=6;blocked.clear();flipped=false}
     editing=false;
     separate=[];
@@ -329,7 +394,7 @@
     $('hint').textContent='Ctrl + V / ⌘ V · '+t.hint;
   };
   document.addEventListener('paste',e=>{
-    if(e.defaultPrevented||document.querySelector('dialog[open]')||$('numbers').checked||e.target.type==='number')return;
+    if(e.target===query||e.defaultPrevented||document.querySelector('dialog[open]')||$('numbers').checked||e.target.type==='number')return;
     const raw=e.clipboardData?.getData('text/plain');
     if(!raw?.trim())return;
     const cell=/<table\b|urn:schemas-microsoft-com:office:excel/i.test(e.clipboardData.getData('text/html'));

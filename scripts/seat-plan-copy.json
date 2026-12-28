@@ -13,7 +13,8 @@
     "tipFile": "다음 달에도 같은 반이라면 명단을 포함해 JSON 파일로 저장하세요. 이름과 고정석이 담겨 있으니 선생님만 보관하세요. 다른 반과 교실을 같이 쓰면 빈 교실 양식에 행·열, 통로, 칠판 방향만 남겨 두고 새 명단을 붙여넣으세요.",
     "expand": "늘리기",
     "limit": "한 교실에 최대 120명까지 배치할 수 있어요.",
-    "reopen": "최대 크기에서도 자리가 {n}개 부족해요. 비워 둔 자리를 풀어 주세요."
+    "reopen": "최대 크기에서도 자리가 {n}개 부족해요. 비워 둔 자리를 풀어 주세요.",
+    "findNumber": "번호 검색"
   },
   "en": {
     "move": "Avoid the same seat",
@@ -29,7 +30,8 @@
     "tipFile": "For the same class next month, save a JSON file with names and locked seats. Keep it private. For another class, save an empty room with the same rows, columns, aisles and board position, then paste a fresh roster.",
     "expand": "Expand to",
     "limit": "A classroom can seat up to 120 students.",
-    "reopen": "Even at full size, you need {n} more seats. Reopen some blocked seats."
+    "reopen": "Even at full size, you need {n} more seats. Reopen some blocked seats.",
+    "findNumber": "Search by number"
   },
   "ja": {
     "move": "前回と同じ席を避ける",
@@ -45,7 +47,8 @@
     "tipFile": "来月も同じクラスで使う場合は名簿と固定席を含むJSONファイルを保存し、先生の手元で保管してください。別のクラスでは行・列、通路、黒板の位置を残した空の教室に新しい名簿を貼り付けます。",
     "expand": "広げる",
     "limit": "1教室に配置できるのは120人までです。",
-    "reopen": "最大まで広げてもあと{n}席必要です。使用しない席の指定を解除してください。"
+    "reopen": "最大まで広げてもあと{n}席必要です。使用しない席の指定を解除してください。",
+    "findNumber": "番号検索"
   },
   "zh-cn": {
     "move": "避开上次的座位",
@@ -61,7 +64,8 @@
     "tipFile": "下个月同一个班再换座时，可以打开含名单和固定座位的 JSON 文件，请由老师妥善保管。多个班共用一间教室时，可以保存空教室模板，保留行列、过道和黑板方向，再粘贴新名单。",
     "expand": "扩大到",
     "limit": "每间教室最多容纳120人。",
-    "reopen": "扩大到最大尺寸后仍缺{n}个座位。请解除部分座位的禁用状态。"
+    "reopen": "扩大到最大尺寸后仍缺{n}个座位。请解除部分座位的禁用状态。",
+    "findNumber": "搜索编号"
   },
   "zh-tw": {
     "move": "避開上次的座位",
@@ -77,7 +81,8 @@
     "tipFile": "下個月同班再換座位時，可開啟含名單與固定座位的 JSON 檔，請由老師妥善保管。多個班共用教室時，儲存空教室範本便能保留列、欄、走道和黑板位置，再貼上新名單。",
     "expand": "擴大至",
     "limit": "每間教室最多容納120人。",
-    "reopen": "擴大到最大尺寸後仍缺{n}個座位。請重新開放部分停用的座位。"
+    "reopen": "擴大到最大尺寸後仍缺{n}個座位。請重新開放部分停用的座位。",
+    "findNumber": "搜尋號碼"
   },
   "es": {
     "move": "Evitar el mismo asiento",
@@ -93,7 +98,8 @@
     "tipFile": "Para el mes que viene, guarda el archivo JSON con los nombres y asientos fijos y mantenlo en privado. Si otra clase usa el aula, guarda la plantilla vacía con filas, columnas, pasillos y pizarra y pega una lista nueva.",
     "expand": "Ampliar a",
     "limit": "El aula admite hasta 120 personas.",
-    "reopen": "Incluso con el aula al máximo, faltan plazas ({n}). Habilita algunos asientos bloqueados."
+    "reopen": "Incluso con el aula al máximo, faltan plazas ({n}). Habilita algunos asientos bloqueados.",
+    "findNumber": "Buscar número"
   },
   "fr": {
     "move": "Éviter la même place",
@@ -109,7 +115,8 @@
     "tipFile": "Pour retrouver la même classe le mois prochain, gardez le fichier JSON contenant les noms et places fixes en lieu sûr. Pour une autre classe, enregistrez la salle vide avec les rangées, colonnes, allées et le tableau, puis collez la nouvelle liste.",
     "expand": "Agrandir la classe",
     "limit": "La classe peut accueillir 120 élèves au maximum.",
-    "reopen": "Places manquantes même au format maximal : {n}. Réactivez des places inutilisées."
+    "reopen": "Places manquantes même au format maximal : {n}. Réactivez des places inutilisées.",
+    "findNumber": "Rechercher un numéro"
   },
   "de": {
     "move": "Bisherigen Platz meiden",
@@ -125,7 +132,8 @@
     "tipFile": "Für dieselbe Klasse im nächsten Monat kannst du eine JSON-Datei mit Namen und festen Plätzen privat aufbewahren. Für eine andere Klasse speicherst du den leeren Raum mit Reihen, Spalten, Gängen und Tafel und fügst die neue Liste ein.",
     "expand": "Raum vergrößern",
     "limit": "Pro Raum sind bis zu 120 Personen möglich.",
-    "reopen": "Fehlende Plätze bei maximaler Raumgröße: {n}. Gib gesperrte Plätze frei."
+    "reopen": "Fehlende Plätze bei maximaler Raumgröße: {n}. Gib gesperrte Plätze frei.",
+    "findNumber": "Nummer suchen"
   },
   "pt-br": {
     "move": "Evitar o mesmo lugar",
@@ -141,7 +149,8 @@
     "tipFile": "Para a mesma turma no mês seguinte, guarde em local privado o arquivo JSON com os nomes e lugares fixos. Para outra turma, salve a sala vazia com as fileiras, colunas, corredores e o quadro e cole uma lista nova.",
     "expand": "Ampliar para",
     "limit": "A sala comporta até 120 pessoas.",
-    "reopen": "Lugares que faltam mesmo com a sala no tamanho máximo: {n}. Libere alguns lugares bloqueados."
+    "reopen": "Lugares que faltam mesmo com a sala no tamanho máximo: {n}. Libere alguns lugares bloqueados.",
+    "findNumber": "Buscar número"
   },
   "it": {
     "move": "Evita lo stesso posto",
@@ -157,7 +166,8 @@
     "tipFile": "Per la stessa classe il mese prossimo, conserva in privato il file JSON con nomi e posti fissi. Per altre classi, salva l’aula vuota con file, colonne, corridoi e lavagna e incolla un nuovo elenco.",
     "expand": "Amplia a",
     "limit": "L’aula può ospitare fino a 120 persone.",
-    "reopen": "Posti mancanti anche con l’aula al massimo: {n}. Riattiva alcuni posti bloccati."
+    "reopen": "Posti mancanti anche con l’aula al massimo: {n}. Riattiva alcuni posti bloccati.",
+    "findNumber": "Cerca numero"
   },
   "nl": {
     "move": "Vermijd dezelfde plek",
@@ -173,7 +183,8 @@
     "tipFile": "Bewaar het JSON-bestand met namen en vaste plekken voor volgende maand op een afgeschermde plek. Voor een andere klas kun je het lege lokaal met rijen, kolommen, gangpaden en bord opslaan en een nieuwe lijst plakken.",
     "expand": "Vergroten naar",
     "limit": "Er passen maximaal 120 leerlingen in een lokaal.",
-    "reopen": "Zelfs bij de grootste indeling kom je {n} plekken tekort. Geef enkele geblokkeerde plekken vrij."
+    "reopen": "Zelfs bij de grootste indeling kom je {n} plekken tekort. Geef enkele geblokkeerde plekken vrij.",
+    "findNumber": "Nummer zoeken"
   },
   "ru": {
     "move": "Не сажать на прежнее место",
@@ -189,7 +200,8 @@
     "tipFile": "Для этого же класса сохраните файл JSON с именами и закреплёнными местами и ограничьте доступ к нему. Для другого класса сохраните пустой кабинет с рядами, столбцами, проходами и доской, а затем вставьте новый список.",
     "expand": "Увеличить до",
     "limit": "В классе можно разместить до 120 человек.",
-    "reopen": "Даже при максимальном размере не хватает мест: {n}. Откройте часть заблокированных мест."
+    "reopen": "Даже при максимальном размере не хватает мест: {n}. Откройте часть заблокированных мест.",
+    "findNumber": "Поиск по номеру"
   },
   "ar": {
     "move": "تجنّب المقعد السابق",
@@ -205,7 +217,8 @@
     "tipFile": "للصف نفسه في الشهر المقبل، احتفظ بملف JSON الذي يضم الأسماء والمقاعد المثبتة في مكان خاص. لصف آخر، احفظ القاعة فارغة مع الصفوف والأعمدة والممرات واتجاه السبورة ثم الصق قائمة جديدة.",
     "expand": "توسيع الصف",
     "limit": "يتسع الصف لـ 120 طالبًا كحد أقصى.",
-    "reopen": "عدد المقاعد الناقصة حتى بعد توسيع الصف لأقصى حد هو {n}. أعد فتح بعض المقاعد المغلقة."
+    "reopen": "عدد المقاعد الناقصة حتى بعد توسيع الصف لأقصى حد هو {n}. أعد فتح بعض المقاعد المغلقة.",
+    "findNumber": "البحث بالرقم"
   },
   "hi": {
     "move": "पिछली सीट से बचें",
@@ -221,7 +234,8 @@
     "tipFile": "अगले महीने इसी कक्षा के लिए नाम और लॉक की गई सीटों वाली JSON फ़ाइल निजी रखें। दूसरी कक्षा के लिए पंक्तियों, कॉलम, रास्तों और बोर्ड की दिशा के साथ खाली कमरा सहेजें और नई सूची पेस्ट करें।",
     "expand": "कमरा बढ़ाएँ",
     "limit": "एक कक्षा में अधिकतम 120 विद्यार्थी बैठ सकते हैं।",
-    "reopen": "कमरे का आकार पूरा बढ़ाने पर भी {n} सीटें कम हैं। कुछ बंद सीटें खोलें।"
+    "reopen": "कमरे का आकार पूरा बढ़ाने पर भी {n} सीटें कम हैं। कुछ बंद सीटें खोलें।",
+    "findNumber": "नंबर खोजें"
   },
   "id": {
     "move": "Hindari kursi sebelumnya",
@@ -237,7 +251,8 @@
     "tipFile": "Untuk kelas yang sama bulan depan, simpan berkas JSON berisi nama dan kursi terkunci di tempat pribadi. Untuk kelas lain, simpan ruang kosong beserta baris, kolom, lorong, dan posisi papan tulis, lalu tempel daftar baru.",
     "expand": "Perbesar kelas",
     "limit": "Satu kelas dapat menampung hingga 120 siswa.",
-    "reopen": "Pada ukuran maksimum pun masih kurang {n} kursi. Buka kembali beberapa kursi yang diblokir."
+    "reopen": "Pada ukuran maksimum pun masih kurang {n} kursi. Buka kembali beberapa kursi yang diblokir.",
+    "findNumber": "Cari nomor"
   },
   "tr": {
     "move": "Önceki yeri tekrarlama",
@@ -253,7 +268,8 @@
     "tipFile": "Aynı sınıf için adları ve sabit yerleri içeren JSON dosyasını gelecek aya kadar güvenli bir yerde saklayın. Başka bir sınıf için sıra, sütun, koridor ve tahta yönünü içeren boş düzeni kaydedip yeni listeyi yapıştırın.",
     "expand": "Sınıfı genişlet",
     "limit": "Bir sınıfa en fazla 120 öğrenci yerleştirilebilir.",
-    "reopen": "En büyük düzende bile {n} yer eksik. Kullanıma kapalı bazı sıraları açın."
+    "reopen": "En büyük düzende bile {n} yer eksik. Kullanıma kapalı bazı sıraları açın.",
+    "findNumber": "Numara ara"
   },
   "vi": {
     "move": "Tránh chỗ cũ",
@@ -269,7 +285,8 @@
     "tipFile": "Để xếp lại cùng lớp vào tháng tới, hãy giữ riêng tệp JSON có tên và chỗ cố định. Nếu lớp khác dùng chung phòng, hãy lưu phòng trống với hàng, cột, lối đi và hướng bảng rồi dán danh sách mới.",
     "expand": "Mở rộng lớp",
     "limit": "Mỗi lớp có tối đa 120 học sinh.",
-    "reopen": "Ngay cả khi mở rộng hết mức vẫn thiếu {n} chỗ. Hãy mở lại một số chỗ đã khóa để trống."
+    "reopen": "Ngay cả khi mở rộng hết mức vẫn thiếu {n} chỗ. Hãy mở lại một số chỗ đã khóa để trống.",
+    "findNumber": "Tìm theo số"
   },
   "th": {
     "move": "ไม่ซ้ำที่นั่งเดิม",
@@ -285,6 +302,7 @@
     "tipFile": "ถ้าจะใช้กับชั้นเดิมเดือนหน้า ให้เก็บไฟล์ JSON ที่มีชื่อและที่นั่งที่ล็อกไว้เป็นการส่วนตัว สำหรับชั้นอื่นให้บันทึกผังห้องว่างพร้อมแถว คอลัมน์ ทางเดิน และตำแหน่งกระดาน แล้ววางรายชื่อใหม่",
     "expand": "ขยายห้อง",
     "limit": "ห้องเรียนรองรับนักเรียนได้สูงสุด 120 คน",
-    "reopen": "แม้ขยายห้องจนสุดแล้วยังขาดอีก {n} ที่นั่ง โปรดเปิดใช้ที่นั่งที่ปิดไว้บางส่วน"
+    "reopen": "แม้ขยายห้องจนสุดแล้วยังขาดอีก {n} ที่นั่ง โปรดเปิดใช้ที่นั่งที่ปิดไว้บางส่วน",
+    "findNumber": "ค้นหาหมายเลข"
   }
 }

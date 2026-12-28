@@ -6,6 +6,7 @@ const read=file=>fs.readFileSync(path.join(root,file),'utf8').replace(/\r\n/g,'\
 const esc=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('"','&quot;');
 const asset=file=>file+'?v='+crypto.createHash('sha256').update(read(file)).digest('hex').slice(0,10);
 const paths={
+  search:'M20 20l-5-5 M17 10a7 7 0 1 1-14 0 7 7 0 1 1 14 0',up:'M6 15l6-6 6 6',down:'M6 9l6 6 6-6',
   print:'M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1',
   lock:'M5 10h14v11H5z M8 10V7a4 4 0 0 1 8 0v3 M12 14v3',
   swap:'M3 8h17l-4-4 M21 16H4l4 4',
@@ -14,7 +15,8 @@ const paths={
 };
 const icon=id=>'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(paths[id]?'<path d="'+paths[id]+'"/>':'<use href="/assets/rp-icons.svg#'+id+'"/>')+'</svg>';
 for(const [lang,baseCopy] of Object.entries(copy)){
-  const t={...baseCopy,pair:require('./seat-pair-copy.json')[lang],...require('./seat-plan-copy.json')[lang],numbers:require('./partner-copy.json')[lang].private,
+  const [,findName,,,,noMatches]=require('./wheel-odds-copy.json')[lang];
+  const t={...baseCopy,findName,noMatches,pair:require('./seat-pair-copy.json')[lang],...require('./seat-plan-copy.json')[lang],numbers:require('./partner-copy.json')[lang].private,
     name:require('./balance-copy.json')[lang].name,fail:require('./team-editor-copy.json')[lang].fail};
   const base=lang==='ko'?'/':'/'+lang+'/',dir=base+'seating-chart/';
   const src=read(base+'party/index.html').replace(/<!--sheet-deps-->[\s\S]*?<!--\/sheet-deps-->/g,'');
@@ -48,8 +50,14 @@ for(const [lang,baseCopy] of Object.entries(copy)){
 </section>
 <section class="plan seat-card">
 <div class="seat-line toolbar"><div class="modes">${['swap','lock','block'].map(k=>`<button data-mode="${k}">${icon(k)}${t[k]}</button>`).join('')}</div>
-<div class="tools"><button id="undo" title="${t.undo}" aria-label="${t.undo}">${icon('rotate-ccw')}</button><button id="flip" title="${t.flip}" aria-label="${t.flip}">${icon('flip')}</button></div></div>
+<div class="tools"><button id="seat-find" type="button" aria-label="${esc(findName)}" aria-expanded="false" aria-controls="seat-finder">${icon('search')}</button><button id="undo" title="${t.undo}" aria-label="${t.undo}">${icon('rotate-ccw')}</button><button id="flip" title="${t.flip}" aria-label="${t.flip}">${icon('flip')}</button></div></div>
 <p id="tip" role="status"></p>
+<div id="seat-finder" hidden>
+<div><input id="seat-query" type="search" autocomplete="off" dir="auto" spellcheck="false" aria-controls="desks">
+<button id="seat-prev" aria-label="${esc(require('./record-copy.json')[lang].prev)}">${icon('up')}</button>
+<button id="seat-next" aria-label="${esc(require('./record-copy.json')[lang].next)}">${icon('down')}</button></div>
+<div role="status"><button id="seat-jump" type="button" disabled><bdi id="seat-match"></bdi></button></div>
+</div>
 <div class="room"><div class="board">${t.board}</div><div class="view"><div id="desks" dir="ltr"></div></div></div>
 <p id="waiting" role="alert" hidden></p>
 <button id="fit-seats" type="button" hidden></button>

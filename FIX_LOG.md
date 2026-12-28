@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Find a classroom seat in either orientation
+
+- Find namesakes and follow the same student through swaps and shuffles. Number mode clears name search and only matches displayed numbers. Exclude search from print and stored data.
+
 ### Fill a blank wheel with numbered entries
 
 - Use the shared ticket range rules, including exclusions and exact winner codes. Only offer this action on an empty roster. Extend the localized regression checks for ranges, series resume and prize controls.
