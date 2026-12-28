@@ -1,7 +1,7 @@
 const {generate,esc,icon,button,confirmDialog,fileControls,guideSections}=require('./event-page');
 const copy=require('./weighted-copy.json');
 generate({
-  slug:'weighted-wheel',copy,category:'EducationalApplication',css:['pick-weighted'],scripts:['pick-workbook','weighted-engine','pick-weighted'],
+  slug:'weighted-wheel',records:true,copy,category:'EducationalApplication',css:['pick-weighted'],scripts:['pick-workbook','weighted-engine','pick-weighted'],
   view({t,base,home,lang}){
     const {prev,next}=require('./record-copy.json')[lang];
     const {close}=require('./presentation-copy.json')[lang];
@@ -32,6 +32,7 @@ ${button('ww-small-spin',t.spin,'play',false,'ev-main')}
 ${button('ww-clear-draws',t.clearHistory,'trash-2',true,'ev-quiet')}</div>
 <ol id="ww-history" reversed></ol>
 ${button('ww-excel',t.history+' · Excel','download')}
+${button('ww-records',require('./record-copy.json')[lang].send)}
 <p id="ww-excel-error" role="alert" hidden>${esc(require('./team-editor-copy.json')[lang].fail)}</p>
 <div class="ev-actions">${fileControls(t)}</div>
 </section>

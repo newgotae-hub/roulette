@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Send weighted wheel winners to prize records
+
+- Transfer finished draws in order, omitting participant drafts and weights. Reuse the same-tab handoff and check all 198 localized entry points.
+
 ### Print filtered prize claims
 
 - Print the complete filtered result across ledger pages with a signature column and no unrelated draft or controls. Preserve the existing all-rows XLSX action.

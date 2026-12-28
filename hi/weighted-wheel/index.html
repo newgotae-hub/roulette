@@ -35,7 +35,7 @@
 <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=48448c3f01">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=cd5907c8c2">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"संभावना तय करके घुमाने वाला चयन चक्र","inLanguage":"hi","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।","url":"https://randomly-pick.com/hi/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">संभावना तय करके घुमाने वाला चयन चक्र</a>
@@ -70,6 +70,7 @@
 <button type="button" class="ev-button ev-quiet" id="ww-clear-draws" aria-label="नतीजे मिटाएँ" title="नतीजे मिटाएँ"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#trash-2"/></svg></button></div>
 <ol id="ww-history" reversed></ol>
 <button type="button" class="ev-button " id="ww-excel"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>पिछले नतीजे · Excel</span></button>
+<button type="button" class="ev-button " id="ww-records"><span>विजेताओं का रिकॉर्ड</span></button>
 <p id="ww-excel-error" role="alert" hidden>फ़ाइल सहेजी नहीं जा सकी। नामों की लंबाई और ब्राउज़र की डाउनलोड सेटिंग देखें।</p>
 <div class="ev-actions"><div class="ev-files"><button type="button" class="ev-button " id="ev-open" aria-label="सेव किया पहिया खोलें" title="सेव किया पहिया खोलें"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg></button><button type="button" class="ev-button " id="ev-save" aria-label="पहिया सेव करें" title="पहिया सेव करें"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M4 3h12l5 5v13H3V3h1 M8 3v6h8V3 M7 21v-7h10v7"/></svg></button><button type="button" class="ev-button " id="ev-csv"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>CSV</span></button><button type="button" class="ev-button " id="ev-print"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M6 9V3h12v6 M6 17H3V9h18v8h-3 M6 14h12v7H6z M17 11.5h1"/></svg><span>प्रिंट करें</span></button></div>
 <input type="file" id="ev-file" accept=".json,application/json" hidden></div>
@@ -114,5 +115,5 @@
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
 <script src="/assets/js/weighted-engine.js?v=deff5e9eab"></script>
-<script src="/assets/js/pick-weighted.js?v=73e8325b6b"></script>
+<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=66ceb97bd6"></script>
 </body></html>

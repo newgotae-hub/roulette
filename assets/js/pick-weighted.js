@@ -93,6 +93,8 @@
   }
   function lock(on){
     busy=on;
+    ledger.hidden=!history.length||!window.RPRecords;
+    ledger.disabled=on||ledger.hidden;
     excel.hidden=!history.length;
     excel.disabled=on||excel.hidden;
     saveError.hidden=true;
@@ -348,6 +350,11 @@
     if(!raw?.trim()||e.target.closest('input,textarea')&&!/[\t\r\n]/.test(raw.trim()))return;
     e.preventDefault();paste(raw);
   });
+  const ledger=$('ww-records');
+  ledger.onclick=()=>{
+    if(busy||!history.length)return;
+    window.RPRecords?.send(history.map(({label},i)=>[i+1,label,'','',0]));
+  };
   const excel=$('ww-excel'),saveError=$('ww-excel-error');
   excel.onclick=()=>{
     if(busy||!history.length)return;

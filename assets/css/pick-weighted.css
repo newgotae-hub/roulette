@@ -135,7 +135,7 @@
 #ww-detail button[hidden]{display:none}
 @media print{#ww-inspect,#ww-detail{display:none}}
 
-#ww-excel{min-height:44px;margin-bottom:9px;white-space:normal;overflow-wrap:anywhere}
+#ww-records,#ww-excel{min-height:44px;margin-bottom:9px;white-space:normal;overflow-wrap:anywhere}
 #ww-excel-error{font-size:14px;color:#99331e;margin-bottom:9px}
-#ww-excel[hidden]{display:none}
+#ww-records[hidden],#ww-excel[hidden]{display:none}
 @media print{#ww-excel,#ww-excel-error{display:none}}

@@ -26,7 +26,7 @@ function write(file,html){
   fs.mkdirSync(path.dirname(target),{recursive:true});
   fs.writeFileSync(target,html);
 }
-function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,category='SportsApplication'}){
+function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,records=false,category='SportsApplication'}){
   for(const lang of ALL_LOCALES){
     const base=prefix(lang),dir=base+slug+'/',href='https://randomly-pick.com'+dir;
     const shared=['paste','example','clear','hint','undo','print','column','skip','all','apply','cancel','privacy'];
@@ -75,7 +75,8 @@ ${footer}
 ${['random','pick-paste','pick-core','pick-events',...scripts].map(k=>`<script src="${asset('/assets/js/'+k+'.js')}"></script>`).join('\n')}
 </body></html>
 `;
-    const page=sheet?require('./column-dialog').columnPrompt(html,lang):html;
+    let page=sheet?require('./column-dialog').columnPrompt(html,lang):html;
+    if(records)page=require('./record-transfer').transfer(page,lang);
     write(dir+'index.html',slug==='presentation-order'?require('./activity-guide').enhance(page,lang,'talk'):page);
   }
   console.log(slug,ALL_LOCALES.length,'languages');
