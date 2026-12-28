@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Finish number draws on the first reveal click
+
+- Interrupt the active suction or inter-ball wait on reveal. A second click in the same gesture cannot draw another ticket. Keep repeated intentional quick draws and ignore held Enter. 110 browser checks passed. First reveal in the slow preset went from 716 ms to 12–20 ms locally.
+
 ### Continue dice games across languages
 
 - Rebuild scores from completed rolls on a one-use same-tab language change. Preserve held dice and match locks, count only rerolled faces, exclude held rounds from the probability chart and keep export names opt-in. Passed 342 browser checks and series replay validation.

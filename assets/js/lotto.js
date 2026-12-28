@@ -2413,6 +2413,20 @@
     osc.start(); osc.stop(state.audio.currentTime + dur + 0.02);
   }
 
+  // A reveal completes the current draw. Wake only its active delay,
+  // leaving the selected ticket and the remaining pool untouched.
+  let wakeDraw=null,justRevealed=false;
+  function pauseDraw(ms){
+    return new Promise(resolve=>{
+      const finish=()=>{
+        clearTimeout(timer);
+        wakeDraw=null;
+        resolve();
+      };
+      const timer=setTimeout(finish,ms);
+      wakeDraw=finish;
+    });
+  }
   async function drawSequence(skip) {
     if (state.drawing) return;
     document.dispatchEvent(new Event('rp:tool-start'));
@@ -2458,7 +2472,7 @@
       if (ball && !skip) {
         ball.state = 'suction';
         tone(650, 0.06, 'triangle', 0.04);
-        await new Promise((r) => setTimeout(r, suctionDelay));
+        await pauseDraw(suctionDelay);
       }
 
       if (!skip&&!state.quickMode) await animateResultTransfer(picked, speed);
@@ -2472,7 +2486,7 @@
         tone(420, 0.09, 'sine', 0.06);
       }
 
-      if (!skip && i < count - 1) await new Promise((r) => setTimeout(r, between));
+      if (!skip && i < count - 1) await pauseDraw(between);
     }
 
     tone(523, 0.2, 'triangle', 0.07);
@@ -2616,8 +2630,20 @@
 
     ui.btnDraw.addEventListener('click', () => drawSequence(false));
     if (ui.btnDrawMobile) ui.btnDrawMobile.addEventListener('click', () => drawSequence(false));
-    ui.btnQuick.addEventListener('click', () => {
-      if(state.drawing){state.quickMode=true;ui.btnQuick.disabled=true;return}
+    for(const button of [ui.btnDraw,ui.btnDrawMobile,ui.btnQuick]){
+      button?.addEventListener('keydown',event=>{
+        if(event.key==='Enter'&&event.repeat)event.preventDefault();
+      });
+    }
+    ui.btnQuick.addEventListener('click',event=>{
+      if(state.drawing){
+        state.quickMode=true;justRevealed=true;
+        ui.btnQuick.disabled=true;
+        wakeDraw?.();
+        return;
+      }
+      if(justRevealed&&event.detail>1)return;
+      justRevealed=false;
       drawSequence(true);
     });
     ui.btnReset.addEventListener('click', resetPool);
