@@ -153,3 +153,18 @@ html:has(#draw-screen[open]){overflow:hidden}
   #lotto-controls-panel #tab-basic.active input[data-wide] {font-size:16px;letter-spacing:-.045em}
   #lotto-results-panel #result-slots.rp-number-slots .result-ball {font-size:14px}
 }
+
+#lotto-results-panel #draw-copy-column:not([hidden]){
+  padding:7px 9px;min-height:44px;border-radius:9px;
+  font-family:inherit;font-weight:650;font-size:12px;line-height:1.4;
+  color:var(--draw-action);background:var(--draw-lilac);overflow-wrap:anywhere
+}
+#lotto-results-panel #draw-copy-column:hover{background:#dde1e7}
+#lotto-results-panel #draw-copy-manual:not([hidden]){
+  width:100%;min-height:88px;flex:none;padding:8px;border:1px solid #cfd6df;border-radius:8px;font-size:16px
+}
+#lotto-results-panel :is(#draw-copy-manual,#draw-copy-column)[hidden]{display:none}
+#lotto-results-panel .rp-slots-header button.copied{position:relative;color:transparent}
+#lotto-results-panel .rp-slots-header button.copied::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#19452f;font-size:16px}
+#draw-copy-feedback:not(:has(+ #draw-copy-manual:not([hidden]))){position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#draw-copy-feedback{font-size:13px;color:#334155}

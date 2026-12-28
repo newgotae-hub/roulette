@@ -1,5 +1,5 @@
 (function () {
-  const { parseEntries, detectLocale, downloadCsv, copyText } = window.RLTUtils;
+  const { parseEntries, detectLocale, downloadCsv } = window.RLTUtils;
   const Random = window.RLTRandom || {
     bool: () => Math.random() >= 0.5,
     choice: (list) => {
@@ -59,6 +59,7 @@
       sortOrder: '추첨순',
       sortAsc: '오름차순',
       btnCopy: '결과 복사',
+      copyColumn: '한 열로 복사', copied: '복사 완료', copyPrompt: '선택된 결과를 복사하세요.',
       historyTitle: '추첨 기록',
       btnExport: 'CSV 저장',
       historyEmpty: '아직 기록이 없습니다.',
@@ -125,6 +126,7 @@
       sortOrder: 'Order',
       sortAsc: 'Ascending',
       btnCopy: 'Copy',
+      copyColumn: 'Copy as column', copied: 'Copied', copyPrompt: 'Copy the selected results.',
       historyTitle: 'Draw History',
       btnExport: 'Export CSV',
       historyEmpty: 'No history yet.',
@@ -193,6 +195,7 @@
     sortOrder: '抽選順',
     sortAsc: '昇順',
     btnCopy: 'コピー',
+    copyColumn: '縦にコピー', copied: 'コピー済み', copyPrompt: '選択した結果をコピーしてください。',
     historyTitle: '抽選履歴',
     btnExport: 'CSV保存',
     historyEmpty: '履歴がありません。',
@@ -262,6 +265,7 @@
     sortOrder: '抽取顺序',
     sortAsc: '升序',
     btnCopy: '复制',
+    copyColumn: '复制为一列', copied: '已复制', copyPrompt: '请复制选中的结果。',
     historyTitle: '抽签记录',
     btnExport: '导出 CSV',
     historyEmpty: '暂无记录。',
@@ -331,6 +335,7 @@
     sortOrder: '抽取順序',
     sortAsc: '遞增',
     btnCopy: '複製',
+    copyColumn: '複製成一欄', copied: '已複製', copyPrompt: '請複製選取的結果。',
     historyTitle: '抽籤紀錄',
     btnExport: '匯出 CSV',
     historyEmpty: '尚無紀錄。',
@@ -400,6 +405,7 @@
           sortOrder: 'Orden',
           sortAsc: 'Ascendente',
           btnCopy: 'Copiar',
+          copyColumn: 'Copiar en columna', copied: 'Copiado', copyPrompt: 'Copia los resultados seleccionados.',
           historyTitle: 'Historial',
           btnExport: 'Exportar CSV',
           historyEmpty: 'Aún no hay historial.',
@@ -469,6 +475,7 @@
           sortOrder: 'Ordre',
           sortAsc: 'Croissant',
           btnCopy: 'Copier',
+          copyColumn: 'Copier en colonne', copied: 'Copié', copyPrompt: 'Copiez les résultats sélectionnés.',
           historyTitle: 'Historique',
           btnExport: 'Exporter CSV',
           historyEmpty: 'Aucun historique pour le moment.',
@@ -538,6 +545,7 @@
           sortOrder: 'Reihenfolge',
           sortAsc: 'Aufsteigend',
           btnCopy: 'Kopieren',
+          copyColumn: 'Als Spalte kopieren', copied: 'Kopiert', copyPrompt: 'Kopiere die markierten Ergebnisse.',
           historyTitle: 'Verlauf',
           btnExport: 'CSV exportieren',
           historyEmpty: 'Noch kein Verlauf.',
@@ -608,6 +616,7 @@
     sortOrder: "Ordem do sorteio",
     sortAsc: "Ordem crescente",
     btnCopy: "Copiar",
+    copyColumn: 'Copiar em coluna', copied: 'Copiado', copyPrompt: 'Copie os resultados selecionados.',
     btnExport: "Salvar CSV",
     historyEmpty: "Ainda não há resultados.",
     guideTitle: "Perguntas frequentes",
@@ -676,6 +685,7 @@
           sortOrder: 'क्रम',
           sortAsc: 'आरोही',
           btnCopy: 'कॉपी',
+          copyColumn: 'एक कॉलम में कॉपी करें', copied: 'कॉपी हो गया', copyPrompt: 'चुने हुए नतीजे कॉपी करें।',
           historyTitle: 'इतिहास',
           btnExport: 'CSV निर्यात',
           historyEmpty: 'अभी कोई हिस्ट्री नहीं।',
@@ -745,6 +755,7 @@
           sortOrder: 'الترتيب',
           sortAsc: 'تصاعدي',
           btnCopy: 'نسخ',
+          copyColumn: 'نسخ كعمود', copied: 'تم النسخ', copyPrompt: 'انسخ النتائج المحددة.',
           historyTitle: 'السجل',
           btnExport: 'تصدير CSV',
           historyEmpty: 'لا يوجد سجل بعد.',
@@ -814,6 +825,7 @@
           sortOrder: 'Порядок',
           sortAsc: 'По возрастанию',
           btnCopy: 'Копировать',
+          copyColumn: 'Копировать в столбец', copied: 'Скопировано', copyPrompt: 'Скопируйте выделенные результаты.',
           historyTitle: 'История',
           btnExport: 'Экспорт CSV',
           historyEmpty: 'История пока пуста.',
@@ -883,6 +895,7 @@
           sortOrder: 'Urutan',
           sortAsc: 'Naik',
           btnCopy: 'Salin',
+          copyColumn: 'Salin sebagai kolom', copied: 'Tersalin', copyPrompt: 'Salin hasil yang dipilih.',
           historyTitle: 'Riwayat',
           btnExport: 'Ekspor CSV',
           historyEmpty: 'Belum ada riwayat.',
@@ -952,6 +965,7 @@
           sortOrder: 'Sıra',
           sortAsc: 'Artan',
           btnCopy: 'Kopyala',
+          copyColumn: 'Sütun olarak kopyala', copied: 'Kopyalandı', copyPrompt: 'Seçili sonuçları kopyalayın.',
           historyTitle: 'Geçmiş',
           btnExport: 'CSV dışa aktar',
           historyEmpty: 'Henüz geçmiş yok.',
@@ -1019,6 +1033,7 @@
     sortOrder: 'Ordine',
     sortAsc: 'Crescente',
     btnCopy: 'Copia',
+    copyColumn: 'Copia in colonna', copied: 'Copiato', copyPrompt: 'Copia i risultati selezionati.',
     historyTitle: 'Cronologia',
     btnExport: 'Esporta CSV',
     historyEmpty: 'Nessuna cronologia.',
@@ -1086,6 +1101,7 @@
     sortOrder: 'Thứ tự rút',
     sortAsc: 'Tăng dần',
     btnCopy: 'Sao chép',
+    copyColumn: 'Sao chép theo cột', copied: 'Đã sao chép', copyPrompt: 'Sao chép kết quả đã chọn.',
     historyTitle: 'Lịch sử',
     btnExport: 'Xuất CSV',
     historyEmpty: 'Chưa có lịch sử.',
@@ -1153,6 +1169,7 @@
     sortOrder: 'ลำดับสุ่ม',
     sortAsc: 'เรียงจากน้อยไปมาก',
     btnCopy: 'คัดลอก',
+    copyColumn: 'คัดลอกเป็นคอลัมน์', copied: 'คัดลอกแล้ว', copyPrompt: 'คัดลอกผลลัพธ์ที่เลือก',
     historyTitle: 'ประวัติ',
     btnExport: 'ส่งออก CSV',
     historyEmpty: 'ยังไม่มีประวัติ',
@@ -1220,6 +1237,7 @@
     sortOrder: 'Volgorde',
     sortAsc: 'Oplopend',
     btnCopy: 'Kopiëren',
+    copyColumn: 'Als kolom kopiëren', copied: 'Gekopieerd', copyPrompt: 'Kopieer de geselecteerde resultaten.',
     historyTitle: 'Geschiedenis',
     btnExport: 'Exporteer CSV',
     historyEmpty: 'Nog geen geschiedenis.',
@@ -1560,7 +1578,15 @@
     const header = document.createElement('div');
     header.className = 'rp-slots-header';
     header.innerHTML = '<h2 id="label-result-title"></h2><button type="button" id="btn-copy"><span id="label-btn-copy"></span></button>';
-    ui.resultSlots.before(header);
+    const column=ui.btnColumn=document.createElement('button');
+    column.type='button';column.id='draw-copy-column';column.textContent=t('copyColumn');
+    header.append(column);
+    const manual=ui.manual=document.createElement('textarea');
+    manual.hidden=true;manual.readOnly=true;manual.dir='auto';manual.id='draw-copy-manual';
+    manual.dataset.clarityMask='true';manual.setAttribute('aria-label',t('copyPrompt'));
+    const message=ui.copyMessage=document.createElement('span');
+    message.setAttribute('role','status');message.id='draw-copy-feedback';
+    ui.resultSlots.before(header,message,manual);
     const sort = document.createElement('div');
     sort.className = 'rp-draw-actions';
     sort.innerHTML = '<button type="button" id="sort-order"></button><button type="button" id="sort-asc"></button>';
@@ -2122,6 +2148,7 @@
     const error=finished?'':rangeError?t(rangeError):
       exhausted?t('exhausted'):invalid?remaining+' '+left+' · '+t(basic?'labelDrawCount':'labelCustomDrawCount')+' 1–'+limit:'';
     ui.inpFirst.disabled=rangeLocked();
+    ui.btnColumn.hidden=state.drawing||state.currentResult.length<2;
     ui.enlarge.hidden=!state.currentResult.length||state.drawing;
     ui.problem.hidden=!error||state.drawing;
     if(ui.problemText.textContent!==error)ui.problemText.textContent=error;
@@ -2243,6 +2270,7 @@
   }
 
   function renderSlots(results) {
+    resetCopy();
     const list = orderedResults(results);
     const slots = list.length && !state.drawing ? list.length : Math.min(getDrawCount(), state.availableIds.length, 100);
     // A set of short codes (including 007) fits in one row on a phone.
@@ -2451,15 +2479,39 @@
     downloadCsv(`rlt-lotto-${Date.now()}.csv`,[header,...rows]);
   }
 
-  async function copyResult() {
-    if (!state.currentResult.length) {
-      alert(t('noCopy'));
-      return;
-    }
-    const text = orderedResults(state.currentResult).map((r) => r.label).join(', ');
-    if (await copyText(text, t('btnCopy'))) {
-      ui.btnCopy.firstElementChild.textContent = '✓';
-      setTimeout(() => { ui.btnCopy.firstElementChild.textContent = t('btnCopy'); }, 1500);
+  function columnText(labels) {
+    return labels.map(label=>{
+      const cell=label.replace(/[\t\r\n]+/g,' ').replace(/^(?=\s*[=+\-@＝＋－＠])/u,"'");
+      return cell.includes('"')?'"'+cell.replaceAll('"','""')+'"':cell;
+    }).join('\r\n')+'\r\n';
+  }
+  let copyVersion=0,copyTimer;
+  function resetCopy() {
+    ++copyVersion;
+    clearTimeout(copyTimer);
+    ui.manual.hidden=true;ui.manual.value='';
+    ui.copyMessage.textContent='';
+    ui.btnColumn.classList.remove('copied');ui.btnCopy.classList.remove('copied');
+  }
+  async function copyResult(event) {
+    if (state.drawing || !state.currentResult.length) return;
+    resetCopy();
+    const version=copyVersion,button=event.currentTarget;
+    const labels=orderedResults(state.currentResult).map(r=>r.label);
+    const asColumn=button===ui.btnColumn;
+    const text=asColumn?columnText(labels):labels.join(', ');
+    try {
+      await navigator.clipboard.writeText(text);
+      if(version!==copyVersion)return;
+      button.classList.add('copied');
+      ui.copyMessage.textContent=t('copied');
+      copyTimer=setTimeout(resetCopy,1800);
+    } catch {
+      if(version!==copyVersion)return;
+      ui.copyMessage.textContent=t('copyPrompt');
+      ui.manual.value=text;ui.manual.hidden=false;
+      ui.manual.onkeydown=e=>{if(e.key==='Escape'){e.preventDefault();button.focus()}};
+      ui.manual.focus();ui.manual.select();
     }
   }
 
@@ -2537,7 +2589,11 @@
     ui.btnSortOrder.addEventListener('click', () => { state.sortMode = 'order'; renderSlots(state.currentResult); });
     ui.btnSortAsc.addEventListener('click', () => { state.sortMode = 'asc'; renderSlots(state.currentResult); });
 
-    if (ui.btnCopy) ui.btnCopy.addEventListener('click', copyResult);
+    ui.btnCopy.setAttribute('aria-label',t('btnCopy'));
+    ui.btnColumn.setAttribute('aria-label',t('copyColumn'));
+    ui.manual.onblur=resetCopy;
+    ui.btnColumn.addEventListener('click',copyResult);
+    ui.btnCopy.addEventListener('click',copyResult);
     ui.btnExport.addEventListener('click', exportCsv);
 
     ui.historyList.addEventListener('click', (event) => {

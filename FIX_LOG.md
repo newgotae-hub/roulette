@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Number result column
+
+- Add a column copy option for multiple visible labels in the selected order, with formula escaping and manual selection when clipboard access fails. Keep the comma list and private lookup separate.
+
 ### Small-screen wheel
 
 - Reveal a clipped wheel and pointer on a single spin without moving a fully visible dial. Checked four phone sizes across 18 locales.
