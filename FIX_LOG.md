@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-28
 
+### Roulette winner history
+
+- Show ten complete rows before scrolling on desktop and mobile. Retain older draws and the full export in all 18 languages.
+
 ### Restore Duck Rapids and Night Market
 
 - Restore the open river, original five pin rows and full-stall rebound from 94102f108. Keep the new Snow Run, Last Bus and Ring Escape finishes across all 18 locales.
