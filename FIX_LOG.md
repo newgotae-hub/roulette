@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-28
 
+### Tool workspaces and navigation
+
+- Remove the classic Games tab in all 18 locales and keep the game URLs and draw games available. Check both menu groups and the ordered tabs.
+- Align input panels, focus states, help sections and related links across the 13 remaining tools and seven draw pages. Keep print styles separate. Shorten team setup and score instructions, retain the spreadsheet examples, and explain coin and dice odds with worked examples.
+
 ### Wheel feedback and drawing tool guides
 
 - Simplify reading sections on the wheel, number draw and ladder in all 18 locales. Associate empty-list feedback with the input, separate export controls and explain duplicate slices after removal. Preserve selection and spin mechanics.

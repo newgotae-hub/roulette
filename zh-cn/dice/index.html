@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -573,96 +573,31 @@
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="2 · 2.78%" title="2 · 2.78%" aria-pressed="false" data-value="2"><i style="height:16.666666666666668%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 5.56%" title="3 · 5.56%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button><button type="button" class="oc-bar" aria-label="4 · 8.33%" title="4 · 8.33%" aria-pressed="false" data-value="4"><i style="height:50%"></i><b>4</b></button><button type="button" class="oc-bar" aria-label="5 · 11.11%" title="5 · 11.11%" aria-pressed="false" data-value="5"><i style="height:66.66666666666667%"></i><b>5</b></button><button type="button" class="oc-bar" aria-label="6 · 13.89%" title="6 · 13.89%" aria-pressed="false" data-value="6"><i style="height:83.33333333333333%"></i><b>6</b></button><button type="button" class="oc-bar" aria-label="7 · 16.67%" title="7 · 16.67%" aria-pressed="true" data-value="7"><i style="height:100%"></i><b>7</b></button><button type="button" class="oc-bar" aria-label="8 · 13.89%" title="8 · 13.89%" aria-pressed="false" data-value="8"><i style="height:83.33333333333333%"></i><b>8</b></button><button type="button" class="oc-bar" aria-label="9 · 11.11%" title="9 · 11.11%" aria-pressed="false" data-value="9"><i style="height:66.66666666666667%"></i><b>9</b></button><button type="button" class="oc-bar" aria-label="10 · 8.33%" title="10 · 8.33%" aria-pressed="false" data-value="10"><i style="height:50%"></i><b>10</b></button><button type="button" class="oc-bar" aria-label="11 · 5.56%" title="11 · 5.56%" aria-pressed="false" data-value="11"><i style="height:33.333333333333336%"></i><b>11</b></button><button type="button" class="oc-bar" aria-label="12 · 2.78%" title="12 · 2.78%" aria-pressed="false" data-value="12"><i style="height:16.666666666666668%"></i><b>12</b></button></div></div>
 </div>
 <div class="oc-notes"><p>两枚六面骰子的点数之和为 7 时，组合可以是 1 和 6、2 和 5、3 和 4。每组交换顺序后还有一种结果，因此共有 6 种，占 36 种可能结果的 1/6。点数之和为 12 则只能是两个 6，概率为 1/36。</p><p>只比较本页上数量相同的实际记录。点击柱形图中的一根柱子可查看恰好出现该值的概率。试验次数较少时，实际比例可能和理论概率差别很大。</p></div>
-</section><!--/outcome--><!--ds-lesson--><section class="ds-lesson" dir="ltr" aria-labelledby="ds-guide-title"><h2 id="ds-guide-title">骰子单双游戏如何分胜负？</h2><p id="ds-description">掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。</p></section><!--/ds-lesson--><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">使用方法</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>先选择这一轮要掷多少个骰子。</li>
+</section><!--/outcome--><!--ds-lesson--><section class="ds-lesson" dir="ltr" aria-labelledby="ds-guide-title"><h2 id="ds-guide-title">骰子单双游戏如何分胜负？</h2><p id="ds-description">掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。</p></section><!--/ds-lesson--><section class="rp-notes" data-adsense-content="v2"><div class="rp-notes-inner">
+<article><h2>使用方法</h2><ol><li>先选择这一轮要掷多少个骰子。</li>
             <li>根据使用场景调整动画时间。</li>
             <li>点击掷骰子后，查看每个点数、总和、平均值以及奇偶报告。</li>
-            <li>在记录中选择 Excel 或 CSV。</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">这个工具是什么？</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">掷骰子是一个适合桌游、TRPG、课堂活动和简单随机决策的浏览器工具。</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">它支持手机和桌面端，无需登录即可查看历史结果和汇总信息。</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">手机上也能顺畅使用吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">可以。页面会根据屏幕宽度自动调整布局。</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">可以一次掷多个骰子吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">可以。每轮支持 1 到 12 个，并会同时显示每个点数和总和。</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">可以保存历史记录吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">默认导出的文件不含姓名。如需保存双方和获胜者的姓名，请先勾选包含姓名的选项，再下载 Excel 或 CSV 文件。</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">数据会发送到外部服务器吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">不会。结果和记录都在浏览器本地处理。</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">试试其他工具</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/zh-cn/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">转盘</a>
-            <a href="/zh-cn/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">幸运抽签</a>
-            <a href="/zh-cn/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">爬梯抽签</a>
-            <a href="/zh-cn/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">抛硬币</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="dice" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">实际使用指南</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">掷骰子更适合看总和、范围和多次数值结果的场景，而不是从名单里选出一个人。</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">适合的场景</h3>
-              <p class="mt-2 leading-6">它适合桌游、TRPG、概率课堂演示和简单积分活动等需要反复掷出数值结果的用法。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">更适合其他工具的场景</h3>
-              <p class="mt-2 leading-6">如果真正目标是选参与者或分出相对公平的队伍，转盘或分队工具会比骰子更合适。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">开始前检查</h3>
-              <p class="mt-2 leading-6">先确定骰子数量和面数，决定是看总和还是看每颗点数，说明是否允许重掷，并在多轮使用时保留历史。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">常见误解</h3>
-              <p class="mt-2 leading-6">骰子数量增加后，结果更容易向中间集中，所以只看单次结果而忽略整体分布，常常会误读公平性。</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">相关指南</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/zh-cn/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">该选哪种随机工具</a><a href="/zh-cn/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">课堂中使用随机工具的建议</a><a href="/zh-cn/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">活动抽签检查清单</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">审核与更新: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">指南与政策链接</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">如果你要把这个工具用于公开抽签、课堂或活动，请先查看本语言的指南中心和站点政策页面。</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/zh-cn/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">指南中心</a>
-            <a href="/zh-cn/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">关于</a>
-            <a href="/zh-cn/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">隐私政策</a>
-            <a href="/zh-cn/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">联系我们</a>
-          </div>
-        </div>
-      </div>
-    </section>
+            <li>在记录中选择 Excel 或 CSV。</li></ol></article>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>点数之和为 7 或 12</h2><p>掷两枚六面骰子有 36 种等可能的结果。从 1＋6 到 6＋1，有 6 种组合的和是 7。只有 6＋6 的和是 12。</p></article>
+<article><h2>FAQ</h2><div><details>
+              <summary>手机上也能顺畅使用吗？</summary>
+              <p>可以。页面会根据屏幕宽度自动调整布局。</p>
+            </details><details>
+              <summary>可以一次掷多个骰子吗？</summary>
+              <p>可以。每轮支持 1 到 12 个，并会同时显示每个点数和总和。</p>
+            </details><details>
+              <summary>可以保存历史记录吗？</summary>
+              <p>默认导出的文件不含姓名。如需保存双方和获胜者的姓名，请先勾选包含姓名的选项，再下载 Excel 或 CSV 文件。</p>
+            </details><details>
+              <summary>数据会发送到外部服务器吗？</summary>
+              <p>不会。结果和记录都在浏览器本地处理。</p>
+            </details></div></article>
+<nav class="rp-reading-links" aria-label="相关指南">
+          <h2><a href="/zh-cn/guides/">相关指南<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/zh-cn/guides/which-random-tool-to-use/">该选哪种随机工具</a></li><li><a href="/zh-cn/guides/classroom-random-picker/">课堂中使用随机工具的建议</a></li><li><a href="/zh-cn/guides/event-draw-checklist/">活动抽签检查清单</a></li></ul>
+        </nav></div></section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽签游戏"><a href="/zh-cn/party/">抽签游戏</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/random-group-game/">随机分组游戏</a><a href="/zh-cn/duck-race/">小鸭赛跑</a><a href="/zh-cn/random-order/">随机排序</a><a href="/zh-cn/circle-escape/">国旗球逃出圆环</a><a href="/zh-cn/marble-race/">弹珠赛跑随机排序</a><a href="/zh-cn/seating-chart/">教室随机排座位与座位表生成器</a><a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a><a href="/zh-cn/round-robin/">循环赛</a><a href="/zh-cn/bingo-card-generator/">宾果</a><a href="/zh-cn/presentation-order/">发言顺序</a><a href="/zh-cn/weighted-wheel/">概率转盘</a><a href="/zh-cn/classroom-jobs/">值日表</a><a href="/zh-cn/group-stage/">小组赛</a><a href="/zh-cn/raffle-tickets/">制作抽奖券</a><a href="/zh-cn/team-scoreboard/">团队计分板</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
+  <!--draw-links--><details class="rp-tools-more"><summary>更多抽签工具和游戏</summary><nav class="draw-links" aria-label="抽签游戏"><a href="/zh-cn/party/">抽签游戏</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/random-group-game/">随机分组游戏</a><a href="/zh-cn/duck-race/">小鸭赛跑</a><a href="/zh-cn/random-order/">随机排序</a><a href="/zh-cn/circle-escape/">国旗球逃出圆环</a><a href="/zh-cn/marble-race/">弹珠赛跑随机排序</a><a href="/zh-cn/seating-chart/">教室随机排座位与座位表生成器</a><a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a><a href="/zh-cn/round-robin/">循环赛</a><a href="/zh-cn/bingo-card-generator/">宾果</a><a href="/zh-cn/presentation-order/">发言顺序</a><a href="/zh-cn/weighted-wheel/">概率转盘</a><a href="/zh-cn/classroom-jobs/">值日表</a><a href="/zh-cn/group-stage/">小组赛</a><a href="/zh-cn/raffle-tickets/">制作抽奖券</a><a href="/zh-cn/team-scoreboard/">团队计分板</a></nav></details><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -699,7 +634,7 @@
     <a href="/zh-cn/coinflip/" style="margin-right:12px">抛硬币</a>
     <a href="/zh-cn/dice/">掷骰子</a>
   </nav>
-  <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
+  <script src="/assets/js/pick-core.js?v=4944fdb04c"></script>
+  <script src="/assets/js/pick-tools.js?v=8c55630cc9"></script>
 </body>
 </html>

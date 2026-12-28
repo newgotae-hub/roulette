@@ -60,8 +60,6 @@
     if (lang === 'ko') {
       id('hero-title').textContent = '팀 나누기';
       id('roster-hint').textContent = '엑셀에서 이름 한 열이나 이름과 점수 두 열을 붙여넣으세요.';
-      id('empty-title').textContent = '여기에 팀별 명단이 표시돼요';
-      id('empty-body').textContent = '두 명 이상 입력하고 팀 수를 정해 주세요.\n팀을 나눈 뒤에는 경기 점수도 기록할 수 있어요.';
       id('mode-balanced-title').textContent = '점수 균형';
     }
     const config = window.__TEAM_GENERATOR_CONFIG__ || {};
@@ -106,15 +104,7 @@
     roster.addEventListener('input', refresh);
     refresh();
 
-    const art = node('div', 'rp-team-art');
-    art.setAttribute('aria-hidden', 'true');
-    // Two groups with distinct colors and the same number of people.
-    for (let n = 0; n < 2; n++) {
-      const group = node('div', 'rp-team-group');
-      group.append(node('i', ''), node('i', ''), node('i', ''));
-      art.append(group);
-    }
-    id('empty-state').firstElementChild.replaceWith(art);
+    id('empty-state').firstElementChild.remove();
     id('generate-btn').addEventListener('click', () => {
       if (window.matchMedia('(max-width: 899px)').matches && id('team-grid').children.length) {
         const panel = id('team-results-panel');

@@ -19,7 +19,7 @@ const paths={
 const icon=(id,size=18)=>`<svg class="rp-icon" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">${paths[id]?'<path d="'+paths[id]+'"/>':'<use href="/assets/rp-icons.svg#'+id+'"/>'}</svg>`;
 const button=(id,label,symbol,iconOnly=false,cls='')=>`<button type="button" class="ev-button ${cls}" id="${id}"${iconOnly?' aria-label="'+esc(label)+'" title="'+esc(label)+'"':''}>${symbol?icon(symbol):''}${iconOnly?'':'<span>'+esc(label)+'</span>'}</button>`;
 function write(file,html){
-  if(file.endsWith('index.html'))html=require('./local-search').enrich(html);
+  if(file.endsWith('index.html'))html=require('./local-search').enrich(require('./tool-finish').finish(html));
   const target=path.join(root,file);
   if(fs.existsSync(target)&&read(file)===html)return;
   if(process.argv.includes('--check'))throw Error('Regenerate '+file);

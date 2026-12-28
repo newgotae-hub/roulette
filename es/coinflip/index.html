@@ -375,7 +375,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -582,96 +582,31 @@
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="0 · 12,5 %" title="0 · 12,5 %" aria-pressed="false" data-value="0"><i style="height:33.333333333333336%"></i><b>0</b></button><button type="button" class="oc-bar" aria-label="1 · 37,5 %" title="1 · 37,5 %" aria-pressed="false" data-value="1"><i style="height:100%"></i><b>1</b></button><button type="button" class="oc-bar" aria-label="2 · 37,5 %" title="2 · 37,5 %" aria-pressed="true" data-value="2"><i style="height:100%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 12,5 %" title="3 · 12,5 %" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button></div></div>
 </div>
 <div class="oc-notes"><p>Al lanzar tres monedas hay ocho resultados ordenados. En tres salen exactamente dos caras. Si pedimos al menos dos caras, se añade el caso de tres caras y tenemos cuatro resultados. Cambia la condición para pasar del 37,5 % al 50 %.</p><p>Solo se comparan las tiradas de esta página con la misma cantidad. Elige una barra para ver la probabilidad de ese valor exacto. Con pocas tiradas, el resultado puede alejarse bastante de la teoría.</p></div>
-</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">¿Quién gana si no sale ninguna cara?</h2><p>Lanza tres monedas. Con una o tres caras gana el equipo impar. Con cero o dos caras gana el par. Si salen tres cruces, hay cero caras y el cero es par. Repite la tirada y guarda los resultados en Excel o CSV.</p><button id="cn-three" type="button"><bdi>3 ×</bdi> Usar esta cantidad</button></section><!--/chance-lesson--><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Cómo usarlo</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>Elige cuántas monedas quieres lanzar a la vez.</li>
+</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">¿Quién gana si no sale ninguna cara?</h2><p>Lanza tres monedas. Con una o tres caras gana el equipo impar. Con cero o dos caras gana el par. Si salen tres cruces, hay cero caras y el cero es par. Repite la tirada y guarda los resultados en Excel o CSV.</p><button id="cn-three" type="button"><bdi>3 ×</bdi> Usar esta cantidad</button></section><!--/chance-lesson--><section class="rp-notes" data-adsense-content="v2"><div class="rp-notes-inner">
+<article><h2>Cómo usarlo</h2><ol><li>Elige cuántas monedas quieres lanzar a la vez.</li>
             <li>Ajusta la duración de la animación según necesites rapidez o una presentación más clara.</li>
             <li>Pulsa lanzar y revisa al instante cuántas caras y cruces han salido.</li>
-            <li>Elige Excel o CSV en el historial.</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">¿Qué es esta herramienta?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Cara o cruz es una herramienta en el navegador para decisiones 50:50, desempates, actividades en clase, juegos y elecciones rápidas en grupo.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Funciona bien en móvil y escritorio, y te permite revisar o exportar el historial sin crear una cuenta.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">¿Funciona bien en móvil?</summary>
-              <p class="mt-2 text-sm text-slate-600">Sí. El diseño se adapta automáticamente a pantallas pequeñas.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">¿Puedo lanzar varias monedas a la vez?</summary>
-              <p class="mt-2 text-sm text-slate-600">Sí. Puedes lanzar de 1 a 20 monedas en una sola tanda para comparar resultados o resolver decisiones grupales.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">¿Puedo guardar el historial?</summary>
-              <p class="mt-2 text-sm text-slate-600">El archivo no incluye nombres de forma predeterminada. Para guardar los de ambos participantes y el del ganador, marca la opción de incluir nombres antes de descargar el Excel o el CSV.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">¿Se envían mis datos a servidores externos?</summary>
-              <p class="mt-2 text-sm text-slate-600">No. Los resultados y el historial se procesan en tu navegador.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Probar otras herramientas</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/es/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Ruleta</a>
-            <a href="/es/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Sorteo</a>
-            <a href="/es/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Escalera</a>
-            <a href="/es/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Dados</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="coinflip" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guia practica de uso</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Cara o cruz es la opcion mas ligera para decisiones de dos opciones cuando quieres un resultado inmediato sin montar una configuracion grande.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Cuando encaja bien</h3>
-              <p class="mt-2 leading-6">Es util para decidir el primer turno, respuestas de si o no y ordenes breves donde solo existen dos resultados validos.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Cuando conviene otra herramienta</h3>
-              <p class="mt-2 leading-6">Usa otra herramienta si hay mas de dos opciones, probabilidades ponderadas o una necesidad real de guardar registros y revisarlos despues.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Antes de empezar</h3>
-              <p class="mt-2 leading-6">Acordad primero que significa cada lado, decidid si una sola tirada basta y fijad una regla simple de historial si la misma decision se repetira varias veces.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">Errores habituales</h3>
-              <p class="mt-2 leading-6">Una racha de la misma cara no es sospechosa por si sola, y usar cara o cruz para simplificar decisiones complejas suele dañar la confianza en vez de ayudar.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">Guías relacionadas</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/es/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Qué herramienta aleatoria conviene usar</a><a href="/es/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Cómo ejecutar un sorteo aleatorio justo</a><a href="/es/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">Cómo usar selectores aleatorios en clase</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">Revisado y actualizado: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Guías y políticas</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">Si vas a usar esta herramienta en sorteos públicos, clases o eventos, revisa primero la guía local y las páginas de políticas del sitio.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/es/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Centro de guías</a>
-            <a href="/es/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Acerca de</a>
-            <a href="/es/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Política de privacidad</a>
-            <a href="/es/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">Contacto</a>
-          </div>
-        </div>
-      </div>
-    </section>
+            <li>Elige Excel o CSV en el historial.</li></ol></article>
+<article data-tool-editorial="1" data-editorial-tool="coinflip"><h2>Una sola cara</h2><p>Al lanzar dos monedas hay cuatro resultados igual de probables. En dos de ellos sale una cara, en la primera moneda o en la segunda. La probabilidad es del 50 %.</p></article>
+<article><h2>FAQ</h2><div><details>
+              <summary>¿Funciona bien en móvil?</summary>
+              <p>Sí. El diseño se adapta automáticamente a pantallas pequeñas.</p>
+            </details><details>
+              <summary>¿Puedo lanzar varias monedas a la vez?</summary>
+              <p>Sí. Puedes lanzar de 1 a 20 monedas en una sola tanda para comparar resultados o resolver decisiones grupales.</p>
+            </details><details>
+              <summary>¿Puedo guardar el historial?</summary>
+              <p>El archivo no incluye nombres de forma predeterminada. Para guardar los de ambos participantes y el del ganador, marca la opción de incluir nombres antes de descargar el Excel o el CSV.</p>
+            </details><details>
+              <summary>¿Se envían mis datos a servidores externos?</summary>
+              <p>No. Los resultados y el historial se procesan en tu navegador.</p>
+            </details></div></article>
+<nav class="rp-reading-links" aria-label="Guías relacionadas">
+          <h2><a href="/es/guides/">Guías relacionadas<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/es/guides/which-random-tool-to-use/">Qué herramienta aleatoria conviene usar</a></li><li><a href="/es/guides/fair-random-draw/">Cómo ejecutar un sorteo aleatorio justo</a></li><li><a href="/es/guides/classroom-random-picker/">Cómo usar selectores aleatorios en clase</a></li></ul>
+        </nav></div></section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="Juegos de sorteo"><a href="/es/party/">Juegos de sorteo</a><a href="/es/pinball-picker/">Sorteo de canicas</a><a href="/es/random-group-game/">Grupos aleatorios</a><a href="/es/duck-race/">Carrera de patos</a><a href="/es/random-order/">Orden aleatorio</a><a href="/es/circle-escape/">Escape de banderas</a><a href="/es/marble-race/">Carrera de canicas con nombres</a><a href="/es/seating-chart/">Plano de asientos del aula</a><a href="/es/bracket-maker/">Generador de cuadros de torneo</a><a href="/es/round-robin/">Liga</a><a href="/es/bingo-card-generator/">Bingo</a><a href="/es/presentation-order/">Exposiciones</a><a href="/es/weighted-wheel/">Ruleta con pesos</a><a href="/es/classroom-jobs/">Tareas de clase</a><a href="/es/group-stage/">Fase de grupos</a><a href="/es/raffle-tickets/">Boletos de rifa</a><a href="/es/team-scoreboard/">Marcador</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/stylized-pirate-coin-9135d081eaa74842a121fc3c81291aa3">Stylized Pirate Coin</a> · <a href="https://sketchfab.com/daveniam">DaveNiam</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
+  <!--draw-links--><details class="rp-tools-more"><summary>Más herramientas y juegos</summary><nav class="draw-links" aria-label="Juegos de sorteo"><a href="/es/party/">Juegos de sorteo</a><a href="/es/pinball-picker/">Sorteo de canicas</a><a href="/es/random-group-game/">Grupos aleatorios</a><a href="/es/duck-race/">Carrera de patos</a><a href="/es/random-order/">Orden aleatorio</a><a href="/es/circle-escape/">Escape de banderas</a><a href="/es/marble-race/">Carrera de canicas con nombres</a><a href="/es/seating-chart/">Plano de asientos del aula</a><a href="/es/bracket-maker/">Generador de cuadros de torneo</a><a href="/es/round-robin/">Liga</a><a href="/es/bingo-card-generator/">Bingo</a><a href="/es/presentation-order/">Exposiciones</a><a href="/es/weighted-wheel/">Ruleta con pesos</a><a href="/es/classroom-jobs/">Tareas de clase</a><a href="/es/group-stage/">Fase de grupos</a><a href="/es/raffle-tickets/">Boletos de rifa</a><a href="/es/team-scoreboard/">Marcador</a></nav></details><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/stylized-pirate-coin-9135d081eaa74842a121fc3c81291aa3">Stylized Pirate Coin</a> · <a href="https://sketchfab.com/daveniam">DaveNiam</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -707,7 +642,7 @@
     <a href="/es/coinflip/" style="margin-right:12px">Moneda</a>
     <a href="/es/dice/">Dados</a>
   </nav>
-  <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
+  <script src="/assets/js/pick-core.js?v=4944fdb04c"></script>
+  <script src="/assets/js/pick-tools.js?v=8c55630cc9"></script>
 </body>
 </html>

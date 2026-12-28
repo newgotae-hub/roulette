@@ -621,7 +621,7 @@ ${bodyContent}
       </div>
     </div>
   </main>
-  <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
+  <script src="/assets/js/pick-core.js?v=4944fdb04c"></script>
 </body>
 </html>
 `;

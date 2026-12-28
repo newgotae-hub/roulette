@@ -14,6 +14,8 @@ for(const lang of ALL_LOCALES){
   const code='(()=>{'+localeList+menu+'return {menuGroups,tabs,names,symbols,groupNames}})()';
   const {menuGroups,tabs,names,symbols,groupNames}=vm.runInNewContext(code,{lang});
   const ordered=tabs.map(t=>t.tool),groups=menuGroups.flat();
+  assert.ok(!ordered.includes('games'),lang+' classic games tab returned');
+  assert.ok(ordered.includes('party'),lang+' missing draw games');
   assert.equal(groups.length,new Set(groups).size,lang+' repeated link');
   assert.deepEqual(groups.sort(),ordered.sort(),lang+' incomplete tool list');
   assert.equal(groupNames.length,menuGroups.length);

@@ -358,7 +358,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -544,105 +544,31 @@
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="0 · 12.5%" title="0 · 12.5%" aria-pressed="false" data-value="0"><i style="height:33.333333333333336%"></i><b>0</b></button><button type="button" class="oc-bar" aria-label="1 · 37.5%" title="1 · 37.5%" aria-pressed="false" data-value="1"><i style="height:100%"></i><b>1</b></button><button type="button" class="oc-bar" aria-label="2 · 37.5%" title="2 · 37.5%" aria-pressed="true" data-value="2"><i style="height:100%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 12.5%" title="3 · 12.5%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button></div></div>
 </div>
 <div class="oc-notes"><p>동전 세 개를 던지면 앞면과 뒷면의 조합은 순서에 따라 8가지예요. 앞면이 정확히 두 개이면 3가지이고, 두 개 이상이면 모두 앞면인 경우까지 4가지입니다. 조건을 바꿔 37.5%가 50%로 달라지는지 확인하세요.</p><p>같은 개수로 이 페이지에서 직접 실행한 결과만 비교해요. 막대를 누르면 그 값이 정확히 나올 확률을 볼 수 있어요. 횟수가 적으면 실제 비율과 이론 확률이 크게 다를 수 있습니다.</p></div>
-</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">앞면이 0개면 누가 이길까요?</h2><p>동전 3개를 던져 앞면이 1개나 3개면 홀수 팀, 0개나 2개면 짝수 팀이 이깁니다. 3개가 모두 뒷면이어도 0은 짝수입니다. 한 번 더 던져 결과를 비교하고, 기록을 Excel이나 CSV로 저장하세요.</p><button id="cn-three" type="button"><bdi>3 ×</bdi> 이 개수로 설정</button></section><!--/chance-lesson--><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">사용 방법</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>한 번에 던질 동전 수를 선택합니다.</li>
+</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">앞면이 0개면 누가 이길까요?</h2><p>동전 3개를 던져 앞면이 1개나 3개면 홀수 팀, 0개나 2개면 짝수 팀이 이깁니다. 3개가 모두 뒷면이어도 0은 짝수입니다. 한 번 더 던져 결과를 비교하고, 기록을 Excel이나 CSV로 저장하세요.</p><button id="cn-three" type="button"><bdi>3 ×</bdi> 이 개수로 설정</button></section><!--/chance-lesson--><section class="rp-notes" data-adsense-content="v2"><div class="rp-notes-inner">
+<article><h2>사용 방법</h2><ol><li>한 번에 던질 동전 수를 선택합니다.</li>
             <li>짧게 확인할지, 화면에서 보여줄지에 맞춰 애니메이션 시간을 정합니다.</li>
             <li>동전을 던진 뒤 앞/뒤 개수와 결과를 바로 확인합니다.</li>
-            <li>기록에서 Excel이나 CSV를 선택하세요.</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">이 도구는 무엇인가요?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">동전 던지기는 50:50 결정, 발표 순서, 게임 선공 정하기, 간단한 추첨에 쓰기 좋은 브라우저 기반 도구입니다.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">모바일과 데스크톱에서 바로 사용할 수 있고, 별도 로그인 없이 결과 기록을 페이지에서 확인하고 저장할 수 있습니다.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">모바일에서도 잘 작동하나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">네. 화면 크기에 맞춰 레이아웃이 자동으로 조정됩니다.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">동전을 여러 개 동시에 던질 수 있나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">네. 한 번에 1개부터 20개까지 던질 수 있어 빠른 비교나 팀별 결정에도 쓸 수 있습니다.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">결과 기록을 저장할 수 있나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">기본 파일에는 이름이 빠집니다. 두 팀의 이름과 승자 이름도 저장하려면 ‘파일에 이름 포함’을 선택한 뒤 Excel이나 CSV로 내려받으세요.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">데이터가 외부 서버로 전송되나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">아니요. 결과와 기록은 브라우저 안에서 처리됩니다.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">코인 던지기가 적합한 상황</h2>
-          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">선공·후공 결정</strong><span class="mt-2 block">게임 시작 전에 두 선택지 중 하나를 즉시 정해야 할 때 가장 단순합니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">회의·수업의 빠른 50:50 판단</strong><span class="mt-2 block">두 안건 중 하나를 길게 끌지 않고 빠르게 정리해야 할 때 유용합니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">짧은 공개 추첨</strong><span class="mt-2 block">복잡한 명단 없이도 앞/뒤 결과를 모두가 이해할 수 있어 설명이 쉽습니다.</span></div>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">짧은 결정에도 운영 기준이 필요한 이유</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">코인 던지기는 단순한 도구지만, 공개적으로 쓰면 누가 앞면이고 누가 뒷면인지, 몇 번까지 다시 던질 수 있는지, 기록이 필요한 상황인지 정도는 먼저 정해 두는 편이 좋습니다. 관련 가이드는 아래에서 확인할 수 있습니다.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">가이드 허브</a>
-            <a href="/guides/which-random-tool-to-use/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">도구 선택 가이드</a>
-            <a href="/guides/classroom-random-picker/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">수업 활용 가이드</a>
-            <a href="/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">운영자 정보</a>
-            <a href="/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">문의</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="coinflip" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">실전 운영 기준</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">코인 던지기는 두 선택지 중 하나를 아주 빠르게 정해야 할 때 가장 부담이 적은 랜덤 도구입니다.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">잘 맞는 상황</h3>
-              <p class="mt-2 leading-6">선공/후공, 예/아니오, 진행 순서처럼 결과가 정확히 두 개뿐이고 긴 설명이 필요 없는 상황에 잘 맞습니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">다른 도구가 나은 상황</h3>
-              <p class="mt-2 leading-6">후보가 셋 이상이거나 가중치가 필요하거나 당첨자 추첨처럼 기록과 검토가 중요한 경우에는 다른 도구가 더 적합합니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">운영 전 체크</h3>
-              <p class="mt-2 leading-6">결과 두 개가 무엇인지 먼저 합의하고, 단판인지 여러 번 던질지 정한 뒤, 반복 결정이라면 이력 확인 기준도 미리 정하는 편이 안전합니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">자주 생기는 오해</h3>
-              <p class="mt-2 leading-6">연속해서 같은 면이 나와도 이상한 일이 아니며, 코인 던지기는 복잡한 의사결정을 공정해 보이게 포장하는 용도로 쓰면 오히려 신뢰를 잃습니다.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">관련 가이드</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">어떤 랜덤 추첨 도구를 써야 할까?</a><a href="/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">공정한 랜덤 추첨을 운영하는 방법</a><a href="/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">수업에서 랜덤 추첨 도구를 쓸 때 운영 팁</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">검토 및 업데이트: 2026-03-18</p>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">다른 도구도 사용해보기</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">룰렛돌리기</a>
-            <a href="/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">로또추첨기</a>
-            <a href="/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">사다리타기</a>
-            <a href="/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">주사위굴리기</a>
-          </div>
-        </div>
-      </div>
-    </section>
+            <li>기록에서 Excel이나 CSV를 선택하세요.</li></ol></article>
+<article data-tool-editorial="1" data-editorial-tool="coinflip"><h2>앞면이 딱 하나 나올 확률</h2><p>동전 두 개를 던지면 앞·앞, 앞·뒤, 뒤·앞, 뒤·뒤의 네 가지 결과가 나옵니다. 앞면이 하나인 경우는 두 가지라서 확률은 50%입니다.</p></article>
+<article><h2>FAQ</h2><div><details>
+              <summary>모바일에서도 잘 작동하나요?</summary>
+              <p>네. 화면 크기에 맞춰 레이아웃이 자동으로 조정됩니다.</p>
+            </details><details>
+              <summary>동전을 여러 개 동시에 던질 수 있나요?</summary>
+              <p>네. 한 번에 1개부터 20개까지 던질 수 있어 빠른 비교나 팀별 결정에도 쓸 수 있습니다.</p>
+            </details><details>
+              <summary>결과 기록을 저장할 수 있나요?</summary>
+              <p>기본 파일에는 이름이 빠집니다. 두 팀의 이름과 승자 이름도 저장하려면 ‘파일에 이름 포함’을 선택한 뒤 Excel이나 CSV로 내려받으세요.</p>
+            </details><details>
+              <summary>데이터가 외부 서버로 전송되나요?</summary>
+              <p>아니요. 결과와 기록은 브라우저 안에서 처리됩니다.</p>
+            </details></div></article>
+<nav class="rp-reading-links" aria-label="관련 가이드">
+          <h2><a href="/guides/">관련 가이드<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/guides/which-random-tool-to-use/">도구 선택 가이드</a></li><li><a href="/guides/classroom-random-picker/">수업 활용 가이드</a></li><li><a href="/guides/fair-random-draw/">공정한 랜덤 추첨을 운영하는 방법</a></li></ul>
+        </nav></div></section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/stylized-pirate-coin-9135d081eaa74842a121fc3c81291aa3">Stylized Pirate Coin</a> · <a href="https://sketchfab.com/daveniam">DaveNiam</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
+  <!--draw-links--><details class="rp-tools-more"><summary>다른 추첨 도구와 게임</summary><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a></nav></details><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/stylized-pirate-coin-9135d081eaa74842a121fc3c81291aa3">Stylized Pirate Coin</a> · <a href="https://sketchfab.com/daveniam">DaveNiam</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -678,7 +604,7 @@
     <a href="/coinflip/" style="margin-right:12px">코인던지기</a>
     <a href="/dice/">주사위굴리기</a>
   </nav>
-  <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
+  <script src="/assets/js/pick-core.js?v=4944fdb04c"></script>
+  <script src="/assets/js/pick-tools.js?v=8c55630cc9"></script>
 </body>
 </html>

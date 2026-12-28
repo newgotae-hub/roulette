@@ -31,7 +31,7 @@
   tools.push('group-stage');symbols.push('waypoints');names.push({"ko":"조별 리그","en":"Group stage","ja":"予選リーグ","zh-cn":"小组赛","zh-tw":"分組賽","es":"Fase de grupos","fr":"Phase de groupes","de":"Gruppenphase","pt-br":"Fase de grupos","hi":"ग्रुप चरण","ar":"دور المجموعات","ru":"Групповой этап","id":"Fase grup","tr":"Grup aşaması","it":"Fase a gironi","vi":"Vòng bảng","th":"รอบแบ่งกลุ่ม","nl":"Groepsfase"}[lang]);
   tools.push('raffle-tickets');symbols.push('clipboard-list');names.push({"ko":"응모권 만들기","en":"Raffle tickets","ja":"抽選券作成","zh-cn":"制作抽奖券","zh-tw":"製作抽獎券","es":"Boletos de rifa","fr":"Billets de tombola","de":"Tombolalose","pt-br":"Bilhetes de rifa","it":"Biglietti numerati","nl":"Lootjes maken","ru":"Билеты для розыгрыша","hi":"टिकट बनाएँ","ar":"إنشاء تذاكر","id":"Buat kupon undian","tr":"Çekiliş bileti","vi":"Tạo phiếu bốc thăm","th":"ทำฉลากจับรางวัล"}[lang]);
   tools.push('team-scoreboard');symbols.push('trophy');names.push({"ko":"팀 점수판","en":"Team scoreboard","ja":"チーム得点板","zh-cn":"团队计分板","zh-tw":"團隊計分板","es":"Marcador","pt-br":"Placar","de":"Punktetafel","fr":"Tableau des scores","it":"Tabellone","nl":"Scorebord","ar":"لوحة النقاط","hi":"टीम स्कोरबोर्ड","ru":"Табло","id":"Papan skor","tr":"Skor tablosu","vi":"Bảng điểm","th":"กระดานคะแนน"}[lang]);
-  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','games','party','seating-chart','bracket-maker','round-robin','bingo-card-generator','presentation-order','weighted-wheel','classroom-jobs','group-stage','raffle-tickets','team-scoreboard'];
+  const order=['roulette','luckydraw','dice','team-generator','ladder','coinflip','party','seating-chart','bracket-maker','round-robin','bingo-card-generator','presentation-order','weighted-wheel','classroom-jobs','group-stage','raffle-tickets','team-scoreboard'];
   const tabs=order.map(tool=>({tool,index:tools.indexOf(tool)}));
   const header=document.createElement('header');
   header.className='rp-header';
@@ -66,7 +66,7 @@
   const menuGroups=[
     ['roulette','weighted-wheel','luckydraw','raffle-tickets','ladder','dice','coinflip'],
     ['team-generator','team-scoreboard','bracket-maker','round-robin','group-stage'],
-    ['seating-chart','classroom-jobs','presentation-order','bingo-card-generator','games','party']
+    ['seating-chart','classroom-jobs','presentation-order','bingo-card-generator','party']
   ];
   const moreText=document.createElement('span');
   moreText.textContent=allLabel;more.append(moreText);

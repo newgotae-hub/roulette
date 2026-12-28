@@ -1,0 +1,162 @@
+/* Keep reading widths independent from the interactive workspace. */
+@media screen {
+  body[data-rp-page] {
+    --note-rule: #dfe4ea;
+    --note-measure: min(960px, var(--rp-width));
+    --tool-shadow: none;
+    background: #fff;
+  }
+  body[data-rp-page] main :is(.ev-panel,.seat-card,.party-card,#team-controls-panel,#team-results-panel) {
+    border-radius: 14px;
+    box-shadow: none;
+    background: #fff;
+    border-color: #dce2e9;
+  }
+  .ev-app :is(h2,legend), .seat-card h2, .party-heading h2, #workspace-shell h2 {
+    line-height: 1.4;
+    font-weight: 680;
+    letter-spacing: -.015em;
+  }
+  body[data-rp-page] main :is(.ev-app,.seat-app,.party-layout,#workspace-shell) textarea {
+    line-height: 1.55;
+    font-size: 16px;
+    tab-size: 4;
+  }
+  body[data-rp-page] main :is(button,a,summary,textarea,select,input):focus-visible {
+    outline: 2px solid #325c96;
+    outline-offset: 3px;
+  }
+  body[data-rp-page] main :is(.ev-app,.seat-app,.party-layout) [role=alert]:not(:empty) {
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  body[data-rp-page=team-generator] #empty-title {display:none}
+  #team-results-panel #empty-state {
+    background: transparent;
+    border: 0;
+    border-block-start: 1px solid var(--note-rule);
+    border-radius: 0;
+    min-height: 150px;
+    padding: 28px 12px;
+    margin-top: 14px;
+  }
+  #team-results-panel #empty-body {font-size:16px;line-height:1.6;margin:0;color:#526076}
+  #team-controls-panel .rp-roster #roster-label {margin-inline-end:auto}
+  #fullscreen-toggle.rp-plain #fullscreen-icon {display:none}
+  body[data-rp-page=team-generator] #fullscreen-toggle.rp-plain::before {
+    content: "";
+    display: block;
+    width: 16px;
+    height: 16px;
+    border: 2px solid currentColor;
+    clip-path: polygon(0 0,38% 0,38% 38%,62% 38%,62% 0,100% 0,100% 38%,62% 38%,62% 62%,100% 62%,100% 100%,62% 100%,62% 62%,38% 62%,38% 100%,0 100%,0 62%,38% 62%,38% 38%,0 38%);
+  }
+  body.team-fullscreen-active #fullscreen-toggle.rp-plain::before {clip-path:none}
+  .party-modes :is(button,a) {border-radius:10px;box-shadow:none}
+  .party-modes :is(button,a):is([aria-pressed=true],[aria-current=page]) {box-shadow:none;background:#edf2f7}
+  .party-classroom h3::before {display:none}
+  body[data-rp-page] main :is(.rp-notes,.ev-guide,.seat-guide,.party-notes,.party-reading,.rp-tools-more) {
+    width:var(--note-measure);
+    max-width:calc(100% - 32px);
+    margin-inline:auto;
+    padding-inline:0;
+    text-align:start;
+    overflow-wrap:anywhere;
+    letter-spacing:normal;
+    color:#3c4b5e;
+    font-size:16px;
+    line-height:1.7;
+  }
+  body[data-rp-page] main :is(.rp-notes,.ev-guide,.seat-guide,.party-notes) {
+    display:block;
+    margin-block:36px 0;
+    padding-block:0;
+    border:0;
+    border-block-start:1px solid var(--note-rule);
+    background:none;
+    box-shadow:none;
+    border-radius:0;
+  }
+  body[data-rp-page] main .party-notes {padding-block-start:24px}
+  body[data-rp-page] main :is(.ev-guide,.seat-guide)>div,
+  body[data-rp-page] main .rp-notes-inner>:is(article,nav) {
+    display:grid;
+    grid-template-columns:minmax(0,1fr) minmax(0,2.45fr);
+    align-items:baseline;
+    gap:8px 32px;
+    background:none;
+    padding:22px 0;
+    border-radius:0;
+    box-shadow:none;
+    margin:0;
+    border:0;
+    border-block-end:1px solid var(--note-rule);
+  }
+  body[data-rp-page] main :is(.ev-guide,.seat-guide)>div>p {grid-column:2}
+  body[data-rp-page] main :is(.ev-guide,.seat-guide,.rp-notes,.party-notes) :is(h2,h3) {
+    font-size:17px;
+    line-height:1.48;
+    letter-spacing:-.012em;
+    font-weight:690;
+    color:#172134;
+    margin:0;
+  }
+  body[data-rp-page] main :is(.ev-guide,.seat-guide,.rp-notes) :is(p,ol,ul) {
+    color:inherit;
+    font-size:inherit;
+    line-height:inherit;
+    margin:0;
+    min-width:0;
+    text-align:start;
+  }
+  .rp-notes ol {list-style:decimal;padding-inline-start:1.35em}
+  .rp-notes ol li {padding-inline-start:.3em}
+  .rp-notes ol li+li {margin-block-start:7px}
+  .rp-notes ol li::marker {color:#58667a;font-variant-numeric:tabular-nums}
+  .rp-samples {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,215px),1fr));gap:12px;min-width:0}
+  .rp-samples pre {margin:0;font-size:14px;tab-size:10;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;padding:12px 16px;background:#f5f7fa;border-radius:6px}
+  .rp-notes summary,.rp-tools-more summary {cursor:pointer;padding-block:12px;font-size:16px;line-height:1.5;font-weight:610;color:#233047}
+  .rp-notes details+details {border-block-start:1px solid #e7ebf0}
+  .rp-notes details p {padding-block-end:16px}
+  .rp-notes .rp-reading-links ul {list-style:none;padding:0}
+  .rp-reading-links h2 span {margin-inline-start:8px}
+  body[data-rp-page] main>.rp-tools-more {margin-block:16px 32px}
+  body[data-rp-page] main :is(.rp-tools-more .draw-links,:is(.ev-guide,.seat-guide)~.draw-links,.party-reading) {
+    display:flex;
+    flex-wrap:wrap;
+    gap:4px 24px;
+    border:0;
+    justify-content:start;
+    text-align:start;
+    margin:0 auto;
+    padding:16px 0;
+    max-width:var(--note-measure);
+  }
+  body[data-rp-page] main :is(.rp-reading-links,.draw-links,.party-reading) a {
+    display:inline-block;
+    color:#304765;
+    text-decoration:underline;
+    text-decoration-color:#c5cdda;
+    text-underline-offset:4px;
+    font-size:15px;
+    line-height:1.55;
+    padding:8px 0;
+    font-weight:520;
+    border:0;
+    border-radius:0;
+    background:transparent;
+  }
+  body[data-rp-page] main .rp-reading-links h2 a {font-size:inherit;font-weight:inherit}
+  body[data-rp-page] main :is(.rp-reading-links,.draw-links,.party-reading) a:hover {text-decoration-color:currentColor}
+  :lang(ar) main :is(h1,h2,h3,button,summary,label) {letter-spacing:normal!important}
+}
+@media screen and (max-width:720px) {
+  body[data-rp-page] main :is(.ev-guide,.seat-guide)>div,
+  body[data-rp-page] main .rp-notes-inner>:is(article,nav) {display:block;padding:18px 0}
+  body[data-rp-page] main :is(.ev-guide,.seat-guide,.rp-notes) h2 {margin-block-end:6px}
+  body[data-rp-page] main :is(.rp-notes,.ev-guide,.seat-guide,.party-notes) {margin-block-start:24px}
+  body[data-rp-page] main :is(.rp-reading-links,.draw-links,.party-reading) a {padding-block:10px}
+  #team-results-panel #empty-state {min-height:0;padding:20px 4px 8px}
+  body[data-rp-page] main :is(.ev-app,.seat-app,.party-layout) :is(textarea,select,input:not([type=checkbox],[type=radio])) {font-size:16px}
+  body[data-rp-page] main :is(.ev-app,.seat-app,.party-layout) :is(textarea,select) {min-height:42px}
+}

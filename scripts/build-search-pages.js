@@ -10,7 +10,7 @@ const directory = lang => lang==='ko' ? '/' : '/'+lang+'/';
 const file = dir => path.join(root,dir,'index.html');
 const read = dir => fs.readFileSync(file(dir),'utf8').replace(/\r\n/g,'\n');
 function write(dir, html) {
-  html=require('./local-search').enrich(html);
+  html=require('./local-search').enrich(require('./tool-finish').finish(html));
   if(fs.existsSync(file(dir)) && read(dir)===html)return;
   if(process.argv.includes('--check'))throw Error('Regenerate '+dir);
   fs.mkdirSync(path.dirname(file(dir)),{recursive:true});
@@ -56,7 +56,7 @@ function meta(page,title,h1,desc) {
 const versions=new Map();
 function version(page) {
   return page
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-language|third-party-loader|pick-party|party-report|party-bridge|party-example|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-tools|pick-language|third-party-loader|pick-party|party-report|party-bridge|party-example|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));

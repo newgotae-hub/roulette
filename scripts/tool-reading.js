@@ -16,7 +16,7 @@ const more = {
 
 // The old templates have a mix of linked headings, descriptions and repeated pills.
 // Retain each local guide destination once, without the surrounding card copy.
-function guideLinks(old, lang) {
+function guideLinks(old, lang, addHub = false) {
   const hub = prefix(lang) + 'guides/';
   const links = new Map();
   for (const [, url, body] of old.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
@@ -26,7 +26,7 @@ function guideLinks(old, lang) {
     if (label) links.set(url, label);
   }
   const title = EDITORIAL_AUX_COPY[lang].guides;
-  if (!links.delete(hub) || links.size < 3) throw Error('Missing guide links for ' + lang);
+  if ((!links.delete(hub) && !addHub) || links.size < 3) throw Error('Missing guide links for ' + lang);
   return `<nav class="rp-reading-links" aria-label="${esc(title)}">
           <h2><a href="${hub}">${esc(title)}<span aria-hidden="true">${lang === 'ar' ? '←' : '→'}</span></a></h2>
           <ul>${[...links].map(([url, label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
@@ -73,7 +73,7 @@ function refine(page, lang, i) {
     <!-- adsense-content-end -->`);
   return page.replace(/<!--draw-links-->[\s\S]*?<!--\/draw-links-->/, block => {
     const names = require('./search-copy.json')[lang].titles;
-    const tools = ['', 'luckydraw/', 'ladder/', 'team-generator/', 'coinflip/', 'dice/', 'games/']
+    const tools = ['', 'luckydraw/', 'ladder/', 'team-generator/', 'coinflip/', 'dice/']
       .map((path, n) => n === i ? '' : `<a href="${prefix(lang) + path}">${esc(names[n].split(/ · | – /)[0])}</a>`).join('');
     const nav = block.match(/<nav class="draw-links"[\s\S]*?<\/nav>/)[0]
       .replace(/<a [^>]*data-reading-tool[^>]*>.*?<\/a>/g, '')
@@ -82,4 +82,4 @@ function refine(page, lang, i) {
   });
 }
 
-module.exports = { refine };
+module.exports = { refine, guideLinks, more };

@@ -328,7 +328,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -534,105 +534,31 @@
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="2 · 2.78%" title="2 · 2.78%" aria-pressed="false" data-value="2"><i style="height:16.666666666666668%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 5.56%" title="3 · 5.56%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button><button type="button" class="oc-bar" aria-label="4 · 8.33%" title="4 · 8.33%" aria-pressed="false" data-value="4"><i style="height:50%"></i><b>4</b></button><button type="button" class="oc-bar" aria-label="5 · 11.11%" title="5 · 11.11%" aria-pressed="false" data-value="5"><i style="height:66.66666666666667%"></i><b>5</b></button><button type="button" class="oc-bar" aria-label="6 · 13.89%" title="6 · 13.89%" aria-pressed="false" data-value="6"><i style="height:83.33333333333333%"></i><b>6</b></button><button type="button" class="oc-bar" aria-label="7 · 16.67%" title="7 · 16.67%" aria-pressed="true" data-value="7"><i style="height:100%"></i><b>7</b></button><button type="button" class="oc-bar" aria-label="8 · 13.89%" title="8 · 13.89%" aria-pressed="false" data-value="8"><i style="height:83.33333333333333%"></i><b>8</b></button><button type="button" class="oc-bar" aria-label="9 · 11.11%" title="9 · 11.11%" aria-pressed="false" data-value="9"><i style="height:66.66666666666667%"></i><b>9</b></button><button type="button" class="oc-bar" aria-label="10 · 8.33%" title="10 · 8.33%" aria-pressed="false" data-value="10"><i style="height:50%"></i><b>10</b></button><button type="button" class="oc-bar" aria-label="11 · 5.56%" title="11 · 5.56%" aria-pressed="false" data-value="11"><i style="height:33.333333333333336%"></i><b>11</b></button><button type="button" class="oc-bar" aria-label="12 · 2.78%" title="12 · 2.78%" aria-pressed="false" data-value="12"><i style="height:16.666666666666668%"></i><b>12</b></button></div></div>
 </div>
 <div class="oc-notes"><p>주사위 두 개의 합이 7인 경우는 1과 6, 2와 5, 3과 4, 그리고 순서를 바꾼 세 쌍까지 6가지입니다. 모두 36가지 중 6가지라 1/6이에요. 합이 12인 경우는 6과 6뿐이라 1/36입니다.</p><p>같은 개수로 이 페이지에서 직접 실행한 결과만 비교해요. 막대를 누르면 그 값이 정확히 나올 확률을 볼 수 있어요. 횟수가 적으면 실제 비율과 이론 확률이 크게 다를 수 있습니다.</p></div>
-</section><!--/outcome--><!--ds-lesson--><section class="ds-lesson" dir="ltr" aria-labelledby="ds-guide-title"><h2 id="ds-guide-title">주사위 홀짝 게임에서 누가 이기나요?</h2><p id="ds-description">주사위 두 개가 2와 5면 합이 7이라 홀수 팀이 1점을 얻어요. 다음에 3과 3이 나오면 합이 6이라 짝수 팀도 1점입니다. 2선승에서는 이때 다음 한 번으로 승자가 결정돼요. 새 경기를 시작해도 이전 기록은 표에 남아요.</p></section><!--/ds-lesson--><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">사용 방법</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>굴릴 주사위 개수를 선택합니다.</li>
+</section><!--/outcome--><!--ds-lesson--><section class="ds-lesson" dir="ltr" aria-labelledby="ds-guide-title"><h2 id="ds-guide-title">주사위 홀짝 게임에서 누가 이기나요?</h2><p id="ds-description">주사위 두 개가 2와 5면 합이 7이라 홀수 팀이 1점을 얻어요. 다음에 3과 3이 나오면 합이 6이라 짝수 팀도 1점입니다. 2선승에서는 이때 다음 한 번으로 승자가 결정돼요. 새 경기를 시작해도 이전 기록은 표에 남아요.</p></section><!--/ds-lesson--><section class="rp-notes" data-adsense-content="v2"><div class="rp-notes-inner">
+<article><h2>사용 방법</h2><ol><li>굴릴 주사위 개수를 선택합니다.</li>
             <li>짧은 확인용인지, 연출용인지에 맞춰 애니메이션 시간을 조정합니다.</li>
             <li>굴림을 실행한 뒤 각 눈과 합계, 평균, 홀짝 결과를 확인합니다.</li>
-            <li>기록에서 Excel이나 CSV를 선택하세요.</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">이 도구는 무엇인가요?</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">주사위 굴리기는 보드게임, TRPG, 수업 활동, 간단한 랜덤 결정에 쓰기 좋은 브라우저 기반 도구입니다.</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">모바일과 데스크톱에서 바로 사용할 수 있고, 별도 로그인 없이 결과 이력과 요약값을 확인하고 저장할 수 있습니다.</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">모바일에서도 잘 작동하나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">네. 화면 크기에 맞춰 레이아웃이 자동으로 조정됩니다.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">주사위를 여러 개 동시에 굴릴 수 있나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">네. 한 번에 1개부터 12개까지 굴릴 수 있으며 각 눈과 합계를 함께 보여줍니다.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">결과 기록을 저장할 수 있나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">기본 파일에는 이름이 빠집니다. 두 팀의 이름과 승자 이름도 저장하려면 ‘파일에 이름 포함’을 선택한 뒤 Excel이나 CSV로 내려받으세요.</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">데이터가 외부 서버로 전송되나요?</summary>
-              <p class="mt-2 text-sm text-slate-600">아니요. 결과와 기록은 브라우저 안에서 처리됩니다.</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">주사위 굴리기가 적합한 상황</h2>
-          <div class="mt-3 grid grid-cols-1 md:grid-cols-3 gap-3 text-sm">
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">보드게임·TRPG 진행</strong><span class="mt-2 block">각 눈과 합계가 바로 보이기 때문에 오프라인·온라인 게임 모두에 잘 맞습니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">확률·수학 수업</strong><span class="mt-2 block">반복 회차를 기록하면서 평균, 합계, 홀짝 변화를 설명할 수 있습니다.</span></div>
-            <div class="rounded-xl border border-slate-200 bg-slate-50/70 p-4 text-slate-700"><strong class="block text-slate-900">연속 결과가 중요한 활동</strong><span class="mt-2 block">한 번의 결과보다 누적 패턴을 보려는 상황에서 코인 던지기보다 정보가 많습니다.</span></div>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">게임용 결과도 기록을 남기면 좋은 이유</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">주사위는 단순 엔터테인먼트처럼 보이지만, 반복 회차가 쌓이면 결과 기록이 있어야 설명이 쉬워집니다. 수업 활동이나 게임 로그가 필요한 경우에는 아래 운영 문서와 함께 보는 편이 좋습니다.</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">가이드 허브</a>
-            <a href="/guides/which-random-tool-to-use/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">도구 선택 가이드</a>
-            <a href="/guides/classroom-random-picker/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">수업 활용 가이드</a>
-            <a href="/guides/winner-records/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">기록 관리 가이드</a>
-            <a href="/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">운영자 정보</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="dice" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">실전 운영 기준</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">주사위 굴리기는 게임 수치, 확률 수업, 반복 라운드 결과처럼 숫자 합계와 분포가 중요한 상황에 맞는 도구입니다.</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">잘 맞는 상황</h3>
-              <p class="mt-2 leading-6">보드게임, TRPG, 수업 실험, 간단한 점수 이벤트처럼 눈금 결과와 여러 번의 기록이 의미를 갖는 경우에 잘 맞습니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">다른 도구가 나은 상황</h3>
-              <p class="mt-2 leading-6">참가자 명단에서 한 명을 뽑거나 팀을 공정하게 나누는 목적이면 룰렛이나 팀 나누기 도구가 더 자연스럽습니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">운영 전 체크</h3>
-              <p class="mt-2 leading-6">주사위 개수와 면 수, 합계만 볼지 개별 눈을 볼지, 재굴림 규칙을 먼저 정하고 반복 결과가 중요하면 이력을 남겨야 합니다.</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">자주 생기는 오해</h3>
-              <p class="mt-2 leading-6">주사위를 여러 개 쓰면 결과가 가운데로 몰리기 쉽고, 평균값과 분포를 무시한 채 단일 결과만 보고 공정성을 판단하면 해석이 틀어집니다.</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">관련 가이드</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">어떤 랜덤 추첨 도구를 써야 할까?</a><a href="/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">수업에서 랜덤 추첨 도구를 쓸 때 운영 팁</a><a href="/guides/event-draw-checklist/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">이벤트 추첨 전 체크리스트</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">검토 및 업데이트: 2026-03-18</p>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">다른 도구도 사용해보기</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">룰렛돌리기</a>
-            <a href="/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">로또추첨기</a>
-            <a href="/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">사다리타기</a>
-            <a href="/coinflip/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">코인던지기</a>
-          </div>
-        </div>
-      </div>
-    </section>
+            <li>기록에서 Excel이나 CSV를 선택하세요.</li></ol></article>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>합이 7인 경우와 12인 경우</h2><p>주사위 두 개를 굴리면 36가지 조합이 나옵니다. 합이 7인 경우는 1+6부터 6+1까지 여섯 가지지만, 합이 12인 경우는 6+6 하나뿐입니다.</p></article>
+<article><h2>FAQ</h2><div><details>
+              <summary>모바일에서도 잘 작동하나요?</summary>
+              <p>네. 화면 크기에 맞춰 레이아웃이 자동으로 조정됩니다.</p>
+            </details><details>
+              <summary>주사위를 여러 개 동시에 굴릴 수 있나요?</summary>
+              <p>네. 한 번에 1개부터 12개까지 굴릴 수 있으며 각 눈과 합계를 함께 보여줍니다.</p>
+            </details><details>
+              <summary>결과 기록을 저장할 수 있나요?</summary>
+              <p>기본 파일에는 이름이 빠집니다. 두 팀의 이름과 승자 이름도 저장하려면 ‘파일에 이름 포함’을 선택한 뒤 Excel이나 CSV로 내려받으세요.</p>
+            </details><details>
+              <summary>데이터가 외부 서버로 전송되나요?</summary>
+              <p>아니요. 결과와 기록은 브라우저 안에서 처리됩니다.</p>
+            </details></div></article>
+<nav class="rp-reading-links" aria-label="관련 가이드">
+          <h2><a href="/guides/">관련 가이드<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/guides/which-random-tool-to-use/">도구 선택 가이드</a></li><li><a href="/guides/classroom-random-picker/">수업 활용 가이드</a></li><li><a href="/guides/winner-records/">기록 관리 가이드</a></li><li><a href="/guides/event-draw-checklist/">이벤트 추첨 전 체크리스트</a></li></ul>
+        </nav></div></section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
+  <!--draw-links--><details class="rp-tools-more"><summary>다른 추첨 도구와 게임</summary><nav class="draw-links" aria-label="뽑기 게임"><a href="/party/">뽑기 게임</a><a href="/pinball-picker/">핀볼 추첨기</a><a href="/random-group-game/">랜덤 조 편성 게임</a><a href="/duck-race/">오리 경주</a><a href="/random-order/">랜덤 순서 정하기</a><a href="/circle-escape/">국기 원 탈출</a><a href="/marble-race/">구슬 레이스 뽑기</a><a href="/seating-chart/">교실 자리 배치표</a><a href="/bracket-maker/">토너먼트 대진표 만들기</a><a href="/round-robin/">리그전</a><a href="/bingo-card-generator/">빙고</a><a href="/presentation-order/">발표 순서</a><a href="/weighted-wheel/">확률 룰렛</a><a href="/classroom-jobs/">당번표</a><a href="/group-stage/">조별 리그</a><a href="/raffle-tickets/">응모권 만들기</a><a href="/team-scoreboard/">팀 점수판</a></nav></details><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/dice-c2fed9621cbe43f786c5c5667f731a64">Dice</a> · <a href="https://sketchfab.com/ozukawa">OZU</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -669,7 +595,7 @@
     <a href="/coinflip/" style="margin-right:12px">코인던지기</a>
     <a href="/dice/">주사위굴리기</a>
   </nav>
-  <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
+  <script src="/assets/js/pick-core.js?v=4944fdb04c"></script>
+  <script src="/assets/js/pick-tools.js?v=8c55630cc9"></script>
 </body>
 </html>

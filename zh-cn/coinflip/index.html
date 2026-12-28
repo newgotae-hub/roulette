@@ -375,7 +375,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=efa17becb6">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -582,96 +582,31 @@
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="0 · 12.5%" title="0 · 12.5%" aria-pressed="false" data-value="0"><i style="height:33.333333333333336%"></i><b>0</b></button><button type="button" class="oc-bar" aria-label="1 · 37.5%" title="1 · 37.5%" aria-pressed="false" data-value="1"><i style="height:100%"></i><b>1</b></button><button type="button" class="oc-bar" aria-label="2 · 37.5%" title="2 · 37.5%" aria-pressed="true" data-value="2"><i style="height:100%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 12.5%" title="3 · 12.5%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button></div></div>
 </div>
 <div class="oc-notes"><p>抛三枚硬币，按顺序区分共有 8 种结果。恰好两个正面的情况有 3 种。至少两个正面还包括三个都是正面的情况，共有 4 种。切换条件，看看概率如何从 37.5% 变为 50%。</p><p>只比较本页上数量相同的实际记录。点击柱形图中的一根柱子可查看恰好出现该值的概率。试验次数较少时，实际比例可能和理论概率差别很大。</p></div>
-</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">没有一枚正面朝上，哪队赢？</h2><p>抛 3 枚硬币，正面朝上的有 1 枚或 3 枚，奇数队赢。有 0 枚或 2 枚，偶数队赢。即使 3 枚全是反面，正面数量为 0，也是偶数。再抛几次，比较结果并导出为 Excel 或 CSV 文件。</p><button id="cn-three" type="button"><bdi>3 ×</bdi> 使用这个数量</button></section><!--/chance-lesson--><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16" data-adsense-content="v2">
-      <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm space-y-8">
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">使用方法</h2>
-          <ul class="mt-3 list-disc pl-5 space-y-2 text-sm text-slate-600">
-            <li>先选择这一轮要抛多少枚硬币。</li>
+</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">没有一枚正面朝上，哪队赢？</h2><p>抛 3 枚硬币，正面朝上的有 1 枚或 3 枚，奇数队赢。有 0 枚或 2 枚，偶数队赢。即使 3 枚全是反面，正面数量为 0，也是偶数。再抛几次，比较结果并导出为 Excel 或 CSV 文件。</p><button id="cn-three" type="button"><bdi>3 ×</bdi> 使用这个数量</button></section><!--/chance-lesson--><section class="rp-notes" data-adsense-content="v2"><div class="rp-notes-inner">
+<article><h2>使用方法</h2><ol><li>先选择这一轮要抛多少枚硬币。</li>
             <li>根据使用场景调整动画时间，适合快速确认或展示结果。</li>
             <li>点击抛硬币后，立即查看正反面结果和统计。</li>
-            <li>在记录中选择 Excel 或 CSV。</li>
-          </ul>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">这个工具是什么？</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">抛硬币是一个适合 50:50 决策、课堂活动、游戏开局和简单抽签的浏览器工具。</p>
-          <p class="mt-3 text-sm md:text-base text-slate-600">它支持手机和桌面端，无需登录即可查看结果历史并保存记录。</p>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">FAQ</h2>
-          <div class="mt-3 space-y-2">
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">手机上也能顺畅使用吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">可以。页面会根据屏幕宽度自动调整布局。</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">可以一次抛多枚硬币吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">可以。每轮支持 1 到 20 枚，适合快速比较或小组决策。</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">可以保存结果记录吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">默认导出的文件不含姓名。如需保存双方和获胜者的姓名，请先勾选包含姓名的选项，再下载 Excel 或 CSV 文件。</p>
-            </details>
-            <details class="rounded-lg border border-slate-200 p-3">
-              <summary class="cursor-pointer text-sm font-medium text-slate-900">数据会发送到外部服务器吗？</summary>
-              <p class="mt-2 text-sm text-slate-600">不会。结果和记录都在浏览器本地处理。</p>
-            </details>
-          </div>
-        </div>
-        <div>
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">试试其他工具</h2>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/zh-cn/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">转盘</a>
-            <a href="/zh-cn/luckydraw/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">幸运抽签</a>
-            <a href="/zh-cn/ladder/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">爬梯抽签</a>
-            <a href="/zh-cn/dice/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">掷骰子</a>
-          </div>
-        </div>
-        <div data-tool-editorial="1" data-editorial-tool="coinflip" class="rounded-2xl border border-slate-200 bg-slate-50/60 p-6 md:p-8">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">实际使用指南</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">抛硬币是最快的二选一随机工具，适合希望立刻得到结果、又不想做复杂设置的情况。</p>
-          <div class="mt-5 grid gap-3 md:grid-cols-2 text-sm">
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">适合的场景</h3>
-              <p class="mt-2 leading-6">它适合先后手、是或否、短顺序决定等只有两个有效结果的场景。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">更适合其他工具的场景</h3>
-              <p class="mt-2 leading-6">如果选项超过两个、需要加权概率，或者结果日志和后续复核很重要，就应该用别的工具。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">开始前检查</h3>
-              <p class="mt-2 leading-6">先约定正反面分别代表什么，确认一次是否足够，如果同类决定会重复出现，就先定好最基本的记录规则。</p>
-            </article>
-            <article class="rounded-xl border border-slate-200 bg-white p-4 text-slate-700">
-              <h3 class="font-semibold text-slate-900">常见误解</h3>
-              <p class="mt-2 leading-6">连续出现同一面本身并不奇怪，而用抛硬币去包装复杂决策，只会让人觉得过程过于草率。</p>
-            </article>
-          </div>
-
-          <div class="mt-6 border-t border-slate-200 pt-5">
-            <h3 class="text-sm font-semibold text-slate-900">相关指南</h3>
-            <div class="mt-3 flex flex-wrap gap-2 text-sm">
-              <a href="/zh-cn/guides/which-random-tool-to-use/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">该选哪种随机工具</a><a href="/zh-cn/guides/fair-random-draw/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">怎样进行公平的随机抽签</a><a href="/zh-cn/guides/classroom-random-picker/" class="rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-slate-700 transition-colors hover:border-slate-300 hover:text-slate-900">课堂中使用随机工具的建议</a>
-            </div>
-            <p class="mt-4 text-xs text-slate-500">审核与更新: 2026-03-18</p>
-          </div>
-        </div>
-        <div data-guide-panel="1">
-          <h2 class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">指南与政策链接</h2>
-          <p class="mt-3 text-sm md:text-base text-slate-600">如果你要把这个工具用于公开抽签、课堂或活动，请先查看本语言的指南中心和站点政策页面。</p>
-          <div class="mt-3 flex flex-wrap gap-2 text-sm">
-            <a href="/zh-cn/guides/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">指南中心</a>
-            <a href="/zh-cn/about/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">关于</a>
-            <a href="/zh-cn/privacy/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">隐私政策</a>
-            <a href="/zh-cn/contact/" class="px-3 py-1.5 rounded-lg border border-slate-200 text-slate-700 hover:text-slate-900 hover:border-slate-300 transition-colors">联系我们</a>
-          </div>
-        </div>
-      </div>
-    </section>
+            <li>在记录中选择 Excel 或 CSV。</li></ol></article>
+<article data-tool-editorial="1" data-editorial-tool="coinflip"><h2>恰好一个正面的概率</h2><p>抛两枚硬币有正正、正反、反正、反反四种等可能的结果。其中两种恰好有一个正面，概率是 50%。</p></article>
+<article><h2>FAQ</h2><div><details>
+              <summary>手机上也能顺畅使用吗？</summary>
+              <p>可以。页面会根据屏幕宽度自动调整布局。</p>
+            </details><details>
+              <summary>可以一次抛多枚硬币吗？</summary>
+              <p>可以。每轮支持 1 到 20 枚，适合快速比较或小组决策。</p>
+            </details><details>
+              <summary>可以保存结果记录吗？</summary>
+              <p>默认导出的文件不含姓名。如需保存双方和获胜者的姓名，请先勾选包含姓名的选项，再下载 Excel 或 CSV 文件。</p>
+            </details><details>
+              <summary>数据会发送到外部服务器吗？</summary>
+              <p>不会。结果和记录都在浏览器本地处理。</p>
+            </details></div></article>
+<nav class="rp-reading-links" aria-label="相关指南">
+          <h2><a href="/zh-cn/guides/">相关指南<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/zh-cn/guides/which-random-tool-to-use/">该选哪种随机工具</a></li><li><a href="/zh-cn/guides/fair-random-draw/">怎样进行公平的随机抽签</a></li><li><a href="/zh-cn/guides/classroom-random-picker/">课堂中使用随机工具的建议</a></li></ul>
+        </nav></div></section>
     <!-- adsense-content-end -->
-  <!--draw-links--><nav class="draw-links" aria-label="抽签游戏"><a href="/zh-cn/party/">抽签游戏</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/random-group-game/">随机分组游戏</a><a href="/zh-cn/duck-race/">小鸭赛跑</a><a href="/zh-cn/random-order/">随机排序</a><a href="/zh-cn/circle-escape/">国旗球逃出圆环</a><a href="/zh-cn/marble-race/">弹珠赛跑随机排序</a><a href="/zh-cn/seating-chart/">教室随机排座位与座位表生成器</a><a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a><a href="/zh-cn/round-robin/">循环赛</a><a href="/zh-cn/bingo-card-generator/">宾果</a><a href="/zh-cn/presentation-order/">发言顺序</a><a href="/zh-cn/weighted-wheel/">概率转盘</a><a href="/zh-cn/classroom-jobs/">值日表</a><a href="/zh-cn/group-stage/">小组赛</a><a href="/zh-cn/raffle-tickets/">制作抽奖券</a><a href="/zh-cn/team-scoreboard/">团队计分板</a></nav><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/stylized-pirate-coin-9135d081eaa74842a121fc3c81291aa3">Stylized Pirate Coin</a> · <a href="https://sketchfab.com/daveniam">DaveNiam</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
+  <!--draw-links--><details class="rp-tools-more"><summary>更多抽签工具和游戏</summary><nav class="draw-links" aria-label="抽签游戏"><a href="/zh-cn/party/">抽签游戏</a><a href="/zh-cn/pinball-picker/">弹珠抽奖</a><a href="/zh-cn/random-group-game/">随机分组游戏</a><a href="/zh-cn/duck-race/">小鸭赛跑</a><a href="/zh-cn/random-order/">随机排序</a><a href="/zh-cn/circle-escape/">国旗球逃出圆环</a><a href="/zh-cn/marble-race/">弹珠赛跑随机排序</a><a href="/zh-cn/seating-chart/">教室随机排座位与座位表生成器</a><a href="/zh-cn/bracket-maker/">淘汰赛对阵表生成器</a><a href="/zh-cn/round-robin/">循环赛</a><a href="/zh-cn/bingo-card-generator/">宾果</a><a href="/zh-cn/presentation-order/">发言顺序</a><a href="/zh-cn/weighted-wheel/">概率转盘</a><a href="/zh-cn/classroom-jobs/">值日表</a><a href="/zh-cn/group-stage/">小组赛</a><a href="/zh-cn/raffle-tickets/">制作抽奖券</a><a href="/zh-cn/team-scoreboard/">团队计分板</a></nav></details><!--/draw-links--><!--chance-credit--><p class="rp-credit" dir="ltr">3D · <a href="https://sketchfab.com/3d-models/stylized-pirate-coin-9135d081eaa74842a121fc3c81291aa3">Stylized Pirate Coin</a> · <a href="https://sketchfab.com/daveniam">DaveNiam</a> · <a href="https://creativecommons.org/licenses/by/4.0/" rel="license">CC BY 4.0</a></p><!--/chance-credit--></main>
 
   <footer class="border-t border-slate-200/60 bg-white mt-auto">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
@@ -707,7 +642,7 @@
     <a href="/zh-cn/coinflip/" style="margin-right:12px">抛硬币</a>
     <a href="/zh-cn/dice/">掷骰子</a>
   </nav>
-  <script src="/assets/js/pick-core.js?v=54a6d14fe1"></script>
-  <script src="/assets/js/pick-tools.js?v=71f3096d58"></script>
+  <script src="/assets/js/pick-core.js?v=4944fdb04c"></script>
+  <script src="/assets/js/pick-tools.js?v=8c55630cc9"></script>
 </body>
 </html>
