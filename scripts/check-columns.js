@@ -8,6 +8,16 @@ const rows=s=>w.RPickPaste.rows(s);
 const samples=['이름','Name','氏名','姓名','名字','Nombre','Nom','Name','Nome','नाम','الاسم','Имя','Nama','Nome','Ad Soyad','Họ và tên','ชื่อ','Naam'];
 let count=0;
 for(const key of samples){
+  const header=['ID',key,'Group'];
+  const records=[header,['01','A','1'],['02','A','1'],header.slice(),['03',key,'2']];
+  for(const kind of ['names','tickets']){
+    const data=C.inspect(records,kind),clean=C.withoutRepeatedHeaders(data);
+    A.deepEqual(C.select({...data,rows:clean},data.column,'',true),kind==='names'?['A','A',key]:['01','02','03']);
+    A.equal(data.rows.length,5);
+  }
+  A.deepEqual(C.withoutRepeatedHeaders(C.inspect([[key],['A'],[key],['A']])),[[key],['A'],['A']]);
+  const plain=C.inspect([['1','A'],['1','A']]);
+  A.equal(C.withoutRepeatedHeaders(plain).length,2);
   const input='\uFEFFId\t'+key+'\tScore\r\n001\t"Lee ""Elle"", A"\t8\n002\t"Team\n07"\t6\r\n003\t\t5\n004\tTeam 07\t9\r\n';
   const data=C.inspect(rows(input));
   A.equal(data.column,'1');

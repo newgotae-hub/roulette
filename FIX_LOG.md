@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Repeated spreadsheet headers
+
+- When skipping a recognized header, skip exact repeated copies across pasted tables and explain the option in 18 languages. Preserve ordinary repeated entrants, support restoring all rows, and sync the column picker cache key.
+
 ### Clear and recover wheel history
 
 - Confirm clearing the result log separately from the roster. Undo successive row removals and a full clear in the same tab, keeping subsequent draws and removing stale winner text. Forget undo data on import.

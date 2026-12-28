@@ -22,6 +22,34 @@
     const column=choose>=0?String(choose):'all';
     return {width,rows,column,skip:suggested>=0};
   }
+  // Keep the first row for the existing skip controls and column suggestions.
+  // A repeated name or ID alone isn't enough: every cell must match.
+  function withoutRepeatedHeaders(data){
+    if(!data.skip)return data.rows;
+    const [header]=data.rows;
+    return data.rows.filter((row,i)=>!i||row.length!==header.length||
+      row.some((cell,col)=>cell!==header[col]));
+  }
+  const repeatLabels={
+    "ko": "첫 행과 같은 제목 행 모두 제외",
+    "en": "Skip the header and all exact repeats",
+    "ja": "先頭の見出し行と同じ行をすべて除外",
+    "zh-cn": "跳过首行及所有相同的表头",
+    "zh-tw": "略過首列及所有相同的標題列",
+    "es": "Omitir el encabezado y sus repeticiones exactas",
+    "pt-br": "Ignorar o cabeçalho e todas as repetições idênticas",
+    "fr": "Ignorer l’en-tête et ses répétitions à l’identique",
+    "de": "Kopfzeile und identische Wiederholungen überspringen",
+    "it": "Salta la riga di intestazione e le sue copie identiche",
+    "nl": "Kopregel en identieke herhalingen overslaan",
+    "ru": "Пропустить заголовок и его точные повторы",
+    "tr": "Başlık satırını ve birebir tekrarlarını atla",
+    "ar": "تخطّي صف العناوين وكل صف مطابق له",
+    "hi": "शीर्षक पंक्ति और उसकी सभी हूबहू प्रतियाँ छोड़ें",
+    "id": "Lewati baris judul dan semua salinan yang sama persis",
+    "vi": "Bỏ qua hàng tiêu đề và các hàng giống hệt",
+    "th": "ข้ามแถวหัวตารางและทุกแถวที่เหมือนกันทุกช่อง"
+  };
   function select(data,column,prefix='',skip=false){
     const entries=[];
     for(let i=skip?1:0;i<data.rows.length;i++){
@@ -45,6 +73,12 @@
     if(!data)return false;
     const primary=el('primary'),prefix=el('prefix'),skip=el('skip'),swap=el('replace');
     const preview=el('values'),apply=el('apply'),repeat=el('duplicates');
+    const originalRows=data.rows,cleanRows=withoutRepeatedHeaders(data);
+    const skipCaption=skip.nextSibling;
+    const caption=skipCaption.textContent;
+    if(cleanRows.length<originalRows.length){
+      skipCaption.textContent=repeatLabels[document.documentElement.lang.toLowerCase()]||repeatLabels.en;
+    }
     const num=new Intl.NumberFormat(document.documentElement.lang);
     const options=()=>{
       const list=document.createDocumentFragment();
@@ -72,6 +106,7 @@
     el('primary-row').hidden=data.width===1;
     const before=field.value,from=field.selectionStart,to=field.selectionEnd;
     function update(){
+      data.rows=skip.checked?cleanRows:originalRows;
       batch=directory?.preview();
       const all=primary.value==='all';
       if(all||prefix.value===primary.value)prefix.value='';
@@ -96,7 +131,8 @@
       dlg.onclose=null;dlg.oncancel=null;dlg.onchange=null;
       apply.onclick=el('cancel').onclick=null;
       primary.replaceChildren();prefix.replaceChildren();preview.replaceChildren();repeat.textContent='';
-      data.rows.length=0;
+      skipCaption.textContent=caption;
+      cleanRows.length=originalRows.length=0;
     }
     dlg.onchange=update;
     dlg.onclose=()=>{if(!dlg.open)close()};
@@ -115,5 +151,5 @@
     dlg.showModal();
     return true;
   }
-  return {inspect,select,offer};
+  return {inspect,select,offer,withoutRepeatedHeaders};
 });
