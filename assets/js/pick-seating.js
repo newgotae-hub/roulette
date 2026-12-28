@@ -7,10 +7,62 @@
   // Physical coordinates survive resizing and rotation. Occurrences distinguish namesakes.
   let slots={},fixed=new Set(),blocked=new Set(),students=new Map(),waiting=[];
   let display=new Map();
+  // Rules are kept with this tab's undo state, never in student-facing output.
+  let separate=[];
+  const picker=$('seat-pairs'),first=$('pair-first'),second=$('pair-second'),addPair=$('pair-add');
+  function selectedPair(){
+    const ids=[...students.keys()];
+    return [ids[first.selectedIndex-1],ids[second.selectedIndex-1]];
+  }
+  function checkPair(){
+    const [a,b]=selectedPair();
+    addPair.disabled=!a||!b||a===b||separate.some(pair=>pair.includes(a)&&pair.includes(b));
+  }
+  function pairControls(){
+    const list=$('pair-list');
+    $('pair-count').textContent=separate.length?' ('+separate.length+')':'';
+    picker.hidden=$('numbers').checked||students.size<2||students.size>120;
+    if(picker.hidden)picker.open=false;
+    list.replaceChildren();
+    for(const [i,field] of [first,second].entries()){
+      field.replaceChildren();
+      if(picker.open&&!picker.hidden){
+        field.add(new Option(t.name+' '+(i+1),''));
+        let n=0;
+        for(const label of display.values())field.add(new Option(label,String(++n)));
+      }
+    }
+    checkPair();
+    if(!picker.open||picker.hidden)return;
+    separate.forEach(([a,b],i)=>{
+      const row=document.createElement('li'),text=document.createElement('span'),remove=document.createElement('button');
+      for(const id of [a,b]){
+        const label=document.createElement('bdi');
+        label.textContent=display.get(id);
+        if(id===b)text.append(' · ');
+        text.append(label);
+      }
+      remove.type='button';remove.textContent=t.pair[3];
+      remove.setAttribute('aria-label',t.pair[3]+' · '+text.textContent);
+      remove.onclick=()=>{
+        save();separate.splice(i,1);render();
+        (list.children[Math.min(i,list.children.length-1)]?.lastElementChild||first).focus();
+      };
+      row.append(text,remove);list.append(row);
+    });
+  }
+  first.onchange=second.onchange=checkPair;
+  picker.ontoggle=pairControls;
+  addPair.onclick=()=>{
+    checkPair();
+    if(addPair.disabled||picker.hidden||!picker.open)return;
+    save();separate.push(selectedPair());render();first.focus();
+  };
   const positions=()=>SeatPlan.places(rows,cols);
   function reconcile(){
     const keys=positions();
     students=SeatPlan.roster(box.value.split(/\n/));
+    separate=separate.filter(pair=>Array.isArray(pair)&&pair.length===2&&pair[0]!==pair[1]&&pair.every(id=>students.has(id)));
     const free=new Set(students.keys()), next={};
     for(const k of keys){
       if(!blocked.has(k)&&free.delete(slots[k]))next[k]=slots[k];
@@ -25,7 +77,7 @@
     waiting=list.slice(open.length);
   }
   function snapshot(){
-    return {rows,cols,flipped,example,move:$('move').checked,apart:$('apart').checked,text:box.value,slots:{...slots},fixed:[...fixed],blocked:[...blocked]};
+    return {rows,cols,flipped,example,separate:separate.slice(),move:$('move').checked,apart:$('apart').checked,text:box.value,slots:{...slots},fixed:[...fixed],blocked:[...blocked]};
   }
   function save(){
     history.push(snapshot());
@@ -33,6 +85,7 @@
   }
   function restore(s){
     editing=false;$('move').checked=!!s.move;$('apart').checked=!!s.apart;
+    separate=Array.isArray(s.separate)?s.separate.slice():[];
     rows=s.rows;cols=s.cols;flipped=s.flipped;example=s.example;box.value=s.text;
     slots=s.slots;fixed=new Set(s.fixed);blocked=new Set(s.blocked);selected=null;
     update();
@@ -45,7 +98,7 @@
   function render(){
     const keys=positions(),capacity=keys.length-blocked.size;
     const focus=document.activeElement?.dataset?.pos,numbers=$('numbers').checked;
-    display=SeatPlan.labels(students,numbers);
+    display=SeatPlan.labels(students,numbers);pairControls();
     showError('mix-error');showError('file-error');
     box.hidden=numbers;box.disabled=numbers;
     $('hint').hidden=numbers;
@@ -142,7 +195,7 @@
   $('shuffle').onclick=()=>{
     document.dispatchEvent(new Event('rp:tool-start'));
     if(!students.size||waiting.length)return;
-    const result=SeatPlan.mix(values(),RLTRandom.shuffle);
+    const result=SeatPlan.mix({...values(),separate},RLTRandom.shuffle);
     if(!result){showError('mix-error',t.noFit);return}
     save();selected=null;slots=result;render();
     if(students.size&&!waiting.length)document.dispatchEvent(new Event('rp:tool-result'));
@@ -177,6 +230,7 @@
   function fill(names,sample=false){
     if(sample){rows=4;cols=6;blocked.clear();flipped=false}
     editing=false;
+    separate=[];
     box.value=names.join('\n');box.scrollTop=0;
     example=sample;slots={};fixed.clear();selected=null;mode='swap';
     fitRoster(names.length);

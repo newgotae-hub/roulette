@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep selected classmates apart during classroom shuffles
+
+- Apply optional pair exclusions alongside locked seats, aisles and prior-seat rules. Keep pairs out of numbered displays, print and saved files. Verify 2,048 additional room cases against enumeration.
+
 ### Exclude the exact winning row on the weighted wheel
 
 - Offer an explicit post-spin action to zero only the selected row. Keep the original recorded odds and restore the weight and pointer on undo. Leave at least one active entry.

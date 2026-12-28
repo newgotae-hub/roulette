@@ -25,6 +25,10 @@ function fixture(rows,cols,states){
 const home=c=>new Map(Object.entries(c.slots).map(([k,id])=>[id,+k]));
 function valid(c,trial){
   const original=home(c);
+  if(c.separate){
+    const pos=home({slots:trial});
+    if(c.separate.some(([a,b])=>sameRow(pos.get(a),pos.get(b))))return false;
+  }
   if(!trial)return false;
   for(const [key,id] of Object.entries(trial)){
     const k=+key;
@@ -74,6 +78,16 @@ for(const [r,c] of [[1,1],[1,2],[2,1],[1,3],[2,2],[1,4],[1,5],[2,3]]){
     const a=fixture(r,c,shape);
     for(const move of [false,true])for(const apart of [false,true])verify({...a,move,apart},true);
   }
+}
+// Compare combinations of locked seats, aisles and selected pairs with full enumeration.
+for(const shape of [[2,2,2,2,2,2],[3,2,2,2,0,2],[3,3,2,2,2,1],[3,2,0,2,1,2]]){
+  const room=fixture(2,3,shape),ids=[...room.students.keys()];
+  const links=ids.flatMap((a,i)=>ids.slice(i+1).map(b=>[a,b]));
+  for(let k=0;k<128;k++){
+    const separate=links.filter(()=>random()<.35);
+    for(const move of [false,true])for(const apart of [false,true])verify({...room,move,apart,separate},true);
+  }
+  A.ok(!S.write({...room,separate:links}).includes('separate'));
 }
 function roundtrip(c){
   const restored=S.read(JSON.parse(S.write(c)));

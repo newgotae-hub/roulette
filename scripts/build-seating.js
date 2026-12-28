@@ -14,7 +14,7 @@ const paths={
 };
 const icon=id=>'<svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round">'+(paths[id]?'<path d="'+paths[id]+'"/>':'<use href="/assets/rp-icons.svg#'+id+'"/>')+'</svg>';
 for(const [lang,baseCopy] of Object.entries(copy)){
-  const t={...baseCopy,...require('./seat-plan-copy.json')[lang],numbers:require('./partner-copy.json')[lang].private,
+  const t={...baseCopy,pair:require('./seat-pair-copy.json')[lang],...require('./seat-plan-copy.json')[lang],numbers:require('./partner-copy.json')[lang].private,
     name:require('./balance-copy.json')[lang].name,fail:require('./team-editor-copy.json')[lang].fail};
   const base=lang==='ko'?'/':'/'+lang+'/',dir=base+'seating-chart/';
   const src=read(base+'party/index.html').replace(/<!--sheet-deps-->[\s\S]*?<!--\/sheet-deps-->/g,'');
@@ -54,6 +54,12 @@ for(const [lang,baseCopy] of Object.entries(copy)){
 <p id="waiting" role="alert" hidden></p>
 <button id="fit-seats" type="button" hidden></button>
 <div class="seat-rules">${['move','apart'].map(id=>`<label class="seat-check"><input id="${id}" type="checkbox">${esc(t[id])}</label>`).join('')}</div>
+<details id="seat-pairs" data-clarity-mask="true">
+<summary>${esc(t.pair[0])}<span id="pair-count"></span></summary>
+<p>${esc(t.pair[1])}</p>
+<div><select id="pair-first" aria-label="${esc(t.name)} 1"></select><select id="pair-second" aria-label="${esc(t.name)} 2"></select><button id="pair-add" disabled>${esc(t.pair[2])}</button></div>
+<ul id="pair-list" aria-live="polite"></ul>
+</details>
 <p id="mix-error" role="alert" hidden></p>
 <div class="seat-line bottom"><strong id="occupied" aria-live="polite"></strong><div class="exports"><button id="xlsx">${icon('download')}Excel</button><button id="csv">CSV</button><button id="print">${icon('print')}${t.print}</button><button id="shuffle">${icon('shuffle')}${t.shuffle}</button></div></div>
 </section>

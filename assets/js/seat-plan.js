@@ -31,7 +31,7 @@
   }
   // Reject complete samples that retain an old seat or an immediate horizontal
   // neighbor. A bounded local search handles especially tight small classrooms.
-  function mix({rows,cols,slots,fixed,blocked,move,apart},shuffle){
+  function mix({rows,cols,slots,fixed,blocked,move,apart,separate=[]},shuffle){
     const keys=places(rows,cols).filter(k=>!blocked.has(k));
     const open=keys.filter(k=>!fixed.has(k));
     const original=new Map(keys.filter(k=>slots[k]).map(k=>[slots[k],k]));
@@ -40,13 +40,22 @@
       Math.abs(original.get(a)-original.get(b))===1;
     const neighbors=k=>[k%10?k-1:-1,k%10<9?k+1:-1];
     const edges=Object.fromEntries(keys.map(k=>[k,neighbors(k)]));
+    const pairs=new Map();
+    for(const [a,b] of separate){
+      if(!pairs.has(a))pairs.set(a,new Set());
+      if(!pairs.has(b))pairs.set(b,new Set());
+      pairs.get(a).add(b);pairs.get(b).add(a);
+    }
+    function conflicts(a,b){
+      return b&&((apart&&previous(a,b))||pairs.get(a)?.has(b));
+    }
     function matches(k,id,plan){
       if(move&&original.get(id)===k)return false;
-      return !apart||!edges[k].some(j=>previous(id,plan[j]));
+      return (!apart&&!pairs.size)||!edges[k].some(j=>conflicts(id,plan[j]));
     }
     const locked={};
     for(const k of fixed){
-      if(apart&&edges[k].some(j=>locked[j]))return null;
+      if(edges[k].some(j=>conflicts(slots[k],locked[j])))return null;
       locked[k]=slots[k];
     }
     if(!people.length)return null;
@@ -61,7 +70,7 @@
       if(ok)return trial;
     }
     // Rotating the entire set of open desks is always valid for "move" alone.
-    if(!apart){
+    if(!apart&&!pairs.size){
       const cycle=shuffle(open),trial={...locked};
       cycle.forEach((k,i)=>{if(slots[k])trial[cycle[(i+1)%cycle.length]]=slots[k]});
       return trial;

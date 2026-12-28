@@ -169,3 +169,20 @@
 
 #desks .desk:focus-visible{outline:3px solid #205b90;outline-offset:2px;scroll-margin:8px}
 @media(forced-colors:active){#desks .desk:focus-visible{outline-color:Highlight}}
+
+#seat-pairs{margin:0 0 10px;color:#36475f;font-size:14px}
+#seat-pairs summary{cursor:pointer;font-weight:580;padding:10px 0;line-height:1.45;overflow-wrap:anywhere}
+#seat-pairs p{font-size:13px;line-height:1.55;margin:0 0 10px;color:#465773}
+#seat-pairs>div{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) auto;gap:8px}
+#seat-pairs select{min-width:0;min-height:44px;border:1px solid var(--rp-line);background:white;border-radius:9px;font-size:16px;padding:6px}
+#seat-pairs button{min-height:44px}
+#pair-list{margin:0;padding:0;list-style:none;max-height:224px;overflow-y:auto}
+#pair-list li{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--rp-line);gap:8px;padding-block:4px}
+#pair-list li span{min-width:0;overflow-wrap:anywhere}
+#pair-list button{border:0;color:#465773;flex:none}
+#seat-pairs :focus-visible{outline:2px solid #305a8c;outline-offset:-2px}
+@media(max-width:620px){
+  #seat-pairs>div{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  #pair-add{grid-column:1/-1}
+}
+#seat-pairs:lang(ko) p{word-break:keep-all;overflow-wrap:anywhere}
