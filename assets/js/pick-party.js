@@ -83,6 +83,15 @@
         }
       }else if(mode==='race')metric(copy.gap,timeOf(info.gap));
       else metric(copy.span,timeOf(info.span));
+      if(round.winners&&window.RPRecords){
+        const selected=round;
+        const claim=action(window.RPRecords.label+' ('+selected.winners.toLocaleString(lang)+')',()=>{
+          if(playing||round!==selected||!round.done)return;
+          const rank=T('순위','Rank');
+          window.RPRecords.send(ordered().slice(0,selected.winners).map(({entry},i)=>[1,entry.name,'',rank+' '+(i+1).toLocaleString(lang),0]));
+        });
+        claim.id='party-claim';
+      }
       action(copy.useOrder,()=>send('presentation-order'));
     }
     panel.hidden=!panel.childElementCount;
@@ -120,6 +129,22 @@
   let ring='escape';
   const survival=()=>mode==='orbit'&&ring==='survival';
   const ordered=()=>report.ordered(mode,round);
+  // The host selects a cutoff before each race. Replays retain the original
+  // selection and use the same finishing order, including survival mode.
+  const cutLine=document.createElement('label'),cutTitle=document.createElement('span'),cut=document.createElement('select');
+  cutLine.id='party-cut';cut.id='party-winners';
+  cutLine.append(cutTitle,cut);$('edit').append(cutLine);
+  const places=new Map();
+  const ranked=()=>['marble','race','orbit'].includes(mode);
+  cut.onchange=()=>{if(!playing)places.set(mode,Number(cut.value))};
+  function winnerOptions(){
+    cutLine.hidden=!ranked()||!playerCountOK();
+    if(cutLine.hidden)return;
+    cut.replaceChildren(new Option(copy.cut.off,'0'));
+    for(let n=1;n<=list.length;n++)cut.add(new Option(n.toLocaleString(lang),String(n)));
+    const count=places.get(mode)||0;
+    cut.value=String(count<=list.length?count:0);
+  }
   for(const [key,label] of [['escape',T('먼저 탈출','First out')],['survival',T('최후 생존','Last survivor')],['triple',T('다중 링','Triple ring')]]){
     const b=document.createElement('button');b.type='button';b.dataset.ring=key;b.textContent=label;
     b.onclick=()=>{if(playing||ring===key)return;ring=key;completed.delete('orbit');update()};
@@ -155,7 +180,7 @@
   excel.onclick=()=>{
     if(!round||playing||!round.done)return;
     try{
-      PickWorkbook.download(report.workbook(exportRows(),!!groups[mode],lang==='ar'),'randomly-pick-'+mode);
+      PickWorkbook.download(report.workbook(exportRows(),!!groups[mode]||!!round.winners,lang==='ar'),'randomly-pick-'+mode);
     }catch{setStatus(copy.fail,true)}
   };
   const playerCountOK=()=>list.length>=2&&list.length<=60;
@@ -302,6 +327,7 @@
   }
   function controls(){
     clearCopy();
+    cut.disabled=playing;cutTitle.textContent=round&&!playing?copy.cut.next:copy.cut.label;
     for(const el of [...modes,...$('rules').children,roster,$('clear'),$('example'),$('equal'),...$('quotas').querySelectorAll('input')])el.disabled=playing;
     $('minus').disabled=playing||data().length<=(mode==='market'?2:1);
     $('plus').disabled=playing||data().length>=maxGroups();
@@ -344,7 +370,7 @@
     canvas.setAttribute('aria-label',[title.firstChild.textContent,title.querySelector('small')?.textContent].filter(Boolean).join(' · '));
     document.body.dataset.mode=mode;
     if(changed)select.value='-1';
-    cameraMenu();quotaUI();
+    cameraMenu();quotaUI();winnerOptions();
     if(completed.has(mode)){round=completed.get(mode);finish(true);return}
     invalidate();
   }
@@ -382,7 +408,12 @@
           if(mode==='marble')detail(text,copy.course.second+' '+timeOf(order[i].time-split));
         }
       }
-      row.append(position,text);container.append(row);
+      if(round.winners&&ranked()&&Number(rank)<=round.winners){
+        row.classList.add('party-qualified');
+        const flag=document.createElement('small');flag.textContent=copy.cut.winner;
+        row.append(position,text,flag);
+      }else row.append(position,text);
+      container.append(row);
     }
     container.scrollTop=pos;
   }
@@ -443,7 +474,9 @@
     if(playing||problem())return;
     forgetPaste();
     highlight=clip;
-    round=make(true,replay?round.config:null);completed.delete(mode);shown=0;
+    const selected=replay?round.winners:ranked()?Number(cut.value):0;
+    round=make(true,replay?round.config:null);
+    round.winners=selected;completed.delete(mode);shown=0;
     playing=true;remaining=0;last=performance.now();$('progress').value=0;
     controls();emptyResults();if(!highlight)paint(round);
     replaying=replay;
@@ -462,6 +495,7 @@
   function exportRows(){
     const header=[T('순위','Rank'),T('이름','Name'),T('도착 시간(초)','Time (s)')];
     if(groups[mode])header.splice(1,0,T('결과','Group'));
+    if(round.winners)header.splice(2,0,copy.cut.winner);
     header.push(copy.row);
     if(mode==='marble')header.push(copy.half,copy.course.mid+' (s)',copy.course.second+' (s)',copy.course.snow);
     return [header,...ordered().map(({entry,time,lane},i)=>{
@@ -470,7 +504,9 @@
         const {half,split,snow}=info.change[i];
         row.push(half,split.toFixed(4),(time-split).toFixed(4),snow);
       }
-      if(groups[mode])row.splice(1,0,round.config.teams[lane]);return row;
+      if(groups[mode])row.splice(1,0,round.config.teams[lane]);
+      if(round.winners)row.splice(2,0,i<round.winners?copy.cut.winner:'');
+      return row;
     })];
   }
   window.render_game_to_text=()=>{
@@ -510,7 +546,9 @@
   $('copy').onclick=async()=>{
     if(!round?.done||playing)return;
     clearCopy();
-    const version=copyVersion,value=report.clipboard(results());
+    const table=results();
+    if(round.winners)table.forEach((row,i)=>row.push(i<round.winners?copy.cut.winner:''));
+    const version=copyVersion,value=report.clipboard(table);
     try{
       await navigator.clipboard.writeText(value);
       if(version!==copyVersion)return;

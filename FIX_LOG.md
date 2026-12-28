@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Choose a winner cutoff before ranked races
+
+- Mark the first N ranked entries from actual simulation results and carry only those entries to the claim sheet. Retain the cutoff on replay and include the marks in exports. Default ranking-only output is unchanged.
+
 ### Keep distinguishing ticket suffixes on the weighted dial
 
 - Fit weighted labels to the available arc and viewport, retaining grapheme clusters and ticket suffixes. Keep full names in details and results.

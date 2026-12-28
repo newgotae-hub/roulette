@@ -34,7 +34,8 @@ for(const [locale,labels] of Object.entries(copy)){
     assert.deepEqual(Array.from(html.matchAll(/data-game="(\w+)"/g),m=>m[1]),['marble','bus','market','race','orbit']);
     if(route==='random-order')assert(html.includes('data-entry="marble"'));
     const data=JSON.parse(html.match(/id="party-report-copy" type="application\/json">([^<]+)<\/script>/)[1]);
-    for(const key of Object.keys(labels))assert.equal(data[key],labels[key]);
+    for(const key of Object.keys(labels))assert.deepEqual(data[key],labels[key]);
+    for(const key of ['label','next','off','winner'])assert(data.cut[key]?.trim());
     assert(html.indexOf('/party-report.js?v=')<html.indexOf('/pick-party.js?v='));
   }
 }

@@ -315,3 +315,12 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
 #party-report #party-highlight{min-height:44px;min-width:0}
 #party-report #party-highlight bdi{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;color:inherit;font-weight:500;font-size:13px}
 @media(prefers-reduced-motion:reduce){#party-highlight{display:none}}
+
+#party-cut:not([hidden]){display:flex;align-items:center;gap:8px;justify-content:space-between;flex-wrap:wrap;color:#344459;font-size:14px;line-height:1.4;font-weight:620}
+#party-cut span{max-width:100%;overflow-wrap:anywhere}
+#party-winners{min-height:44px;max-width:100%;border:1px solid #d6dde7;border-radius:9px;background:#fff;color:#16243b;padding:6px 10px;font-size:16px}
+#party-winners:focus-visible{outline:2px solid #41669a;outline-offset:2px}
+.party-row.party-qualified>b{background:#e0f1ea;color:#18513e}
+.party-row.party-qualified>span{min-width:0}
+.party-row.party-qualified>small{flex:none;word-break:normal;font-size:12px;line-height:1.35;color:#145944;font-weight:690;margin-inline-start:auto;max-width:34%;overflow-wrap:anywhere}
+#party-report #party-claim{min-height:44px}

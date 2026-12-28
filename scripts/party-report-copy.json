@@ -9,7 +9,13 @@
     "span": "첫 탈출부터 마지막까지",
     "useOrder": "이 순서로 발표하기",
     "blocked": "다른 도구로 옮기려면 사이트 저장을 허용해 주세요.",
-    "row": "명단 번호"
+    "row": "명단 번호",
+    "cut": {
+      "label": "당첨 인원",
+      "next": "다음 경기 당첨 인원",
+      "off": "순위만",
+      "winner": "당첨"
+    }
   },
   "en": {
     "left": "{n} left",
@@ -21,7 +27,13 @@
     "span": "First to last escape",
     "useOrder": "Present in this order",
     "blocked": "Allow site storage to transfer the results.",
-    "row": "List position"
+    "row": "List position",
+    "cut": {
+      "label": "Number of winners",
+      "next": "Winners in the next race",
+      "off": "Ranking only",
+      "winner": "Winner"
+    }
   },
   "ja": {
     "left": "残り{n}人",
@@ -33,7 +45,13 @@
     "span": "最初から最後の脱出まで",
     "useOrder": "この順で発表する",
     "blocked": "結果を移すにはサイトのデータ保存を許可してください。",
-    "row": "名簿の番号"
+    "row": "名簿の番号",
+    "cut": {
+      "label": "当選人数",
+      "next": "次のレースの当選人数",
+      "off": "順位のみ",
+      "winner": "当選"
+    }
   },
   "zh-cn": {
     "left": "剩余 {n} 人",
@@ -45,7 +63,13 @@
     "span": "首位到末位逃脱用时差",
     "useOrder": "按此顺序发言",
     "blocked": "请允许网站存储数据以传递结果。",
-    "row": "名单序号"
+    "row": "名单序号",
+    "cut": {
+      "label": "中奖人数",
+      "next": "下一场中奖人数",
+      "off": "仅排名",
+      "winner": "中奖"
+    }
   },
   "zh-tw": {
     "left": "剩下 {n} 人",
@@ -57,7 +81,13 @@
     "span": "首位至末位逃脫的時間差",
     "useOrder": "依此順序上台",
     "blocked": "請允許網站儲存資料以傳送結果。",
-    "row": "名單序號"
+    "row": "名單序號",
+    "cut": {
+      "label": "中獎人數",
+      "next": "下一場中獎人數",
+      "off": "僅排名",
+      "winner": "中獎"
+    }
   },
   "es": {
     "left": "Quedan {n}",
@@ -69,7 +99,13 @@
     "span": "Entre la primera y la última salida",
     "useOrder": "Exponer en este orden",
     "blocked": "Permite el almacenamiento del sitio para transferir los resultados.",
-    "row": "N.º en la lista"
+    "row": "N.º en la lista",
+    "cut": {
+      "label": "Número de ganadores",
+      "next": "Ganadores en la próxima carrera",
+      "off": "Solo posiciones",
+      "winner": "Ganador"
+    }
   },
   "fr": {
     "left": "Il en reste {n}",
@@ -81,7 +117,13 @@
     "span": "De la première à la dernière sortie",
     "useOrder": "Présenter dans cet ordre",
     "blocked": "Autorisez le stockage du site pour transférer les résultats.",
-    "row": "N° dans la liste"
+    "row": "N° dans la liste",
+    "cut": {
+      "label": "Nombre de gagnants",
+      "next": "Gagnants de la prochaine course",
+      "off": "Classement seul",
+      "winner": "Gagnant"
+    }
   },
   "de": {
     "left": "{n} übrig",
@@ -93,7 +135,13 @@
     "span": "Vom ersten bis zum letzten Ausbruch",
     "useOrder": "Diese Vortragsfolge nutzen",
     "blocked": "Erlaube das Speichern von Websitedaten, um die Ergebnisse zu übertragen.",
-    "row": "Listenplatz"
+    "row": "Listenplatz",
+    "cut": {
+      "label": "Anzahl der Gewinner",
+      "next": "Gewinner im nächsten Rennen",
+      "off": "Nur Rangliste",
+      "winner": "Gewinner"
+    }
   },
   "pt-br": {
     "left": "Restam {n}",
@@ -105,7 +153,13 @@
     "span": "Da primeira à última saída",
     "useOrder": "Apresentar nesta ordem",
     "blocked": "Permita o armazenamento do site para transferir os resultados.",
-    "row": "Nº na lista"
+    "row": "Nº na lista",
+    "cut": {
+      "label": "Número de ganhadores",
+      "next": "Ganhadores na próxima corrida",
+      "off": "Só classificação",
+      "winner": "Ganhador"
+    }
   },
   "ar": {
     "left": "تبقّى {n}",
@@ -117,7 +171,13 @@
     "span": "من أول خروج إلى آخر خروج",
     "useOrder": "تقديم العروض بهذا الترتيب",
     "blocked": "اسمح للموقع بتخزين البيانات لنقل النتائج.",
-    "row": "الرقم في القائمة"
+    "row": "الرقم في القائمة",
+    "cut": {
+      "label": "عدد الفائزين",
+      "next": "عدد الفائزين في السباق التالي",
+      "off": "الترتيب فقط",
+      "winner": "فائز"
+    }
   },
   "hi": {
     "left": "{n} शेष",
@@ -129,7 +189,13 @@
     "span": "पहले और आखिरी निकास का अंतर",
     "useOrder": "इसी क्रम में प्रस्तुति दें",
     "blocked": "परिणाम भेजने के लिए साइट को डेटा सेव करने दें।",
-    "row": "सूची में क्रम"
+    "row": "सूची में क्रम",
+    "cut": {
+      "label": "विजेताओं की संख्या",
+      "next": "अगली रेस में विजेता",
+      "off": "केवल रैंकिंग",
+      "winner": "विजेता"
+    }
   },
   "it": {
     "left": "Ne restano {n}",
@@ -141,7 +207,13 @@
     "span": "Dalla prima all’ultima uscita",
     "useOrder": "Presenta in quest’ordine",
     "blocked": "Consenti al sito di salvare dati per trasferire i risultati.",
-    "row": "N. in elenco"
+    "row": "N. in elenco",
+    "cut": {
+      "label": "Numero di vincitori",
+      "next": "Vincitori nella prossima gara",
+      "off": "Solo classifica",
+      "winner": "Vincitore"
+    }
   },
   "nl": {
     "left": "Nog {n} over",
@@ -153,7 +225,13 @@
     "span": "Van eerste tot laatste ontsnapping",
     "useOrder": "In deze volgorde presenteren",
     "blocked": "Sta siteopslag toe om de uitslag over te zetten.",
-    "row": "Plek in de lijst"
+    "row": "Plek in de lijst",
+    "cut": {
+      "label": "Aantal winnaars",
+      "next": "Winnaars in de volgende race",
+      "off": "Alleen ranglijst",
+      "winner": "Winnaar"
+    }
   },
   "ru": {
     "left": "Осталось {n}",
@@ -165,7 +243,13 @@
     "span": "От первого до последнего выхода",
     "useOrder": "Выступать в этом порядке",
     "blocked": "Разрешите сайту сохранять данные для передачи результатов.",
-    "row": "№ в списке"
+    "row": "№ в списке",
+    "cut": {
+      "label": "Число победителей",
+      "next": "Победителей в следующей гонке",
+      "off": "Только места",
+      "winner": "Победитель"
+    }
   },
   "id": {
     "left": "Tersisa {n}",
@@ -177,7 +261,13 @@
     "span": "Dari yang pertama hingga terakhir keluar",
     "useOrder": "Presentasi sesuai urutan ini",
     "blocked": "Izinkan penyimpanan situs untuk memindahkan hasil.",
-    "row": "Nomor dalam daftar"
+    "row": "Nomor dalam daftar",
+    "cut": {
+      "label": "Jumlah pemenang",
+      "next": "Pemenang di balapan berikutnya",
+      "off": "Peringkat saja",
+      "winner": "Pemenang"
+    }
   },
   "tr": {
     "left": "Kalan kişi sayısı {n}",
@@ -189,7 +279,13 @@
     "span": "İlk ve son çıkış arasındaki süre",
     "useOrder": "Bu sırayla sunum yap",
     "blocked": "Sonuçları aktarmak için site verilerinin depolanmasına izin ver.",
-    "row": "Liste sırası"
+    "row": "Liste sırası",
+    "cut": {
+      "label": "Kazanan sayısı",
+      "next": "Sonraki yarışta kazanan sayısı",
+      "off": "Yalnızca sıralama",
+      "winner": "Kazanan"
+    }
   },
   "vi": {
     "left": "Còn {n} người",
@@ -201,7 +297,13 @@
     "span": "Từ lần thoát đầu đến lần cuối",
     "useOrder": "Thuyết trình theo thứ tự này",
     "blocked": "Cho phép trang web lưu dữ liệu để chuyển kết quả.",
-    "row": "Số thứ tự trong danh sách"
+    "row": "Số thứ tự trong danh sách",
+    "cut": {
+      "label": "Số người trúng",
+      "next": "Số người trúng ở lượt sau",
+      "off": "Chỉ xếp hạng",
+      "winner": "Trúng thưởng"
+    }
   },
   "th": {
     "left": "เหลือ {n} คน",
@@ -213,6 +315,12 @@
     "span": "เวลาระหว่างคนแรกกับคนสุดท้ายที่ออก",
     "useOrder": "นำเสนอตามลำดับนี้",
     "blocked": "อนุญาตให้เว็บไซต์จัดเก็บข้อมูลเพื่อส่งต่อผล",
-    "row": "ลำดับในรายชื่อ"
+    "row": "ลำดับในรายชื่อ",
+    "cut": {
+      "label": "จำนวนผู้ชนะ",
+      "next": "จำนวนผู้ชนะรอบถัดไป",
+      "off": "จัดอันดับเท่านั้น",
+      "winner": "ผู้ชนะ"
+    }
   }
 }
