@@ -82,14 +82,34 @@
   const header=/^(이름|성명|팀\s*(?:명|이름)|선수명|학교명|참가자|name|full name|player|team|team name|participant|名前|氏名|チーム名|選手名|姓名|名字|队名|隊名|團隊|队伍|nombre|equipo|nome|squadra|time|equipe|nom|équipe|mannschaft|teamname|naam|имя|команда|الاسم|اسم|الفريق|اسم الفريق|नाम|टीम|टीम का नाम|nama|nama tim|tim|ad soyad|ad|takım|takım adı|họ và tên|tên|tên đội|ชื่อ|ชื่อทีม|ชื่อ-นามสกุล)$/iu;
   function clipboard(box,replace,{grid=false}={}){
     const dlg=$('ev-columns'),select=$('ev-column'),skip=$('ev-skip-row'),paste=$('ev-paste');
+    const swap=$('ev-replace');
     let data=[];
-    function apply(raw){
+    function apply(raw,atCursor=false){
+      const old=box.value;
+      const start=atCursor?box.selectionStart:old.length;
+      const end=atCursor?box.selectionEnd:old.length;
+      const insert=swap&&!box.hidden&&!box.dataset.example&&old.trim()&&
+        !(start===0&&end===old.length);
+      function commit(names){
+        if(!names.length||box.value!==old)return;
+        if(!insert||swap.checked){replace(names);return}
+        const lines=text=>text.split(/\r?\n/).map(x=>x.trim()).filter(Boolean);
+        const before=lines(old.slice(0,start)),after=lines(old.slice(end));
+        // Route through each tool's existing score confirmation and undo path.
+        replace([...before,...names,...after]);
+        if(!box.readOnly){
+          const caret=[...before,...names].join('\n').length;
+          box.setSelectionRange(caret,caret);
+          if(!after.length)box.scrollTop=box.scrollHeight;
+        }
+      }
+      if(swap){swap.checked=false;swap.parentElement.hidden=!insert}
       const rows=RPickPaste.rows(raw).filter(row=>row.some(Boolean));
       if(!rows.length)return;
       const width=rows.reduce((size,row)=>Math.max(size,row.length),1);
       const found=grid?-1:rows[0].findIndex(cell=>header.test(cell));
       if(width===1){
-        replace(rows.slice(found===0&&rows.length>1?1:0).flat());
+        commit(rows.slice(found===0&&rows.length>1?1:0).flat());
         return;
       }
       data=rows;
@@ -113,25 +133,35 @@
         return entries;
       }
       select.onchange=skip.onchange=preview;preview();
-      $('ev-apply').onclick=()=>{const names=preview();if(names.length){dlg.close();replace(names)}};
+      $('ev-apply').onclick=()=>{const names=preview();if(names.length){dlg.close();commit(names)}};
       dlg.showModal();
     }
     $('ev-cancel').onclick=()=>dlg.close();
-    dlg.onclose=()=>{data=[];select.replaceChildren()};
+    dlg.onclose=()=>{
+      if(dlg.open)return;
+      data=[];select.replaceChildren();
+      select.onchange=skip.onchange=$('ev-apply').onclick=null;
+    };
     document.addEventListener('paste',e=>{
       if(e.defaultPrevented||document.querySelector('dialog[open]')||e.target.closest('input,[contenteditable=true]'))return;
       const raw=e.clipboardData?.getData('text/plain');
       if(!raw?.trim())return;
       if(e.target===box&&!box.readOnly&&!box.dataset.example&&box.value&&!/[\t\n\r]/.test(raw))return;
-      e.preventDefault();apply(raw);
+      e.preventDefault();apply(raw,e.target===box);
     });
     paste.onclick=async()=>{
+      const old=box.value;
       try{
         const text=await navigator.clipboard.readText();
+        if(box.value!==old||document.querySelector('dialog[open]'))return;
         if(text.trim()){apply(text);return}
       }catch{}
       paste.querySelector('span').textContent='Ctrl + V / ⌘ V';
-      if(!box.hidden){box.focus();box.select()}
+      if(!box.hidden&&box.value===old){
+        box.focus();
+        if(swap&&!box.dataset.example)box.setSelectionRange(old.length,old.length);
+        else box.select();
+      }
     };
     document.addEventListener('paste',()=>{paste.querySelector('span').textContent=t.paste});
   }

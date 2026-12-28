@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Tournament roster additions
+
+- In brackets, round robins and group stages, allow spreadsheet rows to be added or inserted at the selection. Offer full replacement in the column picker. Keep existing score confirmation and undo paths. Release the temporary preview data after the column dialog closes and refresh shared event script references.
+
 ### Seating chart additions
 
 - Keep existing students and pinned seats when adding spreadsheet entries or editing a selected range. Allow explicit replacement, grow the room for additions and restore the prior layout with Undo. Preserve the list if clipboard access falls back to keyboard paste.

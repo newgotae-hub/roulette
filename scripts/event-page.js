@@ -31,6 +31,9 @@ function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,ca
     const base=prefix(lang),dir=base+slug+'/',href='https://randomly-pick.com'+dir;
     const shared=['paste','example','clear','hint','undo','print','column','skip','all','apply','cancel','privacy'];
     const t={...Object.fromEntries(shared.map(k=>[k,seating[lang][k]])),...copy[lang]};
+    if(['bracket-maker','round-robin','group-stage'].includes(slug)){
+      t.replaceRoster=require('./column-copy.json')[lang].replace;
+    }
     const ctx={lang,base,dir,t,home:search[lang].titles[0],teams:search[lang].titles[3],seats:seating[lang].title};
     if(!t.title||!t.intro)throw new Error('Missing copy '+lang);
     const title=esc(t.title)+' | Randomly Pick';
@@ -81,6 +84,7 @@ function columns(t){
 <h2 id="ev-choose">${esc(t.column)}</h2>
 <select aria-labelledby="ev-choose" id="ev-column"></select>
 <label class="ev-check"><input type="checkbox" id="ev-skip-row"> ${esc(t.skip)}</label>
+${t.replaceRoster?'<label class="ev-check" hidden><input type="checkbox" id="ev-replace"> '+esc(t.replaceRoster)+'</label>':''}
 <div class="ev-actions">${button('ev-cancel',t.cancel)}${button('ev-apply',t.apply,'check',false,'ev-main')}</div>
 </dialog>`;
 }
