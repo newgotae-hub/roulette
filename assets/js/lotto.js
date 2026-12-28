@@ -2314,27 +2314,116 @@
   }
 
   const undoLabels = {"ko":"실행 취소","en":"Undo","ja":"元に戻す","zh-cn":"撤销","zh-tw":"復原","es":"Deshacer","fr":"Annuler","de":"Rückgängig","pt-br":"Desfazer","hi":"पहले जैसा करें","ar":"تراجع","ru":"Отменить","id":"Urungkan","tr":"Geri al","it":"Annulla","vi":"Hoàn tác","th":"เลิกทำ","nl":"Ongedaan maken"};
-  let removedRecord = null;
-  const undoRecord = document.createElement('button');
-  undoRecord.type = 'button';
-  undoRecord.id = 'draw-undo-record';
-  undoRecord.hidden = true;
-  undoRecord.className = 'w-full bg-slate-100 text-sm font-semibold text-slate-800';
-  undoRecord.style.cssText = 'min-height:44px;flex:none';
-  ui.historyList.before(undoRecord);
-  undoRecord.onclick = () => {
-    if (state.drawing || !removedRecord || removedRecord.list !== state.history) return;
-    const {index, row} = removedRecord;
-    state.history.splice(index, 0, row);
-    removedRecord = null;
+  const clearLabels = {
+    "ko": [
+      "기록 비우기",
+      "추첨 기록 {n}건을 모두 지울까요? 현재 남은 항목은 바뀌지 않습니다."
+    ],
+    "en": [
+      "Clear history",
+      "Clear all {n} draws from history? The entries available for the next draw will stay the same."
+    ],
+    "ja": [
+      "履歴を消去",
+      "抽選履歴を全{n}件消去しますか？次の抽選の対象は変わりません。"
+    ],
+    "zh-cn": [
+      "清空记录",
+      "清空全部 {n} 条抽取记录吗？下次可抽取的项目不变。"
+    ],
+    "zh-tw": [
+      "清空紀錄",
+      "清空全部 {n} 筆抽取紀錄嗎？下次可抽取的項目不變。"
+    ],
+    "es": [
+      "Borrar historial",
+      "¿Borrar los {n} sorteos del historial? Las opciones para el próximo sorteo no cambiarán."
+    ],
+    "fr": [
+      "Effacer l’historique",
+      "Effacer les {n} tirages de l’historique ? Les éléments disponibles pour le prochain tirage ne changent pas."
+    ],
+    "de": [
+      "Verlauf löschen",
+      "Alle {n} Ziehungen aus dem Verlauf löschen? Die Auswahl für die nächste Ziehung bleibt gleich."
+    ],
+    "pt-br": [
+      "Limpar histórico",
+      "Apagar os {n} sorteios do histórico? Os itens disponíveis para o próximo sorteio não mudam."
+    ],
+    "hi": [
+      "इतिहास मिटाएँ",
+      "सभी {n} ड्रॉ का इतिहास मिटाएँ? अगले ड्रॉ के लिए उपलब्ध प्रविष्टियाँ नहीं बदलेंगी।"
+    ],
+    "ar": [
+      "مسح السجل",
+      "هل تريد مسح السحوبات كلها ({n})؟ لن تتغير العناصر المتاحة للسحب التالي."
+    ],
+    "ru": [
+      "Очистить историю",
+      "Удалить все записи из истории ({n})? Набор участников следующего розыгрыша не изменится."
+    ],
+    "id": [
+      "Hapus riwayat",
+      "Hapus semua {n} undian dari riwayat? Pilihan untuk undian berikutnya tidak berubah."
+    ],
+    "tr": [
+      "Geçmişi temizle",
+      "Geçmişteki {n} çekiliş silinsin mi? Sonraki çekilişe katılacaklar değişmez."
+    ],
+    "it": [
+      "Cancella cronologia",
+      "Cancellare tutte le estrazioni dalla cronologia ({n})? Le voci disponibili per la prossima estrazione restano invariate."
+    ],
+    "vi": [
+      "Xóa lịch sử",
+      "Xóa cả {n} lượt rút khỏi lịch sử? Các mục có thể rút ở lượt tiếp theo không thay đổi."
+    ],
+    "th": [
+      "ล้างประวัติ",
+      "ล้างประวัติการจับสลากทั้ง {n} ครั้งไหม รายการที่ยังจับได้ในรอบถัดไปจะไม่เปลี่ยนแปลง"
+    ],
+    "nl": [
+      "Geschiedenis wissen",
+      "Alle {n} trekkingen uit de geschiedenis wissen? De beschikbare opties voor de volgende trekking blijven gelijk."
+    ]
+  };
+  const removedRecords=[];
+  const actions=document.createElement('div');
+  const clearRecords=document.createElement('button');
+  const undoRecord=document.createElement('button');
+  actions.id='draw-record-actions';
+  clearRecords.type=undoRecord.type='button';
+  clearRecords.id='draw-clear-records';
+  undoRecord.id='draw-undo-record';
+  actions.append(undoRecord,clearRecords);
+  ui.historyList.after(actions);
+  clearRecords.onclick=()=>{
+    if(state.drawing||!state.history.length)return;
+    const prompt=(clearLabels[state.locale]||clearLabels.en)[1];
+    if(!window.confirm(prompt.replace('{n}',state.history.length.toLocaleString(state.locale))))return;
+    removedRecords.push({list:state.history,index:0,rows:state.history.splice(0)});
     renderHistory();
-    ui.historyList.querySelector('[data-history-index="' + index + '"]')?.focus();
+    undoRecord.focus({preventScroll:true});
+  };
+  undoRecord.onclick=()=>{
+    if(state.drawing||removedRecords.at(-1)?.list!==state.history)return;
+    const {index,rows}=removedRecords.pop();
+    // New rounds may follow the deletion. Keep their order and eligibility.
+    const newer=state.history.splice(index);
+    for(const row of rows)state.history.push(row);
+    for(const row of newer)state.history.push(row);
+    renderHistory();
+    ui.historyList.querySelector('[data-history-index="'+(index+rows.length-1)+'"]')?.focus();
   };
 
   function renderHistory(append=false) {
-    if (removedRecord && removedRecord.list !== state.history) removedRecord = null;
-    undoRecord.hidden = !removedRecord;
-    undoRecord.textContent = undoLabels[state.locale] || undoLabels.en;
+    if(removedRecords.length&&removedRecords.at(-1).list!==state.history)removedRecords.length=0;
+    undoRecord.hidden=!removedRecords.length;
+    undoRecord.textContent=undoLabels[state.locale]||undoLabels.en;
+    clearRecords.hidden=!state.history.length;
+    clearRecords.textContent=(clearLabels[state.locale]||clearLabels.en)[0];
+    actions.hidden=clearRecords.hidden&&undoRecord.hidden;
     ui.btnExport.disabled = !state.history.length;
     ui.prizes?.history();
     if(ui.ledger)ui.ledger.hidden=!state.history.length;
@@ -2380,7 +2469,7 @@
 
   function setLocked(flag) {
     state.drawing = flag;
-    undoRecord.disabled = flag;
+    undoRecord.disabled = clearRecords.disabled = flag;
     for (const button of ui.historyList.querySelectorAll('[data-history-index]')) button.disabled = flag;
     ui.btnDraw.disabled = flag;
     if (ui.btnDrawMobile) ui.btnDrawMobile.disabled = flag;
@@ -2664,7 +2753,7 @@
       if (!target || state.drawing) return;
       const idx = Number(target.getAttribute('data-history-index'));
       if (Number.isNaN(idx)) return;
-      removedRecord = {list:state.history,index:idx,row:state.history.splice(idx, 1)[0]};
+      removedRecords.push({list:state.history,index:idx,rows:state.history.splice(idx,1)});
       renderHistory();
       undoRecord.focus();
     });

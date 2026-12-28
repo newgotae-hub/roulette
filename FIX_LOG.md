@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Clear and undo number draw records independently of the pool
+
+- Confirm bulk deletion with the number of rounds. Allow multiple undos even after new draws, preserving order, export state and remaining eligibility. Verified 198 assertions across 18 languages and three viewport widths.
+
 ### Finish number draws on the first reveal click
 
 - Interrupt the active suction or inter-ball wait on reveal. A second click in the same gesture cannot draw another ticket. Keep repeated intentional quick draws and ignore held Enter. 110 browser checks passed. First reveal in the slow preset went from 716 ms to 12–20 ms locally.
