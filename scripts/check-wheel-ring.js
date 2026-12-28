@@ -14,7 +14,7 @@ const dial=vm.runInNewContext(`let sectors=[],ticketOrder=[],state={};
   ${extract('ringLayout','draw')}
   ${extract('atPointer','physicalSpin')}
   ${source.slice(source.indexOf('  function nameAt('),source.indexOf('  canvas.onclick='))}
-  ({hit(x,y,ring,rotation){return nameAt(x,y,ring,rotation,state.entries,sectors,ticketOrder)},load(entries){
+  ({fit:fitRingLabel,hit(x,y,ring,rotation){return nameAt(x,y,ring,rotation,state.entries,sectors,ticketOrder)},load(entries){
     state.entries=entries;groupDial(entries);
     return {sectors,ticketOrder,...ringLayout(2*Math.PI/entries.length)};
   },pick(rotation){state.rotation=rotation;return atPointer()}})`);
@@ -83,3 +83,15 @@ for(const items of [people.slice(0,8),[...Array(500).fill('A'),'B','C'],people,A
   }
 }
 console.log('Wheel wedge and label hit tests:',hits);
+
+const numbered=['수…001','수요일 실습 참가자 001','수요일 실습 참가자 002','수요일 실습 참가자 000010','팀원 1','👩‍🚀🌕🚀🌕🌕🌕🌕🌕🌕🌕 002'];
+const measured={measureText(text){return {width:Array.from(text).length*10}}};
+const entries=dial.load(numbered).sectors;
+const reserved=new Set(entries.flatMap(s=>[s.name,s.label]));
+const fitted=entries.map(s=>dial.fit(measured,s,45,reserved));
+assert.equal(new Set(fitted).size,entries.length);
+assert.equal(fitted[0],numbered[0]);
+assert.equal(fitted[4],numbered[4]);
+assert(fitted[2].length<=5);
+assert(fitted[3].endsWith('000010'));
+assert(fitted[5].startsWith('👩‍🚀'));

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Fit numbered wheel labels to available space
+
+- Measure the actual type before shortening long labels with a numeric ending. Keep short names and reserved labels separate, retain leading zeros, and slightly lift the label cap only on the narrowest dials. Verified 216 numbered-label checks and 108 mixed-language rosters across all 18 locales.
+
 ### Preview wheel names and odds under the pointer
 
 - Hover or hold to read a crowded label and its combined share, without moving the wheel. Keep the full odds table on a short tap and preserve touch scrolling. Close previews on spin, edit, cancel, blur or Escape. Checked 396 browser assertions across 18 locales, 35,106 hit tests and the 320 px layout.

@@ -209,6 +209,28 @@
     });
     return {positions,radial,radius};
   }
+  // Reserve the original and derived labels first. When last-column
+  // numbers distinguish otherwise similar entries, keep the entire ID.
+  function fitRingLabel(ctx,sector,width,reserved){
+    const label=sector.label;
+    const digits=sector.name.match(/\p{Nd}+$/u)?.[0];
+    if(!digits||digits===sector.name)return label;
+    const preserveID=digits.length<=10&&!label.endsWith(digits);
+    if(!preserveID&&ctx.measureText(label).width<=width*1.15)return label;
+    const prefix=sector.name.slice(0,-digits.length).trimEnd();
+    const parts=graphemes?Array.from(graphemes.segment(prefix),p=>p.segment):Array.from(prefix);
+    if(!preserveID&&parts.length+digits.length<=5)return label;
+    let best=preserveID?sector.name:label;
+    for(let length=Math.min(6,parts.length-1);length>0;length--){
+      const candidate=parts.slice(0,length).join('').trimEnd()+'…'+digits;
+      if(reserved.has(candidate))continue;
+      const measured=ctx.measureText(candidate).width;
+      if(measured<ctx.measureText(best).width)best=candidate;
+      if(measured<=width*1.1)break;
+    }
+    reserved.add(best);
+    return best;
+  }
   function draw(){
     hidePeek();
     $('rp-slice-hint').hidden=sectors.length<=165;
@@ -216,6 +238,8 @@
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
     const showNames=n>0&&pieces<=165;
+    const reserved=showNames?new Set(sectors.flatMap(s=>[s.name,s.label])):null;
+    const cap=innerWidth<=830?Math.min(56,Math.max(48,Math.round(12800/(canvas.clientWidth||300)))):43;
     const ring=showNames?ringLayout(a):{radius:639};
     drawnRing=ring;
     const {radial,radius}=ring;
@@ -242,7 +266,6 @@
         const prev=ring.positions[i-1]??(ring.positions[pieces-1]-2*Math.PI);
         const half=Math.min((next-direction)/2,(direction-prev)/2,Math.PI/4);
         const maxWidth=radial?580-radius-20:Math.min(300,2*514*Math.tan(half)*.89);
-        const cap=innerWidth<=830?48:43;
         const size=radial?Math.min(cap,Math.floor(1.42*(radius+20)*Math.tan(half))):cap;
         if(Math.abs(offset)>.001){
           // Keep the connector outside the colored disc even on large offsets.
@@ -257,7 +280,7 @@
         }
         ctx.fillStyle='#172033';ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
         ctx.textAlign='center';ctx.textBaseline='middle';
-        const val=sector.label;
+        const val=fitRingLabel(ctx,sector,maxWidth,reserved);
         ctx.translate(radial?radius+20+maxWidth/2:550,0);
         if(radial){
           if(Math.sin(angle)<0)ctx.rotate(Math.PI);
