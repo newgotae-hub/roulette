@@ -154,18 +154,23 @@
     }
     return base;
   }
-  function groupDial(entries){
-    const groups=new Map();
-    entries.forEach((name,index)=>{
-      if(!groups.has(name))groups.set(name,[]);
-      groups.get(name).push(index);
-    });
-    ticketOrder=[];
-    sectors=Array.from(groups,([name,indices])=>{
-      const start=ticketOrder.length;
-      for(const index of indices)ticketOrder.push(index);
-      return {name,start,count:indices.length};
-    });
+  function groupDial(entries,unique=false){
+    if(unique){
+      ticketOrder=entries.map((_,i)=>i);
+      sectors=entries.map((name,start)=>({name,start,count:1}));
+    }else{
+      const groups=new Map();
+      entries.forEach((name,index)=>{
+        if(!groups.has(name))groups.set(name,[]);
+        groups.get(name).push(index);
+      });
+      ticketOrder=[];
+      sectors=Array.from(groups,([name,indices])=>{
+        const start=ticketOrder.length;
+        for(const index of indices)ticketOrder.push(index);
+        return {name,start,count:indices.length};
+      });
+    }
     if(sectors.length<=165){
       const labels=ringNames(sectors.map(s=>s.name));
       sectors.forEach((s,i)=>{s.label=labels[i]});
@@ -237,6 +242,45 @@
     reserved.add(best);
     return best;
   }
+  // In dense fields individual names no longer fit. Index marks refer
+  // to clockwise groups, just like the previous/next controls, not tickets.
+  function dialMarks(groups,step){
+    const turn=2*Math.PI,marks=[];
+    const wanted=groups.length/10;
+    const unit=10**Math.floor(Math.log10(wanted));
+    const stride=Math.max(2,Math.round(wanted/unit)*unit);
+    for(let i=0;i<groups.length;i=i===0?stride-1:i+stride){
+      const group=groups[i],angle=(group.start+(group.count-1)/2)*step;
+      if(marks.length&&(angle-marks.at(-1).angle<.42||turn-angle+marks[0].angle<.42))continue;
+      marks.push({angle,index:i});
+    }
+    return marks;
+  }
+  function drawScale(ring){
+    const turn=2*Math.PI;
+    ctx.save();
+    ctx.lineCap='round';
+    for(let i=0;i<60;i++){
+      ctx.strokeStyle='#a4afbf';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(0,-507);ctx.lineTo(0,-516);ctx.stroke();
+      ctx.rotate(turn/60);
+    }
+    ctx.font='630 44px "Pretendard Variable",system-ui,sans-serif';
+    ctx.textAlign='center';ctx.textBaseline='middle';ctx.direction='ltr';
+    for(const {angle,index} of ring.marks){
+      ctx.save();ctx.rotate(angle);
+      ctx.strokeStyle='#344b6824';ctx.lineWidth=2;
+      ctx.beginPath();ctx.moveTo(0,-182);ctx.lineTo(0,-479);ctx.stroke();
+      ctx.beginPath();ctx.arc(0,-474,index?6:10,0,turn);ctx.fillStyle=index?'#657b94':'#18283c';ctx.fill();
+      ctx.strokeStyle='#33465f';ctx.lineWidth=5;
+      ctx.beginPath();ctx.moveTo(0,-501);ctx.lineTo(0,-528);ctx.stroke();
+      ctx.translate(0,-563);
+      if(Math.cos(angle+state.rotation*Math.PI/180)<0)ctx.rotate(Math.PI);
+      ctx.fillStyle='#26364d';ctx.fillText('#'+(index+1),0,0,176);
+      ctx.restore();
+    }
+    ctx.restore();
+  }
   function draw(){
     hidePeek();
 
@@ -246,21 +290,30 @@
     const showNames=n>0&&pieces<=165;
     const reserved=showNames?new Set(sectors.flatMap(s=>[s.name,s.label])):null;
     const cap=innerWidth<=830?Math.min(56,Math.max(48,Math.round(12800/(canvas.clientWidth||300)))):43;
-    const ring=showNames?ringLayout(a):{radius:639};
+    const ring=showNames?ringLayout(a):n?{radius:493,marks:dialMarks(sectors,a)}:{radius:639};
     // On small screens a visible outer label can still be too small to read.
     const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
     $('rp-slice-hint').hidden=!n||showNames&&labelPixels>=8;
     drawnRing=ring;
     const {radial,radius}=ring;
     const rotation=-Math.PI/2-a/2;
+    // Render a continuous base where several tickets share a canvas pixel.
+    // Retain wider repeated-name wedges and exact ticket hit testing.
+    const dense=ring.marks&&a*radius<1;
+    if(dense){
+      ctx.fillStyle=['#e7edf5','#e2e0fc','#d1e7ef','#ffe0cd','#dadcf9'][state.palette];
+      ctx.beginPath();ctx.arc(0,0,radius,0,2*Math.PI);ctx.fill();
+    }
     for(let i=0;i<pieces;i++){
       const start=rotation+(sectors[i]?.start??i)*a;
       const span=(sectors[i]?.count??1)*a;
+      if(dense&&span*radius<1)continue;
       ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,start,start+span);ctx.closePath();
       ctx.fillStyle=color(i);ctx.fill();
       if(pieces<=140&&pieces!==1){ctx.lineWidth=pieces<25?4:1.7;ctx.strokeStyle='#fff';ctx.stroke()}
     }
-    for(let i=0;i<pieces;i++){
+    if(ring.marks)drawScale(ring);
+    else for(let i=0;i<pieces;i++){
       const sector=sectors[i];
       const center=sector?(sector.start+(sector.count-1)/2)*a:i*a;
       ctx.save();ctx.rotate(-Math.PI/2+center);
@@ -629,6 +682,12 @@
     if(!entries.length)return;
     const turn=2*Math.PI;
     const angle=(Math.atan2(x,-y)-rotation%360*Math.PI/180+2*turn)%turn;
+    if(ring.marks&&Math.hypot(x,y)>ring.radius){
+      for(const mark of ring.marks){
+        const d=angle-mark.angle;
+        if(Math.abs(Math.atan2(Math.sin(d),Math.cos(d)))<.17)return groups[mark.index].name;
+      }
+    }
     if(ring.positions&&Math.hypot(x,y)>ring.radius){
       let nearest=Infinity,chosen;
       ring.positions.forEach((p,i)=>{
@@ -779,7 +838,7 @@
     listed.clear();
     for(const name of state.raw)listed.set(name,(listed.get(name)||0)+1);
     state.entries=dup.checked?state.raw.slice():[...listed.keys()];
-    groupDial(state.entries);
+    groupDial(state.entries,state.entries.length===listed.size);
     const extra=state.raw.length-listed.size;
     onlyRepeated.parentElement.hidden=!extra;
     onlyRepeated.checked=false;

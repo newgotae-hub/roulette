@@ -14,8 +14,9 @@ const dial=vm.runInNewContext(`let sectors=[],ticketOrder=[],state={};
   ${extract('ringLayout','draw')}
   ${extract('atPointer','physicalSpin')}
   ${source.slice(source.indexOf('  function nameAt('),source.indexOf('  canvas.onclick='))}
-  ({fit:fitRingLabel,hit(x,y,ring,rotation){return nameAt(x,y,ring,rotation,state.entries,sectors,ticketOrder)},load(entries){
-    state.entries=entries;groupDial(entries);
+  ({fit:fitRingLabel,marks:dialMarks,hit(x,y,ring,rotation){return nameAt(x,y,ring,rotation,state.entries,sectors,ticketOrder)},load(entries,unique=false){
+    state.entries=entries;groupDial(entries,unique);
+    if(sectors.length>165)return {sectors,ticketOrder,radius:493,marks:dialMarks(sectors,2*Math.PI/entries.length)};
     return {sectors,ticketOrder,...ringLayout(2*Math.PI/entries.length)};
   },pick(rotation){state.rotation=rotation;return atPointer()}})`);
 const sample=['체육대회 청팀 참가자 001','체육대회 청팀 참가자 002',
@@ -95,3 +96,32 @@ assert.equal(fitted[4],numbered[4]);
 assert(fitted[2].length<=5);
 assert(fitted[3].endsWith('000010'));
 assert(fitted[5].startsWith('👩‍🚀'));
+
+let markHits=0;
+for(const n of [166,199,200,240,499,999,1000,3098,6000,10000]){
+  const names=Array.from({length:n},(_,i)=>'Slot'+i);
+  const plain=dial.load(names,true);
+  const copy=dial.load(names);
+  assert.deepEqual([...plain.sectors],[...copy.sectors]);
+  assert.deepEqual([...plain.ticketOrder],[...copy.ticketOrder]);
+  for(const values of [names,names.concat(Array(n).fill(names[31])),names.concat(Array(4*n).fill(names[0]))]){
+    const {sectors,ticketOrder}=dial.load(values);
+    const size=values.length,tau=Math.PI*2;
+    const marks=dial.marks(sectors,tau/size);
+    assert(marks.length>0&&marks.length<=16);
+    for(const rotation of [0,27.88,213,359.999]){
+      const ring={radius:493,marks};
+      for(const mark of marks){
+        const a=mark.angle+rotation*Math.PI/180;
+        assert.equal(dial.hit(564*Math.sin(a),-564*Math.cos(a),ring,rotation),names[mark.index]);
+        markHits++;
+      }
+      for(let i=0;i<size;i+=13){
+        const a=tau*i/size+rotation*Math.PI/180;
+        assert.equal(dial.hit(407*Math.sin(a),-407*Math.cos(a),ring,rotation),values[ticketOrder[i]]);
+        markHits++;
+      }
+    }
+  }
+}
+console.log('Dense marks and ticket checks:',markHits);

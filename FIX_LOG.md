@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Make dense wheels readable while reducing redraw work
+
+- Add a clockwise group index scale above 165 distinct names. Keep full ticket precision inside the wheel, inspect indexed entries on its rim, and avoid rendering subpixel wedges individually. Skip duplicate grouping for unique entries. Check both marks and ticket positions at multiple rotations.
+
 ### Keep the main wheel aligned after a language switch
 
 - Validate the last single result against the pointer before restoring the stopped angle. For an excluded winner keep the announcement on the remaining wheel. Restore the banner on undo of its exact history entry. Never use a saved file to supply an angle.
