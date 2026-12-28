@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Coin toss reveal
+
+- Let the existing action reveal the current toss in all 18 languages. Keep the sampled faces, locked inputs and single history entry. Ignore key auto-repeat and extra clicks in the same multi-click gesture.
+
 ### Number draw history
 
 - Reveal the newest row after a successful draw when the history panel was scrolled to older results. Keep the page position and the existing undo behavior.

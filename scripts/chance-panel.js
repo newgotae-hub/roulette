@@ -2,6 +2,7 @@
 
 const {esc,asset}=require('./event-page');
 const labels=require('./coin-labels.json');
+const play=require('./dice-play-copy.json');
 const copy=require('./chance-copy.json');
 const pair=require('./dice-series-copy.json');
 const errors=require('./team-editor-copy.json');
@@ -41,7 +42,7 @@ function add(page,lang,coin) {
     .replace('</main>',()=>credit+'</main>');
   if(coin){
     const t=labels[lang];
-    const json=JSON.stringify({...t,two:m.two,remove:m.remove,fail:errors[lang].fail}).replaceAll('<','\\u003c');
+    const json=JSON.stringify({...t,skip:play[lang].skip,two:m.two,remove:m.remove,fail:errors[lang].fail}).replaceAll('<','\\u003c');
     const exports=`<!--cn-exports--><div class="cn-exports"><button type="button" id="cn-excel" disabled>${icon('download')}Excel</button><button type="button" id="export-history" disabled><span id="export-label">CSV</span></button></div><!--/cn-exports-->`;
     const help=`<!--chance-help--><p id="cn-help">${esc(pair[lang].pair)}</p><p id="cn-notice" role="status"></p><!--/chance-help-->`;
     const notes=`<!--chance-notes--><div class="cn-file"><label hidden><input type="checkbox" id="cn-names" autocomplete="off">${esc(m.include)}</label><button type="button" id="cn-undo" hidden>${icon('rotate-ccw')}${esc(m.undo)}</button></div><p role="status" id="cn-file-error"></p><!--/chance-notes-->`;

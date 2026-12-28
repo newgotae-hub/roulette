@@ -96,11 +96,11 @@
   }
   function lock(value){
     busy=value;
-    action.disabled=value;
+    action.disabled=false;
     $('cn-three').disabled=value;
     stage.allow(!value);
     for(const field of [count,duration,...participants])field.disabled=value;
-    $('flip-label').textContent=value?labels.flipping:labels.flip;
+    $('flip-label').textContent=value?labels.skip:labels.flip;
   }
   function files(){
     $('export-history').disabled=!rows.length;
@@ -226,7 +226,15 @@
   hint();
   count.addEventListener('input',updateCount);
   duration.addEventListener('input',updateDuration);
-  action.addEventListener('click',flip);
+  // Finish the same toss. The board and inputs stay locked until its
+  // original promise settles and writes exactly one history entry.
+  action.addEventListener('keydown',event=>{
+    if(event.key==='Enter'&&event.repeat)event.preventDefault();
+  });
+  action.addEventListener('click',event=>{
+    if(busy){stage.finish();return}
+    if(event.detail<=1)flip();
+  });
   undo.addEventListener('click',restore);
   $('export-history').addEventListener('click',()=>exportResults(false));
   $('cn-excel').addEventListener('click',()=>exportResults(true));
