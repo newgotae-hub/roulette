@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Preview wheel names and odds under the pointer
+
+- Hover or hold to read a crowded label and its combined share, without moving the wheel. Keep the full odds table on a short tap and preserve touch scrolling. Close previews on spin, edit, cancel, blur or Escape. Checked 396 browser assertions across 18 locales, 35,106 hit tests and the 320 px layout.
+
 ### Read and copy any previous number draw
 
 - Bound each preview to two lines with the draw count and time. Open a private-directory-free list of public ticket labels for the selected round and copy that round alone, with spreadsheet quoting and a manual fallback. Verified delete and undo, both clipboard paths, 1,000 results at 320 px in all languages and a 10,000-result draw.

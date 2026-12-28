@@ -210,6 +210,7 @@
     return {positions,radial,radius};
   }
   function draw(){
+    hidePeek();
     $('rp-slice-hint').hidden=sectors.length<=165;
     const n=state.entries.length, pieces=sectors.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
@@ -482,18 +483,68 @@
   }
   canvas.onclick=e=>{
     if(!state.entries.length||state.busy||pendingAward||odds.open)return;
-    // The canvas itself rotates. Measure its stationary frame instead.
-    const box=$('wheel-shadow').getBoundingClientRect();
-    const scale=1280/canvas.clientWidth;
-    const name=nameAt((e.clientX-box.left-box.width/2)*scale,(e.clientY-box.top-box.height/2)*scale,
-      drawnRing,state.rotation,state.entries,sectors,ticketOrder);
+    hidePeek();
+    if(held){held=false;return}
+    const name=underPointer(e);
     if(!name)return;
     filter.value=name;
     findNames(name);
     odds.showModal();
     matches.rows[0]?.setAttribute('aria-current','true');
   };
+  function underPointer(e){
+    // The canvas itself rotates. Measure its stationary frame instead.
+    const box=$('wheel-shadow').getBoundingClientRect();
+    const scale=1280/canvas.clientWidth;
+    return nameAt((e.clientX-box.left-box.width/2)*scale,(e.clientY-box.top-box.height/2)*scale,
+      drawnRing,state.rotation,state.entries,sectors,ticketOrder);
+  }
+  // Preview on the opposite side of the hub, without intercepting scrolling.
+  const peek=document.createElement('div'),peekName=document.createElement('bdi'),peekChance=document.createElement('span');
+  peek.id='rp-peek';peek.hidden=true;peek.setAttribute('aria-hidden','true');
+  peek.append(peekName,peekChance);
+  $('wheel-shadow').after(peek);
+  let timer,pressed=false,held=false;
+  function hidePeek(){
+    clearTimeout(timer);
+    pressed=false;
+    peek.hidden=true;
+    peekName.textContent=peekChance.textContent='';
+  }
+  function preview(e){
+    if(!state.entries.length||state.busy||pendingAward||odds.open)return;
+    const name=underPointer(e);
+    if(!name)return;
+    if(e.pointerType==='touch')held=true;
+    peek.classList.toggle('below',e.clientY<$('wheel-shadow').getBoundingClientRect().top+canvas.offsetHeight/2);
+    if(peekName.textContent!==name){
+      peekName.textContent=name;
+      const count=sectors.find(s=>s.name===name).count;
+      peekChance.textContent=percent.format(count/state.entries.length);
+    }
+    peek.hidden=false;
+  }
+  canvas.onpointerdown=e=>{
+    held=false;
+    hidePeek();
+    if(e.pointerType==='touch'&&e.isPrimary){
+      pressed=true;
+      timer=setTimeout(()=>preview(e),340);
+    }
+  };
+  canvas.onpointermove=e=>{
+    if(e.pointerType==='touch'&&!pressed)return;
+    if(!peek.hidden)preview(e);
+    else if(e.pointerType!=='touch'&&!e.buttons){
+      clearTimeout(timer);
+      timer=setTimeout(()=>preview(e),160);
+    }
+  };
+  canvas.onpointerup=canvas.onpointercancel=canvas.onpointerleave=hidePeek;
+  window.addEventListener('blur',hidePeek);
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')hidePeek()});
   inspect.onclick=()=>{
+    hidePeek();
     if(state.busy||!state.entries.length)return;
     filter.value='';findNames();odds.showModal();
   };
@@ -550,7 +601,7 @@
     inspect.disabled=state.busy||!count;
     inspect.setAttribute('aria-label',count+' · '+oddsTitle);
     if(!listError.hidden && (count || updateText))setListError(false);
-    canvas.title=count?tapHint:'';
+    canvas.classList.toggle('has-slices',count>0);
     editor.classList.toggle('has-entries',count>0);
     if(!state.busy){
       $('rp-to-teams').disabled=count<2;
@@ -633,6 +684,7 @@
     }
   }
   function lock(busy){
+    hidePeek();
     state.busy=busy;
     restoreList.disabled=back.disabled=clearLog.disabled=busy;
     $('export-history').disabled=busy||!state.history.length;
