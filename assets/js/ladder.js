@@ -647,13 +647,22 @@
   const undoEdit=document.createElement('button');
   undoEdit.type='button';undoEdit.id='lp-undo-edit';
   undoEdit.textContent=fields.undo;
-  let priorEdit=null;
+  let priorEdit=null, lastSnapshot=null;
+  for(const field of [ui.inputParticipants,ui.inputResults]){
+    field.addEventListener('keydown',e=>{
+      if(priorEdit?.field!==field||!priorEdit.paste||e.isComposing||e.repeat||e.defaultPrevented||e.altKey||e.shiftKey)return;
+      if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undoEdit.click()}
+    });
+  }
   function forgetEdit(){
     priorEdit=null;
+    undoEdit.removeAttribute('aria-keyshortcuts');
     undoEdit.remove();
   }
-  function rememberEdit(field){
-    priorEdit={field,snapshot:ladderSnapshot()};
+  function rememberEdit(field,snapshot=ladderSnapshot(),paste=false){
+    priorEdit={field,snapshot,paste};
+    if(paste)undoEdit.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
+    else undoEdit.removeAttribute('aria-keyshortcuts');
     field.after(undoEdit);
   }
   undoEdit.onclick=()=>{
@@ -1297,6 +1306,7 @@
   const draft = window.RosterDraft?.connect(STORAGE_KEY, ladderSnapshot);
 
   function saveState() {
+    lastSnapshot=ladderSnapshot();
     draft?.save();
   }
 
@@ -1424,17 +1434,21 @@
       if (event.key === "Escape") closeAllLangMenus();
     });
 
-    ui.inputParticipants.addEventListener("input", () => {
-      forgetEdit();
-      updateCounts();
-      saveState();
-    });
-    ui.inputResults.addEventListener("input", () => {
-      forgetEdit();
-      state.remainder = "";
-      updateCounts();
-      saveState();
-    });
+    for(const field of [ui.inputParticipants,ui.inputResults]){
+      field.addEventListener('input',event=>{
+        forgetEdit();
+        const old=lastSnapshot;
+        if(field===ui.inputResults)state.remainder='';
+        updateCounts();
+        if(event.inputType==='insertFromPaste'&&old&&!state.ladderData){
+          const hasContent=field===ui.inputParticipants
+            ?old.participantsText&&!old.exampleParticipants
+            :old.resultsText&&!old.exampleResults;
+          if(hasContent||old.ladderData)rememberEdit(field,old,true);
+        }
+        saveState();
+      });
+    }
 
     ui.btnAutoFill.addEventListener("click", autoFillResults);
     ui.btnAutoTrim.addEventListener("click", autoTrimResults);
@@ -1491,6 +1505,7 @@
     apply: applyPlan, instant: revealRemaining
   });
   restoreState();
+  lastSnapshot=ladderSnapshot();
   bindEvents();
   applyI18n();
   updateCounts();

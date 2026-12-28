@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Undo an accidental spreadsheet replacement on a revealed ladder
+
+- Keep a one-step in-tab checkpoint when pasted entrants or prizes clear a ladder. Return to the same routes and reveal state with the existing undo button or Ctrl/Cmd+Z. Discard the checkpoint on another edit or new ladder.
+
 ### Keep new names when appending differently shaped spreadsheets
 
 - End a multi-column block before a names-only range. Detect repeated column headings and new ID/name tables without turning headings or class numbers into players or ratings. Preserve empty name cells in score tables.
