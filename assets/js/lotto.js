@@ -2328,7 +2328,7 @@
 
   function matchesRange(button) {
     return ui.inpFirst.value==='1' && ui.inpTotal.value===button.dataset.pool &&
-      ui.inpDrawBasic.valueAsNumber===Number(button.dataset.picks);
+      ui.inpDrawBasic.validity.valid&&Number(ui.inpDrawBasic.value)===Number(button.dataset.picks);
   }
   function rangeLocked() {
     return state.mode!=='basic'||state.drawing||!!state.prizes||!!state.directory;
@@ -2373,6 +2373,7 @@
     for(const input of [ui.inpFirst,ui.inpTotal])input.setAttribute('aria-invalid',String(!!rangeError));
     ui.inpDrawBasic.setAttribute('aria-invalid',String(basic&&invalid));
     ui.inpDrawCustom.setAttribute('aria-invalid',String(!basic&&invalid));
+    ui.syncCounts?.forEach(sync=>sync());
     ui.remaining.textContent = remaining + ' ' + left + ' / ' + state.pool.length;
     ui.statusBanner.textContent = state.drawing ? t('statusDrawing') : '';
     for (const button of [ui.btnDraw, ui.btnDrawMobile]) {
@@ -3132,6 +3133,7 @@
 
     ui.quickRanges.forEach(button=>button.addEventListener('click',()=>chooseRange(button)));
     for(const input of [ui.inpFirst,ui.inpTotal])input.addEventListener('input', () => !state.drawing && preparePool());
+    ui.syncCounts=[ui.inpDrawBasic,ui.inpDrawCustom].map(field=>window.PickPrizes.bindCount(field));
     for (const input of [ui.inpDrawBasic, ui.inpDrawCustom]) {
       input.addEventListener('input', () => { if (!state.drawing) refreshCount(); });
     }

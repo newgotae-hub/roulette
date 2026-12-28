@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Handle local digits in regular draws
+
+- Use the same digit conversion for wheel series and number draw counts as for prize tiers. Preserve keyboard arrows and reject invalid counts. Accept Thai and Devanagari weights in the weighted wheel.
+
 ### Find a classroom seat in either orientation
 
 - Find namesakes and follow the same student through swaps and shuffles. Number mode clears name search and only matches displayed numbers. Exclude search from print and stored data.

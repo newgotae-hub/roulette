@@ -1292,12 +1292,15 @@
     if(lang==='ar')dialog.dir='rtl';
   }
   const tiers=WheelPrizes($('rp-series-form'),updateAmount);
+  const syncAmount=PickPrizes.bindCount(amount,changeAmount);
   function updateAmount(){
     const plan=tiers.validate();
     amount.disabled=!!plan;
     amount.parentElement.hidden=!!plan;
     setup.querySelector('label[for="rp-series-count"]').hidden=!!plan;
-    const n=plan?plan.total:amount.valueAsNumber,valid=plan?!plan.error:amount.validity.valid;
+    syncAmount();
+    const n=plan?plan.total:Number(amount.value);
+    const valid=plan?!plan.error:amount.validity.valid&&Number.isSafeInteger(n)&&n>=1&&n<=Number(amount.max);
     $('rp-series-start').disabled=!valid;
     manual.disabled=!valid||n<2;
     manual.parentElement.hidden=Number(amount.max)<2;
@@ -1307,7 +1310,7 @@
   }
   function changeAmount(by){
     const max=Number(amount.max);
-    const value=amount.valueAsNumber||0;
+    const value=Number(amount.value)||0;
     const next=by>0?Math.floor(value)+1:Math.ceil(value)-1;
     amount.value=String(Math.max(1,Math.min(max,next)));
     updateAmount();
@@ -1331,7 +1334,8 @@
     if(!setup.open||state.busy||(!amount.disabled&&!amount.validity.valid))return;
     const plan=tiers.validate();
     if(plan?.error)return;
-    const goal=plan?plan.total:amount.valueAsNumber;
+    const goal=plan?plan.total:Number(amount.value);
+    if(!Number.isSafeInteger(goal)||goal<1)return;
     if(goal>new Set(state.entries).size)return;
     series={goal,tiers:plan?.tiers,manual:goal>1&&manual.checked,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
     setup.close();

@@ -10,6 +10,7 @@
   const fraction=x=>x-Math.floor(x);
   function ticks(value){
     const raw=String(value).normalize('NFKC').trim().replace(/[٠-٩]/g,d=>d.charCodeAt(0)-1632)
+      .replace(/[०-९]/g,d=>d.charCodeAt(0)-0x966).replace(/[๐-๙]/g,d=>d.charCodeAt(0)-0xe50)
       .replace(/[۰-۹]/g,d=>d.charCodeAt(0)-1776).replace(/[,٫]/g,'.').replace(/[٪%]$/,'').trim();
     const parts=raw.match(/^(?:(\d+)(?:\.(\d{0,2}))?|\.(\d{1,2}))$/);
     if(!parts)return null;

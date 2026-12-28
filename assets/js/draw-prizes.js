@@ -13,6 +13,48 @@
       return String(code-[0xff10,0xe50,0x966,0x6f0,0x660].find(base=>code>=base));
     });
   }
+  // A native number input can discard localized digits before input/paste
+  // handlers see them. Keep the numeric keypad and keyboard stepping.
+  function bindCount(field,step){
+    field.type='text';field.inputMode='numeric';field.dir='ltr';
+    field.autocomplete='off';field.spellcheck=false;
+    field.pattern='[0-9]+';field.required=true;
+    field.setAttribute('role','spinbutton');
+    field.setAttribute('aria-valuemin','1');
+    function sync(){
+      const n=Number(field.value),max=Number(field.max)||10000;
+      field.setAttribute('aria-valuemax',String(max));
+      if(field.validity.valid&&Number.isSafeInteger(n)&&n>0&&n<=max)field.setAttribute('aria-valuenow',String(n));
+      else field.removeAttribute('aria-valuenow');
+    }
+    function normalise(){
+      const raw=field.value,clean=digits(raw);
+      if(clean!==raw){
+        const offset=raw.length-raw.trimStart().length;
+        const start=Math.max(0,field.selectionStart-offset),end=Math.max(0,field.selectionEnd-offset);
+        field.value=clean;
+        field.setSelectionRange(start,end);
+      }
+      sync();
+    }
+    field.addEventListener('input',e=>{if(!e.isComposing)normalise()});
+    field.addEventListener('compositionend',()=>{
+      if(field.value!==digits(field.value))field.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    field.addEventListener('keydown',e=>{
+      if(e.isComposing||e.altKey||e.ctrlKey||e.metaKey||field.disabled||field.readOnly)return;
+      if(e.key!=='ArrowUp'&&e.key!=='ArrowDown')return;
+      e.preventDefault();
+      const by=e.key==='ArrowUp'?1:-1;
+      if(step){step(by);return}
+      const n=Number(field.value)||0;
+      const value=by>0?Math.floor(n)+1:Math.ceil(n)-1;
+      field.value=String(Math.min(Number(field.max)||10000,Math.max(1,value)));
+      field.dispatchEvent(new Event('input',{bubbles:true}));
+    });
+    sync();
+    return sync;
+  }
   function validate(draft,left){
     if(!Array.isArray(draft)||!draft.length||draft.length>maxTiers||!Number.isSafeInteger(left)||left<0)return {error:'invalid'};
     let total=0;
@@ -236,5 +278,5 @@
       return regular?regular[index]:countFields[index].value;
     }};
   }
-  return {maxTiers,validate,fromTable,example,entries,workbook,attach};
+  return {maxTiers,bindCount,validate,fromTable,example,entries,workbook,attach};
 });

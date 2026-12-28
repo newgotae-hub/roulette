@@ -1,5 +1,6 @@
 const W=require('../assets/js/weighted-engine'),assert=require('node:assert/strict');
 const modelOf=weights=>W.compile(weights.map((weight,i)=>({name:String(i),weight:String(weight)})));
+for(const value of ['१२,५','๑๒.๕%','۱۲٫۵','١٢٫٥٪','１２.５'])assert.equal(W.ticks(value),1250);
 const data=[['A','5'],['B','3'],['C','2']];
 const a=W.importRows(data,0,1,false),m=W.compile(a);
 assert.equal(m.total,1000);
