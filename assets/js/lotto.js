@@ -2125,12 +2125,63 @@
     if(!state.raf)loop();
   }
 
+  const undoResetLabels={
+    "ko": "초기화 취소",
+    "en": "Undo reset",
+    "ja": "リセットを取り消す",
+    "zh-cn": "撤销重置",
+    "zh-tw": "復原重設",
+    "es": "Deshacer reinicio",
+    "fr": "Annuler la remise à zéro",
+    "de": "Zurücksetzen rückgängig machen",
+    "pt-br": "Desfazer reinício",
+    "hi": "रीसेट वापस लें",
+    "ar": "التراجع عن إعادة الضبط",
+    "ru": "Отменить сброс",
+    "id": "Batalkan reset",
+    "tr": "Sıfırlamayı geri al",
+    "it": "Annulla ripristino",
+    "vi": "Hoàn tác đặt lại",
+    "th": "เลิกทำการรีเซ็ต",
+    "nl": "Reset ongedaan maken"
+  };
+  // A reset is reversible only for this exact pool and only before a new draw.
+  // File loads, edits and mode changes all replace the pool array.
+  let resetPoint=null;
+  function resetLabel(){
+    if(resetPoint&&(state.pool!==resetPoint.pool||state.mode!==resetPoint.mode||
+        state.prizes||state.drawing))resetPoint=null;
+    const label=resetPoint?undoResetLabels[state.locale]:(drawLabels[state.locale]||drawLabels.en)[0];
+    for(const id of ['label-btn-reset','label-btn-reset-mobile']){
+      const node=document.getElementById(id);
+      if(node&&node.textContent!==label)node.textContent=label;
+    }
+  }
   function resetPool(){
     if(state.prizes||state.drawing)return;
-    state.used[state.mode].clear();
+    resetLabel();
+    if(resetPoint){
+      const {used,result,prize,order}=resetPoint;
+      resetPoint=null;
+      state.used[state.mode]=used;
+      state.availableIds=eligibleIds();
+      state.currentResult=result;
+      state.currentPrize=prize;
+      state.sortMode=order;
+      renderSlots(result);
+      initEngine(state.pool);
+      return;
+    }
+    const used=state.used[state.mode];
+    const saved={mode:state.mode,used,result:state.currentResult,
+      prize:state.currentPrize,order:state.sortMode};
+    state.used[state.mode]=new Set();
     preparePool();
+    if(used.size){
+      resetPoint={...saved,pool:state.pool};
+      resetLabel();
+    }
   }
-
   // Keep numeric identity separate from the printed width of a ticket.
   function readRange(first, last) {
     const normalize = s => s.trim().replace(/[０-９٠-٩۰-۹०-९๐-๙]/g, ch => {
@@ -2264,6 +2315,7 @@
   }
 
   function updateAvailability() {
+    resetLabel();
     syncRanges();
     for(const input of [ui.inpFirst,ui.inpTotal])input.toggleAttribute('data-wide',input.value.trim().length>=6);
     const [, remaining] = drawLabels[state.locale] || drawLabels.en;
@@ -2636,6 +2688,7 @@
       updateAvailability();
       return;
     }
+    resetPoint=null;resetLabel();
     skip = skip || window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     state.sortMode = 'order';
     state.quickMode=skip;

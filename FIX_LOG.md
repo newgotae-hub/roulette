@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Undo an accidental number pool reset before the next draw
+
+- Keep one tab-local checkpoint of used IDs, the visible result, its prize and sort mode. Both reset controls can undo the reset. A fresh draw, roster replacement, mode switch or prize plan invalidates it. It never saves a linked name directory.
+
 ### Undo the last paste into an existing wheel roster
 
 - Restore the original separators, literal Excel cells and pre-paste exclusion checkpoint via the roster button or Ctrl/Cmd+Z in the field. Keep one in-memory change only and discard it on editing, reset, imports and spin start.
