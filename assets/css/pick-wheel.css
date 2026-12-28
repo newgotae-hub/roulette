@@ -488,3 +488,6 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-undo-paste[hidden]{display:none}
 #rp-undo-paste:hover{text-decoration:underline;text-underline-offset:3px}
 #rp-undo-paste:focus-visible{outline:2px solid #406695;outline-offset:1px}
+
+#roulette #rp-series-restore[hidden]{display:none}
+#roulette #history-card #rp-last-series{margin:0 12px 9px}

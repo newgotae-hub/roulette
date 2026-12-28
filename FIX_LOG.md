@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Reopen the latest series from wheel history
+
+- Reopen the latest intact batch for copying and workbook export without restoring an old roster. Hide the shortcut if its history loses a record and recover it on undo. Pass only validated batch offsets during an in-tab language switch. Exported session files stay unchanged.
+
 ### Undo an accidental spreadsheet replacement on a revealed ladder
 
 - Keep a one-step in-tab checkpoint when pasted entrants or prizes clear a ladder. Return to the same routes and reveal state with the existing undo button or Ctrl/Cmd+Z. Discard the checkpoint on another edit or new ladder.

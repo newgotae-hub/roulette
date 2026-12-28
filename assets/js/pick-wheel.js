@@ -446,6 +446,7 @@
     log.querySelector('[data-index="'+restored+'"]')?.lastElementChild?.focus();
   };
   function history(newWinner=false,restoreAt=null){
+    if(!newWinner)syncBatch();
     back.hidden=!removals.length;
     clearLog.disabled=state.busy;
     log.tabIndex=state.history.length?0:-1;
@@ -950,6 +951,7 @@
     $('export-history').disabled=busy||!state.history.length;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
+    review.disabled=busy;
     inspect.disabled=busy||!state.entries.length;
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
     filePanel?.lock(busy);
@@ -971,6 +973,33 @@
   const amount=$('rp-series-count'), halt=$('rp-stop'), pointerName=$('rp-pointer-name');
   let series=null;
   let completed=null;
+  // Retain references to just the latest series in this tab. The original
+  // roster is available only on the live completion screen, never on review.
+  const review=document.createElement('button');
+  review.type='button';review.id='rp-last-series';review.className='rp-record-link';
+  review.setAttribute('aria-haspopup','dialog');review.setAttribute('aria-controls',report.id);
+  review.hidden=true;
+  log.after(review);
+  let lastBatch=null;
+  function batchRange(){
+    if(!lastBatch)return;
+    const {rows,goal}=lastBatch;
+    const start=state.history.indexOf(rows[0]);
+    if(start<0||!rows.every((entry,i)=>state.history[start+i]===entry))return;
+    return {start,size:rows.length,goal};
+  }
+  function syncBatch(){
+    const range=batchRange();
+    review.hidden=!range;
+    review.disabled=state.busy;
+    review.textContent=range?seriesText.review+' ('+range.size.toLocaleString(lang)+')':'';
+  }
+  review.onclick=()=>{
+    if(state.busy||report.open||!batchRange())return;
+    completed=lastBatch;
+    showBatch(lastBatch);
+  };
+
   const resetSeriesCopy=nextTools?.panel?.bindSeries?.($('rp-copy-series'),()=>completed?.rows);
   if(!resetSeriesCopy)$('rp-copy-series').hidden=true;
   const step=$('rp-step'),manual=$('rp-step-mode'),winner=$('rp-step-winner');
@@ -1099,7 +1128,13 @@
     $('spin-button').setAttribute('aria-label',spinAria);
     const count=run.rows.length.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
     sayStatus(completeLabel+' · '+count,'winner');
-    $('rp-series-total').textContent=count;
+    lastBatch={rows:run.rows,goal:run.goal};
+    syncBatch();
+    showBatch(run);
+  }
+  function showBatch(run){
+    $('rp-series-restore').hidden=!run.before;
+    $('rp-series-total').textContent=run.rows.length.toLocaleString(lang)+' / '+run.goal.toLocaleString(lang);
     const list=$('rp-series-list');
     list.replaceChildren();
     for(const {name} of run.rows){
@@ -1111,7 +1146,7 @@
     list.scrollTop=0;report.scrollTop=0;
   }
   $('rp-series-restore').onclick=()=>{
-    if(!completed)return;
+    if(!completed?.before)return;
     setList(completed.before,completed.example,true,beforeExclusions?.names!==completed.before);
     report.close();
   };
@@ -1127,10 +1162,12 @@
     }
   };
   report.onclose=()=>{
+    if(report.open)return;
+    const source=completed===lastBatch?review:launch;
     completed=null;
     resetSeriesCopy?.();
     $('rp-series-list').replaceChildren();
-    launch.focus({preventScroll:true});
+    source.focus({preventScroll:true});
   };
   function recordWinner(name){
     const entry={name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
@@ -1263,17 +1300,18 @@
   filePanel=window.RPWheelFile?.mount({
     lang,closeLabel:L[8],
     locked:()=>state.busy||award.open,
-    read:()=>({angle:shownRecord&&shownRecord.entry===state.history.at(-1)?(shownRecord.excluded?null:state.rotation):undefined,
+    read:()=>({batch:batchRange(),angle:shownRecord&&shownRecord.entry===state.history.at(-1)?(shownRecord.excluded?null:state.rotation):undefined,
       before:beforeExclusions,names:state.raw,history:state.history,sound:sound.checked,example:state.example,settings:{
       duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
     }}),
-    apply:({settings,names,before,angle,history:past,sound:soundOn,example=false})=>{
+    apply:({settings,names,before,angle,batch,history:past,sound:soundOn,example=false})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
       removals.length=0;state.palette=settings.palette;state.history=past;
+      lastBatch=batch?{rows:past.slice(batch.start,batch.start+batch.size),goal:batch.goal}:null;
       query.value='';page=0;log.scrollTop=0;
       beforeExclusions=before||null;
       setList(names,example,true,true);
@@ -1284,7 +1322,7 @@
   });
   const planned=paste.fromChooser?.('wheel');
   if(planned){
-    removals.length=0;state.history=[];
+    lastBatch=null;removals.length=0;state.history=[];
     setList(planned.names);history();
     document.dispatchEvent(new Event('rp:tool-handoff'));
   }

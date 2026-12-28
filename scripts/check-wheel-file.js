@@ -64,6 +64,13 @@ for(const lang of langs){
     assert.equal(result.angle,angle===null||typeof angle==='number'&&angle>=0&&angle<360?angle:undefined);
     assert.equal(pack(result,true),raw);
   }
+  const batch={start:1,size:2,goal:3};
+  for(const value of [batch,{...batch,start:-1},{...batch,size:0},{...batch,goal:1},{...batch,start:history.length},{...batch,size:1.5}]){
+    storage.v=JSON.stringify({locale:lang,json:raw,saved:100,batch:value});
+    const current=languageCopy(storage,lang,101);
+    assert.deepEqual(current.batch,value===batch?batch:undefined);
+    assert.equal(pack(current,true),raw);
+  }
   const before={names:[...names,'Excluded entry'],example:false};
   storage.v=JSON.stringify({locale:lang,json:raw,saved:100,before});
   const restored=languageCopy(storage,lang,101);

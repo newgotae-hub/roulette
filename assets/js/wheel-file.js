@@ -56,6 +56,11 @@
         data.before={names:old.names,example:old.example===true};
       }
       if(data.history?.length&&(obj.angle===null||Number.isFinite(obj.angle)&&obj.angle>=0&&obj.angle<360))data.angle=obj.angle;
+      if(data.history?.length&&obj.batch){
+        const {start,size,goal}=obj.batch;
+        if([start,size,goal].every(Number.isSafeInteger)&&start>=0&&size>0&&start+size<=data.history.length&&
+           size<=goal&&goal<=MAX_COUNT)data.batch={start,size,goal};
+      }
       if(typeof obj.sound==='boolean')data.sound=obj.sound;
       if(data.names&&obj.example===true)data.example=true;
       return data.names||typeof data.sound==='boolean'?data:null;
@@ -142,7 +147,7 @@
       try{
         const json=hasList?pack(snap,true):null;
         if(hasList&&!json)throw Error('limits');
-        const packet={locale:a.hreflang,saved:Date.now(),json,angle:snap.angle,sound:snap.sound,example:snap.example,
+        const packet={locale:a.hreflang,saved:Date.now(),json,batch:snap.batch,angle:snap.angle,sound:snap.sound,example:snap.example,
           settings:hasList?undefined:snap.settings};
         // Prefer the active list if the extra restore point exceeds tab storage.
         if(snap.before){
