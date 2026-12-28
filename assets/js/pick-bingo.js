@@ -165,7 +165,42 @@
     start(restored,true);return true;
   }
   E.files({snapshot:()=>{used=true;return deck},open,exportRows});
-  E.keepOnLocaleChange(()=>used||deck.config.mode==='words'?deck:null);
+  // Transfer unfinished controls separately from the last playable deck.
+  // The same-tab handoff is consumed once. Downloaded files stay unchanged.
+  E.keepOnLocaleChange(()=>{
+    if(!used&&!changes&&!selected&&box.dataset.example&&mode==='numbers')return null;
+    const example=!!box.dataset.example&&(deck.config.mode!=='words'||box.value!==deck.tokens.join('\n'));
+    const draft={mode,example,words:example?null:box.value,
+      title:title.value,count:count.value,free:$('bg-free').checked,
+      size:$('bg-size').value,max:$('bg-max').value,goal:$('bg-goal').value};
+    return {...deck,ui:{draft,selected,used,history:history.slice(-500)}};
+  });
+  function resumeUI(ui){
+    if(!ui||typeof ui!=='object')return;
+    const draft=ui.draft;
+    if(draft&&['numbers','words'].includes(draft.mode)&&
+       typeof draft.title==='string'&&draft.title.length<=100&&
+       typeof draft.count==='string'&&typeof draft.free==='boolean'&&
+       (draft.example===true||typeof draft.words==='string')&&
+       ['size','max','goal'].every(k=>Array.from($('bg-'+k).options).some(o=>o.value===draft[k]))){
+      mode=draft.mode;
+      for(const k of ['size','max','goal','title','count'])option('bg-'+k,draft[k]);
+      $('bg-free').checked=draft.free;
+      // A live card uses the original words even if it started from a sample.
+      if(draft.example){
+        box.value=t.animals.join('\n');box.dataset.example='1';
+      }else{
+        box.value=draft.words;delete box.dataset.example;
+      }
+      setup();
+    }
+    if(Number.isInteger(ui.selected)&&ui.selected>=0&&ui.selected<deck.cards.length)selected=ui.selected;
+    if(Array.isArray(ui.history)&&ui.history.length<=500&&ui.history.every(ids=>
+      Array.isArray(ids)&&ids.length<=deck.tokens.length&&new Set(ids).size===ids.length&&
+      ids.every(id=>Number.isInteger(id)&&id>=0&&id<deck.tokens.length)))history=ui.history;
+    used=ui.used!==false||deck.called.length>0;
+    renderCalls();
+  }
   E.clipboard(box,items=>edit(items),{grid:true});
   box.onfocus=()=>{if(box.dataset.example)box.select()};
   box.oninput=()=>{delete box.dataset.example;setup()};
@@ -187,7 +222,8 @@
   };
   window.addEventListener('beforeprint',print);
   window.addEventListener('afterprint',()=>$('bg-print').replaceChildren());
-  if(!open(E.handoff('resume')?.data)){
+  const resume=E.handoff('resume')?.data;
+  if(open(resume)){resumeUI(resume.ui)}else{
     start(B.create(initial,[],random.shuffle),true);used=false;
   }
 })();

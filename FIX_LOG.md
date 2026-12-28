@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Resume bingo drafts and the selected card after language changes
+
+- Restore unfinished settings, the active card and validated undo steps through the existing one-time tab transfer. Localize unplayed examples and preserve the actual words in started games. Verified 360 checks across all locales.
+
 ### Keep existing bingo words when pasting more cells
 
 - Enable the shared roster insertion path for word bingo. Preserve prior cells, allow selected-range replacement and label the optional whole-list replacement in every language. All 18 baseline appends failed before the change. All 234 follow-up browser assertions passed.
