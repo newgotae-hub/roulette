@@ -7,7 +7,7 @@ for(const [lang,words] of Object.entries(league)){
   copy[lang]={...Object.fromEntries(keys.map(key=>[key,common[key]])),...words,playoff:common.send,exampleTeams:common.exampleTeams.slice(0,5)};
 }
 generate({
-  slug:'round-robin',copy,css:['tournament-sheets','pick-league'],scripts:['pick-workbook','tournament-sheets','league-engine','pick-league'],
+  slug:'round-robin',copy,css:['tournament-sheets','pick-league'],scripts:['tournament-names','pick-workbook','tournament-sheets','league-engine','pick-league'],
   view(ctx){
     const {t}=ctx;
     const options=`<div class="ev-options">

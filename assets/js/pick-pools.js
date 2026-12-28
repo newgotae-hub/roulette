@@ -18,6 +18,12 @@
   const shown=g=>only<0||g===only;
   const scored=()=>Object.keys(state.values).length>0;
   const snapshot=()=>({...state,values:{...state.values},choices:{...state.choices}});
+  PickTournamentNames(()=>state.names,names=>{
+    checkpoint();
+    state={...state,names,example:false};
+    roster.render(names,state.teams,false);
+    render();
+  });
   function checkpoint(){
     memory.push({data:snapshot(),tab,only});
     if(memory.length>40)memory.shift();
@@ -146,7 +152,8 @@
     $('po-score').textContent=!stats?'—':stats.completed+' / '+draw.matches.length;
     $('po-undo').disabled=!memory.length;
     $('po-reset').disabled=!edited;
-    roster.box.readOnly=edited;roster.box.title=edited?t.reset:'';
+    roster.box.readOnly=edited;$('ev-rename').hidden=!roster.box.readOnly;
+    roster.box.title=roster.box.readOnly?t.editNames:'';
     for(const el of $('ev-team-input').querySelectorAll('input'))el.readOnly=edited;
     if(!draw)return;
     const left=draw.matches.filter(m=>shown(m.g)&&!P.complete(state.values[m.key])).length;

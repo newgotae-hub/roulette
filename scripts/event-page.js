@@ -32,8 +32,10 @@ function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,re
     const shared=['paste','example','clear','hint','undo','print','column','skip','all','apply','cancel','privacy'];
     const t={...Object.fromEntries(shared.map(k=>[k,seating[lang][k]])),...copy[lang]};
     if(['bracket-maker','round-robin','group-stage'].includes(slug)){
+      [t.editNames,t.keepScores,t.namesError]=require('./tournament-names.json')[lang];
       t.replaceRoster=require('./column-copy.json')[lang].replace;
-      [t.renameOnly,t.renameCount,t.replaceTeams,t.renameLocked]=require('./team-rename-copy.json')[lang];
+      [t.renameOnly,t.renameCount,t.replaceTeams]=require('./team-rename-copy.json')[lang];
+      t.renameLocked=t.editNames+' · '+t.keepScores;
     }
     const ctx={lang,base,dir,t,home:search[lang].titles[0],teams:search[lang].titles[3],seats:seating[lang].title};
     if(!t.title||!t.intro)throw new Error('Missing copy '+lang);
@@ -96,11 +98,23 @@ function confirmDialog(t){
 <form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>${esc(t.cancel)}</button><button class="ev-button ev-main" value="yes">${esc(t.apply)}</button></form>
 </dialog>`;
 }
+function nameEditor(t){
+  if(!t.editNames)return '';
+  return button('ev-rename',t.editNames).replace('<button ','<button hidden aria-haspopup="dialog" ')+`
+<dialog class="ev-dialog" id="ev-names" aria-labelledby="ev-name-title" aria-describedby="ev-name-info">
+<form id="ev-name-form">
+<h2 id="ev-name-title">${esc(t.editNames)}</h2>
+<p id="ev-name-info">${esc(t.keepScores)}</p>
+<div id="ev-name-list"></div>
+<p id="ev-name-error" hidden role="alert">${esc(t.namesError)}</p>
+<div class="ev-actions">${button('ev-name-cancel',t.cancel).replace('<button ','<button autofocus ')}<button class="ev-button ev-main" id="ev-name-apply" type="submit" disabled>${esc(t.apply)}</button></div>
+</form></dialog>`;
+}
 function roster({t,base},options){
   return `<section class="ev-roster ev-panel">
 <div class="ev-line"><h2><label for="ev-roster">${esc(t.roster)}</label> <span id="ev-count" aria-live="polite"></span></h2>
 ${button('ev-clear',t.clear,'trash-2',true,'ev-quiet')}</div>
-<div class="ev-source">${button('ev-paste',t.paste,'clipboard-list')}${button('ev-example',t.example,'',false,'ev-quiet')}</div>
+<div class="ev-source">${button('ev-paste',t.paste,'clipboard-list')}${button('ev-example',t.example,'',false,'ev-quiet')}${nameEditor(t)}</div>
 <textarea id="ev-roster" dir="auto" spellcheck="false" autocomplete="off" autocorrect="off" aria-describedby="ev-validation" placeholder="${esc(t.hint)}"></textarea>
 <div id="ev-team-input" hidden></div>
 <p id="ev-validation" role="alert" hidden></p>

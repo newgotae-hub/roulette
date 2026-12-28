@@ -9,7 +9,7 @@ for(const [lang,words] of Object.entries(pools)){
   copy[lang]={...common,...Object.fromEntries(fields.map(k=>[k,league[lang][k]])),...words};
 }
 generate({
-  slug:'group-stage',copy,css:['tournament-sheets','pick-league','pick-pools'],scripts:['pick-workbook','tournament-sheets','bracket-engine','league-engine','pools-engine','pick-pools'],
+  slug:'group-stage',copy,css:['tournament-sheets','pick-league','pick-pools'],scripts:['tournament-names','pick-workbook','tournament-sheets','bracket-engine','league-engine','pools-engine','pick-pools'],
   view(ctx){
     const {t}=ctx;
     const options=`<div class="ev-options po-options">

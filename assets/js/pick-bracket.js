@@ -16,6 +16,12 @@
     const {names,teams,order,mode,bronze,results,example}=state;
     return {names,teams,order,mode,bronze,results,example,plan:{...state.plan},timed:state.timed};
   }
+  PickTournamentNames(()=>state.names,names=>{
+    checkpoint();
+    state={...state,names,example:false};
+    roster.render(names,state.teams,false);
+    refresh();
+  });
   function checkpoint(){
     history.push(snapshot());
     if(history.length>40)history.shift();
@@ -320,7 +326,8 @@
     }
     // After play starts a direct roster edit must not silently erase results.
     roster.box.readOnly=!!board?.played;
-    roster.box.title=roster.box.readOnly?t.reset:'';
+    $('ev-rename').hidden=!roster.box.readOnly;
+    roster.box.title=roster.box.readOnly?t.editNames:'';
     for(const field of $('ev-team-input').querySelectorAll('input'))field.readOnly=!!board?.played;
   }
   function syncRound(){

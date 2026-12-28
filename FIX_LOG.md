@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Correct tournament labels without resetting scores
+
+- Use a numbered editor after play starts in brackets, leagues and group stages. Validate spreadsheet rows before applying, preserve roster identities and results, and allow one-step undo in all 18 locales.
+
 ### Add multi-sheet workbooks for tournaments
 
 - Export bracket fixtures, round robin tables and group-stage results on dedicated localized sheets. Keep team names as text, blank scores empty and team member rosters private.

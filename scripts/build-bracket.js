@@ -7,7 +7,7 @@ for(const [lang,labels] of Object.entries(bracket)){
   copy[lang]={...labels,court,courts,start,end,interval,timetable:lang==='ko'?'경기 시간표':timetable,...plans[lang]};
 }
 generate({
-  slug:'bracket-maker', copy,css:['tournament-sheets','pick-bracket'],scripts:['pick-workbook','tournament-sheets','bracket-engine','pick-bracket'],
+  slug:'bracket-maker', copy,css:['tournament-sheets','pick-bracket'],scripts:['tournament-names','pick-workbook','tournament-sheets','bracket-engine','pick-bracket'],
   view(ctx){
     const {t}=ctx;
     const settings=`<div class="ev-options">

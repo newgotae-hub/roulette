@@ -31,6 +31,12 @@
     return {names,teams,example:!!example,order,legs,win,courts,start,minutes,values};
   }
   function snapshot(){return {...state,values:{...state.values}}}
+  PickTournamentNames(()=>state.names,names=>{
+    checkpoint();
+    state={...state,names,example:false};
+    roster.render(names,state.teams,false);
+    render();
+  });
   function checkpoint(){
     history.push(snapshot());
     if(history.length>50)history.shift();
@@ -182,7 +188,8 @@
     $('lg-undo').disabled=!history.length;
     $('lg-reset').disabled=!edited();
     roster.box.readOnly=edited();
-    roster.box.title=roster.box.readOnly?t.reset:'';
+    $('ev-rename').hidden=!roster.box.readOnly;
+    roster.box.title=roster.box.readOnly?t.editNames:'';
     for(const el of $('ev-team-input').querySelectorAll('input'))el.readOnly=edited();
     const body=standings.querySelector('tbody');
     body.replaceChildren();
