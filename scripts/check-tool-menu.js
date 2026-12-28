@@ -28,5 +28,20 @@ for(const lang of ALL_LOCALES){
     assert.ok(matches.includes('<loc>https://randomly-pick.com/'+route+'</loc>'),route+' not in sitemap');
     checks++;
   }
+  const {links,labels,terms}=require('./tool-directory').data(lang);
+  const prefix=lang==='ko'?'':lang+'/';
+  const destinations=new Set(ordered);
+  for(const id of ['search','empty','events',...Object.keys(links)])assert.ok(labels[id]?.trim(),lang+' missing '+id);
+  for(const [key,slug] of Object.entries(links)){
+    const route=prefix+'guides/'+(slug?slug+'/':'');
+    const html=fs.readFileSync(route+'index.html','utf8');
+    assert.ok(terms[key]?.trim(),route+' missing search term');
+    assert.ok(html.includes('id="rp-directory"'),route+' missing directory');
+    assert.ok(matches.includes('<loc>https://randomly-pick.com/'+route+'</loc>'),route+' not in sitemap');
+    if(key==='qr')assert.ok(html.includes('id="handouts"'),lang+' missing QR section');
+    destinations.add(route);
+    checks++;
+  }
+  assert.equal(destinations.size,25,lang+' missing tool');
 }
-console.log('Navigation:',checks,'localized tool links in the correct site maps and no duplicates.');
+console.log('Navigation:',checks,'localized menu destinations in the correct site maps and no duplicates.');

@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-28
 
+### Searchable tool menu and practical guides
+
+- Link the eight guide utilities from All tools in all 18 locales. Match localized titles and common Korean names without reading rosters. Support keyboard selection, Escape and narrow right-to-left screens.
+- Replace guide numbers and repetitive links with a guide index link and tool names. Simplify the reading layout and replace the About page’s generic feature list with an example of using teams in a bracket.
+
 ### Tool workspaces and navigation
 
 - Remove the classic Games tab in all 18 locales and keep the game URLs and draw games available. Check both menu groups and the ordered tabs.

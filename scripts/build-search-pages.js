@@ -65,6 +65,7 @@ function version(page) {
     });
 }
 function preview(html) {
+  if(/data-rp-page="(?:info|guides)"/.test(html))html=require('./tool-directory').add(html);
   if(html.includes('property="og:image"'))return html;
   const tags=['<meta property="og:image" content="https://randomly-pick.com/og/rp.png">'];
   for(const [key,pattern] of [['title',/<title[^>]*>([^<]+)</],['description',/name="description" content="([^"]+)"/],['url',/rel="canonical" href="([^"]+)"/]]){

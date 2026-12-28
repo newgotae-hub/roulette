@@ -39,7 +39,7 @@ ${guideLinks(old,lang)}</div></section>`;
 function finish(html) {
   const lang = html.match(/<html[^>]*lang="([^"]+)/)[1].toLowerCase();
   const tool = html.match(/<body[^>]*data-rp-page="([^"]+)/)?.[1];
-  html = html.replace(/\/assets\/js\/pick-core\.js(?:\?v=[\da-f]+)?/g, asset('/assets/js/pick-core.js'))
+  html = require('./tool-directory').add(html)
     .replace(/<a id="m?nav-games"[^>]*>[^<]*<\/a>/g,'')
     .replace(/<a (?:aria-current="(?:page|location)" )?href="\/(?:[\w-]+\/)?games\/">[^<]*<\/a>/g,'');
   if (!['team-generator','coinflip','dice','party'].includes(tool) && !/class="(?:ev|seat)-app"/.test(html)) return html;

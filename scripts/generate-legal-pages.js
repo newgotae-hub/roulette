@@ -614,7 +614,6 @@ ${hreflangs(slug)}
 <body data-rp-page="info">
   <main>
     <div class="panel">
-      <span class="eyebrow">Randomly Pick</span>
 ${bodyContent}
       <div class="links">
         <a class="btn" href="${homePath}">${esc(I18N[locale].homeLabel)}</a>
@@ -694,19 +693,15 @@ ${sections}
 
 function renderAbout(locale) {
   const t = ABOUT_I18N[locale];
+  const directory = require('./directory-copy.json')[locale];
   const text = trust[locale];
   const labels = FOOTER_LABELS[locale];
   if (!t) throw new Error(`Missing about locale data for ${locale}`);
   const body = `      <h1>${esc(t.heading)}</h1>
-      <p>${esc(t.intro)}</p>
+      <p>${esc(directory.intro)}</p>
 
       <h2>${esc(t.operatorTitle)}</h2>
       <p>${linkedText(t.operatorBody)}</p>
-
-      <h2>${esc(t.focusTitle)}</h2>
-      <ul>
-${t.focusItems.map((item) => `        <li>${esc(item)}</li>`).join('\n')}
-      </ul>
 
       <h2>${esc(t.worksTitle)}</h2>
       <p>${esc(t.worksBody1)}</p>
@@ -722,10 +717,7 @@ ${t.focusItems.map((item) => `        <li>${esc(item)}</li>`).join('\n')}
       <p><a href="${localePath(locale, 'privacy')}#advertising">${esc(text.details)}</a></p>
 
       <h2>${esc(t.policiesTitle)}</h2>
-      <p><a href="${localePath(locale, 'contact')}">${esc(labels.contact)}</a> · <a href="${localePath(locale, 'privacy')}">${esc(labels.privacy)}</a> · <a href="${localePath(locale, 'terms')}">${esc(labels.terms)}</a></p>
-
-      <h2>${esc(t.contactTitle)}</h2>
-      <p>${linkedText(t.contactBody)}</p>`;
+      <p><a href="${localePath(locale, 'contact')}">${esc(labels.contact)}</a> · <a href="${localePath(locale, 'privacy')}">${esc(labels.privacy)}</a> · <a href="${localePath(locale, 'terms')}">${esc(labels.terms)}</a></p>`;
   return layout(locale, 'about', t.title, t.description, body);
 }
 
