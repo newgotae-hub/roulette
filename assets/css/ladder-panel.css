@@ -105,3 +105,10 @@ html[lang=ko] :is(.lp-guide,.lp-dialog){word-break:keep-all;overflow-wrap:anywhe
 
 #controls-panel #lp-undo-edit{flex:none;display:block;width:100%;min-height:44px;padding:7px 10px;margin-top:5px;border-radius:9px;background:#eef2f6;color:#243650;font:inherit;font-size:14px;font-weight:600;overflow-wrap:anywhere}
 #controls-panel #lp-undo-edit:hover{background:#e3eaf2}
+
+#lp-copy-note:not([hidden]){display:block;margin-bottom:12px;font-size:14px;color:#26374d}
+#lp-copy-note[hidden]{display:none}
+#lp-manual-copy{display:block;width:100%;height:104px;margin-top:6px;font-size:16px;white-space:pre}
+#results-card #ladder-copy.lp-copied{position:relative;color:transparent}
+#ladder-copy.lp-copied::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;color:#19452f;font-size:16px}
+#lp-copy-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}

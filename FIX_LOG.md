@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Ladder copy fallback
+
+- Keep revealed names and results in two columns when clipboard permission is unavailable. Quote embedded quotes, guard spreadsheet formulas and clear stale selections. Localize copy status and reuse the ladder dictionary for undo.
+
 ### Undo a ladder edit
 
 - Restore the last clear, trim or auto-fill including literal sheet cells, revealed routes and progress. Drop the in-memory undo when a new draw is made or the roster changes.

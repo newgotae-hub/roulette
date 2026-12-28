@@ -22,7 +22,10 @@
     "live": "생존",
     "out": "탈락",
     "how": "경품 4개를 8명에게 나누는 법",
-    "guide": "엑셀에서 이름 8개를 붙여넣고 ‘결과별 인원 설정’을 여세요. 1등은 1명, 2등은 3명으로 정하면 남은 4명에게는 ‘다음 기회’가 배정됩니다. 사다리를 만든 뒤 이름을 누르면 한 명씩, ‘한 번에 공개’를 누르면 나머지도 같은 경로로 확인할 수 있어요. ‘당첨 기록 관리’에서 1등과 2등만 골라 보내면 네 명의 수령 여부를 기록할 수 있습니다. 동명이인은 반이나 번호를 붙여 구분하세요."
+    "guide": "엑셀에서 이름 8개를 붙여넣고 ‘결과별 인원 설정’을 여세요. 1등은 1명, 2등은 3명으로 정하면 남은 4명에게는 ‘다음 기회’가 배정됩니다. 사다리를 만든 뒤 이름을 누르면 한 명씩, ‘한 번에 공개’를 누르면 나머지도 같은 경로로 확인할 수 있어요. ‘당첨 기록 관리’에서 1등과 2등만 골라 보내면 네 명의 수령 여부를 기록할 수 있습니다. 동명이인은 반이나 번호를 붙여 구분하세요.",
+    "copied": "복사 완료",
+    "copyPrompt": "선택된 결과를 복사하세요.",
+    "undo": "실행 취소"
   },
   "en": {
     "open": "Set outcome counts",
@@ -47,7 +50,10 @@
     "live": "Stay in",
     "out": "Out",
     "how": "Four prizes for eight people",
-    "guide": "Paste eight names from Excel and open “Set outcome counts”. Give one person first prize and three people second prize. The other four slots become “No prize”. Create the ladder and tap individual names or reveal all remaining paths at once. Both use the same ladder. Select just the two prizes for the prize log to track four collections. Add an ID to tell people with the same name apart."
+    "guide": "Paste eight names from Excel and open “Set outcome counts”. Give one person first prize and three people second prize. The other four slots become “No prize”. Create the ladder and tap individual names or reveal all remaining paths at once. Both use the same ladder. Select just the two prizes for the prize log to track four collections. Add an ID to tell people with the same name apart.",
+    "copied": "Copied",
+    "copyPrompt": "Copy the selected results.",
+    "undo": "Undo"
   },
   "ja": {
     "open": "結果ごとの人数を設定",
@@ -72,7 +78,10 @@
     "live": "勝ち残り",
     "out": "脱落",
     "how": "8人に4つの賞品を配るには",
-    "guide": "Excelから8人分の名前を貼り付け、「結果ごとの人数を設定」を開きます。1等を1人、2等を3人にすると、残り4人は「はずれ」になります。あみだくじを作り、名前を押すと1人ずつ確認できます。「一括で表示」でも同じ線をたどります。1等と2等だけを受取記録に送ると、4人への受け渡しを確認できます。同姓同名の人には番号を添えてください。"
+    "guide": "Excelから8人分の名前を貼り付け、「結果ごとの人数を設定」を開きます。1等を1人、2等を3人にすると、残り4人は「はずれ」になります。あみだくじを作り、名前を押すと1人ずつ確認できます。「一括で表示」でも同じ線をたどります。1等と2等だけを受取記録に送ると、4人への受け渡しを確認できます。同姓同名の人には番号を添えてください。",
+    "copied": "コピー済み",
+    "copyPrompt": "選択した結果をコピーしてください。",
+    "undo": "元に戻す"
   },
   "zh-cn": {
     "open": "设置各项人数",
@@ -97,7 +106,10 @@
     "live": "晋级",
     "out": "淘汰",
     "how": "8 人抽 4 份奖品",
-    "guide": "从 Excel 粘贴 8 个姓名，打开“设置各项人数”。一等奖设为 1 人，二等奖设为 3 人，其余 4 人显示“未中奖”。生成梯子后可点击姓名逐一查看，也可点“一次揭晓”沿原来的路线显示其余结果。只把一等奖和二等奖发送到领奖记录，就能跟进这 4 人的领奖情况。遇到重名时请加上编号。"
+    "guide": "从 Excel 粘贴 8 个姓名，打开“设置各项人数”。一等奖设为 1 人，二等奖设为 3 人，其余 4 人显示“未中奖”。生成梯子后可点击姓名逐一查看，也可点“一次揭晓”沿原来的路线显示其余结果。只把一等奖和二等奖发送到领奖记录，就能跟进这 4 人的领奖情况。遇到重名时请加上编号。",
+    "copied": "已复制",
+    "copyPrompt": "请复制选中的结果。",
+    "undo": "撤销"
   },
   "zh-tw": {
     "open": "設定各項人數",
@@ -122,7 +134,10 @@
     "live": "晉級",
     "out": "淘汰",
     "how": "8 人抽 4 份獎品怎麼設定？",
-    "guide": "從 Excel 貼上 8 個姓名，開啟「設定各項人數」。頭獎設為 1 人，二獎設為 3 人，其餘 4 人會顯示「未中獎」。產生梯子後，點姓名可逐一查看，也能按「一次揭曉」沿著原路線顯示剩下的結果。只將頭獎和二獎送到領獎紀錄，就能核對這 4 人是否領取獎品。同名的人請加上編號。"
+    "guide": "從 Excel 貼上 8 個姓名，開啟「設定各項人數」。頭獎設為 1 人，二獎設為 3 人，其餘 4 人會顯示「未中獎」。產生梯子後，點姓名可逐一查看，也能按「一次揭曉」沿著原路線顯示剩下的結果。只將頭獎和二獎送到領獎紀錄，就能核對這 4 人是否領取獎品。同名的人請加上編號。",
+    "copied": "已複製",
+    "copyPrompt": "請複製選取的結果。",
+    "undo": "復原"
   },
   "es": {
     "open": "Personas por resultado",
@@ -147,7 +162,10 @@
     "live": "Sigue",
     "out": "Fuera",
     "how": "Cuatro premios para ocho personas",
-    "guide": "Pega ocho nombres desde Excel y abre «Personas por resultado». Asigna un primer premio y tres segundos premios. Las otras cuatro plazas quedan sin premio. Crea la escalera y pulsa en cada nombre o revela todos los recorridos pendientes a la vez. Se conserva la misma escalera. Envía solo los dos tipos de premio al registro para controlar las cuatro entregas. Si dos personas se llaman igual, añade un número a cada nombre."
+    "guide": "Pega ocho nombres desde Excel y abre «Personas por resultado». Asigna un primer premio y tres segundos premios. Las otras cuatro plazas quedan sin premio. Crea la escalera y pulsa en cada nombre o revela todos los recorridos pendientes a la vez. Se conserva la misma escalera. Envía solo los dos tipos de premio al registro para controlar las cuatro entregas. Si dos personas se llaman igual, añade un número a cada nombre.",
+    "copied": "Copiado",
+    "copyPrompt": "Copia los resultados seleccionados.",
+    "undo": "Deshacer"
   },
   "fr": {
     "open": "Effectif par résultat",
@@ -172,7 +190,10 @@
     "live": "En jeu",
     "out": "Élimination",
     "how": "Quatre lots pour huit personnes",
-    "guide": "Collez huit noms depuis Excel, puis ouvrez « Effectif par résultat ». Attribuez un premier prix et trois deuxièmes prix. Les quatre autres personnes ne gagnent pas de lot. Créez l’échelle et touchez chaque nom ou révélez tous les parcours restants en une fois. Le tracé reste le même. Envoyez uniquement les deux types de prix au registre pour suivre les quatre remises. Ajoutez un numéro aux homonymes."
+    "guide": "Collez huit noms depuis Excel, puis ouvrez « Effectif par résultat ». Attribuez un premier prix et trois deuxièmes prix. Les quatre autres personnes ne gagnent pas de lot. Créez l’échelle et touchez chaque nom ou révélez tous les parcours restants en une fois. Le tracé reste le même. Envoyez uniquement les deux types de prix au registre pour suivre les quatre remises. Ajoutez un numéro aux homonymes.",
+    "copied": "Copié",
+    "copyPrompt": "Copiez les résultats sélectionnés.",
+    "undo": "Annuler"
   },
   "de": {
     "open": "Anzahl je Ergebnis",
@@ -197,7 +218,10 @@
     "live": "Weiter",
     "out": "Aus",
     "how": "Vier Preise für acht Personen",
-    "guide": "Füge acht Namen aus Excel ein und öffne „Anzahl je Ergebnis“. Vergib den ersten Preis einmal und den zweiten dreimal. Für die übrigen vier Personen bleibt „Kein Preis“. Erstelle die Leiter. Tippe auf einzelne Namen oder decke alle übrigen Wege auf einmal auf. Die Wege ändern sich dabei nicht. Übertrage nur die beiden Preisarten, um vier Ausgaben abzuhaken. Gleiche Namen lassen sich durch Nummern unterscheiden."
+    "guide": "Füge acht Namen aus Excel ein und öffne „Anzahl je Ergebnis“. Vergib den ersten Preis einmal und den zweiten dreimal. Für die übrigen vier Personen bleibt „Kein Preis“. Erstelle die Leiter. Tippe auf einzelne Namen oder decke alle übrigen Wege auf einmal auf. Die Wege ändern sich dabei nicht. Übertrage nur die beiden Preisarten, um vier Ausgaben abzuhaken. Gleiche Namen lassen sich durch Nummern unterscheiden.",
+    "copied": "Kopiert",
+    "copyPrompt": "Kopiere die markierten Ergebnisse.",
+    "undo": "Rückgängig"
   },
   "pt-br": {
     "open": "Pessoas por resultado",
@@ -222,7 +246,10 @@
     "live": "Continua",
     "out": "Fora",
     "how": "Quatro prêmios para oito pessoas",
-    "guide": "Cole oito nomes do Excel e abra “Pessoas por resultado”. Reserve uma vaga para o primeiro prêmio e três para o segundo. As outras quatro pessoas ficam sem prêmio. Crie a escada e toque em cada nome ou revele todos os caminhos restantes de uma só vez. Os caminhos continuam os mesmos. Envie apenas as duas categorias de prêmio para acompanhar as quatro entregas. Diferencie nomes iguais com um número."
+    "guide": "Cole oito nomes do Excel e abra “Pessoas por resultado”. Reserve uma vaga para o primeiro prêmio e três para o segundo. As outras quatro pessoas ficam sem prêmio. Crie a escada e toque em cada nome ou revele todos os caminhos restantes de uma só vez. Os caminhos continuam os mesmos. Envie apenas as duas categorias de prêmio para acompanhar as quatro entregas. Diferencie nomes iguais com um número.",
+    "copied": "Copiado",
+    "copyPrompt": "Copie os resultados selecionados.",
+    "undo": "Desfazer"
   },
   "it": {
     "open": "Persone per esito",
@@ -247,7 +274,10 @@
     "live": "In gioco",
     "out": "Fuori",
     "how": "Quattro premi per otto persone",
-    "guide": "Incolla otto nomi da Excel e apri “Persone per esito”. Assegna un primo premio e tre secondi premi. Le altre quattro persone restano senza premio. Crea la scala e tocca i nomi uno alla volta oppure mostra insieme i percorsi rimanenti. La scala resta invariata. Invia solo le due categorie di premio al registro per seguire le quattro consegne. Distingui gli omonimi con un numero."
+    "guide": "Incolla otto nomi da Excel e apri “Persone per esito”. Assegna un primo premio e tre secondi premi. Le altre quattro persone restano senza premio. Crea la scala e tocca i nomi uno alla volta oppure mostra insieme i percorsi rimanenti. La scala resta invariata. Invia solo le due categorie di premio al registro per seguire le quattro consegne. Distingui gli omonimi con un numero.",
+    "copied": "Copiato",
+    "copyPrompt": "Copia i risultati selezionati.",
+    "undo": "Annulla"
   },
   "nl": {
     "open": "Aantal per uitkomst",
@@ -272,7 +302,10 @@
     "live": "Door",
     "out": "Af",
     "how": "Vier prijzen voor acht mensen",
-    "guide": "Plak acht namen uit Excel en open ‘Aantal per uitkomst’. Geef één persoon de eerste prijs en drie personen de tweede. De overige vier krijgen ‘Geen prijs’. Maak de ladder en tik op de namen of onthul alle resterende routes tegelijk. De routes blijven gelijk. Stuur alleen de twee prijzen naar de uitgiftelijst om vier uitreikingen af te vinken. Voeg een nummer toe aan gelijke namen."
+    "guide": "Plak acht namen uit Excel en open ‘Aantal per uitkomst’. Geef één persoon de eerste prijs en drie personen de tweede. De overige vier krijgen ‘Geen prijs’. Maak de ladder en tik op de namen of onthul alle resterende routes tegelijk. De routes blijven gelijk. Stuur alleen de twee prijzen naar de uitgiftelijst om vier uitreikingen af te vinken. Voeg een nummer toe aan gelijke namen.",
+    "copied": "Gekopieerd",
+    "copyPrompt": "Kopieer de geselecteerde resultaten.",
+    "undo": "Ongedaan maken"
   },
   "ru": {
     "open": "Мест на результат",
@@ -297,7 +330,10 @@
     "live": "В игре",
     "out": "Выбывает",
     "how": "Четыре приза на восемь человек",
-    "guide": "Вставьте восемь имён из Excel и откройте «Мест на результат». Укажите одно место для первого приза и три для второго. Ещё четыре участника останутся без приза. Постройте лестницу. Нажимайте на имена по одному или откройте все оставшиеся пути сразу. Сами пути не изменятся. Отправьте в журнал только две категории призов, чтобы отметить четыре выдачи. К одинаковым именам добавьте номера."
+    "guide": "Вставьте восемь имён из Excel и откройте «Мест на результат». Укажите одно место для первого приза и три для второго. Ещё четыре участника останутся без приза. Постройте лестницу. Нажимайте на имена по одному или откройте все оставшиеся пути сразу. Сами пути не изменятся. Отправьте в журнал только две категории призов, чтобы отметить четыре выдачи. К одинаковым именам добавьте номера.",
+    "copied": "Скопировано",
+    "copyPrompt": "Скопируйте выделенные результаты.",
+    "undo": "Отменить"
   },
   "hi": {
     "open": "हर परिणाम के लिए लोगों की संख्या",
@@ -322,7 +358,10 @@
     "live": "खेल में",
     "out": "बाहर",
     "how": "आठ लोगों के बीच चार इनाम",
-    "guide": "Excel से आठ नाम चिपकाकर “हर परिणाम के लिए लोगों की संख्या” खोलें। पहले इनाम के लिए एक व्यक्ति और दूसरे के लिए तीन चुनें। बाकी चार को कोई इनाम नहीं मिलेगा। सीढ़ी बनाकर नामों पर एक-एक करके टैप करें या सभी बचे रास्ते एक साथ देखें। रास्ते वही रहेंगे। चारों इनामों की सुपुर्दगी दर्ज करने के लिए सिर्फ़ पहले और दूसरे इनाम को सूची में भेजें। एक जैसे नामों के साथ अलग-अलग नंबर लिखें।"
+    "guide": "Excel से आठ नाम चिपकाकर “हर परिणाम के लिए लोगों की संख्या” खोलें। पहले इनाम के लिए एक व्यक्ति और दूसरे के लिए तीन चुनें। बाकी चार को कोई इनाम नहीं मिलेगा। सीढ़ी बनाकर नामों पर एक-एक करके टैप करें या सभी बचे रास्ते एक साथ देखें। रास्ते वही रहेंगे। चारों इनामों की सुपुर्दगी दर्ज करने के लिए सिर्फ़ पहले और दूसरे इनाम को सूची में भेजें। एक जैसे नामों के साथ अलग-अलग नंबर लिखें।",
+    "copied": "कॉपी हो गया",
+    "copyPrompt": "चुने हुए नतीजे कॉपी करें।",
+    "undo": "पहले जैसा करें"
   },
   "ar": {
     "open": "العدد لكل نتيجة",
@@ -347,7 +386,10 @@
     "live": "مستمر",
     "out": "خارج اللعبة",
     "how": "أربع جوائز لثمانية مشاركين",
-    "guide": "الصق ثمانية أسماء من Excel وافتح «العدد لكل نتيجة». حدّد شخصًا واحدًا للجائزة الأولى وثلاثة للثانية. يبقى أربعة بلا جائزة. أنشئ السلّم ثم اضغط على الأسماء واحدًا تلو الآخر أو اكشف المسارات المتبقية دفعة واحدة. تظل المسارات كما هي. أرسل فئتَي الجوائز فقط إلى السجل لمتابعة تسليم الجوائز الأربع. أضف رقمًا لتمييز الأسماء المتطابقة."
+    "guide": "الصق ثمانية أسماء من Excel وافتح «العدد لكل نتيجة». حدّد شخصًا واحدًا للجائزة الأولى وثلاثة للثانية. يبقى أربعة بلا جائزة. أنشئ السلّم ثم اضغط على الأسماء واحدًا تلو الآخر أو اكشف المسارات المتبقية دفعة واحدة. تظل المسارات كما هي. أرسل فئتَي الجوائز فقط إلى السجل لمتابعة تسليم الجوائز الأربع. أضف رقمًا لتمييز الأسماء المتطابقة.",
+    "copied": "تم النسخ",
+    "copyPrompt": "انسخ النتائج المحددة.",
+    "undo": "تراجع"
   },
   "id": {
     "open": "Jumlah per hasil",
@@ -372,7 +414,10 @@
     "live": "Lolos",
     "out": "Gugur",
     "how": "Empat hadiah untuk delapan orang",
-    "guide": "Tempel delapan nama dari Excel dan buka “Jumlah per hasil”. Tetapkan satu orang untuk hadiah pertama dan tiga orang untuk hadiah kedua. Empat lainnya tidak mendapatkan hadiah. Buat tangga dan ketuk nama satu per satu atau buka semua jalur yang tersisa sekaligus. Jalurnya tetap sama. Kirim kedua jenis hadiah saja untuk mencatat empat penyerahan. Tambahkan nomor untuk membedakan nama yang sama."
+    "guide": "Tempel delapan nama dari Excel dan buka “Jumlah per hasil”. Tetapkan satu orang untuk hadiah pertama dan tiga orang untuk hadiah kedua. Empat lainnya tidak mendapatkan hadiah. Buat tangga dan ketuk nama satu per satu atau buka semua jalur yang tersisa sekaligus. Jalurnya tetap sama. Kirim kedua jenis hadiah saja untuk mencatat empat penyerahan. Tambahkan nomor untuk membedakan nama yang sama.",
+    "copied": "Tersalin",
+    "copyPrompt": "Salin hasil yang dipilih.",
+    "undo": "Urungkan"
   },
   "tr": {
     "open": "Sonuç başına kişi sayısı",
@@ -397,7 +442,10 @@
     "live": "Devam",
     "out": "Elendi",
     "how": "Sekiz kişiye dört ödül",
-    "guide": "Excel’den sekiz ad yapıştırıp “Sonuç başına kişi sayısı” seçeneğini açın. Birincilik ödülünü bir kişiye, ikincilik ödülünü üç kişiye ayırın. Kalan dört kişiye ödül çıkmaz. Merdiveni oluşturup adlara tek tek dokunun veya kalan yolların tümünü birden gösterin. Yollar değişmez. Dört teslimi takip etmek için listeye yalnızca iki ödül türünü aktarın. Aynı adı taşıyan kişileri numara ekleyerek ayırt edin."
+    "guide": "Excel’den sekiz ad yapıştırıp “Sonuç başına kişi sayısı” seçeneğini açın. Birincilik ödülünü bir kişiye, ikincilik ödülünü üç kişiye ayırın. Kalan dört kişiye ödül çıkmaz. Merdiveni oluşturup adlara tek tek dokunun veya kalan yolların tümünü birden gösterin. Yollar değişmez. Dört teslimi takip etmek için listeye yalnızca iki ödül türünü aktarın. Aynı adı taşıyan kişileri numara ekleyerek ayırt edin.",
+    "copied": "Kopyalandı",
+    "copyPrompt": "Seçili sonuçları kopyalayın.",
+    "undo": "Geri al"
   },
   "vi": {
     "open": "Số người cho mỗi kết quả",
@@ -422,7 +470,10 @@
     "live": "Đi tiếp",
     "out": "Bị loại",
     "how": "Chia bốn giải cho tám người",
-    "guide": "Dán tám tên từ Excel và mở “Số người cho mỗi kết quả”. Đặt một suất giải nhất và ba suất giải nhì. Bốn người còn lại không trúng giải. Tạo thang rồi chạm từng tên hoặc mở tất cả các đường còn lại cùng lúc. Các đường đi vẫn giữ nguyên. Chỉ gửi hai hạng giải đến sổ để theo dõi bốn lượt trao thưởng. Thêm mã số để phân biệt những người trùng tên."
+    "guide": "Dán tám tên từ Excel và mở “Số người cho mỗi kết quả”. Đặt một suất giải nhất và ba suất giải nhì. Bốn người còn lại không trúng giải. Tạo thang rồi chạm từng tên hoặc mở tất cả các đường còn lại cùng lúc. Các đường đi vẫn giữ nguyên. Chỉ gửi hai hạng giải đến sổ để theo dõi bốn lượt trao thưởng. Thêm mã số để phân biệt những người trùng tên.",
+    "copied": "Đã sao chép",
+    "copyPrompt": "Sao chép kết quả đã chọn.",
+    "undo": "Hoàn tác"
   },
   "th": {
     "open": "จำนวนคนต่อผลลัพธ์",
@@ -447,6 +498,9 @@
     "live": "เข้ารอบ",
     "out": "ตกรอบ",
     "how": "แบ่งรางวัล 4 รางวัลให้ผู้เข้าร่วม 8 คน",
-    "guide": "วางรายชื่อ 8 คนจาก Excel แล้วเปิด “จำนวนคนต่อผลลัพธ์” กำหนดรางวัลที่ 1 ให้ 1 คน และรางวัลที่ 2 ให้ 3 คน อีก 4 คนจะไม่ได้รางวัล สร้างบันไดแล้วแตะชื่อทีละคนหรือเปิดเส้นทางที่เหลือพร้อมกันก็ได้ เส้นทางยังคงเดิม เลือกส่งเฉพาะรางวัลทั้งสองประเภทไปยังบันทึกเพื่อตรวจว่าทั้ง 4 คนรับรางวัลแล้วหรือยัง หากชื่อซ้ำกันให้เพิ่มหมายเลขกำกับ"
+    "guide": "วางรายชื่อ 8 คนจาก Excel แล้วเปิด “จำนวนคนต่อผลลัพธ์” กำหนดรางวัลที่ 1 ให้ 1 คน และรางวัลที่ 2 ให้ 3 คน อีก 4 คนจะไม่ได้รางวัล สร้างบันไดแล้วแตะชื่อทีละคนหรือเปิดเส้นทางที่เหลือพร้อมกันก็ได้ เส้นทางยังคงเดิม เลือกส่งเฉพาะรางวัลทั้งสองประเภทไปยังบันทึกเพื่อตรวจว่าทั้ง 4 คนรับรางวัลแล้วหรือยัง หากชื่อซ้ำกันให้เพิ่มหมายเลขกำกับ",
+    "copied": "คัดลอกแล้ว",
+    "copyPrompt": "คัดลอกผลลัพธ์ที่เลือก",
+    "undo": "เลิกทำ"
   }
 }

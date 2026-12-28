@@ -308,6 +308,7 @@
   }
 
   function setProgress(running) {
+    resetCopy();
     const total = state.ladderData ? state.ladderData.n : 0;
     const count = state.completedRoutes.size;
     ui.progressText.textContent = count + " / " + total;
@@ -340,6 +341,9 @@
     ui.sliderComplexity.setAttribute("aria-labelledby", "label-complexity");
     ui.sliderSpeed.setAttribute("aria-labelledby", "label-speed");
     for (const slider of [ui.sliderSpeed, ui.sliderComplexity]) slider.parentNode.removeAttribute("aria-hidden");
+    ui.copied=document.createElement('span');
+    ui.copied.id='lp-copy-status';ui.copied.setAttribute('role','status');
+    ui.resultsList.before(ui.copied);
     ui.resultsList.setAttribute("aria-live", "polite");
     ui.progressText.setAttribute("role", "status");
     ui.downloadActions = document.createElement("div");
@@ -355,6 +359,49 @@
     }
   }
 
+  // Tab-separated text for pasting into a spreadsheet. Keep quoted cells
+  // together and prevent a label from being interpreted as a formula.
+  function clipboardRows(rows){
+    return rows.map(row=>row.map(value=>{
+      const cell=String(value).replace(/[\r\n\t]+/g,' ').replace(/^(?=\s*[=+\-@＝＋－＠])/u,"'");
+      return cell.includes('"')?'"'+cell.replaceAll('"','""')+'"':cell;
+    }).join('\t')).join('\r\n')+'\r\n';
+  }
+  let copyAttempt=0,copyTimer;
+  const copyNote=document.createElement('label'),manualCopy=document.createElement('textarea');
+  copyNote.id='lp-copy-note';copyNote.hidden=true;
+  manualCopy.id='lp-manual-copy';manualCopy.dir='auto';manualCopy.readOnly=true;
+  manualCopy.dataset.clarityMask='true';
+  copyNote.append(fields.copyPrompt,manualCopy);
+  ui.resultsList.before(copyNote);
+  function resetCopy(){
+    ++copyAttempt;
+    if(ui.copied)ui.copied.textContent='';
+    clearTimeout(copyTimer);
+    manualCopy.value='';copyNote.hidden=true;
+    const button=document.getElementById('ladder-copy');
+    if(button)button.classList.remove('lp-copied');
+  }
+  manualCopy.onblur=resetCopy;
+  manualCopy.onkeydown=e=>{
+    if(e.key==='Escape'){e.preventDefault();document.getElementById('ladder-copy').focus()}
+  };
+  async function copyMatches(rows){
+    resetCopy();
+    const id=copyAttempt,value=clipboardRows(rows);
+    try{
+      await navigator.clipboard.writeText(value);
+      if(id!==copyAttempt)return;
+      document.getElementById('ladder-copy').classList.add('lp-copied');
+      ui.copied.textContent=fields.copied;
+      copyTimer=setTimeout(resetCopy,1800);
+    }catch{
+      if(id!==copyAttempt)return;
+      manualCopy.value=value;copyNote.hidden=false;
+      manualCopy.focus();manualCopy.select();
+    }
+  }
+
   async function exportResults(format) {
     if (!state.ladderData || !state.completedRoutes.size || state.playing) return;
     const rows = Plan.revealed(state).map(r => [r.name, r.label]);
@@ -366,11 +413,7 @@
     const text = rows.map(row => row.join("\t")).join("\r\n");
     if (format === "txt") {
       window.RLTUtils.downloadText(name + ".txt", "\uFEFF" + text);
-    } else if (await window.RLTUtils.copyText(text, t("copy"))) {
-      const button = document.getElementById("ladder-copy");
-      button.textContent = "✓";
-      setTimeout(() => { button.textContent = t("copy"); }, 1500);
-    }
+    } else await copyMatches(rows);
   }
 
   function setPlayAllUi(active) {
@@ -603,7 +646,7 @@
   // must reuse its paths and timestamps, never shuffle the prizes again.
   const undoEdit=document.createElement('button');
   undoEdit.type='button';undoEdit.id='lp-undo-edit';
-  undoEdit.textContent=({"ko":"실행 취소","en":"Undo","ja":"元に戻す","zh-cn":"撤销","zh-tw":"復原","es":"Deshacer","fr":"Annuler","de":"Rückgängig","pt-br":"Desfazer","hi":"पहले जैसा करें","ar":"تراجع","ru":"Отменить","id":"Urungkan","tr":"Geri al","it":"Annulla","vi":"Hoàn tác","th":"เลิกทำ","nl":"Ongedaan maken"})[state.locale]||'Undo';
+  undoEdit.textContent=fields.undo;
   let priorEdit=null;
   function forgetEdit(){
     priorEdit=null;
