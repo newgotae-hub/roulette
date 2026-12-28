@@ -21,7 +21,8 @@
     "faq6A": "중복 참여를 켜면 같은 이름의 응모권을 한 칸으로 합칩니다. 전체 4장 중 2장이 같은 이름이면 원판의 절반을 차지하고 첫 추첨에서 당첨될 확률은 50%입니다. 한 번 뽑기에서 자동 제외는 한 장만 빼고, 연속 추첨은 당첨된 이름을 모두 뺍니다.",
     "pause": "한 명씩 확인하고 다음 추첨",
     "next": "다음 추첨",
-    "finish": "여기서 마치기"
+    "finish": "여기서 마치기",
+    "restoreSeries": "이번 연속 추첨 전으로 명단 복원"
   },
   "en": {
     "title": "Multi-spin",
@@ -45,7 +46,8 @@
     "faq6A": "With duplicates on, entries with the same name share one slice. Two of four entries take up half the wheel and give that name a 50% chance on the first spin. Auto-remove takes out one entry on a single spin. Multi-spin removes every entry with the winning name.",
     "pause": "Wait for me after each winner",
     "next": "Spin for the next winner",
-    "finish": "Finish here"
+    "finish": "Finish here",
+    "restoreSeries": "Restore entries from before this series"
   },
   "ja": {
     "title": "連続抽選",
@@ -69,7 +71,8 @@
     "faq6A": "重複を許可すると、同じ名前は一つの区画にまとまります。4口のうち2口が同じ名前なら円の半分を占め、初回の当選確率は50%です。単発の自動除外では1口だけ、連続抽選では当選した名前の全口を除外します。",
     "pause": "当選者を一人ずつ確認して進む",
     "next": "次の抽選へ",
-    "finish": "ここで終了"
+    "finish": "ここで終了",
+    "restoreSeries": "今回の連続抽選前の名簿に戻す"
   },
   "zh-cn": {
     "title": "连续抽奖",
@@ -93,7 +96,8 @@
     "faq6A": "允许重复时，同名条目合并为一个扇区。4次报名中有2次同名，这个名字就占半个转盘，首次抽中的概率为50%。单次抽取时，自动移除只减去一次机会。连续抽取时会移除中奖名字的所有机会。",
     "pause": "每次确认中奖者后再继续",
     "next": "继续抽取",
-    "finish": "结束抽取"
+    "finish": "结束抽取",
+    "restoreSeries": "恢复本轮连续抽奖前的名单"
   },
   "zh-tw": {
     "title": "連續抽獎",
@@ -117,7 +121,8 @@
     "faq6A": "允許重複時，相同名字會合併成一個扇區。4 筆中有 2 筆同名，這個名字就占半個轉盤，第一次抽中的機率為 50%。單次抽取時，自動移除只會減少一次機會。連續抽取時會移除中獎名字的所有機會。",
     "pause": "每次確認得獎者後再繼續",
     "next": "繼續抽獎",
-    "finish": "結束抽獎"
+    "finish": "結束抽獎",
+    "restoreSeries": "還原這輪連續抽獎前的名單"
   },
   "es": {
     "title": "Varios giros",
@@ -141,7 +146,8 @@
     "faq6A": "Si permites repeticiones, las participaciones de un mismo nombre se agrupan en un sector. Con 2 de 4 ocupa media ruleta y tiene un 50 % de probabilidad en el primer giro. En un giro se elimina automáticamente una sola participación si activas esa opción. En los giros consecutivos se eliminan todas las del ganador.",
     "pause": "Pausar después de cada ganador",
     "next": "Sortear el siguiente",
-    "finish": "Terminar aquí"
+    "finish": "Terminar aquí",
+    "restoreSeries": "Restaurar la lista anterior a esta serie"
   },
   "fr": {
     "title": "Tirages en série",
@@ -165,7 +171,8 @@
     "faq6A": "Si les doublons sont autorisés, les participations au même nom forment un seul secteur. Avec 2 participations sur 4, ce nom occupe la moitié de la roue et a 50 % de chances de gagner au premier tour. Le retrait automatique enlève une participation en tirage simple et toutes celles du gagnant en série.",
     "pause": "Faire une pause après chaque tirage",
     "next": "Tirage suivant",
-    "finish": "Terminer ici"
+    "finish": "Terminer ici",
+    "restoreSeries": "Rétablir la liste d’avant cette série"
   },
   "de": {
     "title": "Mehrfachziehung",
@@ -189,7 +196,8 @@
     "faq6A": "Sind Wiederholungen erlaubt, teilen sich Lose mit demselben Namen ein Feld. Bei 2 von 4 Losen belegt der Name das halbe Rad und hat beim ersten Dreh eine Chance von 50 %. Beim Einzeldreh entfernt die Automatik ein Los, in einer Serie fallen alle Lose mit dem Gewinnernamen weg.",
     "pause": "Nach jeder Ziehung pausieren",
     "next": "Nächste Ziehung",
-    "finish": "Jetzt beenden"
+    "finish": "Jetzt beenden",
+    "restoreSeries": "Liste vor dieser Serie wiederherstellen"
   },
   "pt-br": {
     "title": "Giros em série",
@@ -213,7 +221,8 @@
     "faq6A": "Com repetições ativadas, as chances de um nome ficam juntas numa única fatia. Com 2 de 4, o nome ocupa metade da roleta e tem 50% de chance no primeiro giro. A exclusão automática retira uma chance no giro avulso. Em sequência, saem todas as chances do nome sorteado.",
     "pause": "Pausar após cada sorteio",
     "next": "Próximo sorteio",
-    "finish": "Encerrar aqui"
+    "finish": "Encerrar aqui",
+    "restoreSeries": "Restaurar a lista anterior a esta série"
   },
   "hi": {
     "title": "लगातार ड्रॉ",
@@ -237,7 +246,8 @@
     "faq6A": "दोहराव चालू होने पर एक नाम की सभी पर्चियाँ एक ही हिस्से में दिखती हैं। 4 में से 2 पर्चियाँ उसी नाम की हों तो उसे आधा पहिया मिलता है और पहली बार जीतने की संभावना 50% होती है। एक बार घुमाने पर अपने आप एक ही पर्ची हटती है। लगातार ड्रॉ में विजेता की सारी पर्चियाँ हटती हैं।",
     "pause": "हर विजेता के बाद रुकें",
     "next": "अगला विजेता चुनें",
-    "finish": "यहीं समाप्त करें"
+    "finish": "यहीं समाप्त करें",
+    "restoreSeries": "इस शृंखला से पहले की सूची वापस लाएँ"
   },
   "ar": {
     "title": "سحب متتالٍ",
@@ -261,7 +271,8 @@
     "faq6A": "عند السماح بالتكرار، تجتمع كل فرص الاسم في قطاع واحد. إذا ظهر الاسم مرتين من أصل أربع، شغل نصف العجلة وكانت فرصته في أول دورة 50٪. في السحب الفردي يحذف الاستبعاد التلقائي فرصة واحدة، وفي السحب المتتالي تُحذف كل فرص الاسم الفائز.",
     "pause": "توقّف بعد كل فائز",
     "next": "اسحب الفائز التالي",
-    "finish": "إنهاء السحب هنا"
+    "finish": "إنهاء السحب هنا",
+    "restoreSeries": "استعادة القائمة قبل هذه السلسلة"
   },
   "ru": {
     "title": "Серия розыгрышей",
@@ -285,7 +296,8 @@
     "faq6A": "Если повторы разрешены, все билеты с одним именем занимают общий сектор. Два билета из четырёх дают половину круга и шанс 50 % при первом вращении. При одиночном розыгрыше автоудаление убирает один билет, а в серии выбывают все билеты с именем победителя.",
     "pause": "Пауза после каждого победителя",
     "next": "Следующий розыгрыш",
-    "finish": "Завершить"
+    "finish": "Завершить",
+    "restoreSeries": "Вернуть список до этой серии"
   },
   "id": {
     "title": "Putaran beruntun",
@@ -309,7 +321,8 @@
     "faq6A": "Jika pengulangan diizinkan, semua entri dengan nama yang sama menempati satu bagian. Dua dari empat entri berarti setengah roda dan peluang 50% pada putaran pertama. Hapus otomatis mengurangi satu entri pada putaran tunggal. Dalam rangkaian putaran, semua entri atas nama pemenang dihapus.",
     "pause": "Jeda setelah setiap pemenang",
     "next": "Undi pemenang berikutnya",
-    "finish": "Selesai di sini"
+    "finish": "Selesai di sini",
+    "restoreSeries": "Pulihkan daftar sebelum rangkaian ini"
   },
   "tr": {
     "title": "Seri çekiliş",
@@ -333,7 +346,8 @@
     "faq6A": "Tekrara izin verirseniz aynı ada ait haklar tek dilimde birleşir. Dört hakkın ikisi aynı ada aitse bu ad çarkın yarısını kaplar ve ilk turda kazanma olasılığı %50 olur. Tek turda otomatik silme bir hakkı, seri çekilişte ise kazanan adın tüm haklarını kaldırır.",
     "pause": "Her kazanandan sonra duraklat",
     "next": "Sıradaki kazananı seç",
-    "finish": "Burada bitir"
+    "finish": "Burada bitir",
+    "restoreSeries": "Bu seriden önceki listeyi geri yükle"
   },
   "it": {
     "title": "Giri in serie",
@@ -357,7 +371,8 @@
     "faq6A": "Con i duplicati attivi, le partecipazioni dello stesso nome formano un solo spicchio. Con 2 su 4, il nome occupa metà ruota e ha il 50% di probabilità di uscire al primo giro. Nel giro singolo la rimozione automatica toglie una partecipazione. In serie si eliminano tutte quelle del vincitore.",
     "pause": "Fai una pausa dopo ogni estrazione",
     "next": "Prossima estrazione",
-    "finish": "Termina qui"
+    "finish": "Termina qui",
+    "restoreSeries": "Ripristina l’elenco precedente a questa serie"
   },
   "vi": {
     "title": "Quay liên tiếp",
@@ -381,7 +396,8 @@
     "faq6A": "Khi cho phép trùng tên, các lượt của cùng một tên được gộp vào một phần. Nếu có 2 trong 4 lượt, tên đó chiếm nửa vòng quay và có 50% cơ hội trúng lần đầu. Khi quay một lần, chế độ tự loại chỉ bỏ một lượt. Khi quay liên tiếp, mọi lượt của tên trúng đều bị loại.",
     "pause": "Tạm dừng sau mỗi lần quay",
     "next": "Quay tiếp",
-    "finish": "Kết thúc tại đây"
+    "finish": "Kết thúc tại đây",
+    "restoreSeries": "Khôi phục danh sách trước lượt quay liên tiếp này"
   },
   "th": {
     "title": "หมุนต่อเนื่อง",
@@ -405,7 +421,8 @@
     "faq6A": "เมื่ออนุญาตให้ชื่อซ้ำ สิทธิ์ของชื่อเดียวกันจะรวมอยู่ในช่องเดียว ถ้ามี 2 จาก 4 สิทธิ์ ชื่อนั้นจะกินพื้นที่ครึ่งวงและมีโอกาสชนะรอบแรก 50% เมื่อหมุนครั้งเดียว ระบบลบอัตโนมัติจะลบเพียงหนึ่งสิทธิ์ แต่เมื่อหมุนต่อเนื่องจะลบทุกสิทธิ์ของชื่อที่ชนะ",
     "pause": "หยุดรอหลังได้ผู้ชนะแต่ละคน",
     "next": "หมุนหาผู้ชนะคนถัดไป",
-    "finish": "จบการสุ่ม"
+    "finish": "จบการสุ่ม",
+    "restoreSeries": "คืนรายชื่อก่อนสุ่มชุดนี้"
   },
   "nl": {
     "title": "Meerdere rondes",
@@ -429,6 +446,7 @@
     "faq6A": "Als je dubbele namen toestaat, komen alle loten van dezelfde naam in één vak. Met 2 van de 4 loten krijgt die naam de helft van het rad en 50% kans bij de eerste draai. Bij één draai verwijdert de automatische optie één lot. Bij een reeks verdwijnen alle loten van de winnaar.",
     "pause": "Pauze na elke winnaar",
     "next": "Volgende trekking",
-    "finish": "Nu stoppen"
+    "finish": "Nu stoppen",
+    "restoreSeries": "Herstel de lijst van vóór deze reeks"
   }
 }

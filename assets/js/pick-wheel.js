@@ -934,7 +934,11 @@
     completed=run;
     app.classList.remove('rp-running');
     const left=state.raw.filter(entry=>entry!==last);
-    beforeExclusions={names:run.before,example:run.example};
+    // The roster control covers every exclusion since the last manual edit.
+    // The report restores only the batch just completed.
+    const previous=!!beforeExclusions;
+    beforeExclusions??={names:run.before,example:run.example};
+    $('rp-series-restore').lastChild.textContent=previous?seriesText.restoreSeries:seriesText.restore;
     applyList(left,run.example&&left.length>0,true);
     lock(false);
     $('spin-button').setAttribute('aria-label',spinAria);
@@ -953,7 +957,7 @@
   }
   $('rp-series-restore').onclick=()=>{
     if(!completed)return;
-    setList(completed.before,completed.example);
+    setList(completed.before,completed.example,true,beforeExclusions?.names!==completed.before);
     report.close();
   };
   $('rp-series-excel').onclick=()=>{

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep the original wheel list across mixed draw sessions
+
+- A series no longer overwrites prior exclusions. Its report can restore only that series, while the roster restore control recovers the full original list. Explicit list edits still invalidate the checkpoint.
+
 ### Find older wheel winners without mounting the entire file
 
 - Keep ten visible winners, offer name search above ten and navigate 100-result ranges in long histories. Retain original draw indices, undo focus and full exports. Clear the search on the next draw or file load.
