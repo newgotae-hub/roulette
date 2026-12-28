@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Detect localized weighted headers before removing repeated titles
+
+- The main wheel now passes its specific two-column heading detector to the Excel chooser before previewing repeated headers. Keep genuine repeated entries, allow the skip switch to restore every row, and test both column orders in 18 languages.
+
 ### Read and copy an individual winner without scrolling inside a row
 
 - Keep ten rows visible and open long names in a masked detail dialog with the original time and position. Copy just one name, retain spreadsheet formula guards and restore keyboard focus when closed. Passed 162 detail, 486 history and 432 full-column checks.

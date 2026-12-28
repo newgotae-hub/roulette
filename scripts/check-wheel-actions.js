@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),A=require('node:assert/strict'),vm=require('node:vm');
 const {asset,prefix}=require('./event-page'),{ALL_LOCALES:langs}=require('./legal-shared');
+const columns=require('../assets/js/pick-columns');
 const F=require('../assets/js/wheel-actions'),W=require('../assets/js/weighted-engine');
 const P=require('../assets/js/presentation-engine'),R=require('../assets/js/record-sheet'),book=require('../assets/js/pick-workbook');
 const weighted=require('./weighted-copy.json'),body=require('./wheel-actions-copy.json');
@@ -86,6 +87,10 @@ async function main(){
       const input=rows(tsv(sample.map(([a,b,c])=>reversed?[b,c,a]:[a,b,c])));
       const hdr=F.sheetHeader(input[0]);
       A.deepEqual(hdr,reversed?{name:2,weight:0}:{name:0,weight:1},l);
+      const repeated=columns.inspect([...input.slice(0,2),input[0].slice(),...input.slice(2)],'names',F.sheetHeader);
+      A.equal(repeated.column,String(hdr.name));
+      A.equal(repeated.skip,true);
+      A.deepEqual(columns.withoutRepeatedHeaders(repeated),[...input]);
       const result=F.fromSheet(input,hdr.name,hdr.weight);
       A.deepEqual(result.rows.map(v=>v.name),['퀴즈 1','007','퀴즈 1','α']);
       const model=W.compile(result.rows);

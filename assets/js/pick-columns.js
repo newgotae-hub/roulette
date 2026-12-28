@@ -7,10 +7,12 @@
   const names=/^(이름|성명|학생\s*(?:명|이름|성명)|팀\s*(?:명|이름)|선수\s*(?:명|이름)|학교명|참가자(?:\s*(?:명|이름))?|참여자(?:\s*명)?|항목|명단|name|full name|player(?: name)?|student(?: name)?|team|team name|participant(?: name)?|entry|名前|氏名|チーム名|選手名|姓名|名字|队名|隊名|團隊|队伍|nombre|equipo|nome|squadra|time|equipe|nom|équipe|mannschaft|teamname|naam|имя|команда|الاسم|اسم|الفريق|اسم الفريق|नाम|टीम|टीम का नाम|nama|nama tim|tim|ad soyad|ad|takım|takım adı|họ và tên|tên|tên đội|ชื่อ|ชื่อทีม|ชื่อ-นามสกุล)$/iu;
   const numbers=/^(번호|(?:응모권?|추첨|티켓|출석|참가|수험|접수|학생)\s*번호|학번|응모권|티켓|number|id|no\.?|(?:ticket|entry|student) (?:id|number|no\.?|#)|ticket|番号|抽選番号|编号|編號|抽奖编号|抽獎編號|número(?: de boleto| de entrada| do bilhete)?|numéro(?: du billet)?|nummer|losnummer|lotnummer|numero(?: del biglietto)?|номер(?: билета)?|رقم(?: التذكرة)?|संख्या|टिकट नंबर|nomor(?: tiket)?|numara|bilet numarası|số(?: vé)?|หมายเลข(?:บัตร)?)$/iu;
   const rewards=/^(상품|결과|경품|선물|벌칙|prize|reward|result|gift|景品|結果|奖品|獎品|结果|premio|prêmio|prix|preis|prijs|приз|جائزة|इनाम|hadiah|ödül|giải thưởng|รางวัล)$/iu;
-  function inspect(matrix,kind='names'){
+  function inspect(matrix,kind='names',sheetHeader){
     const rows=matrix.filter(row=>row.some(Boolean));
     if(rows.length<2)return null; // A horizontal strip is also a one-click roster.
     const width=rows.reduce((w,row)=>Math.max(w,row.length),1);
+    const weighted=sheetHeader?.(rows[0]);
+    if(weighted?.name>=0)return {width,rows,column:String(weighted.name),skip:true};
     const find=pattern=>rows[0].findIndex(cell=>pattern.test(cell));
     const named=find(names),id=find(numbers),reward=find(rewards);
     if(width===1&&Math.max(named,id,reward)<0)return null;
@@ -69,7 +71,7 @@
     if(!dlg||typeof dlg.showModal!=='function')return false;
     if(dlg.open)return true;
     const kind=field.id==='custom-list'?'tickets':field.id==='input-results'?'results':'names';
-    const data=inspect(matrix,kind);
+    const data=inspect(matrix,kind,field.id==='participant-list'?window.RPWheelActions?.sheetHeader:null);
     if(!data)return false;
     const primary=el('primary'),prefix=el('prefix'),skip=el('skip'),swap=el('replace');
     const preview=el('values'),apply=el('apply'),repeat=el('duplicates');
