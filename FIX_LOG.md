@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep team scores across setting changes
+
+- Reselecting the team count keeps the current lineup. Returning to the same settings before a new draw restores aliases, exchanges and match scores in memory. Clear this on roster edits and confirm scored rerolls before recording a start.
+
 ### Quoted Excel cells for two players
 
 - Keep line breaks inside a quoted spreadsheet cell with the same player, decode doubled quotes, and preserve the other side on a one-cell edit. Test horizontal and vertical pairs in 18 languages.

@@ -945,7 +945,31 @@
     });
   }
 
-  function invalidateResult() {
+  // While comparing settings keep one completed lineup in this tab only.
+  // A roster edit, new draw or change in score parsing discards it.
+  let previousLineup=null;
+  function changeTeamSettings(){
+    const teamCount=Number(ui.teamCount.value),mode=getSelectedMode();
+    const matches=result=>result.teams.length===teamCount&&result.requestedMode===mode;
+    if(state.result&&matches(state.result)){
+      refreshPreview();
+      return;
+    }
+    if(state.result){
+      const {result,aliases,memberScoreInputs,exchanged,scoreEditorOpen}=state;
+      previousLineup={result,aliases,memberScoreInputs,exchanged,scoreEditorOpen};
+    }
+    if(previousLineup&&matches(previousLineup.result)){
+      Object.assign(state,previousLineup);
+      previousLineup=null;
+      renderSummary(state.result);
+      renderTeams(state.result);
+    }else if(state.result)invalidateResult(true);
+    refreshPreview();
+  }
+
+  function invalidateResult(keepLineup=false) {
+    if(!keepLineup)previousLineup=null;
     state.result = null;
     state.aliases = [];
     state.exchanged = false;
@@ -1047,9 +1071,10 @@
   }
 
   function generateTeams(action) {
-    if (action?.currentTarget === ui.generateBtn || action?.currentTarget === ui.rerollBtn) document.dispatchEvent(new Event('rp:tool-start'));
-    if (state.result && (state.exchanged || state.memberScoreInputs.some(set => set.some(score => score.trim()))) &&
+    const current=state.result?state:previousLineup;
+    if (current && (current.exchanged || current.memberScoreInputs.some(set => set.some(score => score.trim()))) &&
       !window.confirm(editorText.reroll)) return;
+    if (action?.currentTarget === ui.generateBtn || action?.currentTarget === ui.rerollBtn) document.dispatchEvent(new Event('rp:tool-start'));
     state.parsed = parseRoster(ui.rosterInput.value);
     const requestedTeamCount = Math.floor(Number(ui.teamCount.value) || 2);
 
@@ -1070,6 +1095,7 @@
       ? assignBalancedTeams(state.parsed.players, capacities)
       : assignRandomTeams(state.parsed.players, capacities);
 
+    previousLineup=null;
     state.result = buildResult(state.parsed, teams, requestedMode, effectiveMode, capacities);
     if (state.aliases.length !== teams.length) state.aliases = teams.map(() => "");
     state.exchanged = false;
@@ -1328,23 +1354,15 @@
       refreshPreview();
     });
 
-    ui.teamCount.addEventListener("input", () => {
-      invalidateResult();
-      refreshPreview();
+    ui.teamCount.addEventListener("input",changeTeamSettings);
+    document.querySelectorAll('input[name="team-mode"]').forEach(input=>{
+      input.addEventListener("change",changeTeamSettings);
     });
-
-    document.querySelectorAll('input[name="team-mode"]').forEach((input) => {
-      input.addEventListener("change", () => {
-        invalidateResult();
-        refreshPreview();
-      });
-    });
-
-    ui.quickTeamButtons.forEach((button) => {
-      button.addEventListener("click", () => {
-        ui.teamCount.value = button.dataset.teamCount;
-        invalidateResult();
-        refreshPreview();
+    ui.quickTeamButtons.forEach(button=>{
+      button.addEventListener("click",()=>{
+        if(ui.teamCount.value===button.dataset.teamCount)return;
+        ui.teamCount.value=button.dataset.teamCount;
+        changeTeamSettings();
       });
     });
 
