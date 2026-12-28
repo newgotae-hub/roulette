@@ -156,6 +156,56 @@
     const a=groups.market;
     a.forEach((g,i)=>g.n=Math.floor(list.length/a.length)+(i<list.length%a.length?1:0));
   }
+  function setupQuotaPaste(){
+    const t=copy.quota;
+    const element=(tag,value='')=>{const el=document.createElement(tag);el.textContent=value;return el};
+    const help=element('p',t.tableHint);
+    help.id='party-quota-help';
+    $('quotas').before(help);
+    const modal=element('dialog'),title=element('h2'),items=element('dl'),note=element('p'),actions=element('div');
+    const cancel=element('button',t.cancel),apply=element('button',t.apply);
+    apply.type=cancel.type='button';
+    modal.id='party-quota-review';title.id='party-quota-heading';
+    modal.setAttribute('aria-labelledby',title.id);
+    modal.dataset.clarityMask='true';modal.dir=lang==='ar'?'rtl':'ltr';
+    actions.append(cancel,apply);modal.append(title,items,note,actions);document.body.append(modal);
+    let draft=null;
+    modal.onclose=()=>{if(!modal.open){draft=null;items.replaceChildren();note.textContent=''}};
+    cancel.onclick=()=>modal.close();
+    apply.onclick=()=>{
+      if(!draft||draft.mode!==mode||playing||!modal.open)return;
+      groups[mode]=draft.values;
+      if(mode==='market')marketAuto=false;else busAuto=false;
+      renamed.add(mode);
+      modal.close();quotaUI();invalidate();
+      $('quotas').querySelector('input')?.focus();
+    };
+    $('quotas').addEventListener('paste',e=>{
+      const raw=e.clipboardData?.getData('text/plain');
+      if(playing||e.defaultPrevented||!raw?.includes('\t')||!groups[mode])return;
+      e.preventDefault();
+      const {items:rows=[],error}=window.PickQuantities(paste.rows(raw),t,60);
+      const total=rows.reduce((n,row)=>n+row.count,0),min=mode==='market'?2:1;
+      const message=error?(error==='same'?t.same:t.check):
+        !playerCountOK()?problem():
+        rows.length<min||rows.length>maxGroups()?rules[mode][0]+' · '+min+'–'+maxGroups():
+        rows.some(r=>r.label.length>24)?t.label+' · 1–24':
+        total>list.length?T('배정 인원이 명단보다 많아요.','Too many seats for this list.'):
+        mode==='market'&&total!==list.length?T('가게 정원의 합을 명단 인원과 맞춰 주세요.','Match the total to your list.'):'';
+      draft=message?null:{mode,values:rows.map(({label,count})=>({name:label,n:count}))};
+      title.textContent=rules[mode][0];
+      items.replaceChildren();
+      for(const {label,count} of rows){
+        const dt=element('dt',label);dt.dir='auto';
+        items.append(dt,element('dd',count.toLocaleString(lang)));
+      }
+      items.hidden=!rows.length;
+      note.textContent=message||T('총 '+total+'명 / 참가자 '+list.length+'명',total+' of '+list.length+' participants');
+      apply.hidden=!!message;
+      modal.showModal();items.scrollTop=0;
+    });
+  }
+  if(!entry||groups[mode])setupQuotaPaste();
   function quotaUI(){
     $('option').hidden=!groups[mode];$('all').hidden=!!groups[mode]||mode==='orbit';
     $('rules').hidden=mode!=='orbit';

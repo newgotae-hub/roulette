@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Preview pasted prize and stall counts before replacing game settings
+
+- Reuse the ladder’s localized two-column parser in the bus and market editors. Validate counts, lengths and limits, show the entire draft, and leave current settings intact on cancellation. No changes to physics. Checked 292 game UI cases, 198 ladder cases, 60 simulations and their replays.
+
 ### Paste outcome names and counts into the ladder allocation dialog
 
 - Read two Excel columns in the draft editor, support localized reversed headings and repeated headers, and allow undo before applying. Reject invalid or duplicate rows visibly. Reopen in entry order while the actual ladder stays shuffled. Checked 198 import cases, 270 recovery cases and 57,330 route traces.

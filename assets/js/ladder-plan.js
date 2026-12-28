@@ -1,9 +1,8 @@
 /* Shared, DOM-free rules for ladder layouts, editable counts and revealed results. */
 (function(factory){
-  const api=factory();
-  if(typeof module==='object'&&module.exports)module.exports=api;
-  else window.LadderPlan=api;
-})(function(){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./quantity-table'));
+  else window.LadderPlan=factory(window.PickQuantities);
+})(function(table){
   'use strict';
   const max=40;
   const eligible=n=>Number.isInteger(n)&&n>=2&&n<=max;
@@ -34,32 +33,6 @@
     if(seen.has(remainder))return {error:'same',left,used};
     for(let i=0;i<left;i++)names.push(remainder);
     return {left,used,names,remainder};
-  }
-  // Only treat a recognized pair as a header. Never guess the count from
-  // a numeric prize name, or silently discard a malformed first row.
-  function table(rows,t){
-    const used=rows.filter(row=>row.some(Boolean));
-    if(!used.length||used.some(row=>row.length!==2))return {error:'check'};
-    const name=s=>s===t.label||/^(?:결과|경품|상품|이름|등수|순위|outcome|prize|reward|result|label)$/iu.test(s);
-    const number=s=>s===t.count||/^(?:인원수?|수량|명수|개수|people|count|quantity|qty)$/iu.test(s);
-    const [a,b]=used[0];
-    const reversed=number(a)&&name(b);
-    const header=reversed||name(a)&&number(b);
-    const items=[],seen=new Set();
-    for(const row of used){
-      if(header&&row[0]===a&&row[1]===b)continue;
-      const label=row[reversed?1:0];
-      const digits=row[reversed?0:1].replace(/[٠-٩۰-۹०-९๐-๙０-９]/gu,c=>{
-        const code=c.charCodeAt(0);
-        return String(code-[0x660,0x6f0,0x966,0xe50,0xff10].find(n=>code>=n&&code<n+10));
-      });
-      const count=Number(digits);
-      if(!usable(label)||!/^\d+$/u.test(digits)||!Number.isSafeInteger(count)||count<1||count>max)return {error:'check'};
-      if(seen.has(label))return {error:'same'};
-      if(items.length>=max)return {error:'bound'};
-      seen.add(label);items.push({label,count});
-    }
-    return items.length?{items}:{error:'check'};
   }
   function example(n,t){
     return [{label:t.first,count:1},...(n>=3?[{label:t.second,count:Math.min(3,n-2)}]:[])];

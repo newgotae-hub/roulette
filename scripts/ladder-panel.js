@@ -34,6 +34,7 @@ function add(page,lang){
 <section id="lp-paper" dir="${direction}" hidden data-clarity-mask="true"></section>
 <script type="application/json" id="lp-strings">${JSON.stringify(strings).replaceAll('<','\\u003c')}</script>
 <script src="${asset('/assets/js/pick-workbook.js')}"></script>
+<script src="${asset('/assets/js/quantity-table.js')}"></script>
 <script src="${asset('/assets/js/ladder-plan.js')}"></script>
 <script src="${asset('/assets/js/ladder-panel.js')}"></script>`);
   const result=page.replace(/<!--ladplan-(\w+)-->[\s\S]*?<!--\/ladplan-\1-->/g,'')

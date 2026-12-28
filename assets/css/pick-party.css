@@ -296,3 +296,15 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
   .party-modes [data-game=marble] svg{width:36px;height:36px}
   .party-modes [data-game=marble] small{display:block;font-size:11px}
 }
+
+#party-quota-help{margin:7px 0;font-size:13px;color:#536178;line-height:1.45;overflow-wrap:anywhere}
+#party-quota-review{width:min(410px,94vw);box-sizing:border-box;max-height:90dvh;margin:auto;overflow:auto;background:white;border:1px solid #d2d9e3;padding:18px;color:#192338;border-radius:17px}
+#party-quota-review::backdrop{background:#111a2970}
+#party-quota-review h2{font-size:19px;font-weight:670}
+#party-quota-review dl:not([hidden]){display:grid;grid-template-columns:1fr auto;overflow:auto;max-height:45dvh;margin-block:12px}
+#party-quota-review :is(dt,dd){overflow-wrap:anywhere;padding:8px 4px;border-bottom:1px solid #e3e7ee;font-size:16px}
+#party-quota-review p{margin-block:10px;overflow-wrap:anywhere}
+#party-quota-review div{display:flex;justify-content:end;gap:8px}
+#party-quota-review button{min-height:44px;padding:8px 14px;border-radius:9px;font-weight:600;overflow-wrap:anywhere}
+#party-quota-review button:last-child{background:#192338;color:white}
+#party-quota-review button[hidden]{display:none}
