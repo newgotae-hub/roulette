@@ -33,6 +33,7 @@ function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,ca
     const t={...Object.fromEntries(shared.map(k=>[k,seating[lang][k]])),...copy[lang]};
     if(['bracket-maker','round-robin','group-stage'].includes(slug)){
       t.replaceRoster=require('./column-copy.json')[lang].replace;
+      [t.renameOnly,t.renameCount,t.replaceTeams,t.renameLocked]=require('./team-rename-copy.json')[lang];
     }
     const ctx={lang,base,dir,t,home:search[lang].titles[0],teams:search[lang].titles[3],seats:seating[lang].title};
     if(!t.title||!t.intro)throw new Error('Missing copy '+lang);

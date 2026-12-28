@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Rename imported teams from an Excel column without losing members
+
+- Bracket, round robin and group stage keep team membership when all names are pasted in order. Protect empty cells, show the required row count and require an explicit choice to discard the member lists. Focusing a team name no longer consumes an undo step. Existing match locks remain in place.
+
 ### Copy race and group results as two consistent columns
 
 - Use the same tab-separated labels and outcomes on the clipboard and in a selectable fallback. Protect formula-like labels and double quotes, and clear stale feedback on a new run. Checked all 126 localized entry points and replay parity.
