@@ -39,7 +39,7 @@
     return list;
   }
   function entries(history,claim=0){
-    return history.flatMap(({time,results,prize},i)=>results.map(code=>[i+1,code,time,prize||'',claim]));
+    return history.flatMap(({time,results,prize,draw},i)=>results.map(code=>[draw??i+1,code,time,prize||'',claim]));
   }
   const directory=typeof module==='object'&&module.exports?require('./ticket-names'):window.PickTicketNames;
   function workbook(history,t){
@@ -47,7 +47,7 @@
     // The first sheet doubles as the five-column import format for the winner ledger.
     const people={sheetName:t.winner,columns:t.columns,rows:entries(history,t.pending),widths:[13,32,18,27,19],rtl,numericColumns:[0]};
     const rounds={sheetName:t.order,columns:[t.columns[0],t.columns[2],t.prize,t.count],
-      rows:history.map(({time,results,prize},i)=>[i+1,time,prize||'',results.length]),
+      rows:history.map(({time,results,prize,draw},i)=>[draw??i+1,time,prize||'',results.length]),
       widths:[13,18,32,15],rtl,numericColumns:[0,3]};
     const sheets=[people,rounds];
     if(t.linked&&directory?.listed(history))sheets.push(directory.winners(history,t));

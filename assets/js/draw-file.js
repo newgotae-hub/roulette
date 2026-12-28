@@ -46,13 +46,18 @@
       }else prizes=[];
     }
     const history=[];
-    let count=0;
+    const numbered=raw.history.some(row=>row?.draw!==undefined);
+    let count=0,previous=0;
     for(const row of raw.history){
       if(!row||!unique(row.results)||!row.results.length||!valid(row.time,80)||
         !(row.prize===''||valid(row.prize)))return null;
       count+=row.results.length;
       if(count>MAX)return null;
       const item={time:row.time,prize:row.prize,results:row.results.slice()};
+      if(numbered){
+        if(!Number.isSafeInteger(row.draw)||row.draw<=previous||row.draw>999999999)return null;
+        previous=item.draw=row.draw;
+      }
       if(row.people!==undefined){
         if(!texts(row.people)||row.people.length!==item.results.length)return null;
         item.people=row.people.slice();
@@ -61,6 +66,10 @@
     }
     const data={type:TYPE,version:VERSION,mode,pool:pool.slice(),used:pool.filter(n=>excluded.has(n)),
       drawCount,speed,order,last:last.slice(),prize,prizes,history};
+    if(raw.lastDraw!==undefined){
+      if(!Number.isSafeInteger(raw.lastDraw)||raw.lastDraw<(numbered?previous:history.length)||raw.lastDraw>999999999)return null;
+      data.lastDraw=raw.lastDraw;
+    }
     if(raw.directory!==undefined){
       if(basic||!texts(raw.directory)||raw.directory.length!==pool.length)return null;
       data.directory=raw.directory.slice();
@@ -71,7 +80,8 @@
     const {mode,pool,drawCount,speed,order,last,prize,prizes,history}=snapshot;
     const data={type:TYPE,version:VERSION,mode,pool,drawCount,speed,order,last,prize,prizes,
       used:pool.filter(n=>snapshot.used.has(n)),
-      history:history.map(({time,prize,results,people})=>includeNames&&people?{time,prize,results,people}:{time,prize,results})};
+      lastDraw:snapshot.lastDraw,
+      history:history.map(({time,prize,results,people,draw})=>includeNames&&people?{time,prize,results,people,draw}:{time,prize,results,draw})};
     if(includeNames&&snapshot.directory)data.directory=pool.map(n=>snapshot.directory.get(n));
     const safe=validate(data);
     if(!safe)return null;

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep number draw rounds consistent across files and claim sheets
+
+- Retain the issued round on each result across deletion, search, resume and undo. Use that number for public and private workbook sheets, CSV and prize claims while keeping eligibility independent.
+
 ### Keep original wheel draw numbers when individual records are removed
 
 - Persist draw numbers and the latest issued number across filtered exports, winner sheets, locale changes and session files. Read legacy files, validate order, and handle full reset and undo separately from a deletion.

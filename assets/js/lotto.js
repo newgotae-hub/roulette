@@ -1331,7 +1331,7 @@
     currentResult: [],
     currentPrize: '',
     prizes: null,
-    history: [],
+    history: [],lastDraw:0,
     drawing: false,
     sortMode: 'order',
     quickMode: false,
@@ -1661,7 +1661,7 @@
       if(state.drawing||dialog.open||!state.history[index])return;
       // Keep the private ticket directory out of the shared view.
       round=state.history[index];
-      title.textContent=t('historyTitle')+' '+(index+1);
+      title.textContent=t('historyTitle')+' '+round.draw;
       info.textContent=[round.prize,round.time,t('labelDrawCount')+' '+round.results.length].filter(Boolean).join(' · ');
       status.textContent='';
       search.hidden=round.results.length<=10;
@@ -2277,7 +2277,7 @@
     const basic=mode==='basic';
     const count=Number(ui.prizes?.regularCount?.(basic)??(basic?ui.inpDrawBasic:ui.inpDrawCustom).value);
     const drawCount=Number.isSafeInteger(count)&&count>=1&&count<=10000?count:1;
-    return {mode,pool,used:state.used[mode],directory,history,prizes,drawCount,
+    return {mode,pool,used:state.used[mode],directory,history,lastDraw:state.lastDraw,prizes,drawCount,
       order:state.sortMode,speed:Number(ui.sliderSpeed.value),prize:state.currentPrize,
       last:state.currentResult.map(item=>item.label),customPresent:!!ui.inpCustomList.value.trim()};
   }
@@ -2305,7 +2305,9 @@
     updateSpeedLabel();
     state.used={basic:new Set(),custom:new Set()};
     state.used[data.mode]=used;
-    Object.assign(state,{pool:data.pool,availableIds,directory,history:data.history,
+    Object.assign(state,{pool:data.pool,availableIds,directory,
+      history:data.history.map((item,i)=>({...item,draw:item.draw??i+1})),
+      lastDraw:data.lastDraw??data.history.at(-1)?.draw??data.history.length,
       currentResult,currentPrize:data.prize,prizes:data.prizes,sortMode:data.order,quickMode:false});
     showMode(data.mode);
     renderHistory();
@@ -2739,7 +2741,7 @@
     roundPage.replaceChildren();
     if(pages>1){
       for(let i=size,n=1;i>0;i-=roundSize,n++){
-        roundPage.add(new Option(term?n+' / '+pages:i+'–'+Math.max(1,i-roundSize+1)));
+        roundPage.add(new Option(term?n+' / '+pages:state.history[i-1].draw+'–'+state.history[Math.max(0,i-roundSize)].draw));
       }
       roundPage.selectedIndex=pageIndex;
     }
@@ -2761,13 +2763,18 @@
     if(state.drawing||!state.history.length)return;
     const prompt=(clearLabels[state.locale]||clearLabels.en)[1];
     if(!window.confirm(prompt.replace('{n}',state.history.length.toLocaleString(state.locale))))return;
-    removedRecords.push({list:state.history,index:0,rows:state.history.splice(0)});
+    removedRecords.push({list:state.history,index:0,rows:state.history.splice(0),reset:state.lastDraw});
+    state.lastDraw=0;
     renderHistory();
     undoRecord.focus({preventScroll:true});
   };
   undoRecord.onclick=()=>{
     if(state.drawing||removedRecords.at(-1)?.list!==state.history)return;
-    const {index,rows}=removedRecords.pop();
+    const {index,rows,reset}=removedRecords.pop();
+    if(reset){
+      for(const row of state.history)row.draw+=reset;
+      state.lastDraw+=reset;
+    }
     // New rounds may follow the deletion. Keep their order and eligibility.
     const newer=state.history.splice(index);
     for(const row of rows)state.history.push(row);
@@ -2805,12 +2812,12 @@
     const markup=i=>`
       <div class="flex items-center justify-between p-3 rounded-xl hover:bg-slate-50 transition-colors group">
         <div class="flex items-center gap-3 min-w-0">
-          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-xs font-medium text-slate-500">${i + 1}</span>
+          <span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-xs font-medium text-slate-500" style="width:auto;min-width:24px;flex:none;padding-inline:4px">${state.history[i].draw}</span>
           <div class="min-w-0">
             <button type="button" data-round="${i}" aria-haspopup="dialog"><span class="rp-history-value text-sm font-medium text-slate-900"></span><span class="block text-[11px] text-slate-400"></span></button>
           </div>
         </div>
-        <button type="button" style="min-width:44px;min-height:44px;flex:none" data-history-index="${i}" class="text-slate-400 hover:text-red-500 transition-all" aria-label="${(drawLabels[state.locale] || drawLabels.en)[3]} ${i+1}">
+        <button type="button" style="min-width:44px;min-height:44px;flex:none" data-history-index="${i}" class="text-slate-400 hover:text-red-500 transition-all" aria-label="${(drawLabels[state.locale] || drawLabels.en)[3]} ${state.history[i].draw}">
           <span aria-hidden="true">×</span>
         </button>
       </div>
@@ -2823,7 +2830,7 @@
       node.textContent=row.results.join(', ');
       node.dir='auto';
       const open=node.parentElement;
-      open.setAttribute('aria-label',t('historyTitle')+' '+(i+1)+' · '+row.results.slice(0,3).join(', ')+' · '+t('enlarge'));
+      open.setAttribute('aria-label',t('historyTitle')+' '+row.draw+' · '+row.results.slice(0,3).join(', ')+' · '+t('enlarge'));
       node.nextElementSibling.textContent=row.time+(row.results.length>1?' · '+t('labelDrawCount')+' '+row.results.length:'');
       if(row.prize){
         const badge=document.createElement('strong');
@@ -2954,7 +2961,7 @@
     if(save.length){
       const results=save.map(r=>r.label);
       for(const name of results)state.used[state.mode].add(name);
-      const row={time,prize:state.currentPrize,results};
+      const row={draw:++state.lastDraw,time,prize:state.currentPrize,results};
       if(state.directory&&state.mode==='custom')row.people=window.PickTicketNames.match(state.directory,results);
       state.history.push(row);
     }
@@ -2984,7 +2991,7 @@
     const awards=state.history.some(row=>row.prize);
     const header=awards?labels.columns:[labels.columns[0],labels.columns[2],t('resultTitle')];
     const rows=awards?window.PickPrizes.entries(state.history,labels.pending):
-      state.history.map((item,i)=>[i+1,item.time,item.results.join(' | ')]);
+      state.history.map(item=>[item.draw,item.time,item.results.join(' | ')]);
     downloadCsv(`rlt-lotto-${Date.now()}.csv`,[header,...rows]);
   }
 

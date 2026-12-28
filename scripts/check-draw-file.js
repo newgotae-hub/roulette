@@ -8,6 +8,16 @@ const directory=new Map([['007','Same person'],['008','Same person'],['009','=1+
 const base={pool:[...directory.keys()],directory,mode:'custom',speed:2,order:'asc',drawCount:1,
   used:new Set(['008']),history:[{time:'10:33:00',results:['008'],prize:'Coffee',people:['Same person']}],
   last:['008'],prize:'Coffee',prizes:[{name:'Tea',count:3}]};
+const numbered={...base,lastDraw:12,history:[{...base.history[0],draw:3},{...base.history[0],draw:11}]};
+for(const privateNames of [true,false]){
+  const data=F.unpack(F.pack(numbered,privateNames));
+  A.equal(data.lastDraw,12);
+  A.deepEqual(P.entries(data.history).map(r=>r[0]),[3,11]);
+  A.equal(F.linked(data),privateNames);
+}
+for(const draw of [undefined,1,3,-1,4.1,'10',null,13]){
+  A.equal(F.pack({...numbered,history:[numbered.history[0],{...base.history[0],draw}]}),null);
+}
 const raw=F.pack(base),privateRaw=F.pack(base,true);
 const anonymous=F.unpack(raw),named=F.unpack(privateRaw);
 A.equal(F.linked(anonymous),false);A.equal(F.linked(named),true);

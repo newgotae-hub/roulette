@@ -33,7 +33,7 @@
     history.forEach((round,i)=>{
       if(!round.people)return;
       if(round.results.length!==round.people.length)throw Error('Ticket name mismatch');
-      round.results.forEach((code,k)=>rows.push([i+1,code,round.people[k],round.prize||'',round.time]));
+      round.results.forEach((code,k)=>rows.push([round.draw??i+1,code,round.people[k],round.prize||'',round.time]));
     });
     return {sheetName:linked.sheet,columns:[columns[0],linked.code,linked.name,columns[3],columns[2]],
       widths:[12,22,34,26,18],numericColumns:[0],rtl:lang==='ar',rows};
