@@ -82,5 +82,31 @@
       })
     };
   }
-  return {pair,pasteNames,clean,csv,coinBook};
+  // Same-tab language navigation only. Never place names in URLs, telemetry
+  // or durable preferences. Read once, and ignore unrelated or stale packets.
+  function localeSession(kind,read,busy){
+    const key='rp:chance:'+kind;
+    document.addEventListener('click',e=>{
+      const link=e.target.closest?.('#rp-languages a[hreflang]');
+      if(!link||link.origin!==location.origin||e.defaultPrevented||e.button!==0||e.ctrlKey||
+        e.metaKey||e.altKey||e.shiftKey||link.target&&link.target!=='_self')return;
+      if(busy()){e.preventDefault();e.stopPropagation();return}
+      try{
+        sessionStorage.removeItem(key);
+        const data=read();
+        if(data)sessionStorage.setItem(key,JSON.stringify({lang:link.hreflang,at:Date.now(),data}));
+      }catch{}
+    },true);
+    try{
+      const raw=sessionStorage.getItem(key);
+      sessionStorage.removeItem(key);
+      const packet=JSON.parse(raw);
+      if(!packet||packet.lang!==document.documentElement.lang.toLowerCase()||
+         !Number.isSafeInteger(packet.at)||Date.now()<packet.at||Date.now()-packet.at>90000)return;
+      return packet.data;
+    }catch{}
+  }
+  const validPair=pair=>Array.isArray(pair)&&pair.length===2&&pair.every(n=>typeof n==='string'&&n.length<=120&&!/[\r\n]/.test(n));
+  const validTime=s=>typeof s==='string'&&s.length===24&&Number.isFinite(Date.parse(s));
+  return {pair,pasteNames,clean,csv,coinBook,localeSession,validPair,validTime};
 });

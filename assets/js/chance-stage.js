@@ -293,7 +293,12 @@
       });
       window.advanceTime=ms=>{if(Number.isFinite(ms)&&ms>0)turn?.advance(ms)};
     }
-    return {build,allow,animate,finish:()=>turn?.finish()};
+    function restore(faces){
+      if(turn||!Array.isArray(faces)||faces.length!==values.length||
+         !faces.every(n=>Number.isInteger(n)&&n>=1&&n<=(coin?2:6)))return;
+      values=faces.slice();hasResult=true;settle();
+    }
+    return {build,allow,animate,restore,finish:()=>turn?.finish()};
   }
   window.RPChance={mount};
 }());

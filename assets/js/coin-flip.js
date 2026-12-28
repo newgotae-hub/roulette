@@ -14,7 +14,7 @@
   const list=$('history-list'),undo=$('cn-undo'),include=$('cn-names');
   const banner=$('banner'),notice=$('cn-notice'),confetti=$('confetti-layer');
   const rows=[];
-  let lastRemoved=null,busy=false;
+  let lastRemoved=null,busy=false,visible=null;
   const stage=window.RPChance.mount('coin',$('coins-wrap'),labels.flip,flip,[labels.headsShort,labels.tailsShort]);
 
   function ensureAudio() {
@@ -173,6 +173,11 @@
   function randomBit(){
     return window.RLTRandom?window.RLTRandom.bool():Math.random()>=.5;
   }
+  function showCounts({heads,tails}){
+    setBanner(labels.bannerDone.replace('{h}',number.format(heads)).replace('{t}',number.format(tails)),true);
+    $('heads-count').textContent=number.format(heads);
+    $('tails-count').textContent=number.format(tails);
+  }
   async function flip(){
     if(busy)return;
     const n=Number(count.value);
@@ -187,10 +192,9 @@
     await stage.animate(sides,Math.round(Number(duration.value)*1000));
     try{flipSoundEnd()}catch{ /* Optional audio. */ }
     triggerPowderBurst();
-    setBanner(labels.bannerDone.replace('{h}',number.format(heads)).replace('{t}',number.format(tails)),true);
-    $('heads-count').textContent=number.format(heads);
-    $('tails-count').textContent=number.format(tails);
+    showCounts({heads,tails});
     const record={heads,tails,time:new Date().toISOString(),players};
+    visible={record,sides};
     if(!rows.length)list.replaceChildren();
     list.append(rowNode(record,rows.length));rows.push(record);
     files();
@@ -203,7 +207,7 @@
     if(busy)return;
     const n=Number(count.value);
     $('count-value').textContent=number.format(n)+(lang==='ko'?'개':'');
-    stage.build(n);
+    visible=null;stage.build(n);
     $('heads-count').textContent=$('tails-count').textContent=number.format(0);
     setBanner(labels.bannerReady);
   }
@@ -246,5 +250,38 @@
   count.value='1';
   duration.value='4';
   updateCount();updateDuration();lock(false);redraw();
+  const resume=table.localeSession('coin',()=>{
+    const players=participants.map(input=>input.value);
+    if(!rows.length&&!players.some(Boolean)&&count.value==='1'&&duration.value==='4')return;
+    return {players,count:Number(count.value),seconds:Number(duration.value),rows,
+      sides:visible&&rows.at(-1)===visible.record?visible.sides:null};
+  },()=>busy);
+  function restoreToss(data){
+    const valid=r=>r&&Number.isInteger(r.heads)&&Number.isInteger(r.tails)&&r.heads>=0&&r.tails>=0&&
+      r.heads+r.tails>=1&&r.heads+r.tails<=20&&table.validTime(r.time)&&table.validPair(r.players);
+    if(!data||!table.validPair(data.players)||!Number.isInteger(data.count)||data.count<1||data.count>20||
+       !Number.isFinite(data.seconds)||data.seconds<2||data.seconds>6||
+       !Array.isArray(data.rows)||data.rows.length>10000||!data.rows.every(valid))return;
+    participants.forEach((field,i)=>field.value=data.players[i]);
+    count.value=String(data.count);duration.value=String(data.seconds);
+    count.dispatchEvent(new Event('input',{bubbles:true}));
+    duration.dispatchEvent(new Event('input',{bubbles:true}));
+    rows.push(...data.rows);
+    redraw();
+    list.scrollTop=list.scrollHeight;
+    const record=rows.at(-1),sides=data.sides;
+    if(!record||!Array.isArray(sides)||sides.length!==data.count||record.heads+record.tails!==data.count||
+       !sides.every(n=>n===1||n===2)||sides.filter(n=>n===1).length!==record.heads)return;
+    stage.restore(sides);
+    visible={record,sides};
+    showCounts(record);
+    const odd=record.heads%2;
+    const winner=el('bdi','rp-match',[odd?labels.odd:labels.even,record.players[odd?0:1]].filter(Boolean).join(' · '));
+    winner.dataset.clarityMask='true';
+    banner.append(' · ',winner);
+  }
+  // The probability panel is deferred. Restore after its listeners are ready
+  // so the chart is rebuilt from history without emitting a new toss.
+  if(resume)document.addEventListener('DOMContentLoaded',()=>restoreToss(resume),{once:true});
   document.documentElement.classList.remove('i18n-pending');
 }());

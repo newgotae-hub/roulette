@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Preserve coin results on a language switch
+
+- Keep counts, toss duration, the last coin faces, inputs and observed history on same-tab language changes. Rebuild statistics only after the deferred chart is ready, never emit another toss and keep names out of exports by default. Verified 252 browser assertions.
+
 ### Keep wheel restoration available after language selection
 
 - Transfer the in-memory roster checkpoint and settings for empty lists through the one-use locale switch. Downloaded files never include the checkpoint. Verified 180 browser assertions and round-trip file checks across all locales.
