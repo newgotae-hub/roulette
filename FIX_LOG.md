@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Search inside large number draw rounds
+
+- Carry a matching ticket search into the round dialog. Display and copy only matching codes, including the manual clipboard fallback, without modifying any stored results.
+
 ### Search and page number draw history
 
 - Show at most 100 rounds at once and search ticket values or prizes across pages. Preserve round identity, undo and complete exports without exposing private directory names.

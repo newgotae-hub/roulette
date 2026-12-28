@@ -1610,25 +1610,48 @@
     close.textContent=t('closeView');copy.textContent=t('copyColumn');
     const status=document.createElement('p');
     status.setAttribute('role','status');
+    const search=document.createElement('input'),hits=document.createElement('output');
+    search.type='search';search.id='draw-round-find';search.dir='auto';
+    search.spellcheck=false;search.autocomplete='off';
+    hits.setAttribute('for',search.id);hits.dir='ltr';
+    let shown=[],revision=0;
+    function updateResults(){
+      if(!round)return;
+      revision++;
+      const term=search.value.trim(),label=roundText[state.locale]||roundText.en;
+      shown=term?round.results.filter(ticketFilter(term)):round.results;
+      const count=shown.length.toLocaleString(state.locale);
+      status.textContent=shown.length?'':label[2];
+      hits.hidden=search.hidden;
+      hits.textContent=count+' / '+round.results.length.toLocaleString(state.locale);
+      list.value=shown.join('\n');
+      list.scrollTop=0;
+      copy.disabled=!shown.length;
+      copy.textContent=t('copyColumn')+(term?' ('+count+')':'');
+    }
+    search.oninput=updateResults;
+    search.onkeydown=e=>{
+      if(e.key==='Escape'&&search.value){e.preventDefault();search.value='';updateResults()}
+    };
     actions.append(close,copy);
-    dialog.append(title,info,list,status,actions);
+    dialog.append(title,info,search,hits,list,status,actions);
     document.body.append(dialog);
     let round;
     close.onclick=()=>dialog.close();
     dialog.onclose=()=>{
       if(dialog.open)return;
-      round=null;
+      round=null;shown=[];revision++;search.value=hits.textContent='';
       title.textContent=info.textContent=status.textContent=list.value='';
     };
     copy.onclick=async()=>{
       const active=round;
-      if(!active)return;
-      const text=columnText(active.results);
+      if(!active||!shown.length)return;
+      const text=columnText(shown),request=++revision;
       try{
         await navigator.clipboard.writeText(text);
-        if(dialog.open&&round===active)status.textContent=t('copied');
+        if(dialog.open&&round===active&&revision===request)status.textContent=t('copied');
       }catch{
-        if(!dialog.open||round!==active)return;
+        if(!dialog.open||round!==active||revision!==request)return;
         status.textContent=t('copyPrompt');
         list.value=text;
         list.focus();list.select();
@@ -1641,7 +1664,12 @@
       title.textContent=t('historyTitle')+' '+(index+1);
       info.textContent=[round.prize,round.time,t('labelDrawCount')+' '+round.results.length].filter(Boolean).join(' · ');
       status.textContent='';
-      list.value=round.results.join('\n');
+      search.hidden=round.results.length<=10;
+      search.placeholder=(roundText[state.locale]||roundText.en)[3];
+      search.setAttribute('aria-label',search.placeholder);
+      const outer=roundSearch.value.trim();
+      search.value=!search.hidden&&outer&&round.results.some(ticketFilter(outer))?outer:'';
+      updateResults();
       dialog.showModal();
       close.focus();
       list.scrollTop=0;
@@ -2555,92 +2583,110 @@
     "ko": [
       "번호·경품 검색",
       "저장할 때는 전체 회차가 포함됩니다.",
-      "검색 결과가 없습니다."
+      "검색 결과가 없습니다.",
+      "당첨 번호 검색"
     ],
     "en": [
       "Search numbers or prizes",
       "Exports include all rounds.",
-      "No matches."
+      "No matches.",
+      "Search winning tickets"
     ],
     "ja": [
       "番号・賞品を検索",
       "保存には全回が含まれます。",
-      "該当する結果はありません。"
+      "該当する結果はありません。",
+      "当選番号を検索"
     ],
     "zh-cn": [
       "搜索号码或奖品",
       "导出时包括所有轮次。",
-      "没有匹配结果。"
+      "没有匹配结果。",
+      "搜索中奖号码"
     ],
     "zh-tw": [
       "搜尋號碼或獎品",
       "匯出時包含所有輪次。",
-      "沒有符合的結果。"
+      "沒有符合的結果。",
+      "搜尋中獎號碼"
     ],
     "es": [
       "Buscar número o premio",
       "Se exportan todas las rondas.",
-      "Sin resultados."
+      "Sin resultados.",
+      "Buscar número ganador"
     ],
     "fr": [
       "Numéro ou lot",
       "L’export inclut tous les tirages.",
-      "Aucun résultat."
+      "Aucun résultat.",
+      "Rechercher un numéro gagnant"
     ],
     "de": [
       "Nummer oder Preis suchen",
       "Der Export enthält alle Runden.",
-      "Keine Treffer."
+      "Keine Treffer.",
+      "Gewinnnummer suchen"
     ],
     "pt-br": [
       "Buscar número ou prêmio",
       "A exportação inclui todas as rodadas.",
-      "Nenhum resultado."
+      "Nenhum resultado.",
+      "Buscar número sorteado"
     ],
     "hi": [
       "नंबर या इनाम खोजें",
       "फ़ाइल में सभी राउंड शामिल हैं।",
-      "कोई नतीजा नहीं मिला।"
+      "कोई नतीजा नहीं मिला।",
+      "विजेता नंबर खोजें"
     ],
     "ar": [
       "ابحث عن رقم أو جائزة",
       "يشمل التصدير جميع الجولات.",
-      "لا توجد نتائج."
+      "لا توجد نتائج.",
+      "ابحث عن رقم فائز"
     ],
     "ru": [
       "Номер или приз",
       "В файл войдут все розыгрыши.",
-      "Нет совпадений."
+      "Нет совпадений.",
+      "Найти выигрышный номер"
     ],
     "id": [
       "Cari nomor atau hadiah",
       "Semua putaran ikut diekspor.",
-      "Tidak ada hasil."
+      "Tidak ada hasil.",
+      "Cari nomor pemenang"
     ],
     "tr": [
       "Numara veya ödül ara",
       "Tüm turlar dışa aktarılır.",
-      "Sonuç bulunamadı."
+      "Sonuç bulunamadı.",
+      "Kazanan numarayı ara"
     ],
     "it": [
       "Cerca numero o premio",
       "Il file include tutte le estrazioni.",
-      "Nessun risultato."
+      "Nessun risultato.",
+      "Cerca numero vincente"
     ],
     "vi": [
       "Tìm số hoặc giải thưởng",
       "Tệp xuất gồm tất cả các lượt rút.",
-      "Không có kết quả."
+      "Không có kết quả.",
+      "Tìm số trúng thưởng"
     ],
     "th": [
       "ค้นหาหมายเลขหรือรางวัล",
       "ไฟล์ที่ส่งออกมีผลทุกรอบ",
-      "ไม่พบผลลัพธ์"
+      "ไม่พบผลลัพธ์",
+      "ค้นหาหมายเลขที่ถูกรางวัล"
     ],
     "nl": [
       "Zoek nummer of prijs",
       "De export bevat alle rondes.",
-      "Geen resultaten."
+      "Geen resultaten.",
+      "Zoek winnend nummer"
     ]
   };
   const roundTools=document.createElement('div'),roundSearch=document.createElement('input');
@@ -2660,8 +2706,11 @@
   roundPage.onchange=()=>{pageIndex=roundPage.selectedIndex;renderHistory();ui.historyList.scrollTop=0};
   const fold=value=>value.normalize('NFC').toLocaleLowerCase(state.locale);
   // Codes printed on tickets commonly use ASCII ID even in Turkish.
-  const matchRound=(row,term,code)=>fold(row.prize||'').includes(term)||
-    row.results.some(value=>fold(value).includes(term)||(code&&value.normalize('NFC').toLowerCase().includes(code)));
+  function ticketFilter(text){
+    const term=fold(text);
+    const code=state.locale==='tr'?text.normalize('NFC').toLowerCase():'';
+    return value=>fold(value).includes(term)||(code&&value.normalize('NFC').toLowerCase().includes(code));
+  }
   function visibleRounds(append,restore){
     const [search,scope,empty]=roundText[state.locale]||roundText.en;
     if(append||previousList!==state.history||!state.history.length){
@@ -2672,10 +2721,10 @@
     roundSearch.placeholder=search;roundSearch.setAttribute('aria-label',search);
     roundPage.setAttribute('aria-label',t('historyTitle')+' · #');
     const term=fold(roundSearch.value.trim());
-    const code=state.locale==='tr'?roundSearch.value.trim().normalize('NFC').toLowerCase():'';
+    const accepts=ticketFilter(roundSearch.value.trim());
     // Only visible draws and prize labels are searchable, never private directory names.
     const matches=term?[]:null;
-    if(matches)state.history.forEach((row,i)=>{if(matchRound(row,term,code))matches.push(i)});
+    if(matches)state.history.forEach((row,i)=>{if(fold(row.prize||'').includes(term)||row.results.some(accepts))matches.push(i)});
     const size=matches?matches.length:state.history.length;
     if(restore!=null){
       const offset=matches?matches.indexOf(restore):restore;
