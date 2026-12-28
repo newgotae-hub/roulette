@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Replay the second half of the alpine marble race
+
+- Follow the biggest position gain from the split, breaking ties by the finish order. Reuse the original simulation inputs and fixed steps, seek in short frame slices, restore the spectator choice and skip extra motion for reduced-motion users. No changes to physics, rankings or the other games.
+
 ### Recover completed races after an accidental roster paste
 
 - Return the prior roster, quotas, original row IDs, spectator choice and completed simulation references in memory only. Undo does not play another round or emit start or result events. Drop it on edits, game changes and new starts.

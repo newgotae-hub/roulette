@@ -18,7 +18,7 @@
   }
   function action(title,click){
     const button=document.createElement('button');button.type='button';button.textContent=title;
-    button.onclick=click;panel.append(button);
+    button.onclick=click;panel.append(button);return button;
   }
   function metric(label,value){
     const p=document.createElement('p'),b=document.createElement('bdi');
@@ -63,6 +63,24 @@
           metric(copy.rise,'+'+gained+' · '+names.join(', ')+(leaders.length>2?' …':''));
         }
         else metric(copy.course.snow,info.snow);
+        if(!matchMedia('(prefers-reduced-motion: reduce)').matches){
+          // Resolve ties by finishing position. The first finisher is also
+          // the focus when no one gained a place after the split.
+          const index=info.change.findIndex(r=>r.rise===gained);
+          const runner=round.arrivals[index].entry;
+          const jump=Math.max(0,info.change[index].split-.6);
+          const button=action(copy.course.highlight,()=>{
+            if(playing||!round?.done||mode!=='marble')return;
+            const saved=select.value;
+            select.value=String(runner.id);
+            play(true,{jump,saved,runner});
+            $('start').focus({preventScroll:true});
+          });
+          button.id='party-highlight';
+          const target=document.createElement('bdi');
+          target.textContent=runner.name;
+          button.append(target);
+        }
       }else if(mode==='race')metric(copy.gap,timeOf(info.gap));
       else metric(copy.span,timeOf(info.span));
       action(copy.useOrder,()=>send('presentation-order'));
@@ -372,9 +390,13 @@
   function trackRound(action){
     document.dispatchEvent(new CustomEvent('rp:round',{detail:{action,mode}}));
   }
-  let replaying=false;
+  let replaying=false,highlight=null;
   function finish(restoring=false){
     cancelAnimationFrame(frame);playing=false;paint(round);
+    if(highlight){
+      if(select.value===String(highlight.runner.id))select.value=highlight.saved;
+      highlight=null;
+    }
     info=report.summary(mode,round);
     completed.set(mode,round);controls();displayResults();afterRound();$('results').scrollTop=0;
     $('sum').textContent=T('총 '+sum()+'명 / 참가자 '+list.length+'명',sum()+' of '+list.length+' participants');
@@ -402,21 +424,33 @@
   function skip(){cancelAnimationFrame(frame);runSteps(5500)}
   function tick(ts){
     if(!playing)return;
+    if(highlight&&round.time<highlight.jump){
+      // Keep the original fixed physics step while seeking. Yield each
+      // frame so a full roster cannot block the skip control.
+      const until=performance.now()+9;
+      do{round.step()}while(round.time<highlight.jump&&!round.done&&performance.now()<until);
+      last=performance.now();
+      if(round.done){finish();return}
+      if(round.time<highlight.jump){frame=requestAnimationFrame(tick);return}
+      paint(round);frame=requestAnimationFrame(tick);return;
+    }
     remaining+=Math.min(250,Math.max(0,ts-last))*.12*speed;last=ts;
     const steps=Math.floor(remaining);remaining-=steps;
     if(steps)runSteps(steps);
     if(playing)frame=requestAnimationFrame(tick);
   }
-  function play(replay=false){
+  function play(replay=false,clip=null){
     if(playing||problem())return;
     forgetPaste();
+    highlight=clip;
     round=make(true,replay?round.config:null);completed.delete(mode);shown=0;
     playing=true;remaining=0;last=performance.now();$('progress').value=0;
-    controls();emptyResults();paint(round);
+    controls();emptyResults();if(!highlight)paint(round);
     replaying=replay;
     trackRound(replay?'replay':'start');
     setStatus(T('경기 중 · 도착하는 순간 결과가 기록돼요.','Live · Results appear as players finish.'));
-    tone(392);tone(523,.1);
+    if(highlight)setStatus(copy.course.highlight+' · '+highlight.runner.name);
+    else{tone(392);tone(523,.1)}
     if(innerWidth<=950)canvas.scrollIntoView({block:'start'});
     if(matchMedia('(prefers-reduced-motion: reduce)').matches){skip();return}
     frame=requestAnimationFrame(tick);

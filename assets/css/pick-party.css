@@ -311,3 +311,7 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
 
 #party-copy-help:not([hidden]){display:grid;gap:6px;padding:10px 14px;font-size:14px;color:#354567}
 #party-manual-copy{width:100%;min-width:0;min-height:96px;max-height:24dvh;white-space:pre;overflow:auto;tab-size:8;border:1px solid #bcc8db;padding:8px;font:16px/1.45 system-ui;border-radius:10px;resize:vertical}
+
+#party-report #party-highlight{min-height:44px;min-width:0}
+#party-report #party-highlight bdi{display:block;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;max-width:100%;color:inherit;font-weight:500;font-size:13px}
+@media(prefers-reduced-motion:reduce){#party-highlight{display:none}}
