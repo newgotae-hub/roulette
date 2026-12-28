@@ -12,6 +12,8 @@ How to use it:
 
 ### Isolate Pages retries and resume paused spins across languages
 
+- [Deployment procedure and failure evidence](DEPLOY_AUTOMATION_2026-12-29.md)
+
 - Use a unique upload and deploy name per run attempt, with bounded public metadata checks and unchanged permissions. Restore the recent series using live history references, validating original roster and prize tiers on same-tab language changes only.
 
 ### Reveal a single spin without drawing again
