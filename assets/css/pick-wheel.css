@@ -567,3 +567,27 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 @media(max-width:630px){
   #roulette .rp-packed .rp-disc{width:min(97%,380px,clamp(42svh,calc(100svh - 340px),50svh))}
 }
+
+#roulette #rp-numbers[hidden],#roulette #reset-list[hidden],#rp-number-wheel [hidden]{display:none}
+#roulette #rp-numbers{color:#23476a;overflow-wrap:anywhere;max-width:55%;text-align:end;font-weight:600}
+#rp-number-wheel{box-sizing:border-box;width:min(430px,94vw);padding:20px;max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain;overflow-wrap:anywhere}
+#rp-number-wheel form,#rp-number-wheel .rp-range-extra{display:grid;gap:12px;grid-template-columns:minmax(0,1fr)}
+#rp-number-wheel .rp-ends{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;align-items:end}
+#rp-number-wheel label{font-size:14px;font-weight:570;line-height:1.4;min-width:0}
+#rp-number-wheel :is(input:not([type=checkbox]),textarea){display:block;margin-top:5px;width:100%;padding:9px 11px;min-height:44px;box-sizing:border-box;border-radius:9px;border:1px solid #ced6e2;font-size:16px;font-weight:450}
+#rp-number-wheel .rp-presets{display:flex;flex-wrap:wrap;gap:5px}
+#rp-number-wheel .rp-presets button{flex:1 1 48px;min-height:44px;font-size:14px;background:#f3f6fa;border-radius:8px;font-variant-numeric:tabular-nums}
+#rp-number-wheel .rp-presets button:hover{background:#e4ebf3}
+#rp-number-wheel .rp-exclude-past{display:flex;gap:9px;align-items:center;min-height:44px;cursor:pointer}
+#rp-number-wheel [type=checkbox]{flex:none;width:18px;height:18px;accent-color:#182437}
+#rp-number-wheel [role=status]{font-size:14px;line-height:1.6;color:#46576c;font-variant-numeric:tabular-nums}
+#rp-number-wheel bdi{white-space:pre-wrap}
+#rp-number-wheel .rp-number-error{color:#a42b22}
+#rp-number-wheel .rp-primary{min-height:48px;padding:10px 14px;font-size:16px;white-space:normal}
+#rp-number-wheel :focus-visible{outline:2px solid #345d90;outline-offset:2px}
+@media(max-width:390px){#rp-number-wheel{padding:15px}}
+
+#roulette-controls .rp-card-head:has(#rp-numbers:not([hidden])){flex-wrap:nowrap}
+#roulette #rp-numbers{flex-shrink:1;min-width:0}
+#rp-number-wheel .rp-primary:disabled{opacity:.48;cursor:default}
+#rp-number-wheel [role=status] bdi{display:block;direction:ltr;unicode-bidi:isolate;text-align:left}

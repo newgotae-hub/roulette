@@ -1046,11 +1046,90 @@
       $('reset-list').disabled=!text.value;
     }
     restoreList.hidden=!beforeExclusions;
+    rangeOpen.hidden=!!text.value||!!beforeExclusions;
+    $('reset-list').hidden=!rangeOpen.hidden;
     $('rp-sample').hidden=!!beforeExclusions||!!count&&!example;$('rp-sample').disabled=state.busy||example;
     shownRecord=null;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
     draw();sayStatus(example?L[9]:count?renderString(copy.count,'count',count):'');
   }
+  // The empty roster can be filled without writing over a pasted sheet.
+  const rangeCopy=JSON.parse($('wheel-actions-copy').textContent).range;
+  const rangeOpen=document.createElement('button');
+  rangeOpen.id='rp-numbers';rangeOpen.type='button';
+  rangeOpen.setAttribute('aria-haspopup','dialog');
+  rangeOpen.textContent=rangeCopy.open;
+  $('reset-list').before(rangeOpen);
+  let rangeDialog;
+  function createRange(){
+    const t=rangeCopy;
+    const modal=document.createElement('dialog');
+    modal.id='rp-number-wheel';
+    modal.setAttribute('aria-labelledby','rp-number-title');
+    modal.setAttribute('data-clarity-mask','true');
+    if(lang==='ar')modal.dir='rtl';
+    modal.innerHTML='<div class="rp-dialog-top"><h2 id="rp-number-title"></h2>'+close+'</div>'+
+      '<form><div class="rp-ends"></div><div class="rp-presets" dir="ltr"></div>'+
+      '<div class="rp-range-extra"></div><label class="rp-exclude-past"><input type="checkbox" id="rp-number-past"><span></span></label>'+
+      '<div role="status" aria-atomic="true"><p></p><bdi dir="ltr"></bdi></div>'+
+      '<button type="submit" class="rp-primary" id="rp-number-use"></button></form>';
+    app.append(modal);
+    const get=s=>modal.querySelector(s),form=get('form'),use=get('[type=submit]');
+    const past=get('[type=checkbox]'),summary=get('p'),preview=get('bdi');
+    get('h2').textContent=t.open;
+    get('[data-close]').onclick=()=>modal.close();
+    get('label span').textContent=t.previous;
+    use.textContent=t.use;
+    const fields={};
+    for(const key of ['first','last','prefix','skip']){
+      const label=document.createElement('label'),number=key==='first'||key==='last';
+      const field=document.createElement(key==='skip'?'textarea':'input');
+      fields[key]=field;field.id='rp-number-'+key;
+      field.dir=key==='prefix'?'auto':'ltr';field.autocomplete='off';field.spellcheck=false;
+      if(number){field.inputMode='numeric';field.value=key==='first'?'1':'30'}
+      else field.placeholder=key==='prefix'?'A-':'4, 8–10';
+      if(key==='skip')field.rows=2;
+      label.append(document.createTextNode(t[key]),field);
+      get(number?'.rp-ends':'.rp-range-extra').append(label);
+    }
+    for(const n of [10,30,50,100]){
+      const btn=document.createElement('button');btn.type='button';btn.textContent='1–'+n;
+      btn.onclick=()=>{fields.first.value='1';fields.last.value=String(n);refresh()};
+      get('.rp-presets').append(btn);
+    }
+    const fmt=new Intl.NumberFormat(lang);
+    function refresh(){
+      const result=PickTickets.build({start:fields.first.value,end:fields.last.value,prefix:fields.prefix.value,
+        skip:fields.skip.value,previous:past.checked?state.history.map(row=>row.name):[]});
+      const {error,names,excluded,history}=result;
+      const key=error==='bounds'||error==='limit'?'last':error==='prefixError'?'prefix':'skip';
+      for(const [k,field] of Object.entries(fields))field.setAttribute('aria-invalid',String(!!error&&(k===key||k==='first'&&key==='last')));
+      use.disabled=!!error;summary.classList.toggle('rp-number-error',!!error);
+      summary.textContent=error?[t[error],result.token].filter(Boolean).join(' · '):
+        t.ready+' '+fmt.format(names.length)+' · '+t.omitted+' '+fmt.format(excluded+history);
+      preview.textContent=error?'':(names.length>6?[...names.slice(0,3),'…',...names.slice(-2)]:names).join('  ');
+      return result;
+    }
+    form.oninput=refresh;
+    form.onsubmit=e=>{
+      e.preventDefault();
+      if(!modal.open||state.busy||text.value||beforeExclusions)return;
+      const result=refresh();
+      if(result.error)return;
+      modal.close();setList(result.names);
+      $('spin-button').focus({preventScroll:true});
+      stage.scrollIntoView({block:'nearest'});
+    };
+    return ()=>{
+      past.parentElement.hidden=!state.history.length;past.checked=false;
+      refresh();modal.showModal();fields.first.focus();fields.first.select();
+    };
+  }
+  rangeOpen.onclick=()=>{
+    if(state.busy||award.open||pendingAward||text.value||beforeExclusions)return;
+    rangeDialog??=createRange();
+    rangeDialog();
+  };
   const pasteHere=paste.bind(text,$('rp-import'));
   document.addEventListener('paste',e=>{
     if(projector.open||state.busy||award.open||e.defaultPrevented||e.target.isContentEditable||e.target.closest('input,textarea,select,dialog')||app.getBoundingClientRect().bottom<0)return;
@@ -1138,7 +1217,7 @@
     state.busy=busy;
     query.disabled=ranges.disabled=busy;
     repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;
-    limitExport.disabled=busy;
+    rangeOpen.disabled=exact.disabled=limitExport.disabled=busy;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
     review.disabled=busy;

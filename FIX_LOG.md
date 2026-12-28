@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Fill a blank wheel with numbered entries
+
+- Use the shared ticket range rules, including exclusions and exact winner codes. Only offer this action on an empty roster. Extend the localized regression checks for ranges, series resume and prize controls.
+
 ### Identify incorrect ticket rows in pasted tables
 
 - Show source row numbers for duplicate numbers and missing fields, including blank and repeated header rows. Do not echo private names in errors.

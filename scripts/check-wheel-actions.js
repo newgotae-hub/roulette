@@ -59,13 +59,17 @@ async function main(){
   for(const l of langs){
     const html=read('.'+prefix(l)+'index.html'),t=weighted[l];
     const copy=JSON.parse(html.match(/id="rp-copy">([^<]+)/)[1]);
-    const {title,count,rule,stop,stopping,restore,excel,pause,next,finish,review,restoreSeries,...guide}=require('./wheel-series-copy.json')[l];
-    for(const value of [pause,next,finish,review,restoreSeries])A.ok(value?.trim(),l);
-    A.deepEqual(copy.series,{title,count,rule,stop,stopping,restore,excel,pause,next,finish,review,restoreSeries},l);
+    const {title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries,...guide}=require('./wheel-series-copy.json')[l];
+    for(const value of [pause,next,finish,resume,review,restoreSeries])A.ok(value?.trim(),l);
+    A.deepEqual(copy.series,{title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries},l);
     for(const [key,text] of Object.entries(guide))A.equal(copy[key],text,l+' '+key);
     A.equal((html.match(/id="faq\d+-q"/g)||[]).length,6,l);
     const labels=JSON.parse(html.match(/id="wheel-actions-copy">(.+?)<\/script>/)[1]);
     A.equal(labels.lang,l);
+    A.deepEqual([labels.range.open,labels.range.use],require('./wheel-number-copy.json')[l]);
+    for(const key of ['bounds','first','last','prefix','skip','previous','invalid','empty','limit','prefixError'])A.ok(labels.range[key]?.trim(),l+' '+key);
+    A.equal(copy.exactMatch,require('./exact-match.json')[l]);
+    A.ok(labels.tiers.skip&&labels.tiers.open&&guide.guideStep2Body.includes(labels.tiers.open),l);
     A.ok(labels.openWithout&&labels.replaceFirst);
     exerciseTransfers(labels);
     for(const key of ['copyNames','copied','copyOrder','copyPrompt','excel','csv','nameLimit','weightLimit','weighted-wheel','presentation-order','pending'])A.ok(labels[key],key+' '+l);
@@ -73,7 +77,7 @@ async function main(){
     A.ok(html.includes(body[l].withWeights));
     A.equal(html.split('id="rp-next-tools"').length,2);
     A.equal(html.split('id="rp-sheet-weighted"').length,2);
-    for(const name of ['js/pick-wheel.js','js/weighted-engine.js','js/pick-workbook.js','js/pick-columns.js','js/wheel-actions.js','css/pick-wheel.css']){
+    for(const name of ['js/pick-wheel.js','js/weighted-engine.js','js/pick-workbook.js','js/ticket-range.js','js/wheel-prizes.js','js/pick-columns.js','js/wheel-actions.js','css/pick-wheel.css']){
       A.equal(html.split(asset('/assets/'+name)).length,2,l+' '+name);
     }
     A.ok(html.indexOf('weighted-engine.js')<html.indexOf('wheel-actions.js')&&html.indexOf('wheel-actions.js')<html.indexOf('pick-wheel.js'));
