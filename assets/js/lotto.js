@@ -1477,12 +1477,63 @@
     ui.skipLabel=messages.finish;
   }
 
+  // Only the on-screen board is paged. Exports, copy, history and the
+  // random draw always use every result in the original data model.
+  function setupResultPages(button){
+    const nav=document.createElement('div');
+    nav.id='draw-pages';
+    nav.dir=state.locale==='ar'?'rtl':'ltr';
+    nav.hidden=true;
+    const previous=button('previousPage','draw-prev'),next=button('nextPage','draw-next');
+    const range=document.createElement('select');
+    range.dir='ltr';
+    range.setAttribute('aria-label',t('resultTitle'));
+    for(const [control,symbol] of [[previous,'‹'],[next,'›']]){
+      control.setAttribute('aria-label',control.textContent);
+      control.textContent=symbol;
+    }
+    for(const control of [previous,range,next])control.setAttribute('aria-controls','result-slots');
+    nav.append(previous,range,next);
+    ui.resultSlots.after(nav);
+    const limit=120;
+    let entries=[],size=0;
+    function show(start){
+      const stop=Math.min(start+limit,size);
+      range.value=String(start);
+      previous.disabled=start===0;
+      next.disabled=stop>=size;
+      const fragment=document.createDocumentFragment();
+      for(let i=start;i<stop;i++)fragment.append(createResultBallNode(entries[i]));
+      ui.resultSlots.replaceChildren(fragment);
+      ui.resultSlots.scrollTop=0;
+      ui.resultSlots.style.setProperty('--slots',Math.max(1,stop-start));
+      ui.pageOffset=start;
+    }
+    range.onchange=()=>show(Number(range.value));
+    previous.onclick=()=>show(ui.pageOffset-limit);
+    next.onclick=()=>show(ui.pageOffset+limit);
+    ui.showResults=(list,count)=>{
+      size=count;
+      entries=list;
+      nav.hidden=size<=limit;
+      range.replaceChildren();
+      if(!nav.hidden){
+        const fmt=new Intl.NumberFormat(state.locale);
+        for(let i=0;i<size;i+=limit){
+          range.add(new Option(fmt.format(i+1)+'–'+fmt.format(Math.min(i+limit,size))+' / '+fmt.format(size),String(i)));
+        }
+      }
+      show(0);
+    };
+  }
+
   function setupResultView(sort) {
     const button=(key,id)=>{
       const element=document.createElement('button');
       element.type='button';element.textContent=t(key);element.id=id;
       return element;
     };
+    setupResultPages(button);
     const launch=ui.enlarge=button('enlarge','draw-enlarge');
     launch.setAttribute('aria-haspopup','dialog');
     sort.after(launch);
@@ -1526,7 +1577,7 @@
       labels=orderedResults(state.currentResult).map(item=>item.label);
       title.textContent=state.currentPrize||t('resultTitle');
       footer.hidden=labels.length<=perPage;
-      show(0);
+      show(ui.pageOffset);
       dialog.showModal();
     };
     previous.onclick=()=>{if(offset)show(offset-perPage)};
@@ -1551,7 +1602,7 @@
       if(state.drawing||state.prizes||!state.availableIds.length)return;
       const input=state.mode==='basic'?ui.inpDrawBasic:ui.inpDrawCustom;
       input.value=String(Math.min(10000,state.availableIds.length));
-      renderSlots(state.currentResult);
+      refreshCount();
       input.focus({preventScroll:true});
     };
     note.append(message,fix);
@@ -2290,6 +2341,11 @@
     return [...results].sort((a, b) => collator.compare(a.label, b.label));
   }
 
+  function refreshCount(){
+    if(state.currentResult.length)updateAvailability();
+    else renderSlots([]);
+  }
+
   function renderSlots(results) {
     resetCopy();
     const list = orderedResults(results);
@@ -2304,12 +2360,9 @@
     ui.resultSlots.classList.toggle('rp-list-slots', custom);
     ui.resultSlots.classList.toggle('rp-code-slots', compact);
     ui.resultSlots.classList.toggle('rp-number-slots', custom && state.mode==='basic');
-    ui.resultSlots.style.setProperty('--slots', Math.max(1, slots));
     ui.btnSortOrder.setAttribute('aria-pressed', String(state.sortMode === 'order'));
     ui.btnSortAsc.setAttribute('aria-pressed', String(state.sortMode === 'asc'));
-    ui.resultSlots.replaceChildren();
-    ui.resultSlots.scrollTop = 0;
-    for (let i = 0; i < Math.max(slots, list.length); i++) ui.resultSlots.append(createResultBallNode(list[i]));
+    ui.showResults(list,Math.max(slots,list.length));
     updateAvailability();
   }
 
@@ -2704,7 +2757,7 @@
     ui.quickRanges.forEach(button=>button.addEventListener('click',()=>chooseRange(button)));
     for(const input of [ui.inpFirst,ui.inpTotal])input.addEventListener('input', () => !state.drawing && preparePool());
     for (const input of [ui.inpDrawBasic, ui.inpDrawCustom]) {
-      input.addEventListener('input', () => { if (!state.drawing) renderSlots(state.currentResult); });
+      input.addEventListener('input', () => { if (!state.drawing) refreshCount(); });
     }
     ui.inpCustomList.addEventListener('input', () => {
       if (state.drawing) return;

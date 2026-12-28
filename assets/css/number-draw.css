@@ -175,3 +175,14 @@ html:has(#draw-screen[open]){overflow:hidden}
 #draw-record-actions #draw-clear-records{margin-inline-start:auto;color:#566477}
 #draw-record-actions #draw-clear-records:hover:enabled{color:#a53030}
 #draw-record-actions button:focus-visible{outline:2px solid #326789;outline-offset:-2px}
+
+#draw-pages[hidden]{display:none}
+#draw-pages{
+  display:flex;gap:4px;align-items:center;justify-content:center;
+  font-size:14px;font-variant-numeric:tabular-nums;color:#283750
+}
+#draw-pages button{width:44px;height:44px;font-size:24px;line-height:1;border-radius:10px;flex:none}
+#draw-pages button:disabled{opacity:.35}
+#draw-pages button:enabled:hover{background:#edf1f6}
+#draw-pages select{min-width:0;max-width:100%;height:44px;background:transparent;font:inherit;color:inherit;text-align:center;cursor:pointer}
+#draw-pages :focus-visible{outline:2px solid #355eb0;outline-offset:-2px}

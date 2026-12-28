@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Page large number draws without changing the draw or exports
+
+- Render up to 120 current results per range with localized previous, next and direct range selection. Open the large display at that range, keep the selection across edits to the next quantity, and keep whole-result copy, ledger and sorting intact. Verified all 10,000 results across 84 ranges and 18 localized interfaces.
+
 ### Detect localized weighted headers before removing repeated titles
 
 - The main wheel now passes its specific two-column heading detector to the Excel chooser before previewing repeated headers. Keep genuine repeated entries, allow the skip switch to restore every row, and test both column orders in 18 languages.
