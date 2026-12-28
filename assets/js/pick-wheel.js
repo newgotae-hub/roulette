@@ -132,13 +132,38 @@
     }
     ctx.restore();
   }
+  // Space labels on a separate ring. Only the real sector centers determine
+  // the pointer and odds. Average the two tightest circular layouts so a
+  // crowded run expands equally in both directions, including across zero.
+  function ringLayout(step){
+    const centers=sectors.map(s=>(s.start+(s.count-1)/2)*step);
+    const count=centers.length,turn=2*Math.PI;
+    const gaps=centers.map((c,i)=>(centers[i+1]??(centers[0]+turn))-c);
+    const minGap=Math.min(...gaps);
+    const density=Math.max(0,Math.min(1,(count-16)/9));
+    const radial=count>19||minGap<.23;
+    const radius=radial?Math.round(435-52*density):502;
+    const spacing=Math.min(turn/count,radial ? .16 : .26);
+    const positions=centers.map((c,i)=>{
+      if(minGap>=spacing)return c;
+      let forward=0,backward=0;
+      for(let j=1;j<count;j++){
+        const prev=centers[(i-j+count)%count]-(j>i?turn:0);
+        const next=centers[(i+j)%count]+(i+j>=count?turn:0);
+        forward=Math.max(forward,prev+j*spacing-c);
+        backward=Math.min(backward,next-j*spacing-c);
+      }
+      return c+(forward+backward)/2;
+    });
+    return {positions,radial,radius};
+  }
   function draw(){
     const n=state.entries.length, pieces=sectors.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
     const showNames=n>0&&pieces<=165;
-    const radial=showNames&&sectors.some(s=>s.count*16<n);
-    const radius=showNames?(radial?370:502):639;
+    const ring=showNames?ringLayout(a):{radius:639};
+    const {radial,radius}=ring;
     const rotation=-Math.PI/2-a/2;
     for(let i=0;i<pieces;i++){
       const start=rotation+(sectors[i]?.start??i)*a;
@@ -156,27 +181,36 @@
         ctx.fillStyle=state.palette?'#ffffffd9':'#95a1b2';ctx.fill();
       }
       if(showNames){
-        // Reserve a white outer ring. Bound each label by its own sector,
-        // since equal labels can represent very different numbers of tickets.
-        const span=sector.count*a;
-        const angle=center+state.rotation*Math.PI/180;
-        const half=Math.min(span/2,Math.PI/4);
-        const maxWidth=radial?190:Math.min(300,2*514*Math.tan(half)*.89);
+        const direction=ring.positions[i],offset=direction-center;
+        const angle=direction+state.rotation*Math.PI/180;
+        const next=ring.positions[i+1]??(ring.positions[0]+2*Math.PI);
+        const prev=ring.positions[i-1]??(ring.positions[pieces-1]-2*Math.PI);
+        const half=Math.min((next-direction)/2,(direction-prev)/2,Math.PI/4);
+        const maxWidth=radial?580-radius-20:Math.min(300,2*514*Math.tan(half)*.89);
         const cap=innerWidth<=830?48:43;
-        const size=radial?Math.min(cap,Math.floor(1.42*390*Math.tan(half))):cap;
-        if(size>=10){
-          ctx.fillStyle='#172033';ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
-          ctx.textAlign='center';ctx.textBaseline='middle';
-          const label=Array.from(sector.name);
-          const val=label.length>10?label.slice(0,9).join('')+'…':sector.name;
-          ctx.translate(radial?482:550,0);
-          if(radial){
-            if(Math.sin(angle)<0)ctx.rotate(Math.PI);
-          }else{
-            ctx.rotate(Math.cos(angle)<0?-Math.PI/2:Math.PI/2);
+        const size=radial?Math.min(cap,Math.floor(1.42*(radius+20)*Math.tan(half))):cap;
+        if(Math.abs(offset)>.001){
+          // Keep the connector outside the colored disc even on large offsets.
+          ctx.beginPath();ctx.moveTo(radius,0);
+          const steps=Math.ceil(Math.abs(offset)*12);
+          for(let j=1;j<=steps;j++){
+            const t=j/steps,r=radius+16*t;
+            ctx.lineTo(r*Math.cos(offset*t),r*Math.sin(offset*t));
           }
-          ctx.fillText(val,0,0,maxWidth);
+          ctx.strokeStyle='#8994a5';ctx.lineWidth=2;ctx.stroke();
+          ctx.rotate(offset);
         }
+        ctx.fillStyle='#172033';ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
+        ctx.textAlign='center';ctx.textBaseline='middle';
+        const label=Array.from(sector.name);
+        const val=label.length>10?label.slice(0,9).join('')+'…':sector.name;
+        ctx.translate(radial?radius+20+maxWidth/2:550,0);
+        if(radial){
+          if(Math.sin(angle)<0)ctx.rotate(Math.PI);
+        }else{
+          ctx.rotate(Math.cos(angle)<0?-Math.PI/2:Math.PI/2);
+        }
+        ctx.fillText(val,0,0,maxWidth);
       }
       ctx.restore();
     }
