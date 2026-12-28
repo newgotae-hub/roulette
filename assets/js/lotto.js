@@ -1591,6 +1591,63 @@
     };
   }
 
+  function setupRoundView(){
+    const dialog=document.createElement('dialog');
+    dialog.id='draw-round';
+    dialog.dir=state.locale==='ar'?'rtl':'ltr';
+    dialog.dataset.clarityMask='true';
+    dialog.setAttribute('aria-labelledby','draw-round-title');
+    const title=document.createElement('h2'),info=document.createElement('p');
+    title.id='draw-round-title';
+    const list=document.createElement('textarea');
+    list.readOnly=true;
+    list.dir='auto';
+    list.setAttribute('aria-labelledby',title.id);
+    const actions=document.createElement('div');
+    const close=document.createElement('button'),copy=document.createElement('button');
+    close.autofocus=true;
+    close.type=copy.type='button';
+    close.textContent=t('closeView');copy.textContent=t('copyColumn');
+    const status=document.createElement('p');
+    status.setAttribute('role','status');
+    actions.append(close,copy);
+    dialog.append(title,info,list,status,actions);
+    document.body.append(dialog);
+    let round;
+    close.onclick=()=>dialog.close();
+    dialog.onclose=()=>{
+      if(dialog.open)return;
+      round=null;
+      title.textContent=info.textContent=status.textContent=list.value='';
+    };
+    copy.onclick=async()=>{
+      const active=round;
+      if(!active)return;
+      const text=columnText(active.results);
+      try{
+        await navigator.clipboard.writeText(text);
+        if(dialog.open&&round===active)status.textContent=t('copied');
+      }catch{
+        if(!dialog.open||round!==active)return;
+        status.textContent=t('copyPrompt');
+        list.value=text;
+        list.focus();list.select();
+      }
+    };
+    ui.openRound=index=>{
+      if(state.drawing||dialog.open||!state.history[index])return;
+      // Keep the private ticket directory out of the shared view.
+      round=state.history[index];
+      title.textContent=t('historyTitle')+' '+(index+1);
+      info.textContent=[round.prize,round.time,t('labelDrawCount')+' '+round.results.length].filter(Boolean).join(' · ');
+      status.textContent='';
+      list.value=round.results.join('\n');
+      dialog.showModal();
+      close.focus();
+      list.scrollTop=0;
+    };
+  }
+
   function setupDrawFeedback(){
     const note=ui.problem=document.createElement('div');
     note.id='draw-problem';note.hidden=true;
@@ -1643,6 +1700,7 @@
     sort.innerHTML = '<button type="button" id="sort-order"></button><button type="button" id="sort-asc"></button>';
     ui.resultSlots.after(sort);
     setupResultView(sort);
+    setupRoundView();
     setupDrawFeedback();
     ui.btnSortOrder = sort.firstElementChild;
     ui.btnSortAsc = sort.lastElementChild;
@@ -2494,8 +2552,7 @@
         <div class="flex items-center gap-3 min-w-0">
           <span class="flex items-center justify-center w-6 h-6 rounded-full bg-slate-100 text-xs font-medium text-slate-500">${i + 1}</span>
           <div class="min-w-0">
-              <p class="rp-history-value text-sm font-medium text-slate-900"></p>
-            <p class="text-[11px] text-slate-400"></p>
+            <button type="button" data-round="${i}" aria-haspopup="dialog"><span class="rp-history-value text-sm font-medium text-slate-900"></span><span class="block text-[11px] text-slate-400"></span></button>
           </div>
         </div>
         <button type="button" style="min-width:44px;min-height:44px;flex:none" data-history-index="${i}" class="text-slate-400 hover:text-red-500 transition-all" aria-label="${(drawLabels[state.locale] || drawLabels.en)[3]} ${i+1}">
@@ -2510,12 +2567,14 @@
       const row=state.history[state.history.length - 1 - index];
       node.textContent=row.results.join(', ');
       node.dir='auto';
-      node.nextElementSibling.textContent=row.time;
+      const open=node.parentElement;
+      open.setAttribute('aria-label',t('historyTitle')+' '+(state.history.length-index)+' · '+row.results.slice(0,3).join(', ')+' · '+t('enlarge'));
+      node.nextElementSibling.textContent=row.time+(row.results.length>1?' · '+t('labelDrawCount')+' '+row.results.length:'');
       if(row.prize){
         const badge=document.createElement('strong');
         badge.className='pdraw-history-prize';
         badge.dir='auto';badge.textContent=row.prize;
-        node.before(badge);
+        open.before(badge);
       }
     });
   }
@@ -2523,7 +2582,7 @@
   function setLocked(flag) {
     state.drawing = flag;
     undoRecord.disabled = clearRecords.disabled = flag;
-    for (const button of ui.historyList.querySelectorAll('[data-history-index]')) button.disabled = flag;
+    for (const button of ui.historyList.querySelectorAll('[data-history-index],[data-round]')) button.disabled = flag;
     ui.btnDraw.disabled = flag;
     if (ui.btnDrawMobile) ui.btnDrawMobile.disabled = flag;
     ui.btnQuick.disabled = flag;
@@ -2802,6 +2861,8 @@
     ui.btnExport.addEventListener('click', exportCsv);
 
     ui.historyList.addEventListener('click', (event) => {
+      const open=event.target.closest('button[data-round]');
+      if(open)return ui.openRound(Number(open.dataset.round));
       const target = event.target.closest('button[data-history-index]');
       if (!target || state.drawing) return;
       const idx = Number(target.getAttribute('data-history-index'));

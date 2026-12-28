@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Read and copy any previous number draw
+
+- Bound each preview to two lines with the draw count and time. Open a private-directory-free list of public ticket labels for the selected round and copy that round alone, with spreadsheet quoting and a manual fallback. Verified delete and undo, both clipboard paths, 1,000 results at 320 px in all languages and a 10,000-result draw.
+
 ### Page large number draws without changing the draw or exports
 
 - Render up to 120 current results per range with localized previous, next and direct range selection. Open the large display at that range, keep the selection across edits to the next quantity, and keep whole-result copy, ledger and sorting intact. Verified all 10,000 results across 84 ranges and 18 localized interfaces.
