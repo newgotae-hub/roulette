@@ -239,7 +239,7 @@
   }
   function draw(){
     hidePeek();
-    $('rp-slice-hint').hidden=sectors.length<=165;
+
     const n=state.entries.length, pieces=sectors.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
@@ -247,6 +247,9 @@
     const reserved=showNames?new Set(sectors.flatMap(s=>[s.name,s.label])):null;
     const cap=innerWidth<=830?Math.min(56,Math.max(48,Math.round(12800/(canvas.clientWidth||300)))):43;
     const ring=showNames?ringLayout(a):{radius:639};
+    // On small screens a visible outer label can still be too small to read.
+    const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
+    $('rp-slice-hint').hidden=!n||showNames&&labelPixels>=8;
     drawnRing=ring;
     const {radial,radius}=ring;
     const rotation=-Math.PI/2-a/2;
@@ -555,6 +558,7 @@
     empty.hidden=filtered.length>0;
   }
   function findNames(preferred){
+    if(typeof preferred!=='string'){adjacent.hidden=true;chosen=-1;spot.textContent='';spot.removeAttribute('aria-label')}
     const query=filter.value.trim().toLocaleLowerCase(lang);
     // Search the grouped, eligible tickets. Filtering never changes the denominator.
     filtered=query?sectors.filter(s=>s.name.toLocaleLowerCase(lang).includes(query)):sectors;
@@ -566,6 +570,36 @@
     shown=0;matches.replaceChildren();addNames();
     $('rp-odds-scroll').scrollTop=0;
   }
+  // Navigate in clockwise sector order, independent of repeated ticket count.
+  const adjacent=document.createElement('div'),spot=document.createElement('span');
+  let chosen=-1;
+  adjacent.id='rp-neighbours';adjacent.hidden=true;adjacent.dir='ltr';
+  spot.setAttribute('role','status');spot.setAttribute('aria-atomic','true');
+  function neighbour(index){
+    chosen=(index+sectors.length)%sectors.length;
+    const name=sectors[chosen].name;
+    filter.value=name;
+    onlyRepeated.checked=false;
+    findNames(name);
+    matches.rows[0]?.setAttribute('aria-current','true');
+    spot.textContent=(chosen+1)+' / '+sectors.length;
+    spot.setAttribute('aria-label',spot.textContent+' · '+name+' · '+percent.format(sectors[chosen].count/state.entries.length));
+    adjacent.hidden=sectors.length<2;
+  }
+  function direction(delta,label){
+    const btn=document.createElement('button');
+    btn.type='button';btn.innerHTML=say('chevron-right',18);
+    btn.setAttribute('aria-label',label);btn.title=label;
+    btn.setAttribute('aria-controls','rp-matches');
+    btn.onclick=()=>neighbour(chosen+delta);
+    return btn;
+  }
+  adjacent.append(direction(-1,copy.previousSlice),spot,direction(1,copy.nextSlice));
+  adjacent.onkeydown=e=>{
+    if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
+    e.preventDefault();neighbour(chosen+(e.key==='ArrowRight'?1:-1));
+  };
+  filter.after(adjacent);
   // A label may be offset to clear its neighbours. Use label angles only
   // outside the disc. Inside, use the same ticket boundaries as the pointer.
   function nameAt(x,y,ring,rotation,entries,groups,order){
@@ -588,10 +622,8 @@
     if(held){held=false;return}
     const name=underPointer(e);
     if(!name)return;
-    filter.value=name;
-    findNames(name);
+    neighbour(sectors.findIndex(s=>s.name===name));
     odds.showModal();
-    matches.rows[0]?.setAttribute('aria-current','true');
   };
   function underPointer(e){
     // The canvas itself rotates. Measure its stationary frame instead.
@@ -658,6 +690,7 @@
   };
   odds.onclose=()=>{
     if(odds.open)return;
+    adjacent.hidden=true;chosen=-1;spot.textContent='';spot.removeAttribute('aria-label');
     onlyRepeated.checked=false;filter.value='';filtered=[];matches.replaceChildren();
   };
   text.placeholder=copy.textareaPlaceholder;

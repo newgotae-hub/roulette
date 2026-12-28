@@ -477,3 +477,10 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-history-scope{color:#526178;font-size:13px;line-height:1.4;padding:0 15px 7px;margin:0;overflow-wrap:anywhere}
 #rp-history-tools :focus-visible{outline:2px solid #406695;outline-offset:1px}
 @media(max-width:359px){#history-list.rp-many-wins time{display:none}}
+#rp-neighbours:not([hidden]){display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+#rp-neighbours[hidden]{display:none}
+#rp-neighbours button{display:grid;place-items:center;min-width:44px;height:44px;border-radius:10px;border:1px solid #d7dee7;color:#1d2e45}
+#rp-neighbours button:first-child svg{transform:rotate(180deg)}
+#rp-neighbours button:hover{background:#edf3f9}
+#rp-neighbours button:focus-visible{outline:2px solid #406695;outline-offset:2px}
+#rp-neighbours span{min-width:7em;text-align:center;font-size:14px;font-weight:640;font-variant-numeric:tabular-nums}

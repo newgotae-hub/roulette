@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Read neighbouring wheel sectors without pixel-perfect taps
+
+- Tapping a sector or an outer name opens previous and next controls in wheel order. Search and duplicate filtering exit the sector view. Prompt on small rendered labels and leave spin positions, eligibility and history unchanged.
+
 ### Keep weighted draw results safe while correcting a draft
 
 - Both invalid fields on a line are marked and the error links to the first one. History-only CSV stays available during corrections and after clearing entries. Same-tab language switches preserve drafts, trial settings and results without loosening saved-file validation.
