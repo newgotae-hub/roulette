@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Review revealed ladder paths without a second draw
+
+- Open a compact read-only diagram from a revealed name or result. Show both column positions, names, the actual path and original reveal time. Navigate revealed routes only with localized buttons or arrow keys.
+
 ### Keep finished races on deliberate locale changes
 
 - Recover completed simulations once in the same tab using the original start slots and seed. Require identical arrival IDs, times and lanes before showing them. Preserve winner counts and custom prize labels.

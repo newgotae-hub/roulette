@@ -905,11 +905,61 @@
     return palette[idx % palette.length];
   }
 
+  // This read-only diagram never advances or replays a live draw.
+  function inspectPath(index){
+    if(state.playing||state.queue.length||!state.ladderData||!state.completedRoutes.has(index))return;
+    const ids=[...state.completedRoutes].sort((a,b)=>a-b);
+    const dlg=document.getElementById('lp-trace'),svg=dlg.querySelector('svg');
+    const prev=document.getElementById('lp-prev'),next=document.getElementById('lp-next');
+    const person=document.getElementById('lp-person'),prize=document.getElementById('lp-prize');
+    const time=document.getElementById('lp-time');
+    const element=(tag,attrs)=>{
+      const node=document.createElementNS('http://www.w3.org/2000/svg',tag);
+      for(const [k,v] of Object.entries(attrs))node.setAttribute(k,String(v));
+      svg.append(node);return node;
+    };
+    let current=ids.indexOf(index);
+    function show(offset){
+      current=(current+offset+ids.length)%ids.length;
+      const start=ids[current],route=state.ladderData.routes[start],end=route.end,n=state.ladderData.n;
+      const label=state.results[end];
+      const color=getLabelColor(label,start);
+      person.textContent='#'+(start+1).toLocaleString(state.locale)+' · '+state.participants[start];
+      prize.textContent='#'+(end+1).toLocaleString(state.locale)+' · '+label;
+      time.textContent=state.times[start]||'';
+      svg.replaceChildren();
+      for(const group of [ui.gBg,ui.gRungs]){
+        for(const line of group.children){
+          const clone=line.cloneNode(false);
+          clone.setAttribute('stroke-width',n>25?'1':'1.5');
+          svg.append(clone);
+        }
+      }
+      element('path',{d:buildPathD(route),fill:'none',stroke:color,'stroke-width':n>25?3:4,
+        'vector-effect':'non-scaling-stroke','stroke-linecap':'round','stroke-linejoin':'round'});
+      for(const [x,y] of [[getX(start,n),0],[getX(end,n),VIEW_H]]){
+        element('circle',{cx:x,cy:y,r:13,fill:color,stroke:'#fff','stroke-width':3});
+      }
+      dlg.scrollTop=0;
+    }
+    prev.hidden=next.hidden=ids.length<2;
+    prev.onclick=()=>show(-1);next.onclick=()=>show(1);
+    dlg.onkeydown=e=>{
+      if(ids.length<2||e.ctrlKey||e.altKey||e.metaKey||!['ArrowLeft','ArrowRight'].includes(e.key))return;
+      e.preventDefault();show((e.key==='ArrowRight')!==(state.locale==='ar')?1:-1);
+    };
+    dlg.onclose=()=>{
+      if(dlg.open)return;
+      person.textContent=prize.textContent=time.textContent='';
+      svg.replaceChildren();prev.onclick=next.onclick=dlg.onkeydown=null;
+    };
+    show(0);dlg.showModal();
+  }
   function labelOutcome(node, index, end) {
     const outcome = state.participants[index] + " · " + state.results[end];
-    node.title = outcome;
-    node.setAttribute("aria-label", outcome);
-    node.setAttribute("aria-disabled", "true");
+    node.title = outcome+' · '+fields.trace;
+    node.setAttribute("aria-label",node.title);
+    node.setAttribute('aria-haspopup','dialog');
   }
 
   function applyMatchColor(startIndex, endIndex, color) {
@@ -938,6 +988,13 @@
       cell.classList.add("font-bold");
     }
     if (row) {
+      labelOutcome(row,startIndex,endIndex);
+      row.setAttribute('role','button');row.tabIndex=0;
+      row.onclick=()=>inspectPath(startIndex);
+      row.onkeydown=e=>{
+        if(e.key!=='Enter'&&e.key!==' ')return;
+        e.preventDefault();if(!e.repeat)inspectPath(startIndex);
+      };
       row.style.borderColor = hexToRgba(color, 0.35);
       row.style.backgroundColor = hexToRgba(color, 0.08);
     }
@@ -965,7 +1022,7 @@
       btn.textContent = name;
       btn.title = name;
       btn.dir = "auto";
-      btn.addEventListener("click", () => playRoute(i));
+      btn.addEventListener("click", () => state.completedRoutes.has(i)?inspectPath(i):playRoute(i));
       ui.nodesTop.appendChild(btn);
     });
 

@@ -116,3 +116,15 @@ html[lang=ko] :is(.lp-guide,.lp-dialog){word-break:keep-all;overflow-wrap:anywhe
 #lp-plan #lp-table-hint{font-size:13px;margin:8px 0;line-height:1.45}
 #lp-plan #lp-table-error{color:#96381e;font-weight:620}
 #lp-plan #lp-undo-table{min-height:44px;margin-bottom:6px}
+
+#lp-trace{padding-bottom:18px}
+#lp-trace .lp-head{justify-content:space-between}
+#lp-trace button{min-height:44px}
+#lp-trace bdi{display:block;font-size:18px;line-height:1.4;font-weight:700;text-align:center;overflow-wrap:anywhere}
+#lp-trace svg{display:block;width:100%;height:clamp(142px,35dvh,284px);margin:8px 0}
+#lp-trace time{display:block;text-align:center;color:#586982;font-size:13px;margin-top:4px}
+#lp-trace .lp-travel{display:flex;gap:10px;justify-content:space-between}
+#lp-trace .lp-travel button{margin-top:14px;flex:1}
+#results-list [role=button],#nodes-top .done[aria-haspopup]{cursor:pointer}
+#results-list [role=button]:focus-visible{outline:2px solid #284d73;outline-offset:-2px}
+#results-list [role=button]:hover p:first-child{text-decoration:underline;text-underline-offset:3px}

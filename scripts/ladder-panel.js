@@ -10,10 +10,16 @@ function add(page,lang){
   const reveal=wrap('reveal',`<button type="button" id="lp-reveal" disabled>${w('reveal')}</button>`);
   const exports=wrap('export',`<div id="lp-actions" hidden><button type="button" id="lp-excel">${icon('download',16)}Excel</button><button type="button" id="lp-print">${icon('print',16)}${esc(s.print)}</button><button type="button" aria-haspopup="dialog" aria-controls="lp-choose" id="lp-send">${esc(r.send)} ${icon('arrow-right',15)}</button></div>`);
   const how=wrap('how',`<article class="lp-guide"><h2>${w('how')}</h2><p>${w('guide')}</p></article>`);
-  const strings={...t,del:r.del,dups:bingo[lang].repeats,exportError:r.error};
+  const strings={...t,trace:require('./ladder-trace-copy.json')[lang],del:r.del,dups:bingo[lang].repeats,exportError:r.error};
   delete strings.how;delete strings.guide;
   const direction=lang==='ar'?'rtl':'ltr';
-  const markup=wrap('ui',`<dialog class="lp-dialog" id="lp-plan" dir="${direction}" aria-labelledby="lp-title" data-clarity-mask="true">
+  const markup=wrap('ui',`<dialog class="lp-dialog" id="lp-trace" dir="${direction}" aria-labelledby="lp-caption" data-clarity-mask="true">
+<div class="lp-head"><h2 id="lp-caption">${esc(strings.trace)}</h2><form method="dialog"><button type="submit" autofocus>${esc(require('./presentation-copy.json')[lang].close)}</button></form></div>
+<div aria-live="polite" aria-atomic="true"><bdi id="lp-person"></bdi>
+<svg viewBox="-20 -22 1040 844" preserveAspectRatio="none" aria-hidden="true"></svg>
+<bdi id="lp-prize"></bdi><time id="lp-time"></time></div>
+<div class="lp-travel"><button type="button" id="lp-prev">${esc(r.prev)}</button><button type="button" id="lp-next">${esc(r.next)}</button></div></dialog>
+<dialog class="lp-dialog" id="lp-plan" dir="${direction}" aria-labelledby="lp-title" data-clarity-mask="true">
 <div class="lp-head"><h2 id="lp-title">${w('open')}</h2><b id="lp-total"></b></div>
 <div class="lp-templates"><button type="button" id="lp-prizes">${w('prize')}</button><button type="button" id="lp-list">${w('current')}</button></div>
 <p id="lp-table-hint">${w('tableHint')}</p>
