@@ -163,6 +163,29 @@
   document.addEventListener('click',e=>{if(!header.querySelector('.rp-actions').contains(e.target))toggle(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden){toggle(false);toggler.focus()}});
   header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))toggle(false)});
+  // Returning to the active tool is an in-page action. A reload here would
+  // discard an unsaved roster or interrupt a draw, even on a logo click.
+  document.addEventListener('click',e=>{
+    if(e.defaultPrevented||e.button!==0||e.altKey||e.metaKey||e.ctrlKey||e.shiftKey)return;
+    const a=e.target.closest?.('a[href]');
+    if(!a||!header.contains(a)||a.origin!==location.origin||a.pathname!==location.pathname||
+        (a.target&&a.target!=='_self')||a.hasAttribute('download')||
+        (a.hash&&a.hash!==location.hash)||(a.search&&a.search!==location.search))return;
+    const language=popup.contains(a);
+    if(!language&&!a.matches('[aria-current="page"],.rp-brand'))return;
+    e.preventDefault();
+    // Do not create a cross-page handoff for a page we are not leaving.
+    e.stopImmediatePropagation();
+    const fromPanel=panel.contains(a);
+    toolbox(false);toggle(false);
+    if(language){
+      try{localStorage.setItem('rlt-lang',lang)}catch{}
+      toggler.focus({preventScroll:true});
+    }else{
+      if(fromPanel)more.focus({preventScroll:true});
+      window.scrollTo({top:0,behavior:'instant'});
+    }
+  },true);
   // Keep the established exposure order. Only collapse complete links, reserving
   // room for the current page. Every link remains in the categorized toolbox.
   const bar=nav.parentElement,brand=bar.querySelector('.rp-brand'),actions=more.parentElement;

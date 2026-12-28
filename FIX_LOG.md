@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep the active tool open when reselecting it in the header
+
+- Avoid a reload or an unintended handoff when activating the current tab, toolbox entry, home logo on the wheel, or the current language. Keep focus on menu triggers and leave other destinations and modified clicks alone.
+
 ### Undo an accidental number pool reset before the next draw
 
 - Keep one tab-local checkpoint of used IDs, the visible result, its prize and sort mode. Both reset controls can undo the reset. A fresh draw, roster replacement, mode switch or prize plan invalidates it. It never saves a linked name directory.
