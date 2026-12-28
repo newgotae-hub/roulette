@@ -484,3 +484,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-neighbours button:hover{background:#edf3f9}
 #rp-neighbours button:focus-visible{outline:2px solid #406695;outline-offset:2px}
 #rp-neighbours span{min-width:7em;text-align:center;font-size:14px;font-weight:640;font-variant-numeric:tabular-nums}
+#rp-undo-paste:not([hidden]){order:3;min-height:44px;display:inline-flex;align-items:center;gap:5px;font-size:13px;font-weight:620;color:#314b69;line-height:1.4;text-align:start}
+#rp-undo-paste[hidden]{display:none}
+#rp-undo-paste:hover{text-decoration:underline;text-underline-offset:3px}
+#rp-undo-paste:focus-visible{outline:2px solid #406695;outline-offset:1px}

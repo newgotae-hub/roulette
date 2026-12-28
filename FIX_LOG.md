@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Undo the last paste into an existing wheel roster
+
+- Restore the original separators, literal Excel cells and pre-paste exclusion checkpoint via the roster button or Ctrl/Cmd+Z in the field. Keep one in-memory change only and discard it on editing, reset, imports and spin start.
+
 ### Read neighbouring wheel sectors without pixel-perfect taps
 
 - Tapping a sector or an outer name opens previous and next controls in wheel order. Search and duplicate filtering exit the sector view. Prompt on small rendered labels and leave spin positions, eligibility and history unchanged.

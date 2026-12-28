@@ -717,8 +717,37 @@
     setList(beforeExclusions.names,beforeExclusions.example);
     inspect.focus({preventScroll:true});
   };
+  // setRangeText does not reliably create a native undo item. Keep only
+  // the immediate pre-paste roster, including the original separators.
+  const undoPaste=document.createElement('button');
+  undoPaste.type='button';undoPaste.id='rp-undo-paste';undoPaste.hidden=true;
+  undoPaste.innerHTML=say('rotate-ccw',15);
+  undoPaste.append(document.createTextNode(copy.undoPaste));
+  undoPaste.setAttribute('aria-controls',text.id);
+  undoPaste.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
+  $('rp-import').append(undoPaste);
+  let lastInput=null,pasteCheckpoint=null;
+  function forgetPaste(){
+    pasteCheckpoint=null;undoPaste.hidden=true;
+  }
+  undoPaste.onclick=()=>{
+    if(!pasteCheckpoint||state.busy||pendingAward||award.open)return;
+    const saved=pasteCheckpoint;
+    beforeExclusions=saved.before;
+    text.value=saved.value;
+    if(saved.sheet)text.dataset.sheet='1';else delete text.dataset.sheet;
+    if(saved.example)text.dataset.example='1';else delete text.dataset.example;
+    setList(saved.names,saved.example,false,true);
+    text.focus({preventScroll:true});
+    text.setSelectionRange(text.value.length,text.value.length);
+  };
+  text.addEventListener('keydown',e=>{
+    if(!pasteCheckpoint||state.busy||e.defaultPrevented||e.repeat||e.isComposing||e.shiftKey||e.altKey)return;
+    if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undoPaste.click()}
+  });
   function setList(list,example=false,updateText=true,keepExclusions=false){
     if(state.busy)return;
+    forgetPaste();
     if(!keepExclusions)beforeExclusions=null;
     applyList(list,example,updateText);
   }
@@ -734,6 +763,7 @@
     repeats.hidden=!extra;
     repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
+    lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions};
     const count=state.entries.length;tally.textContent=count;
     inspect.disabled=state.busy||!count;
     inspect.setAttribute('aria-label',count+' · '+oddsTitle);
@@ -756,7 +786,15 @@
     if(!text.dataset.example)text.setSelectionRange(text.value.length,text.value.length);
     pasteHere(e);if(e.defaultPrevented)text.scrollIntoView({block:'nearest'});
   });
-  text.oninput=()=>setList(paste.entries(text),false,false);
+  text.oninput=e=>{
+    const previous=e.inputType==='insertFromPaste'?lastInput:null;
+    setList(paste.entries(text),false,false);
+    if(previous&&!previous.example&&(previous.names.length||previous.before)&&
+        (previous.value!==text.value||previous.sheet!==lastInput.sheet)){
+      pasteCheckpoint=previous;
+      undoPaste.hidden=false;
+    }
+  };
   dup.onchange=()=>setList(state.raw,state.example,false,true);
   $('reset-list').onclick=()=>{if(!state.example&&state.entries.length>1&&!window.confirm(L[14]))return;setList([]);delete text.dataset.sheet;text.focus()};
   $('rp-sample').onclick=()=>{setList(sample,true);text.focus();text.select()};
@@ -822,6 +860,7 @@
   }
   function lock(busy){
     hidePeek();
+    if(busy)forgetPaste();
     state.busy=busy;
     query.disabled=ranges.disabled=busy;
     repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;
