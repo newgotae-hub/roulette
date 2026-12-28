@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Prevent score exports from silently dropping invalid values
+
+- When scores are included, return to the first malformed match score even if its editor was collapsed. Keep blank values optional, accept zero and allow names-only sharing. Checked 180 error and recovery cases and 144 sharing/privacy checks in 18 locales.
+
 ### Locate invalid and repeated ticket IDs in pasted lists
 
 - Jump to the exact editor line and select an invalid code, then step through the others. Repeated tickets remain valid and can be inspected without changing the list. Select only the first excess ID past 10,000. Checked 18 languages with blank lines, emoji, multiple errors and duplicate values.

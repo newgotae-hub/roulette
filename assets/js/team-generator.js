@@ -1247,8 +1247,31 @@
     return lines.join("\n");
   }
 
+  // Empty scores are optional. A typed but invalid score must not silently
+  // become an empty cell in a score-bearing export.
+  function checkExportScores(dialog){
+    if(!state.result)return false;
+    const group=state.memberScoreInputs.findIndex(values=>values.some(invalidScore));
+    if(group<0)return true;
+    const member=state.memberScoreInputs[group].findIndex(invalidScore);
+    if(dialog?.open)dialog.close();
+    if(!state.scoreEditorOpen){
+      const requested=includeScores.checked;
+      state.scoreEditorOpen=true;
+      renderSummary(state.result);
+      renderTeams(state.result);
+      includeScores.checked=requested;
+      updateActionState();
+    }
+    const field=ui.teamGrid.querySelector('[data-member-score-input="'+group+'-'+member+'"]');
+    field?.focus();
+    field?.select();
+    showToast(editorText.scoreError);
+    return false;
+  }
+
   function exportCsv() {
-    if (!state.result) return;
+    if (!state.result || (includeScores.checked&&!checkExportScores())) return;
     const scoreboard = computeScoreboard(state.result);
     const include=includeScores.checked;
     const rows = [["team_no", "team_label", "member_name", "score", "score_input", "team_size", "team_total", "mode", "generated_at", "member_match_score", "team_match_average", "team_match_total", "winner_status"]];
@@ -1305,7 +1328,7 @@
   includeScores.onchange=dismissManual;
 
   async function copyResults() {
-    if(!state.result)return;
+    if(!state.result||(includeScores.checked&&!checkExportScores()))return;
     dismissManual();
     const version=copyVersion;
     const text=includeScores.checked?buildPlainText(state.result):state.result.teams.map((team,i)=>
@@ -1588,7 +1611,7 @@
     editor = window.TeamEditor.mount({
       state, apply: applyChanges, teamLabel: formatTeamLabel, defaultLabel: defaultTeamLabel,
       countLabel: formatMemberCount, teamCount: formatTeamCount, scoreLabel: formatScoreText,
-      scoreboard: computeScoreboard, toast: showToast
+      scoreboard: computeScoreboard, toast: showToast, checkExportScores
     });
     loadState();
     renderSummary(null);

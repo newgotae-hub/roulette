@@ -6,7 +6,7 @@
   const t=JSON.parse($('copy').textContent);
   const lang=document.documentElement.lang,fmt=new Intl.NumberFormat(lang).format;
   const node=(tag,txt='')=>{const e=document.createElement(tag);e.textContent=txt;return e};
-  function mount({state,teamLabel,countLabel,scoreLabel,defaultLabel,teamCount,scoreboard,apply,toast}){
+  function mount({state,teamLabel,countLabel,scoreLabel,defaultLabel,teamCount,scoreboard,apply,toast,checkExportScores}){
     let groups,names,players,undo,chosen,buttons,order,hasRatings;
     const fx=window.PickFeedback;
     let recent=[];
@@ -248,18 +248,23 @@
       $('summary').textContent=teamCount(r.teams.length)+' · '+countLabel(r.parsed.players.length);
       preview();$('out').showModal();$('out').scrollTop=0;
     };
-    $('scores').onchange=preview;
+    function exportReady(){
+      if(!$('scores').checked||checkExportScores($('out')))return true;
+      $('scores').checked=false;
+      return false;
+    }
+    $('scores').onchange=()=>{if(exportReady())preview()};
     $('out').onclose=()=>$('preview').replaceChildren();
     $('close').onclick=()=>$('out').close();
     $('excel').onclick=()=>{
-      if(!state.result)return;
+      if(!state.result||!exportReady())return;
       try{
         window.PickWorkbook.download(sheet(),'randomly-pick-teams-'+Date.now());
         $('out').close();
       }catch{$('out').close();toast(t.fail)}
     };
     $('print').onclick=()=>{
-      if(!state.result)return;
+      if(!state.result||!exportReady())return;
       const {columns,rows}=sheet();
       const page=$('paper');
       page.replaceChildren(node('h1',document.getElementById('results-title').textContent),node('p',$('summary').textContent),table(columns,rows));
