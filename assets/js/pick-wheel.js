@@ -269,21 +269,42 @@
   if(nextTools)nextTools.panel=nextTools.attach({state,base,notify:message=>sayStatus(message,'error'),blocked:storageError});
   const records=window.RPRecords?.attach($('history-list'),()=>state.history.map(({name,time},i)=>[i+1,name,time,'',0]));
   const log=$('history-list'),back=document.createElement('button');
-  let removed=null;
+  function clearWinnerStatus(){
+    if($('winner-banner').dataset.tone==='winner'){
+      sayStatus(state.entries.length?renderString(copy.count,'count',state.entries.length):'');
+    }
+  }
+  const removals=[];
+  const clearLog=document.createElement('button');
+  const [clearLabel,clearQuestion]=copy.clearLog;
+  clearLog.id='rp-clear-history';clearLog.type='button';
+  clearLog.innerHTML=say('trash-2',15);
+  clearLog.append(document.createTextNode(clearLabel));
+  $('rp-history-title').after(clearLog);
+  clearLog.onclick=()=>{
+    const count=state.history.length;
+    if(state.busy||!count||!window.confirm(clearQuestion.replace('{n}',count.toLocaleString(lang))))return;
+    removals.push({items:state.history.splice(0),pos:0});
+    clearWinnerStatus();
+    history();back.focus({preventScroll:true});
+  };
   back.type='button';back.id='rp-undo-record';back.hidden=true;
   back.innerHTML=say('rotate-ccw',16);
   back.append(document.createTextNode(copy.undoRecord));
   log.before(back);
   log.setAttribute('role','group');log.setAttribute('aria-labelledby','rp-history-title');
   back.onclick=()=>{
-    if(!removed||state.busy)return;
-    const {item,pos}=removed;
-    state.history.splice(pos,0,item);removed=null;
+    if(!removals.length||state.busy)return;
+    const {items,pos}=removals.pop();
+    // New draws can follow a clear. Reinsert the old results before them.
+    state.history=state.history.slice(0,pos).concat(items,state.history.slice(pos));
     history();
-    log.children[state.history.length-pos-1]?.querySelector('button')?.focus();
+    log.children[state.history.length-pos-items.length]?.querySelector('button')?.focus();
   };
   function history(newWinner=false){
-    back.hidden=!removed;
+    back.hidden=!removals.length;
+    clearLog.hidden=!state.history.length;
+    clearLog.disabled=state.busy;
     log.tabIndex=state.history.length?0:-1;
     if(records)records.hidden=!state.history.length;
     const pane=log;
@@ -301,7 +322,8 @@
       row.lastChild.setAttribute('aria-label',copy.historyDeleteAria+' '+(i+1));row.lastChild.disabled=state.busy;
       row.lastChild.onclick=()=>{
         if(state.busy)return;
-        removed={item:state.history.splice(i,1)[0],pos:i};
+        if(i===state.history.length-1)clearWinnerStatus();
+        removals.push({items:state.history.splice(i,1),pos:i});
         history();back.focus({preventScroll:true});
       };
       if(newWinner&&i===state.history.length-1)row.classList.add('rp-new-record');
@@ -542,7 +564,7 @@
   }
   function lock(busy){
     state.busy=busy;
-    back.disabled=busy;
+    back.disabled=clearLog.disabled=busy;
     $('export-history').disabled=busy||!state.history.length;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
@@ -834,13 +856,13 @@
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
-      removed=null;state.palette=settings.palette;state.history=past;
+      removals.length=0;state.palette=settings.palette;state.history=past;
       setList(names,example);history();
     }
   });
   const planned=paste.fromChooser?.('wheel');
   if(planned){
-    state.history=[];
+    removals.length=0;state.history=[];
     setList(planned.names);history();
     document.dispatchEvent(new Event('rp:tool-handoff'));
   }

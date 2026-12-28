@@ -412,3 +412,5 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   #rp-odds th:first-child{width:35%}
 }
 #rp-list-title{display:inline-flex;align-items:center;gap:7px;min-width:0}
+#roulette #rp-clear-history[hidden]{display:none}
+#roulette #rp-clear-history{min-height:44px;margin-inline-start:auto;overflow-wrap:anywhere}

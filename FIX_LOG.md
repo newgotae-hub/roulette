@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Clear and recover wheel history
+
+- Confirm clearing the result log separately from the roster. Undo successive row removals and a full clear in the same tab, keeping subsequent draws and removing stale winner text. Forget undo data on import.
+
 ### Inspect next-spin odds
 
 - Open the active count to search grouped names, eligible tickets and next-spin probabilities in 18 languages. Search does not change odds or expose a saved list. Sync the shared German file size warning on number draw.
