@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep distinguishing ticket suffixes on the weighted dial
+
+- Fit weighted labels to the available arc and viewport, retaining grapheme clusters and ticket suffixes. Keep full names in details and results.
+
 ### Search inside large number draw rounds
 
 - Carry a matching ticket search into the round dialog. Display and copy only matching codes, including the manual clipboard fallback, without modifying any stored results.

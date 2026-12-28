@@ -28,8 +28,34 @@
     if(title)status.append(make('span','',title));
     if(text)status.append(make('bdi','',text));
   }
+  const graphemes=typeof Intl.Segmenter==='function'?new Intl.Segmenter(undefined,{granularity:'grapheme'}):null;
+  function wheelText(r,width,reserved){
+    const measure=s=>ctx.measureText(s).width<=width;
+    if(measure(r.label))return r.label;
+    const parts=graphemes?Array.from(graphemes.segment(r.label),v=>v.segment):Array.from(r.label);
+    // Preserve the trailing ticket number or distinguishing letters. Reserve
+    // literal labels before shortening, including ones drawn later on the dial.
+    const tail=r.label.match(/[\p{N}]{1,5}$/u)?.[0];
+    let keep=Math.min(parts.length-1,tail?Array.from(tail).length:3);
+    for(;keep>0;keep--){
+      const end=parts.slice(-keep).join('');
+      for(let n=Math.min(parts.length-keep-1,18);n>0;n--){
+        const value=parts.slice(0,n).join('').trimEnd()+'…'+end;
+        if(!reserved.has(value)&&measure(value)){
+          reserved.add(value);return value;
+        }
+      }
+    }
+    // A row reference is unambiguous even for visually identical long prefixes.
+    let code='#'+(r.i+1);
+    while(reserved.has(code))code='#'+code;
+    reserved.add(code);
+    return code;
+  }
   function styleWheel(){
     const tau=2*Math.PI;
+    const reserved=new Set(model.items.map(item=>item.label));
+    const minFont=Math.max(32,Math.min(54,1280*11/Math.max(wheel.clientWidth,250)));
     ctx.clearRect(0,0,1280,1280);
     ctx.save();ctx.translate(640,640);
     ctx.fillStyle='#edf2f7';ctx.beginPath();ctx.arc(0,0,639,0,tau);ctx.fill();
@@ -47,20 +73,21 @@
       const upside=Math.cos(mid+turns*tau)<-.001;
       ctx.translate(410,0);
       if(upside)ctx.rotate(Math.PI);
-      const detail=arc>.35,base=Math.min(detail?64:47,arc*265);
-      let size=base;
-      let name=arc>.14?r.label:String(r.i+1);
+      const detail=arc>=.5;
       const font=n=>'680 '+n+'px "Pretendard Variable",system-ui,sans-serif';
+      const maxSize=Math.min(63,arc*183);
+      const floor=Math.min(maxSize,minFont);
+      let size=maxSize;
       ctx.font=font(size);
-      while(size>30&&ctx.measureText(name).width>370){size-=2;ctx.font=font(size)}
-      if(ctx.measureText(name).width>370){
-        let chars=Array.from(name);
-        while(chars.length>1&&ctx.measureText(chars.join('')+'…').width>370)chars.pop();
-        name=chars.join('')+'…';
+      const narrow=arc<.16;
+      if(!narrow&&size>floor){
+        size=Math.max(floor,Math.min(size,size*374/Math.max(1,ctx.measureText(r.label).width)));
+        ctx.font=font(size);
       }
-      ctx.fillText(name,0,detail?-25:0);
+      const name=narrow?String(r.i+1):wheelText(r,378,reserved);
+      ctx.fillText(name,0,detail?-24:0,378);
       if(detail){
-        ctx.globalAlpha=.85;ctx.font=font(41);ctx.fillText(pct(r.units/model.total),0,39);
+        ctx.globalAlpha=.88;ctx.font=font(42);ctx.fillText(pct(r.units/model.total),0,36,360);
       }
       ctx.restore();
     }
@@ -408,5 +435,8 @@
   }
   restore(fromWheel||resume||{rows:sample(),example:true,duration:5,history:[]});
   if(fromWheel)document.dispatchEvent(new Event('rp:tool-handoff'));
+  if(typeof ResizeObserver==='function'){
+    new ResizeObserver(()=>{if(!busy)styleWheel()}).observe(wheel);
+  }
   if(document.fonts)document.fonts.ready.then(()=>{if(!busy)styleWheel()});
 })();
