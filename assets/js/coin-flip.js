@@ -179,6 +179,7 @@
     const players=participants.map(input=>table.clean(input.value));
     lock(true);
     setBanner(labels.flipping);
+    $('heads-count').textContent=$('tails-count').textContent='–';
     document.dispatchEvent(new Event('rp:tool-start'));
     const sides=Array.from({length:n},()=>randomBit()?2:1);
     const heads=sides.filter(value=>value===1).length,tails=n-heads;
@@ -203,6 +204,7 @@
     const n=Number(count.value);
     $('count-value').textContent=number.format(n)+(lang==='ko'?'개':'');
     stage.build(n);
+    $('heads-count').textContent=$('tails-count').textContent=number.format(0);
     setBanner(labels.bannerReady);
   }
   function updateDuration(){

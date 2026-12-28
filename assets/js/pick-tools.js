@@ -214,13 +214,16 @@
       update();
     }
     if (isCoin) {
-      const winner = node('output', 'rp-match');
-      controls.lastElementChild.append(winner);
+      // The live banner is replaced for every toss or count change.
+      // Keep the winner beside its counts, never in the next round's setup.
+      const winner=node('bdi','rp-match');
+      winner.dataset.clarityMask='true';
       for(const input of [id('odd-player'),id('even-player')])input.setAttribute('aria-describedby','odd-even-name-label cn-help cn-notice');
       document.addEventListener('rp:coin-result', event => {
         const odd = event.detail.heads % 2;
         const name = id((odd ? 'odd' : 'even') + '-player').value.trim();
         winner.textContent = [copy[odd ? 2 : 3], name].filter(Boolean).join(' · ');
+        banner.append(' · ',winner);
         const history = id('history-list');
         history.scrollTop = history.scrollHeight;
       });

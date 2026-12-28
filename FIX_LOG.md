@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Coin winner placement
+
+- Keep the parity and optional winning name with the toss counts, clear stale counts between tosses, and prevent long player names from moving the mobile action. Keep result events numeric only.
+
 ### Ladder copy fallback
 
 - Keep revealed names and results in two columns when clipboard permission is unavailable. Quote embedded quotes, guard spreadsheet formulas and clear stale selections. Localize copy status and reuse the ladder dictionary for undo.

@@ -132,3 +132,12 @@ body:is([data-rp-page=dice],[data-rp-page=coinflip]) .rp-stage-action{min-width:
   #dice-stage-panel .ds-totals{gap:3px 10px}
   #dice-stage-panel #ds-target span{min-height:40px}
 }
+
+/* A long team name must not move the toss button under a second tap. */
+#coin-stage-panel #banner{max-width:100%;overflow-wrap:anywhere}
+@media(max-width:720px){
+  #coin-stage-panel #banner{order:1;min-height:22px}
+}
+@media(min-width:721px){
+  #coin-stage-panel #banner{height:66px;overflow:auto;align-content:center;line-height:22px}
+}
