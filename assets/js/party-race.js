@@ -111,6 +111,10 @@
       path([[x-11,y-2],[x,y+2,x+11,y-2],[x+11,y+3],[x,y+7,x-11,y+3]],paper);
       oval(x-4,y-6,3,2,'#fff8cf');
     }
+    // The same cross section drives the ropes, the current and contact limits.
+    const squeeze=x=>clamp((x-378)/185);
+    const bank=x=>264-213*squeeze(x);
+    const sizeAt=x=>scale*(1-.46*squeeze(x));
     const river=cache(W,H,()=>{
       g.fillStyle=shade(35,605,'#079ba8','#26cfd1','#12b7ca','#1ecad3','#099cae');g.fillRect(0,0,W,H);
       for(let i=0;i<38;i++){
@@ -126,10 +130,10 @@
         path([[x-20,290],[x+3,320],[x-20,350]],null,'#f1ffff35',12);
       }
       g.save();g.globalAlpha=.92;
-      for(let i=0;i<44;i++)for(let j=0;j<2;j++){
+      for(let i=18;i<26;i++)for(let j=0;j<2;j++){
         g.fillStyle=(i+j)%2?paper:ink;g.fillRect(line-12+12*j,56+i*12,12,12);
       }
-      g.restore();shore(false);shore(true);buoy(line,56);buoy(line,584);
+      g.restore();shore(false);shore(true);
       for(const y of [94,564]) {
         oval(16,y,21,10,'#098b83');oval(16,y-3,20,10,'#73dd72');oval(21,y+6,10,4,'#a2ef8a');
         oval(777,y-9,14,6,'#088f88');oval(777,y-11,14,6,'#74d56f');
@@ -208,12 +212,12 @@
     function spawnWave(t) {
       // A moving current is placed upstream; only contact with its mouth transfers momentum.
       const candidates=ducks.filter(d=>d.finish===null && d.cooldown<.12 && d.x<line-42 &&
-        !waves.some(w=>w.age<.72 && Math.abs(w.y-d.home)<w.radius && w.x>d.x-45));
+        !waves.some(w=>w.age<.72 && Math.abs(w.y-d.y)<w.radius && w.x>d.x-45));
       if(!candidates.length)return;
       const d=candidates[Math.floor(rnd()*candidates.length)];
       const whirl=waveCount++===0||rnd()<.49*(1-ease((t-7.5)/2));
       const radius=Math.min(31,Math.max(9,pitch*.43));
-      waves.push({x:Math.min(line-12,d.x+66+rnd()*45),y:d.home,radius,
+      waves.push({x:Math.min(line-12,d.x+66+rnd()*45),y:d.y,radius,
         vx:-42-rnd()*42,whirl,age:0,phase:rnd()*TAU,hit:new Set()});
     }
     function collide(d,w) {
@@ -250,6 +254,25 @@
         p.x+=p.vx*stepTime;p.y+=p.vy*stepTime;
         if(p.life<=0)drops.splice(i,1);
       }
+      // Pressure in the throat slows a trailing duck and transfers momentum
+      // before integration, so contacts cannot award an artificial finish.
+      for(let i=0;i<ducks.length;i++){
+        const a=ducks[i];
+        if(a.finish!==null||a.x<376)continue;
+        for(let j=i+1;j<ducks.length;j++){
+          const b=ducks[j];
+          if(b.finish!==null||b.x<376)continue;
+          const gap=30*(sizeAt(a.x)+sizeAt(b.x));
+          const dx=a.x-b.x,dy=a.y-b.y;
+          if(Math.abs(dx)>=gap||Math.abs(dy)>=gap)continue;
+          const dist=Math.hypot(dx,dy)||.001;
+          if(dist>=gap)continue;
+          const nx=dx/dist,ny=dy/dist;
+          const closing=(b.vx-a.vx)*nx+(b.vy-a.vy)*ny;
+          const kick=Math.max(0,closing*.44+(gap-dist)*12*stepTime);
+          a.vx+=kick*nx;b.vx-=kick*nx;a.vy+=kick*ny;b.vy-=kick*ny;
+        }
+      }
       const crossings=[];
       let distance=0;
       for(const d of ducks){
@@ -275,8 +298,17 @@
           d.vx+=(12*(line+83-d.x)-7*d.vx)*stepTime;
           d.x+=d.vx*stepTime;
         }
-        d.vy+=((d.home-d.y)*47-7*d.vy+Math.min(150,2*pitch)*Math.sin(t*3+d.a))*stepTime;
+        const narrow=squeeze(d.x);
+        const target=320+(d.home-320)*(1-.93*narrow);
+        d.vy+=((target-d.y)*47-7*d.vy+Math.min(150,2*pitch)*Math.sin(t*3+d.a))*stepTime;
         d.y+=d.vy*stepTime;
+        const clearance=bank(d.x)-28*sizeAt(d.x)-5;
+        if(narrow>0&&d.finish===null&&Math.abs(d.y-320)>clearance){
+          const side=Math.sign(d.y-320);
+          d.y=320+side*clearance;
+          d.vy=-side*Math.abs(d.vy)*.38;
+          if(d.vx>0)d.vx*=.975;
+      }
         if(d.z>0||d.vz>0){
           d.vz-=550*stepTime;d.z+=d.vz*stepTime;
           if(d.z<=0){
@@ -315,7 +347,17 @@
           if(p.z>.86)path([[x-w*1.3,y+6],[x-w*.6,y+5]],null,'#e5ffffac',2.5);
         }
       }
-      for(const y of [56,584])buoy(line,y+Math.sin(t*3));
+      for(const side of [-1,1]){
+        const edge=x=>320+side*bank(x);
+        const route=[[378,edge(378)],[563,edge(563)],[line,edge(line)]];
+        path([...route,[line,edge(378)]],'#10577569');
+        path(route,null,ink,10);path(route,null,paper,6);
+        for(let i=0;i<=9;i++){
+          const x=i<7?378+i*185/7:563+(i-7)*38;
+          oval(x,edge(x),6,6,i%2?sun:'#f56832',ink,1.6);
+        }
+        buoy(line,edge(line)+Math.sin(t*3));
+    }
     }
     const font = '"Pretendard Variable", sans-serif';
     const textCache=new Map();
@@ -398,6 +440,7 @@
       g.restore();
     }
     function drawDuck(d,t) {
+      const scale=sizeAt(d.x);
       const x=d.x-38*scale,y=d.y+30*scale;
       if(d.boost>0){
         g.save();g.globalAlpha=d.boost;
@@ -407,7 +450,7 @@
         }
         g.restore();
       }
-      const rendered=Math.max(scale,.185*ease(t/3));
+      const rendered=Math.max(scale,.15*ease(t/3));
       g.save();g.translate(x,y-28*scale-d.z*Math.min(scale,1));g.rotate(d.angle);g.scale(rendered,rendered);
       g.drawImage(d.tile,-46,-43,92,80);g.restore();
       spray(x,y,scale,t,d.a);
@@ -469,13 +512,12 @@
         water(t);
         for(const w of waves)drawWave(w);
         const anchor=cols>1?Math.min(...ducks.map(d=>d.x)):0;
-        if(cols>1){
-          for(const d of ducks){
-            const left=anchor-38*scale-40*scale-39-(d.lane%cols)*70;
-            path([[left,d.home],[d.x-71*scale,d.y]],null,'#e7ffffb5',1);
-          }
-        }
-        for(const d of ducks)wake(d.x-38*scale,d.y+30*scale,scale,t,d.a);
+        for(const d of ducks){
+          const size=sizeAt(d.x);
+          const left=cols>1?anchor-78*scale-39-(d.lane%cols)*70:d.x-79*scale;
+          if(cols>1||d.x>378)path([[left,d.home],[d.x-64*size,d.y]],null,'#edffffd6',1.5);
+          wake(d.x-38*size,d.y+30*size,size,t,d.a);
+    }
         for(const d of ducks)drawDuck(d,t);
         for(const p of drops){
           g.save();g.globalAlpha=clamp(p.life*5);
@@ -483,7 +525,7 @@
         }
         for(const d of ducks){
           const x=d.x-38*scale, finished=d.finish!==null;
-          if(!dense)drawTag(d,Math.max(125,x-41*scale),d.y,false,finished);
+          if(!dense)drawTag(d,Math.max(125,x-41*scale),d.home,false,finished);
           else {
             const slot=d.lane%cols;
             const labelX=Math.max(38,(cols>1?anchor-38*scale:x)-40*scale-39-slot*70);

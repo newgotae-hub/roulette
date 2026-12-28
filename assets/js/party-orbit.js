@@ -27,7 +27,8 @@
         const prev=g.a;
         g.a=g.base+g.omega*t+.48*Math.sin(2.15*t);
         const lastGap=g.gap;
-        g.gap=Math.min(Math.PI,.44+.075*Math.sin(3*t+i)+Math.max(0,t-5-i)*.22+Math.max(0,t-10)*.27);
+        g.gap=g.R===outer?(r+width+23)/outer+.024*Math.sin(3*t)+Math.min(.135,Math.max(0,t-7)*.03)
+          :Math.min(Math.PI,.44+.075*Math.sin(3*t+i)+Math.max(0,t-5-i)*.22+Math.max(0,t-10)*.27);
         g.tips=[-1,1].map(d=>{
           const a=g.a+d*g.gap,x=g.R*Math.cos(a),y=g.R*Math.sin(a),v=((g.a-prev)+d*(g.gap-lastGap))/dt;
           return [cx+x,cy+y,-v*y,v*x];
@@ -42,6 +43,13 @@
         if(v<.1){ b.vx=b.speed;return }
         const target=b.speed+Math.min(85,t*5),k=(target/v-1)*.054;
         b.vx+=k*b.vx;b.vy+=k*b.vy;
+        // A rotating outflow builds late. The outer rim stays solid.
+        if(t>8){
+          const g=rims.at(-1),a=g.a+.23*g.omega;
+          const pull=Math.min(1,(t-8)/6)*dt;
+          b.vx+=((cx+400*Math.cos(a)-b.x)*9-2*b.vx)*pull;
+          b.vy+=((cy+400*Math.sin(a)-b.y)*9-2*b.vy)*pull;
+        }
       },
       collide(b){
         for(const g of rims){

@@ -5,6 +5,7 @@ global.window=global;
 require('../assets/js/party-physics');
 require('../assets/js/party-marble');
 const nset=[2,8,16,30,60],runs=process.argv.includes('--wide')?40:12;
+let remixes=0;
 let boosts=0,lateChanges=0;
 let tests=0,finishers=0,replays=0,longest=0,changes=0,contacts=0;
 const firstTime=[];
@@ -16,9 +17,22 @@ for(const n of nset){
     const w=PartyGames.marble(config);
     A.equal(w.arrivals.length,0);
     const stamps=new Map();
-    let last=0,leader;
+    let last=0,leader,firstIn;
     while(!w.done&&w.time<44){
       w.step();
+      for(const p of w.paths)for(const b of w.bodies){
+        if(b.y<p.start||b.y>=p.end)continue;
+        for(const e of p.edges){
+          if(b.y<e.y||b.y>=e.Y)continue;
+          const edge=e.x+(e.X-e.x)*(b.y-e.y)/(e.Y-e.y);
+          A.ok((b.x-edge)*e.side<=0,'Escaped the canyon');
+        }
+      }
+      if(!firstIn && w.lock.entered)firstIn=w.bodies.find(b=>b.inBowl)?.entry;
+      if(w.time<w.lock.openAt){
+        A.equal(w.lock.half,0);
+        A.ok(!w.bodies.some(b=>b.y>=3680),'Marble bypassed the sealed gate');
+      }
       if (!leader) leader=w.bodies.filter(b=>b.y>=2810).sort((a,b)=>b.y-a.y)[0]?.entry;
       if(w.time>8&&Math.round(w.time/w.dt)%24===0){
         const {gate,bumpers,jets}=w.obstacles();
@@ -39,6 +53,10 @@ for(const n of nset){
     }
     A.ok(w.done,'Stalled at '+n+' / '+seed);
     A.equal(w.arrivals.length,n);A.equal(stamps.size,n);A.equal(w.progress,1);
+    A.equal(w.lock.entered,n);
+    A.ok(w.lock.openAt-w.lock.start>=4.2-1e-8&&w.lock.openAt-w.lock.start<=7.5+1e-8);
+    A.ok(w.arrivals[0].time>w.lock.openAt);
+    if(firstIn!==w.arrivals[0].entry)remixes++;
     if(leader!==w.arrivals[0].entry)lateChanges++;
     boosts+=w.bodies.filter(b=>b.boost).length;
     const early=w.bodies.slice().sort((a,b)=>a.half-b.half);
@@ -60,6 +78,7 @@ for(const n of nset){
   }
   firstTime.push([n,Number((first/runs).toFixed(2)),overtakes]);changes+=overtakes;
 }
+A.ok(remixes>0&&remixes<tests);
 A.ok(boosts>0&&lateChanges>0&&lateChanges<tests);
 A.ok(contacts>0&&changes>0&&changes<tests);
-console.log('Alpine course',{tests,finishers,replays,changes,contacts,boosts,lateChanges,longest,firstTime});
+console.log('Alpine course',{tests,finishers,replays,changes,contacts,boosts,lateChanges,remixes,longest,firstTime});

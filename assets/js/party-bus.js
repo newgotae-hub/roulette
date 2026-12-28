@@ -27,7 +27,7 @@
     const pegs = field.map(([y, xs], row) => xs.map((x, i) => {
       const rotor = row === 2 && (x === 210 || x === 590);
       const star = (row === 0 && (i === 1 || i === 5)) || (row === 2 && i === 3);
-      return {x, y, row, rotor, star, r: rotor ? 15 : star ? 19 : 9};
+      return {x, y:row===2&&i===3?280:y, row, rotor, star, r: rotor ? 15 : star ? 19 : 9};
     }));
     const balls = entries.map((entry,idx)=>{
       const line = Math.floor(idx / cols), last = line === rows - 1;
@@ -188,11 +188,11 @@
       for (const dir of [1, -1]) {
         c.save(); if (dir === -1) { c.translate(800, 0); c.scale(-1, 1); }
         if(t<=8)rail(34, 164, 86, 224, '#ffbb38');
-        rail(54, 364, 340, 454, '#21bfa4', true);
-        rect(350, 454, 15, 53, 6, '#e3f5ff', ink, 3);
-        for (let j = 0; j < 4; j++) rect(350, 457 + j * 11, 14, 6, 0, '#567c9d', null);
-        disc(357, 452, 11, closed ? coral : '#43ed8a', ink, 3);
-        disc(354, 449, 3, cream, null);
+        rail(38, 364, 366, 454, '#21bfa4', true);
+        rect(357, 454, 18, 52, 6, '#e3f5ff', ink, 3);
+        for (let j = 0; j < 4; j++) rect(358, 459 + j * 10, 16, 6, 0, '#567c9d', null);
+        disc(366, 454, 11, closed ? coral : '#43ed8a', ink, 3);
+        disc(363, 451, 3, cream, null);
         c.restore();
       }
       for (const row of pegs) for (const p of row) {

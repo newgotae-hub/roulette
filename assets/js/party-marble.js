@@ -2,7 +2,7 @@
    and painter do not consume its RNG. Positive y is downhill. */
 (() => {
   'use strict';
-  const W=800,H=640,L=62,R=738,START=185,MID=1610,END=3490;
+  const W=800,H=640,L=62,R=738,START=185,MID=1610,ENTRY=3280,DOOR=3680,END=4440;
   const {world,clamp}=window.PartyPhysics;
   const tau=2*Math.PI,lerp=(a,b,u)=>a+(b-a)*u;
   const ease=n=>{const t=clamp(n,0,1);return t*t*(3-2*t)};
@@ -34,17 +34,41 @@
       base:1.6+random()*1.1,omega:0,scale:1,arms:[],hit:-1}));
     const ribs=[
       [50,275,132,326],[750,275,668,326],
-      [54,566,205,667],[746,566,595,667],
-      [401,647,306,710],[399,647,494,710],
       [58,1088,132,1162],[742,1088,668,1162],
       [146,1826,216,1775],[654,1826,584,1775],
-      [54,2038,226,2145],[746,2038,574,2145],
-      [286,2284,400,2224],[400,2224,514,2284],
       [55,2670,222,2744],[745,2670,578,2744]
     ].map(([x,y,X,Y])=>({x,y,X,Y,scale:1,endX:X,endY:Y}));
+    // Continuous paired rails. Each row specifies y, lane centre and half-width
+    // measured to the rail axes. Rendering and collision use the same segments.
+    const runs=[
+      [[540,400,348],[716,345,57],[792,366,57],[856,390,92]],
+      [[2035,400,348],[2215,465,53],[2305,430,53],[2350,420,93]],
+      [[DOOR,400,104],[3780,370,54],[3860,318,48],[3950,322,91],
+       [4060,450,65],[4130,498,45],[4200,470,59],[4300,395,47],[END,400,128]]
+    ];
+    const paths=runs.map(rows=>({rows,edges:[],start:rows[0][0],end:rows.at(-1)[0]}));
+    function banks(t){
+      for(const path of paths){
+        const late=path.start===DOOR;
+        const clear=late?ease((t-lock.openAt-4)/2):ease((t-8-path.start/190)/2);
+        let j=0;
+        for(const side of [-1,1]){
+          let last;
+          for(const [y,c,h] of path.rows){
+            const x=c+side*(h+(y===DOOR?0:Math.min(50,348-h)*clear));
+            if(last){
+              const edge=path.edges[j]??={};
+              Object.assign(edge,{x:last.x,y:last.y,X:x,Y:y,side});
+              j++;
+            }
+            last={x,y};
+          }
+        }
+      }
+    }
     const pins=[];
-    for(const [y,count] of [[292,3],[560,2],[835,4],[1122,3],[1507,4],
-      [1705,4],[2093,3],[2375,2],[2636,3]]){
+    for(const [y,count] of [[292,3],[1122,3],[1507,4],
+      [1705,4],[2395,2],[2636,3]]){
       for(let i=0;i<count;i++){
         const gap=count===3?132:count===4?137:122;
         pins.push({x:400+(i-(count-1)/2)*gap,y:y+16*(i%2),r:count===3?18:16,hit:-1,scale:1});
@@ -53,8 +77,8 @@
     // Rolling snowballs have a continuous position and a moving contact surface.
     // Different cycles meet different groups. A hit is counted once per pass.
     const snow=[
-      [751,35,244],[1195,42,265],[1579,32,322],[1840,35,267],
-      [2183,42,347],[2433,36,306],[2700,40,279]
+      [1195,42,265],[1579,32,322],[1840,35,267],
+      [2470,36,306],[2700,40,279]
     ].map(([y,r,speed],i)=>({y,home:y,r,speed,sign:direction*(i%2?-1:1),
       phase:random(),pass:0,x:0,dy:0,scale:1,hit:-1,seen:new Set()}));
     // The final chute is driven by a shared clock. No per-player catch-up forces.
@@ -65,8 +89,45 @@
       base:2.45,omega:0,scale:1,arms:[],hit:-1});
     const bumpers=[-1,1].map(side=>({side,phase:random()*tau,y:2948,r:32,hit:-1}));
     const jaws=[-1,1].map(side=>({side,x:side<0?L:R,y:3010,Y:3250,r:11,hit:-1}));
-    const jets=[-1,1].map(side=>({side,y:3370,hit:-1}));
+    const jets=[-1,1].map(side=>({side,y:4350,hit:-1}));
+    // A shared holding bowl, triggered by physical crossings only. The start
+    // sequence is bounded even if the next marble is far up the course.
+    const lock=w.lock={start:Infinity,openAt:Infinity,half:0,entered:0,hit:-1};
+    const batch=Math.min(n,Math.max(3,Math.ceil(n/8)));
+    const mixer={x:400,y:3556,length:87,count:3,angle:weather,phase,sign:-direction,
+      base:4.1,omega:0,scale:1,arms:[],hit:-1};
+    rotors.push(mixer);
+    function arm(t){
+      lock.entered++;
+      if(lock.entered===1){
+        lock.start=t;
+        lock.openAt=t+7.5;
+      }
+      if(lock.entered===batch){
+        lock.openAt=Math.min(lock.openAt,Math.max(lock.start+4.2,t+1.65));
+      }
+    }
+    function bowl(b,t){
+      for(const side of [-1,1]){
+        const edge=400+side*104;
+        rail(b,400+side*338,3420,edge,DOOR,11,.48);
+        const tip=400+side*lock.half;
+        // A horizontal sliding bar has zero normal speed along its flat face.
+        const x=clamp(b.x,Math.min(tip,edge),Math.max(tip,edge));
+        const hit=contact(b,x,DOOR,11,.56,x===tip?side*lock.speed:0,0);
+        if(hit>0&&b.y<DOOR&&t<lock.openAt){
+          // Shared spring plate launches entrants back into the paddle.
+          b.vy=-335;
+          b.vx+=155*Math.sin(5*t+phase);
+          lock.hit=t;
+        }
+      }
+    }
     function chute(t){
+      const age=t-lock.openAt;
+      const half=(r+15)*ease(age/.24)+(104-r-15)*ease((age-2.2)/1.8);
+      lock.speed=(half-lock.half)/dt;
+      lock.half=half;
       const k=phase+2.65*t, wave=3.85*t+weather;
       // As the sweeps wind down, the jaws retract to clear even a packed field.
       const release=ease((t-22)/3);
@@ -82,21 +143,21 @@
         p.scale=1-ease((t-19)/2);
       }
       for(const p of jets){
-        p.x=400+p.side*(115+57*Math.cos(k+.9));
+        p.x=400+p.side*(63+17*Math.cos(k+.9));
       }
     }
     const shrink=(y,t)=>1-ease((t-5-y/210)/1.1);
     function scenery(t){
-      chute(t);
+      chute(t);banks(t);
       for(const p of pins)p.scale=shrink(p.y,t);
       for(const p of ribs){
         p.scale=shrink(p.y,t);
         p.endX=lerp(p.x,p.X,p.scale);p.endY=lerp(p.y,p.Y,p.scale);
       }
       for(const p of rotors){
-        // The final rotor stays in play. It has open routes on both sides.
-        p.scale=p.y===2798?1:shrink(p.y,t);
+        p.scale=p===mixer?1-ease((t-lock.openAt-1.3)/2.1):p.y===2798?1:shrink(p.y,t);
         p.omega=p.sign*(p.base+3.75*Math.cos(p.phase+2.2*t));
+        if(p===mixer)p.omega=p.sign*6.4*Math.cos(2.6*t+phase);
         if(t)p.angle+=p.omega*dt;
         p.arms.length=0;
         for(let i=0;i<p.count;i++){
@@ -119,6 +180,8 @@
         const wind=direction*(148*Math.sin(t*2.2+weather)+92*Math.cos(.008*b.y+weather+t));
         b.vx=b.vx*.996+wind*dt;
         b.vy=b.vy*.994+645*dt;
+        // Packed snow in the bends dissipates energy as marbles rub against it.
+        if(b.y>DOOR&&b.y<4300){b.vy*=.983;b.vx*=.991}
         b.spin+=dt*(b.vx+.36*b.vy)/b.r;
       },
       collide(b,t){
@@ -152,9 +215,18 @@
             const u=clamp(((b.x-p.x)*dx+(b.y-p.y)*dy)/(dx*dx+dy*dy),0,1);
             if(contact(b,p.x+u*dx,p.y+u*dy,p.r,.29,u*p.vx,0)>35)p.hit=t;
           }
+          if(b.y>3370&&b.y<DOOR+40)bowl(b,t);
           // Only a crossing triggers a boost, never both solver passes.
           for(const p of jets)if(!b.boost&&b.oy<p.y&&b.y>=p.y&&Math.abs(b.x-p.x)<=45){
             b.vy=Math.max(540,b.vy);b.boost=true;p.hit=t;
+          }
+        }
+        for(const path of paths){
+          if(b.y<path.start-32||b.y>path.end+32)continue;
+          for(const e of path.edges){
+            if(b.y<e.y-32||b.y>e.Y+32)continue;
+            rail(b,e.x,e.y,e.X,e.Y,10,.20);
+            if(e.Y===path.end&&path.end!==END)rail(b,e.X,e.Y,e.side<0?L:R,e.Y,10,.23);
           }
         }
         const left=L+b.r,right=R-b.r;
@@ -163,6 +235,7 @@
         if(b.y<35+b.r){b.y=35+b.r;b.vy=Math.abs(b.vy)*.34}
       },
       sensor(b){
+        if(!b.inBowl&&b.oy<ENTRY&&b.y>=ENTRY){b.inBowl=true;arm(w.time)}
         if(!Number.isFinite(b.half)&&b.oy<MID&&b.y>=MID)b.half=w.time-dt+dt*(MID-b.oy)/(b.y-b.oy);
         return b.oy<END&&b.y>=END?(END-b.oy)/(b.y-b.oy):-1;
       },
@@ -178,16 +251,18 @@
         if(!Number.isFinite(b.arrival)||w.time-b.arrival<.7)target=Math.max(target,b.y);
         if(b.entry.id===w.follow&&w.time-b.arrival<1)chosen=b.y;
       }
-      const focus=chosen>=0?chosen:target>=0?target:END;
+      const groupView=lock.entered&&w.time<lock.openAt;
+      const focus=chosen>=0?chosen:groupView?3550:target>=0?target:END;
       const shift=clamp(focus-380,0,END-417)-w.camera;
       w.camera+=clamp(.092*shift,-8.1,8.1);
     };
     w.end=END;w.mid=MID;
     Object.defineProperty(w,'progress',{get:()=>.84*clamp((Math.max(...bodies.map(b=>b.y))-START)/(END-START),0,1)+.16*w.arrivals.length/n});
-    const state={w,rotors,ribs,pins,snow,bodies,course,bumpers,jaws,jets};
+    const state={w,rotors,ribs,pins,snow,bodies,course,bumpers,jaws,jets,paths};
     w.draw=ctx=>draw(ctx,state);
     w.follow=-1;
-    w.obstacles=()=>({gate:jaws.map(p=>[p.X,p.Y,p.vx]),bumpers:bumpers.map(p=>[p.x,p.y,p.r*p.scale]),
+    w.paths=paths;
+    w.obstacles=()=>({paths:paths.map(p=>p.edges.map(e=>[e.x,e.y,e.X,e.Y])),lock:{...lock},gate:jaws.map(p=>[p.X,p.Y,p.vx]),bumpers:bumpers.map(p=>[p.x,p.y,p.r*p.scale]),
       jets:jets.map(p=>[p.x,p.y]),rotors:rotors.filter(p=>p.scale>0).map(p=>[p.x,p.y,p.angle,p.omega]),
       snow:snow.filter(p=>p.scale>0).map(p=>[p.x,p.y,p.r*p.scale,p.speed*p.sign])});
     return w;
@@ -357,6 +432,39 @@
     }
   }
   const visible=(cam,y,size)=>y+size>=cam-4&&y-size<=cam+H+4;
+  function drawLock(c,t,lock){
+    const y=DOOR,active=t>=lock.start,open=t>=lock.openAt;
+    const light=open?'#24d7a3':active?'#ffb021':'#ec5448';
+    for(const side of [-1,1]){
+      const edge=400+104*side,wall=400+338*side,lip=400+lock.half*side;
+      poly(c,[wall,3420,edge,y,edge,y+30,wall,y+30],'#a1cadf94');
+      for(let i=1;i<=3;i++)strip(c,wall-side*(19+i*48),3460+i*53,wall-side*(38+i*48),3510+i*53,6,'#e8fbff');
+      strip(c,wall,3426,edge,y+6,24,'#2b547a55');
+      strip(c,wall,3420,edge,y,23,navy);
+      strip(c,wall,3420,edge,y,16,'#247aa6');
+      strip(c,wall,3416,edge,y-4,4,'#7de6f5');
+      disk(c,wall,3420,14,navy);disk(c,wall,3420,8,'#fff');
+      strip(c,edge,y,lip,y,23,navy);
+      strip(c,edge,y,lip,y,16,t-lock.hit<.13?'#fff':open?'#00866f':coral);
+      for(let x=lock.half+13;x<100;x+=21)strip(c,400+side*(x-5),y+5,400+side*x,y-5,5,'white');
+      disk(c,edge,y,16,navy);disk(c,edge,y,10,light);
+      disk(c,lip,y,10,navy);disk(c,lip,y,6,light);
+      // Light up in sequence just before the two bars part.
+      const x=400+side*226;
+      box(c,x-57,y-29,114,48,13,navy);
+      for(let i=0;i<3;i++){
+        const lit=open||lock.openAt-t<=(3-i)*.54;
+        disk(c,x+side*(i-1)*32,y-5,10,lit?light:'#476580');
+      }
+    }
+    if(!open){
+      const jump=Math.max(0,1-(t-lock.hit)*4)*12;
+      for(let i=0;i<2;i++){
+        const v=y+33+i*13-jump;
+        strip(c,383,v,400,v-9,6,coral);strip(c,400,v-9,417,v,6,coral);
+      }
+    }
+  }
   function finalPass(c,t,bumpers,jaws,jets){
     // Painted chevrons follow the same bodies and sensor strips as the solver.
     for(const p of jets){
@@ -398,8 +506,29 @@
       c.restore();
     }
   }
-  function hardware(c,{w,rotors,ribs,pins,snow,bumpers,jaws,jets}){
+  function canyon(c,path){
+    for(const e of path.edges){
+      const {x,y,X,Y,side}=e;
+      const bank=side<0?L:R;
+      poly(c,[bank,y,x,y,X,Y,bank,Y],'#8bbbd5');
+      poly(c,[x,y,X,Y,X+side*31,Y,x+side*31,y],'#c1e6f5');
+      if(Math.abs(x-bank)>90)fir(c,(x+bank)/2,y+38,.69);
+    }
+    for(const e of path.edges){
+      const {x,y,X,Y}=e;
+      strip(c,x,y,X,Y,21,navy);
+      strip(c,x,y,X,Y,15,'#14648c');
+      const parts=Math.ceil(Math.hypot(X-x,Y-y)/40);
+      for(let i=0;i<parts;i++){
+        const a=i/parts,b=(i+.43)/parts;
+        strip(c,lerp(x,X,a),lerp(y,Y,a),lerp(x,X,b),lerp(y,Y,b),11,'#e4faff');
+      }
+    }
+  }
+  function hardware(c,{w,rotors,ribs,pins,snow,bumpers,jaws,jets,paths}){
     const t=w.time,cam=w.camera;
+    for(const path of paths)if(path.start<cam+H+16&&path.end>cam-16)canyon(c,path);
+    if(cam+H>=3400)drawLock(c,t,w.lock);
     if(cam+H>=2900)finalPass(c,t,bumpers,jaws,jets);
     for(const p of ribs){
       if(p.scale<.01||!visible(cam,p.y,128))continue;

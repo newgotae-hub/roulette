@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-28
 
+### Physical finish bottlenecks in all five picker games
+
+- Add two midcourse chutes and a 760-unit winding run after a shared spring gate in Snow Run. Narrow the bus boarding ramp, stall entrances, duck channel and final moving ring. Keep actual crossings, capacity rules and replay order. Version the shared scripts on all 18 locales. Check walls, early escapes and replay in scripts/check-marble.js --wide and scripts/check-party-races.js.
+
 ### Snow Run final pass
 
 - Retire Wobble Bridge, keep the random-order worksheet and route, and lead the five-game picker with Snow Run in 18 locales. Add moving bumpers, a spinner, a shifting bottleneck and acceleration strips before the finish. Check real finishes and replay order with scripts/check-marble.js --wide.

@@ -15,7 +15,7 @@
     const fade=(v)=>{const p=clamp(v);return p*p*(3-2*p)};
     const skyStars=Array.from({length:68},()=>[rnd()*800,rnd()*423,1+rnd()*2,rnd()*tau]);
     const blocks=Array.from({length:23},(_,i)=>[i*38-12,200+rnd()*140,40+rnd()*35]);
-    const pins=Array.from({length:5},(_,i)=>Array.from({length:i%2?9:10},(_,j)=>[76+(i%2)*36+72*j,176+56*i]));
+    const pins=Array.from({length:3},(_,i)=>Array.from({length:i%2?9:10},(_,j)=>[76+(i%2)*36+72*j,176+56*i]));
     const positions=new Map(entries.map((entry,i)=>{
       const row=Math.floor(i/cols), size=Math.min(cols,n-row*cols);
       const w=Math.min(crowd?83:132,720/cols);
@@ -333,6 +333,13 @@
       fireworks(finale-.48,415,77,77,'#64effb');
       if(t<10)for(const row of pins)for(const [x,y] of row)peg(x,y);
       rect(0,451,800,189,0,'#231734');
+      for(const [i,{rails}] of sim.chutes.entries()){
+        for(const [x,y,X,Y] of rails){
+          line(x,y,X,Y,ink,17);
+          line(x,y,X,Y,tones[i],11);
+          line(x,y,X,Y,cream,3);
+        }
+      }
       const labels=[], blocked=[];
       for(const ball of racers){
         if(t<=ball.launch){

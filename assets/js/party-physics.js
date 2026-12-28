@@ -84,13 +84,24 @@
   function drop({entries,seed,count,capacities,market,bodies,pegs,rotors=[]}){
     const w=world(seed,bodies),{dt,random,rail,contact}=w,limit=market?entries.length:count;
     const remaining=capacities.slice(),members=remaining.map(()=>[]);
-    const gate=market?448:465,stallWidth=764/count;
+    const gate=market?448:486,stallWidth=764/count;
     const phase=random()*6.28,wind=random()<.5?-1:1;
     for(const b of bodies){b.vx=(random()-.5)*167;b.vy=random()*33}
     const blades=[], retract=market?10:13;
     // The gate wheel remains solid even after the upper pins retract.
-    const paddle=w.paddle=market?null:{x:400,y:378,angle:phase,omega:0,arms:[]};
-    const walls=[[34,164,86,224],[54,364,340,454],[340,454,357,452],[357,452,357,506]];
+    const paddle=w.paddle=market?null:{x:400,y:351,angle:phase,omega:0,arms:[]};
+    const walls=[[34,164,86,224],[38,364,366,454],[366,454,366,506]];
+    const throat=32;
+    const chutes=w.chutes=[];
+    if(market)for(let i=0;i<count;i++){
+      const cx=18+(i+.5)*stallWidth;
+      const rails=[];
+      for(const side of [-1,1]){
+        const x=cx+side*throat;
+        rails.push([cx+side*stallWidth/2,339,x,400],[x,400,x,gate]);
+      }
+      chutes.push({cx,rails});
+    }
     const options={limit,
       before(t){
         if(paddle){
@@ -120,9 +131,14 @@
         let ax=gust,ay=market?345:235;
         if(t>retract-1)ay=520;
         if(market){
-          if(b.y>327&&remaining.some(v=>v===0)){
+          if(remaining.some(v=>v===0)){
             const dx=redirect(b);
-            if(dx!==0)ax+=Math.sign(dx)*640;
+            if(dx!==0){
+              // A full shop pushes the queue back up its own chute before
+              // the crosswind carries it toward the nearest open stall.
+              if(b.y>306){b.vy=Math.min(b.vy,-380);ax=-b.vx*6}
+              else ax=Math.sign(dx)*920-b.vx*1.5;
+            }else if(t>10)ax=gust*.16-b.vx*2+(chutes[clamp(Math.floor((b.x-18)/stallWidth),0,count-1)].cx-b.x)*6;
           }
         }else{
           if(b.y>310)ax+=(400-b.x)*1.65;
@@ -148,6 +164,10 @@
           }
           if(Math.abs(b.y-300)<82)for(const [x,y,X,Y,v] of blades)rail(b,x,y,X,Y,10,.68,v);
         }
+        if(market&&b.y>305){
+          const lane=clamp(Math.floor((b.x-18)/stallWidth),0,count-1);
+          for(const [x,y,X,Y] of chutes[lane].rails)rail(b,x,y,X,Y,8,.34);
+        }
         if(!market&&b.y>115){
           if(Math.abs(b.y-paddle.y)<68&&Math.abs(b.x-paddle.x)<68){
             const {x,y,arms,omega}=paddle;
@@ -163,11 +183,11 @@
       },
       sensor:b=>b.y>=gate&&b.oy<gate?(gate-b.oy)/(b.y-b.oy):-1,
       admit(b,x,time){
-        if(!market&&Math.abs(x-400)>43){b.y=gate-b.r-18;b.vy=-200;b.vx=(400-x)*2;return -1}
+        if(!market&&Math.abs(x-400)>25-b.r){b.y=gate-b.r-18;b.vy=-200;b.vx=(400-x)*2;return -1}
         let lane=market?clamp(Math.floor((x-18)/stallWidth),0,count-1):remaining.findIndex(v=>v>0);
-        if(market&&!remaining[lane]){
+        if(market&&(!remaining[lane]||Math.abs(x-chutes[lane].cx)>25-b.r)){
           // A full stall is a springboard. Only an actual new crossing can register.
-          b.y=gate-b.r-1;b.vy=-125-random()*120;b.vx=Math.sign(redirect(b))*(180+random()*120);
+          b.y=gate-b.r-1;b.vy=-415;b.vx=0;
           b.blast=time;b.hit=time;return -1;
         }
         remaining[lane]--;members[lane].push(b);return lane;

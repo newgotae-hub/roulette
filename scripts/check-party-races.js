@@ -31,7 +31,7 @@ for(const rule of ['bus','escape','survival','triple']){
       if(i)assert.ok(a.time>=sim.arrivals[i-1].time);
       if(rule==='bus'){
         assert.equal(a.lane,i?1:0);
-        assert.ok(b.y>=465);
+        assert.ok(b.y>=486&&Math.abs(b.x-400)<=25-b.r);
       }else assert.ok(Math.hypot(b.x-400,b.y-320)>=278+b.r);
     }
     if(seed===1){

@@ -49,7 +49,7 @@
       "중간 7위에서 결승 2위로",
       "중간 지점을 일곱 번째로 지나 결승선에 두 번째로 도착했다면 다섯 계단을 오른 거예요. 결과판에 +5가 표시됩니다. 중간 1위가 최종 4위로 들어오면 반대로 −3입니다.",
       "마지막 관문에서",
-      "움직이는 범퍼와 회전 날개를 지나면 길이 좁아집니다. 관문을 빠져나온 뒤 화살표를 밟으면 결승선까지 가속합니다.",
+      "결승 직전, 닫힌 문에 닿으면 구슬이 회전 날개 쪽으로 튕깁니다. 초록불이 켜지면 좁은 틈이 열립니다.",
       "결승 1등과 역전상을 따로 정하기",
       "7위에서 2위로 올라온 참가자는 다섯 명을 앞질렀습니다. 결승 1등과 별도로 역전상을 준다면, 동점일 때의 기준도 출발 전에 정하세요."
     ],
@@ -66,8 +66,8 @@
       "설산 구슬 레이스에서 역전을 읽는 법",
       "중간 지점부터 결승선까지 몇 초 걸렸을까?",
       "민준이가 중간선을 8.7425초에 지나 14.1309초에 완주했다면 후반 기록은 5.3884초예요. 아래 두 시각을 바꿔 계산해 보세요. 두 명의 후반 기록을 비교하면 뒤처졌던 구슬이 어디서 따라왔는지 알 수 있어요.",
-      "눈덩이에 맞아도 순위가 오르는 이유",
-      "눈덩이가 옆에서 굴러오면 부딪힌 방향에 따라 구슬이 위로 튕기거나 회전문 사이를 빠져나갈 수 있어요. 충돌 자체에 벌점은 없어요. 오래 막힌 구간은 장애물이 작아져 길이 열리지만 마지막 회전문은 계속 돌아요.",
+      "설산 질주 · 마지막 관문에서",
+      "선두가 마지막 구간에 들어오면 문이 4.2~7.5초 동안 닫혀 있어요. 그동안 바닥과 회전 날개에 튕기며 순서가 바뀝니다. 좁게 열린 문을 빠져나와 화살표를 밟으면 가속해요. 순위는 결승선을 넘는 순간 정해집니다.",
       "경주가 끝난 뒤 같은 장면 다시 보기",
       "다시 보기를 누르고 선두 대신 내 이름을 고르세요. 카메라만 이동하므로 기록은 그대로예요. 엑셀에서 중간 순위와 최종 순위를 비교하거나 도착 순서를 발표 시간표로 옮겨 보세요. 새로 뽑기를 누르면 출발 위치와 장애물의 움직임이 다시 정해져요."
     ]
@@ -122,7 +122,7 @@
       "From seventh at halfway to second",
       "A runner who passes the midpoint seventh and finishes second gains five places. The result shows +5. A runner who leads at halfway but finishes fourth gets −3. The change measures positions, not seconds.",
       "The last gate",
-      "Dodge the moving bumpers and the spinner as the track narrows. A marble that hits the arrows after the gate gets a burst of speed.",
+      "The closed gate bounces marbles back into the spinner. Watch for the green lights and a narrow opening.",
       "Recognizing two different achievements",
       "A move from seventh to second gains five places. If you give a comeback prize as well as first place, decide how to handle ties before the start."
     ],
@@ -139,8 +139,8 @@
       "Reading a comeback on the snow course",
       "How long did the second half take?",
       "A marble crosses halfway at 8.7425 seconds and finishes at 14.1309. Its last section took 5.3884 seconds. Try the two time stamps below, then compare two racers to see who closed the gap after halfway.",
-      "Why a snowball can help",
-      "A glancing hit can steer a marble between rotating arms. A head-on hit can send it uphill. There is no fixed time penalty. Obstacles in slower sections shrink as the course opens up, while the final gate keeps spinning.",
+      "Snow Run · The last gate",
+      "When the leader enters the final stretch, the gate stays shut for 4.2 to 7.5 seconds. The spring plate and spinner mix the pack. A narrow gap opens, and the arrows beyond it boost passing marbles. Crossing the finish line decides the order.",
       "Replay the same race from another angle",
       "Select Replay and follow one name instead of the leader. The camera does not change the recorded order. Compare halfway and final positions in Excel or use the finish order for presentations. A new draw changes the start positions and obstacle motion."
     ]
@@ -195,7 +195,7 @@
       "中間7位から最終2位へ",
       "中間地点を7番目に通過し、2番目にゴールした人は順位を5つ上げています。結果欄では「+5」です。反対に、中間で先頭だった人が4位でゴールした場合は「−3」になります。",
       "最後のゲート",
-      "動くバンパーと回転羽根を抜けるとコースが狭くなります。ゲートの先で矢印に乗ったビー玉は加速します。",
+      "最後のゲートが閉じている間、ビー玉は回転羽根に向かって跳ね返ります。緑のランプがつくと隙間が開きます。",
       "優勝と追い上げ賞を分ける",
       "7位から2位なら5つ順位を上げたことになります。優勝とは別に追い上げ賞を出す場合は、同点の扱いを先に決めましょう。"
     ],
@@ -212,8 +212,8 @@
       "雪山での逆転を記録から読み取る",
       "後半にかかった時間は？",
       "中間地点を8.7425秒、ゴールを14.1309秒で通過した場合、後半は5.3884秒です。下の時刻を変えてみましょう。2人の後半タイムを比べると、どちらが差を縮めたか分かります。",
-      "雪玉にぶつかって前に出ることも",
-      "横から雪玉が当たると回転する羽根の間を抜け、正面から当たると斜面を逆に上ることがあります。衝突による一律の加算はありません。時間がたつと障害物が小さくなりますが、最後の回転ゲートは動き続けます。",
+      "雪山レース · 最後のゲート",
+      "先頭が最終区間に入ってから4.2〜7.5秒間、ゲートは閉じたままです。床と回転羽根で跳ね返るうちに順位が入れ替わります。隙間を抜けて矢印に乗ると加速し、ゴールした順に順位が決まります。",
       "同じレースを別の視点で見る",
       "リプレイで先頭の代わりに名前を選ぶと、そのビー玉を追えます。カメラを動かしても記録は変わりません。Excelで中間順位と最終順位を比較したり、着順を発表順に使ったりできます。新しい抽選では出発位置と障害物の動きが変わります。"
     ]
@@ -268,7 +268,7 @@
       "从中途第七到终点第二",
       "一名选手第七个经过桥的中点，第二个抵达终点，说明后半程净升了5位，成绩旁会显示“+5”。如果通过中点时排名第一，最终却是第四名，变化就是“−3”。这个数字按名次计算。",
       "最后一道关卡",
-      "经过移动弹板和旋转叶片后，赛道逐渐变窄。弹珠穿过闸口后压到箭头就会加速。",
+      "最后一道闸门会把弹珠弹回旋转叶片处。绿灯亮起时，闸门会打开一道窄缝。",
       "分开颁发冠军与逆袭奖",
       "从第七名升到第二名，前进了五位。如果除了冠军还要评选进步奖，请在出发前商定并列时的规则。"
     ],
@@ -285,8 +285,8 @@
       "从分段记录看雪道上的反超",
       "后半程用了多长时间？",
       "弹珠在 8.7425 秒时通过中点，14.1309 秒时冲线，后半程就用了 5.3884 秒。试着修改下方两个时间，再比较两颗弹珠的后半程用时，看看谁缩小了差距。",
-      "撞到雪球也可能加速",
-      "侧面的碰撞可能把弹珠推过旋转门，正面碰撞则可能让它弹回坡上。碰撞不会额外罚时。时间一长，部分障碍会缩小，让出通道，最后一道旋转门则始终转动。",
+      "雪山竞速 · 最后一道关卡",
+      "领先的弹珠进入最后一段后，闸门还会关闭 4.2 至 7.5 秒。弹板和旋转叶片让弹珠反复碰撞，顺序可能改变。穿过窄缝后，压到箭头就能加速。最终按冲线顺序排名。",
       "换个视角重看同一场比赛",
       "重播时选择一个名字，镜头就会跟着这颗弹珠，记录保持不变。可以用 Excel 比较半程排名和最终名次，也能把冲线顺序转成发言顺序。重新抽取时会重设出发位置和障碍物的运动。"
     ]
@@ -341,7 +341,7 @@
       "中途第七，終點第二",
       "一名選手第七個通過橋的中點，第二個抵達終點，代表後半段進步了5名，成績旁會顯示「+5」。如果通過中點時排第一，最後卻是第四名，名次變化就是「−3」。",
       "最後一道關卡",
-      "經過移動擋板和旋轉葉片後，賽道逐漸變窄。彈珠穿過閘口後壓到箭頭就會加速。",
+      "最後一道閘門會將彈珠彈回旋轉葉片旁。綠燈亮起時，閘門會開一道窄縫。",
       "冠軍和最佳進步獎分開頒",
       "從第七名升到第二名，前進了五個名次。若除了冠軍還要頒發進步獎，請在出發前說好並列時的規則。"
     ],
@@ -358,8 +358,8 @@
       "從分段紀錄看雪道上的逆轉",
       "後半程花了多少時間？",
       "彈珠在 8.7425 秒通過中點，於 14.1309 秒抵達終點，後半程就花了 5.3884 秒。試著修改下面兩個時間，再比較兩顆彈珠的後半程紀錄，看看誰縮小了差距。",
-      "撞上雪球也可能領先",
-      "側面的碰撞可能把彈珠推過旋轉門，迎面撞上則可能把它彈回坡上。碰撞不會額外加秒。經過一段時間，部分障礙會縮小讓出通道，最後一道旋轉門仍會轉動。",
+      "雪山競速 · 最後一道關卡",
+      "領先的彈珠進入最後一段後，閘門還會關閉 4.2 至 7.5 秒。彈板和旋轉葉片讓彈珠反覆碰撞，順序可能改變。穿過窄縫後，壓到箭頭就能加速。最後依衝線順序排名。",
       "換個視角重看同一場比賽",
       "重播時選擇一個名字，鏡頭就會跟著那顆彈珠，紀錄維持不變。可用 Excel 比較半程與最終名次，也能將抵達順序轉為發表順序。重新抽籤時會重設起跑位置和障礙物的動作。"
     ]
@@ -414,7 +414,7 @@
       "Del séptimo puesto al segundo",
       "Pasar por la mitad del puente en séptimo lugar y acabar segundo supone ganar cinco puestos. Verás +5 en el resultado. Si quien lideraba a mitad de camino termina cuarto, el cambio será de −3.",
       "La última puerta",
-      "La pista se estrecha tras los topes móviles y las aspas. Al pasar por las flechas después de la puerta, la canica acelera.",
+      "La puerta cerrada devuelve las canicas a las aspas. Cuando se encienden las luces verdes, se abre un paso estrecho.",
       "Premiar la remontada",
       "Pasar del séptimo al segundo puesto supone ganar cinco posiciones. Si premias la remontada, acuerda cómo resolver empates antes de la salida."
     ],
@@ -431,8 +431,8 @@
       "Cómo leer una remontada en la nieve",
       "¿Cuánto duró el segundo tramo?",
       "Una canica pasa por la mitad a los 8,7425 segundos y llega a la meta a los 14,1309. Tardó 5,3884 segundos en el tramo final. Cambia los tiempos y compara dos canicas para saber cuál recortó distancia.",
-      "Un choque puede abrir un hueco",
-      "Un golpe lateral puede ayudar a pasar entre las aspas. Uno frontal puede empujar la canica cuesta arriba. No se suman segundos por choque. Algunos obstáculos se encogen con el tiempo, pero la última puerta sigue girando.",
+      "Cumbre · La última puerta",
+      "La puerta sigue cerrada entre 4,2 y 7,5 segundos desde que la primera canica entra en el tramo final. Los rebotes contra la placa y las aspas cambian el orden. Tras el paso estrecho, las flechas dan impulso. Cuenta el orden de llegada a la meta.",
       "Repite la carrera desde otra perspectiva",
       "En la repetición elige un nombre en lugar de seguir a quien va primero. La cámara no cambia los tiempos. Compara las posiciones en Excel o pasa la clasificación al orden de exposiciones. Un sorteo nuevo cambia la salida y el movimiento de los obstáculos."
     ]
@@ -487,7 +487,7 @@
       "De sétimo para segundo",
       "Passar pelo meio da ponte em sétimo e terminar em segundo significa ganhar cinco posições. O resultado mostra +5. Se o líder da metade da prova terminar em quarto, a variação será de −3.",
       "O último portão",
-      "A pista afunila depois dos rebatedores móveis e das pás giratórias. As bolinhas que passam pelas setas na saída ganham velocidade.",
+      "O portão fechado lança as bolinhas de volta às pás. Quando a luz fica verde, abre-se uma passagem estreita.",
       "Premie a recuperação",
       "Do sétimo ao segundo lugar são cinco posições ganhas. Se houver prêmio pela recuperação, combinem antes da largada como decidir os empates."
     ],
@@ -504,8 +504,8 @@
       "Como entender uma virada na neve",
       "Quanto tempo levou a segunda metade?",
       "Uma bolinha passa pelo meio em 8,7425 segundos e termina em 14,1309. O trecho final levou 5,3884 segundos. Altere os tempos abaixo e compare duas bolinhas para ver qual delas tirou a diferença.",
-      "Quando uma batida ajuda",
-      "Uma bola de neve pode desviar a bolinha para o espaço entre as pás. Uma batida de frente pode mandá-la de volta para cima. Não há penalidade fixa. Alguns obstáculos diminuem com o tempo, mas a última catraca continua girando.",
+      "Na neve · O último portão",
+      "O portão fica fechado por 4,2 a 7,5 segundos após a primeira bolinha entrar no trecho final. A placa com mola e as pás podem mudar a ordem. Depois da passagem estreita, as setas dão um impulso. Vale a ordem de chegada.",
       "Rever a mesma corrida de outro ângulo",
       "Na repetição, escolha um nome em vez de seguir a líder. A câmera não muda os tempos. Compare a classificação parcial e final no Excel ou use o resultado para definir a ordem das apresentações. Um novo sorteio muda a largada e o movimento dos obstáculos."
     ]
@@ -560,7 +560,7 @@
       "De la septième à la deuxième place",
       "Passer au milieu du pont en septième position et terminer deuxième fait gagner cinq places. Le résultat affiche +5. Si le meneur à mi-parcours finit quatrième, la variation est de −3.",
       "Le dernier passage",
-      "La piste se resserre après les butoirs mobiles et le tourniquet. Les billes qui passent sur les flèches à la sortie accélèrent.",
+      "La porte fermée renvoie les billes vers le tourniquet. Au feu vert, un passage étroit s’ouvre.",
       "Récompenser la remontée",
       "Passer de la septième à la deuxième place fait gagner cinq rangs. Si vous récompensez la remontée, fixez la règle en cas d’égalité avant le départ."
     ],
@@ -577,8 +577,8 @@
       "Comprendre une remontée sur la neige",
       "Combien de temps après la mi-course ?",
       "Une bille passe à mi-course en 8,7425 secondes et termine en 14,1309 secondes. Elle a mis 5,3884 secondes sur le second tronçon. Modifiez les temps ci-dessous et comparez deux billes pour voir laquelle a réduit l’écart.",
-      "Quand un choc ouvre la voie",
-      "Un choc latéral peut envoyer la bille entre les pales. De face, il peut la renvoyer vers le haut. Il n’y a pas de pénalité fixe. Certains obstacles rétrécissent avec le temps, mais le dernier tourniquet reste en mouvement.",
+      "Descente · Le dernier passage",
+      "La porte reste fermée de 4,2 à 7,5 secondes après l’entrée de la première bille dans le dernier tronçon. Les rebonds sur la plaque et les pales peuvent bouleverser le classement. Après le passage étroit, les flèches accélèrent les billes. Seul l’ordre d’arrivée compte.",
       "Revoir la course sous un autre angle",
       "Pendant la rediffusion, choisissez un nom au lieu de suivre la tête de course. La caméra ne change pas le classement. Comparez les rangs dans Excel ou reprenez l’ordre d’arrivée pour les exposés. Un nouveau tirage modifie les départs et le mouvement des obstacles."
     ]
@@ -633,7 +633,7 @@
       "Von Platz sieben auf Platz zwei",
       "Wer die Mitte als Siebter passiert und als Zweiter ins Ziel läuft, gewinnt fünf Plätze. In der Liste steht +5. Wer auf halber Strecke führt und als Vierter ankommt, sieht dagegen −3.",
       "Das letzte Tor",
-      "Hinter den beweglichen Puffern und dem Drehkreuz wird die Strecke enger. Wer hinter dem Tor über die Pfeile rollt, bekommt einen Temposchub.",
+      "Das geschlossene Tor lässt die Kugeln zum Drehkreuz zurückspringen. Bei Grün öffnet sich ein schmaler Spalt.",
       "Eine Aufholjagd auszeichnen",
       "Von Platz sieben auf Platz zwei sind es fünf Plätze. Legt vor dem Start fest, wie ihr bei Gleichstand den Preis für die größte Aufholjagd vergebt."
     ],
@@ -650,8 +650,8 @@
       "Aufholjagd auf der Schneepiste",
       "Wie lange dauerte die zweite Hälfte?",
       "Eine Murmel erreicht die Mitte nach 8,7425 Sekunden und das Ziel nach 14,1309 Sekunden. Sie hat für den zweiten Abschnitt 5,3884 Sekunden gebraucht. Ändere die Zeiten und vergleiche zwei Murmeln. Welche hat aufgeholt?",
-      "Ein Treffer kann den Weg freimachen",
-      "Seitlich getroffen kann die Murmel zwischen die Dreharme geraten. Ein frontaler Treffer kann sie bergauf schicken. Es gibt keine feste Zeitstrafe. Manche Hindernisse werden mit der Zeit kleiner. Das letzte Drehkreuz bleibt in Bewegung.",
+      "Schneelauf · Das letzte Tor",
+      "Sobald die erste Kugel den letzten Abschnitt erreicht, bleibt das Tor noch 4,2 bis 7,5 Sekunden geschlossen. Federplatte und Drehkreuz mischen das Feld. Hinter dem Spalt geben die Pfeile zusätzlichen Schwung. Die Reihenfolge im Ziel zählt.",
       "Eine andere Murmel verfolgen",
       "Wähle in der Wiederholung einen Namen statt der Spitze. Der Kameraschwenk ändert die Zeiten nicht. Vergleiche Zwischenrang und Endplatz in Excel oder nutze den Zieleinlauf als Vortragsreihenfolge. Bei einer neuen Auslosung ändern sich Startplätze und Hindernisbewegungen."
     ]
@@ -706,7 +706,7 @@
       "Dal settimo al secondo posto",
       "Chi passa settimo a metà ponte e arriva secondo guadagna cinque posizioni. Nel risultato appare +5. Se chi era in testa a metà percorso chiude al quarto posto, la variazione è −3.",
       "L’ultimo varco",
-      "La pista si restringe dopo i respingenti mobili e le pale rotanti. Le biglie che passano sulle frecce dopo il varco accelerano.",
+      "Il cancello chiuso rimanda le biglie verso le pale. Al verde si apre un varco stretto.",
       "Premiare la rimonta",
       "Dal settimo al secondo posto si guadagnano cinque posizioni. Se premi anche la rimonta, decidi prima della partenza come gestire i pari merito."
     ],
@@ -723,8 +723,8 @@
       "Come leggere una rimonta sulla neve",
       "Quanto è durata la seconda metà?",
       "Una biglia passa a metà gara dopo 8,7425 secondi e arriva in 14,1309. Ha percorso il secondo tratto in 5,3884 secondi. Cambia i tempi qui sotto e confronta due biglie per vedere quale ha recuperato.",
-      "Quando un urto aiuta",
-      "Un colpo laterale può guidare la biglia tra le pale. Uno frontale può rimandarla in salita. Non si aggiungono penalità fisse. Alcuni ostacoli si riducono con il tempo, ma l’ultimo tornello continua a girare.",
+      "Discesa · L’ultimo varco",
+      "Da quando la prima biglia entra nel tratto finale, il cancello resta chiuso per altri 4,2–7,5 secondi. I rimbalzi sulla piastra e sulle pale possono cambiare le posizioni. Oltre il varco, le frecce danno una spinta. Conta l’ordine di arrivo al traguardo.",
       "Rivedi la corsa da un’altra prospettiva",
       "Durante il replay seleziona un nome invece di seguire chi è in testa. La telecamera non cambia i tempi. Confronta le posizioni in Excel o usa l’arrivo per ordinare le presentazioni. Un nuovo sorteggio cambia la partenza e il movimento degli ostacoli."
     ]
@@ -779,7 +779,7 @@
       "Van zeven naar twee",
       "Wie halverwege zevende ligt en als tweede finisht, wint vijf plaatsen. In de uitslag staat +5. Wie halverwege aan kop ligt en als vierde binnenkomt, krijgt −3.",
       "De laatste poort",
-      "Na de bewegende stootkussens en de draaimolen wordt de baan smaller. Knikkers die na de poort over de pijlen rollen, krijgen extra vaart.",
+      "De gesloten poort kaatst knikkers terug naar de draaiende wieken. Bij groen gaat de poort op een kier.",
       "Beloon de inhaalrace",
       "Van de zevende naar de tweede plaats is vijf plaatsen winst. Spreek vóór de start af hoe je bij gelijke winst de inhaalprijs verdeelt."
     ],
@@ -796,8 +796,8 @@
       "Een inhaalrace in de sneeuw bekijken",
       "Hoelang duurde de tweede helft?",
       "Een knikker passeert halverwege na 8,7425 seconden en finisht na 14,1309. Het tweede deel kostte dus 5,3884 seconden. Wijzig de tijden en vergelijk twee knikkers om te zien wie er inliep.",
-      "Een botsing kan helpen",
-      "Een tik van opzij kan de knikker precies tussen de draaiende armen sturen. Een frontale botsing kan hem omhoog laten stuiteren. Er is geen vaste tijdstraf. Sommige obstakels worden na verloop van tijd kleiner, maar het laatste draaihek blijft bewegen.",
+      "Sneeuwrace · De laatste poort",
+      "Zodra de eerste knikker het laatste stuk bereikt, blijft de poort nog 4,2 tot 7,5 seconden dicht. De verende plaat en de wieken schudden het veld door elkaar. Na de opening geven de pijlen extra vaart. De volgorde bij de finish telt.",
       "Volg een andere knikker in de herhaling",
       "Kies tijdens de herhaling een naam in plaats van de koploper. De camera verandert de tijden niet. Vergelijk tussenstand en uitslag in Excel of neem de finishvolgorde over voor spreekbeurten. Bij een nieuwe loting veranderen de startplekken en de beweging van de obstakels."
     ]
@@ -852,7 +852,7 @@
       "С седьмого места на второе",
       "Если участник пересёк середину моста седьмым, а финишировал вторым, он отыграл пять позиций. В таблице появится +5. Если лидер на середине дистанции финишировал четвёртым, его показатель равен −3.",
       "Последние ворота",
-      "После подвижных отбойников и вертушки трасса сужается. Шарик, попавший на стрелки за воротами, ускоряется.",
+      "Закрытые ворота отбрасывают шарики к вертушке. Когда загорается зелёный свет, открывается узкий проход.",
       "Приз за рывок",
       "Подняться с седьмого места на второе значит отыграть пять позиций. Если есть приз за рывок, заранее решите, как поступить при равенстве результатов."
     ],
@@ -869,8 +869,8 @@
       "Как разобраться в обгоне на снежном склоне",
       "Сколько заняла вторая половина?",
       "Шарик прошёл середину за 8,7425 секунды и финишировал за 14,1309. На второй участок ушло 5,3884 секунды. Измените обе отметки и сравните результаты двух шариков, чтобы увидеть, кто сократил отставание.",
-      "Когда снежок помогает",
-      "Боковой удар может направить шарик между лопастями, а встречный — отбросить вверх по склону. Штрафных секунд нет. Со временем часть препятствий уменьшается, но последняя вертушка продолжает вращаться.",
+      "Спуск · Последние ворота",
+      "После выхода лидера на последний участок ворота закрыты ещё от 4,2 до 7,5 секунды. Отскоки от пружинной пластины и лопастей меняют порядок шариков. За узким проходом стрелки ускоряют шарики. Места распределяются по порядку пересечения финишной черты.",
       "Повтор с другой точки обзора",
       "В повторе выберите имя вместо лидера. Камера не влияет на время. Сравните места на середине и финише в Excel или перенесите итоговый порядок в расписание выступлений. При новом розыгрыше меняются стартовые позиции и движение препятствий."
     ]
@@ -925,7 +925,7 @@
       "من المركز السابع إلى الثاني",
       "من عبر منتصف الجسر سابعًا ووصل إلى النهاية ثانيًا تقدّم خمسة مراكز. تظهر بجوار اسمه القيمة ‎+5. أما من تصدّر في منتصف الطريق ووصل رابعًا فتظهر له القيمة ‎−3.",
       "البوابة الأخيرة",
-      "يضيق المسار بعد المصدات المتحركة والشفرات الدوارة. تزداد سرعة الكرة إذا مرّت فوق الأسهم بعد البوابة.",
+      "ترتد الكرات من البوابة المغلقة نحو الشفرات الدوارة. عند ظهور الضوء الأخضر ينفتح ممر ضيق.",
       "جائزة لأكبر تقدّم",
       "الانتقال من المركز السابع إلى الثاني تقدّم بخمسة مراكز. إذا خصصتم جائزة لأكبر تقدّم، فاتفقوا قبل الانطلاق على كيفية حسم التعادل."
     ],
@@ -942,8 +942,8 @@
       "كيف تقرأ تغيّر المراكز على الثلج؟",
       "كم استغرق النصف الثاني؟",
       "عبرت كرة منتصف المسار بعد 8.7425 ثانية ووصلت في 14.1309 ثانية. استغرق النصف الثاني 5.3884 ثانية. غيّر الزمنين أدناه وقارن بين كرتين لمعرفة أيهما قلّص الفارق.",
-      "متى يفيد الاصطدام بكرة ثلج؟",
-      "قد تدفع ضربة جانبية الكرة بين الأذرع الدوارة، بينما قد تعيدها ضربة أمامية إلى أعلى المنحدر. لا توجد عقوبة زمنية ثابتة. تصغر بعض الحواجز مع الوقت وتستمر البوابة الأخيرة في الدوران.",
+      "منحدر الثلج · البوابة الأخيرة",
+      "بعد دخول الكرة الأولى إلى الجزء الأخير، تبقى البوابة مغلقة من 4.2 إلى 7.5 ثانية. قد يتغير الترتيب بفعل الارتداد عن اللوح والشفرات. بعد الممر الضيق تسرّع الأسهم الكرات. يتحدد الترتيب عند عبور خط النهاية.",
       "شاهد السباق نفسه من زاوية أخرى",
       "اختر اسمًا في الإعادة بدلًا من متابعة المتصدر. لا تغيّر الكاميرا الأوقات. قارن ترتيب المنتصف بالنتيجة في Excel أو انقل ترتيب الوصول إلى جدول العروض. يغيّر السحب الجديد مواقع الانطلاق وحركة الحواجز."
     ]
@@ -998,7 +998,7 @@
       "सातवें से दूसरे स्थान पर",
       "पुल के बीच से सातवें नंबर पर निकलकर दूसरे स्थान पर दौड़ पूरी करने वाला खिलाड़ी पाँच स्थान आगे बढ़ा। परिणाम में +5 दिखेगा। बीच में सबसे आगे रहा खिलाड़ी चौथे नंबर पर पहुँचे तो बदलाव −3 होगा।",
       "आखिरी फाटक",
-      "चलते बंपर और घूमते पंखों के बाद रास्ता सँकरा हो जाता है। फाटक के बाद तीरों पर से गुज़रने वाली गोली की रफ़्तार बढ़ जाती है।",
+      "बंद फाटक से कंचे घूमते पंखों की ओर उछलते हैं। हरी बत्ती जलने पर एक सँकरा रास्ता खुलता है।",
       "वापसी के लिए अलग इनाम",
       "सातवें से दूसरे स्थान पर आने का मतलब पाँच स्थान आगे बढ़ना है। सबसे ज़्यादा आगे बढ़ने का इनाम देना हो तो बराबरी का नियम पहले तय करें।"
     ],
@@ -1015,8 +1015,8 @@
       "बर्फ़ीली ढलान पर बढ़त कैसे बदली",
       "आधी दूरी के बाद कितना समय लगा?",
       "एक कंचा 8.7425 सेकंड में बीच की रेखा पार कर 14.1309 सेकंड में पहुँचा। दूसरे हिस्से में उसे 5.3884 सेकंड लगे। नीचे समय बदलकर दो कंचों की तुलना करें और देखें कि किसने अंतर घटाया।",
-      "बर्फ़ का गोला मदद भी कर सकता है",
-      "बगल से लगी टक्कर कंचे को घूमती बाँहों के बीच से निकाल सकती है। सामने से टकराने पर वह ऊपर लौट सकता है। टक्कर पर कोई तय समय नहीं जुड़ता। कुछ बाधाएँ धीरे-धीरे छोटी हो जाती हैं, पर आखिरी फाटक घूमता रहता है।",
+      "बर्फ़ की ढलान · आखिरी फाटक",
+      "पहले कंचे के आखिरी हिस्से में पहुँचने के बाद फाटक 4.2 से 7.5 सेकंड तक बंद रहता है। प्लेट और घूमते पंखों से टकराकर कंचों का क्रम बदल सकता है। रास्ता पार करने के बाद तीरों पर गति बढ़ती है। अंतिम क्रम फ़िनिश लाइन पार करने से तय होता है।",
       "वही रेस दूसरे कंचे के साथ देखें",
       "रीप्ले में सबसे आगे के कंचे की जगह कोई नाम चुनें। कैमरा बदलने से समय नहीं बदलता। Excel में बीच की और अंतिम रैंक मिलाएँ या नतीजे से प्रस्तुति क्रम बनाएँ। नए ड्रॉ में शुरुआती जगह और बाधाओं की चाल बदलती है।"
     ]
@@ -1071,7 +1071,7 @@
       "Dari posisi tujuh ke posisi dua",
       "Pelari yang melewati titik tengah di urutan ketujuh dan finis kedua naik lima posisi. Hasilnya menunjukkan +5. Pelari terdepan di tengah lintasan yang finis keempat mendapat −3.",
       "Gerbang terakhir",
-      "Lintasan menyempit setelah pemantul bergerak dan baling-baling. Kelereng yang melewati tanda panah setelah gerbang akan melaju lebih cepat.",
+      "Gerbang tertutup memantulkan kelereng kembali ke baling-baling. Saat lampu hijau menyala, celah sempit terbuka.",
       "Hadiah untuk kenaikan posisi",
       "Dari posisi ketujuh ke kedua berarti naik lima peringkat. Jika ada hadiah untuk kenaikan terbesar, sepakati cara menangani hasil seri sebelum mulai."
     ],
@@ -1088,8 +1088,8 @@
       "Membaca perubahan posisi di lintasan salju",
       "Berapa lama waktu untuk paruh kedua?",
       "Kelereng melewati titik tengah pada detik 8,7425 dan finis pada detik 14,1309. Waktu paruh kedua 5,3884 detik. Ubah kedua angka lalu bandingkan dua kelereng untuk melihat siapa yang memperkecil selisih.",
-      "Saat benturan membantu",
-      "Benturan dari samping bisa mengarahkan kelereng ke celah lengan yang berputar. Benturan dari depan bisa memantulkannya ke atas. Tidak ada penalti waktu tetap. Beberapa rintangan mengecil seiring waktu, tetapi gerbang terakhir terus berputar.",
+      "Lintasan salju · Gerbang terakhir",
+      "Sejak kelereng pertama memasuki bagian akhir, gerbang masih tertutup selama 4,2 hingga 7,5 detik. Pantulan dari pelat pegas dan baling-baling bisa mengubah urutan. Setelah celah sempit, tanda panah memberi dorongan. Urutan ditentukan saat melintasi garis finis.",
       "Tonton ulang dari sudut lain",
       "Saat menonton ulang, pilih nama peserta untuk mengikutinya. Kamera tidak mengubah waktu. Bandingkan posisi tengah dan akhir di Excel atau gunakan urutan finis untuk presentasi. Undian baru mengubah posisi awal dan gerakan rintangan."
     ]
@@ -1144,7 +1144,7 @@
       "Yedincilikten ikinciliğe",
       "Köprünün ortasından yedinci geçen bir koşucu yarışı ikinci bitirirse beş sıra kazanır. Sonuçta +5 görünür. Yarı yolda lider olan koşucu dördüncü bitirirse değişim −3 olur.",
       "Son kapı",
-      "Hareketli tamponlar ve dönen kanatlardan sonra pist daralır. Kapının ardından okların üzerinden geçen bilye hızlanır.",
+      "Kapalı kapı bilyeleri dönen kanatlara geri fırlatır. Yeşil ışık yandığında dar bir geçit açılır.",
       "En çok ilerleyene ödül",
       "Yedincilikten ikinciliğe çıkmak beş sıra kazanmak demektir. En çok ilerleyene ödül verecekseniz eşitlik kuralını yarıştan önce belirleyin."
     ],
@@ -1161,8 +1161,8 @@
       "Karlı pistte geriden geleni görmek",
       "İkinci yarı kaç saniye sürdü?",
       "Bir misket orta çizgiyi 8,7425 saniyede, bitişi 14,1309 saniyede geçtiyse ikinci yarıda 5,3884 saniye harcamıştır. Aşağıdaki süreleri değiştirip iki misketi karşılaştırarak hangisinin farkı kapattığını görün.",
-      "Kartopu çarpması nasıl işe yarar?",
-      "Yandan gelen kartopu misketi dönen kolların arasına sokabilir. Önden gelen bir darbe ise misketi yokuş yukarı fırlatabilir. Sabit bir zaman cezası yoktur. Bazı engeller zamanla küçülürken son kapı dönmeye devam eder.",
+      "Karlı pist · Son kapı",
+      "İlk bilye son bölüme girdiğinde kapı 4,2 ila 7,5 saniye daha kapalı kalır. Yaylı plaka ve dönen kanatlar sıralamayı değiştirebilir. Dar geçitten sonra oklar bilyeleri hızlandırır. Sıralamayı bitiş çizgisinden geçiş belirler.",
       "Aynı yarışı başka bir açıdan izleyin",
       "Tekrarda lider yerine bir isim seçin. Kamera süreleri değiştirmez. Ara ve son sıraları Excel’de karşılaştırın veya bitiş sırasını sunumlara aktarın. Yeni çekilişte başlangıç konumları ve engellerin hareketi değişir."
     ]
@@ -1217,7 +1217,7 @@
       "Từ hạng bảy lên hạng hai",
       "Người qua giữa cầu ở vị trí thứ bảy và về đích thứ hai đã tiến năm bậc. Bảng kết quả ghi +5. Người dẫn đầu giữa đường nhưng về thứ tư sẽ có mức thay đổi −3.",
       "Cổng cuối",
-      "Đường đua hẹp dần sau các đệm bật di động và cánh quay. Viên bi lăn qua mũi tên sau cổng sẽ tăng tốc.",
+      "Cổng đóng khiến bi bật ngược về phía cánh quay. Khi đèn xanh bật, một khe hẹp mở ra.",
       "Tặng giải bứt phá",
       "Từ hạng bảy lên hạng hai là tăng năm bậc. Nếu có giải bứt phá, hãy thống nhất cách xử lý khi đồng hạng trước khi xuất phát."
     ],
@@ -1234,8 +1234,8 @@
       "Xem lại pha vượt lên trên dốc tuyết",
       "Nửa sau mất bao nhiêu giây?",
       "Một viên bi qua giữa chặng ở giây 8,7425 và về đích ở giây 14,1309. Nửa sau mất 5,3884 giây. Thay hai mốc bên dưới rồi so sánh hai viên bi để xem ai đã rút ngắn khoảng cách.",
-      "Khi va vào bóng tuyết lại có lợi",
-      "Cú va từ bên hông có thể đẩy viên bi qua khe giữa các cánh quay. Cú va trực diện có thể làm bi bật ngược lên dốc. Không có thời gian phạt cố định. Một số chướng ngại nhỏ dần nhưng cổng cuối vẫn quay.",
+      "Dốc tuyết · Cổng cuối",
+      "Cổng vẫn đóng từ 4,2 đến 7,5 giây sau khi viên bi đầu tiên vào chặng cuối. Các viên bi bật vào tấm lò xo và cánh quay nên có thể đổi thứ hạng. Qua khe hẹp, bi lăn lên mũi tên sẽ tăng tốc. Thứ hạng được tính khi bi qua vạch đích.",
       "Xem lại cùng cuộc đua từ góc khác",
       "Khi xem lại, chọn một tên thay vì theo viên dẫn đầu. Góc máy không thay đổi thời gian. So sánh hạng giữa chặng và cuối chặng trong Excel hoặc dùng thứ tự về đích để thuyết trình. Lượt bốc mới thay đổi vị trí xuất phát và chuyển động của chướng ngại."
     ]
@@ -1290,7 +1290,7 @@
       "จากอันดับเจ็ดขึ้นมาเป็นอันดับสอง",
       "คนที่ผ่านกลางสะพานเป็นคนที่เจ็ดแล้วถึงเส้นชัยเป็นคนที่สองขยับขึ้นห้าอันดับ ตารางจะแสดง +5 ส่วนคนที่นำตอนครึ่งทางแต่จบอันดับสี่จะได้ −3",
       "ประตูสุดท้าย",
-      "ทางจะแคบลงหลังผ่านกันชนเคลื่อนที่และใบพัดหมุน ลูกแก้วที่ผ่านลูกศรหลังประตูจะเร่งความเร็ว",
+      "ประตูที่ปิดอยู่จะดีดลูกแก้วกลับไปหาใบพัด เมื่อไฟเขียวติด ช่องแคบจะเปิดออก",
       "มอบรางวัลให้คนที่แซงได้มาก",
       "จากอันดับเจ็ดขึ้นมาเป็นอันดับสองคือขยับขึ้นห้าอันดับ ถ้ามีรางวัลสำหรับคนที่แซงได้มากที่สุด ให้ตกลงวิธีตัดสินกรณีเสมอกันก่อนเริ่ม"
     ],
@@ -1307,8 +1307,8 @@
       "ดูจังหวะแซงบนลานหิมะ",
       "ครึ่งหลังใช้เวลากี่วินาที",
       "ถ้าลูกแก้วผ่านครึ่งทางที่ 8.7425 วินาที และเข้าเส้นชัยที่ 14.1309 วินาที ครึ่งหลังจะใช้เวลา 5.3884 วินาที ลองเปลี่ยนเวลาทั้งสองค่าด้านล่างแล้วเทียบลูกแก้วสองลูกว่าลูกไหนไล่ทัน",
-      "เมื่อการชนก้อนหิมะช่วยให้แซง",
-      "แรงชนด้านข้างอาจส่งลูกแก้วลอดแขนหมุน ส่วนแรงปะทะตรงหน้าอาจทำให้เด้งกลับขึ้นเนิน ไม่มีการบวกเวลาปรับตายตัว สิ่งกีดขวางบางชิ้นจะเล็กลงตามเวลา แต่ประตูสุดท้ายหมุนต่อไป",
+      "ลานหิมะ · ประตูสุดท้าย",
+      "หลังจากลูกแก้วลูกแรกเข้าสู่ช่วงสุดท้าย ประตูจะยังปิดอยู่ 4.2 ถึง 7.5 วินาที แผ่นสปริงและใบพัดอาจทำให้ลำดับเปลี่ยนไป เมื่อผ่านช่องแคบแล้ว ลูกแก้วที่กลิ้งผ่านลูกศรจะเร่งความเร็ว ตัดสินอันดับที่เส้นชัย",
       "ดูการแข่งขันเดิมจากมุมอื่น",
       "เมื่อดูซ้ำให้เลือกชื่อแทนการตามลูกที่นำอยู่ กล้องไม่มีผลต่อเวลา เปรียบเทียบอันดับครึ่งทางกับตอนจบใน Excel หรือใช้ลำดับเข้าเส้นชัยจัดคิวนำเสนอ เมื่อสุ่มใหม่ตำแหน่งเริ่มต้นและการเคลื่อนไหวของสิ่งกีดขวางจะเปลี่ยนไป"
     ]
