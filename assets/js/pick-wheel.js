@@ -366,8 +366,14 @@
     canvas.setAttribute('aria-label',renderString(copy.count,'count',n));
   }
   const nextTools=window.RPWheelActions;
-  if(nextTools)nextTools.panel=nextTools.attach({state,base,notify:message=>sayStatus(message,'error'),blocked:storageError});
-  const records=window.RPRecords?.attach($('history-list'),()=>state.history.map(({name,time},i)=>[i+1,name,time,'',0]));
+  let matched=null;
+  const limitExport=document.createElement('input'),onlyMatches=document.createElement('label');
+  limitExport.type='checkbox';limitExport.id='rp-matches-only';onlyMatches.className='rp-matches-only';
+  onlyMatches.append(limitExport,document.createTextNode(copy.matchesOnly));
+  const exportRows=()=>matched&&limitExport.checked?matched.map(i=>({...state.history[i],draw:i+1})):state.history;
+  const exportCount=()=>matched&&limitExport.checked?matched.length:state.history.length;
+  if(nextTools)nextTools.panel=nextTools.attach({state,base,exportRows,exportCount,notify:message=>sayStatus(message,'error'),blocked:storageError});
+  const records=window.RPRecords?.attach($('history-list'),()=>exportRows().map(({name,time,draw},i)=>[draw??i+1,name,time,'',0]));
   const log=$('history-list'),back=document.createElement('button');
   // A result belongs to the exact history entry, even with equal names.
   // After exclusion the wheel is different, so only the announcement survives.
@@ -420,6 +426,13 @@
   scope.id='rp-history-scope';scope.hidden=true;scope.textContent=copy.historyScope;
   tools.append(query,found,ranges);
   log.before(tools,scope);
+  function updateExports(){
+    const disabled=state.busy||!exportCount();
+    $('export-history').disabled=disabled;
+    if(records)records.disabled=disabled;
+    nextTools?.panel?.update();
+  }
+  limitExport.onchange=updateExports;
   query.oninput=()=>{page=0;history();log.scrollTop=0};
   query.onkeydown=e=>{
     if(e.key==='Escape'&&query.value){e.preventDefault();query.value='';query.oninput()}
@@ -461,8 +474,8 @@
     log.tabIndex=state.history.length?0:-1;
     if(records)records.hidden=!state.history.length;
     const pane=log;
-    if(newWinner||state.history.length<=10){query.value='';page=0}
-    tools.hidden=state.history.length<=10;
+    if(newWinner||!state.history.length){query.value='';page=0}
+    tools.hidden=state.history.length<=10&&!query.value;
     log.classList.toggle('rp-many-wins',state.history.length>=1000);
     const term=query.value.trim().normalize('NFC').toLocaleLowerCase(lang);
     let indices=null;
@@ -481,6 +494,10 @@
     }
     page=Math.max(0,Math.min(page,pages-1));
     found.hidden=!term;found.textContent=term?String(size):'';
+    matched=indices;
+    if(!term)limitExport.checked=false;
+    if(term&&scope.firstChild!==onlyMatches)scope.replaceChildren(onlyMatches);
+    if(!term&&scope.firstChild===onlyMatches)scope.textContent=copy.historyScope;
     scope.hidden=!term&&pages<=1;
     clearLog.hidden=!!term||!state.history.length;
     ranges.hidden=pages<=1;
@@ -496,8 +513,7 @@
     const appendOnly=newWinner&&size>1&&size<=pageSize&&pane.childElementCount===size-1;
     if(!appendOnly)pane.replaceChildren();
     $('rp-wins').textContent=state.history.length;
-    $('export-history').disabled=state.busy||!state.history.length;
-    nextTools?.panel?.update();
+    updateExports();
     if(!size){
       const empty=document.createElement('div');empty.className='rp-empty';
       if(term)empty.textContent=noNames;
@@ -924,8 +940,8 @@
   };
   $('spin-duration').oninput();
   $('export-history').onclick=()=>{
-    if(!state.history.length)return;
-    const rows=[[lang==='ko'?'순번':'#',copy.rosterTitle,timeLabel],...state.history.map(({name,time},i)=>[i+1,name,time])];
+    if(state.busy||!exportCount())return;
+    const rows=[[lang==='ko'?'순번':'#',copy.rosterTitle,timeLabel],...exportRows().map(({name,time,draw},i)=>[draw??i+1,name,time])];
     const csv=rows.map(row=>row.map(x=>'"'+String(x).replace(/^(?=[\t\r\n]|\s*[=+\-@＝＋－＠])/u,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');
     const a=document.createElement('a');a.download='randomly-pick-'+Date.now()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
   };
@@ -957,15 +973,14 @@
     state.busy=busy;
     query.disabled=ranges.disabled=busy;
     repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;
-    $('export-history').disabled=busy||!state.history.length;
+    limitExport.disabled=busy;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
     review.disabled=busy;
     inspect.disabled=busy||!state.entries.length;
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
     filePanel?.lock(busy);
-    nextTools?.panel?.update();
-    if(records)records.disabled=busy;
+    updateExports();
     spinLabel.textContent=busy?'…':readyLabel;
     for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;
     if(!busy){$('reset-list').disabled=!text.value;$('rp-to-teams').disabled=state.entries.length<2;$('rp-shuffle').disabled=state.entries.length<2;$('rp-sample').disabled=state.example}

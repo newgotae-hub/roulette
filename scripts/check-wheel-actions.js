@@ -18,7 +18,7 @@ const tsv=matrix=>matrix.map(r=>r.map(v=>/["\t\n]/.test(v)?'"'+v.replaceAll('"',
 
 function exerciseTransfers(labels){
   const storage=new Map(),destinations=[],warnings=[],confirmations=[];
-  const node=()=>({setAttribute(){},removeAttribute(){},append(){},prepend(){},before(){},after(){},parentElement:{after(){}},children:[],contains:()=>true});
+  const node=()=>({setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},removeAttribute(k){delete this[k]},append(){},prepend(){},before(){},after(){},parentElement:{after(){}},children:[],contains:()=>true});
   const parts=Object.fromEntries(['wheel-actions-copy','rp-bridge','export-history','rp-next-tools','rp-sheet-weighted','rp-sheet-weighted-error'].map(k=>[k,node()]));
   parts['wheel-actions-copy'].textContent=JSON.stringify(labels);
   const listen={},base='/',scope={clearTimeout,module:{},window:{RPWeighted:W},
@@ -102,6 +102,7 @@ async function main(){
       A.equal(F.fromSheet(input,hdr.name,hdr.weight,reversed?'1':'2').rows[1].name,'Q2 007');
       imports++;
     }
+    A.equal(F.workbook([{...history[0],draw:100}],labels).rows[0][0],100);
     const data=F.workbook(history,labels),text=await book.write(data).text();
     A.equal(data.rtl,l==='ar');
     A.ok(text.includes('t="inlineStr"><is><t xml:space="preserve">007</t>'));

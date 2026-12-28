@@ -491,3 +491,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 
 #roulette #rp-series-restore[hidden]{display:none}
 #roulette #history-card #rp-last-series{margin:0 12px 9px}
+
+#rp-history-scope .rp-matches-only{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:#24334a;font-weight:570}
+#rp-matches-only{margin:0;flex:none;width:18px;height:18px;accent-color:#1a304b;cursor:pointer}
+#rp-matches-only:focus-visible{outline:2px solid #406695;outline-offset:3px}

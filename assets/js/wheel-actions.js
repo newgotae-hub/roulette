@@ -46,7 +46,7 @@
   }
   function workbook(history,t){
     return {sheetName:t.winner,columns:t.columns,widths:[13,36,18,28,21],numericColumns:[0],rtl:t.lang==='ar',
-      rows:history.map(({name,time},i)=>[i+1,name,time,'',t.pending])};
+      rows:history.map(({name,time,draw},i)=>[draw??i+1,name,time,'',t.pending])};
   }
 
   function winnerColumn(history){
@@ -98,7 +98,7 @@
     return resetCopy;
   }
 
-  function attach({state,base,notify,blocked}){
+  function attach({state,base,notify,blocked,exportRows=()=>state.history,exportCount=()=>state.history.length}){
     const $=id=>document.getElementById(id);
     const t=JSON.parse($('wheel-actions-copy').textContent);
     const nav=$('rp-next-tools'),excel=document.createElement('button'),csv=$('export-history');
@@ -113,15 +113,22 @@
     csv.textContent='CSV';csv.title=t.csv;
     const copy=document.createElement('button');
     copy.id='rp-copy-winners';group.prepend(copy);
-    const resetCopy=bindWinnerCopy(t,copy,group,'rp-manual-winners',()=>state.busy?null:state.history);
+    const resetCopy=bindWinnerCopy(t,copy,group,'rp-manual-winners',()=>state.busy?null:exportRows());
     excel.onclick=()=>{
-      if(state.busy||!state.history.length)return;
-      try{window.PickWorkbook.download(workbook(state.history,t),'randomly-pick-wheel-'+Date.now())}
+      if(state.busy||!exportCount())return;
+      try{window.PickWorkbook.download(workbook(exportRows(),t),'randomly-pick-wheel-'+Date.now())}
       catch{notify(t.error)}
     };
+    const allExcel=excel.getAttribute('aria-label'),allCsv=csv.getAttribute('aria-label');
     function update(){
+      const subset=$('rp-matches-only')?.checked;
+      for(const [button,original,title] of [[excel,allExcel,t.excel],[csv,allCsv,t.csv]]){
+        const label=subset?button.textContent+' · '+exportCount().toLocaleString(t.lang):null;
+        button.title=label||title;
+        button.setAttribute('aria-label',label||original);
+      }
       resetCopy();
-      copy.disabled=excel.disabled=csv.disabled=state.busy||!state.history.length;
+      copy.disabled=excel.disabled=csv.disabled=state.busy||!exportCount();
       for(const a of nav.children)if(state.busy)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled');
     }
     function send(route,payload){

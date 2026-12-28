@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Export matching wheel results across history pages
+
+- Keep all results as the default and add an explicit matches-only option for copy, XLSX, CSV and claim sheets. Retain draw numbers and disable empty filtered exports.
+
 ### Keep prize claim progress during language changes
 
 - Carry the ledger, pending edits, filters, page and undo through a one-time same-tab transfer. Stay on the current page if storage is blocked.
