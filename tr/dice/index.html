@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -441,9 +441,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">Animasyon süresi</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4 sn</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8s</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -460,7 +460,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">Hazır olduğunda "At" düğmesine basın.</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">At</span>
@@ -578,14 +578,8 @@
             <li>Kullanım amacınıza göre animasyon süresini ayarlayın.</li>
             <li>Atıştan sonra her sonuç, toplam, ortalama ve tek/çift raporunu kontrol edin.</li>
             <li>Geçmişten Excel veya CSV seçin.</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Toplamın 7 veya 12 olması</h2><p>İki zarın 36 olası sonucu vardır. 1 + 6 ile 6 + 1 arasında altı sonuç 7 eder. Yalnızca 6 + 6 toplamda 12 eder.</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>Mobilde iyi çalışır mı?</summary>
-              <p>Evet. Düzen küçük ekranlara otomatik olarak uyum sağlar.</p>
-            </details><details>
-              <summary>Aynı anda birden fazla zar atabilir miyim?</summary>
-              <p>Evet. Tek turda 1 ile 12 zar atabilir ve tüm sonuçları birlikte görebilirsiniz.</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Tutulacak zarları seç</h2><p>Serbest atışta 2, 5, 5 gelirse atış düğmesinin altındaki iki 5’e de dokun. Sonraki atışta yalnızca ilk zar atılır. Geçmişte [5], tuttuğun zarı gösterir. Tek mi çift mi oyununda her turda tüm zarlar atılır.</p></article>
+<article><h2>FAQ</h2><div><details><summary>Sayılar neden farklı?</summary><p>Geçmişte her tur görünür. Yüzler sayılırken yalnızca o turda atılan zarlar hesaba katılır. Olasılık hesabı sadece seçilen sayıda zarın hiçbirini tutmadan yaptığın atışları karşılaştırır.</p></details><details><summary>2d6 veya 3d6 nasıl atılır?</summary><p>2d6 için altı yüzlü iki zar, 3d6 için üç zar seç ve sonuçları topla. Örneğin 2, 5 ve 5 gelirse toplam 12 olur. Aynı anda 1 ile 12 arasında zar atabilirsin.</p></details><details>
               <summary>Atış geçmişini kaydedebilir miyim?</summary>
               <p>Varsayılan olarak dosyada adlar yer almaz. İki oyuncunun ve kazananın adını kaydetmek için Excel veya CSV dosyasını indirmeden önce adları ekleme seçeneğini işaretleyin.</p>
             </details><details>
@@ -622,10 +616,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","mnavSpin":"Çark","mnavLotto":"Çekiliş","mnavHistory":"Merdiven","mnavCoin":"Para","mnavDice":"Zar","languageButton":"Dil","languageSearchPh":"Dil ara","controlsTitle":"Ayarlar","countLabel":"Zar sayısı","durationLabel":"Animasyon süresi","betLabel":"Tek vs Çift","odd":"Tek","even":"Çift","parityTitle":"Tek/Çift Raporu","lastResult":"Sonuç","winner":"Kazanan","noResult":"Yok","assetLoading":"Yükleniyor","assetReady":"Hazır","roll":"At","rolling":"Atılıyor...","bannerReady":"Hazır olduğunda \"At\" düğmesine basın.","bannerAssets":"Yükleniyor","bannerMissing":"Yükleniyor","bannerDone":"Tamamlandı: Toplam {sum} · Atışlar [{rolls}]","cumulativeTitle":"Kümülatif Yüz Sayımı","motionNote":"Azaltılmış hareket açıkken animasyon sadeleştirilir.","guideTitle":"Rehber","guideSubtitle":"Zar aracı tarayıcıda yerel çalışır ve her yüzü, toplamı, ortalamayı ve geçmişi tek ekranda gösterir.","guideStep1Title":"1. Zar sayısını seç","guideStep1Body":"Tek turda 1 ile 12 arasında zar belirleyin.","guideStep2Title":"2. Hızı ayarla","guideStep2Body":"Daha hızlı kullanım ya da daha görünür bir sonuç için animasyon süresini ayarlayın.","guideStep3Title":"3. İncele ve kaydet","guideStep3Body":"Her sonucu, toplamı ve ortalamayı kontrol edin; gerekirse geçmişi CSV olarak dışa aktarın.","footerCopy":"Hazırlayan: Juntae Ko","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcı tam ekranı desteklemiyor.","fullscreenFailed":"Tam ekran geçişi başarısız.","runLabel":"Tur","countShort":"Adet","rollsShort":"Atış","series":{"keyword":"Zarla tek çift oyunu","title":"Tek mi çift mi?","free":"Serbest atış","first":"İlk {n} puan","reset":"Yeniden başlat","next":"Yeni maçı hazırla","again":"Maç skoru sıfırlansın mı? Önceki atışlar geçmişte kalır.","game":"Maç","goal":"Hedef","score":"Puan","champion":"Maçın galibi","pair":"Excel’den iki hücre yapıştırın. İlk isim tek, ikinci isim çift için oynar.","desc":"1 ila 12 adet 3 boyutlu zar atıp toplamı ve ortalamayı görün. Tek çift oyununda 2, 3 veya 5 puana ulaşan kazanır. Sonuçları Excel’e kaydedin.","lesson":"Zarla tek çift oyununu kim kazanır?","example":"2 ve 5 gelirse toplam 7 olur ve tek tarafı bir puan alır. İki tane 3 gelirse toplam 6 olur ve çift tarafı skoru eşitler. Hedef 2 puansa sonraki atış maçı belirler. Yeni maça başladığınızda önceki atışlar geçmişte kalır.","two":"Yalnızca iki hücre yapıştırın. Her ad en fazla 120 karakter olabilir.","include":"Dosyaya adları ekle","fail":"Dosya kaydedilemedi. Ad uzunluklarını ve indirme ayarlarını kontrol edin."}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Çark","navLotto":"Çekiliş","navHistory":"Merdiven","navCoin":"Yazı Tura","navDice":"Zar","mnavSpin":"Çark","mnavLotto":"Çekiliş","mnavHistory":"Merdiven","mnavCoin":"Para","mnavDice":"Zar","languageButton":"Dil","languageSearchPh":"Dil ara","controlsTitle":"Ayarlar","countLabel":"Zar sayısı","durationLabel":"Animasyon süresi","betLabel":"Tek vs Çift","odd":"Tek","even":"Çift","parityTitle":"Tek/Çift Raporu","lastResult":"Sonuç","winner":"Kazanan","noResult":"Yok","assetLoading":"Yükleniyor","assetReady":"Hazır","roll":"At","rolling":"Atılıyor...","bannerReady":"Hazır olduğunda \"At\" düğmesine basın.","bannerAssets":"Yükleniyor","bannerMissing":"Yükleniyor","bannerDone":"Tamamlandı: Toplam {sum} · Atışlar [{rolls}]","cumulativeTitle":"Kümülatif Yüz Sayımı","motionNote":"Azaltılmış hareket açıkken animasyon sadeleştirilir.","guideTitle":"Rehber","guideSubtitle":"Zar aracı tarayıcıda yerel çalışır ve her yüzü, toplamı, ortalamayı ve geçmişi tek ekranda gösterir.","guideStep1Title":"1. Zar sayısını seç","guideStep1Body":"Tek turda 1 ile 12 arasında zar belirleyin.","guideStep2Title":"2. Hızı ayarla","guideStep2Body":"Daha hızlı kullanım ya da daha görünür bir sonuç için animasyon süresini ayarlayın.","guideStep3Title":"3. İncele ve kaydet","guideStep3Body":"Her sonucu, toplamı ve ortalamayı kontrol edin; gerekirse geçmişi CSV olarak dışa aktarın.","footerCopy":"Hazırlayan: Juntae Ko","footerTerms":"Kullanım Koşulları","footerPrivacy":"Gizlilik Politikası","footerContact":"İletişim","fullscreenHint":"Odak modu için tam ekranı açın.","fullscreen":"Tam ekran","fullscreenExit":"Tam ekrandan çık","fullscreenUnsupported":"Bu tarayıcı tam ekranı desteklemiyor.","fullscreenFailed":"Tam ekran geçişi başarısız.","runLabel":"Tur","countShort":"Adet","rollsShort":"Atış","play":{"quick":"Hızlı at","skip":"Sonucu gör","sound":"Ses efektleri","hold":"Tutulacak zarları seç","release":"Hepsini bırak","reroll":"Kalanları at"},"series":{"keyword":"Zarla tek çift oyunu","title":"Tek mi çift mi?","free":"Serbest atış","first":"İlk {n} puan","reset":"Yeniden başlat","next":"Yeni maçı hazırla","again":"Maç skoru sıfırlansın mı? Önceki atışlar geçmişte kalır.","game":"Maç","goal":"Hedef","score":"Puan","champion":"Maçın galibi","pair":"Excel’den iki hücre yapıştırın. İlk isim tek, ikinci isim çift için oynar.","desc":"1 ila 12 adet 3 boyutlu zar atıp toplamı ve ortalamayı görün. Tek çift oyununda 2, 3 veya 5 puana ulaşan kazanır. Sonuçları Excel’e kaydedin.","lesson":"Zarla tek çift oyununu kim kazanır?","example":"2 ve 5 gelirse toplam 7 olur ve tek tarafı bir puan alır. İki tane 3 gelirse toplam 6 olur ve çift tarafı skoru eşitler. Hedef 2 puansa sonraki atış maçı belirler. Yeni maça başladığınızda önceki atışlar geçmişte kalır.","two":"Yalnızca iki hücre yapıştırın. Her ad en fazla 120 karakter olabilir.","include":"Dosyaya adları ekle","fail":"Dosya kaydedilemedi. Ad uzunluklarını ve indirme ayarlarını kontrol edin."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="İlgili araçlar" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">İlgili araçlar</strong>
     <a href="/tr/" style="margin-right:12px">Çark</a>

@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -441,9 +441,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">เวลาแอนิเมชัน</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4 วิ</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8s</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -460,7 +460,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">กด "ทอย" เมื่อพร้อม</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">ทอย</span>
@@ -578,14 +578,8 @@
             <li>ปรับเวลาแอนิเมชันให้เหมาะกับการใช้งานของคุณ</li>
             <li>กดปุ่มทอยแล้วดูผลแต่ละหน้า ผลรวม ค่าเฉลี่ย และรายงานคี่/คู่</li>
             <li>เลือก Excel หรือ CSV ในประวัติ</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>ผลรวม 7 หรือ 12</h2><p>ทอยลูกเต๋าสองลูกมีผลลัพธ์ 36 แบบ มี 6 แบบที่รวมได้ 7 ตั้งแต่ 1 + 6 ถึง 6 + 1 แต่มีเพียง 6 + 6 ที่รวมได้ 12</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>ใช้งานบนมือถือได้ดีไหม?</summary>
-              <p>ได้ หน้าเว็บจะปรับเลย์เอาต์ให้เหมาะกับหน้าจอขนาดเล็กโดยอัตโนมัติ</p>
-            </details><details>
-              <summary>ฉันสามารถทอยหลายลูกพร้อมกันได้ไหม?</summary>
-              <p>ได้ คุณสามารถทอยได้ตั้งแต่ 1 ถึง 12 ลูกต่อรอบและดูผลทั้งหมดพร้อมกัน</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>เลือกลูกเต๋าที่จะเก็บไว้</h2><p>ถ้าทอยแบบอิสระได้ 2, 5, 5 ให้แตะเลข 5 ทั้งสองตัวใต้ปุ่มทอย ครั้งต่อไปจะทอยเฉพาะลูกแรก ในประวัติ [5] หมายถึงลูกที่เก็บไว้ ส่วนเกมคี่คู่จะทอยลูกเต๋าทุกลูกในแต่ละรอบ</p></article>
+<article><h2>FAQ</h2><div><details><summary>ทำไมจำนวนครั้งถึงต่างกัน?</summary><p>ประวัติจะแสดงผลทุกครั้ง แต่ความถี่ของแต่ละหน้าจะนับเฉพาะลูกที่ทอยในครั้งนั้น เครื่องคำนวณความน่าจะเป็นจะเปรียบเทียบเฉพาะรอบที่ใช้ลูกเต๋าตามจำนวนที่เลือกและไม่ได้เก็บลูกใดไว้</p></details><details><summary>ทอย 2d6 หรือ 3d6 อย่างไร?</summary><p>สำหรับ 2d6 ให้เลือกลูกเต๋าหกหน้า 2 ลูก ส่วน 3d6 ให้เลือก 3 ลูก แล้วรวมแต้ม เช่น 2, 5 และ 5 รวมเป็น 12 ทอยได้ครั้งละ 1 ถึง 12 ลูก</p></details><details>
               <summary>ฉันบันทึกประวัติการทอยได้ไหม?</summary>
               <p>ไฟล์จะไม่มีชื่อผู้เล่นตามค่าเริ่มต้น หากต้องการบันทึกชื่อผู้เล่นทั้งสองและชื่อผู้ชนะ ให้เลือกตัวเลือกรวมชื่อก่อนดาวน์โหลดไฟล์ Excel หรือ CSV</p>
             </details><details>
@@ -622,10 +616,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"วงล้อ","navLotto":"จับสลาก","navHistory":"บันได","navCoin":"โยนเหรียญ","navDice":"ทอยเต๋า","mnavSpin":"วงล้อ","mnavLotto":"จับสลาก","mnavHistory":"บันได","mnavCoin":"เหรียญ","mnavDice":"เต๋า","languageButton":"ภาษา","languageSearchPh":"ค้นหาภาษา","controlsTitle":"การตั้งค่า","countLabel":"จำนวนลูกเต๋า","durationLabel":"เวลาแอนิเมชัน","betLabel":"คี่ vs คู่","odd":"คี่","even":"คู่","parityTitle":"รายงานคี่/คู่","lastResult":"ผลล่าสุด","winner":"ผู้ชนะ","noResult":"-","assetLoading":"กำลังโหลด","assetReady":"พร้อม","roll":"ทอย","rolling":"กำลังทอย...","bannerReady":"กด \"ทอย\" เมื่อพร้อม","bannerAssets":"กำลังโหลด","bannerMissing":"กำลังโหลด","bannerDone":"เสร็จแล้ว: รวม {sum} · ค่าออก [{rolls}]","cumulativeTitle":"สถิติสะสมของหน้าเต๋า","motionNote":"เมื่อเปิดโหมดลดการเคลื่อนไหว แอนิเมชันจะถูกลดรูปแบบ","guideTitle":"คู่มือทอยลูกเต๋า","guideSubtitle":"เครื่องมือทอยลูกเต๋าทำงานในเบราว์เซอร์ของคุณและแสดงแต่ละหน้า ผลรวม ค่าเฉลี่ย และประวัติในหน้าจอเดียว","guideStep1Title":"1. เลือกจำนวนลูกเต๋า","guideStep1Body":"กำหนดจำนวนลูกเต๋าต่อรอบได้ตั้งแต่ 1 ถึง 12 ลูก","guideStep2Title":"2. ปรับจังหวะ","guideStep2Body":"ปรับเวลาแอนิเมชันให้เหมาะกับการดูผลเร็วหรือการแสดงผลที่ชัดขึ้น","guideStep3Title":"3. ตรวจสอบและบันทึก","guideStep3Body":"ดูแต่ละหน้า ผลรวม ค่าเฉลี่ย และส่งออกประวัติเป็น CSV เมื่อต้องการ","footerCopy":"สร้างโดย Juntae Ko","footerTerms":"ข้อกำหนดการใช้งาน","footerPrivacy":"นโยบายความเป็นส่วนตัว","footerContact":"ติดต่อ","fullscreenHint":"แตะเต็มหน้าจอเพื่อโหมดโฟกัส","fullscreen":"เต็มหน้าจอ","fullscreenExit":"ออกจากเต็มหน้าจอ","fullscreenUnsupported":"เบราว์เซอร์นี้ไม่รองรับเต็มหน้าจอ","fullscreenFailed":"สลับโหมดเต็มหน้าจอไม่สำเร็จ","runLabel":"รอบ","countShort":"จำนวน","rollsShort":"ค่า","series":{"keyword":"เกมทอยลูกเต๋าคี่คู่","title":"คี่หรือคู่","free":"ทอยอิสระ","first":"ถึง {n} แต้มก่อน","reset":"เริ่มใหม่","next":"เตรียมเกมถัดไป","again":"ล้างคะแนนเกมนี้เป็นศูนย์ไหม ประวัติการทอยจะยังอยู่ในหน้านี้","game":"เกม","goal":"เป้าหมาย","score":"คะแนน","champion":"ผู้ชนะเกม","pair":"วางข้อมูลสองเซลล์จาก Excel ชื่อแรกอยู่ฝั่งคี่ ชื่อที่สองอยู่ฝั่งคู่","desc":"ทอยลูกเต๋า 3 มิติพร้อมกัน 1 ถึง 12 ลูก ดูผลรวมและค่าเฉลี่ย เล่นคี่คู่ถึง 2, 3 หรือ 5 แต้ม แล้วบันทึกผลลง Excel","lesson":"ใครชนะเกมทอยลูกเต๋าคี่คู่","example":"ถ้าทอยได้ 2 กับ 5 ผลรวมคือ 7 ฝั่งคี่ได้หนึ่งแต้ม หากได้ 3 ทั้งสองลูก ผลรวมคือ 6 ฝั่งคู่ตีเสมอ ถ้ากำหนดไว้ที่ 2 แต้ม การทอยครั้งต่อไปจะตัดสินผู้ชนะ เมื่อเริ่มเกมใหม่ยังดูประวัติเดิมได้","two":"วางเพียงสองเซลล์ แต่ละชื่อยาวไม่เกิน 120 ตัวอักษร","include":"บันทึกชื่อในไฟล์ด้วย","fail":"บันทึกไฟล์ไม่ได้ โปรดตรวจความยาวของชื่อและการตั้งค่าดาวน์โหลด"}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"วงล้อ","navLotto":"จับสลาก","navHistory":"บันได","navCoin":"โยนเหรียญ","navDice":"ทอยเต๋า","mnavSpin":"วงล้อ","mnavLotto":"จับสลาก","mnavHistory":"บันได","mnavCoin":"เหรียญ","mnavDice":"เต๋า","languageButton":"ภาษา","languageSearchPh":"ค้นหาภาษา","controlsTitle":"การตั้งค่า","countLabel":"จำนวนลูกเต๋า","durationLabel":"เวลาแอนิเมชัน","betLabel":"คี่ vs คู่","odd":"คี่","even":"คู่","parityTitle":"รายงานคี่/คู่","lastResult":"ผลล่าสุด","winner":"ผู้ชนะ","noResult":"-","assetLoading":"กำลังโหลด","assetReady":"พร้อม","roll":"ทอย","rolling":"กำลังทอย...","bannerReady":"กด \"ทอย\" เมื่อพร้อม","bannerAssets":"กำลังโหลด","bannerMissing":"กำลังโหลด","bannerDone":"เสร็จแล้ว: รวม {sum} · ค่าออก [{rolls}]","cumulativeTitle":"สถิติสะสมของหน้าเต๋า","motionNote":"เมื่อเปิดโหมดลดการเคลื่อนไหว แอนิเมชันจะถูกลดรูปแบบ","guideTitle":"คู่มือทอยลูกเต๋า","guideSubtitle":"เครื่องมือทอยลูกเต๋าทำงานในเบราว์เซอร์ของคุณและแสดงแต่ละหน้า ผลรวม ค่าเฉลี่ย และประวัติในหน้าจอเดียว","guideStep1Title":"1. เลือกจำนวนลูกเต๋า","guideStep1Body":"กำหนดจำนวนลูกเต๋าต่อรอบได้ตั้งแต่ 1 ถึง 12 ลูก","guideStep2Title":"2. ปรับจังหวะ","guideStep2Body":"ปรับเวลาแอนิเมชันให้เหมาะกับการดูผลเร็วหรือการแสดงผลที่ชัดขึ้น","guideStep3Title":"3. ตรวจสอบและบันทึก","guideStep3Body":"ดูแต่ละหน้า ผลรวม ค่าเฉลี่ย และส่งออกประวัติเป็น CSV เมื่อต้องการ","footerCopy":"สร้างโดย Juntae Ko","footerTerms":"ข้อกำหนดการใช้งาน","footerPrivacy":"นโยบายความเป็นส่วนตัว","footerContact":"ติดต่อ","fullscreenHint":"แตะเต็มหน้าจอเพื่อโหมดโฟกัส","fullscreen":"เต็มหน้าจอ","fullscreenExit":"ออกจากเต็มหน้าจอ","fullscreenUnsupported":"เบราว์เซอร์นี้ไม่รองรับเต็มหน้าจอ","fullscreenFailed":"สลับโหมดเต็มหน้าจอไม่สำเร็จ","runLabel":"รอบ","countShort":"จำนวน","rollsShort":"ค่า","play":{"quick":"ทอยทันที","skip":"ดูผล","sound":"เสียงเอฟเฟกต์","hold":"เลือกลูกเต๋าที่จะเก็บไว้","release":"ยกเลิกทั้งหมด","reroll":"ทอยลูกที่เหลือ"},"series":{"keyword":"เกมทอยลูกเต๋าคี่คู่","title":"คี่หรือคู่","free":"ทอยอิสระ","first":"ถึง {n} แต้มก่อน","reset":"เริ่มใหม่","next":"เตรียมเกมถัดไป","again":"ล้างคะแนนเกมนี้เป็นศูนย์ไหม ประวัติการทอยจะยังอยู่ในหน้านี้","game":"เกม","goal":"เป้าหมาย","score":"คะแนน","champion":"ผู้ชนะเกม","pair":"วางข้อมูลสองเซลล์จาก Excel ชื่อแรกอยู่ฝั่งคี่ ชื่อที่สองอยู่ฝั่งคู่","desc":"ทอยลูกเต๋า 3 มิติพร้อมกัน 1 ถึง 12 ลูก ดูผลรวมและค่าเฉลี่ย เล่นคี่คู่ถึง 2, 3 หรือ 5 แต้ม แล้วบันทึกผลลง Excel","lesson":"ใครชนะเกมทอยลูกเต๋าคี่คู่","example":"ถ้าทอยได้ 2 กับ 5 ผลรวมคือ 7 ฝั่งคี่ได้หนึ่งแต้ม หากได้ 3 ทั้งสองลูก ผลรวมคือ 6 ฝั่งคู่ตีเสมอ ถ้ากำหนดไว้ที่ 2 แต้ม การทอยครั้งต่อไปจะตัดสินผู้ชนะ เมื่อเริ่มเกมใหม่ยังดูประวัติเดิมได้","two":"วางเพียงสองเซลล์ แต่ละชื่อยาวไม่เกิน 120 ตัวอักษร","include":"บันทึกชื่อในไฟล์ด้วย","fail":"บันทึกไฟล์ไม่ได้ โปรดตรวจความยาวของชื่อและการตั้งค่าดาวน์โหลด"}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="เครื่องมือที่เกี่ยวข้อง" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">เครื่องมือที่เกี่ยวข้อง</strong>
     <a href="/th/" style="margin-right:12px">วงล้อ</a>

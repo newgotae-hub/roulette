@@ -208,7 +208,7 @@
       if(restore)load();
     }
 
-    function animate(next,duration) {
+    function animate(next,duration,held) {
       if(turn)return turn.promise;
       const result=next.slice();
       if(result.length!==values.length||result.some(n=>!Number.isInteger(n)||n<1||n>(coin?2:6)))throw Error('Inconsistent roll');
@@ -248,6 +248,7 @@
         if(elapsed-previous>=(result.length>6?30:14)){
           previous=elapsed;
           const poses=tracks.map((track,i)=>{
+            if(!coin&&held?.has(i))return {axes:track.start,lift:0};
             const p=Math.min(1,Math.max(0,(elapsed-track.delay)/duration));
             const e=1-(1-p)**2.15;
             const lift=hop(p);
@@ -269,7 +270,7 @@
         cancelAnimationFrame(tick);
         step(performance.now());
       }};
-      if(reduced.matches||document.hidden)finish();
+      if(duration===0||reduced.matches||document.hidden)finish();
       else {
         timeout=setTimeout(finish,duration+stagger+180);
         tick=requestAnimationFrame(step);
@@ -292,7 +293,7 @@
       });
       window.advanceTime=ms=>{if(Number.isFinite(ms)&&ms>0)turn?.advance(ms)};
     }
-    return {build,allow,animate};
+    return {build,allow,animate,finish:()=>turn?.finish()};
   }
   window.RPChance={mount};
 }());

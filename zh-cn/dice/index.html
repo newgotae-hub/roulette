@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -441,9 +441,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">动画时长</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4秒</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8s</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -460,7 +460,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">准备好后点击“开始掷骰”。</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">掷骰子</span>
@@ -578,14 +578,8 @@
             <li>根据使用场景调整动画时间。</li>
             <li>点击掷骰子后，查看每个点数、总和、平均值以及奇偶报告。</li>
             <li>在记录中选择 Excel 或 CSV。</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>点数之和为 7 或 12</h2><p>掷两枚六面骰子有 36 种等可能的结果。从 1＋6 到 6＋1，有 6 种组合的和是 7。只有 6＋6 的和是 12。</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>手机上也能顺畅使用吗？</summary>
-              <p>可以。页面会根据屏幕宽度自动调整布局。</p>
-            </details><details>
-              <summary>可以一次掷多个骰子吗？</summary>
-              <p>可以。每轮支持 1 到 12 个，并会同时显示每个点数和总和。</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>选择要保留的骰子</h2><p>自由投掷时，如果掷出 2、5、5，点选投掷按钮下方的两个 5。下次只会掷第一颗骰子。记录中的 [5] 表示保留了这个点数。单双对战时，每轮都会重新掷所有骰子。</p></article>
+<article><h2>FAQ</h2><div><details><summary>为什么各处的次数不同？</summary><p>记录保留每轮结果。各点数的次数只统计本轮实际投掷的骰子。概率计算器只比较骰子数量与所选数量相同且未保留任何骰子的轮次。</p></details><details><summary>怎样掷 2d6 或 3d6？</summary><p>d6 指六面骰子。2d6 掷两颗，3d6 掷三颗，然后把点数相加。例如 2、5、5 加起来是 12。每次可掷 1 到 12 颗。</p></details><details>
               <summary>可以保存历史记录吗？</summary>
               <p>默认导出的文件不含姓名。如需保存双方和获胜者的姓名，请先勾选包含姓名的选项，再下载 Excel 或 CSV 文件。</p>
             </details><details>
@@ -622,10 +616,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"转盘","navLotto":"幸运抽签","navHistory":"爬梯抽签","navCoin":"抛硬币","navDice":"掷骰子","mnavSpin":"转盘","mnavLotto":"幸运抽签","mnavHistory":"爬梯抽签","mnavCoin":"抛硬币","mnavDice":"掷骰子","languageButton":"语言","languageSearchPh":"搜索语言","controlsTitle":"设置","countLabel":"骰子数量","durationLabel":"动画时长","betLabel":"奇数 vs 偶数","odd":"奇数","even":"偶数","parityTitle":"奇偶报告","lastResult":"最近结果","winner":"获胜者","noResult":"无","assetLoading":"加载中","assetReady":"就绪","roll":"开始掷骰","rolling":"掷骰中...","bannerReady":"准备好后点击“开始掷骰”。","bannerAssets":"加载中","bannerMissing":"加载中","bannerDone":"完成: 总和 {sum} · 点数 [{rolls}]","cumulativeTitle":"各点数累计次数","motionNote":"启用减少动态效果后，动画会简化。","guideTitle":"使用指南","guideSubtitle":"掷骰子只在浏览器本地运行，可同时查看每个点数、总和、平均值和历史记录。","guideStep1Title":"1. 选择骰子数量","guideStep1Body":"选择这一轮要掷多少个骰子，支持 1 到 12 个。","guideStep2Title":"2. 调整节奏","guideStep2Body":"根据需要选择更快或更明显的动画时间。","guideStep3Title":"3. 查看并保存","guideStep3Body":"查看每个点数、总和、平均值和历史记录，需要时导出 CSV。","footerCopy":"制作：Juntae Ko","footerTerms":"使用条款","footerPrivacy":"隐私政策","footerContact":"联系我们","fullscreenHint":"点击全屏进入专注模式。","fullscreen":"全屏","fullscreenExit":"退出全屏","fullscreenUnsupported":"当前浏览器不支持全屏。","fullscreenFailed":"切换全屏失败。","runLabel":"轮","countShort":"数量","rollsShort":"点数","series":{"keyword":"骰子单双游戏","title":"猜单双","free":"自由投掷","first":"先得{n}分","reset":"重新开始","next":"准备下一局","again":"本局比分清零吗？投掷记录会保留。","game":"对局","goal":"目标分数","score":"得分","champion":"本局胜方","pair":"从 Excel 粘贴两个单元格。第一个名字代表单数，第二个代表双数。","desc":"同时投掷 1 到 12 个 3D 骰子，查看总和与平均值。单双游戏可选先得 2、3 或 5 分，比分可导出为 Excel。","lesson":"骰子单双游戏如何分胜负？","example":"掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。","two":"请只粘贴两个单元格，每个名字不超过 120 个字符。","include":"导出时包含姓名","fail":"无法保存文件，请检查名称长度和浏览器下载设置。"}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"转盘","navLotto":"幸运抽签","navHistory":"爬梯抽签","navCoin":"抛硬币","navDice":"掷骰子","mnavSpin":"转盘","mnavLotto":"幸运抽签","mnavHistory":"爬梯抽签","mnavCoin":"抛硬币","mnavDice":"掷骰子","languageButton":"语言","languageSearchPh":"搜索语言","controlsTitle":"设置","countLabel":"骰子数量","durationLabel":"动画时长","betLabel":"奇数 vs 偶数","odd":"奇数","even":"偶数","parityTitle":"奇偶报告","lastResult":"最近结果","winner":"获胜者","noResult":"无","assetLoading":"加载中","assetReady":"就绪","roll":"开始掷骰","rolling":"掷骰中...","bannerReady":"准备好后点击“开始掷骰”。","bannerAssets":"加载中","bannerMissing":"加载中","bannerDone":"完成: 总和 {sum} · 点数 [{rolls}]","cumulativeTitle":"各点数累计次数","motionNote":"启用减少动态效果后，动画会简化。","guideTitle":"使用指南","guideSubtitle":"掷骰子只在浏览器本地运行，可同时查看每个点数、总和、平均值和历史记录。","guideStep1Title":"1. 选择骰子数量","guideStep1Body":"选择这一轮要掷多少个骰子，支持 1 到 12 个。","guideStep2Title":"2. 调整节奏","guideStep2Body":"根据需要选择更快或更明显的动画时间。","guideStep3Title":"3. 查看并保存","guideStep3Body":"查看每个点数、总和、平均值和历史记录，需要时导出 CSV。","footerCopy":"制作：Juntae Ko","footerTerms":"使用条款","footerPrivacy":"隐私政策","footerContact":"联系我们","fullscreenHint":"点击全屏进入专注模式。","fullscreen":"全屏","fullscreenExit":"退出全屏","fullscreenUnsupported":"当前浏览器不支持全屏。","fullscreenFailed":"切换全屏失败。","runLabel":"轮","countShort":"数量","rollsShort":"点数","play":{"quick":"立即掷出","skip":"查看结果","sound":"音效","hold":"选择要保留的骰子","release":"全部取消","reroll":"掷其余骰子"},"series":{"keyword":"骰子单双游戏","title":"猜单双","free":"自由投掷","first":"先得{n}分","reset":"重新开始","next":"准备下一局","again":"本局比分清零吗？投掷记录会保留。","game":"对局","goal":"目标分数","score":"得分","champion":"本局胜方","pair":"从 Excel 粘贴两个单元格。第一个名字代表单数，第二个代表双数。","desc":"同时投掷 1 到 12 个 3D 骰子，查看总和与平均值。单双游戏可选先得 2、3 或 5 分，比分可导出为 Excel。","lesson":"骰子单双游戏如何分胜负？","example":"掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。","two":"请只粘贴两个单元格，每个名字不超过 120 个字符。","include":"导出时包含姓名","fail":"无法保存文件，请检查名称长度和浏览器下载设置。"}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="相关工具" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">相关工具</strong>
     <a href="/zh-cn/" style="margin-right:12px">转盘</a>

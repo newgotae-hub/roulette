@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -441,9 +441,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">Animation time</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4s</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8s</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -460,7 +460,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">Press “Roll” when ready.</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">Roll</span>
@@ -578,14 +578,8 @@
             <li>Adjust animation time depending on whether you want speed or presentation.</li>
             <li>Press Roll and review each face, the total, the average, and the odd-even report.</li>
             <li>Choose Excel or CSV in the history panel.</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Rolling 7 or 12</h2><p>In tabletop RPGs, 2d6 means rolling two six-sided dice and adding the scores. Of the 36 equally likely outcomes, six make 7, from 1 + 6 to 6 + 1. Only a double six makes 12.</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>Does it work well on mobile?</summary>
-              <p>Yes. The layout adapts automatically to smaller screens.</p>
-            </details><details>
-              <summary>Can I roll multiple dice at once?</summary>
-              <p>Yes. You can roll from 1 to 12 dice in one run and review each face together.</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Choose dice to keep</h2><p>Say you roll 2, 5, 5 in free play. Tap both 5s below the roll button. Only the first die rolls next time. In the log, [5] means you kept that die. In an odd or even match, every die rolls each turn.</p></article>
+<article><h2>FAQ</h2><div><details><summary>Why do the counts differ?</summary><p>The log shows every turn. Face counts exclude dice you held. The probability calculator compares rolls with the selected number of dice and none held.</p></details><details><summary>How do I roll 2d6 or 3d6?</summary><p>In tabletop RPGs, 2d6 means rolling two six-sided dice and adding their values. Set the count to 3 for 3d6. A roll of 2, 5 and 5 gives you 12. You can roll 1 to 12 dice at once.</p></details><details>
               <summary>Can I save the roll history?</summary>
               <p>Files omit names by default. To save both players’ names and the winner’s name, tick the option to include names before downloading Excel or CSV.</p>
             </details><details>
@@ -622,10 +616,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","mnavSpin":"Wheel","mnavLotto":"Lucky","mnavHistory":"Ladder","mnavCoin":"Coin","mnavDice":"Dice","languageButton":"LANGUAGE","languageSearchPh":"Search language","controlsTitle":"Settings","countLabel":"Dice count","durationLabel":"Animation time","betLabel":"Odd vs Even","odd":"Odd","even":"Even","parityTitle":"Odd/Even Report","lastResult":"Last result","winner":"Winner","noResult":"-","assetLoading":"Loading","assetReady":"Ready","roll":"Roll","rolling":"Rolling...","bannerReady":"Press “Roll” when ready.","bannerAssets":"Loading","bannerMissing":"Loading","bannerDone":"Done: Total {sum} · Rolls [{rolls}]","cumulativeTitle":"Cumulative Face Count","motionNote":"With reduced-motion enabled, animation is simplified.","guideTitle":"Dice Roll Guide","guideSubtitle":"Dice Roll runs locally in your browser, shows each face, total, and average, and lets you export roll history when you need a record.","guideStep1Title":"1. Choose dice count","guideStep1Body":"Select between 1 and 12 dice for a single run.","guideStep2Title":"2. Set roll pace","guideStep2Body":"Adjust animation time for a quick check or a more visible reveal.","guideStep3Title":"3. Review totals and save","guideStep3Body":"See each face, total, average, and history entry, then export CSV when needed.","footerCopy":"Designed and Developed by Juntae Ko","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen.","runLabel":"Run","countShort":"Count","rollsShort":"Rolls","series":{"keyword":"Odd or Even Dice Game","title":"Odd or even","free":"Free roll","first":"First to {n}","reset":"Restart","next":"Set up next match","again":"Reset this match to zero? Your roll history will stay on the page.","game":"Match","goal":"Target wins","score":"Score","champion":"Match winner","pair":"Paste two cells from Excel. The first name plays odd and the second plays even.","desc":"Roll 1–12 3D dice and see the sum and average. Play odd or even to 2, 3 or 5 points and save the scores in Excel.","lesson":"Who wins an odd or even dice game?","example":"Roll a 2 and a 5 for a total of 7. Odd gets a point. Two 3s make 6, so Even ties the score. In a race to 2, the next roll wins the match. Starting a new match keeps earlier rolls in the history.","two":"Paste two cells only, up to 120 characters per name.","include":"Include names in files","fail":"Could not save the file. Check the name lengths and browser download settings."}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Wheel of Names","navLotto":"Lucky Draw","navHistory":"Ladder Draw","navCoin":"Coin Flip","navDice":"Dice Roll","mnavSpin":"Wheel","mnavLotto":"Lucky","mnavHistory":"Ladder","mnavCoin":"Coin","mnavDice":"Dice","languageButton":"LANGUAGE","languageSearchPh":"Search language","controlsTitle":"Settings","countLabel":"Dice count","durationLabel":"Animation time","betLabel":"Odd vs Even","odd":"Odd","even":"Even","parityTitle":"Odd/Even Report","lastResult":"Last result","winner":"Winner","noResult":"-","assetLoading":"Loading","assetReady":"Ready","roll":"Roll","rolling":"Rolling...","bannerReady":"Press “Roll” when ready.","bannerAssets":"Loading","bannerMissing":"Loading","bannerDone":"Done: Total {sum} · Rolls [{rolls}]","cumulativeTitle":"Cumulative Face Count","motionNote":"With reduced-motion enabled, animation is simplified.","guideTitle":"Dice Roll Guide","guideSubtitle":"Dice Roll runs locally in your browser, shows each face, total, and average, and lets you export roll history when you need a record.","guideStep1Title":"1. Choose dice count","guideStep1Body":"Select between 1 and 12 dice for a single run.","guideStep2Title":"2. Set roll pace","guideStep2Body":"Adjust animation time for a quick check or a more visible reveal.","guideStep3Title":"3. Review totals and save","guideStep3Body":"See each face, total, average, and history entry, then export CSV when needed.","footerCopy":"Designed and Developed by Juntae Ko","footerTerms":"Terms","footerPrivacy":"Privacy Policy","footerContact":"Contact","fullscreenHint":"Tap Fullscreen for focus mode.","fullscreen":"Fullscreen","fullscreenExit":"Exit fullscreen","fullscreenUnsupported":"Fullscreen is not supported in this browser.","fullscreenFailed":"Failed to toggle fullscreen.","runLabel":"Run","countShort":"Count","rollsShort":"Rolls","play":{"quick":"Instant roll","skip":"Show result","sound":"Sound effects","hold":"Choose dice to keep","release":"Release all","reroll":"Roll the rest"},"series":{"keyword":"Odd or Even Dice Game","title":"Odd or even","free":"Free roll","first":"First to {n}","reset":"Restart","next":"Set up next match","again":"Reset this match to zero? Your roll history will stay on the page.","game":"Match","goal":"Target wins","score":"Score","champion":"Match winner","pair":"Paste two cells from Excel. The first name plays odd and the second plays even.","desc":"Roll 1–12 3D dice and see the sum and average. Play odd or even to 2, 3 or 5 points and save the scores in Excel.","lesson":"Who wins an odd or even dice game?","example":"Roll a 2 and a 5 for a total of 7. Odd gets a point. Two 3s make 6, so Even ties the score. In a race to 2, the next roll wins the match. Starting a new match keeps earlier rolls in the history.","two":"Paste two cells only, up to 120 characters per name.","include":"Include names in files","fail":"Could not save the file. Check the name lengths and browser download settings."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="Related tools" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Related tools</strong>
     <a href="/en/" style="margin-right:12px">Wheel of Names</a>

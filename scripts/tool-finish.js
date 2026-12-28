@@ -28,6 +28,12 @@ function chanceGuide(old, lang, tool) {
   const questions = raw.match(/<details>[\s\S]*?<\/details>/g);
   if (questions.length < 3) throw Error('Missing questions '+tool+' '+lang);
   const n = tool === 'dice' ? 3 : 1;
+  if (tool === 'dice') {
+    const [stats, counts, dice, notation] = copy[lang].slice(5);
+    const faq = (q,a) => '<details><summary>'+esc(q)+'</summary><p>'+esc(a)+'</p></details>';
+    questions[0] = faq(stats, counts);
+    questions[1] = faq(dice, notation);
+  }
   return `<section class="rp-notes" data-adsense-content="v2"><div class="rp-notes-inner">
 <article><h2>${headings[0]}</h2><ol>${list}</ol></article>
 <article data-tool-editorial="1" data-editorial-tool="${tool}"><h2>${esc(copy[lang][n])}</h2><p>${esc(copy[lang][n+1])}</p></article>

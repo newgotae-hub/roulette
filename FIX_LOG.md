@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-28
 
+### Dice rolls and repeat play
+
+- Add instant rolls, skip, sound controls and mobile count buttons in 18 locales. Clear stale totals on count changes. Mark kept dice in free play and exports, count fresh faces only and compare full rolls with theoretical odds. Odd/even matches always roll all dice.
+
 ### Number draw FAQ follow-up
 
 - Use a zero-padded 007 to 12 example in all 18 locales, leaving the separate 101–150 worked example to cover ticket exclusions. Test that the displayed range contains six values ending at 012.

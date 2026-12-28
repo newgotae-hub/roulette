@@ -24,6 +24,9 @@
     score.won = !!score.target && score[side] === score.target;
     return {score, side, total, rolls: rolls.slice(), average: Number((total/rolls.length).toFixed(2))};
   }
+  function faces(record, separator) {
+    return record.rolls.map((n,i)=>record.held?.includes(i)?'['+n+']':n).join(separator);
+  }
   function book(history, labels, rtl, includeNames=false) {
     const {t, m, copy} = labels;
     return {
@@ -36,7 +39,7 @@
         const k=side==='odd'?0:1;
         const names=includeNames?s.names:['',''];
         const name=names[k]||copy[k+2];
-        return [i+1,time,rolls.length,rolls.join(' / '),total,average,copy[k+2],name,
+        return [i+1,time,rolls.length,faces(record,' / '),total,average,copy[k+2],name,
           s.target?s.game:'',s.target||'',...names,s.target?s.odd:'',s.target?s.even:'',s.won?name:''];
       })
     };
@@ -129,20 +132,19 @@
       }
     }
     function change(goal) {
-      const hadResults=state.round>0;
       state=begin(goal,state);
-      total.textContent=mean.textContent='—';
-      win.textContent='';
-      if(hadResults) {
-        $('banner').textContent=t.bannerReady;
-        $('banner').classList.remove('text-green-600');
-        $('banner').classList.add('text-slate-500');
-      }
+      api.clearResult();
       $('roll-label').textContent=t.roll;
       notice.textContent='';
       sync();
       document.dispatchEvent(new Event('rp:dice-ready'));
     }
+    api.free=()=>state.target===0;
+    api.clearResult=()=>{
+      total.textContent=mean.textContent='—';
+      win.textContent='';
+      result.removeAttribute('data-result');
+    };
     api.done=()=>state.won;
     api.next=()=>{if(!locked && state.won) change(state.target);};
     api.lock=busy=>{
@@ -179,17 +181,19 @@
     function settle(event){
       if(state.won)return;
       const record=finish(state,event.detail.rolls,inputs());
+      record.held=event.detail.held?.slice() || [];
       record.time=new Date().toISOString();
       state=record.score;
       history.push(record);
       const side=record.side==='odd'?0:1;
       const label=copy[2+side];
       const winner=state.names[side];
+      result.dataset.result='true';
       total.textContent=number.format(record.total);
       mean.textContent=number.format(record.average);
       win.textContent=[state.won?m.champion:'',label,winner].filter(Boolean).join(' · ');
       const item=node('li');
-      const text=node('span','',record.rolls.join(' · '));
+      const text=node('span','',faces(record,' · '));
       const detail=node('small','ds-row');
       detail.append(node('bdi','',[label,winner].filter(Boolean).join(' · ')));
       if(state.target){
@@ -212,6 +216,7 @@
     }
     document.addEventListener('rp:dice-result',settle);
     sync();
+    document.dispatchEvent(new Event('rp:dice-mounted'));
   }
   return api;
 });

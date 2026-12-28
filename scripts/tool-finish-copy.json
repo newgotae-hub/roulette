@@ -3,126 +3,198 @@
     "두 명 이상 입력하고 팀 수를 정하세요.",
     "앞면이 딱 하나 나올 확률",
     "동전 두 개를 던지면 앞·앞, 앞·뒤, 뒤·앞, 뒤·뒤의 네 가지 결과가 나옵니다. 앞면이 하나인 경우는 두 가지라서 확률은 50%입니다.",
-    "합이 7인 경우와 12인 경우",
-    "주사위 두 개를 굴리면 36가지 조합이 나옵니다. 합이 7인 경우는 1+6부터 6+1까지 여섯 가지지만, 합이 12인 경우는 6+6 하나뿐입니다."
+    "고정할 눈 선택",
+    "자유 굴림에서 2, 5, 5가 나왔다면 버튼 아래의 5 두 개를 눌러 보세요. 다음에는 첫 번째 주사위만 굴러갑니다. 기록에서 [5]는 고정한 눈입니다. 홀짝 경기에서는 매번 모두 굴립니다.",
+    "기록과 통계의 횟수가 왜 다른가요?",
+    "기록에는 매번 최종 결과가 남습니다. 눈별 횟수는 새로 굴린 주사위만 세고, 확률 계산기는 같은 개수의 주사위를 하나도 고정하지 않고 굴린 결과만 비교합니다.",
+    "2d6, 3d6는 어떻게 굴리나요?",
+    "d6는 6면체 주사위입니다. 2d6는 2개, 3d6는 3개를 골라 한 번에 굴리고 합계를 읽으세요. 3d6에서 2, 5, 5가 나오면 합은 12입니다. 한 번에 1~12개까지 굴릴 수 있습니다."
   ],
   "en": [
     "Enter at least two names and choose the number of teams.",
     "Exactly one head",
     "Two fair coins can land HH, HT, TH or TT. Two of the four equally likely outcomes have one head, so the chance is 50%.",
-    "Rolling 7 or 12",
-    "In tabletop RPGs, 2d6 means rolling two six-sided dice and adding the scores. Of the 36 equally likely outcomes, six make 7, from 1 + 6 to 6 + 1. Only a double six makes 12."
+    "Choose dice to keep",
+    "Say you roll 2, 5, 5 in free play. Tap both 5s below the roll button. Only the first die rolls next time. In the log, [5] means you kept that die. In an odd or even match, every die rolls each turn.",
+    "Why do the counts differ?",
+    "The log shows every turn. Face counts exclude dice you held. The probability calculator compares rolls with the selected number of dice and none held.",
+    "How do I roll 2d6 or 3d6?",
+    "In tabletop RPGs, 2d6 means rolling two six-sided dice and adding their values. Set the count to 3 for 3d6. A roll of 2, 5 and 5 gives you 12. You can roll 1 to 12 dice at once."
   ],
   "ja": [
     "2人以上の名前を入力し、チーム数を選びます。",
     "表が1枚だけ出る確率",
     "硬貨2枚の結果は表表、表裏、裏表、裏裏の4通り。表が1枚だけ出るのはそのうち2通りなので、確率は50%です。",
-    "合計が7と12になる確率",
-    "サイコロ2個の出方は36通り。合計が7になるのは1＋6から6＋1までの6通りで、12になるのは6＋6だけです。"
+    "残す出目を選択",
+    "フリーで 2、5、5 が出たら、ボタンの下にある 5 を両方選びます。次に振るのは最初のサイコロだけです。履歴では固定した目を [5] と表示します。奇数・偶数の対戦では毎回すべて振ります。",
+    "履歴と統計の回数が違うのはなぜですか？",
+    "履歴には毎回の結果が残ります。出目の集計では固定したサイコロを数えません。確率計算には、選んだ個数のサイコロを一つも固定せずに振った回だけを使います。",
+    "2d6 や 3d6 はどう振りますか？",
+    "d6 は6面のサイコロです。2d6 なら2個、3d6 なら3個を振り、合計を読みます。3d6 で 2、5、5 が出たら合計は12です。一度に1〜12個を振れます。"
   ],
   "zh-cn": [
     "输入至少两个人的名字，再选择队伍数量。",
     "恰好一个正面的概率",
     "抛两枚硬币有正正、正反、反正、反反四种等可能的结果。其中两种恰好有一个正面，概率是 50%。",
-    "点数之和为 7 或 12",
-    "掷两枚六面骰子有 36 种等可能的结果。从 1＋6 到 6＋1，有 6 种组合的和是 7。只有 6＋6 的和是 12。"
+    "选择要保留的骰子",
+    "自由投掷时，如果掷出 2、5、5，点选投掷按钮下方的两个 5。下次只会掷第一颗骰子。记录中的 [5] 表示保留了这个点数。单双对战时，每轮都会重新掷所有骰子。",
+    "为什么各处的次数不同？",
+    "记录保留每轮结果。各点数的次数只统计本轮实际投掷的骰子。概率计算器只比较骰子数量与所选数量相同且未保留任何骰子的轮次。",
+    "怎样掷 2d6 或 3d6？",
+    "d6 指六面骰子。2d6 掷两颗，3d6 掷三颗，然后把点数相加。例如 2、5、5 加起来是 12。每次可掷 1 到 12 颗。"
   ],
   "zh-tw": [
     "輸入至少兩個人的名字，再選擇隊伍數量。",
     "恰好一枚正面的機率",
     "擲兩枚硬幣有正正、正反、反正、反反四種機會相同的結果。其中兩種恰好有一枚正面，機率是 50%。",
-    "點數合計為 7 或 12",
-    "擲兩顆六面骰子有 36 種機會相同的結果。從 1＋6 到 6＋1，有 6 種組合的和是 7。只有 6＋6 的和是 12。"
+    "選擇要保留的骰子",
+    "自由擲骰時，如果擲出 2、5、5，點選擲骰按鈕下方的兩個 5。下次只會擲第一顆骰子。紀錄中的 [5] 表示保留了這個點數。單雙對戰時，每輪都會重擲所有骰子。",
+    "為什麼各項統計的次數不同？",
+    "紀錄保留每回合的結果。各點數的次數只計入當次實際擲出的骰子。機率計算機只比較骰子數量與所選數量相同，且未保留任何骰子的回合。",
+    "怎麼擲 2d6 或 3d6？",
+    "d6 指六面骰。2d6 擲兩顆，3d6 擲三顆，再把點數加起來。例如 2、5、5 的總和是 12。每次可擲 1 到 12 顆。"
   ],
   "es": [
     "Escribe al menos dos nombres y elige cuántos equipos formar.",
     "Una sola cara",
     "Al lanzar dos monedas hay cuatro resultados igual de probables. En dos de ellos sale una cara, en la primera moneda o en la segunda. La probabilidad es del 50 %.",
-    "Sumar 7 o 12",
-    "Dos dados tienen 36 resultados posibles. Seis suman 7, desde 1 + 6 hasta 6 + 1. Solo el doble seis suma 12."
+    "Elige qué dados conservar",
+    "Si en una tirada libre sale 2, 5, 5, toca los dos cincos debajo del botón de tirar. En la próxima tirada solo se lanzará el primer dado. En el historial, [5] indica un dado que conservaste. En las partidas de pares o impares se tiran todos los dados en cada turno.",
+    "¿Por qué no coinciden los recuentos?",
+    "El historial guarda cada turno. El recuento por cara solo incluye los dados que se lanzaron. La calculadora compara las tiradas con la cantidad de dados elegida y sin dados reservados.",
+    "¿Cómo tiro 2d6 o 3d6?",
+    "Elige dos dados de seis caras para 2d6 o tres para 3d6 y suma los puntos. Por ejemplo, 2, 5 y 5 suman 12. Puedes tirar de 1 a 12 dados a la vez."
   ],
   "fr": [
     "Saisissez au moins deux noms et choisissez le nombre d’équipes.",
     "Une seule face",
     "Avec deux pièces, les quatre résultats sont équiprobables. Face puis pile et pile puis face donnent chacun une seule face, soit deux chances sur quatre (50 %).",
-    "Obtenir 7 ou 12",
-    "Deux dés donnent 36 résultats équiprobables. Six donnent un total de 7, de 1 + 6 à 6 + 1. Seul le double six donne 12."
+    "Dés à garder",
+    "En mode libre, si vous obtenez 2, 5, 5, touchez les deux 5 sous le bouton de lancer. Au tour suivant, seul le premier dé sera relancé. Dans l’historique, [5] indique un dé gardé. En partie pair ou impair, tous les dés sont relancés à chaque tour.",
+    "Pourquoi les totaux diffèrent-ils ?",
+    "L’historique conserve chaque tour. Le décompte par face porte uniquement sur les dés lancés. Le calculateur compare les lancers effectués avec le nombre de dés choisi, sans aucun dé gardé.",
+    "Comment lancer 2d6 ou 3d6 ?",
+    "Pour 2d6, lancez deux dés à six faces et additionnez les résultats. Pour 3d6, prenez trois dés. Un tirage de 2, 5 et 5 donne 12. Vous pouvez lancer de 1 à 12 dés à la fois."
   ],
   "de": [
     "Gib mindestens zwei Namen ein und wähle die Anzahl der Teams.",
     "Genau einmal Kopf",
     "Zwei Münzen ergeben vier gleich wahrscheinliche Ergebnisse. Bei Kopf und Zahl sowie bei Zahl und Kopf fällt genau einmal Kopf. Die Chance liegt also bei 50 %.",
-    "Eine 7 oder 12 würfeln",
-    "Zwei Würfel ergeben 36 gleich wahrscheinliche Kombinationen. Sechs davon ergeben 7, von 1 + 6 bis 6 + 1. Nur zwei Sechsen ergeben 12."
+    "Würfel behalten",
+    "Du würfelst im freien Spiel 2, 5, 5. Tippe unter der Würfeltaste auf beide Fünfen. Beim nächsten Wurf rollt nur der erste Würfel. Im Verlauf steht [5] für eine behaltene Fünf. Bei Gerade oder Ungerade würfelst du in jeder Runde mit allen Würfeln.",
+    "Warum unterscheiden sich die Zahlen?",
+    "Der Verlauf zeigt jede Runde. Bei den Augenzahlen zählen nur tatsächlich geworfene Würfel. Der Rechner vergleicht nur Würfe mit der gewählten Anzahl, bei denen du keinen Würfel behalten hast.",
+    "Wie würfle ich 2W6 oder 3W6?",
+    "Für 2W6 (2d6) nimmst du zwei sechsseitige Würfel, für 3W6 (3d6) drei. Zähle die Augen zusammen. Bei 2, 5 und 5 ergibt das 12. Du kannst 1 bis 12 Würfel gleichzeitig werfen."
   ],
   "pt-br": [
     "Insira pelo menos dois nomes e escolha o número de equipes.",
     "Uma única cara",
     "Ao lançar duas moedas, há quatro resultados igualmente prováveis. Em dois deles sai apenas uma cara, na primeira ou na segunda moeda. A chance é de 50%.",
-    "Somar 7 ou 12",
-    "Dois dados têm 36 resultados possíveis. Seis somam 7, de 1 + 6 a 6 + 1. Só dois números 6 somam 12."
+    "Escolha os dados que quer manter",
+    "Se sair 2, 5, 5 no modo livre, toque nos dois números 5 abaixo do botão de rolar. Na próxima jogada, só o primeiro dado vai rolar. No histórico, [5] indica um dado que você manteve. No par ou ímpar, todos os dados são lançados a cada rodada.",
+    "Por que as contagens são diferentes?",
+    "O histórico mostra todas as rodadas. A contagem por face considera apenas os dados lançados. A calculadora compara as jogadas com a quantidade de dados escolhida e sem dados guardados.",
+    "Como rolar 2d6 ou 3d6?",
+    "Para 2d6, role dois dados de seis faces e some os valores. Para 3d6, use três dados. Se saírem 2, 5 e 5, a soma é 12. Você pode rolar de 1 a 12 dados de uma vez."
   ],
   "hi": [
     "कम से कम दो नाम डालें और टीमों की संख्या चुनें।",
     "सिर्फ़ एक चित आने की संभावना",
     "दो सिक्के उछालने पर चार बराबर संभावनाएँ हैं। चित-पट और पट-चित में सिर्फ़ एक चित आता है। यानी इसकी संभावना 50% है।",
-    "योग 7 या 12 होना",
-    "दो पासे फेंकने पर 36 नतीजे संभव हैं। 1 + 6 से लेकर 6 + 1 तक छह तरीकों से 7 बनता है। 12 सिर्फ़ 6 + 6 से बनता है।"
+    "रखने के लिए पासे चुनें",
+    "खुले खेल में 2, 5, 5 आने पर बटन के नीचे दोनों 5 पर टैप करें। अगली बार सिर्फ़ पहला पासा फेंका जाएगा। रिकॉर्ड में [5] का मतलब है कि आपने उस पासे का अंक रखा था। सम या विषम के मुकाबले में हर बार सभी पासे फेंके जाते हैं।",
+    "गिनती अलग क्यों है?",
+    "रिकॉर्ड में हर बारी का नतीजा दिखता है। अंक गिनते समय सिर्फ़ उस बारी में फेंके गए पासे गिने जाते हैं। प्रायिकता की तुलना में सिर्फ़ वे बारियाँ शामिल हैं जिनमें चुनी गई संख्या के सभी पासे एक साथ फेंके गए हों।",
+    "2d6 या 3d6 कैसे फेंकें?",
+    "2d6 के लिए छह फलकों वाले दो पासे और 3d6 के लिए तीन पासे चुनें। सभी अंकों को जोड़ें। 2, 5 और 5 का योग 12 है। आप एक बार में 1 से 12 पासे फेंक सकते हैं।"
   ],
   "ar": [
     "أدخل اسمين على الأقل واختر عدد الفرق.",
     "احتمال ظهور صورة واحدة",
     "عند رمي عملتين هناك أربع نتائج متساوية الاحتمال. تظهر صورة واحدة في حالتين، إما على العملة الأولى أو على الثانية، أي بنسبة 50٪.",
-    "مجموع 7 أو 12",
-    "لرمي حجرَي نرد 36 نتيجة متساوية الاحتمال. ست منها تعطي مجموع 7، من 1 + 6 إلى 6 + 1. أما مجموع 12 فلا يتحقق إلا بظهور 6 على كل حجر."
+    "اختر النرد الذي تريد تثبيته",
+    "إذا ظهرت الأرقام ⁦2، 5، 5⁩ في اللعب الحر، فاضغط على رقمَي 5 أسفل زر الرمي. في الرمية التالية سيتحرك النرد الأول فقط. يشير ⁦[5]⁩ في السجل إلى نرد ثبّتّه. في مباراة الفردي والزوجي تُرمى كل قطع النرد في كل جولة.",
+    "لماذا تختلف الأعداد؟",
+    "يعرض السجل نتيجة كل جولة. يُحسب تكرار الأوجه لقطع النرد التي رميتها فقط. تقارن حاسبة الاحتمالات الجولات التي استخدمت فيها العدد المحدد من قطع النرد دون تثبيت أي منها.",
+    "كيف أرمي 2d6 أو 3d6؟",
+    "اختر قطعتين من النرد سداسي الأوجه لرمي 2d6 أو ثلاث قطع لرمي 3d6، ثم اجمع الأرقام. مثلًا، مجموع 2 و5 و5 هو 12. يمكنك رمي قطعة واحدة إلى 12 قطعة في المرة الواحدة."
   ],
   "ru": [
     "Введите не менее двух имён и выберите число команд.",
     "Ровно один орёл",
     "У двух монет четыре равновероятных исхода. В двух из них орёл выпадает только на одной монете, первой или второй. Вероятность равна 50 %.",
-    "Сумма 7 или 12",
-    "Два кубика дают 36 равновероятных исходов. Сумму 7 дают шесть пар, от 1 + 6 до 6 + 1. Для суммы 12 нужны две шестёрки."
+    "Какие кубики оставить",
+    "Если в свободной игре выпало 2, 5, 5, нажмите на обе пятёрки под кнопкой броска. В следующий раз вы бросите только первый кубик. В истории [5] означает, что пятёрку оставили. В игре на чёт и нечёт каждый раз бросают все кубики.",
+    "Почему числа не совпадают?",
+    "В истории видны все ходы. При подсчёте граней учитываются только брошенные кубики. Калькулятор сравнивает ходы с выбранным числом кубиков, в которых вы не оставляли ни одного кубика.",
+    "Как бросить 2d6 или 3d6?",
+    "Для 2d6 выберите два шестигранных кубика, для 3d6 — три. Сложите выпавшие числа. Например, 2, 5 и 5 дают 12. Можно бросить от 1 до 12 кубиков за раз."
   ],
   "id": [
     "Masukkan minimal dua nama dan pilih jumlah tim.",
     "Tepat satu sisi gambar",
     "Dua koin memiliki empat hasil dengan peluang yang sama. Dalam dua hasil, hanya koin pertama atau hanya koin kedua yang menunjukkan gambar. Peluangnya 50%.",
-    "Jumlah 7 atau 12",
-    "Dua dadu punya 36 kemungkinan hasil. Enam di antaranya berjumlah 7, dari 1 + 6 hingga 6 + 1. Hanya 6 + 6 yang menghasilkan 12."
+    "Pilih dadu yang ingin disimpan",
+    "Jika hasil lemparan bebas 2, 5, 5, ketuk kedua angka 5 di bawah tombol lempar. Berikutnya, hanya dadu pertama yang dilempar. Dalam riwayat, [5] menandai dadu yang disimpan. Dalam pertandingan ganjil atau genap, semua dadu dilempar setiap giliran.",
+    "Mengapa jumlahnya berbeda?",
+    "Riwayat mencatat setiap giliran. Frekuensi tiap sisi hanya menghitung dadu yang dilempar. Kalkulator peluang membandingkan giliran dengan jumlah dadu yang dipilih tanpa ada dadu yang disimpan.",
+    "Bagaimana cara melempar 2d6 atau 3d6?",
+    "Pilih dua dadu bersisi enam untuk 2d6 atau tiga untuk 3d6, lalu jumlahkan hasilnya. Misalnya, 2, 5, dan 5 menghasilkan 12. Anda bisa melempar 1 hingga 12 dadu sekaligus."
   ],
   "tr": [
     "En az iki isim girin ve takım sayısını seçin.",
     "Yalnızca bir tura",
     "İki para atıldığında dört eş olasılıklı sonuç vardır. Yazı-tura ve tura-yazı sonuçlarında tek tura gelir. Olasılık %50’dir.",
-    "Toplamın 7 veya 12 olması",
-    "İki zarın 36 olası sonucu vardır. 1 + 6 ile 6 + 1 arasında altı sonuç 7 eder. Yalnızca 6 + 6 toplamda 12 eder."
+    "Tutulacak zarları seç",
+    "Serbest atışta 2, 5, 5 gelirse atış düğmesinin altındaki iki 5’e de dokun. Sonraki atışta yalnızca ilk zar atılır. Geçmişte [5], tuttuğun zarı gösterir. Tek mi çift mi oyununda her turda tüm zarlar atılır.",
+    "Sayılar neden farklı?",
+    "Geçmişte her tur görünür. Yüzler sayılırken yalnızca o turda atılan zarlar hesaba katılır. Olasılık hesabı sadece seçilen sayıda zarın hiçbirini tutmadan yaptığın atışları karşılaştırır.",
+    "2d6 veya 3d6 nasıl atılır?",
+    "2d6 için altı yüzlü iki zar, 3d6 için üç zar seç ve sonuçları topla. Örneğin 2, 5 ve 5 gelirse toplam 12 olur. Aynı anda 1 ile 12 arasında zar atabilirsin."
   ],
   "it": [
     "Inserisci almeno due nomi e scegli il numero di squadre.",
     "Una sola testa",
     "Lanciando due monete si hanno quattro esiti equiprobabili. Testa e croce oppure croce e testa danno una sola testa. La probabilità è del 50%.",
-    "Ottenere 7 o 12",
-    "Due dadi hanno 36 esiti equiprobabili. In sei casi, da 1 + 6 a 6 + 1, la somma è 7. Solo due sei danno 12."
+    "Scegli i dadi da tenere",
+    "Se nel lancio libero ottieni 2, 5, 5, tocca entrambi i 5 sotto il pulsante di lancio. Al prossimo tiro lancerai solo il primo dado. Nella cronologia, [5] indica un dado che hai tenuto. A pari o dispari si lanciano tutti i dadi a ogni turno.",
+    "Perché i conteggi sono diversi?",
+    "La cronologia mostra tutti i turni. Il conteggio per faccia include solo i dadi lanciati. Il calcolatore confronta i tiri con il numero di dadi scelto in cui non hai tenuto alcun dado.",
+    "Come si tirano 2d6 o 3d6?",
+    "Per 2d6 scegli due dadi a sei facce, per 3d6 scegline tre e somma i risultati. Ad esempio, 2, 5 e 5 danno 12. Puoi lanciare da 1 a 12 dadi alla volta."
   ],
   "vi": [
     "Nhập ít nhất hai tên rồi chọn số đội.",
     "Đúng một mặt ngửa",
     "Tung hai đồng xu có bốn kết quả đồng khả năng. Hai trường hợp ngửa rồi sấp và sấp rồi ngửa đều có đúng một mặt ngửa, nên xác suất là 50%.",
-    "Tổng bằng 7 hoặc 12",
-    "Hai viên xúc xắc có 36 kết quả đồng khả năng. Có sáu cách được tổng 7, từ 1 + 6 đến 6 + 1. Chỉ có 6 + 6 cho tổng 12."
+    "Chọn xúc xắc muốn giữ",
+    "Khi đổ tự do được 2, 5, 5, hãy chạm vào cả hai số 5 bên dưới nút đổ. Lần sau chỉ viên đầu tiên được đổ lại. Trong lịch sử, [5] là mặt bạn đã giữ. Khi thi chẵn lẻ, mỗi lượt đều đổ lại tất cả các viên.",
+    "Vì sao số lần thống kê khác nhau?",
+    "Lịch sử lưu kết quả mỗi lượt. Số lần xuất hiện của từng mặt chỉ tính những viên được đổ trong lượt đó. Máy tính xác suất chỉ so sánh các lượt có đúng số xúc xắc đã chọn và không giữ lại viên nào.",
+    "Làm thế nào để đổ 2d6 hoặc 3d6?",
+    "Chọn hai viên xúc xắc sáu mặt cho 2d6 hoặc ba viên cho 3d6 rồi cộng các mặt lại. Ví dụ, 2, 5 và 5 có tổng là 12. Bạn có thể đổ từ 1 đến 12 viên cùng lúc."
   ],
   "th": [
     "ใส่ชื่ออย่างน้อย 2 คนแล้วเลือกจำนวนทีม",
     "โอกาสออกหัวเพียงเหรียญเดียว",
     "โยนเหรียญสองเหรียญมีผลลัพธ์ที่เป็นไปได้เท่า ๆ กัน 4 แบบ มีเพียงหัว–ก้อยและก้อย–หัวที่ออกหัวเหรียญเดียว จึงมีโอกาส 50%",
-    "ผลรวม 7 หรือ 12",
-    "ทอยลูกเต๋าสองลูกมีผลลัพธ์ 36 แบบ มี 6 แบบที่รวมได้ 7 ตั้งแต่ 1 + 6 ถึง 6 + 1 แต่มีเพียง 6 + 6 ที่รวมได้ 12"
+    "เลือกลูกเต๋าที่จะเก็บไว้",
+    "ถ้าทอยแบบอิสระได้ 2, 5, 5 ให้แตะเลข 5 ทั้งสองตัวใต้ปุ่มทอย ครั้งต่อไปจะทอยเฉพาะลูกแรก ในประวัติ [5] หมายถึงลูกที่เก็บไว้ ส่วนเกมคี่คู่จะทอยลูกเต๋าทุกลูกในแต่ละรอบ",
+    "ทำไมจำนวนครั้งถึงต่างกัน?",
+    "ประวัติจะแสดงผลทุกครั้ง แต่ความถี่ของแต่ละหน้าจะนับเฉพาะลูกที่ทอยในครั้งนั้น เครื่องคำนวณความน่าจะเป็นจะเปรียบเทียบเฉพาะรอบที่ใช้ลูกเต๋าตามจำนวนที่เลือกและไม่ได้เก็บลูกใดไว้",
+    "ทอย 2d6 หรือ 3d6 อย่างไร?",
+    "สำหรับ 2d6 ให้เลือกลูกเต๋าหกหน้า 2 ลูก ส่วน 3d6 ให้เลือก 3 ลูก แล้วรวมแต้ม เช่น 2, 5 และ 5 รวมเป็น 12 ทอยได้ครั้งละ 1 ถึง 12 ลูก"
   ],
   "nl": [
     "Vul minstens twee namen in en kies het aantal teams.",
     "Precies één keer kop",
     "Twee munten geven vier even waarschijnlijke uitkomsten. Bij kop-munt en munt-kop valt precies één keer kop. De kans is dus 50%.",
-    "Samen 7 of 12 gooien",
-    "Twee dobbelstenen geven 36 even waarschijnlijke uitkomsten. Zes daarvan tellen op tot 7, van 1 + 6 tot 6 + 1. Alleen dubbel zes geeft 12."
+    "Kies welke stenen je houdt",
+    "Gooi je bij het vrij spelen 2, 5, 5? Tik dan op beide vijven onder de werpknop. Bij de volgende worp gooi je alleen de eerste dobbelsteen. In het overzicht betekent [5] dat je die vijf hebt gehouden. Bij even of oneven gooi je elke beurt met alle dobbelstenen.",
+    "Waarom verschillen de aantallen?",
+    "Het overzicht toont elke beurt. De telling per zijde bevat alleen de stenen die je hebt gegooid. De kansberekening vergelijkt alleen worpen met het gekozen aantal dobbelstenen waarbij je geen enkele steen hebt vastgehouden.",
+    "Hoe gooi ik 2d6 of 3d6?",
+    "Kies twee zeszijdige dobbelstenen voor 2d6 of drie voor 3d6 en tel de ogen op. Zo geven 2, 5 en 5 samen 12. Je kunt met 1 tot 12 dobbelstenen tegelijk gooien."
   ]
 }

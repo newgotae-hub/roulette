@@ -328,7 +328,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -424,9 +424,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">애니메이션 시간</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4초</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8초</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -443,7 +443,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">준비되면 “굴리기”를 눌러주세요.</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">굴리기</span>
@@ -539,14 +539,8 @@
             <li>짧은 확인용인지, 연출용인지에 맞춰 애니메이션 시간을 조정합니다.</li>
             <li>굴림을 실행한 뒤 각 눈과 합계, 평균, 홀짝 결과를 확인합니다.</li>
             <li>기록에서 Excel이나 CSV를 선택하세요.</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>합이 7인 경우와 12인 경우</h2><p>주사위 두 개를 굴리면 36가지 조합이 나옵니다. 합이 7인 경우는 1+6부터 6+1까지 여섯 가지지만, 합이 12인 경우는 6+6 하나뿐입니다.</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>모바일에서도 잘 작동하나요?</summary>
-              <p>네. 화면 크기에 맞춰 레이아웃이 자동으로 조정됩니다.</p>
-            </details><details>
-              <summary>주사위를 여러 개 동시에 굴릴 수 있나요?</summary>
-              <p>네. 한 번에 1개부터 12개까지 굴릴 수 있으며 각 눈과 합계를 함께 보여줍니다.</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>고정할 눈 선택</h2><p>자유 굴림에서 2, 5, 5가 나왔다면 버튼 아래의 5 두 개를 눌러 보세요. 다음에는 첫 번째 주사위만 굴러갑니다. 기록에서 [5]는 고정한 눈입니다. 홀짝 경기에서는 매번 모두 굴립니다.</p></article>
+<article><h2>FAQ</h2><div><details><summary>기록과 통계의 횟수가 왜 다른가요?</summary><p>기록에는 매번 최종 결과가 남습니다. 눈별 횟수는 새로 굴린 주사위만 세고, 확률 계산기는 같은 개수의 주사위를 하나도 고정하지 않고 굴린 결과만 비교합니다.</p></details><details><summary>2d6, 3d6는 어떻게 굴리나요?</summary><p>d6는 6면체 주사위입니다. 2d6는 2개, 3d6는 3개를 골라 한 번에 굴리고 합계를 읽으세요. 3d6에서 2, 5, 5가 나오면 합은 12입니다. 한 번에 1~12개까지 굴릴 수 있습니다.</p></details><details>
               <summary>결과 기록을 저장할 수 있나요?</summary>
               <p>기본 파일에는 이름이 빠집니다. 두 팀의 이름과 승자 이름도 저장하려면 ‘파일에 이름 포함’을 선택한 뒤 Excel이나 CSV로 내려받으세요.</p>
             </details><details>
@@ -583,10 +577,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","mnavSpin":"룰렛","mnavLotto":"로또","mnavHistory":"사다리","mnavCoin":"코인","mnavDice":"주사위","languageButton":"언어","languageSearchPh":"언어 검색","controlsTitle":"설정","countLabel":"주사위 개수","durationLabel":"애니메이션 시간","betLabel":"홀 vs 짝","odd":"홀","even":"짝","parityTitle":"홀짝 리포트","lastResult":"최근 결과","winner":"우승자","noResult":"-","assetLoading":"로딩중","assetReady":"준비 완료","roll":"굴리기","rolling":"굴리는 중...","bannerReady":"준비되면 “굴리기”를 눌러주세요.","bannerAssets":"로딩중","bannerMissing":"로딩중","bannerDone":"완료: 합계 {sum} · 결과 [{rolls}]","cumulativeTitle":"면별 누적 횟수","motionNote":"설정된 모션 감소 환경에서는 애니메이션이 단순 표시로 대체됩니다.","guideTitle":"주사위 굴리기 가이드","guideSubtitle":"주사위 굴리기는 브라우저 안에서만 동작하며 각 눈, 합계, 평균, 기록을 한 화면에서 확인할 수 있습니다.","guideStep1Title":"1. 개수 선택하기","guideStep1Body":"한 번에 굴릴 주사위 수를 1~12개 사이에서 고릅니다.","guideStep2Title":"2. 속도 조정하기","guideStep2Body":"빠른 테스트용이나 화면 공유용에 맞게 굴림 시간을 조정합니다.","guideStep3Title":"3. 결과 저장하기","guideStep3Body":"각 눈, 합계, 평균, 홀짝 리포트를 확인하고 CSV로 저장합니다.","footerCopy":"제작: Juntae Ko","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다.","runLabel":"회차","countShort":"개수","rollsShort":"값","series":{"keyword":"주사위 홀짝 게임","title":"홀짝 게임","free":"자유 굴림","first":"{n}선승","reset":"다시 시작","next":"새 경기 준비","again":"이번 경기 점수를 0으로 되돌릴까요? 지금까지의 굴림 기록은 남습니다.","game":"경기","goal":"목표 승수","score":"점수","champion":"최종 승자","pair":"엑셀에서 이름 두 칸을 복사해 붙여넣으세요. 첫 칸은 홀수 팀, 둘째 칸은 짝수 팀이에요.","desc":"3D 주사위 1~12개를 굴려 합계와 평균을 확인하세요. 홀짝 게임은 2선승, 3선승, 5선승으로 진행하고 결과를 엑셀로 저장할 수 있어요.","lesson":"주사위 홀짝 게임에서 누가 이기나요?","example":"주사위 두 개가 2와 5면 합이 7이라 홀수 팀이 1점을 얻어요. 다음에 3과 3이 나오면 합이 6이라 짝수 팀도 1점입니다. 2선승에서는 이때 다음 한 번으로 승자가 결정돼요. 새 경기를 시작해도 이전 기록은 표에 남아요.","two":"두 칸만 붙여넣어 주세요. 이름은 각각 120자까지예요.","include":"파일에 이름 포함","fail":"파일을 저장하지 못했어요. 이름 길이와 브라우저의 다운로드 설정을 확인하세요."}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"룰렛돌리기","navLotto":"로또추첨기","navHistory":"사다리타기","navCoin":"코인던지기","navDice":"주사위굴리기","mnavSpin":"룰렛","mnavLotto":"로또","mnavHistory":"사다리","mnavCoin":"코인","mnavDice":"주사위","languageButton":"언어","languageSearchPh":"언어 검색","controlsTitle":"설정","countLabel":"주사위 개수","durationLabel":"애니메이션 시간","betLabel":"홀 vs 짝","odd":"홀","even":"짝","parityTitle":"홀짝 리포트","lastResult":"최근 결과","winner":"우승자","noResult":"-","assetLoading":"로딩중","assetReady":"준비 완료","roll":"굴리기","rolling":"굴리는 중...","bannerReady":"준비되면 “굴리기”를 눌러주세요.","bannerAssets":"로딩중","bannerMissing":"로딩중","bannerDone":"완료: 합계 {sum} · 결과 [{rolls}]","cumulativeTitle":"면별 누적 횟수","motionNote":"설정된 모션 감소 환경에서는 애니메이션이 단순 표시로 대체됩니다.","guideTitle":"주사위 굴리기 가이드","guideSubtitle":"주사위 굴리기는 브라우저 안에서만 동작하며 각 눈, 합계, 평균, 기록을 한 화면에서 확인할 수 있습니다.","guideStep1Title":"1. 개수 선택하기","guideStep1Body":"한 번에 굴릴 주사위 수를 1~12개 사이에서 고릅니다.","guideStep2Title":"2. 속도 조정하기","guideStep2Body":"빠른 테스트용이나 화면 공유용에 맞게 굴림 시간을 조정합니다.","guideStep3Title":"3. 결과 저장하기","guideStep3Body":"각 눈, 합계, 평균, 홀짝 리포트를 확인하고 CSV로 저장합니다.","footerCopy":"제작: Juntae Ko","footerTerms":"이용약관","footerPrivacy":"개인정보처리방침","footerContact":"문의","fullscreenHint":"전체화면을 눌러주세요!","fullscreen":"전체화면","fullscreenExit":"전체화면 해제","fullscreenUnsupported":"이 브라우저에서는 전체화면을 지원하지 않습니다.","fullscreenFailed":"전체화면 전환에 실패했습니다.","runLabel":"회차","countShort":"개수","rollsShort":"값","play":{"quick":"바로 굴리기","skip":"결과 보기","sound":"효과음","hold":"고정할 눈 선택","release":"모두 해제","reroll":"나머지 굴리기"},"series":{"keyword":"주사위 홀짝 게임","title":"홀짝 게임","free":"자유 굴림","first":"{n}선승","reset":"다시 시작","next":"새 경기 준비","again":"이번 경기 점수를 0으로 되돌릴까요? 지금까지의 굴림 기록은 남습니다.","game":"경기","goal":"목표 승수","score":"점수","champion":"최종 승자","pair":"엑셀에서 이름 두 칸을 복사해 붙여넣으세요. 첫 칸은 홀수 팀, 둘째 칸은 짝수 팀이에요.","desc":"3D 주사위 1~12개를 굴려 합계와 평균을 확인하세요. 홀짝 게임은 2선승, 3선승, 5선승으로 진행하고 결과를 엑셀로 저장할 수 있어요.","lesson":"주사위 홀짝 게임에서 누가 이기나요?","example":"주사위 두 개가 2와 5면 합이 7이라 홀수 팀이 1점을 얻어요. 다음에 3과 3이 나오면 합이 6이라 짝수 팀도 1점입니다. 2선승에서는 이때 다음 한 번으로 승자가 결정돼요. 새 경기를 시작해도 이전 기록은 표에 남아요.","two":"두 칸만 붙여넣어 주세요. 이름은 각각 120자까지예요.","include":"파일에 이름 포함","fail":"파일을 저장하지 못했어요. 이름 길이와 브라우저의 다운로드 설정을 확인하세요."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="관련 도구" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">관련 도구</strong>
     <a href="/" style="margin-right:12px">룰렛돌리기</a>

@@ -5,7 +5,9 @@
   const state = {
     locale: window.__rltBootLang || document.documentElement.lang || 'en',
     diceCount: 1,
-    durationSec: 3,
+    durationSec: 1.8,
+    held: new Set(),
+    last: [],
     rolling: false,
     cumulative: [0, 0, 0, 0, 0, 0],
     parityTotals: { odd: 0, even: 0 },
@@ -30,7 +32,6 @@
     rollLabel: document.getElementById('roll-label'),
     banner: document.getElementById('banner'),
     diceWrap: document.getElementById('dice-wrap'),
-    confettiLayer: document.getElementById('confetti-layer'),
     cumTitle: document.getElementById('cum-title'),
     parityTitle: document.getElementById('parity-title'),
     oddLabel: document.getElementById('odd-label'),
@@ -144,35 +145,110 @@
     beep(659.25, 0.18, 'sine', 0.035, 0.06);
   }
 
-  function triggerParityFirework(sum) {
-    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-    ui.confettiLayer.innerHTML = '';
-    const parity = (sum % 2 === 0) ? 'even' : 'odd';
-    const palette = parity === 'odd'
-      ? ['#ef4444', '#f97316', '#f59e0b', '#fb7185', '#fde68a']
-      : ['#22d3ee', '#3b82f6', '#6366f1', '#a78bfa', '#67e8f9'];
-    const dots = 42;
-    for (let i = 0; i < dots; i++) {
-      const dot = document.createElement('span');
-      const ring = i % 2 === 0 ? 1 : 2;
-      const angle = (Math.PI * 2 * i) / dots + (Math.random() * 0.44 - 0.22);
-      const baseRadius = ring === 1 ? 100 : 168;
-      const radius = baseRadius + Math.random() * (ring === 1 ? 38 : 54);
-      const tx = Math.cos(angle) * radius;
-      const ty = Math.sin(angle) * radius;
-      const delay = Math.floor(Math.random() * 160) + (ring === 2 ? 80 : 0);
-      const size = ring === 1 ? (7 + Math.random() * 10) : (5 + Math.random() * 8);
+  const play = i18n.play;
+  function button(id, text, action) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.id = id;
+    b.textContent = text;
+    b.addEventListener('click', action);
+    return b;
+  }
+  function mountControls() {
+    const row = document.createElement('div');
+    row.className = 'ds-actions';
+    ui.quick = button('ds-quick', play.quick, () => {
+      if (state.rolling) stage.finish();
+      else doRoll(true);
+    });
+    ui.rollButton.before(row);
+    row.append(ui.rollButton, ui.quick);
+    ui.hold = document.createElement('div');
+    ui.hold.id = 'ds-hold';
+    const head = document.createElement('div');
+    head.className = 'ds-hold-head';
+    ui.release = button('ds-release', play.release, () => {
+      state.held.clear();
+      syncControls();
+      ui.faces.firstChild.focus({preventScroll:true});
+    });
+    head.append(play.hold, ui.release);
+    ui.faces = document.createElement('div');
+    ui.faces.id = 'ds-faces';
+    ui.faces.setAttribute('role','group');
+    ui.faces.setAttribute('aria-label',play.hold);
+    ui.hold.append(head,ui.faces);
+    row.after(ui.hold);
+    const sound = document.createElement('label');
+    sound.className = 'ds-sound';
+    ui.sound = document.createElement('input');
+    ui.sound.type = 'checkbox';
+    ui.sound.checked = true;
+    sound.append(ui.sound,play.sound);
+    ui.rollDuration.after(sound);
+    ui.sound.autocomplete = 'off';
 
-      dot.className = 'powder-dot';
-      dot.style.setProperty('--tx', `${tx.toFixed(1)}px`);
-      dot.style.setProperty('--ty', `${ty.toFixed(1)}px`);
-      dot.style.setProperty('--delay', `${delay}ms`);
-      dot.style.setProperty('--color', palette[Math.floor(Math.random() * palette.length)]);
-      dot.style.width = `${size.toFixed(1)}px`;
-      dot.style.height = `${size.toFixed(1)}px`;
-      ui.confettiLayer.appendChild(dot);
+    const step = by => {
+      ui.diceCount.value = String(state.diceCount + by);
+      ui.diceCount.dispatchEvent(new Event('input',{bubbles:true}));
+    };
+    const counter = document.createElement('div');
+    counter.className = 'ds-counter';
+    ui.minus = button('ds-minus','−',()=>step(-1));
+    ui.plus = button('ds-plus','+',()=>step(1));
+    ui.number = document.createElement('output');
+    counter.append(ui.minus,ui.number,ui.plus);
+    document.querySelector('.ds-label').append(counter);
+    syncControls();
+  }
+
+  function syncControls() {
+    if (!ui.quick) return;
+    const count = state.diceCount;
+    const busy = state.rolling;
+    if (ui.number.textContent !== String(count)) ui.number.textContent = count;
+    for (const [control,change] of [[ui.minus,-1],[ui.plus,1]]) {
+      const next = Math.min(12,Math.max(1,count+change));
+      control.disabled = busy || next === count;
+      control.setAttribute('aria-label', t('countLabel')+' '+control.textContent+'1 ('+next+')');
     }
-    window.setTimeout(() => { ui.confettiLayer.innerHTML = ''; }, 1600);
+    ui.quick.textContent = busy ? play.skip : play.quick;
+    ui.quick.hidden = match.done();
+    if (!match.done()) ui.rollLabel.textContent = busy ? t('rolling') : state.held.size ? play.reroll : t('roll');
+    ui.diceWrap.setAttribute('aria-label',state.held.size ? play.reroll : t('roll'));
+    ui.hold.hidden = !match.free() || state.last.length < 2;
+    ui.release.disabled = busy || !state.held.size;
+    if (ui.hold.hidden) {
+      ui.faces.replaceChildren();
+      return;
+    }
+    const slots = ui.diceWrap.querySelectorAll('.dice-slot');
+    state.last.forEach((face,i) => {
+      let b = ui.faces.children[i];
+      if (!b) {
+        b = button('ds-face-'+i,face,()=>{
+          if (state.held.has(i)) state.held.delete(i);
+          else state.held.add(i);
+          syncControls();
+        });
+        ui.faces.append(b);
+      }
+      const held = state.held.has(i);
+      slots[i].classList.toggle('ds-fixed',held);
+      b.textContent = face;
+      b.setAttribute('aria-label', (i+1)+' / '+count+' · '+face);
+      b.setAttribute('aria-pressed',String(held));
+      b.disabled = busy || (!held && state.held.size === count-1);
+    });
+  }
+
+  function clearCurrent() {
+    state.last = [];
+    state.held.clear();
+    match.clearResult();
+    ui.banner.textContent = '';
+    renderDice();
+    syncControls();
   }
 
   function secureRandomInt6() {
@@ -211,13 +287,8 @@
     ui.oddPlayer.disabled = !!flag;
     ui.evenPlayer.disabled = !!flag;
     match?.lock(!!flag);
+    syncControls();
     syncDiceInteractivity();
-  }
-
-  function setBanner(text, colorClass) {
-    ui.banner.textContent = text;
-    ui.banner.classList.remove('text-slate-500', 'text-green-600', 'text-red-500');
-    ui.banner.classList.add(colorClass || 'text-slate-500');
   }
 
   function updateCumulativeStats(rolls) {
@@ -243,28 +314,24 @@
     ui.winnerName.textContent = winner;
   }
 
-  async function doRoll() {
+  async function doRoll(instant=false) {
     if(state.rolling || !state.ready)return;
     if (match?.done()) { match.next(); return; }
     document.dispatchEvent(new Event('rp:tool-start'));
     state.rolling = true;
     setRollingLock(true);
-    ui.rollLabel.textContent = t('rolling');
-    setBanner(t('rolling'), 'text-slate-500');
-
-    const finalValues = Array.from({length:state.diceCount},secureRandomInt6);
-    try { rollSoundStart(); } catch { /* Audio is optional. */ }
-    await stage.animate(finalValues,Math.round(state.durationSec*1000));
+    const held = state.held;
+    const finalValues = Array.from({length:state.diceCount},(_,i) =>
+      held.has(i) ? state.last[i] : secureRandomInt6());
+    if (!instant && ui.sound.checked) { try { rollSoundStart(); } catch {} }
+    await stage.animate(finalValues, instant ? 0 : Math.round(state.durationSec*1000), held);
+    if (!instant && ui.sound.checked) { try { rollSoundEnd(); } catch {} }
     const sum = finalValues.reduce((a, b) => a + b, 0);
-
-    try { rollSoundEnd(); } catch { /* Audio is optional. */ }
-    triggerParityFirework(sum);
-    const values = finalValues.join(', ');
-    const rolls = state.locale === 'ar' ? '\u2066' + values + '\u2069' : values;
-    setBanner(t('bannerDone', { sum, rolls }), 'text-green-600');
-    updateCumulativeStats(finalValues);
+    state.last = finalValues;
+    ui.banner.textContent = finalValues.join(' · ');
+    updateCumulativeStats(finalValues.filter((_,i)=>!held.has(i)));
     updateParityReport(sum);
-    document.dispatchEvent(new CustomEvent('rp:dice-result', { detail: { rolls: finalValues.slice() } }));
+    document.dispatchEvent(new CustomEvent('rp:dice-result', { detail: { rolls: finalValues.slice(), held: [...held] } }));
 
     state.rolling = false;
     ui.rollLabel.textContent = t('roll');
@@ -274,9 +341,10 @@
   function wireEvents() {
     ui.diceCount.addEventListener('input', () => {
       if (state.rolling) return;
+      if (state.diceCount === Number(ui.diceCount.value)) return;
       state.diceCount = Math.max(1, Math.min(12, Number(ui.diceCount.value) || 1));
       updateCountUI();
-      renderDice();
+      clearCurrent();
     });
 
     ui.rollDuration.addEventListener('input', () => {
@@ -285,13 +353,14 @@
       updateDurationUI();
     });
 
-    ui.rollButton.addEventListener('click', doRoll);
-    document.addEventListener('rp:dice-ready', syncDiceInteractivity);
+    ui.rollButton.addEventListener('click', () => doRoll());
+    document.addEventListener('rp:dice-mounted', mountControls, {once:true});
+    document.addEventListener('rp:dice-ready', clearCurrent);
   }
 
   function init() {
     state.diceCount = 1;
-    state.durationSec = 4;
+    state.durationSec = 1.8;
     setRollingLock(true);
 
     const preference=matchMedia('(prefers-reduced-motion: reduce)');
@@ -312,7 +381,7 @@
     ui.winnerName.textContent = t('noResult');
     stage = window.RPChance.mount('dice',ui.diceWrap,t('roll'),doRoll);
     renderDice();
-    setBanner(t('bannerReady'), 'text-slate-500');
+
 
     wireEvents();
     state.ready = true;

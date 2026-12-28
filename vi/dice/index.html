@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -441,9 +441,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">Thời gian animation</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4 giây</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8s</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -460,7 +460,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">Nhấn "Tung" khi đã sẵn sàng.</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">Đổ</span>
@@ -578,14 +578,8 @@
             <li>Điều chỉnh thời gian hoạt ảnh theo cách bạn muốn sử dụng.</li>
             <li>Nhấn nút tung và xem từng kết quả, tổng, trung bình cùng báo cáo chẵn/lẻ.</li>
             <li>Chọn Excel hoặc CSV trong lịch sử.</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Tổng bằng 7 hoặc 12</h2><p>Hai viên xúc xắc có 36 kết quả đồng khả năng. Có sáu cách được tổng 7, từ 1 + 6 đến 6 + 1. Chỉ có 6 + 6 cho tổng 12.</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>Có dùng tốt trên điện thoại không?</summary>
-              <p>Có. Giao diện tự động thích ứng với màn hình nhỏ.</p>
-            </details><details>
-              <summary>Tôi có thể tung nhiều xúc xắc cùng lúc không?</summary>
-              <p>Có. Bạn có thể tung từ 1 đến 12 xúc xắc trong một lượt và xem tất cả kết quả cùng lúc.</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Chọn xúc xắc muốn giữ</h2><p>Khi đổ tự do được 2, 5, 5, hãy chạm vào cả hai số 5 bên dưới nút đổ. Lần sau chỉ viên đầu tiên được đổ lại. Trong lịch sử, [5] là mặt bạn đã giữ. Khi thi chẵn lẻ, mỗi lượt đều đổ lại tất cả các viên.</p></article>
+<article><h2>FAQ</h2><div><details><summary>Vì sao số lần thống kê khác nhau?</summary><p>Lịch sử lưu kết quả mỗi lượt. Số lần xuất hiện của từng mặt chỉ tính những viên được đổ trong lượt đó. Máy tính xác suất chỉ so sánh các lượt có đúng số xúc xắc đã chọn và không giữ lại viên nào.</p></details><details><summary>Làm thế nào để đổ 2d6 hoặc 3d6?</summary><p>Chọn hai viên xúc xắc sáu mặt cho 2d6 hoặc ba viên cho 3d6 rồi cộng các mặt lại. Ví dụ, 2, 5 và 5 có tổng là 12. Bạn có thể đổ từ 1 đến 12 viên cùng lúc.</p></details><details>
               <summary>Tôi có thể lưu lịch sử lượt tung không?</summary>
               <p>Theo mặc định, tệp không chứa tên. Để lưu tên của cả hai người chơi và người thắng, hãy chọn mục thêm tên trước khi tải tệp Excel hoặc CSV.</p>
             </details><details>
@@ -622,10 +616,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Vòng quay","navLotto":"Bốc thăm","navHistory":"Cầu thang","navCoin":"Tung xu","navDice":"Xúc xắc","mnavSpin":"Vòng quay","mnavLotto":"Bốc thăm","mnavHistory":"Cầu thang","mnavCoin":"Xu","mnavDice":"Xúc xắc","languageButton":"Ngôn ngữ","languageSearchPh":"Tìm ngôn ngữ","controlsTitle":"Cài đặt","countLabel":"Số lượng xúc xắc","durationLabel":"Thời gian animation","betLabel":"Lẻ vs Chẵn","odd":"Lẻ","even":"Chẵn","parityTitle":"Báo Cáo Lẻ/Chẵn","lastResult":"Kết quả gần nhất","winner":"Người thắng","noResult":"-","assetLoading":"Đang tải","assetReady":"Sẵn sàng","roll":"Tung","rolling":"Đang tung...","bannerReady":"Nhấn \"Tung\" khi đã sẵn sàng.","bannerAssets":"Đang tải","bannerMissing":"Đang tải","bannerDone":"Hoàn tất: Tổng {sum} · Kết quả [{rolls}]","cumulativeTitle":"Tổng Hợp Số Lần Ra Mặt","motionNote":"Khi bật giảm chuyển động, animation sẽ được đơn giản hóa.","guideTitle":"Hướng dẫn Tung Xúc Xắc","guideSubtitle":"Công cụ xúc xắc chạy cục bộ trên trình duyệt và hiển thị từng mặt, tổng, trung bình cùng lịch sử trong một màn hình.","guideStep1Title":"1. Chọn số xúc xắc","guideStep1Body":"Chọn từ 1 đến 12 xúc xắc cho một lượt tung.","guideStep2Title":"2. Điều chỉnh nhịp","guideStep2Body":"Chỉnh thời gian hoạt ảnh theo nhu cầu xem nhanh hoặc trình bày rõ hơn.","guideStep3Title":"3. Xem và lưu","guideStep3Body":"Kiểm tra từng mặt, tổng, trung bình rồi xuất lịch sử sang CSV nếu cần.","footerCopy":"Được tạo bởi Juntae Ko","footerTerms":"Điều khoản sử dụng","footerPrivacy":"Chính sách quyền riêng tư","footerContact":"Liên hệ","fullscreenHint":"Nhấn toàn màn hình để vào chế độ tập trung.","fullscreen":"Toàn màn hình","fullscreenExit":"Thoát toàn màn hình","fullscreenUnsupported":"Trình duyệt này không hỗ trợ toàn màn hình.","fullscreenFailed":"Không thể chuyển sang toàn màn hình.","runLabel":"Lượt","countShort":"SL","rollsShort":"Giá trị","series":{"keyword":"Trò chơi xúc xắc chẵn lẻ","title":"Chẵn hay lẻ","free":"Gieo tự do","first":"Đạt {n} điểm","reset":"Chơi lại","next":"Chuẩn bị trận mới","again":"Đặt lại điểm trận này về 0? Lịch sử gieo vẫn được giữ trên trang.","game":"Trận","goal":"Mục tiêu","score":"Điểm","champion":"Bên thắng trận","pair":"Dán hai ô từ Excel. Tên đầu tiên chơi bên lẻ, tên thứ hai chơi bên chẵn.","desc":"Gieo cùng lúc 1 đến 12 viên xúc xắc 3D để xem tổng và trung bình. Chơi chẵn lẻ đến 2, 3 hoặc 5 điểm rồi lưu kết quả vào Excel.","lesson":"Ai thắng trò chơi xúc xắc chẵn lẻ?","example":"Gieo được 2 và 5 thì tổng là 7, bên lẻ được một điểm. Hai mặt 3 có tổng là 6 nên bên chẵn gỡ hòa. Nếu mục tiêu là 2 điểm, lượt gieo tiếp theo sẽ phân thắng bại. Lịch sử vẫn còn khi bắt đầu trận mới.","two":"Chỉ dán hai ô, mỗi tên tối đa 120 ký tự.","include":"Lưu cả tên vào tệp","fail":"Không lưu được tệp. Hãy kiểm tra độ dài tên và cài đặt tải xuống."}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Vòng quay","navLotto":"Bốc thăm","navHistory":"Cầu thang","navCoin":"Tung xu","navDice":"Xúc xắc","mnavSpin":"Vòng quay","mnavLotto":"Bốc thăm","mnavHistory":"Cầu thang","mnavCoin":"Xu","mnavDice":"Xúc xắc","languageButton":"Ngôn ngữ","languageSearchPh":"Tìm ngôn ngữ","controlsTitle":"Cài đặt","countLabel":"Số lượng xúc xắc","durationLabel":"Thời gian animation","betLabel":"Lẻ vs Chẵn","odd":"Lẻ","even":"Chẵn","parityTitle":"Báo Cáo Lẻ/Chẵn","lastResult":"Kết quả gần nhất","winner":"Người thắng","noResult":"-","assetLoading":"Đang tải","assetReady":"Sẵn sàng","roll":"Tung","rolling":"Đang tung...","bannerReady":"Nhấn \"Tung\" khi đã sẵn sàng.","bannerAssets":"Đang tải","bannerMissing":"Đang tải","bannerDone":"Hoàn tất: Tổng {sum} · Kết quả [{rolls}]","cumulativeTitle":"Tổng Hợp Số Lần Ra Mặt","motionNote":"Khi bật giảm chuyển động, animation sẽ được đơn giản hóa.","guideTitle":"Hướng dẫn Tung Xúc Xắc","guideSubtitle":"Công cụ xúc xắc chạy cục bộ trên trình duyệt và hiển thị từng mặt, tổng, trung bình cùng lịch sử trong một màn hình.","guideStep1Title":"1. Chọn số xúc xắc","guideStep1Body":"Chọn từ 1 đến 12 xúc xắc cho một lượt tung.","guideStep2Title":"2. Điều chỉnh nhịp","guideStep2Body":"Chỉnh thời gian hoạt ảnh theo nhu cầu xem nhanh hoặc trình bày rõ hơn.","guideStep3Title":"3. Xem và lưu","guideStep3Body":"Kiểm tra từng mặt, tổng, trung bình rồi xuất lịch sử sang CSV nếu cần.","footerCopy":"Được tạo bởi Juntae Ko","footerTerms":"Điều khoản sử dụng","footerPrivacy":"Chính sách quyền riêng tư","footerContact":"Liên hệ","fullscreenHint":"Nhấn toàn màn hình để vào chế độ tập trung.","fullscreen":"Toàn màn hình","fullscreenExit":"Thoát toàn màn hình","fullscreenUnsupported":"Trình duyệt này không hỗ trợ toàn màn hình.","fullscreenFailed":"Không thể chuyển sang toàn màn hình.","runLabel":"Lượt","countShort":"SL","rollsShort":"Giá trị","play":{"quick":"Đổ nhanh","skip":"Xem kết quả","sound":"Hiệu ứng âm thanh","hold":"Chọn xúc xắc muốn giữ","release":"Bỏ chọn tất cả","reroll":"Đổ phần còn lại"},"series":{"keyword":"Trò chơi xúc xắc chẵn lẻ","title":"Chẵn hay lẻ","free":"Gieo tự do","first":"Đạt {n} điểm","reset":"Chơi lại","next":"Chuẩn bị trận mới","again":"Đặt lại điểm trận này về 0? Lịch sử gieo vẫn được giữ trên trang.","game":"Trận","goal":"Mục tiêu","score":"Điểm","champion":"Bên thắng trận","pair":"Dán hai ô từ Excel. Tên đầu tiên chơi bên lẻ, tên thứ hai chơi bên chẵn.","desc":"Gieo cùng lúc 1 đến 12 viên xúc xắc 3D để xem tổng và trung bình. Chơi chẵn lẻ đến 2, 3 hoặc 5 điểm rồi lưu kết quả vào Excel.","lesson":"Ai thắng trò chơi xúc xắc chẵn lẻ?","example":"Gieo được 2 và 5 thì tổng là 7, bên lẻ được một điểm. Hai mặt 3 có tổng là 6 nên bên chẵn gỡ hòa. Nếu mục tiêu là 2 điểm, lượt gieo tiếp theo sẽ phân thắng bại. Lịch sử vẫn còn khi bắt đầu trận mới.","two":"Chỉ dán hai ô, mỗi tên tối đa 120 ký tự.","include":"Lưu cả tên vào tệp","fail":"Không lưu được tệp. Hãy kiểm tra độ dài tên và cài đặt tải xuống."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="Công cụ liên quan" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Công cụ liên quan</strong>
     <a href="/vi/" style="margin-right:12px">Vòng quay</a>

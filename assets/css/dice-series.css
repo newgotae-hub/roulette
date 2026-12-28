@@ -69,3 +69,54 @@
   #ds-target input:checked + span{outline:2px solid Highlight;outline-offset:-3px;text-decoration:underline}
   .ds-simple i{background:CanvasText;forced-color-adjust:none}
 }
+
+/* Keep the two actions in place when a roll settles. */
+body[data-rp-page=dice] #dice-stage-panel{background:#fff}
+#dice-stage-panel #banner{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#dice-stage-panel .ds-totals:not([data-result]){visibility:hidden}
+#dice-stage-panel .ds-totals span:nth-child(2) strong{font-size:19px;font-weight:620;color:#39465b}
+#dice-stage-panel .ds-totals span:first-child strong{font-size:30px}
+#dice-stage-panel .ds-actions{display:grid;width:100%;grid-template-columns:minmax(0,1.24fr) minmax(0,1fr);gap:8px}
+.ds-actions:has(#ds-quick[hidden]) #roll-button{grid-column:1/-1}
+body[data-rp-page=dice] .ds-actions #roll-button,#ds-quick{
+  min-width:0;min-height:50px;padding:10px 8px;font-size:16px;line-height:1.32;
+  font-weight:670;box-shadow:none;text-wrap:balance;overflow-wrap:anywhere;word-break:normal
+}
+#ds-quick,#ds-faces button,.ds-counter button{
+  border:1px solid #cdd4df;background:white;border-radius:12px;color:#202e44;touch-action:manipulation
+}
+#ds-quick[hidden],#ds-hold[hidden]{display:none}
+#dice-stage-panel :is(#ds-quick,#ds-faces button,.ds-counter button,#ds-release):enabled:hover{border-color:#64748b;background:#edf1f6}
+#dice-stage-panel button:focus-visible,.ds-sound input:focus-visible{outline:3px solid #2a639e;outline-offset:2px}
+#ds-hold{width:100%;max-width:420px}
+.ds-hold-head,.ds-sound,.ds-counter,#ds-faces{display:flex;align-items:center;gap:8px}
+.ds-hold-head{justify-content:space-between;font-weight:600;font-size:14px;line-height:1.38;color:#39465b}
+#ds-release{font-size:13px;color:#24568b;border-radius:6px;min-height:40px;max-width:45%;flex-shrink:0;padding-inline:4px}
+#ds-release:disabled{visibility:hidden}
+#ds-faces{justify-content:center;gap:6px;flex-wrap:wrap;font-variant-numeric:tabular-nums}
+#ds-faces button,.ds-counter button{min-height:44px;min-width:44px;font-size:19px;font-weight:620;border-radius:10px;line-height:1.3}
+#ds-faces button{position:relative}
+#ds-faces button[aria-pressed=true],#dice-stage-panel #ds-faces button[aria-pressed=true]:hover{background:#19263a;color:white;border-color:#19263a}
+#ds-faces button[aria-pressed=true]::after{content:"";position:absolute;bottom:4px;left:36%;width:28%;height:2px;background:currentColor}
+#ds-faces button:disabled,.ds-counter button:disabled{opacity:.55;cursor:default}
+#dice-wrap .dice-slot.ds-fixed .dice-shell::after{
+  content:"";position:absolute;inset:2%;border-radius:22%;box-shadow:0 0 0 2px #778ca3;pointer-events:none
+}
+#dice-wrap .dice-slot.ds-fixed .dice-shell{position:relative}
+#dice-history-panel p:has(#winner-name),#dice-history-panel p:has(#last-parity){display:none}
+#dice-stage-panel:has(.rp-spinning) .ds-totals{visibility:hidden}
+.ds-sound{width:fit-content;min-height:40px;cursor:pointer;font-size:14px;color:#344158}
+.ds-sound input{width:18px;height:18px;accent-color:#19263a}
+.ds-counter{display:none}
+#dice-history-panel .rp-dice-log:has(.rp-rolls:empty){display:none}
+@media(max-width:720px){
+  .ds-counter{display:flex;gap:4px}
+  .ds-counter output{min-width:24px;text-align:center;font-size:16px;line-height:1.25}
+  .ds-label{flex-wrap:wrap}
+  #dice-stage-panel #ds-target span{font-size:13px}
+  #dice-stage-panel #ds-faces{gap:4px}
+  #dice-stage-panel .ds-actions button,#dice-stage-panel .ds-actions #roll-button{font-size:15px;padding-inline:5px}
+}
+@media(forced-colors:active){
+  #ds-faces button[aria-pressed=true]{outline:3px solid Highlight;outline-offset:-5px}
+}

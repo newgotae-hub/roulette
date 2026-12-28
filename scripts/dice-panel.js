@@ -4,11 +4,12 @@ const {esc,asset}=require('./event-page');
 const {goals}=require('../assets/js/dice-series');
 const labels=require('./dice-labels.json');
 const copy=require('./dice-series-copy.json');
+const play=require('./dice-play-copy.json');
 const errors=require('./team-editor-copy.json');
 
 function add(page,lang) {
   const m=copy[lang],t=labels[lang];
-  const json=JSON.stringify({...t,series:{...m,two:require('./chance-copy.json')[lang].two,include:require('./chance-copy.json')[lang].include,fail:errors[lang].fail}}).replaceAll('<','\\u003c');
+  const json=JSON.stringify({...t,play:play[lang],series:{...m,two:require('./chance-copy.json')[lang].two,include:require('./chance-copy.json')[lang].include,fail:errors[lang].fail}}).replaceAll('<','\\u003c');
   const num=new Intl.NumberFormat(lang);
   const options=goals.map(n=>`<label><input type="radio" name="ds-goal" value="${n}" autocomplete="off"${n?'':' checked'}><span>${esc(n?m.first.replace('{n}',num.format(n)):m.free)}</span></label>`).join('');
   const panel=`<!--ds-top--><div class="ds-top" data-model-src="/dice.glb" dir="${lang==='ar'?'rtl':'ltr'}">
@@ -32,6 +33,9 @@ function add(page,lang) {
     .replace(/<div id="dice-stage-panel"[^>]*>/,tag=>tag+panel)
     .replace(/(<textarea id="(?:odd|even)-player"[^>]*) placeholder="[^"]*"/g,'$1')
     .replace(/<textarea id="even-player"[^>]*><\/textarea>\s*<\/div>/,part=>part+help)
+    .replace(/(<input id="roll-duration"[^>]* value=")[^"]+"/,(_,tag)=>tag+'1.8"')
+    .replace(/(<span id="duration-value"[^>]*>)[^<]*/,(_,tag)=>tag+(lang==='ko'?'1.8초':'1.8s'))
+    .replace(/(<p id="banner"[^>]*>)[\s\S]*?<\/p>/,(_,tag)=>tag+'</p>')
     .replace('<!--/outcome-->',key=>key+lesson)
     .replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?<\/p>/,(_,start)=>start+esc(m.desc)+'</p>')
     .replace(/src="\/assets\/js\/pick-tools\.js(?:\?v=\w+)?"/,'src="'+asset('/assets/js/pick-tools.js')+'"')

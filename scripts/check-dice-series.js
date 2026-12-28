@@ -103,6 +103,14 @@ async function verify(){
     assert.deepEqual(sh.rows[0].slice(7,15),['001',1,2,'001','=test()',1,0,'']);
     assert.deepEqual(sh.rows[2].slice(7,15),['=test()',1,2,'001','=test()',1,2,'=test()']);
     assert.equal(sh.rows[0].length,sh.columns.length);
+    const kept={...S.finish(S.begin(),[2,5,5],players),held:[1,2],time:now};
+    const reroll=S.book([kept],{t:dict,m,copy},lang==='ar');
+    assert.equal(reroll.rows[0][3],'2 / [5] / [5]');
+    assert.equal(reroll.rows[0][4],12);
+    assert.ok(S.csv(reroll).includes('2 / [5] / [5]'));
+    assert.ok(Buffer.from(await write(reroll).arrayBuffer()).toString('utf8').includes('2 / [5] / [5]'));
+    for(const key of ['quick','skip','sound','hold','release','reroll'])assert.ok(dict.play[key]?.trim(),lang+' '+key);
+    assert.ok(page.includes('2d6') && page.includes('3d6') && page.includes('[5]') && page.includes(dict.play.hold));
     const csv=S.csv(sh);
     assert.equal(csv.split('\r\n').length,4);
     assert(csv.includes('"\u0027=test()"') && !csv.includes('"=test()"'));

@@ -82,6 +82,7 @@
     };
   }else use.hidden=true;
   document.addEventListener('rp:'+kind+'-result',({detail})=>{
+    if(dice && detail.held?.length)return;
     const roll=O.record(kind,detail,observations);
     if(!roll)return;
     if(roll.n===Number(count.value))render(false);else setup(roll.n);

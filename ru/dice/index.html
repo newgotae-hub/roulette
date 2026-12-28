@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -441,9 +441,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">Время анимации</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4 с</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8s</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -460,7 +460,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">Нажмите "Бросить", когда будете готовы.</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">Бросить</span>
@@ -578,14 +578,8 @@
             <li>Настройте длительность анимации под ваш сценарий.</li>
             <li>Нажмите кнопку и проверьте каждый результат, сумму, среднее и отчет по четным/нечетным.</li>
             <li>В истории выберите Excel или CSV.</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Сумма 7 или 12</h2><p>Два кубика дают 36 равновероятных исходов. Сумму 7 дают шесть пар, от 1 + 6 до 6 + 1. Для суммы 12 нужны две шестёрки.</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>Удобно ли пользоваться на телефоне?</summary>
-              <p>Да. Интерфейс автоматически подстраивается под небольшой экран.</p>
-            </details><details>
-              <summary>Можно ли бросать несколько кубиков сразу?</summary>
-              <p>Да. За один запуск можно бросить от 1 до 12 кубиков и увидеть все результаты вместе.</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>Какие кубики оставить</h2><p>Если в свободной игре выпало 2, 5, 5, нажмите на обе пятёрки под кнопкой броска. В следующий раз вы бросите только первый кубик. В истории [5] означает, что пятёрку оставили. В игре на чёт и нечёт каждый раз бросают все кубики.</p></article>
+<article><h2>FAQ</h2><div><details><summary>Почему числа не совпадают?</summary><p>В истории видны все ходы. При подсчёте граней учитываются только брошенные кубики. Калькулятор сравнивает ходы с выбранным числом кубиков, в которых вы не оставляли ни одного кубика.</p></details><details><summary>Как бросить 2d6 или 3d6?</summary><p>Для 2d6 выберите два шестигранных кубика, для 3d6 — три. Сложите выпавшие числа. Например, 2, 5 и 5 дают 12. Можно бросить от 1 до 12 кубиков за раз.</p></details><details>
               <summary>Можно ли сохранить историю бросков?</summary>
               <p>По умолчанию файл не содержит имён. Чтобы сохранить имена обоих игроков и победителя, отметьте пункт добавления имён перед скачиванием файла Excel или CSV.</p>
             </details><details>
@@ -622,10 +616,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","mnavSpin":"Колесо","mnavLotto":"Розыгрыш","mnavHistory":"Лестница","mnavCoin":"Монета","mnavDice":"Кости","languageButton":"Язык","languageSearchPh":"Поиск языка","controlsTitle":"Настройки","countLabel":"Количество кубиков","durationLabel":"Время анимации","betLabel":"Нечет/Чет","odd":"Нечет","even":"Чет","parityTitle":"Отчет Нечет/Чет","lastResult":"Последний результат","winner":"Победитель","noResult":"Нет","assetLoading":"Загрузка","assetReady":"Готово","roll":"Бросить","rolling":"Бросаем...","bannerReady":"Нажмите \"Бросить\", когда будете готовы.","bannerAssets":"Загрузка","bannerMissing":"Загрузка","bannerDone":"Готово: Сумма {sum} · Броски [{rolls}]","cumulativeTitle":"Накопленный счет граней","motionNote":"При включенном режиме уменьшения движения анимация упрощается.","guideTitle":"Гид","guideSubtitle":"Инструмент работает локально в браузере и показывает каждый результат, сумму, среднее значение и историю.","guideStep1Title":"1. Выберите число кубиков","guideStep1Body":"Задайте от 1 до 12 кубиков для одного запуска.","guideStep2Title":"2. Настройте темп","guideStep2Body":"Подберите анимацию под быстрый просмотр или более заметный показ.","guideStep3Title":"3. Проверьте и сохраните","guideStep3Body":"Смотрите каждый результат, сумму, среднее и экспортируйте историю в CSV при необходимости.","footerCopy":"Создано Juntae Ko","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается.","fullscreenFailed":"Не удалось переключить полноэкранный режим.","runLabel":"Раунд","countShort":"Кол-во","rollsShort":"Броски","series":{"keyword":"Игра в чёт и нечёт на кубиках","title":"Чёт или нечёт","free":"Без счёта","first":"До {n}","reset":"Начать заново","next":"Подготовить новую игру","again":"Обнулить счёт этой игры? История бросков сохранится.","game":"Игра","goal":"Цель","score":"Очки","champion":"Победитель игры","pair":"Вставьте две ячейки из Excel. Первое имя играет за нечёт, второе — за чёт.","desc":"Бросьте от 1 до 12 кубиков в 3D и узнайте сумму и среднее. Сыграйте в чёт и нечёт до 2, 3 или 5 очков и сохраните результаты в Excel.","lesson":"Кто выигрывает в чёт и нечёт?","example":"Если выпали 2 и 5, сумма равна 7, и очко получает нечёт. Две тройки дают 6, и чёт сравнивает счёт. В игре до 2 очков следующий бросок решит исход партии. История бросков сохранится при переходе к новой игре.","two":"Вставьте только две ячейки, до 120 символов в каждом имени.","include":"Включить имена в файл","fail":"Не удалось сохранить файл. Проверьте длину имён и настройки скачивания."}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","mnavSpin":"Колесо","mnavLotto":"Розыгрыш","mnavHistory":"Лестница","mnavCoin":"Монета","mnavDice":"Кости","languageButton":"Язык","languageSearchPh":"Поиск языка","controlsTitle":"Настройки","countLabel":"Количество кубиков","durationLabel":"Время анимации","betLabel":"Нечет/Чет","odd":"Нечет","even":"Чет","parityTitle":"Отчет Нечет/Чет","lastResult":"Последний результат","winner":"Победитель","noResult":"Нет","assetLoading":"Загрузка","assetReady":"Готово","roll":"Бросить","rolling":"Бросаем...","bannerReady":"Нажмите \"Бросить\", когда будете готовы.","bannerAssets":"Загрузка","bannerMissing":"Загрузка","bannerDone":"Готово: Сумма {sum} · Броски [{rolls}]","cumulativeTitle":"Накопленный счет граней","motionNote":"При включенном режиме уменьшения движения анимация упрощается.","guideTitle":"Гид","guideSubtitle":"Инструмент работает локально в браузере и показывает каждый результат, сумму, среднее значение и историю.","guideStep1Title":"1. Выберите число кубиков","guideStep1Body":"Задайте от 1 до 12 кубиков для одного запуска.","guideStep2Title":"2. Настройте темп","guideStep2Body":"Подберите анимацию под быстрый просмотр или более заметный показ.","guideStep3Title":"3. Проверьте и сохраните","guideStep3Body":"Смотрите каждый результат, сумму, среднее и экспортируйте историю в CSV при необходимости.","footerCopy":"Создано Juntae Ko","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается.","fullscreenFailed":"Не удалось переключить полноэкранный режим.","runLabel":"Раунд","countShort":"Кол-во","rollsShort":"Броски","play":{"quick":"Сразу бросить","skip":"Показать итог","sound":"Звуковые эффекты","hold":"Какие кубики оставить","release":"Снять выбор","reroll":"Бросить остальные"},"series":{"keyword":"Игра в чёт и нечёт на кубиках","title":"Чёт или нечёт","free":"Без счёта","first":"До {n}","reset":"Начать заново","next":"Подготовить новую игру","again":"Обнулить счёт этой игры? История бросков сохранится.","game":"Игра","goal":"Цель","score":"Очки","champion":"Победитель игры","pair":"Вставьте две ячейки из Excel. Первое имя играет за нечёт, второе — за чёт.","desc":"Бросьте от 1 до 12 кубиков в 3D и узнайте сумму и среднее. Сыграйте в чёт и нечёт до 2, 3 или 5 очков и сохраните результаты в Excel.","lesson":"Кто выигрывает в чёт и нечёт?","example":"Если выпали 2 и 5, сумма равна 7, и очко получает нечёт. Две тройки дают 6, и чёт сравнивает счёт. В игре до 2 очков следующий бросок решит исход партии. История бросков сохранится при переходе к новой игре.","two":"Вставьте только две ячейки, до 120 символов в каждом имени.","include":"Включить имена в файл","fail":"Не удалось сохранить файл. Проверьте длину имён и настройки скачивания."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="Похожие инструменты" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Похожие инструменты</strong>
     <a href="/ru/" style="margin-right:12px">Колесо</a>

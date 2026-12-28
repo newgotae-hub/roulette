@@ -345,7 +345,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=9f0fe8d8b9"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=bba865460b"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=16a76de944"></script><!--/outcome-deps--><!--ds-css--><link rel="stylesheet" href="/assets/css/dice-series.css?v=9828033463"><!--/ds-css--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c00bfd3072"><!--/chance-css--></head>
 
 <body data-clarity-mask="true" data-rp-page="dice" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -441,9 +441,9 @@
               <div class="space-y-2 pt-1">
                 <div class="flex justify-between items-center">
                   <span id="duration-label" class="text-sm font-medium text-slate-700">مدة الحركة</span>
-                  <span id="duration-value" class="text-xs text-slate-500">4ث</span>
+                  <span id="duration-value" class="text-xs text-slate-500">1.8s</span>
                 </div>
-                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="4" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
+                <input id="roll-duration" type="range" min="1" max="6" step="0.1" value="1.8" class="w-full h-1 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-slate-900">
               </div>
 
               <div class="space-y-2 pt-1">
@@ -460,7 +460,7 @@
             </div>
 
             <div class="p-3 pt-2 border-t border-slate-100 bg-slate-50/60 space-y-1.5">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">اضغط "ارمِ" عند الجاهزية.</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="roll-button" class="w-full bg-slate-900 text-white rounded-xl py-2 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="roll-label">ارمِ</span>
@@ -578,14 +578,8 @@
             <li>اضبط مدة الحركة بحسب طريقة الاستخدام.</li>
             <li>اضغط على زر الرمي ثم راجع كل نتيجة والمجموع والمتوسط وتقرير الفردي/الزوجي.</li>
             <li>اختر Excel أو CSV من السجل.</li></ol></article>
-<article data-tool-editorial="1" data-editorial-tool="dice"><h2>مجموع 7 أو 12</h2><p>لرمي حجرَي نرد 36 نتيجة متساوية الاحتمال. ست منها تعطي مجموع 7، من 1 + 6 إلى 6 + 1. أما مجموع 12 فلا يتحقق إلا بظهور 6 على كل حجر.</p></article>
-<article><h2>FAQ</h2><div><details>
-              <summary>هل تعمل جيدًا على الهاتف؟</summary>
-              <p>نعم. يتكيّف التصميم تلقائيًا مع الشاشات الصغيرة.</p>
-            </details><details>
-              <summary>هل يمكنني رمي عدة أحجار نرد معًا؟</summary>
-              <p>نعم. يمكنك رمي من 1 إلى 12 حجر نرد في الجولة الواحدة مع عرض كل النتائج معًا.</p>
-            </details><details>
+<article data-tool-editorial="1" data-editorial-tool="dice"><h2>اختر النرد الذي تريد تثبيته</h2><p>إذا ظهرت الأرقام ⁦2، 5، 5⁩ في اللعب الحر، فاضغط على رقمَي 5 أسفل زر الرمي. في الرمية التالية سيتحرك النرد الأول فقط. يشير ⁦[5]⁩ في السجل إلى نرد ثبّتّه. في مباراة الفردي والزوجي تُرمى كل قطع النرد في كل جولة.</p></article>
+<article><h2>FAQ</h2><div><details><summary>لماذا تختلف الأعداد؟</summary><p>يعرض السجل نتيجة كل جولة. يُحسب تكرار الأوجه لقطع النرد التي رميتها فقط. تقارن حاسبة الاحتمالات الجولات التي استخدمت فيها العدد المحدد من قطع النرد دون تثبيت أي منها.</p></details><details><summary>كيف أرمي 2d6 أو 3d6؟</summary><p>اختر قطعتين من النرد سداسي الأوجه لرمي 2d6 أو ثلاث قطع لرمي 3d6، ثم اجمع الأرقام. مثلًا، مجموع 2 و5 و5 هو 12. يمكنك رمي قطعة واحدة إلى 12 قطعة في المرة الواحدة.</p></details><details>
               <summary>هل يمكنني حفظ سجل الرميات؟</summary>
               <p>لا يتضمن الملف الأسماء تلقائيًا. لحفظ اسمي اللاعبين واسم الفائز، حدّد خيار تضمين الأسماء قبل تنزيل ملف Excel أو CSV.</p>
             </details><details>
@@ -622,10 +616,10 @@
 
   <!--chance-js--><script src="/assets/js/chance-table.js?v=ff23f730a9"></script>
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
-  <script src="/assets/js/chance-stage.js?v=d127828e32"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"العجلة","navLotto":"السحب","navHistory":"السلم","navCoin":"العملة","navDice":"النرد","mnavSpin":"العجلة","mnavLotto":"السحب","mnavHistory":"السلم","mnavCoin":"العملة","mnavDice":"النرد","languageButton":"اللغة","languageSearchPh":"ابحث عن اللغة","controlsTitle":"الإعدادات","countLabel":"عدد النرد","durationLabel":"مدة الحركة","betLabel":"فردي مقابل زوجي","odd":"فردي","even":"زوجي","parityTitle":"تقرير فردي/زوجي","lastResult":"آخر نتيجة","winner":"الفائز","noResult":"لا يوجد","assetLoading":"جارٍ التحميل","assetReady":"جاهز","roll":"ارمِ","rolling":"جارٍ الرمي...","bannerReady":"اضغط \"ارمِ\" عند الجاهزية.","bannerAssets":"جارٍ التحميل","bannerMissing":"جارٍ التحميل","bannerDone":"تم: المجموع {sum} · القيم [{rolls}]","cumulativeTitle":"العدّ التراكمي للوجوه","motionNote":"عند تفعيل تقليل الحركة، يتم تبسيط الأنيميشن.","guideTitle":"الدليل","guideSubtitle":"أداة رمي النرد تعمل محليًا داخل المتصفح وتعرض كل نتيجة، والمجموع، والمتوسط، والسجل في مكان واحد.","guideStep1Title":"1. اختر عدد أحجار النرد","guideStep1Body":"حدّد من 1 إلى 12 حجر نرد في الجولة الواحدة.","guideStep2Title":"2. اضبط الإيقاع","guideStep2Body":"اختر مدة حركة مناسبة للسرعة أو لعرض أوضح.","guideStep3Title":"3. راجع واحفظ","guideStep3Body":"راجع كل نتيجة والمجموع والمتوسط وصدّر السجل بصيغة CSV عند الحاجة.","footerCopy":"إعداد: Juntae Ko","footerTerms":"شروط الاستخدام","footerPrivacy":"سياسة الخصوصية","footerContact":"اتصل بنا","fullscreenHint":"اضغط ملء الشاشة لوضع التركيز.","fullscreen":"ملء الشاشة","fullscreenExit":"إنهاء ملء الشاشة","fullscreenUnsupported":"ملء الشاشة غير مدعوم في هذا المتصفح.","fullscreenFailed":"فشل تبديل ملء الشاشة.","runLabel":"جولة","countShort":"عدد","rollsShort":"قيم","series":{"keyword":"لعبة النرد الفردي والزوجي","title":"فردي أو زوجي","free":"رمي حر","first":"أول من يسجل {n}","reset":"إعادة البدء","next":"تجهيز المباراة التالية","again":"هل تريد تصفير نتيجة هذه المباراة؟ ستبقى الرميات السابقة في السجل.","game":"المباراة","goal":"الهدف","score":"النقاط","champion":"الفائز بالمباراة","pair":"الصق خليتين من Excel. الاسم الأول للفردي والثاني للزوجي.","desc":"ارمِ من حجر نرد واحد إلى 12 حجرًا بتقنية ثلاثية الأبعاد وشاهد المجموع والمتوسط. اختر اللعب حتى نقطتين أو 3 أو 5 نقاط واحفظ النتائج في Excel.","lesson":"من يفوز في لعبة النرد الفردي والزوجي؟","example":"إذا ظهر 2 و5 فالمجموع 7 ويحصل فريق الفردي على نقطة. إذا ظهر 3 على الحجرين فالمجموع 6 ويتعادل فريق الزوجي. إذا كان الهدف نقطتين تحسم الرمية التالية المباراة. تبقى الرميات السابقة في السجل عند بدء مباراة جديدة.","two":"الصق خليتين فقط، بحد أقصى 120 حرفًا لكل اسم.","include":"تضمين الأسماء في الملف","fail":"تعذّر حفظ الملف. تحقّق من طول الأسماء وإعدادات التنزيل في المتصفح."}}</script>
+  <script src="/assets/js/chance-stage.js?v=ea16365643"></script><!--/chance-js--><!--ds-roll--><script type="application/json" id="ds-copy">{"navSpin":"العجلة","navLotto":"السحب","navHistory":"السلم","navCoin":"العملة","navDice":"النرد","mnavSpin":"العجلة","mnavLotto":"السحب","mnavHistory":"السلم","mnavCoin":"العملة","mnavDice":"النرد","languageButton":"اللغة","languageSearchPh":"ابحث عن اللغة","controlsTitle":"الإعدادات","countLabel":"عدد النرد","durationLabel":"مدة الحركة","betLabel":"فردي مقابل زوجي","odd":"فردي","even":"زوجي","parityTitle":"تقرير فردي/زوجي","lastResult":"آخر نتيجة","winner":"الفائز","noResult":"لا يوجد","assetLoading":"جارٍ التحميل","assetReady":"جاهز","roll":"ارمِ","rolling":"جارٍ الرمي...","bannerReady":"اضغط \"ارمِ\" عند الجاهزية.","bannerAssets":"جارٍ التحميل","bannerMissing":"جارٍ التحميل","bannerDone":"تم: المجموع {sum} · القيم [{rolls}]","cumulativeTitle":"العدّ التراكمي للوجوه","motionNote":"عند تفعيل تقليل الحركة، يتم تبسيط الأنيميشن.","guideTitle":"الدليل","guideSubtitle":"أداة رمي النرد تعمل محليًا داخل المتصفح وتعرض كل نتيجة، والمجموع، والمتوسط، والسجل في مكان واحد.","guideStep1Title":"1. اختر عدد أحجار النرد","guideStep1Body":"حدّد من 1 إلى 12 حجر نرد في الجولة الواحدة.","guideStep2Title":"2. اضبط الإيقاع","guideStep2Body":"اختر مدة حركة مناسبة للسرعة أو لعرض أوضح.","guideStep3Title":"3. راجع واحفظ","guideStep3Body":"راجع كل نتيجة والمجموع والمتوسط وصدّر السجل بصيغة CSV عند الحاجة.","footerCopy":"إعداد: Juntae Ko","footerTerms":"شروط الاستخدام","footerPrivacy":"سياسة الخصوصية","footerContact":"اتصل بنا","fullscreenHint":"اضغط ملء الشاشة لوضع التركيز.","fullscreen":"ملء الشاشة","fullscreenExit":"إنهاء ملء الشاشة","fullscreenUnsupported":"ملء الشاشة غير مدعوم في هذا المتصفح.","fullscreenFailed":"فشل تبديل ملء الشاشة.","runLabel":"جولة","countShort":"عدد","rollsShort":"قيم","play":{"quick":"رمية سريعة","skip":"عرض النتيجة","sound":"المؤثرات الصوتية","hold":"اختر النرد الذي تريد تثبيته","release":"إلغاء التثبيت","reroll":"ارمِ الباقي"},"series":{"keyword":"لعبة النرد الفردي والزوجي","title":"فردي أو زوجي","free":"رمي حر","first":"أول من يسجل {n}","reset":"إعادة البدء","next":"تجهيز المباراة التالية","again":"هل تريد تصفير نتيجة هذه المباراة؟ ستبقى الرميات السابقة في السجل.","game":"المباراة","goal":"الهدف","score":"النقاط","champion":"الفائز بالمباراة","pair":"الصق خليتين من Excel. الاسم الأول للفردي والثاني للزوجي.","desc":"ارمِ من حجر نرد واحد إلى 12 حجرًا بتقنية ثلاثية الأبعاد وشاهد المجموع والمتوسط. اختر اللعب حتى نقطتين أو 3 أو 5 نقاط واحفظ النتائج في Excel.","lesson":"من يفوز في لعبة النرد الفردي والزوجي؟","example":"إذا ظهر 2 و5 فالمجموع 7 ويحصل فريق الفردي على نقطة. إذا ظهر 3 على الحجرين فالمجموع 6 ويتعادل فريق الزوجي. إذا كان الهدف نقطتين تحسم الرمية التالية المباراة. تبقى الرميات السابقة في السجل عند بدء مباراة جديدة.","two":"الصق خليتين فقط، بحد أقصى 120 حرفًا لكل اسم.","include":"تضمين الأسماء في الملف","fail":"تعذّر حفظ الملف. تحقّق من طول الأسماء وإعدادات التنزيل في المتصفح."}}</script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/dice-series.js?v=83ec8e9710"></script>
-  <script src="/assets/js/dice-roll.js?v=b27a432d25"></script><!--/ds-roll-->
+  <script src="/assets/js/dice-series.js?v=37e311a37a"></script>
+  <script src="/assets/js/dice-roll.js?v=0b3abf29f5"></script><!--/ds-roll-->
   <nav aria-label="أدوات ذات صلة" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">أدوات ذات صلة</strong>
     <a href="/ar/" style="margin-right:12px">العجلة</a>
