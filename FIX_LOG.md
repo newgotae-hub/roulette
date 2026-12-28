@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Winner copy instructions
+
+- Distinguish the current series from the full history in 18 guides. Use consistent informal German in the file dialog and instructions.
+
 ### Number result column
 
 - Add a column copy option for multiple visible labels in the selected order, with formula escaping and manual selection when clipboard access fails. Keep the comma list and private lookup separate.
