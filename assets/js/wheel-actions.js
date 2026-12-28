@@ -30,9 +30,17 @@
   function packet(route,names,created){
     if(![weighted,presentation].includes(route)||!Array.isArray(names)||!names.length||
        !names.every(n=>typeof n==='string'&&n.trim()===n&&n&&!/[\r\n\t]/.test(n)))return null;
-    if(names.length>200)return {error:'range'};
-    if(route===presentation)return {created,names:names.slice()};
-    const rows=names.map(name=>({name,weight:'1'}));
+    if(route===presentation)return names.length>200?{error:'range'}:{created,names:names.slice()};
+    // Transfer the wheel's actual grouped sectors, including each eligible ticket.
+    // Explicit name/weight sheets still go through fromSheet with their own rows.
+    const counts=new Map();
+    for(const name of names){
+      const weight=(counts.get(name)||0)+1;
+      if(weight>W.maxWeight)return {error:'weight'};
+      counts.set(name,weight);
+      if(counts.size>W.limit)return {error:'range'};
+    }
+    const rows=Array.from(counts,([name,count])=>({name,weight:String(count)}));
     const data=W.read({rows,history:[],duration:5});
     return data?{created,data}:{error:'name'};
   }
@@ -119,7 +127,7 @@
     function send(route,payload){
       const key='rp:'+route+':wheel';
       if(!payload||payload.error){
-        const problem=payload?.error==='name'?t.nameLimit:t[route];
+        const problem=payload?.error==='name'?t.nameLimit:payload?.error==='weight'?t.weightLimit:t[route];
         notify(problem);
         if(!window.confirm(problem+'\n\n'+t.openWithout))return false;
         try{sessionStorage.removeItem(key)}catch{}

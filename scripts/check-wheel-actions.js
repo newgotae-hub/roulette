@@ -47,7 +47,7 @@ function exerciseTransfers(labels){
   fresh.update();A.equal(action.hidden,false);fresh.close();
   storage.clear();
   const activate=()=>listen.click({button:0,preventDefault(){},target:{closest:()=>({origin:scope.location.origin,pathname:'/weighted-wheel/'})}});
-  state.entries=Array(201).fill('T');activate();
+  state.entries=Array.from({length:201},(_,i)=>'T'+i);activate();
   A.equal(destinations.length,1);A.equal(confirmations.length,1);
   A.ok(confirmations[0].includes(labels.openWithout));A.equal(storage.size,0);
   approved=true;activate();A.equal(destinations.length,2);A.equal(storage.size,0);
@@ -68,7 +68,7 @@ async function main(){
     A.equal(labels.lang,l);
     A.ok(labels.openWithout&&labels.replaceFirst);
     exerciseTransfers(labels);
-    for(const key of ['copyNames','copied','copyOrder','copyPrompt','excel','csv','nameLimit','weighted-wheel','presentation-order','pending'])A.ok(labels[key],key+' '+l);
+    for(const key of ['copyNames','copied','copyOrder','copyPrompt','excel','csv','nameLimit','weightLimit','weighted-wheel','presentation-order','pending'])A.ok(labels[key],key+' '+l);
     A.ok(html.includes(body[l].save));
     A.ok(html.includes(body[l].withWeights));
     A.equal(html.split('id="rp-next-tools"').length,2);
@@ -120,21 +120,26 @@ async function main(){
   for(const target of ['weighted-wheel','presentation-order']){
     A.equal(F.packet(target,[],42),null);
     A.equal(F.packet(target,['X\nY'],42),null);
-    A.equal(F.packet(target,Array(201).fill('A'),42).error,'range');
+    A.equal(F.packet(target,Array.from({length:201},(_,i)=>'A'+i),42).error,'range');
     for(let n=1;n<=200;n++){
       const input=Array.from({length:n},(_,i)=>people[i%people.length]);
       const packet=F.packet(target,input,44);
       A.equal(packet.created,44);
       if(target==='weighted-wheel'){
         const model=W.read(packet.data);
-        A.deepEqual(model.rows.map(r=>r.name),input);
-        A.ok(model.rows.every(r=>r.weight==='1'));
+        const expected=[...new Set(input)];
+        A.deepEqual(model.rows.map(r=>r.name),expected);
+        A.deepEqual(model.rows.map(r=>Number(r.weight)),expected.map(name=>input.filter(x=>x===name).length));
+        A.equal(W.compile(model.rows).total,n*100);
       }else{
         const model=P.read(P.initial(packet.names));
         A.deepEqual(model.names,input);A.equal(model.teams,null);A.equal(model.done.length,0);
       }
     }
   }
+  const repeated=F.packet('weighted-wheel',[...Array(10000).fill('A'),'B','a'],42);
+  A.deepEqual(repeated.data.rows,[{name:'A',weight:'10000'},{name:'B',weight:'1'},{name:'a',weight:'1'}]);
+  A.equal(F.packet('weighted-wheel',Array(10001).fill('A'),42).error,'weight');
   A.equal(F.packet('other',['A'],44),null);
   A.equal(F.packet('weighted-wheel',['가'.repeat(81)],44).error,'name');
   console.log('Main wheel:',paths,'ledger language pairs,',imports,'column orders, 400 roster transfers, XLSX text cells and data limits OK');

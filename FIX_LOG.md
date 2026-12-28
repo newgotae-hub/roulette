@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Preserve grouped ticket counts on the way to the weighted wheel
+
+- A repeated label now becomes a single weighted row in first-seen order. Apply the 200-item limit to distinct eligible names and guard the 10,000 weight cap. Keep explicitly weighted Excel rows separate.
+
 ### Keep the original wheel list across mixed draw sessions
 
 - A series no longer overwrites prior exclusions. Its report can restore only that series, while the roster restore control recovers the full original list. Explicit list edits still invalidate the checkpoint.

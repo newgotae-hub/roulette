@@ -32,7 +32,7 @@ function add(page,lang){
       return start+'\n'+JSON.stringify(graph,null,2).replaceAll('<','\\u003c')+'\n'+end;
     });
   const ui={lang,copyNames:t.copyNames,copied:t.copied,copyOrder:t.copyOrder,copyPrompt:t.copyPrompt,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
-    nameLimit:w.invalidName,'weighted-wheel':w.range,'presentation-order':p.range};
+    weightLimit:w.invalid,nameLimit:w.invalidName,'weighted-wheel':w.range,'presentation-order':p.range};
   const jump=(route,symbol,name)=>`<a href="${base}${route}/">${icon(symbol,17)}<span>${esc(name)}</span>${icon('arrow-right',16)}</a>`;
   const nav=wrap('nav',`<nav id="rp-next-tools" aria-label="${esc(t.next)}">${jump('weighted-wheel','loader-pinwheel',w.nav)}${jump('presentation-order','timer',p.nav)}</nav>`);
   const js=wrap('js',`<script type="application/json" id="wheel-actions-copy">${JSON.stringify(ui).replaceAll('<','\\u003c')}</script>
