@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Read local team scores
+
+- Read full-width, Arabic, Persian, Devanagari and Thai digits in score cells. Recognize grouped decimals and flag malformed match scores in 18 languages instead of merging separators into an unintended number.
+
 ### Keep team scores across setting changes
 
 - Reselecting the team count keeps the current lineup. Returning to the same settings before a new draw restores aliases, exchanges and match scores in memory. Clear this on roster edits and confirm scored rerolls before recording a start.

@@ -13,7 +13,8 @@
     "how": "팀을 다시 뽑지 않고 두 사람만 바꾸려면",
     "guide": "예를 들어 10명을 3팀으로 나누면 4명, 3명, 3명이 됩니다. ‘팀 편집’에서 서로 다른 팀의 두 사람을 누르면 팀 인원은 그대로이고 두 사람의 소속만 바뀝니다. 적용 전에 바뀐 평균을 확인하세요. 점수 균형 모드는 평균 차이를 줄이는 여러 편성을 비교합니다. 빈 점수는 계산할 때만 전체 입력 점수의 평균으로 채워요. 공개용 명단은 점수를 빼고 인쇄하고, 경기 기록은 점수를 포함해 엑셀로 저장하세요.",
     "fail": "파일을 저장하지 못했어요. 이름 길이와 브라우저의 다운로드 설정을 확인하세요.",
-    "jump": "팀 바로가기"
+    "jump": "팀 바로가기",
+    "scoreError": "점수는 숫자로 입력하세요. 예를 들면 12.5 또는 0입니다."
   },
   "en": {
     "edit": "Edit teams",
@@ -29,7 +30,8 @@
     "how": "Swap two people without drawing all the teams again",
     "guide": "Ten people split into three teams make groups of four, three and three. In “Edit teams”, select one person from each of two teams. Only those people move and both team sizes stay the same. Check the new averages before applying. Score balancing compares several arrangements to reduce gaps in team averages. Missing ratings use the mean of the entered ratings for calculation only. Print a public roster without scores and save a separate Excel file with scores for the organizer.",
     "fail": "Could not save the file. Check the name lengths and browser download settings.",
-    "jump": "Go to team"
+    "jump": "Go to team",
+    "scoreError": "Enter a numeric score, such as 12.5 or 0."
   },
   "ja": {
     "edit": "チームを編集",
@@ -45,7 +47,8 @@
     "how": "抽選をやり直さずに2人だけ入れ替えるには",
     "guide": "10人を3チームに分けると4人、3人、3人になります。「チームを編集」で異なるチームから1人ずつ選ぶと、人数は変わらず2人だけが入れ替わります。適用前に新しい平均点を確認してください。点数で分ける場合は複数の案を比較して平均点の差を抑えます。空欄には計算時だけ入力済みの点数の平均を使います。掲示用は点数なしで印刷し、記録用には点数入りのExcelファイルを保存できます。",
     "fail": "保存できませんでした。名前の長さとブラウザーのダウンロード設定を確認してください。",
-    "jump": "チームに移動"
+    "jump": "チームに移動",
+    "scoreError": "点数は 12.5 や 0 のように数字で入力してください。"
   },
   "zh-cn": {
     "edit": "编辑队伍",
@@ -61,7 +64,8 @@
     "how": "只交换两个人，保留其他分组",
     "guide": "10 人分成 3 队，人数分别是 4、3、3。在“编辑队伍”中，从两支队伍各选一人就能交换，两队人数不变。应用前先核对新平均分。按分数平衡时，系统比较多种分法，尽量缩小各队平均分的差距。空白分数只在计算时用已填分数的平均值代替。对外公布时可打印不带分数的名单，组织者可另存带分数的 Excel 表格。",
     "fail": "无法保存文件，请检查名称长度和浏览器下载设置。",
-    "jump": "跳转到队伍"
+    "jump": "跳转到队伍",
+    "scoreError": "分数请填数字，例如 12.5 或 0。"
   },
   "zh-tw": {
     "edit": "編輯隊伍",
@@ -77,7 +81,8 @@
     "how": "不必重新抽籤也能交換兩位隊員",
     "guide": "10 人分成 3 隊，每隊人數分別是 4、3、3。在「編輯隊伍」裡，從兩隊各選一人就能對調，兩隊人數不變。套用前先確認新的平均分數。依分數平衡分隊時，系統會比較多種分法，盡量縮小各隊平均的差距。空白分數只在計算時採用已填分數的平均值。公布名單時可以不含分數列印，主辦人則可另外儲存含分數的 Excel 檔。",
     "fail": "無法儲存檔案，請檢查名稱長度和瀏覽器下載設定。",
-    "jump": "前往隊伍"
+    "jump": "前往隊伍",
+    "scoreError": "分數請輸入數字，例如 12.5 或 0。"
   },
   "es": {
     "edit": "Editar equipos",
@@ -93,7 +98,8 @@
     "how": "Intercambiar a dos personas sin repetir el sorteo",
     "guide": "Al repartir diez personas en tres equipos, quedan grupos de cuatro, tres y tres. En «Editar equipos», elige a dos personas de equipos distintos. Solo se intercambian ellas y se mantiene el tamaño de cada equipo. Revisa las nuevas medias antes de aplicar el cambio. El reparto equilibrado compara varias opciones para reducir las diferencias entre medias. Solo para el cálculo, los puntos que faltan se sustituyen por la media de los introducidos. Imprime una lista pública sin puntos y guarda el Excel con los puntos para la organización.",
     "fail": "No se pudo guardar el archivo. Revisa la longitud de los nombres y los ajustes de descarga.",
-    "jump": "Ir al equipo"
+    "jump": "Ir al equipo",
+    "scoreError": "Escribe una puntuación numérica, como 12,5 o 0."
   },
   "fr": {
     "edit": "Modifier les équipes",
@@ -109,7 +115,8 @@
     "how": "Échanger deux personnes sans refaire le tirage",
     "guide": "Dix personnes réparties en trois équipes forment des groupes de quatre, trois et trois. Dans « Modifier les équipes », sélectionnez deux personnes de groupes différents. Seules ces deux personnes changent de groupe et les effectifs restent identiques. Vérifiez les moyennes avant de valider. La répartition équilibrée compare plusieurs options pour rapprocher les moyennes. Une note absente prend la moyenne des notes saisies pour le calcul uniquement. Imprimez la liste publique sans notes et gardez le fichier Excel avec les scores pour l’organisation.",
     "fail": "Enregistrement impossible. Vérifiez la longueur des noms et les paramètres de téléchargement.",
-    "jump": "Aller à l’équipe"
+    "jump": "Aller à l’équipe",
+    "scoreError": "Saisissez un score en chiffres, par exemple 12,5 ou 0."
   },
   "de": {
     "edit": "Teams bearbeiten",
@@ -125,7 +132,8 @@
     "how": "Zwei Personen tauschen, ohne neu auszulosen",
     "guide": "Zehn Personen ergeben drei Teams mit vier, drei und drei Mitgliedern. Wähle unter „Teams bearbeiten“ je eine Person aus zwei Teams. Beim Tausch bleiben die Teamgrößen gleich. Prüfe vor dem Übernehmen die neuen Mittelwerte. Der Punkteausgleich vergleicht mehrere Aufteilungen, um die Unterschiede der Teamdurchschnitte zu verkleinern. Fehlende Werte ersetzt er nur für die Berechnung durch den Mittelwert der vorhandenen Angaben. Drucke den Aushang ohne Punkte und speichere für die Spielleitung eine Excel-Datei mit Punkten.",
     "fail": "Speichern fehlgeschlagen. Prüfe die Länge der Namen und die Download-Einstellungen.",
-    "jump": "Zum Team"
+    "jump": "Zum Team",
+    "scoreError": "Gib die Punktzahl als Zahl ein, zum Beispiel 12,5 oder 0."
   },
   "pt-br": {
     "edit": "Editar equipes",
@@ -141,7 +149,8 @@
     "how": "Trocar duas pessoas sem refazer o sorteio",
     "guide": "Dez pessoas em três equipes formam grupos de quatro, três e três. Em “Editar equipes”, escolha duas pessoas de grupos diferentes. Só elas trocam de equipe e o tamanho de cada grupo permanece igual. Confira as novas médias antes de aplicar. O equilíbrio por pontos compara opções para aproximar as médias das equipes. Para o cálculo, os campos vazios usam a média dos valores informados. Imprima uma lista pública sem pontos e salve no Excel a versão com pontos para a organização.",
     "fail": "Não foi possível salvar o arquivo. Confira o tamanho dos nomes e as configurações de download.",
-    "jump": "Ir à equipe"
+    "jump": "Ir à equipe",
+    "scoreError": "Digite uma pontuação numérica, como 12,5 ou 0."
   },
   "it": {
     "edit": "Modifica squadre",
@@ -157,7 +166,8 @@
     "how": "Scambiare due persone senza ripetere il sorteggio",
     "guide": "Dieci persone divise in tre squadre formano gruppi da quattro, tre e tre. In “Modifica squadre” scegli due persone di squadre diverse. Si spostano solo loro e la dimensione di ciascun gruppo resta invariata. Controlla le nuove medie prima di confermare. Il bilanciamento confronta più soluzioni per avvicinare le medie delle squadre. Solo per il calcolo, i punteggi mancanti prendono la media di quelli inseriti. Stampa la lista pubblica senza punti e salva in Excel la versione con i punteggi.",
     "fail": "Impossibile salvare il file. Controlla la lunghezza dei nomi e le impostazioni di download.",
-    "jump": "Vai alla squadra"
+    "jump": "Vai alla squadra",
+    "scoreError": "Inserisci il punteggio in cifre, ad esempio 12,5 o 0."
   },
   "nl": {
     "edit": "Teams bewerken",
@@ -173,7 +183,8 @@
     "how": "Twee mensen ruilen zonder opnieuw te loten",
     "guide": "Tien mensen verdeeld over drie teams vormen groepen van vier, drie en drie. Kies bij ‘Teams bewerken’ twee mensen uit verschillende teams. Alleen zij ruilen van plek en de teams houden dezelfde grootte. Controleer de nieuwe gemiddelden voordat je de wijziging toepast. De scoreverdeling vergelijkt meerdere indelingen om de teamgemiddelden dichter bij elkaar te brengen. Ontbrekende scores tellen alleen bij de berekening mee als het gemiddelde van de ingevulde scores. Druk een lijst zonder punten af en bewaar voor de organisatie een Excel-bestand met punten.",
     "fail": "Opslaan mislukt. Controleer de lengte van de namen en de downloadinstellingen.",
-    "jump": "Naar team"
+    "jump": "Naar team",
+    "scoreError": "Vul de score in als getal, bijvoorbeeld 12,5 of 0."
   },
   "ru": {
     "edit": "Изменить команды",
@@ -189,7 +200,8 @@
     "how": "Как поменять двух человек местами без новой жеребьёвки",
     "guide": "Из десяти человек получатся три команды по четыре, три и три участника. Нажмите «Изменить команды» и выберите по человеку из двух команд. Поменяются местами только они, а размеры команд сохранятся. Перед подтверждением сравните новые средние баллы. При подборе по баллам программа сравнивает несколько вариантов, чтобы сблизить средние значения. Пропуски заменяются средним из введённых баллов только при расчёте. Для объявления распечатайте составы без очков, а для организатора сохраните файл Excel с очками.",
     "fail": "Не удалось сохранить файл. Проверьте длину имён и настройки скачивания.",
-    "jump": "К команде"
+    "jump": "К команде",
+    "scoreError": "Введите число, например 12,5 или 0."
   },
   "hi": {
     "edit": "टीम बदलें",
@@ -205,7 +217,8 @@
     "how": "दोबारा ड्रॉ किए बिना दो लोगों की अदला-बदली",
     "guide": "दस लोगों को तीन टीमों में बाँटने पर चार, तीन और तीन सदस्य होते हैं। “टीम बदलें” में दो अलग टीमों से एक-एक सदस्य चुनें। सिर्फ़ इन दोनों की जगह बदलती है और टीमों का आकार वही रहता है। बदलाव लागू करने से पहले नए औसत जाँचें। अंक संतुलन के लिए कई विकल्पों की तुलना करके टीमों के औसत का अंतर घटाया जाता है। खाली अंकों की जगह सिर्फ़ गणना के समय दर्ज अंकों का औसत लिया जाता है। सार्वजनिक सूची बिना अंकों के छापें और आयोजक के लिए अंकों वाली Excel फ़ाइल सहेजें।",
     "fail": "फ़ाइल सहेजी नहीं जा सकी। नामों की लंबाई और ब्राउज़र की डाउनलोड सेटिंग देखें।",
-    "jump": "टीम पर जाएँ"
+    "jump": "टीम पर जाएँ",
+    "scoreError": "स्कोर अंकों में लिखें, जैसे १२.५ या ०।"
   },
   "ar": {
     "edit": "تعديل الفرق",
@@ -221,7 +234,8 @@
     "how": "تبديل شخصين دون إعادة القرعة",
     "guide": "ينتج عن تقسيم عشرة أشخاص إلى ثلاثة فرق مجموعات من أربعة وثلاثة وثلاثة. افتح «تعديل الفرق» واختر شخصين من فريقين مختلفين. يتبادل هذان الشخصان مكانيهما وتبقى أعداد الفرق ثابتة. راجع المتوسطات الجديدة قبل التطبيق. يقارن التوزيع المتوازن بين عدة خيارات لتقليل الفارق بين متوسطات الفرق. تُستخدم قيمة متوسط النقاط المدخلة بدلًا من القيم الفارغة عند الحساب فقط. اطبع قائمة دون نقاط للنشر واحفظ ملف Excel بالنقاط للمنظّم.",
     "fail": "تعذّر حفظ الملف. تحقّق من طول الأسماء وإعدادات التنزيل في المتصفح.",
-    "jump": "انتقل إلى الفريق"
+    "jump": "انتقل إلى الفريق",
+    "scoreError": "أدخل النتيجة بالأرقام، مثل ١٢٫٥ أو ٠."
   },
   "id": {
     "edit": "Edit tim",
@@ -237,7 +251,8 @@
     "how": "Menukar dua orang tanpa mengundi ulang",
     "guide": "Sepuluh orang dibagi menjadi tiga tim berisi empat, tiga, dan tiga orang. Di “Edit tim”, pilih satu orang dari masing-masing tim yang ingin ditukar. Hanya mereka berdua yang berpindah dan jumlah anggota tetap. Periksa rata-rata baru sebelum menerapkan perubahan. Penyeimbangan skor membandingkan beberapa pembagian untuk memperkecil selisih rata-rata tim. Skor kosong memakai rata-rata skor yang diisi hanya saat perhitungan. Cetak daftar umum tanpa skor dan simpan versi Excel dengan skor untuk panitia.",
     "fail": "Berkas tidak dapat disimpan. Periksa panjang nama dan pengaturan unduhan.",
-    "jump": "Ke tim"
+    "jump": "Ke tim",
+    "scoreError": "Masukkan skor berupa angka, misalnya 12,5 atau 0."
   },
   "tr": {
     "edit": "Takımları düzenle",
@@ -253,7 +268,8 @@
     "how": "Yeniden kura çekmeden iki kişinin yerini değiştirme",
     "guide": "On kişiyi üç takıma ayırdığınızda takımlarda dört, üç ve üç kişi olur. “Takımları düzenle” bölümünde iki ayrı takımdan birer kişi seçin. Sadece bu iki kişi yer değiştirir ve takım sayıları korunur. Uygulamadan önce yeni ortalamaları kontrol edin. Puan dengeleme, takım ortalamalarını yakınlaştırmak için birkaç dağılımı karşılaştırır. Boş puanların yerine sadece hesaplama sırasında girilen puanların ortalaması kullanılır. Duyuru için puansız listeyi yazdırın, sorumlu için puanları içeren Excel dosyasını saklayın.",
     "fail": "Dosya kaydedilemedi. Ad uzunluklarını ve indirme ayarlarını kontrol edin.",
-    "jump": "Takıma git"
+    "jump": "Takıma git",
+    "scoreError": "Puanı sayı olarak girin, örneğin 12,5 veya 0."
   },
   "vi": {
     "edit": "Sửa đội",
@@ -269,7 +285,8 @@
     "how": "Đổi hai thành viên mà không bốc thăm lại",
     "guide": "Mười người chia thành ba đội sẽ có bốn, ba và ba người. Trong “Sửa đội”, chọn hai người ở hai đội khác nhau. Chỉ hai người này đổi chỗ nên số thành viên mỗi đội giữ nguyên. Kiểm tra điểm trung bình mới trước khi áp dụng. Chế độ cân bằng so sánh nhiều cách chia để giảm chênh lệch điểm trung bình giữa các đội. Ô trống chỉ dùng điểm trung bình của các ô đã nhập khi tính toán. In danh sách công khai không kèm điểm và lưu bản Excel có điểm cho ban tổ chức.",
     "fail": "Không lưu được tệp. Hãy kiểm tra độ dài tên và cài đặt tải xuống.",
-    "jump": "Đến đội"
+    "jump": "Đến đội",
+    "scoreError": "Nhập điểm bằng số, ví dụ 12,5 hoặc 0."
   },
   "th": {
     "edit": "แก้ไขทีม",
@@ -285,6 +302,7 @@
     "how": "สลับสองคนโดยไม่ต้องจับสลากใหม่",
     "guide": "เมื่อแบ่ง 10 คนเป็น 3 ทีม จะได้ทีมละ 4 คน 3 คน และ 3 คน เปิด “แก้ไขทีม” แล้วเลือกคนจากสองทีม ทีมละหนึ่งคน มีเพียงสองคนนี้ที่สลับกัน จำนวนคนในแต่ละทีมยังเท่าเดิม ตรวจค่าเฉลี่ยใหม่ก่อนยืนยัน ระบบจะเปรียบเทียบการจัดทีมหลายแบบเพื่อให้คะแนนเฉลี่ยของแต่ละทีมใกล้กัน ช่องว่างจะใช้ค่าเฉลี่ยของคะแนนที่กรอกไว้เฉพาะตอนคำนวณ พิมพ์รายชื่อแบบไม่แสดงคะแนนเพื่อประกาศและบันทึกไฟล์ Excel พร้อมคะแนนไว้สำหรับผู้จัด",
     "fail": "บันทึกไฟล์ไม่ได้ โปรดตรวจความยาวของชื่อและการตั้งค่าดาวน์โหลด",
-    "jump": "ไปยังทีม"
+    "jump": "ไปยังทีม",
+    "scoreError": "กรอกคะแนนเป็นตัวเลข เช่น ๑๒.๕ หรือ ๐"
   }
 }

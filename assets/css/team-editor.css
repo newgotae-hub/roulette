@@ -251,3 +251,5 @@ html[lang=ko] :is(.tm-dialog,.tm-guide){word-break:keep-all;overflow-wrap:anywhe
   #tm-paper .tm-first-member td{border-top:1.5pt solid #344255}
   #tm-paper :is(th,td):nth-child(2){text-align:center}
 }
+
+#team-grid input[data-member-score-input][aria-invalid="true"]{border:2px solid #a83722;background:#fff7f4;color:#852d1e}

@@ -38,3 +38,9 @@ assert.deepEqual(list('A\t1\nB\t2\n점수\t이름\n3\tC'),[['A',1],['B',2],['C',
 assert.deepEqual(list('A\t1\nName\t7'),[['A',1],['Name',7]]);
 assert.deepEqual(list('A\nName\nB'),[['A',null],['Name',null],['B',null]]);
 console.log('Team import: literal numbers, explicit ratings, spaced ratings, TSV headers, cells, wheel and score-only rows passed.');
+
+for(const text of ['١٢٫٥','۱۲٫۵','१२.५','๑๒.๕','１２．５','12,5','12.5 %']){
+  assert.equal(context.parseScoreToken(text),12.5,text);
+}
+for(const text of ['1,2,3','12%3','9 9','0x10','1\t2','--2'])assert.equal(context.parseScoreToken(text),null,text);
+for(const text of ['1.234,5','1,234.5','1 234,5','١٬٢٣٤٫٥'])assert.equal(context.parseScoreToken(text),1234.5,text);

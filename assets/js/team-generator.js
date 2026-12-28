@@ -247,18 +247,25 @@
   }
 
   function parseScoreToken(raw) {
-    const value = String(raw ?? "").trim().replace(/[%]/g, "");
-    if (!value) return null;
-    let normalized = value.replace(/\s+/g, "");
-    if (/^-?\d{1,3}(,\d{3})+(\.\d+)?$/.test(normalized)) {
-      normalized = normalized.replace(/,/g, "");
-    } else if (/^-?\d+,\d+$/.test(normalized) && !normalized.includes(".")) {
-      normalized = normalized.replace(",", ".");
-    } else {
-      normalized = normalized.replace(/,/g, "");
-    }
-    const parsed = Number(normalized);
-    return normalized && Number.isFinite(parsed) && Math.abs(parsed) <= Number.MAX_SAFE_INTEGER ? parsed : null;
+    // Accept local digits in ratings and match scores. Never turn malformed
+    // separators or a multi-cell paste into a different, larger number.
+    let value=String(raw??'').trim().replace(/[！-～]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xfee0)).replace(/[\u202f\u00a0]/g,' ')
+      .replace(/[٠-٩۰-۹०-९๐-๙]/g,ch=>{
+        const code=ch.charCodeAt(0);
+        return String(code-[0x0e50,0x0966,0x06f0,0x0660].find(n=>code>=n));
+      })
+      .replace(/−/g,'-').replace(/٫/g,'.').replace(/٬/g,',')
+      .replace(/\s*[%٪]$/,'');
+    if(/^[+-]?\d{1,3}(?: \d{3})+(?:[.,]\d+)?$/.test(value))value=value.replaceAll(' ','');
+    if(/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(value))value=value.replaceAll(',','');
+    else if(/^[+-]?\d{1,3}(?:\.\d{3})+,\d+$/.test(value))value=value.replaceAll('.','').replace(',','.');
+    else if(/^[+-]?\d*,\d+$/.test(value))value=value.replace(',','.');
+    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value))return null;
+    const parsed=Number(value);
+    return Number.isFinite(parsed)&&Math.abs(parsed)<=Number.MAX_SAFE_INTEGER?parsed:null;
+  }
+  function invalidScore(value){
+    return !!String(value??'').trim()&&parseScoreToken(value)===null;
   }
 
   function parseRosterLine(line, scoreHeader) {
@@ -770,6 +777,7 @@
     if (!note) return;
     const notices = [];
     if (result) {
+      if (state.memberScoreInputs.some(team=>team.some(invalidScore))) notices.push(editorText.scoreError);
       if (result.requestedMode !== result.effectiveMode) notices.push(t("warningBalancedFallback"));
       if (result.effectiveMode === "balanced" && result.parsed.missingCount) {
         notices.push(t("warningMissingScores", {
@@ -818,6 +826,7 @@
               data-member-index="${memberIndex}"
               type="text"
               inputmode="decimal"
+              ${invalidScore(state.memberScoreInputs[index][memberIndex])?'aria-invalid="true" aria-describedby="team-result-note"':''}
               autocomplete="off"
               class="h-9 w-full rounded-xl border border-slate-300 bg-white px-2 text-center text-[13px] font-semibold tabular-nums text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.7)] outline-none transition focus:border-slate-900"
               placeholder="${escapeHtml(t("scoreInputPlaceholder"))}"
@@ -1387,6 +1396,13 @@
         const memberIndex = Number(target.getAttribute("data-member-index"));
         if (!Number.isInteger(teamIndex) || !Number.isInteger(memberIndex) || !state.memberScoreInputs[teamIndex]) return;
         state.memberScoreInputs[teamIndex][memberIndex] = target.value;
+        if(invalidScore(target.value)){
+          target.setAttribute('aria-invalid','true');
+          target.setAttribute('aria-describedby','team-result-note');
+        }else{
+          target.removeAttribute('aria-invalid');
+          target.removeAttribute('aria-describedby');
+        }
         renderSummary(state.result);
         syncRenderedScoreState(state.result);
       });
