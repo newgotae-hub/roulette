@@ -1610,6 +1610,7 @@
     close.textContent=t('closeView');copy.textContent=t('copyColumn');
     const status=document.createElement('p');
     status.setAttribute('role','status');
+    const exact=matchOption('draw-round-exact');
     const search=document.createElement('input'),hits=document.createElement('output');
     search.type='search';search.id='draw-round-find';search.dir='auto';
     search.spellcheck=false;search.autocomplete='off';
@@ -1619,7 +1620,9 @@
       if(!round)return;
       revision++;
       const term=search.value.trim(),label=roundText[state.locale]||roundText.en;
-      shown=term?round.results.filter(ticketFilter(term)):round.results;
+      exact.label.hidden=!term;
+      if(!term)exact.box.checked=false;
+      shown=term?round.results.filter(ticketFilter(term,exact.box.checked)):round.results;
       const count=shown.length.toLocaleString(state.locale);
       status.textContent=shown.length?'':label[2];
       hits.hidden=search.hidden;
@@ -1629,12 +1632,12 @@
       copy.disabled=!shown.length;
       copy.textContent=t('copyColumn')+(term?' ('+count+')':'');
     }
-    search.oninput=updateResults;
+    search.oninput=exact.box.onchange=updateResults;
     search.onkeydown=e=>{
       if(e.key==='Escape'&&search.value){e.preventDefault();search.value='';updateResults()}
     };
     actions.append(close,copy);
-    dialog.append(title,info,search,hits,list,status,actions);
+    dialog.append(title,info,search,exact.label,hits,list,status,actions);
     document.body.append(dialog);
     let round;
     close.onclick=()=>dialog.close();
@@ -1668,7 +1671,8 @@
       search.placeholder=(roundText[state.locale]||roundText.en)[3];
       search.setAttribute('aria-label',search.placeholder);
       const outer=roundSearch.value.trim();
-      search.value=!search.hidden&&outer&&round.results.some(ticketFilter(outer))?outer:'';
+      exact.box.checked=logExact.box.checked;
+      search.value=!search.hidden&&outer&&round.results.some(ticketFilter(outer,exact.box.checked))?outer:'';
       updateResults();
       dialog.showModal();
       close.focus();
@@ -2709,6 +2713,13 @@
       "Alle winnaars van alleen de gevonden rondes exporteren"
     ]
   };
+  function matchOption(id){
+    const box=document.createElement('input'),label=document.createElement('label');
+    box.type='checkbox';box.id=id;label.className='draw-exact';
+    label.append(box,document.createTextNode(ui.historyList.dataset.exact));
+    return {box,label};
+  }
+  const logExact=matchOption('draw-log-exact');
   const roundTools=document.createElement('div'),roundSearch=document.createElement('input');
   const roundPage=document.createElement('select'),roundHits=document.createElement('output'),roundScope=document.createElement('p');
   const roundSize=100;
@@ -2731,14 +2742,15 @@
   for(const el of [roundSearch,roundPage])el.setAttribute('aria-controls',ui.historyList.id);
   roundTools.append(roundSearch,roundHits,roundPage,roundScope);
   ui.historyList.before(roundTools);
-  roundSearch.oninput=()=>{pageIndex=0;renderHistory();ui.historyList.scrollTop=0};
+  roundSearch.oninput=logExact.box.onchange=()=>{pageIndex=0;renderHistory();ui.historyList.scrollTop=0};
   roundPage.onchange=()=>{pageIndex=roundPage.selectedIndex;renderHistory();ui.historyList.scrollTop=0};
   const fold=value=>value.normalize('NFC').toLocaleLowerCase(state.locale);
   // Codes printed on tickets commonly use ASCII ID even in Turkish.
-  function ticketFilter(text){
+  function ticketFilter(text,exact=false){
     const term=fold(text);
     const code=state.locale==='tr'?text.normalize('NFC').toLowerCase():'';
-    return value=>fold(value).includes(term)||(code&&value.normalize('NFC').toLowerCase().includes(code));
+    const match=(a,b)=>exact?a===b:a.includes(b);
+    return value=>match(fold(value),term)||(code&&match(value.normalize('NFC').toLowerCase(),code));
   }
   function visibleRounds(append,restore){
     const [search,scope,empty]=roundText[state.locale]||roundText.en;
@@ -2754,10 +2766,11 @@
     roundSearch.placeholder=search;roundSearch.setAttribute('aria-label',search);
     roundPage.setAttribute('aria-label',t('historyTitle')+' · #');
     const term=fold(roundSearch.value.trim());
-    const accepts=ticketFilter(roundSearch.value.trim());
+    if(!term)logExact.box.checked=false;
+    const accepts=ticketFilter(roundSearch.value.trim(),logExact.box.checked);
     // Only visible draws and prize labels are searchable, never private directory names.
     const matches=term?[]:null;
-    if(matches)state.history.forEach((row,i)=>{if(fold(row.prize||'').includes(term)||row.results.some(accepts))matches.push(i)});
+    if(matches)state.history.forEach((row,i)=>{if(accepts(row.prize||'')||row.results.some(accepts))matches.push(i)});
     const size=matches?matches.length:state.history.length;
     if(restore!=null){
       const offset=matches?matches.indexOf(restore):restore;
@@ -2774,7 +2787,7 @@
     }else{
       const n=selectedRounds.reduce((sum,row)=>sum+row.results.length,0);
       exportSummary.textContent=(roundText[state.locale]||roundText.en)[4]+' ('+n.toLocaleString(state.locale)+')';
-      if(roundScope.firstChild!==exportRounds)roundScope.replaceChildren(exportRounds);
+      if(roundScope.firstChild!==exportRounds)roundScope.replaceChildren(exportRounds,logExact.label);
     }
     roundPage.hidden=pages<=1;
     roundPage.replaceChildren();

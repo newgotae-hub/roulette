@@ -235,3 +235,8 @@ html[lang=ar] #history-list [data-round] span:last-child::after{content:' ‹'}
 
 #draw-log-tools label{display:flex;gap:8px;align-items:center;min-height:44px;cursor:pointer;color:#24334a;font-weight:560}
 #draw-export-matches{margin:0;flex:none;width:18px;height:18px;accent-color:#1a304b}
+
+#draw-log-tools p:has(.draw-exact){display:flex;flex-wrap:wrap;gap:0 14px}
+#draw-round .draw-exact:not([hidden]){display:inline-flex;gap:8px;align-items:center;min-height:44px;color:#24334a;cursor:pointer;font-size:14px}
+#draw-round .draw-exact[hidden]{display:none}
+.draw-exact input{width:18px;height:18px;flex:none;accent-color:#1a304b}

@@ -29,6 +29,8 @@ function readyDraw(html,lang){
     .replace(/<div id="tab-basic"[^>]*>/,tag=>tag+picker);
   if(!html.includes('id="draw-presets"'))throw Error('Missing range presets '+lang);
   const {asset}=require('./event-page');
+  const exact=esc(require('./exact-match.json')[lang]);
+  html=html.replace(/id="history-list"(?: data-exact="[^"]*")?/,'id="history-list" data-exact="'+exact+'"');
   const css=asset('/assets/css/number-draw.css');
   html=html.replace(/<link rel="stylesheet" href="\/assets\/css\/number-draw\.css[^"]*">/g,'')
     .replace('</head>','<link rel="stylesheet" href="'+css+'"></head>');

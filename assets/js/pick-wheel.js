@@ -452,6 +452,10 @@
   // Keep the ten-row viewport. Large files need only one range of buttons at a time.
   const pageSize=100,tools=document.createElement('div'),query=document.createElement('input');
   const ranges=document.createElement('select'),found=document.createElement('output'),scope=document.createElement('p');
+  const exactLabel=document.createElement('label'),exact=document.createElement('input');
+  exact.type='checkbox';exact.id='rp-history-exact';exactLabel.className='rp-matches-only';
+  exactLabel.append(exact,document.createTextNode(copy.exactMatch));
+  exact.onchange=()=>query.oninput();
   let page=0;
   tools.id='rp-history-tools';tools.hidden=true;
   query.id='rp-history-search';query.type='search';query.dir='auto';
@@ -525,10 +529,14 @@
     log.classList.toggle('rp-many-wins',lastDraw>=1000);
     const term=query.value.trim().normalize('NFC').toLocaleLowerCase(lang);
     let indices=null;
+    if(!term)exact.checked=false;
     if(term){
       indices=[];
       state.history.forEach(({name,prize},i)=>{
-        if([name,prize].some(value=>value?.normalize('NFC').toLocaleLowerCase(lang).includes(term)))indices.push(i);
+        if([name,prize].some(value=>{
+          const text=value?.normalize('NFC').toLocaleLowerCase(lang);
+          return exact.checked?text===term:text?.includes(term);
+        }))indices.push(i);
       });
     }
     const size=indices?indices.length:state.history.length;
@@ -542,7 +550,7 @@
     found.hidden=!term;found.textContent=term?String(size):'';
     matched=indices;
     if(!term)limitExport.checked=false;
-    if(term&&scope.firstChild!==onlyMatches)scope.replaceChildren(onlyMatches);
+    if(term&&scope.firstChild!==onlyMatches)scope.replaceChildren(onlyMatches,exactLabel);
     if(!term&&scope.firstChild===onlyMatches)scope.textContent=copy.historyScope;
     scope.hidden=!term&&pages<=1;
     clearLog.hidden=!!term||!state.history.length;

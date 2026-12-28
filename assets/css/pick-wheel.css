@@ -560,3 +560,6 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 
 #roulette #rp-resume-series[hidden]{display:none}
 #roulette #rp-resume-series{margin-block:8px;overflow-wrap:anywhere}
+
+#rp-history-exact{margin:0;flex:none;width:18px;height:18px;accent-color:#1a304b;cursor:pointer}
+#rp-history-scope:has(#rp-history-exact){display:flex;flex-wrap:wrap;gap:0 14px}

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Match a complete name, prize or ticket code
+
+- Keep partial search as default. Exact search avoids counting 17 and 007 as 7 in wheel and number records, including per-round copies.
+
 ### Resume an interrupted wheel series
 
 - Retain prizes, earlier winners and the original roster during repeated stops in the same page. Hide resume after a roster change or another draw.
