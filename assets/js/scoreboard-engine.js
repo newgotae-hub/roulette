@@ -114,14 +114,25 @@
     board.round=data.round;
     return {board,remaining:data.remaining};
   }
+  function ranks(state,t){
+    return {columns:[t.rank,t.team,t.score],rows:standings(state).map(row=>[row.rank,row.name,row.score])};
+  }
+  function standingsText(state,t){
+    const {columns,rows}=ranks(state,t);
+    const cell=value=>{
+      if(typeof value==='number')return String(value);
+      const text=value.replace(/[\t\r\n]+/g,' ').replace(/^(?=\s*[=+\-@＝＋－＠])/u,"'");
+      return text.includes('"')?'"'+text.replaceAll('"','""')+'"':text;
+    };
+    return [columns,...rows].map(row=>row.map(cell).join('\t')).join('\n');
+  }
   function sheets(state,t,rtl=false){
-    const titles=[t.rank,t.team,t.score],details=[t.step,t.round,t.team,t.action,t.before,t.delta,t.after,t.reverses];
-    const result=standings(state).map(row=>[row.rank,row.name,row.score]);
+    const {columns:titles,rows:result}=ranks(state,t),details=[t.step,t.round,t.team,t.action,t.before,t.delta,t.after,t.reverses];
     const log=state.history.map(e=>[e.seq,e.round,state.names[e.id],t[e.action],e.before,e.delta,e.after,e.reverses||'']);
     return [
       {sheetName:t.standings,columns:titles,rows:result,numericColumns:[0,2],widths:[17,38,18],rtl},
       {sheetName:t.history,columns:details,rows:log,numericColumns:[0,1,4,5,6,7],widths:[12,15,38,23,18,18,18,24],rtl}
     ];
   }
-  return {LIMIT,MAX_CHANGES,label,labels,create,standings,change,undo,advance,clockText,Timer,snapshot,restore,sheets};
+  return {LIMIT,MAX_CHANGES,label,labels,create,standings,change,undo,advance,clockText,Timer,snapshot,restore,sheets,standingsText};
 });

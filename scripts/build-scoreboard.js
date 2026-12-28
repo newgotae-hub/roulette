@@ -8,6 +8,9 @@ for(const [lang,t] of Object.entries(copy)){
   t.rank=league.rank;t.teamLink=require('./bracket-copy.json')[lang].teamLink;
   t.set=require('./bracket-copy.json')[lang].score;
   t.previous=record.prev;t.next=record.next;t.empty=record.empty;
+  t.copyStandings=require('./standings-copy.json')[lang];
+  const {copyPrompt,copied}=require('./ladder-plan-copy.json')[lang];
+  Object.assign(t,{copyPrompt,copied});
   t.source=require('./column-copy.json')[lang].source;
 }
 generate({
@@ -76,7 +79,9 @@ ${modal('import',t.paste,`
 ${modal('final',t.standings,`
 <h3 class="sb-summary" dir="auto"></h3>
 <div id="sb-ranks"></div>
-<div class="ev-actions">${b('final-print',t.print,'print')}${b('final-excel','Excel','download','ev-main')}</div>`,false)}
+<label class="sb-field" id="sb-manual-box" hidden><span>${e(t.copyPrompt)}</span><textarea id="sb-manual" readonly rows="4" dir="auto" spellcheck="false"></textarea></label>
+<div id="sb-copied" role="status"></div>
+<div class="ev-actions">${b('copy',t.copyStandings,'clipboard-list')}${b('final-print',t.print,'print')}${b('final-excel','Excel','download','ev-main')}</div>`,false)}
 ${modal('log',t.history,`
 <div id="sb-entries"></div>
 <div class="ev-actions">${b('back',t.previous)}<bdi id="sb-page" aria-live="polite"></bdi>${b('more',t.next)}${b('log-excel','Excel','download','ev-main')}</div>`,false)}

@@ -325,7 +325,30 @@
   function result(){
     if(state.history.length){start();document.dispatchEvent(new Event('rp:tool-result'))}
   }
+  // The clipboard contains only the visible standings, never the scoring log.
+  const copy=el('copy'),manual=el('manual'),copyStatus=el('copied');
+  let copyId=0;
+  function resetCopy(){
+    ++copyId;
+    manual.value='';manual.parentElement.hidden=true;
+    copyStatus.textContent='';
+  }
+  popups.final.addEventListener('close',resetCopy);
+  copy.onclick=async()=>{
+    resetCopy();
+    const id=copyId;
+    const text=S.standingsText(state,t);
+    try{
+      await navigator.clipboard.writeText(text);
+      if(id===copyId&&popups.final.open)copyStatus.textContent=t.copied;
+    }catch{
+      if(id!==copyId||!popups.final.open)return;
+      manual.value=text;manual.parentElement.hidden=false;
+      manual.focus();manual.select();
+    }
+  };
   el('results').onclick=()=>{
+    resetCopy();
     popups.final.querySelector('h3').textContent=title();
     el('ranks').replaceChildren(table());open('final');result();
   };

@@ -165,6 +165,12 @@ function launch(n,lang,flags={}){
     for(let n=1;n<=13;n++)launch(n,lang);
     for(const k of ['ctrlKey','metaKey','altKey','shiftKey','defaultPrevented'])launch(4,lang,{[k]:true});
     const a=S.sheets(edge,t,lang==='ar');
+    const sampleBoard=S.create(['=1+2','B "team"','@SUM()']);
+    [5,5,-3].forEach((v,i)=>S.change(sampleBoard,i,v));
+    assert.deepEqual(S.standingsText(sampleBoard,t).split('\n'),[
+      [t.rank,t.team,t.score].join('\t'),"1\t'=1+2\t5",'1\t"B ""team"""\t5',"3\t'@SUM()\t-3"
+    ]);
+    for(const key of ['copyStandings','copyPrompt','copied'])assert.ok(t[key]?.trim(),lang+' '+key);
     assert.equal(a[0].rtl,lang==='ar');
     assert.equal(a[0].rows[0][1],'=2+3');
     assert.equal(a[1].rows.at(-1)[3],t.undo);

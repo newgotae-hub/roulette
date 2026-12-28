@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Copy scoreboard standings to three spreadsheet columns
+
+- Use the same rank, team and numeric score rows as the Excel workbook. Guard text cells, provide selectable text when automatic copy fails and ignore late responses from a closed results dialog.
+
 ### Rename imported teams from an Excel column without losing members
 
 - Bracket, round robin and group stage keep team membership when all names are pasted in order. Protect empty cells, show the required row count and require an explicit choice to discard the member lists. Focusing a team name no longer consumes an undo step. Existing match locks remain in place.
