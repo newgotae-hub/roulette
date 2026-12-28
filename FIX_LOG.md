@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Undo a ladder edit
+
+- Restore the last clear, trim or auto-fill including literal sheet cells, revealed routes and progress. Drop the in-memory undo when a new draw is made or the roster changes.
+
 ### Pause hidden number drums
 
 - Stop scheduling canvas frames when the drum is offscreen or the tab is hidden. Refresh when it returns or motion preferences change. Leave selection and result timers independent.

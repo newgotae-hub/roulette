@@ -102,3 +102,6 @@ html[lang=ko] :is(.lp-guide,.lp-dialog){word-break:keep-all;overflow-wrap:anywhe
   #nodes-top .ladder-node,#nodes-bottom .result-node{transition:none;animation:none}
 }
 @media(forced-colors:active){#ladder-section #nodes-top > .ladder-node:focus-visible{outline-color:Highlight}}
+
+#controls-panel #lp-undo-edit{flex:none;display:block;width:100%;min-height:44px;padding:7px 10px;margin-top:5px;border-radius:9px;background:#eef2f6;color:#243650;font:inherit;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+#controls-panel #lp-undo-edit:hover{background:#e3eaf2}

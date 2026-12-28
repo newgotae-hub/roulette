@@ -599,11 +599,44 @@
     ui.mismatchAlert.classList.toggle("hidden", !(p.length > 0 && p.length <= MAX_PARTICIPANTS && p.length !== r.length));
   }
 
+  // Keep the last automatic edit in memory only. Restoring a revealed ladder
+  // must reuse its paths and timestamps, never shuffle the prizes again.
+  const undoEdit=document.createElement('button');
+  undoEdit.type='button';undoEdit.id='lp-undo-edit';
+  undoEdit.textContent=({"ko":"실행 취소","en":"Undo","ja":"元に戻す","zh-cn":"撤销","zh-tw":"復原","es":"Deshacer","fr":"Annuler","de":"Rückgängig","pt-br":"Desfazer","hi":"पहले जैसा करें","ar":"تراجع","ru":"Отменить","id":"Urungkan","tr":"Geri al","it":"Annulla","vi":"Hoàn tác","th":"เลิกทำ","nl":"Ongedaan maken"})[state.locale]||'Undo';
+  let priorEdit=null;
+  function forgetEdit(){
+    priorEdit=null;
+    undoEdit.remove();
+  }
+  function rememberEdit(field){
+    priorEdit={field,snapshot:ladderSnapshot()};
+    field.after(undoEdit);
+  }
+  undoEdit.onclick=()=>{
+    if(!priorEdit||state.playing||state.queue.length)return;
+    const {field,snapshot}=priorEdit;
+    forgetEdit();
+    snapshot.speed=ui.sliderSpeed.value;
+    snapshot.complexity=ui.sliderComplexity.value;
+    for(const input of [ui.inputParticipants,ui.inputResults]){
+      delete input.dataset.sheet;
+      delete input.dataset.example;
+    }
+    state.remainder='';
+    restoreState(snapshot);
+    updateCounts();
+    setProgress(false);
+    saveState();
+    field.focus();
+  };
+
   function autoFillResults() {
     const p = parsedParticipants();
     const r = parsedResults();
     if (p.length <= r.length) return;
     if (p.length > MAX_PARTICIPANTS) return;
+    rememberEdit(ui.inputResults);
     const out = buildBalancedResults(r, p.length);
     state.remainder = "";
     delete ui.inputResults.dataset.example;
@@ -615,7 +648,8 @@
   function autoTrimResults() {
     const p = parsedParticipants();
     const r = parsedResults();
-    if (r.length <= p.length) return;
+    if (!p.length || r.length <= p.length) return;
+    rememberEdit(ui.inputResults);
     delete ui.inputResults.dataset.example;
     ui.inputResults.value = joinResults(r.slice(0, p.length));
     updateCounts();
@@ -623,6 +657,8 @@
   }
 
   function clearParticipants() {
+    if(!ui.inputParticipants.value)return;
+    rememberEdit(ui.inputParticipants);
     delete ui.inputParticipants.dataset.example;
     delete ui.inputParticipants.dataset.sheet;
     ui.inputParticipants.value = "";
@@ -631,6 +667,8 @@
   }
 
   function clearResults() {
+    if(!ui.inputResults.value)return;
+    rememberEdit(ui.inputResults);
     state.remainder = "";
     delete ui.inputResults.dataset.example;
     delete ui.inputResults.dataset.sheet;
@@ -1079,6 +1117,7 @@
       ui.inputResults.focus();
       return;
     }
+    forgetEdit();
     results = interleaveResults(results);
     results = Random.shuffle(results);
     ui.inputResults.value = joinResults(results);
@@ -1218,11 +1257,10 @@
     draft?.save();
   }
 
-  function restoreState() {
+  function restoreState(saved=draft?.initial) {
     ui.sliderComplexity.value = COMPLEXITY_DEFAULT;
     ui.sliderSpeed.value = SPEED_DEFAULT;
     try {
-      const saved = draft?.initial;
       if (!saved) {
         showExample();
         return;
@@ -1344,10 +1382,12 @@
     });
 
     ui.inputParticipants.addEventListener("input", () => {
+      forgetEdit();
       updateCounts();
       saveState();
     });
     ui.inputResults.addEventListener("input", () => {
+      forgetEdit();
       state.remainder = "";
       updateCounts();
       saveState();
