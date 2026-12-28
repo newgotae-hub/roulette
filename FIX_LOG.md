@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Export weighted winners as a separate Excel sheet
+
+- Provide a history-only workbook with original weights, totals and numeric percentages. Preserve leading zeros and formula-like labels as text, even after subsequent edits. Read direction from the Arabic main element for sheets and detail navigation.
+
 ### Reopen the latest series from wheel history
 
 - Reopen the latest intact batch for copying and workbook export without restoring an old roster. Hide the shortcut if its history loses a record and recover it on undo. Pass only validated batch offsets during an in-tab language switch. Exported session files stay unchanged.

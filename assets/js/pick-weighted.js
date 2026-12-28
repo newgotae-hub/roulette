@@ -2,6 +2,7 @@
   'use strict';
   const W=window.RPWeighted,E=window.PickEvent,{$,t,make}=E;
   const rows=$('ww-rows'),spin=$('ww-spin'),wheel=$('ww-wheel'),status=$('ww-status'),stats=$('ww-stats');
+  const rtl=wheel.closest('main')?.dir==='rtl'||document.documentElement.dir==='rtl';
   const ctx=wheel.getContext('2d'),duration=$('ww-duration'),times=$('ww-times');
   const colors=['#263c5c','#b6c9e0','#d7e7de','#9fa9c3','#e9d9bd','#536f8f','#a5cfc4','#e0e5ed'];
   const color=(i,n)=>colors[i>0&&i===n-1&&i%colors.length===0?2:i%colors.length];
@@ -92,6 +93,9 @@
   }
   function lock(on){
     busy=on;
+    excel.hidden=!history.length;
+    excel.disabled=on||excel.hidden;
+    saveError.hidden=true;
     inspect.disabled=on||!model.total;
     document.querySelector('.ww-input').inert=on;
     document.querySelector('.ww-results').inert=on;
@@ -213,7 +217,7 @@
   detail.addEventListener('keydown',e=>{
     if(!['ArrowLeft','ArrowRight'].includes(e.key)||e.altKey||e.ctrlKey||e.metaKey)return;
     e.preventDefault();
-    const forward=(e.key==='ArrowRight')!==(document.documentElement.dir==='rtl');
+    const forward=(e.key==='ArrowRight')!==rtl;
     describe(activeSector+(forward?1:-1));
   });
   function inspectAt(offset){
@@ -344,6 +348,21 @@
     if(!raw?.trim()||e.target.closest('input,textarea')&&!/[\t\r\n]/.test(raw.trim()))return;
     e.preventDefault();paste(raw);
   });
+  const excel=$('ww-excel'),saveError=$('ww-excel-error');
+  excel.onclick=()=>{
+    if(busy||!history.length)return;
+    saveError.hidden=true;
+    // Each draw carries its own denominator. A later edit must not change
+    // those odds or include a new participant in the exported results.
+    try{
+      window.PickWorkbook.download({
+        sheetName:t.history,rtl,
+        columns:['#',t.winner,t.weight,t.totalWeight,t.chance+' (%)'],
+        rows:history.map(({label,units,total},i)=>[i+1,label,units/100,total/100,100*units/total]),
+        numericColumns:[0,2,3,4],widths:[12,38,20,23,24]
+      },'randomly-pick-weighted-'+Date.now());
+    }catch{saveError.hidden=false}
+  };
   function exportRows(){
     const rows=model.total?[[t.item,t.weight,t.chance]]:[];
     const records=new Map(model.items.map(r=>[r.i,r]));
