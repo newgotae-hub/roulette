@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Show a concrete four-winner example
+
+- Match the two tier controls to the visible multi-spin guide in all 18 languages.
+
 ### Allocate prizes during wheel series
 
 - Optional tiers, spreadsheet import, locale-aware counts, prize filtering, workbook and ledger exports. Winners remain determined at the pointer on each spin.
