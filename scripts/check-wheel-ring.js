@@ -13,7 +13,8 @@ const dial=vm.runInNewContext(`let sectors=[],ticketOrder=[],state={};
   ${source.slice(source.indexOf('  const graphemes='),source.indexOf('  function color('))}
   ${extract('ringLayout','draw')}
   ${extract('atPointer','physicalSpin')}
-  ({load(entries){
+  ${source.slice(source.indexOf('  function nameAt('),source.indexOf('  canvas.onclick='))}
+  ({hit(x,y,ring,rotation){return nameAt(x,y,ring,rotation,state.entries,sectors,ticketOrder)},load(entries){
     state.entries=entries;groupDial(entries);
     return {sectors,ticketOrder,...ringLayout(2*Math.PI/entries.length)};
   },pick(rotation){state.rotation=rotation;return atPointer()}})`);
@@ -60,3 +61,25 @@ for(let k=1;k<=165;k++){
   verify([...names,...Array(1000).fill(names[Math.floor(k/2)])]);
 }
 console.log('Wheel spacing and pointer checks passed:',cases,'rosters,',tickets,'entries');
+
+// The left half of the dial can wrap below zero after a clockwise turn.
+// Test both physical wedges and displaced labels with the wheel at rest.
+let hits=0;
+for(const items of [people.slice(0,8),[...Array(500).fill('A'),'B','C'],people,Array.from({length:5000},(_,i)=>'N'+i)]){
+  const ring=dial.load(items);
+  for(const rotation of [0,90,180,270,359.9,721]){
+    const hit=(a,r)=>{
+      const theta=a+rotation*Math.PI/180;
+      return dial.hit(r*Math.sin(theta),-r*Math.cos(theta),ring,rotation);
+    };
+    ring.ticketOrder.forEach((index,j)=>{
+      assert.equal(hit(2*Math.PI*j/items.length,300),items[index]);
+      hits++;
+    });
+    if(items.length<5000)ring.positions.forEach((a,i)=>{
+      assert.equal(hit(a,550),ring.sectors[i].name);
+      hits++;
+    });
+  }
+}
+console.log('Wheel wedge and label hit tests:',hits);

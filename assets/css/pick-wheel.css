@@ -414,3 +414,9 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-list-title{display:inline-flex;align-items:center;gap:7px;min-width:0}
 #roulette #rp-clear-history[hidden]{display:none}
 #roulette #rp-clear-history{min-height:44px;margin-inline-start:auto;overflow-wrap:anywhere}
+
+#roulette:not(.is-spinning) #wheel[title]:not([title=""]){cursor:zoom-in}
+#rp-slice-hint{position:absolute;top:66%;max-width:72%;background:#fff;color:#23354b;font-size:13px;font-weight:590;text-align:center;line-height:1.35;padding:4px 8px;border-radius:6px;pointer-events:none;overflow-wrap:anywhere}
+#roulette.is-spinning #rp-slice-hint,#rp-slice-hint[hidden]{display:none}
+#rp-odds tr[aria-current=true]{background:#ecf3f9;color:#102d45}
+#rp-odds tr[aria-current=true] th{font-weight:730}

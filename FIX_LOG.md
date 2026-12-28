@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Inspect a wheel slice without spinning
+
+- Open the full name, ticket count and odds by pressing a sector or its displaced outer label. Show a short hint on dense wheels in 18 locales. Verified 35,106 target positions and 270 mobile checks with no change to the winner selection.
+
 ### Restore the wheel roster after exclusions
 
 - Offer Restore list beside Excel paste after manual, automatic or series exclusions. Keep ticket order, duplicates and draw history, forget the snapshot on roster edits and describe the action in all 18 languages. Checked 252 mobile assertions and 193,140 pointer entries.

@@ -41,12 +41,12 @@
   const close='<button type="button" class="rp-close" data-close aria-label="'+L[8]+'">'+say('x')+'</button>';
   const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" id="'+name+'" '+(checked?'checked':'')+'></label>';
   const ko=lang==='ko';
-  const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames]=copy.odds;
+  const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames,tapHint]=copy.odds;
   app.innerHTML=
     '<div class="rp-stage" data-clarity-mask="true" id="roulette-center">'+
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
     '<div id="wheel-shadow"><canvas id="wheel" width="1280" height="1280"></canvas></div>'+
-    '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
+    '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><span id="rp-slice-hint" aria-hidden="true" hidden>'+tapHint+'</span><div id="confetti-layer" aria-hidden="true"></div></div>'+
     '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
@@ -98,7 +98,7 @@
   const canvas=$('wheel'),ctx=canvas.getContext('2d'), award=$('rp-award');
   const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false};
   if(lang==='ar')award.dir='rtl';
-  let pendingAward=null;
+  let pendingAward=null,drawnRing;
   let filePanel;
   const sample=L[0].split(' ');
   const renderString=(value,key,repl)=>value.replace('{'+key+'}',()=>String(repl));
@@ -207,11 +207,13 @@
     return {positions,radial,radius};
   }
   function draw(){
+    $('rp-slice-hint').hidden=sectors.length<=165;
     const n=state.entries.length, pieces=sectors.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
     const showNames=n>0&&pieces<=165;
     const ring=showNames?ringLayout(a):{radius:639};
+    drawnRing=ring;
     const {radial,radius}=ring;
     const rotation=-Math.PI/2-a/2;
     for(let i=0;i<pieces;i++){
@@ -428,16 +430,49 @@
     more.hidden=shown>=filtered.length;
     empty.hidden=filtered.length>0;
   }
-  function findNames(){
+  function findNames(preferred){
     const query=filter.value.trim().toLocaleLowerCase(lang);
     // Search the grouped, eligible tickets. Filtering never changes the denominator.
     filtered=query?sectors.filter(s=>s.name.toLocaleLowerCase(lang).includes(query)):sectors;
+    if(typeof preferred==='string'){
+      const index=filtered.findIndex(s=>s.name===preferred);
+      if(index>0)filtered.unshift(...filtered.splice(index,1));
+    }
     shown=0;matches.replaceChildren();addNames();
     $('rp-odds-scroll').scrollTop=0;
   }
+  // A label may be offset to clear its neighbours. Use label angles only
+  // outside the disc. Inside, use the same ticket boundaries as the pointer.
+  function nameAt(x,y,ring,rotation,entries,groups,order){
+    if(!entries.length)return;
+    const turn=2*Math.PI;
+    const angle=(Math.atan2(x,-y)-rotation%360*Math.PI/180+2*turn)%turn;
+    if(ring.positions&&Math.hypot(x,y)>ring.radius){
+      let nearest=Infinity,chosen;
+      ring.positions.forEach((p,i)=>{
+        const distance=Math.abs(Math.atan2(Math.sin(angle-p),Math.cos(angle-p)));
+        if(distance<nearest){nearest=distance;chosen=groups[i].name}
+      });
+      return chosen;
+    }
+    return entries[order[Math.floor(angle*entries.length/turn+.5)%entries.length]];
+  }
+  canvas.onclick=e=>{
+    if(!state.entries.length||state.busy||pendingAward||odds.open)return;
+    // The canvas itself rotates. Measure its stationary frame instead.
+    const box=$('wheel-shadow').getBoundingClientRect();
+    const scale=1280/canvas.clientWidth;
+    const name=nameAt((e.clientX-box.left-box.width/2)*scale,(e.clientY-box.top-box.height/2)*scale,
+      drawnRing,state.rotation,state.entries,sectors,ticketOrder);
+    if(!name)return;
+    filter.value=name;
+    findNames(name);
+    odds.showModal();
+    matches.rows[0]?.setAttribute('aria-current','true');
+  };
   inspect.onclick=()=>{
     if(state.busy||!state.entries.length)return;
-    findNames();odds.showModal();
+    filter.value='';findNames();odds.showModal();
   };
   filter.oninput=findNames;
   more.onclick=()=>{
@@ -492,6 +527,7 @@
     inspect.disabled=state.busy||!count;
     inspect.setAttribute('aria-label',count+' · '+oddsTitle);
     if(!listError.hidden && (count || updateText))setListError(false);
+    canvas.title=count?tapHint:'';
     editor.classList.toggle('has-entries',count>0);
     if(!state.busy){
       $('rp-to-teams').disabled=count<2;
