@@ -692,12 +692,20 @@
     if(reduced)frame(started);
     else requestAnimationFrame(frame);
   }
+  function revealDial(){
+    if(innerWidth>960)return;
+    const {bottom}=stage.querySelector('.rp-disc').getBoundingClientRect();
+    const {top}=stage.querySelector('.rp-pointer').getBoundingClientRect();
+    if(bottom-top+16>innerHeight)return;
+    const shift=top<0?top-8:bottom>innerHeight?bottom-innerHeight+8:0;
+    if(shift)window.scrollBy({top:shift,behavior:'instant'});
+  }
   function spin(){
     if(state.busy||pendingAward||award.open||setup.open||report.open)return;
     const n=state.entries.length;
     if(!n){setListError(true);return}
     document.dispatchEvent(new Event('rp:tool-start'));
-    lock(true);sayStatus(copy.spinning);chime([440,554,659]);
+    lock(true);revealDial();sayStatus(copy.spinning);chime([440,554,659]);
     const auto=exclude.checked,seconds=Number($('spin-duration').value);
     const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
     physicalSpin(seconds,reduced,finish);

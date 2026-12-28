@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Small-screen wheel
+
+- Reveal a clipped wheel and pointer on a single spin without moving a fully visible dial. Checked four phone sizes across 18 locales.
+
 ### Series results
 
 - Copy only the current series from its report, including when stopped early. Keep the full history copy separate. Recover from fractional winner counts with the next or previous integer.
