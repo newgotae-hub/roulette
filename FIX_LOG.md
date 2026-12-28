@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Read and copy an individual winner without scrolling inside a row
+
+- Keep ten rows visible and open long names in a masked detail dialog with the original time and position. Copy just one name, retain spreadsheet formula guards and restore keyboard focus when closed. Passed 162 detail, 486 history and 432 full-column checks.
+
 ### Preview Excel match scores before applying to teams
 
 - Paste one column from the focused member within one team, or match two columns by unique name across teams. Reject missing, ambiguous or excess rows atomically. A masked, localized preview shows prior and new scores. 414 mobile checks passed. Refresh the shared weighted engine asset stamp on 18 wheel homepages.

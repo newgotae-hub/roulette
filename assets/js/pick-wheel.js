@@ -74,6 +74,9 @@
     '<div class="rp-series-actions"><button type="button" id="rp-copy-series"></button>'+
     '<button type="button" class="rp-primary" id="rp-series-excel">'+say('download',18)+copy.series.excel+'</button></div>'+
     '<p role="alert" id="rp-series-error" hidden></p><button type="button" id="rp-series-restore">'+say('rotate-ccw',16)+copy.series.restore+'</button></dialog>'+
+    '<dialog id="rp-record-detail" aria-labelledby="rp-record-heading" aria-describedby="rp-record-name" data-clarity-mask="true">'+
+    '<div class="rp-dialog-top"><h2 id="rp-record-heading"></h2>'+close+'</div><time></time>'+
+    '<p id="rp-record-name" dir="auto" tabindex="0"></p><button id="rp-copy-record" type="button"></button></dialog>'+
     '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
     '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button>'+
     '<button type="button" id="rp-finish" class="rp-primary" hidden>'+historyLabel+'</button></div></dialog>';
@@ -276,6 +279,16 @@
       sayStatus(state.entries.length?renderString(copy.count,'count',state.entries.length):'');
     }
   }
+  const detail=$('rp-record-detail'),fullName=$('rp-record-name'),copyRecord=$('rp-copy-record');
+  let openedRecord=null;
+  const resetRecord=nextTools?.panel?.bindRecord?.(copyRecord,()=>openedRecord?[openedRecord]:null);
+  if(!resetRecord)copyRecord.hidden=true;
+  detail.onclose=()=>{
+    if(detail.open)return;
+    openedRecord=null;
+    resetRecord?.();
+    fullName.textContent='';detail.querySelector('time').textContent='';
+  };
   const removals=[];
   const clearLog=document.createElement('button');
   const [clearLabel,clearQuestion]=copy.clearLog;
@@ -301,7 +314,7 @@
     // New draws can follow a clear. Reinsert the old results before them.
     state.history=state.history.slice(0,pos).concat(items,state.history.slice(pos));
     history();
-    log.children[state.history.length-pos-items.length]?.querySelector('button')?.focus();
+    log.children[state.history.length-pos-items.length]?.lastElementChild?.focus();
   };
   function history(newWinner=false){
     back.hidden=!removals.length;
@@ -319,8 +332,18 @@
     if(!state.history.length){const empty=document.createElement('div');empty.className='rp-empty';empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty);pane.append(empty);return}
     const addRow=({name,time},i)=>{
       const row=document.createElement('div');row.className='rp-row rp-winner';
-      row.innerHTML='<small></small><strong></strong><time></time><button type="button">'+say('x',16)+'</button>';
-      row.children[0].textContent=i+1;row.children[1].textContent=name;row.children[2].textContent=time;
+      row.innerHTML='<small></small><button type="button" class="rp-record-open" aria-haspopup="dialog"><strong dir="auto"></strong></button><time></time><button type="button">'+say('x',16)+'</button>';
+      row.children[0].textContent=i+1;row.children[2].textContent=time;
+      const open=row.children[1];
+      open.firstChild.textContent=name;open.disabled=state.busy;
+      open.onclick=()=>{
+        if(state.busy||detail.open)return;
+        open.focus({preventScroll:true});
+        openedRecord={name,time};
+        $('rp-record-heading').textContent=copy.historyTitle+' · '+(i+1).toLocaleString(lang);
+        fullName.textContent=name;detail.querySelector('time').textContent=time;
+        detail.showModal();detail.scrollTop=fullName.scrollTop=0;
+      };
       row.lastChild.setAttribute('aria-label',copy.historyDeleteAria+' '+(i+1));row.lastChild.disabled=state.busy;
       row.lastChild.onclick=()=>{
         if(state.busy)return;
@@ -821,7 +844,7 @@
     if(shift)window.scrollBy({top:shift,behavior:'instant'});
   }
   function spin(){
-    if(state.busy||pendingAward||award.open||setup.open||report.open||odds.open)return;
+    if(state.busy||pendingAward||award.open||setup.open||report.open||odds.open||detail.open)return;
     const n=state.entries.length;
     if(!n){setListError(true);return}
     document.dispatchEvent(new Event('rp:tool-start'));

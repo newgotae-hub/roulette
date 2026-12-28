@@ -49,7 +49,7 @@
       return text.includes('"')?'"'+text.replaceAll('"','""')+'"':text;
     }).join('\r\n')+'\r\n';
   }
-  function bindWinnerCopy(t,copy,anchor,manualId,readRows){
+  function bindWinnerCopy(t,copy,anchor,manualId,readRows,asColumn=true){
     const status=document.createElement('span');
     copy.type='button';copy.title=t.copyOrder;
     copy.setAttribute('aria-label',t.copyNames);
@@ -75,7 +75,7 @@
       const rows=readRows();
       if(!rows?.length)return;
       resetCopy();
-      const id=attempt,text=winnerColumn(rows);
+      const id=attempt,column=winnerColumn(rows),text=asColumn?column:column.replace(/\r\n$/,'');
       try{
         await navigator.clipboard.writeText(text);
         if(id!==attempt)return;
@@ -148,6 +148,9 @@
     });
     const api={
       update,
+      bindRecord(button,readRows){
+        return bindWinnerCopy({...t,copyOrder:t.copyNames},button,button,'rp-manual-record',readRows,false);
+      },
       bindSeries(button,readRows){
         return bindWinnerCopy(t,button,button.parentElement,'rp-manual-series',readRows);
       },
