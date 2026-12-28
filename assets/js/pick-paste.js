@@ -28,13 +28,16 @@
     }
     return out;
   }
+  function singleLine(raw){
+    return raw.split(/[\s,;|/\\·•ㆍ،，、]+/u).filter(Boolean);
+  }
   function entries(el){
     const raw=el.value;
     if(el.dataset.sheet==='1')return raw.split(/[\n\t\r]/).map(cell=>cell.trim()).filter(Boolean);
     if(/[\t\r\n]/.test(raw)){
       return rows(raw).flat().filter(Boolean);
     }
-    return raw.split(/[\s,;|/\\·•ㆍ،，、]+/u).filter(Boolean);
+    return singleLine(raw);
   }
   function replace(el,values,example=false){
     el.dataset.sheet='1';el.value=values.join('\n');
@@ -70,8 +73,13 @@
         const cells=selected||matrix.flat().filter(Boolean);
         if(!cells.length)return false;
         block=cells.join('\n');
-        if(mode==='list'&&!all&&el.dataset.sheet!=='1'&&!/[\n\t]/.test(old)&&first===old.length){
-          el.value=entries(el).join('\n');first=last=el.value.length;
+        if(mode==='list'&&!all&&el.dataset.sheet!=='1'&&!/[\n\t]/.test(old)){
+          // Split the original text before switching to one literal cell per line.
+          // Preserve the selection even when separators collapse or disappear.
+          const before=singleLine(old.slice(0,first)).join('\n');
+          const after=singleLine(old.slice(last)).join('\n');
+          el.value=before+after;
+          first=last=before.length;
         }
         el.dataset.sheet='1';
       }else if(all)delete el.dataset.sheet;

@@ -620,7 +620,7 @@ ${bodyContent}
       </div>
     </div>
   </main>
-  <script src="/assets/js/pick-core.js?v=4944fdb04c"></script>
+  <script src="/assets/js/pick-core.js?v=e64875c676"></script>
 </body>
 </html>
 `;

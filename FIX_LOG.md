@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Inserting spreadsheet entries
+
+- Preserve manually separated entries on both sides of a pasted range and literal spaces in spreadsheet cells. Add insertion tests. Sync the paste asset across 468 pages and refresh the core references in both shared page generators.
+
 ### Outer wheel labels
 
 - Space neighboring labels around the outer ring and connect displaced names to narrow slices. Keep repeated entries, winning angles and the 16-to-17 entry disc size stable. Add circular spacing and pointer regression checks.
