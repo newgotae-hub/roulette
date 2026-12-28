@@ -22,6 +22,16 @@ for(const seconds of [2,3,4,5,6,7,8,9,10])for(const duplicates of [true,false]){
 }
 const settings={seconds:4,duplicates:true,exclude:true,palette:2};
 const data={settings,names,history};
+// Preserve historical draw numbers across deleted rows, never in roster-only files.
+const sparse={...data,history:[{...history[0],draw:2},{...history[1],draw:8}],lastDraw:10};
+const restored=unpack(pack(sparse,true));
+assert.deepEqual(restored.history,sparse.history);assert.equal(restored.lastDraw,10);
+assert.equal(unpack(pack(sparse,false)).lastDraw,undefined);
+for(const draw of [2,1,0,1.23,'8',null,undefined,1000000000]){
+  assert.equal(pack({...sparse,history:[sparse.history[0],{...sparse.history[1],draw}]},true),null);
+}
+assert.equal(pack({...sparse,lastDraw:7},true),null);
+assert.equal(pack({...sparse,lastDraw:8.5},true),null);
 const raw=pack(data,true),init=unpack(raw);
 assert.deepEqual(unpack('\uFEFF'+raw),init);
 for(const patch of [{version:2},{type:'different'},{names:null},{history:'string'},

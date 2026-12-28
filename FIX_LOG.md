@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep original wheel draw numbers when individual records are removed
+
+- Persist draw numbers and the latest issued number across filtered exports, winner sheets, locale changes and session files. Read legacy files, validate order, and handle full reset and undo separately from a deletion.
+
 ### Find the original wheel entry from its odds row
 
 - Select an exact source range without rewriting the list. Navigate repeated appearances even when duplicates are suppressed, keep the controls in view and skip ambiguous source mappings.

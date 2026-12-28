@@ -24,12 +24,24 @@
     if(names.length+history.length===0||names.length>MAX_COUNT||history.length>MAX_COUNT||
        !names.every(n=>text(n,1024))||!history.every(h=>h&&text(h.name,1024)&&text(h.time,64)))return null;
     const clean=settingsOnly(settings);if(!clean)return null;
-    return {type:TYPE,version:VERSION,names:names.slice(),history:history.map(({name,time})=>({name,time})),
-      settings:clean};
+    // Legacy files contain only names and times. Numbered files must be
+    // strictly chronological so a forged duplicate cannot alias another row.
+    const numbered=history.some(row=>row.draw!==undefined);
+    let previous=0;
+    if(numbered)for(const row of history){
+      if(!Number.isSafeInteger(row.draw)||row.draw<=previous||row.draw>999999999)return null;
+      previous=row.draw;
+    }
+    const result={type:TYPE,version:VERSION,names:names.slice(),history:history.map(({name,time,draw})=>numbered?{name,time,draw}:{name,time}),settings:clean};
+    if(data.lastDraw!==undefined){
+      if(!Number.isSafeInteger(data.lastDraw)||data.lastDraw<(numbered?previous:history.length)||data.lastDraw>999999999)return null;
+      result.lastDraw=data.lastDraw;
+    }
+    return result;
   }
   function pack(snapshot,withHistory){
     const data=validate({type:TYPE,version:VERSION,names:snapshot.names,settings:snapshot.settings,
-      history:withHistory?snapshot.history:[]});
+      history:withHistory?snapshot.history:[],lastDraw:withHistory?snapshot.lastDraw:undefined});
     if(!data)return null;
     const raw=JSON.stringify(data);
     return bytes(raw)<=MAX_BYTES?raw:null;

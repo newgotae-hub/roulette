@@ -370,7 +370,8 @@
   const limitExport=document.createElement('input'),onlyMatches=document.createElement('label');
   limitExport.type='checkbox';limitExport.id='rp-matches-only';onlyMatches.className='rp-matches-only';
   onlyMatches.append(limitExport,document.createTextNode(copy.matchesOnly));
-  const exportRows=()=>matched&&limitExport.checked?matched.map(i=>({...state.history[i],draw:i+1})):state.history;
+  let lastDraw=0;
+  const exportRows=()=>matched&&limitExport.checked?matched.map(i=>state.history[i]):state.history;
   const exportCount=()=>matched&&limitExport.checked?matched.length:state.history.length;
   if(nextTools)nextTools.panel=nextTools.attach({state,base,exportRows,exportCount,notify:message=>sayStatus(message,'error'),blocked:storageError});
   const records=window.RPRecords?.attach($('history-list'),()=>exportRows().map(({name,time,draw},i)=>[draw??i+1,name,time,'',0]));
@@ -448,7 +449,8 @@
   clearLog.onclick=()=>{
     const count=state.history.length;
     if(state.busy||!count||!window.confirm(clearQuestion.replace('{n}',count.toLocaleString(lang))))return;
-    removals.push({items:state.history.splice(0),pos:0});
+    removals.push({items:state.history.splice(0),pos:0,reset:lastDraw});
+    lastDraw=0;
     clearWinnerStatus();
     history();back.focus({preventScroll:true});
   };
@@ -459,7 +461,12 @@
   log.setAttribute('role','group');log.setAttribute('aria-labelledby','rp-history-title');
   back.onclick=()=>{
     if(!removals.length||state.busy)return;
-    const {items,pos}=removals.pop();
+    const {items,pos,reset}=removals.pop();
+    if(reset){
+      // A full clear restarts numbering. Merge any new draws after the former run.
+      for(const item of state.history)item.draw+=reset;
+      lastDraw+=reset;
+    }
     // New draws can follow a clear. Reinsert the old results before them.
     state.history=state.history.slice(0,pos).concat(items,state.history.slice(pos));
     const restored=pos+items.length-1;
@@ -476,7 +483,7 @@
     const pane=log;
     if(newWinner||!state.history.length){query.value='';page=0}
     tools.hidden=state.history.length<=10&&!query.value;
-    log.classList.toggle('rp-many-wins',state.history.length>=1000);
+    log.classList.toggle('rp-many-wins',lastDraw>=1000);
     const term=query.value.trim().normalize('NFC').toLocaleLowerCase(lang);
     let indices=null;
     if(term){
@@ -505,7 +512,7 @@
     if(pages>1){
       for(let i=size,p=1;i>0;i-=pageSize,p++){
         // A filtered position is not the original draw number.
-        ranges.add(new Option(term?p+' / '+pages:i+'–'+Math.max(1,i-pageSize+1)));
+        ranges.add(new Option(term?p+' / '+pages:state.history[i-1].draw+'–'+state.history[Math.max(0,i-pageSize)].draw));
       }
       ranges.selectedIndex=page;
     }
@@ -520,21 +527,21 @@
       else{empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty)}
       pane.append(empty);return;
     }
-    const addRow=({name,time},i)=>{
+    const addRow=({name,time,draw},i)=>{
       const row=document.createElement('div');row.className='rp-row rp-winner';row.dataset.index=i;
       row.innerHTML='<small></small><button type="button" class="rp-record-open" aria-haspopup="dialog"><strong dir="auto"></strong></button><time></time><button type="button">'+say('x',16)+'</button>';
-      row.children[0].textContent=i+1;row.children[2].textContent=time;
+      row.children[0].textContent=draw;row.children[2].textContent=time;
       const open=row.children[1];
       open.firstChild.textContent=name;open.disabled=state.busy;
       open.onclick=()=>{
         if(state.busy||detail.open)return;
         open.focus({preventScroll:true});
         openedRecord={name,time};
-        $('rp-record-heading').textContent=copy.historyTitle+' · '+(i+1).toLocaleString(lang);
+        $('rp-record-heading').textContent=copy.historyTitle+' · '+draw.toLocaleString(lang);
         fullName.textContent=name;detail.querySelector('time').textContent=time;
         detail.showModal();detail.scrollTop=fullName.scrollTop=0;
       };
-      row.lastChild.setAttribute('aria-label',copy.historyDeleteAria+' '+(i+1));row.lastChild.disabled=state.busy;
+      row.lastChild.setAttribute('aria-label',copy.historyDeleteAria+' '+draw);row.lastChild.disabled=state.busy;
       row.lastChild.onclick=()=>{
         if(state.busy)return;
         if(i===state.history.length-1)clearWinnerStatus();
@@ -1260,7 +1267,7 @@
     if(!completed)return;
     const t=JSON.parse($('wheel-actions-copy').textContent);
     try{
-      const sheet=nextTools.workbook(completed.rows,t);
+      const sheet=nextTools.workbook(completed.rows.map(({name,time})=>({name,time})),t);
       window.PickWorkbook.download(sheet,'randomly-pick-series-'+Date.now());
     }catch{
       $('rp-series-error').textContent=t.error;
@@ -1276,7 +1283,7 @@
     source.focus({preventScroll:true});
   };
   function recordWinner(name){
-    const entry={name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
+    const entry={draw:++lastDraw,name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
     state.history.push(entry);
     history(true);
     return entry;
@@ -1411,16 +1418,17 @@
     lang,closeLabel:L[8],
     locked:()=>state.busy||award.open,
     read:()=>({batch:batchRange(),angle:shownRecord&&shownRecord.entry===state.history.at(-1)?(shownRecord.excluded?null:state.rotation):undefined,
-      before:beforeExclusions,names:state.raw,history:state.history,sound:sound.checked,example:state.example,settings:{
+      before:beforeExclusions,names:state.raw,history:state.history,lastDraw,sound:sound.checked,example:state.example,settings:{
       duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
     }}),
-    apply:({settings,names,before,angle,batch,history:past,sound:soundOn,example=false})=>{
+    apply:({settings,names,before,angle,batch,history:past,lastDraw:serial,sound:soundOn,example=false})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
-      removals.length=0;state.palette=settings.palette;state.history=past;
+      removals.length=0;state.palette=settings.palette;state.history=past.map((entry,i)=>({...entry,draw:entry.draw??i+1}));
+      lastDraw=serial??state.history.at(-1)?.draw??0;
       lastBatch=batch?{rows:past.slice(batch.start,batch.start+batch.size),goal:batch.goal}:null;
       query.value='';page=0;log.scrollTop=0;
       beforeExclusions=before||null;
@@ -1432,7 +1440,7 @@
   });
   const planned=paste.fromChooser?.('wheel');
   if(planned){
-    lastBatch=null;removals.length=0;state.history=[];
+    lastBatch=null;removals.length=0;state.history=[];lastDraw=0;
     setList(planned.names);history();
     document.dispatchEvent(new Event('rp:tool-handoff'));
   }
