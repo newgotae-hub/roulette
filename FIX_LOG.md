@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Pause hidden number drums
+
+- Stop scheduling canvas frames when the drum is offscreen or the tab is hidden. Refresh when it returns or motion preferences change. Leave selection and result timers independent.
+
 ### Instant draw rendering
 
 - Reuse unchanged number history rows, render the final board directly on a synchronous draw, and keep the lock for animated draws and early reveal. Verified undo after a later draw in 18 languages.

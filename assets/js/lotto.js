@@ -1933,15 +1933,36 @@
     }
   }
 
+  // Pause only the decorative drum. The draw and its timers are independent.
+  const reducedMotion=window.matchMedia('(prefers-reduced-motion: reduce)');
+  let drumVisible=true;
   function loop() {
-    ctx.clearRect(0, 0, 600, 600);
-    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-      for (const b of state.balls) b.update();
+    state.raf=null;
+    if(!drumVisible||document.hidden)return;
+    ctx.clearRect(0,0,600,600);
+    const moving=state.balls.length>0&&!reducedMotion.matches;
+    if(moving){
+      for(const ball of state.balls)ball.update();
       resolveCollisions();
     }
-    for (const b of state.balls) b.draw(ctx);
-    state.raf = state.balls.length && !window.matchMedia('(prefers-reduced-motion: reduce)').matches ? requestAnimationFrame(loop) : null;
+    for(const ball of state.balls)ball.draw(ctx);
+    if(moving)state.raf=requestAnimationFrame(loop);
   }
+  function refreshDrum(){
+    cancelAnimationFrame(state.raf);
+    loop();
+  }
+  if('IntersectionObserver' in window){
+    const observer=new IntersectionObserver(entries=>{
+      const visible=entries[entries.length-1].isIntersecting;
+      if(visible===drumVisible)return;
+      drumVisible=visible;
+      refreshDrum();
+    });
+    observer.observe(ui.canvas);
+  }
+  document.addEventListener('visibilitychange',refreshDrum);
+  reducedMotion.addEventListener?.('change',refreshDrum);
 
   function pickNextBallId(available) {
     if (!available.length) return null;
