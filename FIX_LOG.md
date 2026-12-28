@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Offer one-time removal of a winning name
+
+- Show the matching ticket count in the single-spin result and allow removing all matching entries. Keep one-ticket auto-removal, series rules and roster restore unchanged.
+
 ### Export matching wheel results across history pages
 
 - Keep all results as the default and add an explicit matches-only option for copy, XLSX, CSV and claim sheets. Retain draw numbers and disable empty filtered exports.

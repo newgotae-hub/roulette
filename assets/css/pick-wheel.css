@@ -495,3 +495,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-history-scope .rp-matches-only{display:flex;align-items:center;gap:8px;min-height:44px;cursor:pointer;color:#24334a;font-weight:570}
 #rp-matches-only{margin:0;flex:none;width:18px;height:18px;accent-color:#1a304b;cursor:pointer}
 #rp-matches-only:focus-visible{outline:2px solid #406695;outline-offset:3px}
+
+#rp-remove-same{max-width:100%;min-height:44px;padding:8px 12px;margin-top:8px;color:#344761;font-size:15px;font-weight:610;line-height:1.4;white-space:normal;overflow-wrap:anywhere;text-wrap:balance;border-radius:10px}
+#rp-remove-same:hover{background:#edf1f5}
+#rp-award:has(#rp-remove-same:not([hidden])){max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}

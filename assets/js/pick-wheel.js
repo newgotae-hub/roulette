@@ -85,7 +85,7 @@
     '<p id="rp-record-name" dir="auto" tabindex="0"></p><button id="rp-copy-record" type="button"></button></dialog>'+
     '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
     '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button>'+
-    '<button type="button" id="rp-finish" class="rp-primary" hidden>'+historyLabel+'</button></div></dialog>';
+    '<button type="button" id="rp-finish" class="rp-primary" hidden>'+historyLabel+'</button></div><button type="button" id="rp-remove-same" hidden></button></dialog>';
   const text=$('participant-list'), sound=$('sound-toggle'), dup=$('allow-duplicates'), exclude=$('auto-exclude');
   // Match keyboard order to the first task. Keep the same inputs on rotation.
   const editor=$('roulette-controls'),stage=$('roulette-center'),settings=$('rp-settings');
@@ -1274,6 +1274,9 @@
       }
       $('rp-round').textContent=renderString(renderString(note,'count',(n-1).toLocaleString(lang)),'same',others.toLocaleString(lang));
       $('rp-remove').hidden=auto;
+      const same=$('rp-remove-same');
+      same.hidden=!others;
+      same.textContent=others?renderString(copy.excludeName,'n',(others+1).toLocaleString(lang)):'';
       $('rp-again').disabled=last;$('rp-again').hidden=last;
       $('rp-finish').hidden=!last;
       chime([523,659,784,1047]);award.showModal();
@@ -1288,8 +1291,8 @@
     if(!pendingAward)return;
     const {winner,auto,entry}=pendingAward;
     pendingAward=null;
-    if(auto||action==='remove'){
-      const left=without(winner);
+    if(auto||action==='remove'||action==='same'){
+      const left=action==='same'?state.raw.filter(name=>name!==entry.name):without(winner);
       beforeExclusions??={names:state.raw,example:state.example};
       setList(left,state.example&&left.length>0,true,true);
       showSingleWinner(entry,true);
@@ -1307,6 +1310,7 @@
   }
   award.onclose=()=>{if(!award.open)endAward()};
   $('rp-remove').onclick=()=>endAward('remove');
+  $('rp-remove-same').onclick=()=>endAward('same');
   $('rp-again').onclick=()=>endAward('again');
   $('rp-finish').onclick=()=>endAward('history');
   $('spin-button').onclick=spin;
