@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Use concrete roster and numbered wheel examples
+
+- Describe names with spaces and a 26-entry wheel in each locale using the actual controls.
+
 ### Preview separators before changing a typed roster
 
 - Choose line breaks, commas or spaces, preview and undo. Keep pasted spreadsheet cells and duplicate counts intact.

@@ -1,109 +1,109 @@
 {
   "ko": {
     "placeholder": "엑셀 명단을 붙여넣거나 한 줄에 한 명씩 입력하세요.",
-    "answer": "직접 입력할 때는 공백이나 쉼표, 줄바꿈으로 이름을 구분하세요. ‘봄 하늘’처럼 이름에 띄어쓰기가 있으면 엑셀에서 한 칸에 한 명씩 적고 여러 칸을 함께 복사하세요. 빈칸은 건너뜁니다.",
+    "answer": "한 줄에 한 명씩 입력하거나 엑셀에서 한 셀에 한 명씩 복사하세요. ‘봄 하늘, 여름 바다’를 두 명으로 넣으려면 ‘이름 구분’에서 ‘쉼표 또는 세미콜론’을 고르고 미리보기를 확인하세요. 동명이인은 반이나 번호를 붙여 구분하세요.",
     "download": "기록에서 Excel이나 CSV를 선택하세요.",
     "privacy": "기본 파일에는 이름이 빠집니다. 두 팀의 이름과 승자 이름도 저장하려면 ‘파일에 이름 포함’을 선택한 뒤 Excel이나 CSV로 내려받으세요."
   },
   "en": {
     "placeholder": "Paste from Excel or type one name per line.",
-    "answer": "When typing, separate entries with a space, comma or line break. To keep Sam Lee together, put each full name in one Excel cell and paste the range. Empty cells are skipped.",
+    "answer": "Enter one name per line or paste one Excel cell per person. For “Sam Lee, Jo Park”, choose Split names and then Commas or semicolons. Check that the preview shows two people. Add an ID to distinguish people who share a name.",
     "download": "Choose Excel or CSV in the history panel.",
     "privacy": "Files omit names by default. To save both players’ names and the winner’s name, tick the option to include names before downloading Excel or CSV."
   },
   "ja": {
     "placeholder": "Excelから貼り付けるか、1行に1人ずつ入力します。",
-    "answer": "手入力では空白、カンマ、改行で名前を区切ります。「山田 太郎」のように空白を含む場合は、Excelで1人ずつ別のセルに入力し、範囲をまとめて貼り付けてください。空のセルは飛ばします。",
+    "answer": "1行に1人ずつ入力するか、Excelで1セルに1人ずつ入力して貼り付けます。「佐藤 花, 鈴木 春」を2人に分けるには「名前の区切り」で「カンマ・セミコロン」を選び、プレビューを確認します。同姓同名なら番号を添えます。",
     "download": "履歴からExcelまたはCSVを選びます。",
     "privacy": "初期設定では名前は保存されません。両者の名前と勝者名を残すには、名前を含める項目にチェックを入れてからExcelまたはCSVをダウンロードしてください。"
   },
   "zh-cn": {
     "placeholder": "从 Excel 粘贴名单，或每行输入一个名字。",
-    "answer": "手动输入时，用空格、逗号或换行分隔姓名。如果姓名中有空格，例如 Sam Lee，请在 Excel 中每格填写一个完整姓名，然后复制整个区域并粘贴。空白单元格会被跳过。",
+    "answer": "每行输入一个名字，或从 Excel 粘贴每人一格的名单。输入“Sam Lee, Jo Park”后，在“拆分名单”中选择“逗号或分号”，确认预览显示两人。重名时可加编号区分。",
     "download": "在记录中选择 Excel 或 CSV。",
     "privacy": "默认导出的文件不含姓名。如需保存双方和获胜者的姓名，请先勾选包含姓名的选项，再下载 Excel 或 CSV 文件。"
   },
   "zh-tw": {
     "placeholder": "從 Excel 貼上名單，或每行輸入一個名字。",
-    "answer": "手動輸入時，請用空格、逗號或換行分隔姓名。若姓名含空格，例如 Sam Lee，請在 Excel 的每個儲存格輸入一個完整姓名，再複製整個範圍貼上。空白儲存格會略過。",
+    "answer": "每行輸入一個名字，或從 Excel 貼上一人一格的名單。輸入「Sam Lee, Jo Park」後，在「拆分名單」選「逗號或分號」，確認預覽顯示兩人。同名時可加上編號區分。",
     "download": "在紀錄中選擇 Excel 或 CSV。",
     "privacy": "匯出的檔案預設不含姓名。若要儲存雙方和贏家的姓名，請先勾選包含姓名的選項，再下載 Excel 或 CSV 檔案。"
   },
   "es": {
     "placeholder": "Pega la lista de Excel o escribe un nombre por línea.",
-    "answer": "Al escribir, separa los nombres con espacios, comas o saltos de línea. Para que Ana López sea una sola entrada, escribe un nombre completo por celda en Excel y pega el rango. Se omiten las celdas vacías.",
+    "answer": "Escribe un nombre por línea o pega una celda de Excel por persona. Para «Ana Ruiz, Leo Paz», abre «Separar nombres» y elige «Comas o punto y coma». Comprueba que aparezcan dos personas. Si dos nombres son idénticos, añade un número.",
     "download": "Elige Excel o CSV en el historial.",
     "privacy": "El archivo no incluye nombres de forma predeterminada. Para guardar los de ambos participantes y el del ganador, marca la opción de incluir nombres antes de descargar el Excel o el CSV."
   },
   "fr": {
     "placeholder": "Collez une liste Excel ou saisissez un nom par ligne.",
-    "answer": "Séparez les noms par une espace, une virgule ou un saut de ligne. Pour conserver « Jean Dupont » en une seule entrée, placez chaque nom complet dans une cellule Excel et collez la plage. Les cellules vides sont ignorées.",
+    "answer": "Saisissez un nom par ligne ou collez une cellule Excel par personne. Pour « Léa Martin, Sam Roy », ouvrez « Séparer les noms », puis choisissez « Virgules ou points-virgules ». Vérifiez que l’aperçu affiche deux personnes. Ajoutez un numéro en cas d’homonymie.",
     "download": "Choisissez Excel ou CSV dans l’historique.",
     "privacy": "Par défaut, le fichier ne contient aucun nom. Pour enregistrer les noms des deux joueurs et celui du gagnant, cochez la case prévue à cet effet avant de télécharger le fichier Excel ou CSV."
   },
   "de": {
     "placeholder": "Aus Excel einfügen oder einen Namen pro Zeile eingeben.",
-    "answer": "Trenne Namen bei der Eingabe durch Leerzeichen, Kommas oder Zeilenumbrüche. Damit „Anna Müller“ ein Eintrag bleibt, schreibe jeden vollständigen Namen in eine Excel-Zelle und füge den Bereich ein. Leere Zellen werden übersprungen.",
+    "answer": "Gib pro Zeile einen Namen ein oder kopiere pro Person eine Zelle aus Excel. Wähle für „Mia Roth, Jan Wolf“ unter „Namen trennen“ die Option „Kommas oder Semikolons“. In der Vorschau sollten zwei Personen stehen. Ergänze bei gleichen Namen eine Nummer.",
     "download": "Wähle im Verlauf Excel oder CSV.",
     "privacy": "Die Datei enthält standardmäßig keine Namen. Aktiviere vor dem Download als Excel oder CSV die Option für Namen, um beide Spielernamen und den Namen des Gewinners zu speichern."
   },
   "pt-br": {
     "placeholder": "Cole a lista do Excel ou digite um nome por linha.",
-    "answer": "Separe os nomes com espaços, vírgulas ou quebras de linha. Para manter Ana Silva como uma só pessoa, digite um nome completo por célula no Excel e cole o intervalo. As células vazias são ignoradas.",
+    "answer": "Digite um nome por linha ou cole uma célula do Excel por pessoa. Para “Ana Luz, Leo Silva”, abra “Separar nomes” e escolha “Vírgulas ou ponto e vírgula”. Confira se a prévia mostra duas pessoas. Acrescente um número se os nomes forem iguais.",
     "download": "Escolha Excel ou CSV no histórico.",
     "privacy": "Por padrão, o arquivo não inclui nomes. Para salvar o nome de cada participante e de quem venceu, marque a opção de incluir nomes antes de baixar o arquivo Excel ou CSV."
   },
   "it": {
     "placeholder": "Incolla da Excel o scrivi un nome per riga.",
-    "answer": "Separa i nomi con spazi, virgole o a capo. Per mantenere «Anna Rossi» come voce unica, scrivi un nome completo per cella in Excel e incolla l’intervallo. Le celle vuote vengono ignorate.",
+    "answer": "Scrivi un nome per riga o incolla una cella di Excel per persona. Per “Anna Riva, Luca Sala” scegli “Separa nomi” e poi “Virgole o punti e virgola”. Verifica che l’anteprima mostri due persone. Aggiungi un numero per distinguere gli omonimi.",
     "download": "Scegli Excel o CSV nella cronologia.",
     "privacy": "Per impostazione predefinita il file non contiene nomi. Per salvare i nomi di entrambi i giocatori e del vincitore, seleziona l’opzione per includere i nomi prima di scaricare il file Excel o CSV."
   },
   "nl": {
     "placeholder": "Plak uit Excel of typ één naam per regel.",
-    "answer": "Scheid namen met spaties, komma’s of regeleinden. Wil je Jan de Vries als één deelnemer invoeren? Zet elke volledige naam in een aparte Excel-cel en plak het bereik. Lege cellen worden overgeslagen.",
+    "answer": "Vul één naam per regel in of plak één Excel-cel per persoon. Kies voor ‘Sam de Wit, Eva Vos’ bij ‘Namen splitsen’ de optie ‘Komma’s of puntkomma’s’. Controleer of je twee personen ziet. Voeg bij gelijke namen een nummer toe.",
     "download": "Kies Excel of CSV in de geschiedenis.",
     "privacy": "Standaard bevat het bestand geen namen. Vink de optie voor namen aan voordat je het Excel- of CSV-bestand downloadt om beide spelers en de winnaar bij naam te vermelden."
   },
   "ar": {
     "placeholder": "الصق قائمة من Excel أو اكتب اسمًا في كل سطر.",
-    "answer": "افصل الأسماء بمسافة أو فاصلة أو سطر جديد. لإبقاء «أحمد علي» اسمًا واحدًا، اكتب كل اسم كامل في خلية منفصلة في Excel ثم انسخ النطاق والصقه. تُتجاهل الخلايا الفارغة.",
+    "answer": "اكتب اسمًا في كل سطر أو الصق خلية من Excel لكل شخص. لفصل «سلمى علي، عمر حسن» اختر «فصل الأسماء» ثم «فاصلة أو فاصلة منقوطة». تأكد من ظهور شخصين في المعاينة. أضف رقمًا لتمييز الأسماء المتطابقة.",
     "download": "اختر Excel أو CSV من السجل.",
     "privacy": "لا يتضمن الملف الأسماء تلقائيًا. لحفظ اسمي اللاعبين واسم الفائز، حدّد خيار تضمين الأسماء قبل تنزيل ملف Excel أو CSV."
   },
   "hi": {
     "placeholder": "Excel से सूची चिपकाएँ या हर पंक्ति में एक नाम लिखें।",
-    "answer": "लिखते समय नामों के बीच स्पेस, कॉमा या नई पंक्ति डालें। ‘रीना शर्मा’ को एक ही नाम रखने के लिए Excel में हर पूरा नाम अलग सेल में लिखें और सभी सेल एक साथ पेस्ट करें। खाली सेल छोड़ दिए जाते हैं।",
+    "answer": "हर पंक्ति में एक नाम लिखें या Excel से हर व्यक्ति के लिए एक सेल कॉपी करें। “रीना राय, रवि सिंह” के लिए “नाम अलग करें” में “कॉमा या सेमीकोलन” चुनें। जाँचें कि दो नाम दिख रहे हैं। एक जैसे नामों के साथ नंबर जोड़ें।",
     "download": "इतिहास में Excel या CSV चुनें।",
     "privacy": "डिफ़ॉल्ट रूप से फ़ाइल में नाम नहीं होते। दोनों खिलाड़ियों और विजेता के नाम सहेजने के लिए Excel या CSV डाउनलोड करने से पहले नाम शामिल करने का विकल्प चुनें।"
   },
   "ru": {
     "placeholder": "Вставьте список из Excel или введите по имени в строке.",
-    "answer": "При вводе разделяйте имена пробелами, запятыми или переносами строк. Чтобы «Анна Смирнова» считалась одним участником, поместите каждое полное имя в отдельную ячейку Excel и вставьте весь диапазон. Пустые ячейки пропускаются.",
+    "answer": "Введите по одному имени в строке или скопируйте из Excel по одной ячейке на человека. Для «Анна Орлова, Иван Волков» выберите «Разделить имена», затем «Запятая или точка с запятой». Проверьте, что в списке два человека. К одинаковым именам добавьте номера.",
     "download": "В истории выберите Excel или CSV.",
     "privacy": "По умолчанию файл не содержит имён. Чтобы сохранить имена обоих игроков и победителя, отметьте пункт добавления имён перед скачиванием файла Excel или CSV."
   },
   "id": {
     "placeholder": "Tempel dari Excel atau ketik satu nama per baris.",
-    "answer": "Pisahkan nama dengan spasi, koma, atau baris baru. Agar Budi Santoso dihitung sebagai satu peserta, tulis setiap nama lengkap dalam satu sel Excel lalu tempel rentang selnya. Sel kosong akan dilewati.",
+    "answer": "Ketik satu nama per baris atau tempel satu sel Excel per orang. Untuk “Ayu Putri, Budi Jaya”, pilih “Pisahkan nama” lalu “Koma atau titik koma”. Pastikan pratinjau menampilkan dua orang. Tambahkan nomor untuk membedakan nama yang sama.",
     "download": "Pilih Excel atau CSV di riwayat.",
     "privacy": "Secara bawaan, file tidak memuat nama. Untuk menyimpan nama kedua pemain dan pemenang, centang opsi untuk menyertakan nama sebelum mengunduh file Excel atau CSV."
   },
   "tr": {
     "placeholder": "Excel’den yapıştırın veya her satıra bir ad yazın.",
-    "answer": "Adları boşluk, virgül veya satır sonuyla ayırın. Ayşe Yılmaz’ın tek kişi sayılması için Excel’de her hücreye bir tam ad yazıp hücre aralığını yapıştırın. Boş hücreler atlanır.",
+    "answer": "Her satıra bir ad yazın veya Excel’den kişi başına bir hücre yapıştırın. “Ece Kaya, Ali Can” için “Adları ayır” menüsünde “Virgül veya noktalı virgül” seçeneğini kullanın. Önizlemede iki kişi göründüğünü kontrol edin. Aynı adları numarayla ayırın.",
     "download": "Geçmişten Excel veya CSV seçin.",
     "privacy": "Varsayılan olarak dosyada adlar yer almaz. İki oyuncunun ve kazananın adını kaydetmek için Excel veya CSV dosyasını indirmeden önce adları ekleme seçeneğini işaretleyin."
   },
   "vi": {
     "placeholder": "Dán từ Excel hoặc nhập mỗi tên một dòng.",
-    "answer": "Khi nhập, hãy tách các tên bằng dấu cách, dấu phẩy hoặc xuống dòng. Để Nguyễn Văn An được tính là một người, hãy ghi mỗi họ tên vào một ô Excel rồi dán cả vùng đã chọn. Các ô trống sẽ được bỏ qua.",
+    "answer": "Nhập mỗi tên một dòng hoặc dán mỗi người một ô từ Excel. Với “Minh Anh, Hoàng Nam”, chọn “Tách tên” rồi chọn “Dấu phẩy hoặc dấu chấm phẩy”. Kiểm tra xem bản xem trước có hai người không. Thêm số để phân biệt những người trùng tên.",
     "download": "Chọn Excel hoặc CSV trong lịch sử.",
     "privacy": "Theo mặc định, tệp không chứa tên. Để lưu tên của cả hai người chơi và người thắng, hãy chọn mục thêm tên trước khi tải tệp Excel hoặc CSV."
   },
   "th": {
     "placeholder": "วางรายชื่อจาก Excel หรือพิมพ์ชื่อละหนึ่งบรรทัด",
-    "answer": "ใช้ช่องว่าง จุลภาค หรือขึ้นบรรทัดใหม่เพื่อแยกชื่อ หากต้องการให้นับชื่อและนามสกุลเป็นคนเดียวกัน ให้ใส่ชื่อเต็มคนละหนึ่งเซลล์ใน Excel แล้วคัดลอกช่วงเซลล์มาวาง ระบบจะข้ามเซลล์ว่าง",
+    "answer": "พิมพ์หนึ่งชื่อต่อบรรทัดหรือวางข้อมูลจาก Excel หนึ่งคนต่อเซลล์ หากพิมพ์ “Sam Lee, Jo Park” ให้เลือก “แยกชื่อ” แล้วเลือก “จุลภาคหรืออัฒภาค” ตรวจดูว่าตัวอย่างแสดงสองคน หากชื่อซ้ำกันให้ใส่หมายเลขกำกับ",
     "download": "เลือก Excel หรือ CSV ในประวัติ",
     "privacy": "ไฟล์จะไม่มีชื่อผู้เล่นตามค่าเริ่มต้น หากต้องการบันทึกชื่อผู้เล่นทั้งสองและชื่อผู้ชนะ ให้เลือกตัวเลือกรวมชื่อก่อนดาวน์โหลดไฟล์ Excel หรือ CSV"
   }
