@@ -127,3 +127,13 @@
 #jb-panel .ev-files{flex-wrap:wrap}
 #jb-excel{min-height:44px;color:#164d42}
 @media(max-width:430px){#jb-panel #jb-excel{grid-column:1/-1;grid-row:2}}
+
+#jb-index{min-width:0;max-width:100%;text-overflow:ellipsis}
+#jb-person{margin:12px 0 0;font-weight:650;overflow-wrap:anywhere;text-align:center}
+#jb-person:not([hidden])+#jb-detail>div{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);padding:11px 6px;overflow-wrap:anywhere}
+#jb-person:not([hidden])+#jb-detail dd{font-size:clamp(17px,2vw,24px)}
+#jb-person:not([hidden])+#jb-detail dt{font-size:16px}
+@media(max-width:580px){
+  #jb-result .jb-stats .ev-choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+  #jb-result .jb-stats .ev-button{min-height:44px;overflow-wrap:anywhere}
+}

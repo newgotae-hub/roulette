@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep existing jobs during Excel paste and isolate personal schedules
+
+- Replace only selected roles, checkpoint before pasting and keep swaps on same-size edits. Print, CSV and workbook views can now be limited to one roster ID, with zero-duty and RTL layouts.
+
 ### Show a concrete four-winner example
 
 - Match the two tier controls to the visible multi-spin guide in all 18 languages.

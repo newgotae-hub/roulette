@@ -5,7 +5,8 @@ const seats=require('./seating-copy.json'),labels=require('./jobs-copy.json');
 const copy={};
 for(const [lang,text] of Object.entries(labels)){
   const {members,teamLink,original}=bracket[lang],{shuffle,range}=presentation[lang];
-  copy[lang]={...text,fail:require('./team-editor-copy.json')[lang].fail,members,teamLink,original,shuffle,range,roster:seats[lang].roster,exampleTeams:seats[lang].names.slice(0,12)};
+  const {prev,next}=require('./record-copy.json')[lang];
+  copy[lang]={...text,adjacent:{prev,next},fail:require('./team-editor-copy.json')[lang].fail,members,teamLink,original,shuffle,range,roster:seats[lang].roster,exampleTeams:seats[lang].names.slice(0,12)};
 }
 generate({
   slug:'classroom-jobs',copy,category:'EducationalApplication',css:['pick-jobs'],scripts:['pick-workbook','jobs-engine','pick-jobs'],
@@ -30,13 +31,14 @@ generate({
 <p id="jb-error" role="alert" hidden></p>
 <div id="jb-result">
 <div class="ev-line jb-stats"><div class="ev-choice">
-${button('jb-schedule',t.schedule,'clipboard-list') }${button('jb-counts',t.counts,'users')}${button('jb-day',t.day,'maximize')}</div>
+${button('jb-schedule',t.schedule,'clipboard-list') }${button('jb-counts',t.counts,'users')}${button('jb-day',t.day,'maximize')}${button('jb-byName',t.byName,'users')}</div>
 <div class="jb-balance" role="status"><span id="jb-unit">${esc(t.perPerson)}</span> <bdi id="jb-balance"></bdi></div></div>
 <div class="ev-line jb-help"><span id="jb-hint" role="status"></span>${button('jb-cancel',t.cancel,'x',false,'ev-quiet')}</div>
 <div id="jb-scroll" tabindex="0" role="region" aria-label="${esc(t.schedule)}"><table id="jb-table"></table></div>
 <div id="jb-single" hidden>
 <div class="jb-switch">${button('jb-prev',t.previousDay,'chevron-right',true)}
 <select id="jb-index" aria-label="${esc(t.date)}"></select>${button('jb-forward',t.nextDay,'chevron-right',true)}</div>
+<p id="jb-person" role="status" hidden></p>
 <dl id="jb-detail"></dl>
 </div>
 <div class="ev-line jb-bottom"><bdi id="jb-dates"></bdi>${button('jb-advance',t.next,'arrow-right')}</div>

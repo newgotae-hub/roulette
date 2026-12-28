@@ -15,7 +15,7 @@
   const format=(s,type=short)=>type.format(new Date(s+'T00:00:00Z'));
   const weekdays=[1,2,3,4,5,6,0];
   const initial=(names,teams,example=false)=>J.initial(names,t.defaults.slice(0,Math.max(1,names.length)),today(),teams,example);
-  let state,plan,mode='schedule',current=0,selected=null,names,jobs;
+  let state,plan,mode='schedule',current=0,person=0,selected=null,names,jobs;
   const viewTitle=()=>mode==='counts'&&state.teams?t.teamCounts:t[mode];
   const labels=list=>list.map((text,i)=>list.indexOf(text)===list.lastIndexOf(text)?text:text+' · '+(i+1));
   const textButton=(label,id)=>{
@@ -64,15 +64,31 @@
     // The shared roster paste listener must leave job titles alone.
     e.stopPropagation();
     const text=e.clipboardData?.getData('text/plain');
-    if(text?.includes('\t')){
-      e.preventDefault();roles.value=RPickPaste.rows(text).flat().filter(Boolean).join('\n');roles.oninput();
-    }
+    if(!text||!(/[\t\r\n]/.test(text)||/<table\b/i.test(e.clipboardData.getData('text/html'))))return;
+    e.preventDefault();
+    const cells=RPickPaste.rows(text).flat().filter(Boolean);
+    if(!cells.length)return;
+    const left=roles.value.slice(0,roles.selectionStart),right=roles.value.slice(roles.selectionEnd);
+    let block=cells.join('\n');
+    if(left&&!left.endsWith('\n'))block='\n'+block;
+    if(right&&!right.startsWith('\n'))block+='\n';
+    const value=left+block+right;
+    if(value===roles.value)return;
+    const list=value.split('\n').map(v=>v.trim()).filter(Boolean);
+    const resize=list.length!==state.roles.length;
+    E.confirmChange(resize&&state.changes.length>0,()=>{
+      remember();
+      delete roles.dataset.dirty;
+      roles.setRangeText(block,left.length,roles.value.length-right.length,'end');
+      state=resize?{...state,roles:list,offset:0,changes:[]}:{...state,roles:list};
+      render();
+      if(!right)roles.scrollTop=roles.scrollHeight;
+    });
   });
   for(const field of [roles,caption]){
     const touch=()=>{if(!field.dataset.dirty){remember();field.dataset.dirty='1'}};
     field.addEventListener('input',touch);
     field.onblur=()=>{delete field.dataset.dirty};
-    if(field===roles)field.addEventListener('paste',touch);
   }
   roles.oninput=()=>{
     const list=roles.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
@@ -184,19 +200,42 @@
     });
     table.style.setProperty('--jb-cols',String(cols+(schedule?0:1)));
   }
+  function personalRows(){
+    const list=[];
+    plan.rows.forEach((row,i)=>{
+      const index=row.indexOf(person);
+      if(index!==-1)list.push([plan.calendar[i],jobs[index]]);
+    });
+    return list;
+  }
+  function personalExport(){
+    const head=[t.jobName,t.date,t.duty,...(state.caption?[t.caption]:[])];
+    const rows=personalRows().map(row=>[names[person],...row,...(state.caption?[state.caption]:[])]);
+    return [head,...rows];
+  }
   function single(){
+    const personal=mode==='byName';
+    person=Math.min(Math.max(0,person),names.length-1);
     current=Math.max(0,Math.min(current,plan.rows.length-1));
-    menu.value=String(current);
-    $('jb-prev').disabled=current===0;$('jb-forward').disabled=current===plan.rows.length-1;
+    const index=personal?person:current;
+    menu.value=String(index);
+    const info=$('jb-person');
+    info.hidden=!personal;
+    info.textContent=personal?[names[person],t.total+' '+plan.totals[person]].join(' · '):'';
+    $('jb-prev').disabled=index===0;$('jb-forward').disabled=index===menu.length-1;
     const list=$('jb-detail');list.replaceChildren();
-    jobs.forEach((job,i)=>{
+    const duties=personal?personalRows():null;
+    const entries=personal?duties.map(([date,job])=>[format(date),job]):jobs.map((job,i)=>[job,names[plan.rows[current][i]]]);
+    entries.forEach(([job,value],i)=>{
       const item=make('div'),dt=make('dt'),dd=make('dd');
-      dt.append(make('bdi','',job));dd.append(make('bdi','',names[plan.rows[current][i]]));
+      if(personal)dt.title=format(duties[i][0],long);
+      dt.append(make('bdi','',job));dd.append(make('bdi','',value));
       item.append(dt,dd);list.append(item);
     });
     printTable();
   }
   function sheet(){
+    if(mode==='byName')return [[t.date,t.duty],...personalRows()];
     if(mode==='counts')return [[t.jobName,...jobs,t.total],...names.map((name,i)=>[name,...plan.counts[i],plan.totals[i]])];
     if(mode==='day')return [[t.date,...jobs],[plan.calendar[current],...plan.rows[current].map(id=>names[id])]];
     return [[t.date,...jobs],...plan.rows.map((row,i)=>[plan.calendar[i],...row.map(id=>names[id])])];
@@ -204,6 +243,13 @@
   $('jb-excel').onclick=()=>{
     if(!plan)return;
     const rtl=lang==='ar';
+    if(mode==='byName'){
+      const [columns,...rows]=personalExport();
+      const sheet={sheetName:t.byName,rtl,columns,widths:[28,18,26,30],rows};
+      try{PickWorkbook.download({sheets:[sheet]},'Randomly-Pick-'+plan.calendar[0]+'-'+(person+1))}
+      catch{window.alert(t.fail)}
+      return;
+    }
     const schedule={
       sheetName:t.schedule,rtl,columns:[t.date,...jobs],widths:[18,...jobs.map(()=>24)],
       rows:plan.rows.map((row,i)=>[plan.calendar[i],...row.map(id=>names[id])])
@@ -229,7 +275,7 @@
     }catch{window.alert(t.fail)}
   };
   function printTable(){
-    $('jb-print-title').textContent=[state.caption,viewTitle(),$('jb-dates').textContent].filter(Boolean).join(' · ');
+    $('jb-print-title').textContent=[state.caption,mode==='byName'?$('jb-person').textContent:viewTitle(),$('jb-dates').textContent].filter(Boolean).join(' · ');
     const table=$('jb-print-table'),[head,...rows]=sheet();
     table.replaceChildren();const body=heading(table,head);
     for(const row of rows){
@@ -239,16 +285,23 @@
   }
   function view(){
     selected=null;
-    const one=mode==='day';
+    const personal=mode==='byName',one=mode==='day'||personal;
+    const empty=personal&&!plan.totals[person];
+    $('jb-excel').disabled=$('ev-csv').disabled=!!empty;
     $('jb-single').hidden=!one;scroll.hidden=one;
-    for(const key of ['schedule','counts','day'])$('jb-'+key).setAttribute('aria-pressed',String(key===mode));
+    for(const key of ['schedule','counts','day','byName'])$('jb-'+key).setAttribute('aria-pressed',String(key===mode));
     $('jb-unit').textContent=state.teams?t.perTeam:t.perPerson;
     $('jb-counts').querySelector('span').textContent=state.teams?t.teamCounts:t.counts;
     const {calendar,low,high}=plan;
     $('jb-dates').textContent=format(calendar[0],long)+(calendar.length>1?' – '+format(calendar.at(-1),long):'');
     $('jb-balance').textContent=low===high?String(low):low+'–'+high;
     if(one){
-      menu.replaceChildren(...calendar.map((d,i)=>new Option(format(d,long),String(i))));
+      menu.setAttribute('aria-label',personal?t.jobName:t.date);
+      for(const [id,label] of [['jb-prev',personal?t.adjacent.prev:t.previousDay],['jb-forward',personal?t.adjacent.next:t.nextDay]]){
+        $(id).title=label;$(id).setAttribute('aria-label',label);
+      }
+      const options=personal?names:calendar.map(date=>format(date,long));
+      menu.replaceChildren(...options.map((value,i)=>new Option(value,String(i))));
       single();
     }else{drawTable();printTable()}
     selection();
@@ -265,24 +318,34 @@
     error.textContent=!J.dates(state)?t.dateError:!J.labels(state.roles,J.maxJobs)||state.roles.length>state.names.length?t.roleError:'';
     days.setAttribute('aria-invalid',String(!days.validity.valid));
     error.hidden=!error.textContent||!state.names.length;
+    roles.setAttribute('aria-invalid',String(!error.hidden&&error.textContent===t.roleError));
     $('jb-result').hidden=!plan;
     $('jb-undo').disabled=!history.length;
     for(const id of ['jb-shuffle','jb-original','ev-print','ev-csv','ev-save','jb-excel'])$(id).disabled=!plan;
     if(!plan){
+      menu.replaceChildren();$('jb-person').textContent='';
       $('jb-print-title').textContent='';$('jb-print-table').replaceChildren();
       $('jb-table').replaceChildren();$('jb-detail').replaceChildren();return;
     }
     names=labels(state.names);jobs=labels(state.roles);
+    person=Math.max(0,Math.min(person,names.length-1));
     $('jb-advance').disabled=!J.advance(state);
     view();
   }
-  for(const key of ['schedule','counts','day'])$('jb-'+key).onclick=()=>{
+  for(const key of ['schedule','counts','day','byName'])$('jb-'+key).onclick=()=>{
     if(key==='day')current=Math.max(0,plan.calendar.indexOf(today()));
     mode=key;view();scroll.scrollTop=0;
   };
-  menu.onchange=()=>{current=Number(menu.value);single()};
-  $('jb-prev').onclick=()=>{current--;single()};
-  $('jb-forward').onclick=()=>{current++;single()};
+  function move(index){
+    if(mode==='byName'){
+      person=index;
+      $('jb-excel').disabled=$('ev-csv').disabled=!plan.totals[person];
+    }else current=index;
+    single();
+  }
+  menu.onchange=()=>move(menu.selectedIndex);
+  $('jb-prev').onclick=()=>move(menu.selectedIndex-1);
+  $('jb-forward').onclick=()=>move(menu.selectedIndex+1);
   $('jb-undo').onclick=()=>{if(history.length)load(history.pop())};
   const reveal=()=>{
     scroll.scrollTop=0;
@@ -307,7 +370,7 @@
   $('ev-print').setAttribute('aria-label',t.print);
   $('ev-print').title=t.print;
   E.files({
-    snapshot:()=>state,exportRows:()=>state.caption?[[state.caption],...sheet()]:sheet(),
+    snapshot:()=>state,exportRows:()=>mode==='byName'?personalExport():state.caption?[[state.caption],...sheet()]:sheet(),
     open:obj=>{
       const next=J.read(obj);
       if(!next)return false;
@@ -315,7 +378,7 @@
       return true;
     }
   });
-  E.keepOnLocaleChange(()=>plan?{state,mode,current,defaults:state.roles.join('\n')===t.defaults.join('\n')}:null);
+  E.keepOnLocaleChange(()=>plan?{state,mode,current,person,defaults:state.roles.join('\n')===t.defaults.join('\n')}:null);
   const incoming=E.handoff('teams'),restore=E.handoff('resume')?.data,resume=J.read(restore?.state);
   if(incoming&&J.validNames(incoming.names)&&E.validTeams(incoming.teams,incoming.names.length)){
     load(initial(incoming.names,incoming.teams));
@@ -323,8 +386,9 @@
   }else if(resume){
     if(restore.defaults)resume.roles=t.defaults.slice();
     if(resume.example&&resume.names.length===t.exampleTeams.length)resume.names=t.exampleTeams.slice();
-    if(['schedule','counts','day'].includes(restore.mode))mode=restore.mode;
+    if(['schedule','counts','day','byName'].includes(restore.mode))mode=restore.mode;
     if(Number.isInteger(restore.current))current=restore.current;
+    if(Number.isInteger(restore.person))person=restore.person;
     load(resume);
   }else load(initial(t.exampleTeams.slice(),null,true));
 })();
