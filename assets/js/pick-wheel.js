@@ -46,11 +46,11 @@
     '<div class="rp-stage" data-clarity-mask="true" id="roulette-center">'+
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
     '<div id="wheel-shadow"><canvas id="wheel" width="1280" height="1280"></canvas></div>'+
-    '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><span id="rp-slice-hint" aria-hidden="true" hidden>'+tapHint+'</span><div id="confetti-layer" aria-hidden="true"></div></div>'+
+    '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
     '<div class="rp-stage-bar"><bdi id="rp-active-prize"></bdi>'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
-    '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
+    '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p><span id="rp-slice-hint" hidden>'+tapHint+'</span></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
@@ -93,11 +93,13 @@
   function arrange(){
     if(compact.matches){
       (slot.isConnected?slot:stage).after(settings);
+      settings.prepend($('rp-slice-hint'));
       settings.setAttribute('role','group');
       settings.setAttribute('aria-label',L[5]);
     }else{
       settings.removeAttribute('role');settings.removeAttribute('aria-label');
       editor.append(settings);
+      $('roster-card').append($('rp-slice-hint'));
     }
   }
   stage.before(editor);
@@ -324,6 +326,7 @@
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
     const showNames=n>0&&pieces<=165;
+    stage.classList.toggle('rp-packed',!!n&&pieces>=24);
     const reserved=showNames?new Set(sectors.flatMap(s=>[s.name,s.label])):null;
     // Keep short mobile labels near 12 CSS pixels, without enlarging
     // the disc or changing the desktop face. The arc still limits width.
@@ -332,6 +335,8 @@
     // On small screens a visible outer label can still be too small to read.
     const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
     $('rp-slice-hint').hidden=!n||showNames&&labelPixels>=8;
+    const stagger=showNames&&pieces>=48;
+    if(stagger){ring.radius=344;ring.labels=[]}
     drawnRing=ring;
     const {radial,radius}=ring;
     const rotation=-Math.PI/2-a/2;
@@ -365,8 +370,10 @@
         const next=ring.positions[i+1]??(ring.positions[0]+2*Math.PI);
         const prev=ring.positions[i-1]??(ring.positions[pieces-1]-2*Math.PI);
         const half=Math.min((next-direction)/2,(direction-prev)/2,Math.PI/4);
-        const maxWidth=radial?580-radius-20:Math.min(300,2*514*Math.tan(half)*.89);
-        const size=radial?Math.min(cap,Math.floor(1.42*(radius+20)*Math.tan(half))):cap;
+        const maxWidth=stagger?119:radial?580-radius-20:Math.min(300,2*514*Math.tan(half)*.89);
+        const outer=stagger&&i%2===1;
+        const seam=pieces%2===1&&(i===0||i===pieces-1);
+        const size=stagger?Math.min(43,Math.floor(1.46*(outer?490:360)*Math.tan(half*(seam?1:2)))):radial?Math.min(cap,Math.floor(1.42*(radius+20)*Math.tan(half))):cap;
         if(Math.abs(offset)>.001){
           // Keep the connector outside the colored disc even on large offsets.
           ctx.beginPath();ctx.moveTo(radius,0);
@@ -388,7 +395,12 @@
             ctx.font='650 '+fitted+'px "Pretendard Variable",sans-serif';
           }
         }
-        ctx.translate(radial?radius+20+maxWidth/2:550,0);
+        const distance=stagger?(outer?552:416):radial?radius+20+maxWidth/2:550;
+        if(stagger){
+          const width=Math.min(maxWidth,ctx.measureText(val).width);
+          ring.labels.push({distance,width,half:half*(seam?1:2)});
+        }
+        ctx.translate(distance,0);
         if(radial){
           if(Math.sin(angle)<0)ctx.rotate(Math.PI);
         }else{
@@ -856,12 +868,17 @@
       }
     }
     if(ring.positions&&Math.hypot(x,y)>ring.radius){
-      let nearest=Infinity,chosen;
+      const r=Math.hypot(x,y);
+      let nearest=Infinity,chosen,hit,closest=Infinity;
       ring.positions.forEach((p,i)=>{
         const distance=Math.abs(Math.atan2(Math.sin(angle-p),Math.cos(angle-p)));
         if(distance<nearest){nearest=distance;chosen=groups[i].name}
+        const box=ring.labels?.[i];
+        if(box&&Math.abs(r-box.distance)<=box.width/2+6&&distance<box.half&&distance<closest){
+          hit=groups[i].name;closest=distance;
+        }
       });
-      return chosen;
+      return hit??chosen;
     }
     return entries[order[Math.floor(angle*entries.length/turn+.5)%entries.length]];
   }

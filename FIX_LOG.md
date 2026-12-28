@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Stagger crowded wheel labels without changing the pointer
+
+- Give 48–165 groups alternating outer label lanes and use measured label hit boxes. Preserve the start button on short screens. Keep the hint off the names.
+
 ### Match a complete name, prize or ticket code
 
 - Keep partial search as default. Exact search avoids counting 17 and 007 as 7 in wheel and number records, including per-round copies.
