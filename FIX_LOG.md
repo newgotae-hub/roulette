@@ -8,6 +8,12 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-29
+
+### Grouped roulette entries
+
+- Explain the odds by entry count across 18 locales. Distinguish removing one winning entry from excluding the whole name in a series. Keep the example, result dialog and FAQ aligned.
+
 ## 2026-12-28
 
 ### Wheel label spacing
