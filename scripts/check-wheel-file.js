@@ -58,6 +58,17 @@ for(const lang of langs){
   assert.equal(unpack(JSON.stringify({...init,sound:true})).sound,undefined);
   storage.v=JSON.stringify({locale:lang,json:null,saved:100,sound:false});
   assert.deepEqual(languageCopy(storage,lang,101),{sound:false});
+  const before={names:[...names,'Excluded entry'],example:false};
+  storage.v=JSON.stringify({locale:lang,json:raw,saved:100,before});
+  const restored=languageCopy(storage,lang,101);
+  assert.deepEqual(restored.before,before);
+  assert.equal(pack(restored,true),raw);
+  assert.equal(pack(restored,false).includes('Excluded entry'),false);
+  assert.equal(unpack(JSON.stringify({...init,before})).before,undefined);
+  storage.v=JSON.stringify({locale:lang,json:null,saved:100,settings,before});
+  assert.deepEqual(languageCopy(storage,lang,101),{settings,names:[],history:[],before});
+  storage.v=JSON.stringify({locale:lang,json:raw,saved:100,before:{names:[...names,'  ']}});
+  assert.equal(languageCopy(storage,lang,101).before,undefined);
   storage.v=JSON.stringify({locale:'invalid',json:raw,saved:100});
   assert.equal(languageCopy(storage,lang,100),null);assert.equal(storage.v,undefined);
 }

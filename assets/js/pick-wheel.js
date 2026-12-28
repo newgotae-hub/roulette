@@ -896,17 +896,20 @@
   filePanel=window.RPWheelFile?.mount({
     lang,closeLabel:L[8],
     locked:()=>state.busy||award.open,
-    read:()=>({names:state.raw,history:state.history,sound:sound.checked,example:state.example,settings:{
+    read:()=>({before:beforeExclusions,names:state.raw,history:state.history,sound:sound.checked,example:state.example,settings:{
       duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
     }}),
-    apply:({settings,names,history:past,sound:soundOn,example=false})=>{
+    apply:({settings,names,before,history:past,sound:soundOn,example=false})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
       removals.length=0;state.palette=settings.palette;state.history=past;
-      setList(names,example);history();
+      beforeExclusions=before||null;
+      setList(names,example,true,true);
+      if(!names.length)delete text.dataset.sheet;
+      history();
     }
   });
   const planned=paste.fromChooser?.('wheel');

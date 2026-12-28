@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep wheel restoration available after language selection
+
+- Transfer the in-memory roster checkpoint and settings for empty lists through the one-use locale switch. Downloaded files never include the checkpoint. Verified 180 browser assertions and round-trip file checks across all locales.
+
 ### Resume bingo drafts and the selected card after language changes
 
 - Restore unfinished settings, the active card and validated undo steps through the existing one-time tab transfer. Localize unplayed examples and preserve the actual words in started games. Verified 360 checks across all locales.

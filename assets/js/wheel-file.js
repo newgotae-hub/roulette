@@ -11,17 +11,21 @@
   const MAX_COUNT=10000,KEY='rp:lang:wheel-v1',TTL=90000;
   const text=(s,limit)=>typeof s==='string'&&s.length<=limit&&s.trim().length>0&&!/[\x00-\x1f\x7f]/.test(s);
   const bytes=s=>new TextEncoder().encode(s).length;
+  function settingsOnly(settings){
+    if(!settings||typeof settings.duplicates!=='boolean'||typeof settings.exclude!=='boolean'||
+       !Number.isInteger(settings.seconds)||settings.seconds<2||settings.seconds>10||
+       !Number.isInteger(settings.palette)||settings.palette<0||settings.palette>4)return null;
+    const {duplicates,exclude,seconds,palette}=settings;
+    return {duplicates,exclude,seconds,palette};
+  }
   function validate(data){
     if(!data||data.type!==TYPE||data.version!==VERSION||!Array.isArray(data.names)||!Array.isArray(data.history))return null;
     const {names,history,settings}=data;
     if(names.length+history.length===0||names.length>MAX_COUNT||history.length>MAX_COUNT||
        !names.every(n=>text(n,1024))||!history.every(h=>h&&text(h.name,1024)&&text(h.time,64)))return null;
-    if(!settings||typeof settings.duplicates!=='boolean'||typeof settings.exclude!=='boolean'||
-       !Number.isInteger(settings.seconds)||settings.seconds<2||settings.seconds>10||
-       !Number.isInteger(settings.palette)||settings.palette<0||settings.palette>4)return null;
-    const {duplicates,exclude,seconds,palette}=settings;
+    const clean=settingsOnly(settings);if(!clean)return null;
     return {type:TYPE,version:VERSION,names:names.slice(),history:history.map(({name,time})=>({name,time})),
-      settings:{duplicates,exclude,seconds,palette}};
+      settings:clean};
   }
   function pack(snapshot,withHistory){
     const data=validate({type:TYPE,version:VERSION,names:snapshot.names,settings:snapshot.settings,
@@ -42,6 +46,15 @@
       if(!obj||obj.locale!==locale||!Number.isSafeInteger(obj.saved)||obj.saved>now||now-obj.saved>TTL)return null;
       const data=obj.json===null?{}:unpack(obj.json);
       if(!data)return null;
+      // A session-only checkpoint is never part of pack() or a user file.
+      if(!data.names&&obj.json===null&&settingsOnly(obj.settings)){
+        data.settings=settingsOnly(obj.settings);data.names=[];data.history=[];
+      }
+      const old=obj.before;
+      if(data.names&&old&&Array.isArray(old.names)&&old.names.length>data.names.length&&
+         old.names.length<=MAX_COUNT&&old.names.every(n=>text(n,1024))){
+        data.before={names:old.names,example:old.example===true};
+      }
       if(typeof obj.sound==='boolean')data.sound=obj.sound;
       if(data.names&&obj.example===true)data.example=true;
       return data.names||typeof data.sound==='boolean'?data:null;
@@ -128,7 +141,13 @@
       try{
         const json=hasList?pack(snap,true):null;
         if(hasList&&!json)throw Error('limits');
-        sessionStorage.setItem(KEY,JSON.stringify({locale:a.hreflang,saved:Date.now(),json,sound:snap.sound,example:snap.example}));
+        const packet={locale:a.hreflang,saved:Date.now(),json,sound:snap.sound,example:snap.example,
+          settings:hasList?undefined:snap.settings};
+        // Prefer the active list if the extra restore point exceeds tab storage.
+        if(snap.before){
+          try{sessionStorage.setItem(KEY,JSON.stringify({...packet,before:snap.before}));return}catch{}
+        }
+        sessionStorage.setItem(KEY,JSON.stringify(packet));
       }catch{
         if(hasList&&!window.confirm(dlg.dataset.loss)){e.preventDefault();e.stopPropagation()}
       }
