@@ -56,7 +56,7 @@ function meta(page,title,h1,desc) {
 const versions=new Map();
 function version(page) {
   return page
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-tools|pick-language|third-party-loader|pick-party|party-report|party-bridge|party-example|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-tools|pick-language|third-party-loader|pick-party|party-report|party-i18n|party-example|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -109,16 +109,18 @@ function build(lang,{titles,copy}) {
   const source=version(require('./party-report').addReport(require('./column-dialog').columnPrompt(links(preview(read(party)),lang),lang),lang));
   write(party,source);
   Object.entries(routes).forEach(([key,slug],i)=>{
+    // Preserve the random-order URL and its rank worksheet, using the alpine course.
+    const game=key==='order'?'marble':key;
     let page=stripLinks(source).replace(/<head[^>]*>[\s\S]*?<\/head>/,head=>head.replaceAll('/party/', '/'+slug+'/'))
-      .replace('<body ','<body data-entry="'+key+'" ');
-    const name=page.match(new RegExp('data-game="'+key+'"[^>]*>[\\s\\S]*?<span>([^<]+)'))[1];
+      .replace('<body ','<body data-entry="'+game+'" ');
+    const name=page.match(new RegExp('data-game="'+game+'"[^>]*>[\\s\\S]*?<span>([^<]+)'))[1];
     const label=titles[7+i];
     const title=label+(name===label?'':' · '+name)+' | Randomly Pick';
     page=meta(page,title,label,copy[2+i])
       .replace(/<button type="button" data-game="(\w+)" aria-pressed="\w+">([\s\S]*?)<\/button>/g,
-        (_,mode,inside)=>'<a data-game="'+mode+'" href="'+base+routes[mode]+'/"'+(key===mode?' aria-current="page"':'')+'>'+inside+'</a>');
+        (_,mode,inside)=>'<a data-game="'+mode+'" href="'+base+routes[mode]+'/"'+(game===mode?' aria-current="page"':'')+'>'+inside+'</a>');
     page=version(require('./draw-manuals').render(page,lang,key,copy[2+i]));
-    if(!page.includes('class="draw-tip"') || (page.match(/<a data-game=/g)||[]).length!==Object.keys(routes).length)throw Error(lang+slug);
+    if(!page.includes('class="draw-tip"') || (page.match(/<a data-game=/g)||[]).length!==Object.keys(routes).length-1)throw Error(lang+slug);
     write(base+slug+'/',page);
   });
   const ko=['룰렛 돌리기 · 랜덤 돌림판 뽑기','랜덤 번호 추첨기 · 무작위 번호 뽑기와 로또 6/45','사다리타기 게임 · 엑셀 명단으로 사다리 뽑기','랜덤 팀 나누기 · 점수로 균형 맞추기','동전 던지기 · 앞면 뒷면 코인 토스','주사위 굴리기 · 3D 주사위 1~12개'];

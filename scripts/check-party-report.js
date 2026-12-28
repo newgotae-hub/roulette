@@ -9,7 +9,7 @@ function setup(games,first=null){
   for(const key of games)vm.runInContext(first||fs.readFileSync(asset(key),'utf8'),s,{filename:asset(key)});
   return s.PartyGames;
 }
-const games=setup(['physics','bus','market','race','bridge','orbit','marble']);
+const games=setup(['physics','bus','market','race','orbit','marble']);
 const historyOf=s=>JSON.stringify(s.arrivals.map(a=>[a.entry.id,a.lane,a.time]));
 function run(game,config){
   const sim=game(config);
@@ -28,6 +28,9 @@ for(const [locale,labels] of Object.entries(copy)){
   const root=path.join(__dirname,'..',locale==='ko'?'':locale);
   for(const route of ['party',...Object.values(require('./draw-routes.json'))]){
     const html=fs.readFileSync(path.join(root,route,'index.html'),'utf8');
+    assert(!html.includes('party-bridge.js')&&!html.includes('data-game="bridge"'));
+    assert.deepEqual(Array.from(html.matchAll(/data-game="(\w+)"/g),m=>m[1]),['marble','bus','market','race','orbit']);
+    if(route==='random-order')assert(html.includes('data-entry="marble"'));
     const data=JSON.parse(html.match(/id="party-report-copy" type="application\/json">([^<]+)<\/script>/)[1]);
     for(const key of Object.keys(labels))assert.equal(data[key],labels[key]);
     assert(html.indexOf('/party-report.js?v=')<html.indexOf('/pick-party.js?v='));
@@ -45,8 +48,8 @@ for(const grouped of [true,false]){
   assert.deepEqual(sheet.rows[0],grouped?[1,'008','=4+4',13.1623,6]:[1,'=4+4',13.1623,6]);
   assert.equal(sheet.rtl,true);
 }
-let runs=0,count=0,wet=0,gains=0;
-for(const mode of ['bus','market','race','bridge','orbit','marble']){
+let runs=0,count=0,snow=0,gains=0;
+for(const mode of ['bus','market','race','orbit','marble']){
  for(const n of [2,8,17,60])for(let seed=1;seed<=3;seed++){
   const names=report.labels(Array.from({length:n},(_,id)=>id%3?'Alex':'Lee'));
   const entries=names.map((name,id)=>({name,id,row:id+1})).reverse();
@@ -69,7 +72,7 @@ for(const mode of ['bus','market','race','bridge','orbit','marble']){
     const order=Array.from(sim.arrivals,o=>o.entry.name);
     if(mode==='orbit'&&seed===2)order.reverse();
     assert.deepEqual(Array.from(data.names),order);
-    if(mode==='bridge'||mode==='marble'){
+    if(mode==='marble'){
       const byHalf=Array.from(sim.bodies).sort((a,b)=>a.half-b.half);
       for(const [idx,a] of sim.arrivals.entries()){
         const b=byHalf[data.change[idx].half-1];
@@ -78,7 +81,7 @@ for(const mode of ['bus','market','race','bridge','orbit','marble']){
       }
       assert.equal(data.change.reduce((n,x)=>n+x.rise,0),0);
       if(data.gained)gains++;
-      if(mode==='bridge')wet+=data.wet;else assert.equal(data.snow,sim.bodies.reduce((sum,b)=>sum+b.snow,0));
+      snow+=data.snow;assert.equal(data.snow,sim.bodies.reduce((sum,b)=>sum+b.snow,0));
     }else{
       const times=order.map(name=>sim.arrivals.find(a=>a.entry.name===name).time);
       assert.equal(data.gap,Math.abs(times[0]-times[1]));
@@ -90,5 +93,5 @@ for(const mode of ['bus','market','race','bridge','orbit','marble']){
   count+=seats;runs++;
  }
 }
-assert(wet&&gains);
-console.log('Party result checks',{runs,replays:runs,arrivals:count,splashes:wet,comebacks:gains,pages:18*(1+Object.keys(require('./draw-routes.json')).length)});
+assert(snow&&gains);
+console.log('Party result checks',{runs,replays:runs,arrivals:count,snow,comebacks:gains,pages:18*(1+Object.keys(require('./draw-routes.json')).length)});

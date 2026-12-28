@@ -29,23 +29,23 @@ function staticCopy(lang) {
     keys.forEach((key,i) => dict.set(key,words[i]));
   }
   add({
-    "en": "Party draws|Game selection|Last Bus|Pick winners|Night Market|Make teams|Duck Rapids|Set an order|Wobble Bridge|Obstacle race",
-    "ja": "抽選ゲーム|ゲーム選択|最終バス|当選者を決める|夜市|チーム分け|アヒルの急流下り|順番決め|ぐらぐら橋|障害物レース",
-    "zh-cn": "抽签游戏|选择游戏|末班车|抽取获奖者|夜市|随机分组|小鸭漂流|决定顺序|摇摇桥|障碍赛",
-    "zh-tw": "抽籤遊戲|選擇遊戲|末班車|抽出得獎者|夜市|隨機分組|小鴨漂流|決定順序|搖搖橋|障礙賽",
-    "es": "Juegos de sorteo|Elegir juego|Último bus|Elegir ganadores|Mercado nocturno|Formar equipos|Patos en el río|Fijar el orden|Puente colgante|Con obstáculos",
-    "fr": "Jeux de tirage|Choisir un jeu|Dernier bus|Tirer au sort|Marché de nuit|Faire des équipes|Canards express|Définir un ordre|Pont instable|Course à obstacles",
-    "de": "Losspiele|Spiel wählen|Letzter Bus|Gewinner ziehen|Nachtmarkt|Teams bilden|Entenrennen|Reihenfolge|Wackelbrücke|Hindernislauf",
-    "pt-br": "Jogos de sorteio|Escolher jogo|Último ônibus|Sortear ganhadores|Feira noturna|Formar equipes|Patos no rio|Definir a ordem|Ponte bamba|Com obstáculos",
-    "it": "Giochi a sorte|Scegli il gioco|Ultimo bus|Estrai i vincitori|Mercato notturno|Crea squadre|Paperelle in gara|Decidi l’ordine|Ponte sospeso|Corsa a ostacoli",
-    "ru": "Игры для жеребьёвки|Выбор игры|Последний рейс|Розыгрыш призов|Ночной рынок|Разбить на команды|Утиный заплыв|Задать порядок|Шаткий мост|Бег с препятствиями",
-    "ar": "ألعاب القرعة|اختر لعبة|آخر حافلة|اختيار الفائزين|السوق الليلي|تكوين فرق|سباق البط|تحديد الترتيب|الجسر المتأرجح|سباق الحواجز",
-    "hi": "ड्रॉ के खेल|खेल चुनें|आखिरी बस|विजेता चुनें|रात का बाज़ार|टीमें बनाएँ|बत्तखों की दौड़|क्रम तय करें|डगमगाता पुल|बाधा दौड़",
-    "tr": "Çekiliş oyunları|Oyun seçimi|Son otobüs|Kazananları seç|Gece pazarı|Takım kur|Ördek yarışı|Sırayı belirle|Sallanan köprü|Engelli koşu",
-    "id": "Permainan undian|Pilih permainan|Bus terakhir|Undi pemenang|Pasar malam|Bentuk tim|Balap bebek|Atur urutan|Jembatan goyang|Lomba rintangan",
-    "vi": "Trò chơi bốc thăm|Chọn trò chơi|Chuyến xe cuối|Chọn người trúng|Chợ đêm|Chia đội|Vịt vượt thác|Xếp thứ tự|Cầu lắc lư|Vượt chướng ngại",
-    "th": "เกมจับฉลาก|เลือกเกม|รถเที่ยวสุดท้าย|สุ่มผู้ชนะ|ตลาดกลางคืน|แบ่งทีม|เป็ดล่องแก่ง|จัดลำดับ|สะพานโยก|แข่งข้ามสิ่งกีดขวาง",
-    "nl": "Lootspellen|Kies een spel|Laatste bus|Winnaars loten|Nachtmarkt|Teams maken|Eendenrace|Volgorde bepalen|Wiebelbrug|Hindernisrace"
+    "en": "Party draws|Game selection|Last Bus|Pick winners|Night Market|Make teams|Duck Rapids|Set an order",
+    "ja": "抽選ゲーム|ゲーム選択|最終バス|当選者を決める|夜市|チーム分け|アヒルの急流下り|順番決め",
+    "zh-cn": "抽签游戏|选择游戏|末班车|抽取获奖者|夜市|随机分组|小鸭漂流|决定顺序",
+    "zh-tw": "抽籤遊戲|選擇遊戲|末班車|抽出得獎者|夜市|隨機分組|小鴨漂流|決定順序",
+    "es": "Juegos de sorteo|Elegir juego|Último bus|Elegir ganadores|Mercado nocturno|Formar equipos|Patos en el río|Fijar el orden",
+    "fr": "Jeux de tirage|Choisir un jeu|Dernier bus|Tirer au sort|Marché de nuit|Faire des équipes|Canards express|Définir un ordre",
+    "de": "Losspiele|Spiel wählen|Letzter Bus|Gewinner ziehen|Nachtmarkt|Teams bilden|Entenrennen|Reihenfolge",
+    "pt-br": "Jogos de sorteio|Escolher jogo|Último ônibus|Sortear ganhadores|Feira noturna|Formar equipes|Patos no rio|Definir a ordem",
+    "it": "Giochi a sorte|Scegli il gioco|Ultimo bus|Estrai i vincitori|Mercato notturno|Crea squadre|Paperelle in gara|Decidi l’ordine",
+    "ru": "Игры для жеребьёвки|Выбор игры|Последний рейс|Розыгрыш призов|Ночной рынок|Разбить на команды|Утиный заплыв|Задать порядок",
+    "ar": "ألعاب القرعة|اختر لعبة|آخر حافلة|اختيار الفائزين|السوق الليلي|تكوين فرق|سباق البط|تحديد الترتيب",
+    "hi": "ड्रॉ के खेल|खेल चुनें|आखिरी बस|विजेता चुनें|रात का बाज़ार|टीमें बनाएँ|बत्तखों की दौड़|क्रम तय करें",
+    "tr": "Çekiliş oyunları|Oyun seçimi|Son otobüs|Kazananları seç|Gece pazarı|Takım kur|Ördek yarışı|Sırayı belirle",
+    "id": "Permainan undian|Pilih permainan|Bus terakhir|Undi pemenang|Pasar malam|Bentuk tim|Balap bebek|Atur urutan",
+    "vi": "Trò chơi bốc thăm|Chọn trò chơi|Chuyến xe cuối|Chọn người trúng|Chợ đêm|Chia đội|Vịt vượt thác|Xếp thứ tự",
+    "th": "เกมจับฉลาก|เลือกเกม|รถเที่ยวสุดท้าย|สุ่มผู้ชนะ|ตลาดกลางคืน|แบ่งทีม|เป็ดล่องแก่ง|จัดลำดับ",
+    "nl": "Lootspellen|Kies een spel|Laatste bus|Winnaars loten|Nachtmarkt|Teams maken|Eendenrace|Volgorde bepalen"
   });
 
   add({
@@ -146,7 +146,7 @@ for (const [lang,original] of pages) {
   const report=require('./party-report').addReport(require('./column-dialog').columnPrompt(drawLinks(attachAds(original,lang),lang),lang),lang);
   // Translate the structured trail as well as the visible heading when this
   // generator runs independently of build-search-pages.
-  const html=require('./local-search').enrich(version(report));
+  const html=require('./local-search').enrich(require('./tool-finish').finish(version(report)));
   const target = file(lang);
   if (fs.existsSync(target) && fs.readFileSync(target,'utf8').replace(/\r\n/g,'\n') === html) continue;
   changed++;

@@ -8,7 +8,7 @@ for(let n=2;n<=60;n++){
   for(let se=1;se<=60;se++){
     assert.equal(result('bus',[n,se],'en'),se<=n?String(n-se):null);
     const delta=n-se;
-    assert.equal(result('bridge',[n,se],'en'),delta>0?'+'+delta:String(delta));
+    assert.equal(result('order',[n,se],'en'),delta>0?'+'+delta:String(delta));
     trials+=2;
   }
   for(let k=2;k<=5;k++){
@@ -25,7 +25,7 @@ for(let n=2;n<=60;n++){
     trials++;
   }
 }
-for(const [mode,args] of [['market',[4,6]],['market',[2,0]],['bus',[2,'']],['race',['',3]],['race',['1.33333',1]],['bridge',[-1,1]],['orbit',[2]]]){
+for(const [mode,args] of [['market',[4,6]],['market',[2,0]],['bus',[2,'']],['race',['',3]],['race',['1.33333',1]],['order',[-1,1]],['orbit',[2]]]){
   assert.equal(result(mode,args,'en'),null);
 }
 for(const lang of locales){

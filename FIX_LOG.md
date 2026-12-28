@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-28
 
+### Snow Run final pass
+
+- Retire Wobble Bridge, keep the random-order worksheet and route, and lead the five-game picker with Snow Run in 18 locales. Add moving bumpers, a spinner, a shifting bottleneck and acceleration strips before the finish. Check real finishes and replay order with scripts/check-marble.js --wide.
+
 ### Dice rolls and repeat play
 
 - Add instant rolls, skip, sound controls and mobile count buttons in 18 locales. Clear stale totals on count changes. Mark kept dice in free play and exports, count fresh faces only and compare full rolls with theoretical odds. Odd/even matches always roll all dice.

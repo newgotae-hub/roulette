@@ -165,7 +165,7 @@ body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:24px}
 #party-option{padding:12px 9px}.quota-title{flex-wrap:wrap}
 }
 @media(max-width:950px){
-.party-modes{width:100%;gap:6px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr))}
+.party-modes{width:100%;gap:6px;display:grid;grid-template-columns:1.24fr repeat(4,minmax(0,1fr))}
 .party-modes :is(button,a){padding:6px 1px;font-size:13px;flex-direction:column;text-align:center;gap:3px;min-width:0}
 .party-modes :is(button,a) svg{height:28px;width:29px}
 #party-quotas input{font-size:16px}
@@ -187,7 +187,7 @@ body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:24px}
 .quota-title{flex-wrap:wrap}
 #party-start{line-height:1.2;padding:6px 8px}
 @media(min-width:951px){
-html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));top:60px;transform:translate(-50%,-50%)}
+html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:1.24fr repeat(4,minmax(0,1fr));top:60px;transform:translate(-50%,-50%)}
 html:not(:lang(ko)) .party-modes :is(button,a){font-size:14px;line-height:1.2;padding:6px;gap:6px}
 html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] .rp-head-copy{max-width:13%}
 html:not(:lang(ko)) body[data-rp-page=party] main>[data-rp-heading] #hero-title{font-size:clamp(15px,1.5vw,22px);overflow-wrap:anywhere;line-height:1.18}
@@ -258,7 +258,7 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
 [data-mode=marble] #party-results .party-row{padding-block:9px}
 [data-mode=marble] #party-canvas{scroll-margin-top:5px}
 @media(min-width:951px){
-  .party-modes,html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));max-width:1130px}
+  .party-modes,html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:1.24fr repeat(4,minmax(0,1fr));max-width:1130px}
   .party-modes :is(button,a){gap:6px;line-height:1.24;padding-inline:7px;overflow-wrap:anywhere}
   .party-modes :is(button,a) svg{width:29px;height:29px}
   .party-modes small{font-size:12px}
@@ -272,7 +272,7 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
   .party-modes small{display:none}
 }
 @media(min-width:681px) and (max-width:950px){
-  .party-modes{grid-template-columns:repeat(6,minmax(0,1fr))}
+  .party-modes{grid-template-columns:1.24fr repeat(4,minmax(0,1fr))}
 }
 @media(max-width:680px){
   .party-modes,html:not(:lang(ko)) .party-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
@@ -285,4 +285,14 @@ body[data-rp-page] main>.party-manual{max-width:840px;padding-top:32px}
 @media(max-width:360px){
   .party-modes :is(button,a),html:not(:lang(ko)) .party-modes :is(button,a){font-size:12px;min-height:48px;padding-inline:3px}
   .party-modes :is(button,a) svg{width:19px;height:19px}
+}
+
+.party-modes [data-game=marble]{background:#f2f8fc;border-color:#aecbdf;color:#143f5b}
+.party-modes [data-game=marble]:is([aria-pressed=true],[aria-current=page]){background:#173b56;color:white;border-color:#173b56;box-shadow:none}
+.party-modes [data-game=marble]:is([aria-pressed=true],[aria-current=page]) small{color:#d6eefe}
+.party-modes [data-game=marble] svg{background:#eff8ff;border-radius:9px}
+@media(max-width:680px){
+  .party-modes [data-game=marble]{grid-row:span 2;flex-direction:column;gap:4px;text-align:center}
+  .party-modes [data-game=marble] svg{width:36px;height:36px}
+  .party-modes [data-game=marble] small{display:block;font-size:11px}
 }

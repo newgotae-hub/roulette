@@ -55,15 +55,14 @@
       action(copy.bracket,()=>send('bracket-maker'));
       action(copy.jobs,()=>send('classroom-jobs'));
     }else{
-      if(mode==='bridge'||mode==='marble'){
-        const {gained,wet}=info;
+      if(mode==='marble'){
+        const {gained}=info;
         if(gained){
           const leaders=info.names.filter((_,i)=>info.change[i].rise===gained);
           const names=leaders.slice(0,2).map(name=>Array.from(name).length>18?Array.from(name).slice(0,17).join('')+'…':name);
           metric(copy.rise,'+'+gained+' · '+names.join(', ')+(leaders.length>2?' …':''));
         }
-        else if(mode==='marble')metric(copy.course.snow,info.snow);
-        else metric(copy.wet,wet);
+        else metric(copy.course.snow,info.snow);
       }else if(mode==='race')metric(copy.gap,timeOf(info.gap));
       else metric(copy.span,timeOf(info.span));
       action(copy.useOrder,()=>send('presentation-order'));
@@ -86,7 +85,6 @@
     marble:['',T('도착 순서','Finish order'),T('레이스 시작','Start the race'),copy.course.help],
     bus:[T('결과 설정','Prizes'),T('탑승 명단','Passengers'),T('막차 출발','Start the bus'),T('정한 인원만큼 버스에 타면 추첨이 끝나요.','The draw ends when the seats fill up.')],
     market:[T('가게 설정','Stalls'),T('팀별 명단','Teams'),T('야시장 열기','Open the market'),T('같은 가게에 들어간 사람들이 한 팀이에요.','People at the same stall are a team.')],
-    bridge:['',T('도착 순서','Finish order'),T('다리 건너기','Cross the bridge'),T('물에 빠져도 다시 뛰어올라 역전할 수 있어요.','A splash can lead to a comeback.')],
     orbit:['',T('탈출 순서','Escape order'),T('탈출 시작','Start escape'),T('회전하는 틈으로 빠져나가세요.','Get through the rotating gap.')],
     race:['',T('도착 순서','Finish order'),T('레이스 시작','Start the race'),T('오리가 결승선을 통과하는 순서대로 줄을 서요.','Line up in the order the ducks finish.')]
   };
@@ -96,7 +94,7 @@
   };
   const completed=new Map(), renamed=new Set();
   const entry=document.body.dataset.entry;
-  const modeKey=()=>entry||(Object.hasOwn(rules,location.hash.slice(1))?location.hash.slice(1):'bus');
+  const modeKey=()=>entry||(Object.hasOwn(rules,location.hash.slice(1))?location.hash.slice(1):'marble');
   for(const [key,symbol] of [['clear','trash-2'],['export','download']])$(key).insertAdjacentHTML('afterbegin',icon(symbol,15));
   $('input').querySelector('h2').insertAdjacentHTML('afterbegin',icon('users-round',18));
   let mode=modeKey(),list=[],round=null,preview=null,playing=false,speed=1,frame=0,remaining=0,last=0,audio=null,sound=true,copyTimer;
@@ -307,8 +305,8 @@
       }else{
         detail(text,timeOf(order[i].time));
         if(info?.change){
-          const {half,rise,wet,snow,split}=info.change[i];
-          detail(text,copy.half+' '+half+(rise?' ('+(rise>0?'+':'')+rise+')':'')+' · '+(mode==='marble'?copy.course.snow+' '+snow:copy.wet+' '+wet));
+          const {half,rise,snow,split}=info.change[i];
+          detail(text,copy.half+' '+half+(rise?' ('+(rise>0?'+':'')+rise+')':'')+' · '+copy.course.snow+' '+snow);
           if(mode==='marble')detail(text,copy.course.second+' '+timeOf(order[i].time-split));
         }
       }
@@ -376,11 +374,9 @@
     const header=[T('순위','Rank'),T('이름','Name'),T('도착 시간(초)','Time (s)')];
     if(groups[mode])header.splice(1,0,T('결과','Group'));
     header.push(copy.row);
-    if(mode==='bridge')header.push(copy.half,copy.wet);
     if(mode==='marble')header.push(copy.half,copy.course.mid+' (s)',copy.course.second+' (s)',copy.course.snow);
     return [header,...ordered().map(({entry,time,lane},i)=>{
       const row=[String(i+1),entry.raw,time.toFixed(4),entry.row];
-      if(mode==='bridge')row.push(info.change[i].half,info.change[i].wet);
       if(mode==='marble'){
         const {half,split,snow}=info.change[i];
         row.push(half,split.toFixed(4),(time-split).toFixed(4),snow);

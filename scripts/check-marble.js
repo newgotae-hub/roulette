@@ -5,6 +5,7 @@ global.window=global;
 require('../assets/js/party-physics');
 require('../assets/js/party-marble');
 const nset=[2,8,16,30,60],runs=process.argv.includes('--wide')?40:12;
+let boosts=0,lateChanges=0;
 let tests=0,finishers=0,replays=0,longest=0,changes=0,contacts=0;
 const firstTime=[];
 for(const n of nset){
@@ -15,9 +16,15 @@ for(const n of nset){
     const w=PartyGames.marble(config);
     A.equal(w.arrivals.length,0);
     const stamps=new Map();
-    let last=0;
+    let last=0,leader;
     while(!w.done&&w.time<44){
       w.step();
+      if (!leader) leader=w.bodies.filter(b=>b.y>=2810).sort((a,b)=>b.y-a.y)[0]?.entry;
+      if(w.time>8&&Math.round(w.time/w.dt)%24===0){
+        const {gate,bumpers,jets}=w.obstacles();
+        A.equal(bumpers.length,2);A.equal(jets.length,2);
+        A.ok(gate[1][0]-gate[0][0]-22>2*w.bodies[0].r);
+      }
       for(let i=last;i<w.arrivals.length;i++){
         const {entry,time}=w.arrivals[i];
         const b=w.bodies.find(x=>x.entry===entry);
@@ -32,6 +39,8 @@ for(const n of nset){
     }
     A.ok(w.done,'Stalled at '+n+' / '+seed);
     A.equal(w.arrivals.length,n);A.equal(stamps.size,n);A.equal(w.progress,1);
+    if(leader!==w.arrivals[0].entry)lateChanges++;
+    boosts+=w.bodies.filter(b=>b.boost).length;
     const early=w.bodies.slice().sort((a,b)=>a.half-b.half);
     A.notEqual(early[0].half,Infinity);
     contacts+=w.bodies.reduce((s,b)=>s+b.snow,0);
@@ -51,5 +60,6 @@ for(const n of nset){
   }
   firstTime.push([n,Number((first/runs).toFixed(2)),overtakes]);changes+=overtakes;
 }
+A.ok(boosts>0&&lateChanges>0&&lateChanges<tests);
 A.ok(contacts>0&&changes>0&&changes<tests);
-console.log('Alpine course',{tests,finishers,replays,changes,contacts,longest,firstTime});
+console.log('Alpine course',{tests,finishers,replays,changes,contacts,boosts,lateChanges,longest,firstTime});

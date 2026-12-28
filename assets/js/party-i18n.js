@@ -5,23 +5,23 @@
   const blocks = [];
   function add(strings) { blocks.push(strings); }
   add({
-    "en": "Prizes|Passengers|Start the bus|Stalls|Teams|Open the market|Finish order|Cross the bridge|Start the race|1st|2nd|Prize {n}|Group name|Capacity|Rank|Name|Time (s)|Group|{n} of {m} participants",
-    "ja": "賞の設定|乗客|バスを出発させる|屋台|チーム|夜市を開く|ゴール順|橋を渡る|レース開始|1等|2等|{n}等|グループ名|定員|順位|名前|時間（秒）|グループ|全{m}人中{n}人",
-    "zh-cn": "奖项|乘客|发车|摊位|队伍|夜市开张|完赛顺序|开始过桥|开始比赛|一等奖|二等奖|{n}等奖|组名|名额|排名|姓名|用时（秒）|分组|已分配 {n} 人，共 {m} 人",
-    "zh-tw": "獎項|乘客|發車|攤位|隊伍|夜市開張|完賽順序|開始過橋|開始比賽|一等獎|二等獎|{n} 等獎|組名|名額|名次|姓名|時間（秒）|分組|已分配 {n} 人，共 {m} 人",
-    "es": "Premios|Pasajeros|Arrancar el bus|Puestos|Equipos|Abrir el mercado|Orden de llegada|Cruzar el puente|Iniciar carrera|1.º|2.º|Premio {n}|Nombre del grupo|Plazas|Puesto|Nombre|Tiempo (s)|Grupo|{n} de {m} participantes",
-    "fr": "Lots|Passagers|Démarrer le bus|Stands|Équipes|Ouvrir le marché|Classement|Traverser le pont|Lancer la course|1er|2e|Lot {n}|Nom du groupe|Places|Rang|Nom|Temps (s)|Groupe|{n} sur {m} participants",
-    "de": "Preise|Fahrgäste|Bus starten|Stände|Teams|Markt öffnen|Zieleinlauf|Brücke überqueren|Rennen starten|1. Platz|2. Platz|Preis {n}|Gruppenname|Plätze|Platz|Name|Zeit (s)|Gruppe|{n} von {m} Personen",
-    "pt-br": "Prêmios|Passageiros|Dar a partida|Barracas|Equipes|Abrir a feira|Classificação|Cruzar a ponte|Iniciar corrida|1º|2º|Prêmio {n}|Nome do grupo|Vagas|Posição|Nome|Tempo (s)|Grupo|{n} de {m} participantes",
-    "it": "Premi|Passeggeri|Avvia il bus|Banchi|Squadre|Apri il mercato|Ordine d’arrivo|Attraversa il ponte|Avvia la gara|1°|2°|Premio {n}|Nome del gruppo|Posti|Posizione|Nome|Tempo (s)|Gruppo|{n} su {m} partecipanti",
-    "ru": "Призы|Пассажиры|Отправить автобус|Лавки|Команды|Открыть рынок|Порядок финиша|Перейти мост|Начать заплыв|1-е|2-е|Приз {n}|Имя группы|Мест|Место|Имя|Время (с)|Группа|Участники — {n} из {m}",
-    "ar": "الجوائز|الركاب|تشغيل الحافلة|الأكشاك|الفرق|فتح السوق|ترتيب الوصول|عبور الجسر|بدء السباق|الأول|الثاني|الجائزة {n}|اسم المجموعة|السعة|المركز|الاسم|الوقت (ث)|المجموعة|{n} من أصل {m} مشاركًا",
-    "hi": "इनाम|यात्री|बस चलाएँ|दुकानें|टीमें|बाज़ार खोलें|अंतिम क्रम|पुल पार करें|दौड़ शुरू करें|पहला|दूसरा|इनाम {n}|समूह का नाम|सीटें|स्थान|नाम|समय (सेकंड)|समूह|{m} में से {n} प्रतिभागी",
-    "tr": "Ödüller|Yolcular|Otobüsü çalıştır|Tezgâhlar|Takımlar|Pazarı aç|Bitiş sırası|Köprüyü geç|Yarışı başlat|1.|2.|{n}. ödül|Grup adı|Kapasite|Sıra|İsim|Süre (sn)|Grup|{m} katılımcıdan {n} kişi",
-    "id": "Hadiah|Penumpang|Jalankan bus|Kios|Tim|Buka pasar|Urutan finis|Seberangi jembatan|Mulai lomba|Ke-1|Ke-2|Hadiah {n}|Nama grup|Kapasitas|Peringkat|Nama|Waktu (d)|Grup|{n} dari {m} peserta",
-    "vi": "Giải|Hành khách|Cho xe chạy|Quầy|Đội|Mở chợ|Thứ tự về đích|Qua cầu|Bắt đầu đua|Nhất|Nhì|Giải {n}|Tên nhóm|Số chỗ|Hạng|Tên|Thời gian (giây)|Nhóm|{n} trên {m} người",
-    "th": "รางวัล|ผู้โดยสาร|ออกรถ|ร้านค้า|ทีม|เปิดตลาด|ลำดับเข้าเส้นชัย|ข้ามสะพาน|เริ่มแข่ง|ที่ 1|ที่ 2|รางวัลที่ {n}|ชื่อกลุ่ม|จำนวนที่นั่ง|อันดับ|ชื่อ|เวลา (วินาที)|กลุ่ม|{n} จาก {m} คน",
-    "nl": "Prijzen|Reizigers|Start de bus|Kramen|Teams|Open de markt|Eindstand|Steek de brug over|Start de race|1e|2e|Prijs {n}|Groepsnaam|Aantal plaatsen|Plaats|Naam|Tijd (s)|Groep|{n} van {m} deelnemers"
+    "en": "Prizes|Passengers|Start the bus|Stalls|Teams|Open the market|Finish order|Start the race|1st|2nd|Prize {n}|Group name|Capacity|Rank|Name|Time (s)|Group|{n} of {m} participants",
+    "ja": "賞の設定|乗客|バスを出発させる|屋台|チーム|夜市を開く|ゴール順|レース開始|1等|2等|{n}等|グループ名|定員|順位|名前|時間（秒）|グループ|全{m}人中{n}人",
+    "zh-cn": "奖项|乘客|发车|摊位|队伍|夜市开张|完赛顺序|开始比赛|一等奖|二等奖|{n}等奖|组名|名额|排名|姓名|用时（秒）|分组|已分配 {n} 人，共 {m} 人",
+    "zh-tw": "獎項|乘客|發車|攤位|隊伍|夜市開張|完賽順序|開始比賽|一等獎|二等獎|{n} 等獎|組名|名額|名次|姓名|時間（秒）|分組|已分配 {n} 人，共 {m} 人",
+    "es": "Premios|Pasajeros|Arrancar el bus|Puestos|Equipos|Abrir el mercado|Orden de llegada|Iniciar carrera|1.º|2.º|Premio {n}|Nombre del grupo|Plazas|Puesto|Nombre|Tiempo (s)|Grupo|{n} de {m} participantes",
+    "fr": "Lots|Passagers|Démarrer le bus|Stands|Équipes|Ouvrir le marché|Classement|Lancer la course|1er|2e|Lot {n}|Nom du groupe|Places|Rang|Nom|Temps (s)|Groupe|{n} sur {m} participants",
+    "de": "Preise|Fahrgäste|Bus starten|Stände|Teams|Markt öffnen|Zieleinlauf|Rennen starten|1. Platz|2. Platz|Preis {n}|Gruppenname|Plätze|Platz|Name|Zeit (s)|Gruppe|{n} von {m} Personen",
+    "pt-br": "Prêmios|Passageiros|Dar a partida|Barracas|Equipes|Abrir a feira|Classificação|Iniciar corrida|1º|2º|Prêmio {n}|Nome do grupo|Vagas|Posição|Nome|Tempo (s)|Grupo|{n} de {m} participantes",
+    "it": "Premi|Passeggeri|Avvia il bus|Banchi|Squadre|Apri il mercato|Ordine d’arrivo|Avvia la gara|1°|2°|Premio {n}|Nome del gruppo|Posti|Posizione|Nome|Tempo (s)|Gruppo|{n} su {m} partecipanti",
+    "ru": "Призы|Пассажиры|Отправить автобус|Лавки|Команды|Открыть рынок|Порядок финиша|Начать заплыв|1-е|2-е|Приз {n}|Имя группы|Мест|Место|Имя|Время (с)|Группа|Участники — {n} из {m}",
+    "ar": "الجوائز|الركاب|تشغيل الحافلة|الأكشاك|الفرق|فتح السوق|ترتيب الوصول|بدء السباق|الأول|الثاني|الجائزة {n}|اسم المجموعة|السعة|المركز|الاسم|الوقت (ث)|المجموعة|{n} من أصل {m} مشاركًا",
+    "hi": "इनाम|यात्री|बस चलाएँ|दुकानें|टीमें|बाज़ार खोलें|अंतिम क्रम|दौड़ शुरू करें|पहला|दूसरा|इनाम {n}|समूह का नाम|सीटें|स्थान|नाम|समय (सेकंड)|समूह|{m} में से {n} प्रतिभागी",
+    "tr": "Ödüller|Yolcular|Otobüsü çalıştır|Tezgâhlar|Takımlar|Pazarı aç|Bitiş sırası|Yarışı başlat|1.|2.|{n}. ödül|Grup adı|Kapasite|Sıra|İsim|Süre (sn)|Grup|{m} katılımcıdan {n} kişi",
+    "id": "Hadiah|Penumpang|Jalankan bus|Kios|Tim|Buka pasar|Urutan finis|Mulai lomba|Ke-1|Ke-2|Hadiah {n}|Nama grup|Kapasitas|Peringkat|Nama|Waktu (d)|Grup|{n} dari {m} peserta",
+    "vi": "Giải|Hành khách|Cho xe chạy|Quầy|Đội|Mở chợ|Thứ tự về đích|Bắt đầu đua|Nhất|Nhì|Giải {n}|Tên nhóm|Số chỗ|Hạng|Tên|Thời gian (giây)|Nhóm|{n} trên {m} người",
+    "th": "รางวัล|ผู้โดยสาร|ออกรถ|ร้านค้า|ทีม|เปิดตลาด|ลำดับเข้าเส้นชัย|เริ่มแข่ง|ที่ 1|ที่ 2|รางวัลที่ {n}|ชื่อกลุ่ม|จำนวนที่นั่ง|อันดับ|ชื่อ|เวลา (วินาที)|กลุ่ม|{n} จาก {m} คน",
+    "nl": "Prijzen|Reizigers|Start de bus|Kramen|Teams|Open de markt|Eindstand|Start de race|1e|2e|Prijs {n}|Groepsnaam|Aantal plaatsen|Plaats|Naam|Tijd (s)|Groep|{n} van {m} deelnemers"
   });
 
   add({
@@ -65,23 +65,23 @@
   });
 
   add({
-    "en": "The draw ends when the seats fill up.|People at the same stall are a team.|A splash can lead to a comeback.|Line up in the order the ducks finish.",
-    "ja": "席が埋まると抽選終了です。|同じ屋台に入った人がチームになります。|水に落ちても跳ね返って逆転できます。|アヒルがゴールした順に並びます。",
-    "zh-cn": "座位满了，抽签就结束。|进入同一个摊位的人组成一队。|落水后还能弹回来反超。|按小鸭到达终点的先后排序。",
-    "zh-tw": "座位滿了，抽籤就結束。|進入同一個攤位的人組成一隊。|落水後還能彈回橋上反超。|依小鴨抵達終點的先後排序。",
-    "es": "El sorteo acaba al llenarse el bus.|Quienes lleguen al mismo puesto formarán un equipo.|Caer al agua también puede ayudar a remontar.|El orden lo decide la llegada de los patos.",
-    "fr": "Le tirage se termine quand le bus est plein.|Les joueurs du même stand forment une équipe.|Même après une chute dans l’eau, on peut remonter.|Suivez l’ordre d’arrivée des canards.",
-    "de": "Die Ziehung endet, sobald alle Plätze belegt sind.|Wer am selben Stand landet, gehört zum selben Team.|Auch nach einem Sturz ins Wasser kannst du aufholen.|Die Enten bestimmen die Reihenfolge im Ziel.",
-    "pt-br": "O sorteio termina quando o ônibus lota.|Quem chegar à mesma barraca fica na mesma equipe.|Mesmo caindo na água, ainda dá para virar o jogo.|Siga a ordem de chegada dos patos.",
-    "it": "Il sorteggio finisce quando tutti i posti sono occupati.|Chi arriva allo stesso banco fa squadra.|Anche chi cade in acqua può rimontare.|Segui l’ordine di arrivo delle paperelle.",
-    "ru": "Розыгрыш заканчивается, когда все места заняты.|Кто попал в одну лавку, тот в одной команде.|Даже после падения в воду можно вырваться вперёд.|Порядок определяют утки на финише.",
-    "ar": "تنتهي القرعة عند امتلاء المقاعد.|من يصلون إلى الكشك نفسه يشكلون فريقًا.|يمكنك العودة إلى الصدارة حتى بعد السقوط في الماء.|يُحدَّد الترتيب بحسب وصول البط إلى خط النهاية.",
-    "hi": "सभी सीटें भरने पर ड्रॉ खत्म होता है।|एक दुकान पर पहुँचने वाले एक ही टीम में होंगे।|पानी में गिरने के बाद भी आगे निकल सकते हैं।|बत्तखों के पहुँचने के हिसाब से क्रम तय होगा।",
-    "tr": "Tüm koltuklar dolunca çekiliş biter.|Aynı tezgâha gidenler takım olur.|Suya düşsen de yeniden öne geçebilirsin.|Sırayı ördeklerin bitiş çizgisini geçişi belirler.",
-    "id": "Undian selesai saat semua kursi terisi.|Peserta di kios yang sama menjadi satu tim.|Meski tercebur, kamu masih bisa menyusul.|Ikuti urutan bebek mencapai garis finis.",
-    "vi": "Bốc thăm kết thúc khi xe hết chỗ.|Những người vào cùng quầy thuộc cùng một đội.|Rơi xuống nước vẫn có thể bật lên vượt đối thủ.|Xếp theo thứ tự vịt về đích.",
-    "th": "การจับฉลากสิ้นสุดเมื่อที่นั่งเต็ม|คนที่เข้าร้านเดียวกันจะอยู่ทีมเดียวกัน|ตกน้ำแล้วก็ยังเด้งขึ้นมาแซงได้|เรียงตามลำดับเป็ดที่เข้าเส้นชัย",
-    "nl": "De loting stopt zodra alle plaatsen bezet zijn.|Wie bij dezelfde kraam komt, zit in hetzelfde team.|Zelfs na een duik kun je nog terugkomen.|De volgorde volgt de aankomst van de eenden."
+    "en": "The draw ends when the seats fill up.|People at the same stall are a team.|Line up in the order the ducks finish.",
+    "ja": "席が埋まると抽選終了です。|同じ屋台に入った人がチームになります。|アヒルがゴールした順に並びます。",
+    "zh-cn": "座位满了，抽签就结束。|进入同一个摊位的人组成一队。|按小鸭到达终点的先后排序。",
+    "zh-tw": "座位滿了，抽籤就結束。|進入同一個攤位的人組成一隊。|依小鴨抵達終點的先後排序。",
+    "es": "El sorteo acaba al llenarse el bus.|Quienes lleguen al mismo puesto formarán un equipo.|El orden lo decide la llegada de los patos.",
+    "fr": "Le tirage se termine quand le bus est plein.|Les joueurs du même stand forment une équipe.|Suivez l’ordre d’arrivée des canards.",
+    "de": "Die Ziehung endet, sobald alle Plätze belegt sind.|Wer am selben Stand landet, gehört zum selben Team.|Die Enten bestimmen die Reihenfolge im Ziel.",
+    "pt-br": "O sorteio termina quando o ônibus lota.|Quem chegar à mesma barraca fica na mesma equipe.|Siga a ordem de chegada dos patos.",
+    "it": "Il sorteggio finisce quando tutti i posti sono occupati.|Chi arriva allo stesso banco fa squadra.|Segui l’ordine di arrivo delle paperelle.",
+    "ru": "Розыгрыш заканчивается, когда все места заняты.|Кто попал в одну лавку, тот в одной команде.|Порядок определяют утки на финише.",
+    "ar": "تنتهي القرعة عند امتلاء المقاعد.|من يصلون إلى الكشك نفسه يشكلون فريقًا.|يُحدَّد الترتيب بحسب وصول البط إلى خط النهاية.",
+    "hi": "सभी सीटें भरने पर ड्रॉ खत्म होता है।|एक दुकान पर पहुँचने वाले एक ही टीम में होंगे।|बत्तखों के पहुँचने के हिसाब से क्रम तय होगा।",
+    "tr": "Tüm koltuklar dolunca çekiliş biter.|Aynı tezgâha gidenler takım olur.|Sırayı ördeklerin bitiş çizgisini geçişi belirler.",
+    "id": "Undian selesai saat semua kursi terisi.|Peserta di kios yang sama menjadi satu tim.|Ikuti urutan bebek mencapai garis finis.",
+    "vi": "Bốc thăm kết thúc khi xe hết chỗ.|Những người vào cùng quầy thuộc cùng một đội.|Xếp theo thứ tự vịt về đích.",
+    "th": "การจับฉลากสิ้นสุดเมื่อที่นั่งเต็ม|คนที่เข้าร้านเดียวกันจะอยู่ทีมเดียวกัน|เรียงตามลำดับเป็ดที่เข้าเส้นชัย",
+    "nl": "De loting stopt zodra alle plaatsen bezet zijn.|Wie bij dezelfde kraam komt, zit in hetzelfde team.|De volgorde volgt de aankomst van de eenden."
   });
 
   add({
