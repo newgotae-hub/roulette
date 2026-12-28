@@ -319,6 +319,25 @@
     resetRecord?.();
     fullName.textContent='';detail.querySelector('time').textContent='';
   };
+  // Keep the ten-row viewport. Large files need only one range of buttons at a time.
+  const pageSize=100,tools=document.createElement('div'),query=document.createElement('input');
+  const ranges=document.createElement('select'),found=document.createElement('output'),scope=document.createElement('p');
+  let page=0;
+  tools.id='rp-history-tools';tools.hidden=true;
+  query.id='rp-history-search';query.type='search';query.dir='auto';
+  query.placeholder=searchName;query.autocomplete='off';query.spellcheck=false;
+  query.setAttribute('aria-label',copy.historyTitle+' · '+searchName);
+  ranges.id='rp-history-pages';ranges.dir='ltr';ranges.setAttribute('aria-label',copy.historyTitle+' · #');
+  for(const el of [query,ranges])el.setAttribute('aria-controls',log.id);
+  found.id='rp-history-count';found.setAttribute('for',query.id);found.dir='ltr';
+  scope.id='rp-history-scope';scope.hidden=true;scope.textContent=copy.historyScope;
+  tools.append(query,found,ranges);
+  log.before(tools,scope);
+  query.oninput=()=>{page=0;history();log.scrollTop=0};
+  query.onkeydown=e=>{
+    if(e.key==='Escape'&&query.value){e.preventDefault();query.value='';query.oninput()}
+  };
+  ranges.onchange=()=>{page=ranges.selectedIndex;history();log.scrollTop=0};
   const removals=[];
   const clearLog=document.createElement('button');
   const [clearLabel,clearQuestion]=copy.clearLog;
@@ -343,25 +362,61 @@
     const {items,pos}=removals.pop();
     // New draws can follow a clear. Reinsert the old results before them.
     state.history=state.history.slice(0,pos).concat(items,state.history.slice(pos));
-    history();
-    log.children[state.history.length-pos-items.length]?.lastElementChild?.focus();
+    const restored=pos+items.length-1;
+    history(false,restored);
+    log.querySelector('[data-index="'+restored+'"]')?.lastElementChild?.focus();
   };
-  function history(newWinner=false){
+  function history(newWinner=false,restoreAt=null){
     back.hidden=!removals.length;
-    clearLog.hidden=!state.history.length;
     clearLog.disabled=state.busy;
     log.tabIndex=state.history.length?0:-1;
     if(records)records.hidden=!state.history.length;
     const pane=log;
-    // Appending a draw leaves previous indices valid. Edits and imports rebuild them.
-    const appendOnly=newWinner&&state.history.length>1&&pane.childElementCount===state.history.length-1;
+    if(newWinner||state.history.length<=10){query.value='';page=0}
+    tools.hidden=state.history.length<=10;
+    log.classList.toggle('rp-many-wins',state.history.length>=1000);
+    const term=query.value.trim().normalize('NFC').toLocaleLowerCase(lang);
+    let indices=null;
+    if(term){
+      indices=[];
+      state.history.forEach(({name},i)=>{
+        if(name.normalize('NFC').toLocaleLowerCase(lang).includes(term))indices.push(i);
+      });
+    }
+    const size=indices?indices.length:state.history.length;
+    const pages=Math.ceil(size/pageSize);
+    if(restoreAt!=null){
+      const index=indices?indices.indexOf(restoreAt):restoreAt;
+      if(index<0){query.value='';return history(false,restoreAt)}
+      page=Math.floor((size-1-index)/pageSize);
+    }
+    page=Math.max(0,Math.min(page,pages-1));
+    found.hidden=!term;found.textContent=term?String(size):'';
+    scope.hidden=!term&&pages<=1;
+    clearLog.hidden=!!term||!state.history.length;
+    ranges.hidden=pages<=1;
+    ranges.replaceChildren();
+    if(pages>1){
+      for(let i=size,p=1;i>0;i-=pageSize,p++){
+        // A filtered position is not the original draw number.
+        ranges.add(new Option(term?p+' / '+pages:i+'–'+Math.max(1,i-pageSize+1)));
+      }
+      ranges.selectedIndex=page;
+    }
+    const end=size-page*pageSize,start=Math.max(0,end-pageSize);
+    const appendOnly=newWinner&&size>1&&size<=pageSize&&pane.childElementCount===size-1;
     if(!appendOnly)pane.replaceChildren();
     $('rp-wins').textContent=state.history.length;
     $('export-history').disabled=state.busy||!state.history.length;
     nextTools?.panel?.update();
-    if(!state.history.length){const empty=document.createElement('div');empty.className='rp-empty';empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty);pane.append(empty);return}
+    if(!size){
+      const empty=document.createElement('div');empty.className='rp-empty';
+      if(term)empty.textContent=noNames;
+      else{empty.innerHTML=say('trophy',38);empty.append(copy.historyEmpty)}
+      pane.append(empty);return;
+    }
     const addRow=({name,time},i)=>{
-      const row=document.createElement('div');row.className='rp-row rp-winner';
+      const row=document.createElement('div');row.className='rp-row rp-winner';row.dataset.index=i;
       row.innerHTML='<small></small><button type="button" class="rp-record-open" aria-haspopup="dialog"><strong dir="auto"></strong></button><time></time><button type="button">'+say('x',16)+'</button>';
       row.children[0].textContent=i+1;row.children[2].textContent=time;
       const open=row.children[1];
@@ -385,7 +440,10 @@
       pane.prepend(row);
     };
     if(appendOnly)addRow(state.history.at(-1),state.history.length-1);
-    else state.history.forEach(addRow);
+    else for(let j=start;j<end;j++){
+      const index=indices?indices[j]:j;
+      addRow(state.history[index],index);
+    }
     if(newWinner)pane.scrollTop=0;
   }
   const repeatLabels={
@@ -732,6 +790,7 @@
   function lock(busy){
     hidePeek();
     state.busy=busy;
+    query.disabled=ranges.disabled=busy;
     repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;
     $('export-history').disabled=busy||!state.history.length;
     $('paste-participant-list').disabled=busy;
@@ -1053,6 +1112,7 @@
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
       removals.length=0;state.palette=settings.palette;state.history=past;
+      query.value='';page=0;log.scrollTop=0;
       beforeExclusions=before||null;
       setList(names,example,true,true);
       if(!names.length)delete text.dataset.sheet;

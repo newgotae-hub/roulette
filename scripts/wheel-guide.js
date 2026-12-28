@@ -10,7 +10,7 @@ function refine(html,lang){
   const series={title,count,rule,stop,stopping,restore,excel,pause,next,finish};
   const obsolete=[2,7];
   let page=html.replace(/<script type="application\/json" id="rp-copy">([^<]+)<\/script>/,(_,raw)=>{
-    const copy=Object.assign(JSON.parse(raw),guide,{series,clearLog:require('./wheel-clear-copy.json')[lang],odds:require('./wheel-odds-copy.json')[lang]});
+    const copy=Object.assign(JSON.parse(raw),guide,{series,historyScope:require('./wheel-history-copy.json')[lang],clearLog:require('./wheel-clear-copy.json')[lang],odds:require('./wheel-odds-copy.json')[lang]});
     delete copy.guideSubtitle;
     for(const i of obsolete){
       delete copy['faq'+i+'Q'];

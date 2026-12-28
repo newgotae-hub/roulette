@@ -467,3 +467,13 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   body[data-rp-page=roulette] .rp-main-nav{margin-top:4px}
   body[data-rp-page=roulette] main>[data-rp-heading]{padding-block:7px}
 }
+
+#rp-history-tools:not([hidden]){display:flex;align-items:center;gap:6px;padding:6px 14px;min-width:0}
+#rp-history-tools [hidden],#rp-history-tools[hidden],#rp-history-scope[hidden]{display:none}
+#rp-history-search,#rp-history-pages{box-sizing:border-box;border:1px solid #d5dce7;border-radius:9px;background:#fff;color:#22334b;min-height:44px;font:inherit;font-size:16px;min-width:0;padding:6px 8px}
+#rp-history-search{flex:1 1 100%;width:0}
+#rp-history-pages{flex:none;font-size:14px;font-variant-numeric:tabular-nums;max-width:54%}
+#rp-history-count{font-size:13px;font-weight:640;color:#35445c;flex:none}
+#rp-history-scope{color:#526178;font-size:13px;line-height:1.4;padding:0 15px 7px;margin:0;overflow-wrap:anywhere}
+#rp-history-tools :focus-visible{outline:2px solid #406695;outline-offset:1px}
+@media(max-width:359px){#history-list.rp-many-wins time{display:none}}

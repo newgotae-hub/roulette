@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Find older wheel winners without mounting the entire file
+
+- Keep ten visible winners, offer name search above ten and navigate 100-result ranges in long histories. Retain original draw indices, undo focus and full exports. Clear the search on the next draw or file load.
+
 ### Copy scoreboard standings to three spreadsheet columns
 
 - Use the same rank, team and numeric score rows as the Excel workbook. Guard text cells, provide selectable text when automatic copy fails and ignore late responses from a closed results dialog.
