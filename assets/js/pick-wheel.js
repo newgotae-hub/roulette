@@ -50,7 +50,7 @@
     '<div class="rp-stage-bar">'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
     '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
-    '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
+    '<div id="roster-card"><div id="rp-import"><span id="rp-repeats" role="status" hidden></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
@@ -465,8 +465,18 @@
       text.removeAttribute('aria-describedby');
     }
   }
-  function setList(list,example=false,updateText=true){
+  // Keep one in-memory checkpoint for a run of exclusions. Replacing or
+  // editing the roster must never bring an earlier class back into view.
+  const restoreList=$('rp-restore-list');
+  let beforeExclusions=null;
+  restoreList.onclick=()=>{
+    if(!beforeExclusions||state.busy||pendingAward||award.open||report.open)return;
+    setList(beforeExclusions.names,beforeExclusions.example);
+    inspect.focus({preventScroll:true});
+  };
+  function setList(list,example=false,updateText=true,keepExclusions=false){
     if(state.busy)return;
+    if(!keepExclusions)beforeExclusions=null;
     applyList(list,example,updateText);
   }
   function applyList(list,example,updateText){
@@ -488,7 +498,8 @@
       $('rp-shuffle').disabled=count<2;
       $('reset-list').disabled=!text.value;
     }
-    $('rp-sample').hidden=!!count&&!example;$('rp-sample').disabled=state.busy||example;
+    restoreList.hidden=!beforeExclusions;
+    $('rp-sample').hidden=!!beforeExclusions||!!count&&!example;$('rp-sample').disabled=state.busy||example;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
     draw();sayStatus(example?L[9]:count?renderString(copy.count,'count',count):'');
   }
@@ -499,7 +510,7 @@
     pasteHere(e);if(e.defaultPrevented)text.scrollIntoView({block:'nearest'});
   });
   text.oninput=()=>setList(paste.entries(text),false,false);
-  dup.onchange=()=>setList(state.raw,state.example,false);
+  dup.onchange=()=>setList(state.raw,state.example,false,true);
   $('reset-list').onclick=()=>{if(!state.example&&state.entries.length>1&&!window.confirm(L[14]))return;setList([]);delete text.dataset.sheet;text.focus()};
   $('rp-sample').onclick=()=>{setList(sample,true);text.focus();text.select()};
   // Keep only the palette choice. Names and results never enter persistent storage.
@@ -511,7 +522,7 @@
     state.palette=(state.palette+1)%palettes.length;draw();
     try{localStorage.setItem('rp:wheel-palette',String(state.palette))}catch{}
   };
-  $('rp-shuffle').onclick=()=>setList(RLTRandom.shuffle(state.raw),state.example);
+  $('rp-shuffle').onclick=()=>setList(RLTRandom.shuffle(state.raw),state.example,true,true);
   function transfer(key,target){
     if(state.busy)return;
     try{if(state.entries.length)sessionStorage.setItem(key,JSON.stringify({names:state.entries,created:Date.now()}));else sessionStorage.removeItem(key);location.assign(target)}
@@ -564,7 +575,7 @@
   }
   function lock(busy){
     state.busy=busy;
-    back.disabled=clearLog.disabled=busy;
+    restoreList.disabled=back.disabled=clearLog.disabled=busy;
     $('export-history').disabled=busy||!state.history.length;
     $('paste-participant-list').disabled=busy;
     launch.disabled=busy;
@@ -681,6 +692,7 @@
     completed=run;
     app.classList.remove('rp-running');
     const left=state.raw.filter(entry=>entry!==last);
+    beforeExclusions={names:run.before,example:run.example};
     applyList(left,run.example&&left.length>0,true);
     lock(false);
     $('spin-button').setAttribute('aria-label',spinAria);
@@ -814,7 +826,8 @@
     pendingAward=null;
     if(auto||action==='remove'){
       const left=without(winner);
-      setList(left,state.example&&left.length>0);
+      beforeExclusions??={names:state.raw,example:state.example};
+      setList(left,state.example&&left.length>0,true,true);
       sayStatus(left.length?result:completeLabel+' · '+result,'winner');
     }
     if(award.open)award.close();

@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Restore the wheel roster after exclusions
+
+- Offer Restore list beside Excel paste after manual, automatic or series exclusions. Keep ticket order, duplicates and draw history, forget the snapshot on roster edits and describe the action in all 18 languages. Checked 252 mobile assertions and 193,140 pointer entries.
+
 ### Recover short seating charts without moving fixed desks
 
 - Offer the next fitting room size when students are waiting. Keep blocked seats, fixed assignments, privacy mode and rotation, support undo, and explain the 120-seat limit in all 18 locales.
