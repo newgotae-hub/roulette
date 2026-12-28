@@ -6,7 +6,7 @@
 })(function () {
   'use strict';
   const goals = [0, 2, 3, 5];
-  const {clean,pair,pasteNames,csv}=typeof module==='object'&&module.exports
+  const {clean,pair,pasteNames,csv,validTime,validPair}=typeof module==='object'&&module.exports
     ? require('./chance-table') : window.RPChanceTable;
   function begin(target = 0, previous) {
     if (!goals.includes(target)) throw RangeError('Unknown match format');
@@ -44,7 +44,31 @@
       })
     };
   }
-  const api={goals, pair, begin, finish, book, csv, mount, done:()=>false, lock:()=>{}, next:()=>{}};
+  // Recalculate match points from completed rolls. Do not trust stored
+  // totals, winner flags, or any future face values.
+  function replay(data){
+    if(!data||!goals.includes(data.target)||!Array.isArray(data.rows)||data.rows.length>10000)return null;
+    const rows=[];
+    let score=begin();
+    try{
+      for(const entry of data.rows){
+        const {rolls,held,names,time,target,first}=entry;
+        if(!validTime(time)||!validPair(names)||!goals.includes(target)||!Array.isArray(held)||
+           !Array.isArray(rolls)||held.length>=rolls.length||new Set(held).size!==held.length||
+           !held.every(i=>Number.isInteger(i)&&i>=0&&i<rolls.length)||
+           (held.length&&(first||target||rolls.length!==rows.at(-1)?.rolls.length||
+             held.some(i=>rows.at(-1).rolls[i]!==rolls[i]))))return null;
+        if(first)score=begin(target,score);
+        if(score.target!==target)return null;
+        const row=finish(score,rolls,names);
+        row.held=held;row.time=time;rows.push(row);score=row.score;
+      }
+      if(data.fresh)score=begin(data.target,score);
+      if(score.target!==data.target)return null;
+      return {rows,score};
+    }catch{return null}
+  }
+  const api={goals, pair, begin, finish, replay, book, csv, mount, done:()=>false, lock:()=>{}, next:()=>{}};
   function mount(lang, copy, stage) {
     const $ = id => document.getElementById(id);
     const node = (tag,cls='',text='') => {
@@ -179,6 +203,10 @@
       const record=finish(state,event.detail.rolls,inputs());
       record.held=event.detail.held?.slice() || [];
       record.time=new Date().toISOString();
+      append(record);
+      sync();
+    }
+    function append(record){
       state=record.score;
       history.push(record);
       const side=record.side==='odd'?0:1;
@@ -208,8 +236,18 @@
       list.tabIndex=0;
       list.scrollTop=0;
       buttons.forEach(button=>button.disabled=false);
-      sync();
     }
+    api.snapshot=()=>({
+      target:state.target,fresh:state.round===0,
+      rows:history.map(({rolls,held,time,score})=>({rolls,held,time,names:score.names,target:score.target,first:score.round===1}))
+    });
+    api.restore=({rows,score})=>{
+      if(history.length)return;
+      rows.forEach(append);
+      state=score;
+      if(!state.round)api.clearResult();
+      sync();
+    };
     document.addEventListener('rp:dice-result',settle);
     sync();
     document.dispatchEvent(new Event('rp:dice-mounted'));

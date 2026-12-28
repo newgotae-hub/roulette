@@ -313,9 +313,9 @@
     ui.cumulativeCounts.forEach((el, idx) => { el.textContent = String(state.cumulative[idx]); });
   }
 
-  function updateParityReport(sum) {
+  function updateParityReport(sum, players = [ui.oddPlayer.value,ui.evenPlayer.value]) {
     const parity = (sum % 2 === 0) ? 'even' : 'odd';
-    const winnerRaw = parity === 'odd' ? ui.oddPlayer.value : ui.evenPlayer.value;
+    const winnerRaw = players[parity === 'odd' ? 0 : 1];
     const winner = (winnerRaw || '').trim() || t(parity);
     const winnerFallback = !((winnerRaw || '').trim());
     state.parityTotals[parity] += 1;
@@ -403,4 +403,37 @@
   }
 
   init();
+  const table=window.RPChanceTable;
+  const prior=table.localeSession('dice',()=>({
+    count:state.diceCount,seconds:state.durationSec,sound:ui.sound.checked,
+    players:[ui.oddPlayer.value,ui.evenPlayer.value],show:!!state.last.length,
+    held:[...state.held],series:match.snapshot()
+  }),()=>state.rolling);
+  function resume(data){
+    if(!data||!table.validPair(data.players)||!Number.isInteger(data.count)||data.count<1||data.count>12||
+       !Number.isFinite(data.seconds)||data.seconds<1||data.seconds>6||!Array.isArray(data.held)||
+       data.held.length>=data.count||!data.held.every(i=>Number.isInteger(i)&&i>=0&&i<data.count))return;
+    const saved=match.replay(data.series);
+    if(!saved)return;
+    const {rows,score}=saved,last=rows.at(-1);
+    const names=score.target&&score.round?score.names:data.players;
+    [ui.oddPlayer.value,ui.evenPlayer.value]=names;
+    ui.sound.checked=data.sound!==false;
+    ui.diceCount.value=String(data.count);ui.rollDuration.value=String(data.seconds);
+    for(const field of [ui.diceCount,ui.rollDuration])field.dispatchEvent(new Event('input',{bubbles:true}));
+    match.restore(saved);
+    if(last){
+      for(const r of rows.slice(0,-1))state.parityTotals[r.side]++;
+      updateCumulativeStats(rows.flatMap(r=>r.rolls.filter((_,i)=>!r.held.includes(i))));
+      updateParityReport(last.total,last.score.names);
+      document.dispatchEvent(new CustomEvent('rp:dice-log',{detail:rows.filter(r=>!r.held.length).map(r=>({rolls:r.rolls}))}));
+    }
+    if(data.show&&last&&score.round&&last.rolls.length===data.count){
+      state.last=last.rolls.slice();
+      if(!score.target)state.held=new Set(data.held);
+      stage.restore(state.last);ui.banner.textContent=state.last.join(' · ');
+    }else match.clearResult();
+    setRollingLock(false);
+  }
+  if(prior)document.addEventListener('DOMContentLoaded',()=>resume(prior),{once:true});
 })();

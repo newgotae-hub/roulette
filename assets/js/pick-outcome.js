@@ -87,7 +87,7 @@
     if(!roll)return;
     if(roll.n===Number(count.value))render(false);else setup(roll.n);
   });
-  if(!dice)document.addEventListener('rp:coin-log',({detail})=>{
+  document.addEventListener('rp:'+kind+'-log',({detail})=>{
     if(!Array.isArray(detail))return;
     observations.clear();
     for(const result of detail)O.record(kind,result,observations);

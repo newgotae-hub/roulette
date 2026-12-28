@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Continue dice games across languages
+
+- Rebuild scores from completed rolls on a one-use same-tab language change. Preserve held dice and match locks, count only rerolled faces, exclude held rounds from the probability chart and keep export names opt-in. Passed 342 browser checks and series replay validation.
+
 ### Preserve coin results on a language switch
 
 - Keep counts, toss duration, the last coin faces, inputs and observed history on same-tab language changes. Rebuild statistics only after the deferred chart is ready, never emit another toss and keep names out of exports by default. Verified 252 browser assertions.
