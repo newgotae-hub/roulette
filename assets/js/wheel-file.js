@@ -50,6 +50,35 @@
     if(typeof raw!=='string'||raw.length>MAX_BYTES||bytes(raw)>MAX_BYTES)return null;
     try{return validate(JSON.parse(raw.replace(/^\uFEFF/,'')))}catch{return null}
   }
+  // Only restore a paused run when its winners explain the exact remaining roster.
+  // Never infer a prize plan or the next winner from a file.
+  function resumeData(data,run){
+    if(!data.batch||!run||typeof run.manual!=='boolean')return;
+    const {start,size,goal}=data.batch;
+    if(start+size!==data.history.length||size>=goal)return;
+    const before=run.before===true?data.before?.names:run.before;
+    if(!Array.isArray(before)||before.length>MAX_COUNT||!before.every(n=>text(n,1024)))return;
+    const won=new Set(data.history.slice(start).map(r=>r.name));
+    const pool=new Set(before);
+    if(won.size!==size||pool.size<goal||[...won].some(name=>!pool.has(name)))return;
+    const left=before.filter(name=>!won.has(name));
+    if(left.length!==data.names.length||left.some((name,i)=>name!==data.names[i]))return;
+    const tiers=[];
+    if(run.tiers!==undefined){
+      if(!Array.isArray(run.tiers)||run.tiers.length>goal)return;
+      let total=0;
+      for(const item of run.tiers){
+        if(!item||!text(item.name,32767)||!Number.isSafeInteger(item.count)||item.count<1||total+item.count>goal)return;
+        tiers.push({name:item.name,count:item.count});
+        for(let i=total;i<Math.min(size,total+item.count);i++){
+          if(data.history[start+i].prize!==item.name)return;
+        }
+        total+=item.count;
+      }
+      if(total!==goal)return;
+    }else if(data.history.slice(start).some(row=>row.prize))return;
+    return {before,manual:run.manual,example:run.example===true,tiers:tiers.length?tiers:undefined};
+  }
   function languageCopy(storage,locale,now){
     const raw=storage.getItem(KEY);if(!raw)return null;
     storage.removeItem(KEY);
@@ -73,6 +102,7 @@
         if([start,size,goal].every(Number.isSafeInteger)&&start>=0&&size>0&&start+size<=data.history.length&&
            size<=goal&&goal<=MAX_COUNT)data.batch={start,size,goal};
       }
+      if(obj.run)data.run=resumeData(data,obj.run);
       if(typeof obj.sound==='boolean')data.sound=obj.sound;
       if(data.names&&obj.example===true)data.example=true;
       return data.names||typeof data.sound==='boolean'?data:null;
@@ -162,6 +192,9 @@
         const packet={locale:a.hreflang,saved:Date.now(),json,batch:snap.batch,angle:snap.angle,sound:snap.sound,example:snap.example,
           settings:hasList?undefined:snap.settings};
         // Prefer the active list if the extra restore point exceeds tab storage.
+        if(snap.run){
+          try{sessionStorage.setItem(KEY,JSON.stringify({...packet,before:snap.before,run:snap.run}));return}catch{}
+        }
         if(snap.before){
           try{sessionStorage.setItem(KEY,JSON.stringify({...packet,before:snap.before}));return}catch{}
         }

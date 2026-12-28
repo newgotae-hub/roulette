@@ -96,6 +96,17 @@ for(const lang of langs){
   assert.deepEqual(languageCopy(storage,lang,101),{settings,names:[],history:[],before});
   storage.v=JSON.stringify({locale:lang,json:raw,saved:100,before:{names:[...names,'  ']}});
   assert.equal(languageCopy(storage,lang,101).before,undefined);
+  const run={manual:true,before:true,tiers:[{name:'Gold',count:1},{name:'Silver',count:2}]};
+  const pausedRun={locale:lang,saved:100,batch:{start:0,size:1,goal:3},before:{names:['A','B','A','C']},
+    json:pack({settings,names:['B','C'],history:[{name:'A',time:'09:00',prize:'Gold'}]},true)};
+  for(const candidate of [run,{...run,before:['A','C','B']},{...run,tiers:[]},{...run,tiers:[{name:'Other',count:3}]},{...run,manual:1},{...run,tiers:[{name:'Gold',count:1.5}]}]){
+    storage.v=JSON.stringify({...pausedRun,run:candidate});
+    const restoredRun=languageCopy(storage,lang,101);
+    assert.equal(!!restoredRun.run,candidate===run);
+    if(restoredRun.run)assert.equal(restoredRun.run.before,restoredRun.before.names);
+    assert.equal(pack(restoredRun,true),pausedRun.json);
+    assert.equal(storage.v,undefined);
+  }
   storage.v=JSON.stringify({locale:'invalid',json:raw,saved:100});
   assert.equal(languageCopy(storage,lang,100),null);assert.equal(storage.v,undefined);
 }

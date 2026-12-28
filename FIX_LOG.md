@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Isolate Pages retries and resume paused spins across languages
+
+- Use a unique upload and deploy name per run attempt, with bounded public metadata checks and unchanged permissions. Restore the recent series using live history references, validating original roster and prize tiers on same-tab language changes only.
+
 ### Reveal a single spin without drawing again
 
 - Offer an optional localized reveal on the active single spin. Keep normal easing, launch speed and endpoint, exclude series and reduced motion, and test repeated clicks and stale frames.

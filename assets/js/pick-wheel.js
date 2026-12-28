@@ -1698,11 +1698,16 @@
   filePanel=window.RPWheelFile?.mount({
     lang,closeLabel:L[8],
     locked:()=>state.busy||award.open,
-    read:()=>({batch:batchRange(),angle:shownRecord&&shownRecord.entry===state.history.at(-1)?(shownRecord.excluded?null:state.rotation):undefined,
+    read:()=>({batch:batchRange(),
+      run:canResume(lastBatch)?{
+        manual:continuation.manual,example:continuation.example,tiers:continuation.tiers,
+        before:continuation.before===beforeExclusions?.names?true:continuation.before
+      }:undefined,
+      angle:shownRecord&&shownRecord.entry===state.history.at(-1)?(shownRecord.excluded?null:state.rotation):undefined,
       before:beforeExclusions,names:state.raw,history:state.history,lastDraw,sound:sound.checked,example:state.example,settings:{
       duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
     }}),
-    apply:({settings,names,before,angle,batch,history:past,lastDraw:serial,sound:soundOn,example=false})=>{
+    apply:({settings,names,before,angle,batch,run,history:past,lastDraw:serial,sound:soundOn,example=false})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
       if(!names)return;
@@ -1710,11 +1715,12 @@
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
       removals.length=0;state.palette=settings.palette;state.history=past.map((entry,i)=>({...entry,draw:entry.draw??i+1}));
       lastDraw=serial??state.history.at(-1)?.draw??0;
-      lastBatch=batch?{rows:past.slice(batch.start,batch.start+batch.size),goal:batch.goal}:null;
+      lastBatch=batch?{rows:state.history.slice(batch.start,batch.start+batch.size),goal:batch.goal}:null;
       query.value='';page=0;log.scrollTop=0;
       beforeExclusions=before||null;
       setList(names,example,true,true);
       if(!names.length)delete text.dataset.sheet;
+      if(run&&lastBatch)continuation={...run,...lastBatch};
       history();
       restoreTurn(angle);
     }
