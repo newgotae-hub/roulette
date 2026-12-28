@@ -413,7 +413,14 @@
       const repeatedTitle = row.length === 1 && rows[start].length === 1 &&
         row[0] === rows[start][0] && columnType(row[0]) === "name" &&
         i > start + 1 && i + 1 < rows.length;
-      if (!repeatedTitle && !(headings.includes("name") && headings.includes("score"))) continue;
+      // Excel keeps empty cells as tabs. A new single-column range must
+      // not inherit a previous table's second or third name column.
+      const singleAfterTable = row.length === 1 && rows[i-1].length > 1;
+      const sameTitles = row.length === rows[start].length && row.every((v,j)=>v === rows[start][j]);
+      const hasIdentifier = row.some(v=>/^(?:id|no\.?|#|번호|학번|番号|序号|編號|nº|nr\.?|رقم|номер|ลำดับ)$/iu.test(v));
+      const tableHeader = headings.includes("name") && (headings.includes("score") ||
+        ((sameTitles || hasIdentifier) && i+1 < rows.length && row.every(v=>parseScoreToken(v) === null)));
+      if (!repeatedTitle && !singleAfterTable && !tableHeader) continue;
       appendBlock(rows.slice(start, i));
       start = i;
     }

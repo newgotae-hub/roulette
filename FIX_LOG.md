@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep new names when appending differently shaped spreadsheets
+
+- End a multi-column block before a names-only range. Detect repeated column headings and new ID/name tables without turning headings or class numbers into players or ratings. Preserve empty name cells in score tables.
+
 ### Make dense wheels readable while reducing redraw work
 
 - Add a clockwise group index scale above 165 distinct names. Keep full ticket precision inside the wheel, inspect indexed entries on its rim, and avoid rendering subpixel wedges individually. Skip duplicate grouping for unique entries. Check both marks and ticket positions at multiple rotations.

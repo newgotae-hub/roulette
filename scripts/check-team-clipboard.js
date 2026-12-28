@@ -28,6 +28,10 @@ assert.equal(parsed('Sample 01').ambiguous,true);
 assert.equal(parsed('Sample\t01').ambiguous,false);
 const headers=['이름','Name','氏名','姓名','名字','Nombre','Nom','Name','Nome','नाम','الاسم','Имя','Nama','Nome','Ad Soyad','Họ và tên','ชื่อ','Naam'];
 for(const name of headers){
+  assert.deepEqual(list('Score\t'+name+'\n10\tA\n20\t\n30\tB\nC\nD'),[['A',10],['B',30],['C',null],['D',null]]);
+  assert.deepEqual(list('Score\t'+name+'\n10\tA\n'+name+'\nTeam 07\nTeam 08'),[['A',10],['Team 07',null],['Team 08',null]]);
+  assert.deepEqual(list('ID\t'+name+'\n1\tA\nID\t'+name+'\n2\tB'),[['A',null],['B',null]]);
+  assert.deepEqual(list('A\t30\nID\t'+name+'\tClass\n3\tB\t44'),[['A',30],['B',null]]);
   const mixed=parsed(name+'\tScore\nA\t10\nB\t\nScore\t'+name+'\n20\tC\n30\tD');
   assert.equal(mixed.imputedScore,20);
   assert.equal(mixed.scoredCount,3);
