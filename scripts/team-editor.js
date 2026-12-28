@@ -3,7 +3,7 @@ const {asset,esc,icon}=require('./event-page');
 const copy=require('./team-editor-copy.json'),seats=require('./seating-copy.json'),balance=require('./balance-copy.json');
 function add(page,lang){
   const t=copy[lang],b=balance[lang],s=seats[lang],w=k=>esc(t[k]);
-  const strings={...t,mean:b.mean,team:b.team,name:b.name,score:b.score,
+  const strings={...t,undoPaste:require('./wheel-undo-paste.json')[lang],mean:b.mean,team:b.team,name:b.name,score:b.score,
     number:require('./party-report-copy.json')[lang].row};
   delete strings.how;delete strings.guide;
   const wrap=(k,v)=>'<!--tmedit-'+k+'-->'+v+'<!--/tmedit-'+k+'-->';

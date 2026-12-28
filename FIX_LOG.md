@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-29
 
+### Restore the previous lineup after pasting over a team roster
+
+- Add a single undo action for spreadsheet pastes, including Ctrl/Cmd+Z in the input. Restore the prior roster, assigned teams and match scores in memory only. A new edit or draw drops the checkpoint. Share localized paste labels with the wheel.
+
 ### Undo the last applied team edit
 
 - Let the host revert the most recent rename and player exchange from the results panel. Remap later match scores by participant ID and discard the undo point on a new draw. No names or scores go into browser storage for undo.

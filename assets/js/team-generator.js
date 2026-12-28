@@ -521,26 +521,7 @@
   undoEdit.id = 'tm-undo-edit';
   undoEdit.type = 'button';
   undoEdit.className = document.getElementById('reroll-btn').className;
-  undoEdit.textContent = {
-    "ko": "팀 편집 취소",
-    "en": "Undo team edit",
-    "ja": "チーム編集を元に戻す",
-    "zh-cn": "撤销队伍编辑",
-    "zh-tw": "復原隊伍編輯",
-    "es": "Deshacer edición",
-    "fr": "Annuler la modification",
-    "de": "Bearbeitung rückgängig machen",
-    "pt-br": "Desfazer edição",
-    "hi": "टीम में किया बदलाव वापस लें",
-    "ar": "التراجع عن تعديل الفرق",
-    "ru": "Отменить правку команд",
-    "id": "Urungkan perubahan tim",
-    "tr": "Takım düzenlemesini geri al",
-    "it": "Annulla modifica",
-    "vi": "Hoàn tác chỉnh sửa đội",
-    "th": "เลิกทำการแก้ไขทีม",
-    "nl": "Teambewerking ongedaan maken"
-  }[document.documentElement.lang.toLowerCase()] || document.getElementById('tm-undo').textContent;
+  undoEdit.textContent = editorText.undoEdit;
   undoEdit.onclick = () => {
     const prior = priorEdit.get(state.result);
     if (!prior) return;
@@ -1064,7 +1045,61 @@
   // While comparing settings keep one completed lineup in this tab only.
   // A roster edit, new draw or change in score parsing discards it.
   let previousLineup=null;
+  // Scripted range replacement skips native undo in some browsers. A
+  // single in-memory checkpoint expires on the next edit or new draw.
+  let lastRoster, pasteCheckpoint;
+  const undoRoster = document.createElement('button');
+  undoRoster.type = 'button';
+  undoRoster.className = 'rp-paste';
+  undoRoster.id = 'tm-undo-paste';
+  undoRoster.textContent = editorText.undoPaste;
+  undoRoster.setAttribute('aria-controls', 'roster-input');
+  undoRoster.setAttribute('aria-keyshortcuts', 'Control+Z Meta+Z');
+  function forgetRosterPaste() {
+    pasteCheckpoint = null;
+    undoRoster.remove();
+  }
+  function captureRosterPaste() {
+    if (!lastRoster?.roster.trim()) return;
+    const {result, aliases, exchanged, memberScoreInputs, scoreEditorOpen} = state;
+    pasteCheckpoint = {
+      input:lastRoster, previousLineup,
+      lineup:{result, aliases, exchanged, memberScoreInputs, scoreEditorOpen}
+    };
+    document.getElementById('roster-label').parentElement.append(undoRoster);
+  }
+  undoRoster.onclick = () => {
+    if (!pasteCheckpoint) return;
+    const {input, lineup, previousLineup:alternate} = pasteCheckpoint;
+    forgetRosterPaste();
+    const field = ui.rosterInput;
+    field.value = input.roster;
+    for (const flag of ['fromWheel','example']) {
+      if (input[flag]) field.dataset[flag] = '1';
+      else delete field.dataset[flag];
+    }
+    if (ui.useSuffix) ui.useSuffix.checked = input.useSuffix;
+    ui.teamCount.value = input.teamCount;
+    setSelectedMode(input.mode);
+    Object.assign(state, lineup);
+    previousLineup = alternate;
+    refreshPreview();
+    renderSummary(state.result);
+    renderTeams(state.result);
+    updateActionState();
+    field.focus({preventScroll:true});
+    field.setSelectionRange(field.value.length,field.value.length);
+  };
+  ui.rosterInput.addEventListener('keydown',event=>{
+    if (!pasteCheckpoint || event.isComposing || event.defaultPrevented || event.repeat || event.shiftKey || event.altKey) return;
+    if ((event.ctrlKey || event.metaKey) && event.code === 'KeyZ') {
+      event.preventDefault();
+      undoRoster.click();
+    }
+  });
+
   function changeTeamSettings(){
+    forgetRosterPaste();
     const teamCount=Number(ui.teamCount.value),mode=getSelectedMode();
     const matches=result=>result.teams.length===teamCount&&result.requestedMode===mode;
     if(state.result&&matches(state.result)){
@@ -1097,6 +1132,7 @@
   }
 
   function refreshPreview() {
+    lastRoster = rosterSnapshot();
     state.parsed = parseRoster(ui.rosterInput.value);
     if (ui.useSuffix) ui.useSuffix.parentElement.hidden = !state.parsed.ambiguous;
     const requestedTeamCount = Math.floor(Number(ui.teamCount.value) || 2);
@@ -1211,6 +1247,8 @@
       ? assignBalancedTeams(state.parsed.players, capacities)
       : assignRandomTeams(state.parsed.players, capacities);
 
+    forgetRosterPaste();
+    lastRoster = rosterSnapshot();
     previousLineup=null;
     state.result = buildResult(state.parsed, teams, requestedMode, effectiveMode, capacities);
     if (state.aliases.length !== teams.length) state.aliases = teams.map(() => "");
@@ -1494,10 +1532,14 @@
     if (!isLocalQaMode) document.addEventListener("fullscreenchange", syncFullscreenLayout);
 
     ui.useSuffix?.addEventListener("change", () => {
+      forgetRosterPaste();
       invalidateResult();
       refreshPreview();
     });
     ui.rosterInput.addEventListener("input", (event) => {
+      forgetRosterPaste();
+      if (event.inputType === "insertFromPaste") captureRosterPaste();
+      if (event.isTrusted || event.inputType) delete ui.rosterInput.dataset.fromWheel;
       if (ui.rosterInput.dataset.fromWheel === "1" && !event.isTrusted && !event.inputType) {
         draft?.pause?.();
         if (ui.useSuffix) ui.useSuffix.checked = false;
