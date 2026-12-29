@@ -1014,9 +1014,17 @@
   const restoreList=$('rp-restore-list');
   let continuation=null;
   let beforeExclusions=null;
+  const attendance=window.RPWheelAttendance?.({
+    read:()=>({names:state.raw,before:beforeExclusions}),
+    locked:()=>state.busy,closeLabel:L[8],
+    change:(names,before)=>{
+      beforeExclusions=before;
+      setList(names,false,true,true);
+    }
+  });
   restoreList.onclick=()=>{
     if(!beforeExclusions||state.busy||pendingAward||award.open||report.open)return;
-    setList(beforeExclusions.names,beforeExclusions.example);
+    setList(beforeExclusions.names,beforeExclusions.example,true,false,true);
     inspect.focus({preventScroll:true});
   };
   // setRangeText does not reliably create a native undo item. Keep only
@@ -1098,6 +1106,7 @@
     if(!pasteCheckpoint||state.busy||pendingAward||award.open)return;
     const saved=pasteCheckpoint;
     beforeExclusions=saved.before;
+    attendance?.replace(saved.absences);
     text.value=saved.value;
     if(saved.sheet)text.dataset.sheet='1';else delete text.dataset.sheet;
     if(saved.example)text.dataset.example='1';else delete text.dataset.example;
@@ -1109,10 +1118,11 @@
     if(!pasteCheckpoint||state.busy||e.defaultPrevented||e.repeat||e.isComposing||e.shiftKey||e.altKey)return;
     if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undoPaste.click()}
   });
-  function setList(list,example=false,updateText=true,keepExclusions=false){
+  function setList(list,example=false,updateText=true,keepExclusions=false,keepAttendance=keepExclusions){
     if(state.busy)return;
     forgetPaste();
     if(!keepExclusions)beforeExclusions=null;
+    if(!keepAttendance)attendance?.replace(null);
     applyList(list,example,updateText);
   }
   function applyList(list,example,updateText){
@@ -1129,7 +1139,7 @@
     repeats.hidden=!extra;
     repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
-    lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions};
+    lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions,absences:attendance?.snapshot()};
     const count=state.entries.length;tally.textContent=count;
     trial=!collection?.hasDefault&&!count&&!text.value&&!beforeExclusions&&!lastDraw&&!state.history.length;
     if(subtitle)subtitle.textContent=trial?tryLead:regularLead;
@@ -1157,6 +1167,7 @@
     shownRecord=null;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
     library?.sync(state.raw);
+    attendance?.sync();
     draw();sayStatus(example?L[9]:count?renderString(copy.count,'count',count):'');
   }
   // The empty roster can be filled without writing over a pasted sheet.
@@ -1367,7 +1378,7 @@
     enlarge.hidden=busy||!state.entries.length;
     inspect.disabled=busy||!state.entries.length;
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
-    filePanel?.lock(busy);library?.lock(busy);
+    filePanel?.lock(busy);library?.lock(busy);attendance?.lock(busy);
     updateExports();
     spinLabel.textContent=busy?'…':trial?tryLabel:readyLabel;
     for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;
@@ -1602,7 +1613,7 @@
   }
   $('rp-series-restore').onclick=()=>{
     if(!completed?.before)return;
-    setList(completed.before,completed.example,true,beforeExclusions?.names!==completed.before);
+    setList(completed.before,completed.example,true,beforeExclusions?.names!==completed.before,true);
     report.close();
   };
   $('rp-series-excel').onclick=()=>{
@@ -1832,7 +1843,7 @@
       lastBatch=batch?{rows:state.history.slice(batch.start,batch.start+batch.size),goal:batch.goal}:null;
       query.value='';page=0;log.scrollTop=0;
       beforeExclusions=before||null;
-      setList(names,example,true,true);
+      setList(names,example,true,true,false);
       if(!names.length)delete text.dataset.sheet;
       if(run&&lastBatch)continuation={...run,...lastBatch};
       history();
@@ -1875,7 +1886,7 @@
   }
   const actionsCopy=JSON.parse($('wheel-actions-copy').textContent);
   library=collection?.mount({...wheelIO,storageError,palettes,drawTheme,restored:restored||!!planned,
-    defaultList:copy.textareaPlaceholder,screenTitle:$('hero-title').textContent,
+    absentCount:()=>attendance?.snapshot()?.away.size||0,defaultList:copy.textareaPlaceholder,screenTitle:$('hero-title').textContent,
     copyText:actionsCopy.copyPrompt,copyOK:actionsCopy.copied,limit:$('rpf-dialog')?.dataset.limit||storageError});
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});

@@ -50,6 +50,7 @@ function datasets(lang){
     }
     return {short,name,tip,slug:routes[i],titles:titles[i],sets:sets[i],exclude:i===3,
       week:i===2?catalog[lang].week:undefined,
+      attendance:i===3?catalog[lang].attendance:undefined,
       filter:i===5?catalog[lang].countryPicker:undefined,
       codes:i===5?Object.fromEntries(regions.flat().map(code=>[country.of(code),code])):undefined,
       colors:i===4?Object.fromEntries(colors.map((s,j)=>[s,hex[j]])):undefined};
@@ -64,12 +65,23 @@ function toolbar(lang,wheels,selected,home){
   const extraLink='<a href="'+base+'weighted-wheel/">'+esc(weighted)+'</a>';
   const picker=wheel?'<select id="wc-variant" aria-label="'+esc(wheel.name)+'">'+wheel.titles.map((title,i)=>'<option value="'+i+'"'+(lang==='ar'&&/^\d/.test(title)?' dir="ltr"':'')+'>'+esc(title)+'</option>').join('')+'</select>':'';
   return '<div id="wc-tools"'+(wheel?' class="wc-purpose"':'')+'>'+
-    '<details id="wc-menu"><summary>'+esc(ui[0])+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
+    '<details id="wc-menu"><summary>'+(wheel?.attendance?'<span class="wc-roll-wide">'+esc(ui[0])+'</span><span aria-hidden="true" class="wc-roll-short">'+esc(wheel.attendance[10])+'</span>':esc(ui[0]))+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
     (picker||'<nav class="wc-fast" aria-label="'+esc(modes[12])+'">'+links.slice(1).join('')+extraLink+'</nav>')+
+    (wheel?.attendance?'<button type="button" id="wc-attendance-open" aria-haspopup="dialog" aria-controls="wc-attendance" hidden>'+esc(wheel.attendance[0])+'</button>':'')+
     (wheel?.week?'<button type="button" id="wc-week-open" aria-haspopup="dialog" aria-controls="wc-week" hidden>'+esc(wheel.week[0])+'</button>':'')+
     (wheel?.codes?'<button type="button" id="wc-country-open" aria-haspopup="dialog" aria-controls="wc-countries" hidden>'+esc(wheel.filter[0])+'</button>':'')+
     (wheel?.colors?'<button type="button" id="wc-color-open" aria-label="HEX · '+esc(catalog[lang].spectrum[0])+'" title="'+esc(catalog[lang].spectrum[0])+'" aria-haspopup="dialog" aria-controls="wc-spectrum" hidden>HEX</button>':'')+
     '<button id="wc-library" type="button" aria-haspopup="dialog">'+icon('open',17)+'<span>'+esc(ui[1])+'</span></button></div>';
+}
+function attendanceDialog(w,lang){
+  const [,title,reset,,,search]=w.attendance;
+  const apply=catalog[lang].countryPicker[5];
+  return '<dialog class="wc-modal" id="wc-attendance" data-clarity-mask="true" aria-labelledby="wc-roll-title" aria-describedby="wc-roll-hint">'+
+    '<header><h2 id="wc-roll-title">'+esc(title)+'</h2><button type="button" class="wc-close" id="wc-roll-close">×</button></header>'+
+    '<p id="wc-roll-hint"></p><input type="search" id="wc-roll-search" placeholder="'+esc(search)+'" aria-label="'+esc(search)+'" autocomplete="off" spellcheck="false">'+
+    '<div id="wc-roll-list" role="group" aria-labelledby="wc-roll-title"></div>'+
+    '<div id="wc-roll-footer"><button type="button" id="wc-roll-clear">'+esc(reset)+'</button><output id="wc-roll-count"></output>'+
+    '<button type="button" id="wc-roll-apply">'+esc(apply)+'</button></div></dialog>';
 }
 function menuDialog(w){
   const [,title,,draw,,copy]=w.week;
@@ -165,13 +177,21 @@ function build(page,lang,write,meta){
           const copy=JSON.parse(data);
           Object.assign(copy,{winner:'{name}',rosterTitle:terms[0],count:terms[0]+' · {count}',
             historyTitle:terms[1],historyEmpty:terms[4],autoExcludeLabel:terms[3]});
-          copy.odds[2]=terms[0];
+          if(w.attendance){
+            copy.rosterTitle=w.attendance[8];
+            copy.count=w.attendance[8]+' · {count}';
+            copy.autoExcludeLabel=w.attendance[9];
+          }else copy.odds[2]=terms[0];
           for(const k of ['title','metaOgTitle','metaTwitterTitle'])copy[k]=searchTitle+' | Randomly Pick';
           copy.heroTitle=w.name;
           for(const k of ['heroSubtitle','metaDescription','metaOgDescription','metaTwitterDescription'])copy[k]=w.tip;
           return a+json(copy)+b;
         });
       h=purposeHelp(h);
+      if(w.attendance){
+        h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-attendance.css')+'"></head>')
+          .replace('<script src="/assets/js/pick-wheel.js',s=>attendanceDialog(w,lang)+'<script src="'+asset('/assets/js/wheel-attendance.js')+'"></script>'+s);
+      }
       if(w.week){
         h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-week.css')+'"></head>')
           .replace('</body>',menuDialog(w)+'<script src="'+asset('/assets/js/wheel-week.js')+'"></script></body>');

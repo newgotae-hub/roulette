@@ -1,0 +1,47 @@
+/* Use the same controls as the roster editor. Keep the action in view. */
+#wc-tools #wc-attendance-open[hidden]{display:none}
+#wc-tools #wc-attendance-open{font-weight:650;color:#244c7b;min-height:44px;min-width:0;padding:0}
+#wc-tools #wc-attendance-open:disabled,#wc-attendance button:disabled{color:#647283;cursor:default;text-decoration:none}
+#wc-attendance{width:min(520px,calc(100% - 24px));padding-block:16px;max-height:calc(100dvh - 24px);overflow:auto}
+#wc-attendance[open]{display:flex;flex-direction:column;gap:10px}
+#wc-attendance header{flex:none}
+#wc-attendance h2{font-size:21px;word-break:keep-all}
+#wc-attendance #wc-roll-hint{margin:0;line-height:1.45}
+#wc-attendance #wc-roll-search{width:100%;flex:none}
+#wc-roll-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));min-height:54px;max-height:min(380px,50dvh);align-content:start;column-gap:10px;overflow:auto;overscroll-behavior:contain;scroll-padding:6px;border-block:1px solid #dbe3ec;padding:5px}
+#wc-roll-list.wc-roll-numbers{grid-template-columns:repeat(auto-fit,minmax(78px,1fr));column-gap:6px}
+#wc-roll-list p,#wc-roll-list button{grid-column:1/-1}
+#wc-roll-list label{display:flex;align-items:center;gap:9px;min-height:44px;line-height:1.4;padding:4px 6px;cursor:pointer;font-size:16px;font-weight:510;border-radius:7px;flex-wrap:wrap}
+#wc-roll-list label:has(:checked){background:#edf2f8}
+#wc-roll-list input{width:18px;height:18px;accent-color:#243e61;margin:0;flex:none;cursor:pointer}
+#wc-roll-list label bdi{min-width:0;flex:1;font-variant-numeric:tabular-nums}
+#wc-roll-list small{font-size:12px;color:#51657c}
+#wc-roll-footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;font-size:14px;line-height:1.4;flex:none}
+#wc-roll-count{font-variant-numeric:tabular-nums;font-weight:560;text-align:center}
+#wc-attendance #wc-roll-clear{color:#275181;padding:0;font-weight:560}
+#wc-attendance #wc-roll-clear:disabled{color:#647283}
+#wc-attendance #wc-roll-apply{margin-inline-start:auto;min-height:44px;color:white;background:#172335;padding:8px 18px;font-weight:630;border-radius:10px}
+#wc-attendance #wc-roll-apply:disabled{background:#e1e7ee;color:#4b5b70}
+#wc-menu .wc-roll-short{display:none}
+@media(max-width:480px){
+ #wc-menu .wc-roll-wide{position:absolute;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)}
+ #wc-menu .wc-roll-short{display:inline}
+ #wc-tools:has(#wc-attendance-open){gap:6px}
+ #wc-tools:has(#wc-attendance-open) #wc-variant{width:85px;flex:none;max-width:34%;padding-inline:4px}
+ #wc-tools:has(#wc-attendance-open) #wc-library{width:36px}
+ #wc-tools #wc-attendance-open{word-break:keep-all;white-space:normal}
+ #wc-tools:has(#wc-attendance-open) #wc-menu summary{gap:2px}
+}
+@media(max-width:500px){
+ #wc-attendance[open]{padding:11px 12px 12px;gap:8px}
+ #wc-attendance h2{font-size:18px}
+ #wc-roll-list:not(.wc-roll-numbers){grid-template-columns:minmax(0,1fr)}
+ #wc-roll-list.wc-roll-numbers{grid-template-columns:repeat(auto-fit,minmax(72px,1fr))}
+ #wc-roll-count{order:-1;width:100%;text-align:start}
+ #wc-roll-footer{row-gap:3px}
+}
+@media(max-height:440px){
+ #wc-attendance[open]{padding-block:6px;gap:4px}
+ #wc-attendance h2{font-size:17px}
+ #wc-attendance #wc-roll-hint{font-size:13px}
+}

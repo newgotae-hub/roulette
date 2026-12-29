@@ -49,7 +49,7 @@
     if(!w)detail.append(make('p',u[10]));
     detail.append(field,copy,status);d.append(detail);
   }
-  function mount({read,apply,locked,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored}){
+  function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored}){
     const menu=$('wc-menu'),variant=$('wc-variant'),open=$('wc-library'),title=$('hero-title');
     const numberTool=w?.slug==='number-wheel'||w?.slug==='student-picker';
     const baseTitle=title.textContent,roster=$('participant-list');
@@ -60,7 +60,7 @@
     const pristine=()=>publicIndex>=0&&!read().history.length;
     const confirmReplace=()=>{
       const r=read();
-      return !r.history.length&&(!r.names.length||pristine()||r.example)||window.confirm(u[7]);
+      return !absentCount()&&!r.history.length&&(!r.names.length||pristine()||r.example)||window.confirm(u[7]);
     };
     // Only the untouched built-in list or the exact list created by the
     // range editor may be replaced. Discard drafts when the roster changes.
@@ -95,7 +95,8 @@
     const countryOdds=w?.codes?JSON.parse($('rp-copy').textContent).odds[0]:null;
     const percent=countryOdds&&new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2});
     function sync(names){
-      publicIndex=w?w.sets.findIndex(s=>s.length===names.length&&s.every((a,i)=>a===names[i])):-1;
+      const away=absentCount();
+      publicIndex=w&&!away?w.sets.findIndex(s=>s.length===names.length&&s.every((a,i)=>a===names[i])):-1;
       const pool=countryOdds&&names.length&&names.length<=w.sets[0].length&&
         names.every(n=>Object.hasOwn(w.codes,n))&&new Set(names).size===names.length;
       if(variant){
@@ -111,6 +112,14 @@
         if(pool&&publicIndex!==0){
           const count=make('bdi',names.length+' / '+w.sets[0].length);count.dir='ltr';
           note.replaceChildren(w.filter[6]+' ',count,' · '+countryOdds+' ',make('bdi',percent.format(1/names.length)));
+        }else if(w.attendance){
+          note.textContent=away?w.attendance[4]:lead;
+          // This option describes the remaining names, not the number of tickets.
+          if(!matches){
+            const n=new Set(names).size, total=n+away;
+            custom.textContent=away&&total<100?n+' / '+total:String(n);
+            if(lang==='ar')custom.dir='ltr';
+          }
         }else if(matches||names.length)note.textContent=matches?lead:defaultList;
         if(matches)roster.dataset.example='1';
       }

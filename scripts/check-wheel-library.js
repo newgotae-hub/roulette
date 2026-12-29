@@ -54,6 +54,15 @@ for(const lang of ALL_LOCALES){
       A.equal(html.includes(asset(file)),suffix==='country-wheel',route+' '+file);
     }
     A.equal(html.includes('id="wc-country-open"'),suffix==='country-wheel');
+    A.equal(html.includes('id="wc-attendance"'),suffix==='student-picker');
+    for(const file of ['/assets/js/wheel-attendance.js','/assets/css/wheel-attendance.css'])A.equal(html.includes(asset(file)),suffix==='student-picker');
+    if(suffix==='student-picker'){
+      const roll=words[lang].attendance;
+      A.deepEqual(config.wheel.attendance,roll);
+      A.ok(roll.length===11&&roll.every(s=>s.trim()),route);
+      A.equal(copy.rosterTitle,roll[8]);A.equal(copy.autoExcludeLabel,roll[9]);
+      A.ok(html.includes('id="wc-attendance-open"')&&html.includes('id="wc-roll-apply"'),route);
+    }
     A.equal(html.includes('id="wc-week"'),suffix==='food-wheel');
     for(const file of ['/assets/js/wheel-week.js','/assets/css/wheel-week.css'])A.equal(html.includes(asset(file)),suffix==='food-wheel');
     if(!suffix){

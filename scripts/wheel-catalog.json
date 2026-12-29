@@ -55,7 +55,7 @@
       [
         "학생",
         "학생 뽑기 룰렛",
-        "출석번호로 뽑거나 번호를 지우고 엑셀에서 학생 이름 한 열을 붙여넣으세요. 한 번 뽑힌 학생은 다음 차례에서 빠집니다."
+        "출석번호를 쓰거나 엑셀에서 이름을 붙여넣으세요. 결석한 학생은 이번 추첨에서 뺄 수 있습니다."
       ],
       [
         "색상",
@@ -107,7 +107,7 @@
     },
     "examples": [
       "쌀국수와 비빔밥 중 하나만 고르려면 두 메뉴만 남기세요. 자주 가는 식당도 한 줄에 하나씩 넣을 수 있습니다.",
-      "결석한 학생의 번호는 먼저 빼세요. 동명이인은 이름 옆에 출석번호를 붙여 두면 누가 뽑혔는지 바로 알 수 있습니다.",
+      "결석자를 표시하면 남은 학생만 룰렛에 올라갑니다. 늦게 온 학생의 체크를 풀어도 이미 뽑혀서 빠진 학생은 돌아오지 않습니다. 동명이인은 이름 옆에 번호를 붙여 주세요.",
       "자물쇠를 눌러 마음에 드는 색을 고정하세요. 새로 뽑으면 나머지 색만 바뀝니다. 색상 코드는 눌러서 복사하거나 다섯 가지 색을 PNG로 저장할 수 있습니다.",
       "한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
       "‘동물 흉내’가 나오면 한 사람이 말없이 흉내 내고 나머지가 동물 이름을 맞힙니다. 정답을 먼저 맞힌 사람이 다음에 돌립니다."
@@ -155,7 +155,20 @@
       "서로 다른 메뉴가 5개 이상 필요합니다. 목록에 더 넣거나 점심·저녁 중에서 고르세요.",
       "메뉴가 5개라 순서만 바꿀 수 있습니다. 하나 더 넣으면 하루만 바꿀 수 있습니다."
     ],
-    "weekExample": "‘5일 메뉴’에서는 월요일부터 금요일까지 겹치지 않게 뽑습니다. 수요일 점심만 바꾸려면 수요일 옆의 ‘바꾸기’를 누르세요."
+    "weekExample": "‘5일 메뉴’에서는 월요일부터 금요일까지 겹치지 않게 뽑습니다. 수요일 점심만 바꾸려면 수요일 옆의 ‘바꾸기’를 누르세요.",
+    "attendance": [
+      "결석자",
+      "결석한 학생을 선택하세요",
+      "모두 출석",
+      "추첨 대상",
+      "명단을 직접 수정하거나 새로고침하면 결석 표시가 사라집니다.",
+      "이름이나 번호 검색",
+      "같은 이름은 한꺼번에 빠집니다. 동명이인은 번호로 구분해 주세요.",
+      "한 명 이상 남겨 주세요.",
+      "명단",
+      "뽑힌 학생 자동 제외",
+      "룰렛"
+    ]
   },
   "en": {
     "ui": [
@@ -213,7 +226,7 @@
       [
         "Students",
         "Random Student Picker",
-        "Use class numbers or clear the list and paste one column of names from Excel. Each pick removes one entry so everyone gets a turn."
+        "Use class numbers or paste names from Excel. Mark absent students to leave them out of the draw."
       ],
       [
         "Colors",
@@ -265,7 +278,7 @@
     },
     "examples": [
       "Deciding between tacos and ramen? Leave just those two lines. For a group meal, remove any dish someone can’t eat before spinning.",
-      "Remove absent students first. Give classmates with the same name different labels, such as Sam 12 and Sam 19, so each turn is clear.",
+      "If a student arrives late, uncheck their name under Absent. Students already picked and removed stay out. Add a class number to distinguish students with the same name.",
       "Lock the colors you want to keep and generate new ones for the remaining slots. Click a code to copy it or save all five colors as a PNG.",
       "Use the two-letter codes for a geography quiz. Have a friend read a code, guess the country, then open its continent below to check.",
       "If you draw “Mime an animal”, act it out without speaking. Whoever guesses the animal first gets the next spin."
@@ -313,7 +326,20 @@
       "Choose at least five different meals. Add more to your list or switch to lunch or dinner.",
       "All five meals are in use. Add a sixth to swap a single day."
     ],
-    "weekExample": "The 5-day menu picks a different meal for each weekday. If Wednesday’s lunch doesn’t work, swap just that day and keep the rest."
+    "weekExample": "The 5-day menu picks a different meal for each weekday. If Wednesday’s lunch doesn’t work, swap just that day and keep the rest.",
+    "attendance": [
+      "Absent",
+      "Who’s absent?",
+      "All present",
+      "Eligible",
+      "Editing the list or reloading this page clears absences.",
+      "Find a name or number",
+      "Matching names are skipped together. Add a number to tell students apart.",
+      "Keep at least one student in the draw.",
+      "Class list",
+      "Skip students already picked",
+      "Wheels"
+    ]
   },
   "ja": {
     "ui": [
@@ -371,7 +397,7 @@
       [
         "生徒",
         "指名ルーレット",
-        "出席番号で指名するか、番号を消してExcelから名前を1列貼り付けます。指名された人は次の抽選から外れます。"
+        "出席番号を使うか、Excelから名前を貼り付けます。欠席者を選ぶと抽選から外せます。"
       ],
       [
         "色",
@@ -423,7 +449,7 @@
     },
     "examples": [
       "カレーかラーメンで迷ったら、2つだけ残して回します。グループで使うときは、食べられない料理を先に外してください。",
-      "欠席者の番号を先に外します。同姓同名の人は名前に出席番号を添えると、誰が当たったか分かります。",
+      "遅れて来た人は「欠席者」でチェックを外すと抽選に加わります。すでに当たって外れた人は戻りません。同姓同名の人は出席番号で区別してください。",
       "残したい色の下にある鍵を押すと、その色を固定してほかの色だけ引き直せます。コードを押すとコピーできます。5色まとめてPNGで保存することもできます。",
       "2文字の国コードを読んで国名を当ててみましょう。下で大陸を開くと、国名とコードを照合できます。",
       "動物のものまねが当たったら、声を出さずに演じます。最初に動物の名前を当てた人が次に回します。"
@@ -471,7 +497,20 @@
       "メニューは5種類以上必要です。候補を増やすか、昼ご飯か晩ご飯を選んでください。",
       "候補が5種類の場合は並べ替えのみです。もう1種類加えると1日分だけ変更できます。"
     ],
-    "weekExample": "「5日分」を押すと、月曜から金曜まで違うメニューを選べます。水曜の昼ご飯だけ変えたいときは、水曜の横の「変更」を押してください。"
+    "weekExample": "「5日分」を押すと、月曜から金曜まで違うメニューを選べます。水曜の昼ご飯だけ変えたいときは、水曜の横の「変更」を押してください。",
+    "attendance": [
+      "欠席者",
+      "欠席者を選んでください",
+      "全員出席",
+      "抽選対象",
+      "名簿を直接編集するかページを再読み込みすると、欠席の印が消えます。",
+      "名前・出席番号で検索",
+      "同じ名前はまとめて除外されます。同姓同名の場合は出席番号を添えてください。",
+      "1人以上残してください。",
+      "名簿",
+      "当たった人を次回から除く",
+      "ほか"
+    ]
   },
   "zh-cn": {
     "ui": [
@@ -529,7 +568,7 @@
       [
         "学生",
         "课堂随机点名转盘",
-        "用学号点名，或清空数字后从Excel粘贴一列姓名。每次抽中的学生会从下一轮移除。"
+        "用学号抽取，或从 Excel 粘贴学生姓名。勾选缺席的学生，即可将其排除。"
       ],
       [
         "颜色",
@@ -581,7 +620,7 @@
     },
     "examples": [
       "在牛肉面和炒饭之间拿不定主意？只留下这两行。和朋友一起吃时，先删掉有人不能吃的菜。",
-      "先删掉请假同学的学号。遇到同名的学生，在姓名后加上学号就能分清。",
+      "迟到的学生到校后，在“缺席”中取消勾选即可。已经抽中并移出的学生不会重新参加。遇到同名学生，请在姓名后加上学号。",
       "点击锁形图标保留喜欢的颜色，再次生成时只会更换其余颜色。点按色值即可复制，也可以把5种颜色一起保存为 PNG 图片。",
       "请朋友读出两位国家代码，试着猜出国名。展开下面各洲的列表就能核对答案。",
       "抽到模仿动物时，只能做动作，不能出声。第一个猜出动物的人来转下一轮。"
@@ -629,7 +668,20 @@
       "至少需要5种不同的菜。请添加更多菜品，或选择午餐或晚餐。",
       "5种菜都已排好，只能调整顺序。再加一种就能单独换一天。"
     ],
-    "weekExample": "点击“五天菜单”，为周一到周五各抽一道不同的菜。只想换周三的午餐时，点击周三旁边的“换一个”。"
+    "weekExample": "点击“五天菜单”，为周一到周五各抽一道不同的菜。只想换周三的午餐时，点击周三旁边的“换一个”。",
+    "attendance": [
+      "缺席",
+      "勾选缺席的学生",
+      "全员到齐",
+      "参与抽取",
+      "直接编辑名单或刷新页面会清除缺席标记。",
+      "搜索姓名或学号",
+      "相同姓名会一并排除。请为同名学生加上学号。",
+      "请至少保留一名学生。",
+      "学生名单",
+      "自动排除已抽中的学生",
+      "转盘"
+    ]
   },
   "zh-tw": {
     "ui": [
@@ -687,7 +739,7 @@
       [
         "學生",
         "課堂隨機點名轉盤",
-        "用座號抽籤，或清空數字後從Excel貼上一欄姓名。抽到的同學下一輪就不會再被抽到。"
+        "用座號抽籤，或從 Excel 貼上學生姓名。勾選缺席的學生，即可將他們排除。"
       ],
       [
         "顏色",
@@ -739,7 +791,7 @@
     },
     "examples": [
       "牛肉麵和滷肉飯選不出來？只留下這兩行。大家一起吃飯時，先刪掉有人不能吃的餐點。",
-      "先移除請假同學的座號。遇到同名的同學，在姓名後加座號就能分辨。",
+      "遲到的學生到班後，在「缺席」中取消勾選即可。已經抽中並移出的學生不會再加入。有同名的學生時，請在姓名後加上座號。",
       "按下鎖頭就能保留喜歡的顏色，重新產生時只會更換其他顏色。點選色碼即可複製，也可以把5種顏色一起存成 PNG 圖片。",
       "請朋友念出兩個字母的國家代碼，試著猜出國名。展開下方各洲的清單就能對答案。",
       "抽到模仿動物時，只能做動作，不能出聲。第一個猜中的人轉下一輪。"
@@ -787,7 +839,20 @@
       "至少要有 5 道不同的菜。請新增餐點，或選擇午餐或晚餐。",
       "5 道菜都已排入，只能調整順序。再加一道就能單獨更換一天。"
     ],
-    "weekExample": "點選「五天菜單」，週一到週五每天都能抽到不同的餐點。只想換週三的午餐，就按週三旁的「換一道」。"
+    "weekExample": "點選「五天菜單」，週一到週五每天都能抽到不同的餐點。只想換週三的午餐，就按週三旁的「換一道」。",
+    "attendance": [
+      "缺席",
+      "勾選缺席的學生",
+      "全員到齊",
+      "參加抽籤",
+      "直接編輯名單或重新整理頁面會清除缺席標記。",
+      "搜尋姓名或座號",
+      "相同姓名會一併排除。請為同名學生加上座號。",
+      "請至少保留一位學生。",
+      "學生名單",
+      "自動排除已抽中的學生",
+      "轉盤"
+    ]
   },
   "es": {
     "ui": [
@@ -845,7 +910,7 @@
       [
         "Alumnos",
         "Ruleta de alumnos",
-        "Usa números de lista o bórralos y pega una columna de nombres de Excel. Cada alumno elegido sale de la lista para que todos participen."
+        "Usa los números de lista o pega los nombres desde Excel. Marca a los ausentes para que no participen en el sorteo."
       ],
       [
         "Colores",
@@ -897,7 +962,7 @@
     },
     "examples": [
       "¿Tacos o pasta? Deja solo esas dos líneas. Si coméis en grupo, quita antes los platos que alguien no pueda comer.",
-      "Quita los números de quienes falten. Si dos alumnos se llaman igual, añade el número de lista junto a cada nombre.",
+      "Si alguien llega tarde, desmarca su nombre en Ausentes. Quienes ya salieron y quedaron fuera no vuelven a entrar. Añade un número si hay dos estudiantes con el mismo nombre.",
       "Usa el candado para conservar los colores que te gusten. Al generar otra paleta solo cambiarán los demás. Pulsa un código para copiarlo o guarda los cinco colores en PNG.",
       "Pide a alguien que lea un código de dos letras y adivina el país. Abre la lista del continente para comprobarlo.",
       "Si te toca imitar a un animal, hazlo sin hablar. La primera persona que lo adivine gira la ruleta."
@@ -945,7 +1010,20 @@
       "Necesitas al menos cinco platos distintos. Añade más a la lista o elige almuerzo o cena.",
       "Los cinco platos ya están en el menú. Añade un sexto para cambiar solo un día."
     ],
-    "weekExample": "Pulsa «5 días» para preparar un menú de lunes a viernes sin repetir platos. Si quieres cambiar solo la comida del miércoles, pulsa «Cambiar» en esa fila."
+    "weekExample": "Pulsa «5 días» para preparar un menú de lunes a viernes sin repetir platos. Si quieres cambiar solo la comida del miércoles, pulsa «Cambiar» en esa fila.",
+    "attendance": [
+      "Ausentes",
+      "¿Quién ha faltado?",
+      "Todos presentes",
+      "En el sorteo",
+      "Al editar la lista o recargar la página se borran las faltas.",
+      "Buscar por nombre o número",
+      "Se excluyen juntos los nombres iguales. Añade el número de lista para distinguirlos.",
+      "Deja al menos a un estudiante en el sorteo.",
+      "Lista de clase",
+      "Excluir a quienes ya salieron",
+      "Ruletas"
+    ]
   },
   "fr": {
     "ui": [
@@ -1003,7 +1081,7 @@
       [
         "Élèves",
         "Tirage au sort des élèves",
-        "Utilisez les numéros de la classe ou effacez-les et collez une colonne de prénoms Excel. Chaque élève tiré sort de la liste pour laisser son tour aux autres."
+        "Utilisez les numéros des élèves ou collez leurs noms depuis Excel. Cochez les absents pour les écarter du tirage."
       ],
       [
         "Couleurs",
@@ -1055,7 +1133,7 @@
     },
     "examples": [
       "Vous hésitez entre une quiche et des pâtes ? Gardez ces deux lignes. Pour un repas à plusieurs, retirez les plats que certains ne peuvent pas manger.",
-      "Retirez les numéros des absents. Si deux élèves portent le même prénom, ajoutez leur numéro à côté du prénom.",
+      "Si un élève arrive en retard, décochez son nom dans Absents. Les élèves déjà tirés au sort et retirés restent hors du tirage. Ajoutez un numéro pour distinguer les homonymes.",
       "Cliquez sur le cadenas pour garder une couleur. Seules les autres changeront au prochain tirage. Cliquez sur un code pour le copier ou enregistrez la palette en PNG.",
       "Demandez à un ami de lire un code à deux lettres et devinez le pays. Dépliez le continent pour vérifier la réponse.",
       "Si vous devez imiter un animal, mimez-le en silence. La première personne qui le reconnaît tourne la roue."
@@ -1103,7 +1181,20 @@
       "Il faut au moins cinq plats différents. Ajoutez des plats ou choisissez le déjeuner ou le dîner.",
       "Les cinq plats sont déjà au menu. Ajoutez-en un sixième pour pouvoir changer un seul jour."
     ],
-    "weekExample": "Avec « 5 jours », tirez un plat différent pour chaque jour de la semaine, du lundi au vendredi. Pour remplacer le déjeuner du mercredi, cliquez sur « Changer » sur sa ligne."
+    "weekExample": "Avec « 5 jours », tirez un plat différent pour chaque jour de la semaine, du lundi au vendredi. Pour remplacer le déjeuner du mercredi, cliquez sur « Changer » sur sa ligne.",
+    "attendance": [
+      "Absents",
+      "Qui est absent ?",
+      "Tous présents",
+      "En lice",
+      "Modifier la liste ou recharger la page efface les absences.",
+      "Chercher un nom ou un numéro",
+      "Les noms identiques sont exclus ensemble. Ajoutez un numéro pour les distinguer.",
+      "Gardez au moins un élève dans le tirage.",
+      "Élèves",
+      "Retirer les élèves déjà tirés au sort",
+      "Roues"
+    ]
   },
   "de": {
     "ui": [
@@ -1161,7 +1252,7 @@
       [
         "Klasse",
         "Zufällige Schülerauswahl",
-        "Nutze die Nummern der Klassenliste oder lösche sie und füge eine Namensspalte aus Excel ein. Wer dran war, scheidet für die nächste Runde aus."
+        "Nutze die Nummern der Klassenliste oder füge Namen aus Excel ein. Markiere alle, die heute fehlen."
       ],
       [
         "Farben",
@@ -1213,7 +1304,7 @@
     },
     "examples": [
       "Döner oder Pasta? Lass nur diese beiden Zeilen stehen. Wenn ihr zusammen esst, streicht vorher alle Gerichte, die jemand nicht essen kann.",
-      "Entferne zuerst die Nummern der Abwesenden. Bei gleichen Namen hilft die Nummer aus der Klassenliste direkt hinter dem Namen.",
+      "Wer später kommt, kann über „Fehlende“ wieder teilnehmen. Entferne dazu das Häkchen. Bereits gezogene und entfernte Namen bleiben draußen. Unterscheide gleiche Namen mit einer Nummer.",
       "Mit dem Schloss hältst du eine Farbe fest. Beim nächsten Klick ändern sich nur die übrigen Farben. Kopiere einen Farbcode per Klick oder speichere alle fünf Farben als PNG.",
       "Lass dir einen Ländercode mit zwei Buchstaben vorlesen und rate das Land. Klappe den Kontinent auf, um die Antwort zu prüfen.",
       "Wenn du ein Tier nachmachen sollst, darfst du dabei nicht sprechen. Wer das Tier zuerst errät, dreht als Nächstes."
@@ -1261,7 +1352,20 @@
       "Du brauchst mindestens fünf verschiedene Gerichte. Ergänze die Liste oder wähle Mittagessen oder Abendessen.",
       "Alle fünf Gerichte sind vergeben. Mit einem sechsten kannst du einen einzelnen Tag ändern."
     ],
-    "weekExample": "Mit „5 Tage“ bekommt jeder Wochentag von Montag bis Freitag ein anderes Gericht. Passt das Essen am Mittwoch nicht, wähle in dieser Zeile „Tauschen“."
+    "weekExample": "Mit „5 Tage“ bekommt jeder Wochentag von Montag bis Freitag ein anderes Gericht. Passt das Essen am Mittwoch nicht, wähle in dieser Zeile „Tauschen“.",
+    "attendance": [
+      "Fehlende",
+      "Wer fehlt heute?",
+      "Alle da",
+      "Im Lostopf",
+      "Beim Bearbeiten der Liste oder Neuladen der Seite gehen die Markierungen verloren.",
+      "Name oder Nummer suchen",
+      "Gleiche Namen werden gemeinsam entfernt. Ergänze bei Bedarf eine Nummer.",
+      "Mindestens eine Person muss übrig bleiben.",
+      "Klassenliste",
+      "Gezogene Namen entfernen",
+      "Räder"
+    ]
   },
   "pt-br": {
     "ui": [
@@ -1319,7 +1423,7 @@
       [
         "Alunos",
         "Roleta de alunos",
-        "Use os números da chamada ou apague a lista e cole uma coluna de nomes do Excel. Quem já saiu fica de fora para todos terem a vez."
+        "Use os números da chamada ou cole os nomes do Excel. Marque os alunos ausentes para deixá-los fora do sorteio."
       ],
       [
         "Cores",
@@ -1371,7 +1475,7 @@
     },
     "examples": [
       "Feijoada ou macarrão? Deixe só essas duas linhas. Para comer em grupo, tire antes os pratos que alguém não pode comer.",
-      "Retire os números de quem faltou. Para distinguir alunos com o mesmo nome, acrescente o número da chamada ao lado do nome.",
+      "Se alguém chegar atrasado, desmarque o nome em Ausentes. Quem já foi sorteado e retirado continua fora. Diferencie alunos com o mesmo nome pelo número da chamada.",
       "Use o cadeado para manter as cores de que você gostou. Só as outras vão mudar no próximo sorteio. Toque em um código para copiá-lo ou salve a paleta em PNG.",
       "Peça a alguém que leia um código de duas letras e adivinhe o país. Abra a lista do continente para conferir.",
       "Se cair a imitação de um animal, faça a mímica sem falar. Quem acertar primeiro gira a roleta."
@@ -1419,7 +1523,20 @@
       "Escolha pelo menos cinco pratos diferentes. Adicione opções ou selecione almoço ou jantar.",
       "Os cinco pratos já estão no cardápio. Adicione mais um para trocar só um dia."
     ],
-    "weekExample": "Em “5 dias”, sorteie um prato diferente para cada dia de segunda a sexta. Para mudar apenas o almoço de quarta, toque em “Trocar” nessa linha."
+    "weekExample": "Em “5 dias”, sorteie um prato diferente para cada dia de segunda a sexta. Para mudar apenas o almoço de quarta, toque em “Trocar” nessa linha.",
+    "attendance": [
+      "Ausentes",
+      "Quem faltou?",
+      "Todos presentes",
+      "No sorteio",
+      "Editar a lista ou recarregar a página apaga as marcações de ausência.",
+      "Buscar nome ou número",
+      "Nomes iguais saem juntos. Acrescente o número da chamada para diferenciá-los.",
+      "Mantenha pelo menos um aluno no sorteio.",
+      "Turma",
+      "Retirar quem já foi sorteado",
+      "Roletas"
+    ]
   },
   "it": {
     "ui": [
@@ -1477,7 +1594,7 @@
       [
         "Alunni",
         "Ruota degli alunni",
-        "Usa i numeri del registro oppure cancellali e incolla una colonna di nomi da Excel. Chi è già uscito lascia il turno agli altri."
+        "Usa i numeri di registro o incolla i nomi da Excel. Segna gli assenti per escluderli dal sorteggio."
       ],
       [
         "Colori",
@@ -1529,7 +1646,7 @@
     },
     "examples": [
       "Pasta o pizza? Lascia solo queste due righe. Se mangiate insieme, togli prima i piatti che qualcuno non può mangiare.",
-      "Togli i numeri degli assenti. Se due alunni hanno lo stesso nome, aggiungi accanto il numero di registro.",
+      "Se qualcuno arriva in ritardo, togli la spunta al suo nome in Assenti. Chi è già stato estratto e rimosso resta fuori. Aggiungi il numero di registro per distinguere gli omonimi.",
       "Usa il lucchetto per mantenere i colori che preferisci. Al prossimo giro cambieranno solo gli altri. Tocca un codice per copiarlo o salva i cinque colori in PNG.",
       "Fatti leggere un codice di due lettere e indovina il paese. Apri la lista del continente per controllare la risposta.",
       "Se devi imitare un animale, fallo senza parlare. Chi indovina per primo gira la ruota."
@@ -1577,7 +1694,20 @@
       "Servono almeno cinque piatti diversi. Aggiungi altri piatti o scegli il pranzo o la cena.",
       "Tutti e cinque i piatti sono già in menù. Aggiungine un sesto per cambiare un solo giorno."
     ],
-    "weekExample": "Scegli «5 giorni» per estrarre cinque piatti diversi, uno per ogni giorno da lunedì a venerdì. Per sostituire solo il pranzo di mercoledì premi «Cambia» sulla sua riga."
+    "weekExample": "Scegli «5 giorni» per estrarre cinque piatti diversi, uno per ogni giorno da lunedì a venerdì. Per sostituire solo il pranzo di mercoledì premi «Cambia» sulla sua riga.",
+    "attendance": [
+      "Assenti",
+      "Chi è assente?",
+      "Tutti presenti",
+      "In gioco",
+      "Se modifichi la lista o ricarichi la pagina, le assenze si azzerano.",
+      "Cerca nome o numero",
+      "I nomi uguali vengono esclusi insieme. Aggiungi un numero per distinguerli.",
+      "Lascia almeno uno studente in lista.",
+      "Classe",
+      "Escludi chi è già stato estratto",
+      "Ruote"
+    ]
   },
   "nl": {
     "ui": [
@@ -1635,7 +1765,7 @@
       [
         "Leerlingen",
         "Willekeurige leerling kiezen",
-        "Gebruik klasnummers of wis ze en plak een kolom met namen uit Excel. Wie aan de beurt is geweest, valt af voor de volgende ronde."
+        "Gebruik de nummers van de klaslijst of plak namen uit Excel. Vink afwezige leerlingen aan om ze over te slaan."
       ],
       [
         "Kleuren",
@@ -1687,7 +1817,7 @@
     },
     "examples": [
       "Een tosti of soep? Laat alleen die twee regels staan. Eten jullie samen, haal dan eerst weg wat iemand niet kan eten.",
-      "Haal eerst de nummers van afwezige leerlingen weg. Zet bij gelijke namen het nummer uit de klassenlijst achter de naam.",
+      "Komt een leerling later binnen? Haal dan het vinkje bij Afwezig weg. Eerder gekozen en verwijderde leerlingen blijven buiten de loting. Zet een nummer achter gelijke namen.",
       "Zet je favoriete kleuren vast met het slotje. Bij de volgende trekking veranderen alleen de andere kleuren. Tik op een code om die te kopiëren of bewaar alle vijf kleuren als PNG.",
       "Laat iemand een landcode van twee letters voorlezen en raad het land. Klap het werelddeel open om het antwoord te controleren.",
       "Beeld een dier uit zonder te praten. Wie het als eerste raadt, mag daarna draaien."
@@ -1735,7 +1865,20 @@
       "Je hebt minstens vijf verschillende gerechten nodig. Vul de lijst aan of kies lunch of avondeten.",
       "Alle vijf gerechten staan al op het menu. Voeg een zesde toe om één dag te kunnen wisselen."
     ],
-    "weekExample": "Met ‘5 dagen’ loot je van maandag tot en met vrijdag elke dag een ander gerecht. Wil je alleen de lunch op woensdag vervangen? Kies ‘Wisselen’ op die regel."
+    "weekExample": "Met ‘5 dagen’ loot je van maandag tot en met vrijdag elke dag een ander gerecht. Wil je alleen de lunch op woensdag vervangen? Kies ‘Wisselen’ op die regel.",
+    "attendance": [
+      "Afwezig",
+      "Wie is er afwezig?",
+      "Iedereen is er",
+      "Doen mee",
+      "Als je de lijst bewerkt of de pagina vernieuwt, vervallen de vinkjes.",
+      "Zoek op naam of nummer",
+      "Gelijke namen vallen samen af. Voeg een nummer toe om ze te onderscheiden.",
+      "Laat minstens één leerling meedoen.",
+      "Klaslijst",
+      "Gekozen leerlingen overslaan",
+      "Wielen"
+    ]
   },
   "ru": {
     "ui": [
@@ -1793,7 +1936,7 @@
       [
         "Ученики",
         "Случайный выбор ученика",
-        "Используйте номера по журналу или удалите их и вставьте столбец имён из Excel. Выбранный ученик выбывает, чтобы очередь дошла до всех."
+        "Используйте номера по журналу или вставьте имена из Excel. Отметьте тех, кого нет, чтобы пропустить их при выборе."
       ],
       [
         "Цвета",
@@ -1845,7 +1988,7 @@
     },
     "examples": [
       "Борщ или пельмени? Оставьте только эти две строки. Если едите вместе, сначала уберите блюда, которые кому-то нельзя.",
-      "Уберите номера отсутствующих. Если у учеников одинаковые имена, добавьте к имени номер по журналу.",
+      "Если ученик опоздал, снимите отметку в разделе «Кого нет». Уже выбранные и исключённые ученики в список не вернутся. Чтобы различать тёзок, добавьте номера по журналу.",
       "Нажмите на замок под цветом, который хотите оставить. При следующем подборе изменятся только остальные цвета. Нажмите на код, чтобы скопировать его, или сохраните палитру в PNG.",
       "Пусть друг прочитает код из двух букв, а вы угадайте страну. Раскройте список по континенту и проверьте ответ.",
       "Если выпало задание изобразить животное, покажите его без слов. Кто первым угадает, крутит колесо следующим."
@@ -1893,7 +2036,20 @@
       "Нужно хотя бы пять разных блюд. Дополните список или выберите обед либо ужин.",
       "Все пять блюд уже в меню. Добавьте шестое, чтобы заменить блюдо только на один день."
     ],
-    "weekExample": "Нажмите «5 дней», чтобы составить меню без повторов с понедельника по пятницу. Чтобы поменять только обед в среду, нажмите «Заменить» в строке среды."
+    "weekExample": "Нажмите «5 дней», чтобы составить меню без повторов с понедельника по пятницу. Чтобы поменять только обед в среду, нажмите «Заменить» в строке среды.",
+    "attendance": [
+      "Кого нет",
+      "Кто отсутствует?",
+      "Все на месте",
+      "В розыгрыше",
+      "При правке списка или обновлении страницы отметки сбросятся.",
+      "Поиск по имени или номеру",
+      "Одинаковые имена исключаются вместе. Добавьте номера, чтобы их различать.",
+      "Оставьте хотя бы одного ученика.",
+      "Список класса",
+      "Исключать выбранных учеников",
+      "Ещё"
+    ]
   },
   "tr": {
     "ui": [
@@ -1951,7 +2107,7 @@
       [
         "Öğrenci",
         "Rastgele öğrenci seçme çarkı",
-        "Sınıf numaralarını kullanın veya silip Excel’den bir sütun ad yapıştırın. Seçilen öğrenci listeden çıkar ve sıra diğerlerine geçer."
+        "Sınıf numaralarını kullanın veya adları Excel’den yapıştırın. Derste olmayan öğrencileri işaretleyerek çekiliş dışında bırakın."
       ],
       [
         "Renkler",
@@ -2003,7 +2159,7 @@
     },
     "examples": [
       "Döner mi mantı mı? Yalnızca bu iki satırı bırakın. Birlikte yiyecekseniz önce gruptan birinin yiyemediği yemekleri çıkarın.",
-      "Gelmeyen öğrencilerin numaralarını silin. Aynı adı taşıyan öğrencileri ayırt etmek için adlarının yanına okul numaralarını ekleyin.",
+      "Geç gelen öğrencinin adının yanındaki işareti Yoklama bölümünden kaldırın. Daha önce seçilip çıkarılan öğrenciler listeye geri dönmez. Adları aynı olanlar için numara ekleyin.",
       "Beğendiğiniz renkleri kilitleyin. Tekrar seçim yaptığınızda yalnızca diğer renkler değişir. Kopyalamak için koda dokunun veya beş rengi PNG olarak kaydedin.",
       "Bir arkadaşınız iki harfli kodu okusun, siz ülkeyi tahmin edin. Kontrol etmek için aşağıdaki kıta listesini açın.",
       "Hayvan taklidi çıkarsa konuşmadan canlandırın. Hayvanı ilk bilen çarkı çevirir."
@@ -2051,7 +2207,20 @@
       "En az beş farklı yemek gerekiyor. Listeye yemek ekleyin veya öğle ya da akşam yemeğini seçin.",
       "Beş yemeğin tümü menüde. Tek bir günü değiştirmek için altıncı bir yemek ekleyin."
     ],
-    "weekExample": "“5 gün” seçeneğiyle pazartesiden cumaya her gün için farklı bir yemek seçin. Yalnızca çarşamba öğle yemeğini değiştirmek için o satırdaki “Değiştir” düğmesine basın."
+    "weekExample": "“5 gün” seçeneğiyle pazartesiden cumaya her gün için farklı bir yemek seçin. Yalnızca çarşamba öğle yemeğini değiştirmek için o satırdaki “Değiştir” düğmesine basın.",
+    "attendance": [
+      "Yoklama",
+      "Kimler yok?",
+      "Herkes burada",
+      "Çekilişte",
+      "Listeyi düzenlediğinizde veya sayfayı yenilediğinizde işaretler silinir.",
+      "Ad veya numara ara",
+      "Aynı adlar birlikte çıkarılır. Ayırt etmek için öğrenci numarasını ekleyin.",
+      "En az bir öğrenci bırakın.",
+      "Sınıf listesi",
+      "Seçilen öğrencileri çıkar",
+      "Çarklar"
+    ]
   },
   "id": {
     "ui": [
@@ -2109,7 +2278,7 @@
       [
         "Siswa",
         "Acak nama siswa",
-        "Pakai nomor absen atau hapus nomor dan tempel satu kolom nama dari Excel. Siswa yang terpilih keluar dari daftar agar semua mendapat giliran."
+        "Gunakan nomor absen atau tempel nama dari Excel. Centang siswa yang tidak hadir agar tidak ikut undian."
       ],
       [
         "Warna",
@@ -2161,7 +2330,7 @@
     },
     "examples": [
       "Nasi goreng atau soto? Sisakan dua baris itu saja. Jika makan bersama, coret dulu hidangan yang tidak bisa dimakan salah satu anggota kelompok.",
-      "Hapus nomor siswa yang tidak hadir. Jika ada nama yang sama, tambahkan nomor absen di samping nama masing-masing.",
+      "Jika ada siswa yang terlambat, hapus centang di samping namanya di menu Absen. Siswa yang sudah terpilih dan dikeluarkan tetap tidak ikut. Bedakan nama yang sama dengan nomor absen.",
       "Ketuk ikon gembok untuk mempertahankan warna yang Anda suka. Saat diacak lagi, hanya warna lain yang berubah. Ketuk kode untuk menyalinnya atau simpan palet sebagai PNG.",
       "Minta teman membacakan kode dua huruf lalu tebak negaranya. Buka daftar benua untuk memeriksa jawaban.",
       "Jika diminta menirukan hewan, peragakan tanpa bersuara. Orang pertama yang menebak dengan benar mendapat giliran memutar roda."
@@ -2209,7 +2378,20 @@
       "Perlu setidaknya lima hidangan berbeda. Tambahkan pilihan atau pilih menu makan siang atau malam.",
       "Kelima hidangan sudah dipakai. Tambahkan satu lagi untuk mengganti menu satu hari saja."
     ],
-    "weekExample": "Pilih “5 hari” untuk mengundi hidangan berbeda setiap hari dari Senin sampai Jumat. Untuk mengganti makan siang hari Rabu saja, tekan “Ganti” pada baris Rabu."
+    "weekExample": "Pilih “5 hari” untuk mengundi hidangan berbeda setiap hari dari Senin sampai Jumat. Untuk mengganti makan siang hari Rabu saja, tekan “Ganti” pada baris Rabu.",
+    "attendance": [
+      "Absen",
+      "Siapa yang tidak hadir?",
+      "Semua hadir",
+      "Ikut undian",
+      "Mengedit daftar atau memuat ulang halaman akan menghapus tanda absen.",
+      "Cari nama atau nomor",
+      "Nama yang sama disisihkan bersama. Tambahkan nomor absen untuk membedakannya.",
+      "Sisakan setidaknya satu siswa.",
+      "Daftar siswa",
+      "Lewati siswa yang sudah terpilih",
+      "Roda"
+    ]
   },
   "vi": {
     "ui": [
@@ -2267,7 +2449,7 @@
       [
         "Học sinh",
         "Gọi tên học sinh ngẫu nhiên",
-        "Dùng số thứ tự hoặc xóa các số rồi dán một cột tên từ Excel. Bạn đã được gọi sẽ ra khỏi danh sách để nhường lượt cho các bạn khác."
+        "Dùng số thứ tự trong lớp hoặc dán tên từ Excel. Đánh dấu học sinh vắng mặt để bỏ qua khi quay."
       ],
       [
         "Màu",
@@ -2319,7 +2501,7 @@
     },
     "examples": [
       "Phở hay cơm tấm? Chỉ giữ lại hai dòng đó. Nếu đi ăn cùng nhóm, hãy bỏ trước những món có người không ăn được.",
-      "Bỏ số thứ tự của những bạn vắng mặt. Nếu trùng tên, hãy thêm số thứ tự của từng bạn sau tên.",
+      "Nếu học sinh đến muộn, hãy bỏ dấu chọn bên cạnh tên trong mục Vắng. Những học sinh đã được chọn và loại khỏi danh sách sẽ không tự động tham gia lại. Thêm số thứ tự để phân biệt các em trùng tên.",
       "Nhấn biểu tượng ổ khóa để giữ màu bạn thích. Lần sau chỉ những màu còn lại thay đổi. Nhấn vào mã màu để sao chép hoặc lưu cả 5 màu dưới dạng PNG.",
       "Nhờ một người đọc mã gồm hai chữ cái rồi đoán tên nước. Mở danh sách theo châu lục để kiểm tra đáp án.",
       "Nếu phải bắt chước một con vật, hãy diễn tả bằng động tác và không phát ra tiếng. Ai đoán đúng đầu tiên sẽ quay tiếp."
@@ -2367,7 +2549,20 @@
       "Cần ít nhất năm món khác nhau. Hãy thêm món hoặc chọn bữa trưa hay bữa tối.",
       "Cả năm món đều đã có trong thực đơn. Thêm món thứ sáu để đổi riêng một ngày."
     ],
-    "weekExample": "Chọn “5 ngày” để mỗi ngày từ thứ Hai đến thứ Sáu có một món khác nhau. Nếu chỉ muốn thay bữa trưa thứ Tư, hãy nhấn “Đổi món” ở dòng thứ Tư."
+    "weekExample": "Chọn “5 ngày” để mỗi ngày từ thứ Hai đến thứ Sáu có một món khác nhau. Nếu chỉ muốn thay bữa trưa thứ Tư, hãy nhấn “Đổi món” ở dòng thứ Tư.",
+    "attendance": [
+      "Vắng",
+      "Hôm nay ai vắng?",
+      "Có mặt đủ",
+      "Tham gia",
+      "Các dấu chọn sẽ mất khi bạn sửa danh sách hoặc tải lại trang.",
+      "Tìm theo tên hoặc số thứ tự",
+      "Các tên trùng nhau sẽ bị loại cùng lúc. Thêm số thứ tự để phân biệt.",
+      "Hãy giữ lại ít nhất một học sinh.",
+      "Danh sách lớp",
+      "Bỏ qua học sinh đã được chọn",
+      "Thêm"
+    ]
   },
   "ar": {
     "ui": [
@@ -2425,7 +2620,7 @@
       [
         "طلاب",
         "عجلة اختيار الطلاب",
-        "استخدم أرقام الطلاب أو احذفها والصق عمود أسماء من Excel. يُستبعد كل طالب يقع عليه الاختيار حتى يأتي دور الجميع."
+        "استخدم أرقام الطلاب أو الصق الأسماء من Excel. ضع علامة بجانب كل طالب غائب لاستبعاده من القرعة."
       ],
       [
         "ألوان",
@@ -2477,7 +2672,7 @@
     },
     "examples": [
       "شاورما أم كبسة؟ اترك هذين السطرين فقط. إذا كنتم ستأكلون معًا فاحذف أولًا الأطباق التي لا يستطيع أحدكم تناولها.",
-      "احذف أرقام الغائبين أولًا. إذا تشابه اسمان فأضف رقم كل طالب بجانب اسمه لتمييزه.",
+      "إذا حضر طالب متأخرًا، فأزل العلامة بجانب اسمه في قائمة الغياب. لن يعود إلى القرعة من سبق اختيارهم واستبعادهم. أضف أرقام الطلاب للتمييز بين الأسماء المتطابقة.",
       "اضغط على القفل للاحتفاظ باللون الذي يعجبك. عند توليد لوحة جديدة ستتغير الألوان الأخرى فقط. اضغط على الرمز لنسخه أو احفظ الألوان الخمسة في صورة PNG.",
       "اطلب من صديق قراءة رمز من حرفين وحاول تخمين الدولة. افتح قائمة القارة للتحقق من إجابتك.",
       "إذا طُلب منك تقليد حيوان فمثّله دون كلام. أول من يعرف الحيوان يدير العجلة في الجولة التالية."
@@ -2525,7 +2720,20 @@
       "تحتاج إلى خمسة أطباق مختلفة على الأقل. أضف أطباقًا أو اختر قائمة الغداء أو العشاء.",
       "استُخدمت الأطباق الخمسة كلها. أضف طبقًا سادسًا لتبديل طبق يوم واحد فقط."
     ],
-    "weekExample": "اختر «٥ أيام» للحصول على طبق مختلف لكل يوم من الاثنين إلى الجمعة. لتغيير غداء الأربعاء فقط، اضغط على «تبديل» في سطر الأربعاء."
+    "weekExample": "اختر «٥ أيام» للحصول على طبق مختلف لكل يوم من الاثنين إلى الجمعة. لتغيير غداء الأربعاء فقط، اضغط على «تبديل» في سطر الأربعاء.",
+    "attendance": [
+      "الغياب",
+      "من غاب اليوم؟",
+      "الجميع حاضر",
+      "في القرعة",
+      "تُمسح علامات الغياب عند تعديل القائمة أو إعادة تحميل الصفحة.",
+      "ابحث بالاسم أو الرقم",
+      "تُستبعد الأسماء المتطابقة معًا. أضف رقم كل طالب للتمييز بينها.",
+      "أبقِ طالبًا واحدًا على الأقل في القرعة.",
+      "قائمة الصف",
+      "استبعاد من سبق اختيارهم",
+      "المزيد"
+    ]
   },
   "hi": {
     "ui": [
@@ -2583,7 +2791,7 @@
       [
         "विद्यार्थी",
         "कक्षा में नाम चुनें",
-        "रोल नंबर इस्तेमाल करें या उन्हें हटाकर Excel से नामों का एक कॉलम पेस्ट करें। जिसका नाम निकलेगा वह अगली बारी में शामिल नहीं होगा।"
+        "रोल नंबर इस्तेमाल करें या Excel से नाम पेस्ट करें। जो आज नहीं आए हैं, उनके नाम पर निशान लगाएँ ताकि वे न चुने जाएँ।"
       ],
       [
         "रंग",
@@ -2635,7 +2843,7 @@
     },
     "examples": [
       "डोसा या राजमा? बस ये दो लाइनें रहने दें। साथ खाना हो तो पहले वे व्यंजन हटा दें जो कोई नहीं खा सकता।",
-      "पहले अनुपस्थित छात्रों के रोल नंबर हटाएँ। अगर दो नाम एक जैसे हैं तो हर नाम के आगे रोल नंबर लिखें।",
+      "देर से आने वाले विद्यार्थी के नाम से “अनुपस्थित” का निशान हटा दें। पहले चुने और हटाए गए विद्यार्थी सूची में वापस नहीं आएँगे। एक जैसे नामों में फ़र्क करने के लिए रोल नंबर जोड़ें।",
       "पसंद का रंग रखने के लिए ताले पर टैप करें। अगली बार सिर्फ़ बाकी रंग बदलेंगे। कोड कॉपी करने के लिए उस पर टैप करें या पाँचों रंगों को PNG में सेव करें।",
       "किसी दोस्त से दो अक्षरों का कोड पढ़ने को कहें और देश का नाम बताएँ। जवाब जाँचने के लिए महाद्वीप की सूची खोलें।",
       "जानवर की नकल करने की बारी आए तो बिना बोले अभिनय करें। जो पहले सही नाम बताए, वही अगली बार पहिया घुमाए।"
@@ -2683,7 +2891,20 @@
       "कम से कम पाँच अलग व्यंजन चाहिए। सूची में और व्यंजन जोड़ें या दोपहर या रात का खाना चुनें।",
       "पाँचों व्यंजन इस्तेमाल हो गए हैं। सिर्फ़ एक दिन का खाना बदलने के लिए एक और व्यंजन जोड़ें।"
     ],
-    "weekExample": "“5 दिन” से सोमवार से शुक्रवार तक हर दिन के लिए एक अलग व्यंजन चुनें। सिर्फ़ बुधवार का खाना बदलना हो तो उसी पंक्ति में “बदलें” दबाएँ।"
+    "weekExample": "“5 दिन” से सोमवार से शुक्रवार तक हर दिन के लिए एक अलग व्यंजन चुनें। सिर्फ़ बुधवार का खाना बदलना हो तो उसी पंक्ति में “बदलें” दबाएँ।",
+    "attendance": [
+      "अनुपस्थित",
+      "आज कौन अनुपस्थित है?",
+      "सभी उपस्थित",
+      "चयन में शामिल",
+      "सूची बदलने या पेज दोबारा लोड करने पर अनुपस्थिति के निशान हट जाते हैं।",
+      "नाम या रोल नंबर खोजें",
+      "एक जैसे नाम एक साथ हटेंगे। पहचान के लिए नाम के साथ रोल नंबर लिखें।",
+      "कम से कम एक विद्यार्थी को शामिल रखें।",
+      "कक्षा सूची",
+      "चुने गए विद्यार्थियों को हटाएँ",
+      "और"
+    ]
   },
   "th": {
     "ui": [
@@ -2741,7 +2962,7 @@
       [
         "นักเรียน",
         "วงล้อสุ่มชื่อนักเรียน",
-        "ใช้เลขที่หรือลบตัวเลขแล้ววางรายชื่อหนึ่งคอลัมน์จาก Excel คนที่ถูกเลือกจะออกจากรายการเพื่อให้ทุกคนได้มีโอกาส"
+        "ใช้เลขที่หรือวางรายชื่อจาก Excel แล้วติ๊กชื่อนักเรียนที่ขาดเรียนเพื่อข้ามชื่อเหล่านั้นตอนสุ่ม"
       ],
       [
         "สี",
@@ -2793,7 +3014,7 @@
     },
     "examples": [
       "ข้าวมันไก่หรือผัดไทยดี ลองเหลือแค่สองบรรทัดนี้ ถ้ากินด้วยกันหลายคน ให้ลบเมนูที่มีคนกินไม่ได้ออกก่อน",
-      "ลบเลขที่ของนักเรียนที่ขาดเรียนก่อน ถ้ามีชื่อซ้ำกันให้ใส่เลขที่ต่อท้ายชื่อเพื่อแยกแต่ละคน",
+      "หากนักเรียนมาสาย ให้เอาเครื่องหมายถูกหน้าชื่อออกในเมนูขาดเรียน นักเรียนที่สุ่มได้และนำออกไปแล้วจะไม่กลับเข้ามา หากมีชื่อซ้ำกันให้ใส่เลขที่กำกับ",
       "กดรูปแม่กุญแจเพื่อล็อกสีที่ชอบ เมื่อสุ่มใหม่จะเปลี่ยนเฉพาะสีที่ไม่ได้ล็อก แตะรหัสสีเพื่อคัดลอก หรือบันทึกทั้งห้าสีเป็นภาพ PNG",
       "ให้เพื่อนอ่านรหัสประเทศสองตัวอักษรแล้วลองทายชื่อประเทศ เปิดรายชื่อในแต่ละทวีปเพื่อตรวจคำตอบ",
       "หากต้องเลียนแบบสัตว์ ให้แสดงท่าทางโดยไม่ออกเสียง คนที่ทายถูกก่อนจะได้หมุนวงล้อครั้งต่อไป"
@@ -2841,6 +3062,19 @@
       "ต้องมีอย่างน้อย 5 เมนูที่ไม่ซ้ำกัน เพิ่มเมนูหรือเลือกมื้อกลางวันหรือมื้อเย็น",
       "ใช้ครบทั้ง 5 เมนูแล้ว เพิ่มอีกหนึ่งเมนูเพื่อเปลี่ยนเฉพาะวันได้"
     ],
-    "weekExample": "กด “5 วัน” เพื่อสุ่มเมนูไม่ซ้ำกันตั้งแต่วันจันทร์ถึงวันศุกร์ ถ้าอยากเปลี่ยนแค่มื้อกลางวันวันพุธ ให้กด “เปลี่ยน” ที่แถววันพุธ"
+    "weekExample": "กด “5 วัน” เพื่อสุ่มเมนูไม่ซ้ำกันตั้งแต่วันจันทร์ถึงวันศุกร์ ถ้าอยากเปลี่ยนแค่มื้อกลางวันวันพุธ ให้กด “เปลี่ยน” ที่แถววันพุธ",
+    "attendance": [
+      "ขาดเรียน",
+      "วันนี้ใครขาดเรียนบ้าง",
+      "มาครบทุกคน",
+      "ร่วมสุ่ม",
+      "การแก้ไขรายชื่อหรือโหลดหน้าใหม่จะล้างเครื่องหมายขาดเรียน",
+      "ค้นหาชื่อหรือเลขที่",
+      "ชื่อที่ซ้ำกันจะถูกข้ามพร้อมกัน ให้ใส่เลขที่กำกับเพื่อแยกแต่ละคน",
+      "ต้องเหลือนักเรียนอย่างน้อย 1 คน",
+      "รายชื่อ",
+      "ข้ามนักเรียนที่สุ่มได้แล้ว",
+      "อื่น ๆ"
+    ]
   }
 }

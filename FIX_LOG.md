@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Handle class absences separately from drawn names in 18 student pickers
+
+- Search by name or number and skip matching rows as a group. The open tab holds absences separately from automatic winner removals. Rejoining restores eligible tickets only, preserves remaining order and keeps history. Editing the list or reloading clears those marks. Public links and named saves do not include parked rows.
+- Checked 54 views at 320, 390 and 1280 px (3,402 assertions), 18 real single draws (306), four series (68), and duplicate and exhausted roster recovery in four languages (80). Inspected compact Japanese and RTL Arabic. Shared library, session file, drawing, analytics, SEO, asset and ad checks passed. Only the 18 student pages changed copy.
+
 ### Separate successful wheel actions from real draws in GA4
 
 - Count the first successful public-link copy, native share handoff, roster paste/save/open, completed trial, menu creation/copy, palette creation/color copy and country-list application per document. Scope signals to their wheel, handle delayed tag loading and keep the existing opt-out, QA and visit window. No user content or extra local identifiers are attached. Update all 18 privacy notices.
