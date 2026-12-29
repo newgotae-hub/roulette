@@ -16,17 +16,26 @@
   let running=false,rotation=0,remove=-1;
   const ready=demo?data.trial:data.spin;
   label.textContent=ready;
+  function labelInk(hex){
+    const [r,g,b]=hex.slice(1).match(/../g).map(pair=>{
+      const v=parseInt(pair,16)/255;
+      return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+    });
+    const light=.2126*r+.7152*g+.0722*b;
+    return light<.179?'#fff':light<.24?'#000':'#131c2d';
+  }
   function paint(){
     ctx.clearRect(0,0,800,800);ctx.save();ctx.translate(400,400);
     const unit=2*Math.PI/entries.length;
     for(const [i,name] of entries.entries()){
       ctx.save();ctx.rotate(i*unit-Math.PI/2);
-      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,310,-unit/2,unit/2);ctx.closePath();
-      ctx.fillStyle=wheel.colors?.[name]||(!i?'#c1d6ed':i%2?'#edf2f8':'#dbe3ed');
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,399,-unit/2,unit/2);ctx.closePath();
+      const fill=wheel.colors?.[name]||(!i?'#c1d6ed':i%2?'#edf2f8':'#dbe3ed');
+      ctx.fillStyle=fill;
       ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=entries.length>40?1:3;ctx.stroke();
       if(entries.length<=36){
         ctx.translate(350,0);ctx.rotate(Math.PI/2);ctx.font='600 '+(entries.length>24?23:31)+'px system-ui';
-        ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle='#192936';
+        ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle=labelInk(fill);
         const width=Math.min(286,1920/entries.length);
         let letters=Array.from(name);
         if(ctx.measureText(name).width>width){

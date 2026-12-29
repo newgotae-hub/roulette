@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Restore full-color sectors under the wheel names
+
+- The renderer used the label spacing radius as the end of the paint, leaving a white annulus behind the names. The home wheel, seven purpose wheels and their public embeds now carry each sector color to the rim. Name positions, grouped entries, probabilities and the spin curve stay the same.
+- Select light or dark text for each swatch. Keep displaced label hit targets while respecting unequal sector widths when tapping the rim. Added canvas radius and outer ticket checks to `node scripts/check-wheel-ring.js`.
+
 ### Find a saved wheel or reopen a local draw file from My wheels
 
 - The first screen now links to the file panel from My wheels, even with an empty roster. File imports still require a preview and explicit confirmation. The original file panel remains available below the results.

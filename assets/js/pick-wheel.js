@@ -227,6 +227,14 @@
     if(!state.palette)return pal[last&&i%2===0?2:i%2];
     return pal[last&&i%pal.length===0?3:i%pal.length];
   }
+  function labelInk(hex){
+    const [r,g,b]=hex.slice(1).match(/../g).map(pair=>{
+      const v=parseInt(pair,16)/255;
+      return v<=.04045?v/12.92:((v+.055)/1.055)**2.4;
+    });
+    const light=.2126*r+.7152*g+.0722*b;
+    return light<.179?'#fff':light<.24?'#000':'#131c2d';
+  }
   function drawDial(){
     // A continuous light face, with minute marks restricted to the unused outer edge.
     const wash=ctx.createLinearGradient(0,-640,0,640);
@@ -322,7 +330,9 @@
       ctx.beginPath();ctx.moveTo(0,-501);ctx.lineTo(0,-528);ctx.stroke();
       ctx.translate(0,-563);
       if(Math.cos(angle+state.rotation*Math.PI/180)<0)ctx.rotate(Math.PI);
-      ctx.fillStyle='#26364d';ctx.fillText('#'+(index+1),0,0,176);
+      ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#ffffffd9';
+      ctx.strokeText('#'+(index+1),0,0,176);
+      ctx.fillStyle='#18283c';ctx.fillText('#'+(index+1),0,0,176);
       ctx.restore();
     }
     ctx.restore();
@@ -345,24 +355,27 @@
     const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
     $('rp-slice-hint').hidden=!n||showNames&&labelPixels>=8;
     const stagger=showNames&&pieces>=48;
-    if(stagger){ring.radius=344;ring.labels=[]}
+    if(stagger)ring.radius=344;
+    if(showNames)ring.labels=[];
     drawnRing=ring;
-    const {radial,radius}=ring;
+    // The rim is part of each sector. Label spacing never changes the paint radius.
+    const {radial,radius}=ring,edge=639;
+    const swatch=collection?.colors;
+    const fill=i=>swatch&&Object.hasOwn(swatch,face[i]?.name)?swatch[face[i].name]:color(i);
     const rotation=-Math.PI/2-a/2;
     // Render a continuous base where several tickets share a canvas pixel.
     // Retain wider repeated-name wedges and exact ticket hit testing.
     const dense=ring.marks&&a*radius<1;
     if(dense){
       ctx.fillStyle=['#e7edf5','#e2e0fc','#d1e7ef','#ffe0cd','#dadcf9'][state.palette];
-      ctx.beginPath();ctx.arc(0,0,radius,0,2*Math.PI);ctx.fill();
+      ctx.beginPath();ctx.arc(0,0,edge,0,2*Math.PI);ctx.fill();
     }
     for(let i=0;i<pieces;i++){
       const start=rotation+(face[i]?.start??i)*a;
       const span=(face[i]?.count??1)*a;
       if(dense&&span*radius<1)continue;
-      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,start,start+span);ctx.closePath();
-      const swatch=collection?.colors,label=face[i]?.name;
-      ctx.fillStyle=swatch&&Object.hasOwn(swatch,label)?swatch[label]:color(i);ctx.fill();
+      ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,edge,start,start+span);ctx.closePath();
+      ctx.fillStyle=fill(i);ctx.fill();
       if(pieces<=140&&pieces!==1){ctx.lineWidth=pieces<25?4:1.7;ctx.strokeStyle='#fff';ctx.stroke()}
     }
     if(ring.marks)drawScale(ring);
@@ -385,7 +398,7 @@
         const seam=pieces%2===1&&(i===0||i===pieces-1);
         const size=stagger?Math.min(43,Math.floor(1.46*(outer?490:360)*Math.tan(half*(seam?1:2)))):radial?Math.min(cap,Math.floor(1.42*(radius+20)*Math.tan(half))):cap;
         if(Math.abs(offset)>.001){
-          // Keep the connector outside the colored disc even on large offsets.
+          // Connect a displaced label to the center of its ticket group.
           ctx.beginPath();ctx.moveTo(radius,0);
           const steps=Math.ceil(Math.abs(offset)*12);
           for(let j=1;j<=steps;j++){
@@ -395,7 +408,8 @@
           ctx.strokeStyle='#8994a5';ctx.lineWidth=2;ctx.stroke();
           ctx.rotate(offset);
         }
-        ctx.fillStyle='#172033';ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
+        const displaced=Math.abs(offset)>.001;
+        ctx.fillStyle=displaced?'#131c2d':labelInk(fill(i));ctx.font='650 '+size+'px "Pretendard Variable",sans-serif';
         ctx.textAlign='center';ctx.textBaseline='middle';
         const val=fitRingLabel(ctx,sector,maxWidth,reserved);
         if(size>56){
@@ -406,15 +420,19 @@
           }
         }
         const distance=stagger?(outer?552:416):radial?radius+20+maxWidth/2:550;
-        if(stagger){
-          const width=Math.min(maxWidth,ctx.measureText(val).width);
-          ring.labels.push({distance,width,half:half*(seam?1:2)});
-        }
+        const width=Math.min(maxWidth,ctx.measureText(val).width);
+        if(stagger)ring.labels.push({distance,width,half:half*(seam?1:2)});
+        else ring.labels.push({distance,width:radial?width:size,half:Math.min(half,Math.atan2((radial?size:width)/2+5,distance))});
         ctx.translate(distance,0);
         if(radial){
           if(Math.sin(angle)<0)ctx.rotate(Math.PI);
         }else{
           ctx.rotate(Math.cos(angle)<0?-Math.PI/2:Math.PI/2);
+        }
+        if(displaced||sector.count*a*distance<(radial?size:width)+4){
+          ctx.lineJoin='round';ctx.lineWidth=Math.max(2,size*.16);
+          ctx.strokeStyle=ctx.fillStyle==='#ffffff'?'#111827cc':'#ffffffe6';
+          ctx.strokeText(val,0,0,maxWidth);
         }
         ctx.fillText(val,0,0,maxWidth);
       }
@@ -888,7 +906,8 @@
           hit=groups[i].name;closest=distance;
         }
       });
-      return hit??chosen;
+      // Beyond the label itself a tap must agree with the wedge all the way to its rim.
+      if(hit!==undefined||!ring.labels)return hit??chosen;
     }
     return entries[order[Math.floor(angle*entries.length/turn+.5)%entries.length]];
   }

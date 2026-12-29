@@ -85,6 +85,39 @@ for(const items of [people.slice(0,8),[...Array(500).fill('A'),'B','C'],people,A
 }
 console.log('Wheel wedge and label hit tests:',hits);
 
+// Repeated names give neighboring wedges different widths. In the paint
+// outside the text, a click must match the physical sector at the pointer.
+const uneven=['A','A','A','A','B','C','D'];
+const rim=dial.load(uneven);
+rim.labels=rim.positions.map(()=>({distance:550,width:45,half:.12}));
+for(const rotation of [0,32,172,300,621]){
+  for(let j=0;j<uneven.length;j++)for(const delta of [-.49,0,.49]){
+    const a=2*Math.PI*((j+delta)/uneven.length+rotation/360);
+    assert.equal(dial.hit(622*Math.sin(a),-622*Math.cos(a),rim,rotation),uneven[rim.ticketOrder[j]]);
+  }
+}
+const labelInk=vm.runInNewContext('('+extract('labelInk','drawDial').trim()+')');
+assert.equal(labelInk('#4549A7'),'#fff');
+assert.equal(labelInk('#FACC32'),'#131c2d');
+
+// Use the renderer's actual canvas calls, including both label layouts.
+const paintRadii=vm.runInNewContext(`
+  (n)=>{
+    const radii=[],trial=false,innerWidth=390,purpose=false,collection=null,state={entries:Array(n),palette:1,rotation:0};
+    const sectors=Array.from({length:n},(_,i)=>({name:''+i,label:''+i,start:i,count:1}));
+    const ctx=new Proxy({arc(x,y,r){if(!x&&!y)radii.push(r)},measureText(){return {width:30}}},{get:(o,k)=>o[k]||(()=>{})});
+    const palettes=[[],['#766bfa','#ffa98a','#ffda69','#79dfbd']],stage={classList:{toggle(){}}};
+    const hidePeek=()=>{},canvas={clientWidth:310,setAttribute(){}},$=()=>({}),renderString=()=>'',copy={};
+    let drawnRing;
+    ${extract('color','drawDial')}
+    ${extract('ringLayout','draw')}
+    ${extract('draw','showSingleWinner').split('  const nextTools=')[0]}
+    draw();
+    return radii.filter(r=>r===639).length;
+  }`);
+for(const n of [1,8,16,32,77,195])assert.equal(paintRadii(n),n);
+console.log('Full wheel fill, label contrast, repeated-name edge taps OK');
+
 const numbered=['수…001','수요일 실습 참가자 001','수요일 실습 참가자 002','수요일 실습 참가자 000010','팀원 1','👩‍🚀🌕🚀🌕🌕🌕🌕🌕🌕🌕 002'];
 const measured={measureText(text){return {width:Array.from(text).length*10}}};
 const entries=dial.load(numbered).sectors;
