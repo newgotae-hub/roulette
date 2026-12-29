@@ -73,7 +73,7 @@ function toolbar(lang,wheels,selected,home){
     (wheel?.attendance?'<button type="button" id="wc-attendance-open" aria-haspopup="dialog" aria-controls="wc-attendance" hidden>'+esc(wheel.attendance[0])+'</button>':'')+
     (wheel?.week?'<button type="button" id="wc-week-open" aria-haspopup="dialog" aria-controls="wc-week" hidden>'+esc(wheel.week[0])+'</button>':'')+
     (wheel?.codes?'<button type="button" id="wc-country-open" aria-haspopup="dialog" aria-controls="wc-countries" hidden>'+esc(wheel.filter[0])+'</button>':'')+
-    (wheel?.colors?'<button type="button" id="wc-color-open" aria-label="HEX · '+esc(catalog[lang].spectrum[0])+'" title="'+esc(catalog[lang].spectrum[0])+'" aria-haspopup="dialog" aria-controls="wc-spectrum" hidden>HEX</button>':'')+
+    (wheel?.colors?'<button type="button" id="wc-color-open" aria-label="'+esc(catalog[lang].colorTable.label)+' · '+esc(catalog[lang].spectrum[0])+'" title="'+esc(catalog[lang].spectrum[0])+'" aria-haspopup="dialog" aria-controls="wc-spectrum" hidden>'+esc(catalog[lang].colorTable.label)+'</button>':'')+
     '<button id="wc-library" type="button" aria-haspopup="dialog">'+icon('open',17)+'<span>'+esc(ui[1])+'</span></button></div>';
 }
 function attendanceDialog(w,lang){
@@ -102,7 +102,7 @@ function paletteDialog(lang){
     '<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M12 15v2"/>'+
     '<path class="wc-held" d="M7 10V7a5 5 0 0 1 10 0v3"/><path class="wc-free" d="M7 10V7a5 5 0 0 1 9-3"/></svg>';
   const tone='<div class="wc-tone"><button type="button"></button><button type="button" title="'+esc(lock)+'">'+pin+'</button></div>';
-  return '<dialog class="wc-modal" id="wc-spectrum" aria-labelledby="wc-spectrum-title" data-selected="'+esc(selected)+'" data-help="'+esc(tip)+'" data-unlock="'+esc(allHeld)+'">'+
+  return '<dialog class="wc-modal" id="wc-spectrum" data-manual="'+esc(catalog[lang].colorTable.manual)+'" aria-labelledby="wc-spectrum-title" data-selected="'+esc(selected)+'" data-help="'+esc(tip)+'" data-unlock="'+esc(allHeld)+'">'+
     '<header><h2 id="wc-spectrum-title">'+esc(title)+'</h2><button class="wc-close" type="button">×</button></header>'+
     '<div id="wc-palette" dir="ltr">'+tone.repeat(5)+'</div>'+
     '<button class="wc-code" type="button" id="wc-hex-copy" dir="ltr"></button><button class="wc-code" type="button" id="wc-rgb-copy" dir="ltr"></button>'+
@@ -129,6 +129,7 @@ function choices(wheel,lang,source){
   const copy=guide||wheel.clock?JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0]):null;
   const apply=copy?.applyLabel;
   return '<section class="wc-examples" data-adsense-content="wheel" data-ad-after><h2>'+esc(guide?guide[0]:searchTitles[index]||wheel.name)+'</h2>'+
+    (wheel.colors?'<button type="button" hidden id="wc-color-from-list" aria-controls="wc-spectrum" aria-haspopup="dialog">'+esc(catalog[lang].spectrum[0])+'</button><output id="wc-list-status" aria-atomic="true" role="status"></output>':'')+
     (example?'<p>'+esc(example)+'</p>':'')+
     (wheel.week?'<p>'+esc(catalog[lang].weekExample)+'</p>':'')+
     (guide?quickChoices(wheel,lang,copy):wheel.titles.map((title,i)=>{
@@ -138,7 +139,8 @@ function choices(wheel,lang,source){
         if(wheel.codes)return '<bdi>'+esc(label)+'</bdi> <bdi>('+wheel.codes[label]+')</bdi>';
         if(!wheel.colors)return esc(label);
         const hex=wheel.colors[label],rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ');
-        return '<span><i style="background:'+hex+'"></i>'+esc(label)+' <bdi>'+hex+'</bdi><bdi dir="ltr">rgb('+rgb+')</bdi></span>';
+        return '<div class="wc-color-item"><b><i aria-hidden="true" style="background:'+hex+'"></i><bdi>'+esc(label)+'</bdi></b>'+
+          '<bdi dir="ltr" data-color="hex">'+hex+'</bdi><bdi dir="ltr" data-color="rgb">rgb('+rgb+')</bdi></div>';
       };
       if(wheel.colors&&i)return '';
       if(wheel.slug==='country-wheel'&&!i||wheel.slug==='food-wheel'&&list.length>=12||wheel.clock&&!i)return '';

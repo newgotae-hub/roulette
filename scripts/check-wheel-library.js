@@ -161,6 +161,14 @@ for(const lang of ALL_LOCALES){
     if(suffix==='color-wheel'){
       A.ok(html.includes(asset('/assets/js/wheel-spectrum.js'))&&html.includes(asset('/assets/css/wheel-spectrum.css')));
       A.equal(html.split('class="wc-tone"').length,6);
+      const {label,manual}=words[lang].colorTable;
+      A.ok(html.includes('id="wc-color-from-list"')&&html.includes('hidden>'+label+'</button>')&&html.includes('data-manual="'+manual+'"'),route);
+      A.equal(html.split('class="wc-color-item"').length,13);
+      A.equal(html.split('data-color="').length,25);
+      for(const name of w.sets[0]){
+        const hex=w.colors[name],n=parseInt(hex.slice(1),16),rgb=[n>>16,n>>8&255,n&255].join(', ');
+        A.ok(html.includes('<bdi>'+name+'</bdi></b><bdi dir="ltr" data-color="hex">'+hex+'</bdi><bdi dir="ltr" data-color="rgb">rgb('+rgb+')</bdi>'),route+' '+name);
+      }
       for(const label of words[lang].spectrum)A.ok(label.trim().length&&html.includes(label),route+' '+label);
       A.equal(copy.heroSubtitle,w.tip);A.ok(w.tip.includes('HEX'));
       A.ok(html.includes('id="wc-color-open"')&&html.includes('id="wc-spectrum"'));

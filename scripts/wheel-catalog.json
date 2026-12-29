@@ -110,7 +110,7 @@
     "examples": [
       "쌀국수와 비빔밥 중 하나만 고르려면 두 메뉴만 남기세요. 자주 가는 식당도 한 줄에 하나씩 넣을 수 있습니다.",
       "결석자를 표시하면 남은 학생만 룰렛에 올라갑니다. 늦게 온 학생의 체크를 풀어도 이미 뽑혀서 빠진 학생은 돌아오지 않습니다. 동명이인은 이름 옆에 번호를 붙여 주세요.",
-      "자물쇠를 눌러 마음에 드는 색을 고정하세요. 새로 뽑으면 나머지 색만 바뀝니다. 색상 코드는 눌러서 복사하거나 다섯 가지 색을 PNG로 저장할 수 있습니다.",
+      "HEX나 RGB 값을 누르면 코드가 복사됩니다. 팔레트에서 마음에 드는 색을 고정하고 나머지만 다시 뽑아 보세요.",
       "한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
       "출제자만 화면을 보고 시간을 고르세요. 말없이 연기하거나 글자 없이 그림을 그립니다. ‘문제 보기’를 눌러 정답을 확인하세요. 먼저 맞힌 사람이 다음 문제를 냅니다."
     ],
@@ -214,6 +214,10 @@
         "잠시 멈춤",
         "시간 종료"
       ]
+    },
+    "colorTable": {
+      "label": "팔레트",
+      "manual": "자동으로 복사하지 못했어요. 선택된 코드를 복사해 주세요."
     }
   },
   "en": {
@@ -327,7 +331,7 @@
     "examples": [
       "Deciding between tacos and ramen? Leave just those two lines. For a group meal, remove any dish someone can’t eat before spinning.",
       "If a student arrives late, uncheck their name under Absent. Students already picked and removed stay out. Add a class number to distinguish students with the same name.",
-      "Lock the colors you want to keep and generate new ones for the remaining slots. Click a code to copy it or save all five colors as a PNG.",
+      "Select a HEX or RGB value to copy it. In the five-color palette, lock the colors you like and shuffle the rest.",
       "Use the two-letter codes for a geography quiz. Have a friend read a code, guess the country, then open its continent below to check.",
       "Only the player giving clues should see the spin. Act without speaking or draw without letters. Tap “Show prompt” to check the answer. The first person to guess takes the next turn."
     ],
@@ -431,6 +435,10 @@
         "Paused",
         "Time’s up"
       ]
+    },
+    "colorTable": {
+      "label": "Palette",
+      "manual": "Couldn’t copy automatically. Copy the selected code."
     }
   },
   "ja": {
@@ -544,7 +552,7 @@
     "examples": [
       "カレーかラーメンで迷ったら、2つだけ残して回します。グループで使うときは、食べられない料理を先に外してください。",
       "遅れて来た人は「欠席者」でチェックを外すと抽選に加わります。すでに当たって外れた人は戻りません。同姓同名の人は出席番号で区別してください。",
-      "残したい色の下にある鍵を押すと、その色を固定してほかの色だけ引き直せます。コードを押すとコピーできます。5色まとめてPNGで保存することもできます。",
+      "色名の横にあるHEXまたはRGBの値を押すとコピーできます。5色のパレットでは、好きな色を固定して残りの色だけを引き直せます。",
       "2文字の国コードを読んで国名を当ててみましょう。下で大陸を開くと、国名とコードを照合できます。",
       "出題者だけが画面を見て時間を選びます。声を出さずに演じるか、文字を使わずに絵を描きましょう。「お題を見る」で答え合わせ。最初に当てた人が次の出題者です。"
     ],
@@ -648,6 +656,10 @@
         "一時停止中",
         "時間切れ"
       ]
+    },
+    "colorTable": {
+      "label": "配色",
+      "manual": "自動でコピーできませんでした。選択されたコードをコピーしてください。"
     }
   },
   "zh-cn": {
@@ -761,7 +773,7 @@
     "examples": [
       "在牛肉面和炒饭之间拿不定主意？只留下这两行。和朋友一起吃时，先删掉有人不能吃的菜。",
       "迟到的学生到校后，在“缺席”中取消勾选即可。已经抽中并移出的学生不会重新参加。遇到同名学生，请在姓名后加上学号。",
-      "点击锁形图标保留喜欢的颜色，再次生成时只会更换其余颜色。点按色值即可复制，也可以把5种颜色一起保存为 PNG 图片。",
+      "点击 HEX 或 RGB 值即可复制。在五色调色板中，锁定喜欢的颜色，再随机生成其余颜色。",
       "请朋友读出两位国家代码，试着猜出国名。展开下面各洲的列表就能核对答案。",
       "只有出题的人看转盘。比划时不能说话，画画时不能写字。点“查看题目”核对答案，最先猜中的人出下一题。"
     ],
@@ -865,6 +877,10 @@
         "已暂停",
         "时间到"
       ]
+    },
+    "colorTable": {
+      "label": "配色",
+      "manual": "无法自动复制，请手动复制选中的色号。"
     }
   },
   "zh-tw": {
@@ -978,7 +994,7 @@
     "examples": [
       "牛肉麵和滷肉飯選不出來？只留下這兩行。大家一起吃飯時，先刪掉有人不能吃的餐點。",
       "遲到的學生到班後，在「缺席」中取消勾選即可。已經抽中並移出的學生不會再加入。有同名的學生時，請在姓名後加上座號。",
-      "按下鎖頭就能保留喜歡的顏色，重新產生時只會更換其他顏色。點選色碼即可複製，也可以把5種顏色一起存成 PNG 圖片。",
+      "點選 HEX 或 RGB 值即可複製。在五色調色盤中鎖定喜歡的顏色，就能只重抽其他顏色。",
       "請朋友念出兩個字母的國家代碼，試著猜出國名。展開下方各洲的清單就能對答案。",
       "只有出題的人看轉盤。比手畫腳時不能說話，畫圖時不能寫字。按「查看題目」核對答案，最先猜中的人出下一題。"
     ],
@@ -1082,6 +1098,10 @@
         "已暫停",
         "時間到"
       ]
+    },
+    "colorTable": {
+      "label": "配色",
+      "manual": "無法自動複製，請手動複製已選取的色碼。"
     }
   },
   "es": {
@@ -1195,7 +1215,7 @@
     "examples": [
       "¿Tacos o pasta? Deja solo esas dos líneas. Si coméis en grupo, quita antes los platos que alguien no pueda comer.",
       "Si alguien llega tarde, desmarca su nombre en Ausentes. Quienes ya salieron y quedaron fuera no vuelven a entrar. Añade un número si hay dos estudiantes con el mismo nombre.",
-      "Usa el candado para conservar los colores que te gusten. Al generar otra paleta solo cambiarán los demás. Pulsa un código para copiarlo o guarda los cinco colores en PNG.",
+      "Pulsa un valor HEX o RGB para copiarlo. En la paleta de cinco colores, bloquea los que te gusten y vuelve a sortear los demás.",
       "Pide a alguien que lea un código de dos letras y adivina el país. Abre la lista del continente para comprobarlo.",
       "Solo quien da las pistas mira la ruleta. Haz mímica sin hablar o dibuja sin usar letras. Pulsa «Ver pista» para comprobar la respuesta. Quien acierte primero gira la ruleta."
     ],
@@ -1299,6 +1319,10 @@
         "En pausa",
         "Se acabó el tiempo"
       ]
+    },
+    "colorTable": {
+      "label": "Paleta",
+      "manual": "No se pudo copiar el código. Copia el texto seleccionado."
     }
   },
   "fr": {
@@ -1412,7 +1436,7 @@
     "examples": [
       "Vous hésitez entre une quiche et des pâtes ? Gardez ces deux lignes. Pour un repas à plusieurs, retirez les plats que certains ne peuvent pas manger.",
       "Si un élève arrive en retard, décochez son nom dans Absents. Les élèves déjà tirés au sort et retirés restent hors du tirage. Ajoutez un numéro pour distinguer les homonymes.",
-      "Cliquez sur le cadenas pour garder une couleur. Seules les autres changeront au prochain tirage. Cliquez sur un code pour le copier ou enregistrez la palette en PNG.",
+      "Touchez une valeur HEX ou RGB pour la copier. Dans la palette de cinq couleurs, verrouillez celles qui vous plaisent et tirez les autres au sort.",
       "Demandez à un ami de lire un code à deux lettres et devinez le pays. Dépliez le continent pour vérifier la réponse.",
       "Seule la personne qui fait deviner regarde la roue. Mimez sans parler ou dessinez sans lettres. Touchez « Voir le sujet » pour vérifier la réponse. La première personne qui trouve prend la main."
     ],
@@ -1516,6 +1540,10 @@
         "En pause",
         "Temps écoulé"
       ]
+    },
+    "colorTable": {
+      "label": "Palette",
+      "manual": "La copie automatique a échoué. Copiez le code sélectionné."
     }
   },
   "de": {
@@ -1629,7 +1657,7 @@
     "examples": [
       "Döner oder Pasta? Lass nur diese beiden Zeilen stehen. Wenn ihr zusammen esst, streicht vorher alle Gerichte, die jemand nicht essen kann.",
       "Wer später kommt, kann über „Fehlende“ wieder teilnehmen. Entferne dazu das Häkchen. Bereits gezogene und entfernte Namen bleiben draußen. Unterscheide gleiche Namen mit einer Nummer.",
-      "Mit dem Schloss hältst du eine Farbe fest. Beim nächsten Klick ändern sich nur die übrigen Farben. Kopiere einen Farbcode per Klick oder speichere alle fünf Farben als PNG.",
+      "Tippe auf einen HEX- oder RGB-Wert, um ihn zu kopieren. In der Palette kannst du einzelne Farben fixieren und die anderen neu mischen.",
       "Lass dir einen Ländercode mit zwei Buchstaben vorlesen und rate das Land. Klappe den Kontinent auf, um die Antwort zu prüfen.",
       "Nur wer den Begriff darstellt, schaut auf das Rad. Spielt ohne Worte oder zeichnet ohne Buchstaben. Mit „Begriff zeigen“ löst ihr auf. Wer zuerst richtig rät, dreht als Nächstes."
     ],
@@ -1733,6 +1761,10 @@
         "Pausiert",
         "Zeit abgelaufen"
       ]
+    },
+    "colorTable": {
+      "label": "Palette",
+      "manual": "Kopiere den markierten Code von Hand. Das automatische Kopieren hat nicht geklappt."
     }
   },
   "pt-br": {
@@ -1846,7 +1878,7 @@
     "examples": [
       "Feijoada ou macarrão? Deixe só essas duas linhas. Para comer em grupo, tire antes os pratos que alguém não pode comer.",
       "Se alguém chegar atrasado, desmarque o nome em Ausentes. Quem já foi sorteado e retirado continua fora. Diferencie alunos com o mesmo nome pelo número da chamada.",
-      "Use o cadeado para manter as cores de que você gostou. Só as outras vão mudar no próximo sorteio. Toque em um código para copiá-lo ou salve a paleta em PNG.",
+      "Toque em um valor HEX ou RGB para copiá-lo. Na paleta de cinco cores, fixe as suas favoritas e sorteie apenas as outras.",
       "Peça a alguém que leia um código de duas letras e adivinhe o país. Abra a lista do continente para conferir.",
       "Só quem vai dar a pista olha a roleta. Faça mímica sem falar ou desenhe sem usar letras. Toque em “Ver tema” para conferir a resposta. Quem acertar primeiro gira a roleta."
     ],
@@ -1950,6 +1982,10 @@
         "Em pausa",
         "Tempo esgotado"
       ]
+    },
+    "colorTable": {
+      "label": "Paleta",
+      "manual": "Não foi possível copiar automaticamente. Copie o código selecionado."
     }
   },
   "it": {
@@ -2063,7 +2099,7 @@
     "examples": [
       "Pasta o pizza? Lascia solo queste due righe. Se mangiate insieme, togli prima i piatti che qualcuno non può mangiare.",
       "Se qualcuno arriva in ritardo, togli la spunta al suo nome in Assenti. Chi è già stato estratto e rimosso resta fuori. Aggiungi il numero di registro per distinguere gli omonimi.",
-      "Usa il lucchetto per mantenere i colori che preferisci. Al prossimo giro cambieranno solo gli altri. Tocca un codice per copiarlo o salva i cinque colori in PNG.",
+      "Tocca un valore HEX o RGB per copiarlo. Nella tavolozza di cinque colori, blocca quelli che preferisci ed estrai di nuovo gli altri.",
       "Fatti leggere un codice di due lettere e indovina il paese. Apri la lista del continente per controllare la risposta.",
       "Solo chi dà gli indizi guarda la ruota. Mima senza parlare o disegna senza lettere. Tocca «Mostra il tema» per controllare la risposta. Chi indovina per primo gira la ruota."
     ],
@@ -2167,6 +2203,10 @@
         "In pausa",
         "Tempo scaduto"
       ]
+    },
+    "colorTable": {
+      "label": "Tavolozza",
+      "manual": "Copia automatica non riuscita. Copia il codice selezionato."
     }
   },
   "nl": {
@@ -2280,7 +2320,7 @@
     "examples": [
       "Een tosti of soep? Laat alleen die twee regels staan. Eten jullie samen, haal dan eerst weg wat iemand niet kan eten.",
       "Komt een leerling later binnen? Haal dan het vinkje bij Afwezig weg. Eerder gekozen en verwijderde leerlingen blijven buiten de loting. Zet een nummer achter gelijke namen.",
-      "Zet je favoriete kleuren vast met het slotje. Bij de volgende trekking veranderen alleen de andere kleuren. Tik op een code om die te kopiëren of bewaar alle vijf kleuren als PNG.",
+      "Tik op een HEX- of RGB-waarde om deze te kopiëren. Zet in het palet van vijf kleuren je favorieten vast en laat de rest opnieuw kiezen.",
       "Laat iemand een landcode van twee letters voorlezen en raad het land. Klap het werelddeel open om het antwoord te controleren.",
       "Alleen de speler die de hints geeft kijkt naar het rad. Beeld uit zonder te praten of teken zonder letters. Tik op ‘Toon opdracht’ om het antwoord te controleren. Wie het als eerste raadt, draait daarna."
     ],
@@ -2384,6 +2424,10 @@
         "Gepauzeerd",
         "Tijd is om"
       ]
+    },
+    "colorTable": {
+      "label": "Palet",
+      "manual": "Automatisch kopiëren is mislukt. Kopieer de geselecteerde code."
     }
   },
   "ru": {
@@ -2497,7 +2541,7 @@
     "examples": [
       "Борщ или пельмени? Оставьте только эти две строки. Если едите вместе, сначала уберите блюда, которые кому-то нельзя.",
       "Если ученик опоздал, снимите отметку в разделе «Кого нет». Уже выбранные и исключённые ученики в список не вернутся. Чтобы различать тёзок, добавьте номера по журналу.",
-      "Нажмите на замок под цветом, который хотите оставить. При следующем подборе изменятся только остальные цвета. Нажмите на код, чтобы скопировать его, или сохраните палитру в PNG.",
+      "Нажмите на значение HEX или RGB, чтобы скопировать его. В палитре из пяти цветов можно закрепить понравившиеся цвета и заново подобрать остальные.",
       "Пусть друг прочитает код из двух букв, а вы угадайте страну. Раскройте список по континенту и проверьте ответ.",
       "На колесо смотрит только ведущий. Покажите задание без слов или нарисуйте его без букв. Нажмите «Показать задание», чтобы проверить ответ. Следующий ход у того, кто первым угадал."
     ],
@@ -2601,6 +2645,10 @@
         "Пауза",
         "Время вышло"
       ]
+    },
+    "colorTable": {
+      "label": "Палитра",
+      "manual": "Не удалось скопировать автоматически. Скопируйте выделенный код."
     }
   },
   "tr": {
@@ -2714,7 +2762,7 @@
     "examples": [
       "Döner mi mantı mı? Yalnızca bu iki satırı bırakın. Birlikte yiyecekseniz önce gruptan birinin yiyemediği yemekleri çıkarın.",
       "Geç gelen öğrencinin adının yanındaki işareti Yoklama bölümünden kaldırın. Daha önce seçilip çıkarılan öğrenciler listeye geri dönmez. Adları aynı olanlar için numara ekleyin.",
-      "Beğendiğiniz renkleri kilitleyin. Tekrar seçim yaptığınızda yalnızca diğer renkler değişir. Kopyalamak için koda dokunun veya beş rengi PNG olarak kaydedin.",
+      "Kopyalamak için HEX veya RGB değerine dokunun. Beş renkli palette beğendiğiniz renkleri sabitleyip diğerlerini yeniden seçebilirsiniz.",
       "Bir arkadaşınız iki harfli kodu okusun, siz ülkeyi tahmin edin. Kontrol etmek için aşağıdaki kıta listesini açın.",
       "Çarka yalnızca ipucu verecek kişi baksın. Konuyu konuşmadan canlandır ya da harf kullanmadan çiz. Yanıtı kontrol etmek için “Konuyu göster” düğmesine dokun. Sıradaki turu ilk bilen oynar."
     ],
@@ -2818,6 +2866,10 @@
         "Duraklatıldı",
         "Süre doldu"
       ]
+    },
+    "colorTable": {
+      "label": "Palet",
+      "manual": "Otomatik kopyalama başarısız oldu. Seçili kodu kopyalayın."
     }
   },
   "id": {
@@ -2931,7 +2983,7 @@
     "examples": [
       "Nasi goreng atau soto? Sisakan dua baris itu saja. Jika makan bersama, coret dulu hidangan yang tidak bisa dimakan salah satu anggota kelompok.",
       "Jika ada siswa yang terlambat, hapus centang di samping namanya di menu Absen. Siswa yang sudah terpilih dan dikeluarkan tetap tidak ikut. Bedakan nama yang sama dengan nomor absen.",
-      "Ketuk ikon gembok untuk mempertahankan warna yang Anda suka. Saat diacak lagi, hanya warna lain yang berubah. Ketuk kode untuk menyalinnya atau simpan palet sebagai PNG.",
+      "Ketuk nilai HEX atau RGB untuk menyalinnya. Di palet lima warna, kunci warna yang Anda suka lalu acak warna lainnya.",
       "Minta teman membacakan kode dua huruf lalu tebak negaranya. Buka daftar benua untuk memeriksa jawaban.",
       "Hanya pemberi petunjuk yang boleh melihat roda. Peragakan tanpa bicara atau gambarlah tanpa huruf. Ketuk “Lihat soal” untuk mencocokkan jawaban. Penebak pertama yang benar mendapat giliran berikutnya."
     ],
@@ -3035,6 +3087,10 @@
         "Dijeda",
         "Waktu habis"
       ]
+    },
+    "colorTable": {
+      "label": "Palet",
+      "manual": "Tidak dapat menyalin otomatis. Salin kode yang dipilih."
     }
   },
   "vi": {
@@ -3148,7 +3204,7 @@
     "examples": [
       "Phở hay cơm tấm? Chỉ giữ lại hai dòng đó. Nếu đi ăn cùng nhóm, hãy bỏ trước những món có người không ăn được.",
       "Nếu học sinh đến muộn, hãy bỏ dấu chọn bên cạnh tên trong mục Vắng. Những học sinh đã được chọn và loại khỏi danh sách sẽ không tự động tham gia lại. Thêm số thứ tự để phân biệt các em trùng tên.",
-      "Nhấn biểu tượng ổ khóa để giữ màu bạn thích. Lần sau chỉ những màu còn lại thay đổi. Nhấn vào mã màu để sao chép hoặc lưu cả 5 màu dưới dạng PNG.",
+      "Nhấn vào mã HEX hoặc RGB để sao chép. Trong bảng năm màu, hãy khóa những màu bạn thích rồi chọn ngẫu nhiên lại các màu còn lại.",
       "Nhờ một người đọc mã gồm hai chữ cái rồi đoán tên nước. Mở danh sách theo châu lục để kiểm tra đáp án.",
       "Chỉ người ra gợi ý được nhìn vòng quay. Hãy diễn mà không nói hoặc vẽ mà không viết chữ. Nhấn “Xem đề” để kiểm tra đáp án. Ai đoán đúng đầu tiên sẽ quay lượt tiếp theo."
     ],
@@ -3252,6 +3308,10 @@
         "Đã tạm dừng",
         "Hết giờ"
       ]
+    },
+    "colorTable": {
+      "label": "Bảng màu",
+      "manual": "Không thể tự động sao chép. Hãy sao chép mã đã chọn."
     }
   },
   "ar": {
@@ -3365,7 +3425,7 @@
     "examples": [
       "شاورما أم كبسة؟ اترك هذين السطرين فقط. إذا كنتم ستأكلون معًا فاحذف أولًا الأطباق التي لا يستطيع أحدكم تناولها.",
       "إذا حضر طالب متأخرًا، فأزل العلامة بجانب اسمه في قائمة الغياب. لن يعود إلى القرعة من سبق اختيارهم واستبعادهم. أضف أرقام الطلاب للتمييز بين الأسماء المتطابقة.",
-      "اضغط على القفل للاحتفاظ باللون الذي يعجبك. عند توليد لوحة جديدة ستتغير الألوان الأخرى فقط. اضغط على الرمز لنسخه أو احفظ الألوان الخمسة في صورة PNG.",
+      "اضغط على قيمة HEX أو RGB لنسخها. في لوحة الألوان الخمسة، ثبّت الألوان التي تعجبك وأعد السحب للباقي.",
       "اطلب من صديق قراءة رمز من حرفين وحاول تخمين الدولة. افتح قائمة القارة للتحقق من إجابتك.",
       "ينظر إلى العجلة من سيعطي التلميحات فقط. مثّل من دون كلام أو ارسم من دون حروف. اضغط على «عرض المطلوب» للتحقق من الإجابة. من يخمّن الإجابة أولًا يدير العجلة في الجولة التالية."
     ],
@@ -3469,6 +3529,10 @@
         "متوقف مؤقتًا",
         "انتهى الوقت"
       ]
+    },
+    "colorTable": {
+      "label": "الألوان",
+      "manual": "تعذّر النسخ التلقائي. انسخ الرمز المحدد."
     }
   },
   "hi": {
@@ -3582,7 +3646,7 @@
     "examples": [
       "डोसा या राजमा? बस ये दो लाइनें रहने दें। साथ खाना हो तो पहले वे व्यंजन हटा दें जो कोई नहीं खा सकता।",
       "देर से आने वाले विद्यार्थी के नाम से “अनुपस्थित” का निशान हटा दें। पहले चुने और हटाए गए विद्यार्थी सूची में वापस नहीं आएँगे। एक जैसे नामों में फ़र्क करने के लिए रोल नंबर जोड़ें।",
-      "पसंद का रंग रखने के लिए ताले पर टैप करें। अगली बार सिर्फ़ बाकी रंग बदलेंगे। कोड कॉपी करने के लिए उस पर टैप करें या पाँचों रंगों को PNG में सेव करें।",
+      "HEX या RGB कोड कॉपी करने के लिए उस पर टैप करें। पाँच रंगों के पैलेट में पसंद के रंग लॉक करें और बाकी रंग फिर से चुनें।",
       "किसी दोस्त से दो अक्षरों का कोड पढ़ने को कहें और देश का नाम बताएँ। जवाब जाँचने के लिए महाद्वीप की सूची खोलें।",
       "सिर्फ़ इशारा देने वाला खिलाड़ी पहिया देखे। बिना बोले अभिनय करें या बिना अक्षर लिखे चित्र बनाएँ। जवाब मिलाने के लिए “विषय देखें” दबाएँ। जो पहले सही जवाब दे, अगली बारी उसकी है।"
     ],
@@ -3686,6 +3750,10 @@
         "रुका हुआ",
         "समय पूरा हुआ"
       ]
+    },
+    "colorTable": {
+      "label": "पैलेट",
+      "manual": "कोड अपने आप कॉपी नहीं हुआ। चुना हुआ कोड कॉपी करें।"
     }
   },
   "th": {
@@ -3799,7 +3867,7 @@
     "examples": [
       "ข้าวมันไก่หรือผัดไทยดี ลองเหลือแค่สองบรรทัดนี้ ถ้ากินด้วยกันหลายคน ให้ลบเมนูที่มีคนกินไม่ได้ออกก่อน",
       "หากนักเรียนมาสาย ให้เอาเครื่องหมายถูกหน้าชื่อออกในเมนูขาดเรียน นักเรียนที่สุ่มได้และนำออกไปแล้วจะไม่กลับเข้ามา หากมีชื่อซ้ำกันให้ใส่เลขที่กำกับ",
-      "กดรูปแม่กุญแจเพื่อล็อกสีที่ชอบ เมื่อสุ่มใหม่จะเปลี่ยนเฉพาะสีที่ไม่ได้ล็อก แตะรหัสสีเพื่อคัดลอก หรือบันทึกทั้งห้าสีเป็นภาพ PNG",
+      "แตะค่า HEX หรือ RGB เพื่อคัดลอก ในชุดสี 5 สี คุณล็อกสีที่ชอบไว้แล้วสุ่มเฉพาะสีที่เหลือได้",
       "ให้เพื่อนอ่านรหัสประเทศสองตัวอักษรแล้วลองทายชื่อประเทศ เปิดรายชื่อในแต่ละทวีปเพื่อตรวจคำตอบ",
       "ให้คนใบ้ดูวงล้อคนเดียว ทำท่าโดยไม่พูดหรือวาดภาพโดยไม่เขียนตัวอักษร แตะ “ดูโจทย์” เพื่อตรวจคำตอบ คนที่ทายถูกก่อนจะได้หมุนรอบถัดไป"
     ],
@@ -3903,6 +3971,10 @@
         "หยุดไว้ชั่วคราว",
         "หมดเวลา"
       ]
+    },
+    "colorTable": {
+      "label": "ชุดสี",
+      "manual": "คัดลอกอัตโนมัติไม่ได้ โปรดคัดลอกรหัสที่เลือกไว้"
     }
   }
 }

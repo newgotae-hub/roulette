@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Copy HEX and RGB directly from the color wheel reference
+
+- Keep the twelve named colors readable without JavaScript. Give every code its own 44px action, a success indicator and an inline selectable fallback if writing fails. Return focus to the actual palette opener and preserve pinned colors. No roster, draw or new analytics fields involved.
+- Checked 18 languages on 320, 820 and 1366px browser views, including denied and stale clipboard promises, five-color locks and PNG rendering. Followed up the RTL viewport origin with three individual Arabic layout and menu tests. Verified the 432 references and existing wheel, SEO, analytics and ad checks.
+
 ### Keep public number ranges intact through sharing and embedding
 
 - Re-sharing a received number wheel used to point to the empty homepage. Only approved ascending number links and plain ranges made in the home range dialog can produce a range URL, QR or embed. Never derive one from a typed list. Clear it on roster edits or exclusions, refuse to interrupt a draw or replace private entries on fragment navigation, and preserve leading zeroes across 18 languages.

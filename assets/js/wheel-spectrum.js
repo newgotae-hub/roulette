@@ -10,9 +10,65 @@
   const values=[],held=slots.map(()=>false);
   const rgb=hex=>'rgb('+hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')';
   const randomHex=()=>'#'+RLTRandom.index(0x1000000).toString(16).padStart(6,'0').toUpperCase();
-  let selected=0,revision=0;
-  function render(){
+  let selected=0,revision=0,opener=trigger,marked,timer,manual;
+  const listStatus=$('wc-list-status');
+  const closeLabel=()=>document.querySelector('#wc-shelf .wc-close')?.getAttribute('aria-label');
+  function resetCopy(){
     revision++;
+    clearTimeout(timer);
+    marked?.removeAttribute('data-copied');
+    marked=null;
+    manual?.remove();
+    manual=null;
+    listStatus.textContent='';
+  }
+  function manualCopy(el,text){
+    const box=document.createElement('div'),field=document.createElement('input'),dismiss=document.createElement('button');
+    box.className='wc-manual-code';
+    field.readOnly=true;field.dir='ltr';field.value=text;
+    field.setAttribute('aria-label',dialog.dataset.manual);
+    dismiss.type='button';dismiss.textContent='×';
+    if(closeLabel())dismiss.setAttribute('aria-label',closeLabel());
+    dismiss.onclick=()=>{resetCopy();el.focus({preventScroll:true})};
+    box.onkeydown=e=>{
+      if(e.key!=='Escape')return;
+      e.preventDefault();e.stopPropagation();dismiss.click();
+    };
+    box.append(dialog.dataset.manual,field,dismiss);
+    if(dialog.contains(el))live.after(box);
+    else el.parentElement.append(box);
+    manual=box;
+    field.focus();field.select();
+  }
+  async function copyCode(el){
+    resetCopy();
+    const text=el.textContent,current=revision;
+    if(dialog.contains(el))live.textContent=held.every(Boolean)?dialog.dataset.unlock:dialog.dataset.help;
+    try{await navigator.clipboard.writeText(text)}
+    catch{
+      if(current===revision)manualCopy(el,text);
+      return;
+    }
+    document.dispatchEvent(new Event('rp:wheel-copy-color'));
+    if(current!==revision)return;
+    if(dialog.contains(el)){live.textContent=copied+' · '+text;return}
+    listStatus.textContent=copied+' · '+text;
+    marked=el;
+    el.setAttribute('data-copied','');
+    timer=setTimeout(resetCopy,2200);
+  }
+  // Leave the codes as selectable text if the script is unavailable.
+  for(const value of document.querySelectorAll('.wc-color-item bdi[data-color]')){
+    const button=document.createElement('button');
+    const name=value.parentElement.querySelector('b').textContent;
+    button.type='button';button.dir='ltr';button.dataset.color=value.dataset.color;
+    button.textContent=value.textContent;
+    button.setAttribute('aria-label',modes[11]+' · '+name+' · '+value.textContent);
+    button.onclick=()=>copyCode(button);
+    value.replaceWith(button);
+  }
+  function render(){
+    resetCopy();
     const hex=values[selected];
     hexButton.textContent=hex;
     rgbButton.textContent=rgb(hex);
@@ -48,16 +104,7 @@
     slot.firstElementChild.onclick=()=>{selected=i;render()};
     slot.lastElementChild.onclick=()=>{held[i]=!held[i];render()};
   });
-  for(const el of [hexButton,rgbButton]){
-    el.onclick=async()=>{
-      const text=el.textContent,current=++revision;
-      try{
-        await navigator.clipboard.writeText(text);
-        document.dispatchEvent(new Event('rp:wheel-copy-color'));
-        if(current===revision)live.textContent=copied+' · '+text;
-      }catch{if(current===revision)window.prompt(modes[11],text)}
-    };
-  }
+  for(const el of [hexButton,rgbButton])el.onclick=()=>copyCode(el);
   save.onclick=()=>{
     const board=document.createElement('canvas'),ctx=board.getContext('2d');
     board.width=1500;board.height=580;
@@ -76,13 +123,15 @@
   draw.onclick=generate;
   const close=dialog.querySelector('.wc-close');
   close.onclick=()=>dialog.close();
-  dialog.onclose=()=>{revision++;trigger.focus({preventScroll:true})};
-  trigger.onclick=()=>{
-    if(!values.length)generate();else render();
-    const label=document.querySelector('#wc-shelf .wc-close')?.getAttribute('aria-label');
-    if(label)close.setAttribute('aria-label',label);
-    dialog.showModal();
-    (draw.disabled?hexButton:draw).focus({preventScroll:true});
-  };
-  trigger.hidden=false;
+  dialog.onclose=()=>{resetCopy();opener.focus({preventScroll:true})};
+  for(const button of [trigger,$('wc-color-from-list')]){
+    button.onclick=()=>{
+      opener=button;
+      if(!values.length)generate();else render();
+      if(closeLabel())close.setAttribute('aria-label',closeLabel());
+      dialog.showModal();
+      (draw.disabled?hexButton:draw).focus({preventScroll:true});
+    };
+    button.hidden=false;
+  }
 })();
