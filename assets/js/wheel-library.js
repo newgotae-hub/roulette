@@ -262,6 +262,7 @@
               if(!match||match.list!==item.list){list();return}
               const {names,settings}=RPWheelFile.unpack(match.list);
               apply({names,settings,history:[]});
+              document.dispatchEvent(new Event('rp:wheel-open'));
               d.close();
               try{store([{...match,updated:Date.now()},...entries.filter(r=>r!==match)])}catch{}
               roster.focus({preventScroll:true});
@@ -293,6 +294,7 @@
         const entries=load();
         if(entries.some(a=>a.title===name)&&!window.confirm(m[13]))return;
         store([{title:name,list:raw,updated:Date.now()},...entries.filter(r=>r.title!==name)]);
+        document.dispatchEvent(new Event('rp:wheel-save'));
         search.value='';list();message.textContent=u[13];input.value='';
       }catch{message.textContent=storageError}
     };

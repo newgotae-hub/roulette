@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Separate successful wheel actions from real draws in GA4
+
+- Count the first successful public-link copy, native share handoff, roster paste/save/open, completed trial, menu creation/copy, palette creation/color copy and country-list application per document. Scope signals to their wheel, handle delayed tag loading and keep the existing opt-out, QA and visit window. No user content or extra local identifiers are attached. Update all 18 privacy notices.
+- Verified with 1,728 isolated analytics checks across 162 wheel paths, 630 browser assertions on 72 action screens including failure and cancel paths, plus 144 across 18 silent demo runs. No synthetic GA hits. Checked all 1,026 generated page diffs, shared assets, localized pages, wheel ring/actions/library, SEO and ad readiness.
+
 ### Plan five weekday meals, change just one day, and read Arabic wheels right to left
 
 - Generate distinct Monday–Friday menus from the current list or a built-in lunch, dinner or combined pool. Sample without replacement with the existing random source. Keep other weekdays when swapping one dish. Give actionable feedback for fewer than five options, and allow reordering when all five are used. A manual selection field preserves line breaks when clipboard access fails. No account, tracking of dishes, automatic persistence or changes to the original wheel and its results.

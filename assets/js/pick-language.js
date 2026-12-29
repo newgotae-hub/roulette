@@ -73,12 +73,25 @@
       (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix))) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event14';
+    analytics.src = '/assets/js/pick-analytics.js?v=event15';
     // A receiving tool can finish its local import before this async module arrives.
     // Preserve only which fixed milestones happened. Never queue DOM events or data.
     if (!/^(?:party|games|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix)) {
       const seen = analytics.rpSeen = new Set();
       const events = ['rp:tool-start','rp:tool-handoff','rp:tool-result','rp:coin-result','rp:dice-result'];
+      if (suffix==='' || /^(?:weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel)\/$/.test(suffix)) {
+        events.push('rp:wheel-copy-link',
+          'rp:wheel-send-link',
+          'rp:wheel-paste',
+          'rp:wheel-save',
+          'rp:wheel-open',
+          'rp:wheel-try',
+          'rp:wheel-menu',
+          'rp:wheel-copy-menu',
+          'rp:wheel-palette',
+          'rp:wheel-copy-color',
+          'rp:wheel-country');
+      }
       const listeners = events.map(name => {
         const mark = () => { seen.add(name); };
         document.addEventListener(name, mark, {once:true});
@@ -178,7 +191,7 @@
       });
       try{
         library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3f109a9a77'),
-          load('script','/assets/js/pick-share.js?v=868aecda16')]);
+          load('script','/assets/js/pick-share.js?v=c53cceb952')]);
         await library;
         window.RPPublicLink.open({el,lang,route,url,example});
       }catch{

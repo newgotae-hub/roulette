@@ -105,6 +105,26 @@
     }
     if (!/^(ladder|coinflip|dice|bingo-card-generator)$/.test(page)) count('rp:tool-handoff','tool_handoff');
     count('rp:tool-start','tool_start');
+    if (wheelTypes.includes(page)) {
+      // Marks are fixed by the emitting feature. No event object or user input is read.
+      count('rp:wheel-copy-link', 'wheel_link_copied');
+      count('rp:wheel-send-link', 'wheel_share_handoff');
+      if (page !== 'weighted-wheel') {
+        count('rp:wheel-paste', 'wheel_list_pasted');
+        count('rp:wheel-save', 'wheel_list_saved');
+        count('rp:wheel-open', 'wheel_list_opened');
+      }
+      if (page === 'wheel') count('rp:wheel-try', 'wheel_demo_complete');
+      if (page === 'food-wheel') {
+        count('rp:wheel-menu', 'wheel_menu_created');
+        count('rp:wheel-copy-menu', 'wheel_menu_copied');
+      }
+      if (page === 'color-wheel') {
+        count('rp:wheel-palette', 'wheel_palette_created');
+        count('rp:wheel-copy-color', 'wheel_color_copied');
+      }
+      if (page === 'country-wheel') count('rp:wheel-country', 'wheel_countries_applied');
+    }
     count(page === 'coinflip' ? 'rp:coin-result' : page === 'dice' ? 'rp:dice-result' : 'rp:tool-result','tool_result');
   }
 

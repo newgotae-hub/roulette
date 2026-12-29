@@ -53,6 +53,7 @@
     const pool=pools[+source.value];
     menu=pool.length<5?[]:RLTRandom.shuffle(pool).slice(0,5);
     paint();
+    if(menu.length===5)document.dispatchEvent(new Event('rp:wheel-menu'));
   }
   source.onchange=draw;
   redraw.onclick=()=>{
@@ -64,6 +65,7 @@
     const token=++stamp;
     try{
       await navigator.clipboard.writeText(text);
+      document.dispatchEvent(new Event('rp:wheel-copy-menu'));
       if(token===stamp&&dialog.open){message.textContent=copied;share.textContent=copied}
     }catch{
       if(token!==stamp||!dialog.open)return;

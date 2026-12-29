@@ -1278,6 +1278,7 @@
   text.oninput=e=>{
     const previous=e.inputType==='insertFromPaste'?lastInput:null;
     setList(paste.entries(text),false,false);
+    if(previous&&previous.value!==text.value&&state.entries.length)document.dispatchEvent(new Event('rp:wheel-paste'));
     if(previous&&!previous.example&&(previous.names.length||previous.before)&&
         (previous.value!==text.value||previous.sheet!==lastInput.sheet)){
       pasteCheckpoint=previous;
@@ -1718,6 +1719,7 @@
       lock(false);draw();sayStatus('');
       $('rp-trial-name').textContent=renderString(copy.winner,'name',sample[index]);
       demo.showModal();enter.focus({preventScroll:true});
+      document.dispatchEvent(new Event('rp:wheel-try'));
     },sample.length);
   }
   function spin(){

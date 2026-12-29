@@ -42,6 +42,7 @@
       used.add(hex);values[i]=hex;
     }
     render();
+    document.dispatchEvent(new Event('rp:wheel-palette'));
   }
   slots.forEach((slot,i)=>{
     slot.firstElementChild.onclick=()=>{selected=i;render()};
@@ -52,6 +53,7 @@
       const text=el.textContent,current=++revision;
       try{
         await navigator.clipboard.writeText(text);
+        document.dispatchEvent(new Event('rp:wheel-copy-color'));
         if(current===revision)live.textContent=copied+' · '+text;
       }catch{if(current===revision)window.prompt(modes[11],text)}
     };

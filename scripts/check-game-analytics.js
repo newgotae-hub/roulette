@@ -35,7 +35,7 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event14')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event15')) {
     const poison=new Proxy({},{get(){throw Error('Read a private early event')}});
     for (const key of opts.early || []) {
       listeners[key](poison);
@@ -277,3 +277,63 @@ assert.deepEqual(delayed.hits(),[]);
 delayed.context.document.prerendering=false;delayed.listeners.prerenderingchange();
 assert.equal(delayed.hits()[0].rp_wheel_returns,1);
 console.log({wheelVisitPaths:visits,gapMinutes:30,windowDays:90});
+
+// Model both orders (feature before/after the analytics loader) on every
+// localized wheel. A denied or failed operation does not add a queued event.
+const features=[
+  ["rp:wheel-copy-link","wheel_link_copied","all","pick-share"],
+  ["rp:wheel-send-link","wheel_share_handoff","all","pick-share"],
+  ["rp:wheel-paste","wheel_list_pasted","normal","pick-wheel"],
+  ["rp:wheel-save","wheel_list_saved","normal","wheel-library"],
+  ["rp:wheel-open","wheel_list_opened","normal","wheel-library"],
+  ["rp:wheel-try","wheel_demo_complete","wheel","pick-wheel"],
+  ["rp:wheel-menu","wheel_menu_created","food-wheel","wheel-week"],
+  ["rp:wheel-copy-menu","wheel_menu_copied","food-wheel","wheel-week"],
+  ["rp:wheel-palette","wheel_palette_created","color-wheel","wheel-spectrum"],
+  ["rp:wheel-copy-color","wheel_color_copied","color-wheel","wheel-spectrum"],
+  ["rp:wheel-country","wheel_countries_applied","country-wheel","wheel-countries"]
+];
+const stopRead=new Proxy({}, {get(){throw Error('Do not inspect the event')}});
+let featureChecks=0;
+for(const [signal,name,group,source] of features){
+  const s=read('assets/js/'+source+'.js');
+  assert.equal(s.split(signal).length,2,source+' '+signal);
+  assert.ok(s.includes("new Event('"+signal+"')"));
+  assert.match(name,/^wheel_[a-z_]{1,34}$/);
+}
+for(const lang of require('./legal-shared').ALL_LOCALES){
+  for(const slug of tracked){
+    const prefix=lang==='ko'?'':lang+'/';
+    const path=prefix+(slug==='wheel'?'':slug+'/');
+    const url=home+path+'?secret=PRIVATE#PRIVATE';
+    const expected=features.filter(([,,g])=>g==='all'||g==='normal'&&slug!=='weighted-wheel'||g===slug);
+    const ordered=expected.map(([,n])=>n).sort();
+    const check=(r)=>{
+      for(const [signal,,g] of features){
+        const emit=r.listeners[signal];
+        assert.equal(!!emit,g==='all'||g==='normal'&&slug!=='weighted-wheel'||g===slug,url);
+        if(emit){emit(stopRead);emit(stopRead)}
+      }
+      const hits=Array.from(r.queue).filter(a=>a[0]==='event');
+      assert.deepEqual(hits.map(a=>a[1]).sort(),ordered);
+      for(const args of hits){
+        assert.equal(args.length,3);
+        assert.deepEqual({...args[2]},{send_to:id,content_group:slug});
+        featureChecks++;
+      }
+      assert(!JSON.stringify(r.queue).includes('PRIVATE'));
+    };
+    check(visit(url,lang));check(visit(url,lang,{early:features.map(([signal])=>signal)}));
+    const stopped=visit(url,lang);
+    stopped.context['ga-disable-'+id]=true;
+    for(const [signal] of expected)stopped.listeners[signal](stopRead);
+    assert.equal(stopped.queue.length,2);
+    assert.equal(visit(home+path+'?qa=1',lang).queue.length,0);
+    assert.equal(visit(url,lang,{globalPrivacyControl:true}).queue.length,0);
+  }
+}
+for(const path of ['luckydraw/','team-generator/','party/','games/','dice/','coinflip/']){
+  const r=visit(home+path,'ko');
+  for(const [signal] of features)assert.equal(r.listeners[signal],undefined,'wheel event outside a wheel');
+}
+console.log({wheelFeatureEvents:features.length,featureChecks});

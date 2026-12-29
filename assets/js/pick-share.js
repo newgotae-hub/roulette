@@ -310,11 +310,11 @@
       field.focus();field.select();message(t.manual);
     };
     copy.onclick=async()=>{
-      try{await navigator.clipboard.writeText(url);message(t.copied)}
+      try{await navigator.clipboard.writeText(url);message(t.copied);document.dispatchEvent(new Event('rp:wheel-copy-link'));}
       catch{manual()}
     };
     share.onclick=async()=>{
-      try{await navigator.share({url})}
+      try{await navigator.share({url});document.dispatchEvent(new Event('rp:wheel-send-link'));}
       catch(e){if(e.name!=='AbortError')manual()}
     };
     let png;

@@ -87,6 +87,7 @@ window.RPWheelCountries=({w,lang,make,btn,modal,closeLabel,read,apply,choose,loc
         if(i>=0)choose(i,old.settings);
         else apply({names,history:[],settings:old.settings});
         applied=read().names;
+        document.dispatchEvent(new Event('rp:wheel-country'));
       }
       d.close();
       const spin=document.getElementById('spin-button');
