@@ -106,7 +106,7 @@
       "lunch": "점심"
     },
     "examples": [
-      "점심에 국수와 비빔밥 중 하나만 고르려면 두 메뉴만 남기세요. 여럿이 먹을 때는 모두 먹을 수 있는 메뉴부터 추리면 다시 돌릴 일이 줄어듭니다.",
+      "쌀국수와 비빔밥 중 하나만 고르려면 두 메뉴만 남기세요. 자주 가는 식당도 한 줄에 하나씩 넣을 수 있습니다.",
       "결석한 학생의 번호는 먼저 빼세요. 동명이인은 이름 옆에 출석번호를 붙여 두면 누가 뽑혔는지 바로 알 수 있습니다.",
       "자물쇠를 눌러 마음에 드는 색을 고정하세요. 새로 뽑으면 나머지 색만 바뀝니다. 색상 코드는 눌러서 복사하거나 다섯 가지 색을 PNG로 저장할 수 있습니다.",
       "한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
@@ -144,7 +144,18 @@
       "일치하는 나라가 없습니다.",
       "적용",
       "선택"
-    ]
+    ],
+    "week": [
+      "5일 메뉴",
+      "월요일부터 금요일까지",
+      "현재 목록",
+      "다시 뽑기",
+      "바꾸기",
+      "메뉴 복사",
+      "서로 다른 메뉴가 5개 이상 필요합니다. 목록에 더 넣거나 점심·저녁 중에서 고르세요.",
+      "메뉴가 5개라 순서만 바꿀 수 있습니다. 하나 더 넣으면 하루만 바꿀 수 있습니다."
+    ],
+    "weekExample": "‘5일 메뉴’에서는 월요일부터 금요일까지 겹치지 않게 뽑습니다. 수요일 점심만 바꾸려면 수요일 옆의 ‘바꾸기’를 누르세요."
   },
   "en": {
     "ui": [
@@ -291,7 +302,18 @@
       "No countries found.",
       "Apply",
       "Selected"
-    ]
+    ],
+    "week": [
+      "5-day menu",
+      "Monday to Friday",
+      "Current list",
+      "Redraw all",
+      "Swap",
+      "Copy menu",
+      "Choose at least five different meals. Add more to your list or switch to lunch or dinner.",
+      "All five meals are in use. Add a sixth to swap a single day."
+    ],
+    "weekExample": "The 5-day menu picks a different meal for each weekday. If Wednesday’s lunch doesn’t work, swap just that day and keep the rest."
   },
   "ja": {
     "ui": [
@@ -438,7 +460,18 @@
       "該当する国がありません。",
       "適用",
       "選択中"
-    ]
+    ],
+    "week": [
+      "5日分",
+      "月曜から金曜の献立",
+      "現在のリスト",
+      "全部引き直す",
+      "変更",
+      "献立をコピー",
+      "メニューは5種類以上必要です。候補を増やすか、昼ご飯か晩ご飯を選んでください。",
+      "候補が5種類の場合は並べ替えのみです。もう1種類加えると1日分だけ変更できます。"
+    ],
+    "weekExample": "「5日分」を押すと、月曜から金曜まで違うメニューを選べます。水曜の昼ご飯だけ変えたいときは、水曜の横の「変更」を押してください。"
   },
   "zh-cn": {
     "ui": [
@@ -585,7 +618,18 @@
       "没有找到匹配的国家。",
       "应用",
       "已选"
-    ]
+    ],
+    "week": [
+      "五天菜单",
+      "周一至周五的菜单",
+      "当前列表",
+      "全部重抽",
+      "换一个",
+      "复制菜单",
+      "至少需要5种不同的菜。请添加更多菜品，或选择午餐或晚餐。",
+      "5种菜都已排好，只能调整顺序。再加一种就能单独换一天。"
+    ],
+    "weekExample": "点击“五天菜单”，为周一到周五各抽一道不同的菜。只想换周三的午餐时，点击周三旁边的“换一个”。"
   },
   "zh-tw": {
     "ui": [
@@ -732,7 +776,18 @@
       "找不到符合的國家。",
       "套用",
       "已選"
-    ]
+    ],
+    "week": [
+      "五天菜單",
+      "週一到週五的菜單",
+      "目前清單",
+      "全部重抽",
+      "換一道",
+      "複製菜單",
+      "至少要有 5 道不同的菜。請新增餐點，或選擇午餐或晚餐。",
+      "5 道菜都已排入，只能調整順序。再加一道就能單獨更換一天。"
+    ],
+    "weekExample": "點選「五天菜單」，週一到週五每天都能抽到不同的餐點。只想換週三的午餐，就按週三旁的「換一道」。"
   },
   "es": {
     "ui": [
@@ -879,7 +934,18 @@
       "No se encontraron países.",
       "Aplicar",
       "Selección"
-    ]
+    ],
+    "week": [
+      "5 días",
+      "Menú de lunes a viernes",
+      "Lista actual",
+      "Sortear de nuevo",
+      "Cambiar",
+      "Copiar menú",
+      "Necesitas al menos cinco platos distintos. Añade más a la lista o elige almuerzo o cena.",
+      "Los cinco platos ya están en el menú. Añade un sexto para cambiar solo un día."
+    ],
+    "weekExample": "Pulsa «5 días» para preparar un menú de lunes a viernes sin repetir platos. Si quieres cambiar solo la comida del miércoles, pulsa «Cambiar» en esa fila."
   },
   "fr": {
     "ui": [
@@ -1026,7 +1092,18 @@
       "Aucun pays trouvé.",
       "Appliquer",
       "Sélection"
-    ]
+    ],
+    "week": [
+      "5 jours",
+      "Menu du lundi au vendredi",
+      "Liste actuelle",
+      "Nouveau tirage",
+      "Changer",
+      "Copier le menu",
+      "Il faut au moins cinq plats différents. Ajoutez des plats ou choisissez le déjeuner ou le dîner.",
+      "Les cinq plats sont déjà au menu. Ajoutez-en un sixième pour pouvoir changer un seul jour."
+    ],
+    "weekExample": "Avec « 5 jours », tirez un plat différent pour chaque jour de la semaine, du lundi au vendredi. Pour remplacer le déjeuner du mercredi, cliquez sur « Changer » sur sa ligne."
   },
   "de": {
     "ui": [
@@ -1173,7 +1250,18 @@
       "Keine Länder gefunden.",
       "Übernehmen",
       "Ausgewählt"
-    ]
+    ],
+    "week": [
+      "5 Tage",
+      "Menü von Montag bis Freitag",
+      "Aktuelle Liste",
+      "Neu auslosen",
+      "Tauschen",
+      "Menü kopieren",
+      "Du brauchst mindestens fünf verschiedene Gerichte. Ergänze die Liste oder wähle Mittagessen oder Abendessen.",
+      "Alle fünf Gerichte sind vergeben. Mit einem sechsten kannst du einen einzelnen Tag ändern."
+    ],
+    "weekExample": "Mit „5 Tage“ bekommt jeder Wochentag von Montag bis Freitag ein anderes Gericht. Passt das Essen am Mittwoch nicht, wähle in dieser Zeile „Tauschen“."
   },
   "pt-br": {
     "ui": [
@@ -1320,7 +1408,18 @@
       "Nenhum país encontrado.",
       "Aplicar",
       "Selecionados"
-    ]
+    ],
+    "week": [
+      "5 dias",
+      "Cardápio de segunda a sexta",
+      "Lista atual",
+      "Sortear de novo",
+      "Trocar",
+      "Copiar cardápio",
+      "Escolha pelo menos cinco pratos diferentes. Adicione opções ou selecione almoço ou jantar.",
+      "Os cinco pratos já estão no cardápio. Adicione mais um para trocar só um dia."
+    ],
+    "weekExample": "Em “5 dias”, sorteie um prato diferente para cada dia de segunda a sexta. Para mudar apenas o almoço de quarta, toque em “Trocar” nessa linha."
   },
   "it": {
     "ui": [
@@ -1467,7 +1566,18 @@
       "Nessun paese trovato.",
       "Applica",
       "Selezionati"
-    ]
+    ],
+    "week": [
+      "5 giorni",
+      "Menù da lunedì a venerdì",
+      "Elenco attuale",
+      "Nuova estrazione",
+      "Cambia",
+      "Copia menù",
+      "Servono almeno cinque piatti diversi. Aggiungi altri piatti o scegli il pranzo o la cena.",
+      "Tutti e cinque i piatti sono già in menù. Aggiungine un sesto per cambiare un solo giorno."
+    ],
+    "weekExample": "Scegli «5 giorni» per estrarre cinque piatti diversi, uno per ogni giorno da lunedì a venerdì. Per sostituire solo il pranzo di mercoledì premi «Cambia» sulla sua riga."
   },
   "nl": {
     "ui": [
@@ -1614,7 +1724,18 @@
       "Geen landen gevonden.",
       "Toepassen",
       "Geselecteerd"
-    ]
+    ],
+    "week": [
+      "5 dagen",
+      "Menu van maandag tot vrijdag",
+      "Huidige lijst",
+      "Opnieuw loten",
+      "Wisselen",
+      "Menu kopiëren",
+      "Je hebt minstens vijf verschillende gerechten nodig. Vul de lijst aan of kies lunch of avondeten.",
+      "Alle vijf gerechten staan al op het menu. Voeg een zesde toe om één dag te kunnen wisselen."
+    ],
+    "weekExample": "Met ‘5 dagen’ loot je van maandag tot en met vrijdag elke dag een ander gerecht. Wil je alleen de lunch op woensdag vervangen? Kies ‘Wisselen’ op die regel."
   },
   "ru": {
     "ui": [
@@ -1761,7 +1882,18 @@
       "Страны не найдены.",
       "Применить",
       "Выбрано"
-    ]
+    ],
+    "week": [
+      "5 дней",
+      "Меню с понедельника по пятницу",
+      "Текущий список",
+      "Выбрать заново",
+      "Заменить",
+      "Копировать меню",
+      "Нужно хотя бы пять разных блюд. Дополните список или выберите обед либо ужин.",
+      "Все пять блюд уже в меню. Добавьте шестое, чтобы заменить блюдо только на один день."
+    ],
+    "weekExample": "Нажмите «5 дней», чтобы составить меню без повторов с понедельника по пятницу. Чтобы поменять только обед в среду, нажмите «Заменить» в строке среды."
   },
   "tr": {
     "ui": [
@@ -1908,7 +2040,18 @@
       "Ülke bulunamadı.",
       "Uygula",
       "Seçilen"
-    ]
+    ],
+    "week": [
+      "5 gün",
+      "Pazartesiden cumaya menü",
+      "Mevcut liste",
+      "Yeniden seç",
+      "Değiştir",
+      "Menüyü kopyala",
+      "En az beş farklı yemek gerekiyor. Listeye yemek ekleyin veya öğle ya da akşam yemeğini seçin.",
+      "Beş yemeğin tümü menüde. Tek bir günü değiştirmek için altıncı bir yemek ekleyin."
+    ],
+    "weekExample": "“5 gün” seçeneğiyle pazartesiden cumaya her gün için farklı bir yemek seçin. Yalnızca çarşamba öğle yemeğini değiştirmek için o satırdaki “Değiştir” düğmesine basın."
   },
   "id": {
     "ui": [
@@ -2055,7 +2198,18 @@
       "Negara tidak ditemukan.",
       "Terapkan",
       "Dipilih"
-    ]
+    ],
+    "week": [
+      "5 hari",
+      "Menu Senin hingga Jumat",
+      "Daftar saat ini",
+      "Undi ulang",
+      "Ganti",
+      "Salin menu",
+      "Perlu setidaknya lima hidangan berbeda. Tambahkan pilihan atau pilih menu makan siang atau malam.",
+      "Kelima hidangan sudah dipakai. Tambahkan satu lagi untuk mengganti menu satu hari saja."
+    ],
+    "weekExample": "Pilih “5 hari” untuk mengundi hidangan berbeda setiap hari dari Senin sampai Jumat. Untuk mengganti makan siang hari Rabu saja, tekan “Ganti” pada baris Rabu."
   },
   "vi": {
     "ui": [
@@ -2202,7 +2356,18 @@
       "Không tìm thấy quốc gia nào.",
       "Áp dụng",
       "Đã chọn"
-    ]
+    ],
+    "week": [
+      "5 ngày",
+      "Thực đơn từ thứ Hai đến thứ Sáu",
+      "Danh sách hiện tại",
+      "Chọn lại tất cả",
+      "Đổi món",
+      "Sao chép thực đơn",
+      "Cần ít nhất năm món khác nhau. Hãy thêm món hoặc chọn bữa trưa hay bữa tối.",
+      "Cả năm món đều đã có trong thực đơn. Thêm món thứ sáu để đổi riêng một ngày."
+    ],
+    "weekExample": "Chọn “5 ngày” để mỗi ngày từ thứ Hai đến thứ Sáu có một món khác nhau. Nếu chỉ muốn thay bữa trưa thứ Tư, hãy nhấn “Đổi món” ở dòng thứ Tư."
   },
   "ar": {
     "ui": [
@@ -2349,7 +2514,18 @@
       "لم يتم العثور على دول.",
       "تطبيق",
       "المحدّد"
-    ]
+    ],
+    "week": [
+      "٥ أيام",
+      "قائمة الطعام من الاثنين إلى الجمعة",
+      "القائمة الحالية",
+      "سحب جديد",
+      "تبديل",
+      "نسخ القائمة",
+      "تحتاج إلى خمسة أطباق مختلفة على الأقل. أضف أطباقًا أو اختر قائمة الغداء أو العشاء.",
+      "استُخدمت الأطباق الخمسة كلها. أضف طبقًا سادسًا لتبديل طبق يوم واحد فقط."
+    ],
+    "weekExample": "اختر «٥ أيام» للحصول على طبق مختلف لكل يوم من الاثنين إلى الجمعة. لتغيير غداء الأربعاء فقط، اضغط على «تبديل» في سطر الأربعاء."
   },
   "hi": {
     "ui": [
@@ -2496,7 +2672,18 @@
       "कोई देश नहीं मिला।",
       "लागू करें",
       "चुने गए देश"
-    ]
+    ],
+    "week": [
+      "5 दिन",
+      "सोमवार से शुक्रवार का मेन्यू",
+      "मौजूदा सूची",
+      "फिर से चुनें",
+      "बदलें",
+      "मेन्यू कॉपी करें",
+      "कम से कम पाँच अलग व्यंजन चाहिए। सूची में और व्यंजन जोड़ें या दोपहर या रात का खाना चुनें।",
+      "पाँचों व्यंजन इस्तेमाल हो गए हैं। सिर्फ़ एक दिन का खाना बदलने के लिए एक और व्यंजन जोड़ें।"
+    ],
+    "weekExample": "“5 दिन” से सोमवार से शुक्रवार तक हर दिन के लिए एक अलग व्यंजन चुनें। सिर्फ़ बुधवार का खाना बदलना हो तो उसी पंक्ति में “बदलें” दबाएँ।"
   },
   "th": {
     "ui": [
@@ -2643,6 +2830,17 @@
       "ไม่พบประเทศที่ค้นหา",
       "นำไปใช้",
       "เลือกแล้ว"
-    ]
+    ],
+    "week": [
+      "5 วัน",
+      "เมนูวันจันทร์ถึงวันศุกร์",
+      "รายการปัจจุบัน",
+      "สุ่มใหม่ทั้งหมด",
+      "เปลี่ยน",
+      "คัดลอกเมนู",
+      "ต้องมีอย่างน้อย 5 เมนูที่ไม่ซ้ำกัน เพิ่มเมนูหรือเลือกมื้อกลางวันหรือมื้อเย็น",
+      "ใช้ครบทั้ง 5 เมนูแล้ว เพิ่มอีกหนึ่งเมนูเพื่อเปลี่ยนเฉพาะวันได้"
+    ],
+    "weekExample": "กด “5 วัน” เพื่อสุ่มเมนูไม่ซ้ำกันตั้งแต่วันจันทร์ถึงวันศุกร์ ถ้าอยากเปลี่ยนแค่มื้อกลางวันวันพุธ ให้กด “เปลี่ยน” ที่แถววันพุธ"
   }
 }

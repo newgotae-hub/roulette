@@ -1,0 +1,25 @@
+#wc-tools #wc-week-open[hidden]{display:none}
+#wc-tools #wc-week-open{color:#214b80;font-weight:650;min-height:44px;min-width:44px;flex-shrink:0;max-width:27%}
+#wc-week{width:min(492px,calc(100% - 24px));line-height:1.42}
+#wc-week select{display:block;width:100%;min-height:44px;margin:10px 0 8px;border:1px solid #bbc8d7;border-radius:9px;color:#1c2c3f;font:inherit;font-size:16px;background:#fff;padding:7px 10px}
+#wc-week ol{margin:0;padding:0;list-style:none}
+#wc-week li{display:grid;grid-template-columns:minmax(42px,auto) 1fr auto;align-items:center;gap:12px;min-height:56px;padding-block:6px;border-bottom:1px solid #e0e7ed}
+#wc-week li span{font-size:14px;color:#50647d;font-weight:560}
+#wc-week li bdi{font-weight:640;font-size:16px;min-width:0;overflow-wrap:anywhere}
+#wc-week li button{background:transparent;color:#265484;font-size:14px;min-height:44px;min-width:44px;padding-inline:4px;max-width:9em}
+#wc-week #wc-week-actions{margin-top:14px;display:flex;gap:10px}
+#wc-week #wc-week-actions button{flex:1;border-radius:10px;border:1px solid #d2dce7;font-weight:590;min-height:46px;line-height:1.3;padding:9px 10px;background:#fff}
+#wc-week #wc-week-actions #wc-week-copy{background:#182638;color:white;border-color:#182638}
+#wc-week #wc-week-actions button:disabled{opacity:.6;cursor:default;text-decoration:none}
+#wc-week #wc-week-tip{margin-top:14px;color:#394e67}
+@media(max-width:480px){
+ #wc-tools:has(#wc-week-open) #wc-variant{max-width:28%;flex-shrink:0}
+ #wc-week{padding:12px 14px}
+ #wc-week h2{font-size:18px}
+ #wc-week li{grid-template-columns:minmax(30px,auto) 1fr auto;gap:7px;min-height:48px;padding-block:3px}
+ #wc-week li button{max-width:6.6em;font-size:13px}
+ #wc-week li bdi{font-size:15px}
+ #wc-week #wc-week-actions button{font-size:14px}
+}
+#wc-week-status{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+#wc-week textarea{width:100%;font:inherit;font-size:16px;line-height:1.5;margin-top:10px;color:#192e48;padding:8px 10px;border:1px solid #bccbdc;resize:vertical;border-radius:8px}

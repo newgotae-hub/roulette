@@ -18,6 +18,9 @@ A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMess
 A.ok(!/\b(?:fetch|XMLHttpRequest|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-library.js')));
 A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-countries.js')));
 new (require('node:vm').Script)(read('assets/js/wheel-countries.js'));
+const planner=read('assets/js/wheel-week.js');
+new (require('node:vm').Script)(planner);
+A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer|Math\.random)\b/.test(planner));
 const share=read('assets/js/pick-share.js'),router=read('assets/js/pick-language.js');
 const stamps=JSON.parse(share.split('/* qr-versions */')[1].split('/* /qr-versions */')[0]);
 A.ok(router.includes(asset('/assets/js/pick-share.js')));
@@ -35,6 +38,8 @@ for(const lang of ALL_LOCALES){
   for(const suffix of ['',...routes]){
     const route=base+(suffix?suffix+'/':''),html=read('.'+route+'index.html');
     const config=data(html,'wc-data'),copy=data(html,'rp-copy'),publicWheel=publicWheels.items[suffix||'names'];
+    if(lang==='ar')A.match(html,/<html\b[^>]*\bdir="rtl"/,route);
+    if(lang==='ar'&&['number-wheel','student-picker'].includes(suffix))A.ok(html.includes('<option value="0" dir="ltr">'),route);
     A.ok(html.includes('rel="canonical" href="'+origin+route+'"'),route);
     A.ok(html.includes('data-clarity-mask="true"'),route);
     A.equal(config.embed,asset(frame)+'#'+(suffix||'names'));
@@ -49,6 +54,8 @@ for(const lang of ALL_LOCALES){
       A.equal(html.includes(asset(file)),suffix==='country-wheel',route+' '+file);
     }
     A.equal(html.includes('id="wc-country-open"'),suffix==='country-wheel');
+    A.equal(html.includes('id="wc-week"'),suffix==='food-wheel');
+    for(const file of ['/assets/js/wheel-week.js','/assets/css/wheel-week.css'])A.equal(html.includes(asset(file)),suffix==='food-wheel');
     if(!suffix){
       for(const slug of routes)A.ok(html.includes('href="'+base+slug+'/"'),slug);
       A.ok(!config.wheel);continue;
@@ -94,6 +101,9 @@ for(const lang of ALL_LOCALES){
       A.ok(html.includes('id="wc-color-open"')&&html.includes('id="wc-spectrum"'));
     }else A.ok(!html.includes('wheel-spectrum.')&&!html.includes('id="wc-color-open"'));
     if(suffix==='food-wheel'){
+      A.deepEqual(w.week,words[lang].week);A.ok(w.week.length===8&&w.week.every(s=>s.trim()));
+      A.ok(html.includes('id="wc-week-open"')&&html.includes(words[lang].weekExample),route);
+      A.ok(html.indexOf('wheel-week.js')>html.indexOf('pick-wheel.js'),route);
       A.deepEqual(w.sets.map(pool=>pool.length),[6,6,12,6,18]);
       A.deepEqual(w.sets[2],[...w.sets[0],...w.sets[1]]);
       A.deepEqual(w.sets[4],[...w.sets[2],...w.sets[3]]);

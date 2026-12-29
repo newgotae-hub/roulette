@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Plan five weekday meals, change just one day, and read Arabic wheels right to left
+
+- Generate distinct Monday–Friday menus from the current list or a built-in lunch, dinner or combined pool. Sample without replacement with the existing random source. Keep other weekdays when swapping one dish. Give actionable feedback for fewer than five options, and allow reordering when all five are used. A manual selection field preserves line breaks when clipboard access fails. No account, tracking of dishes, automatic persistence or changes to the original wheel and its results.
+- Correct document direction across eight Arabic wheel pages. Mirror the editor and results while preserving canvas orientation, explicit numeric ranges, and two-letter country codes.
+- Checked 54 menu views and 2,700 browser assertions. Checked the Arabic layout in 32 views and 1,448 assertions including rim pixels and dialogs, and reran all 150 Arabic menu assertions after the direction change. Verified generated pages, catalog, assets, wheel actions and SEO checks.
+
 ### Move from odds to the weighted editor without losing the source on Back
 
 - Expose the weighted wheel in the desktop shortcut row and add a localized action under the odds table. Transfer all eligible sectors with their ticket weights, even when filtering the table. Show local limits and storage failures inline. Ask before leaving a draw with results, with Cancel focused.
