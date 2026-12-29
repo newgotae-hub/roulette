@@ -1,14 +1,15 @@
 'use strict';
 // Exercise the same paste handler as the textarea without a system clipboard.
 const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('node:vm');
+let syntheticButton,clipboard='';
 const window={},document={documentElement:{lang:'ko'},createElement:()=>({
   lastChild:{},setAttribute(){}
 })};
 vm.runInNewContext(fs.readFileSync('assets/js/pick-paste.js','utf8'),{
-  window,document,InputEvent:class {},MutationObserver:class {observe(){}}
+  window,document,navigator:{clipboard:{readText:async()=>clipboard}},InputEvent:class {},MutationObserver:class {observe(){}}
 });
 const paste=window.RPickPaste;
-function insert(old,from,to,block,mode='list',sheet=false,parser=null,review=null,excel=false){
+function insert(old,from,to,block,mode='list',sheet=false,parser=null,review=null,excel=false,button=false){
   const field={value:old,selectionStart:from,selectionEnd:to,dataset:sheet?{sheet:'1'}:{},
     focus(){},addEventListener(){},dispatchEvent(){},
     setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b},
@@ -17,7 +18,8 @@ function insert(old,from,to,block,mode='list',sheet=false,parser=null,review=nul
       this.selectionStart=this.selectionEnd=start+text.length;
     }};
   if(parser)paste.setManualParser(field,parser);
-  const handler=paste.bind(field,{append(){}},mode,review);
+  const handler=paste.bind(field,{append(el){if(el.id)syntheticButton=el}},mode,review);
+  if(button)return field;
   let taken=false;
   handler({clipboardData:{types:excel?['text/html']:[],getData:key=>key==='text/html'?'<table></table>':block},preventDefault(){taken=true}});
   assert(taken);
@@ -25,7 +27,7 @@ function insert(old,from,to,block,mode='list',sheet=false,parser=null,review=nul
 }
 const block='Sam Lee\r\n007\r\n';
 let count=0;
-for(const sep of [' ', ',',';','|','/','\\','·','•','ㆍ','،','，','、','  ,  ']){
+for(const sep of [' ', ',',';','|','/','\\','·','•','ㆍ','،','，','、','؛','；','\u00a0','\u202f','  ,  ']){
   const old=['A','B','C'].join(sep),i=old.indexOf('B');
   for(const [from,to,expected] of [
     [0,0,['Sam Lee','007','A','B','C']],
@@ -71,4 +73,24 @@ const grid=insert('',0,0,'A, Team\tB Team\r\n','list',false,null,review);
 assert.deepEqual([...paste.entries(grid)],['A, Team','B Team']);
 insert('ORBIT',2,2,'insert','list',false,null,review);
 assert.equal(reviews,2);
-console.log('Paste cases passed:',count+7,'plus review, stale input, literal cell and range checks');
+// A one-line button paste can be appended or replace the selection. Reviewing it
+// must not change the original input before confirmation, even after re-entry.
+async function checkButton(){
+  let append,commit;
+  const offer=(raw,apply,action,extra)=>{
+    assert.equal(raw,clipboard);assert.equal(action,true);
+    append=extra;commit=apply;return true;
+  };
+  for(const [from,to,add] of [[0,0,true],[1,2,true],[0,3,false]]){
+    const field=insert('A B',from,to,'','list',false,null,offer,false,true);
+    clipboard='C D';await syntheticButton.onclick();
+    assert.equal(append,add);assert.equal(field.value,'A B');
+    commit(['C','D']);
+    assert.deepEqual([...paste.entries(field)],add?['A','B','C','D']:['C','D']);
+  }
+  const stale=insert('A B',0,0,'','list',false,null,offer,false,true);
+  await syntheticButton.onclick();stale.value='CHANGED';commit(['C D']);
+  assert.equal(stale.value,'CHANGED');
+  console.log('Paste cases passed:',count+7,'plus button append, review, stale input, literal cell and range checks');
+}
+checkButton().catch(e=>{console.error(e);process.exitCode=1});

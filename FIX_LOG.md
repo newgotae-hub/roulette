@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Preview one-line Excel text and distinguish adding from replacing
+
+- The paste button can review space, pipe and other ambiguous breaks before inserting a single line. Keep a cell intact by default for a space or pipe. When appending, report the resulting distinct and ticket counts, and do not change the old list until confirmation.
+- Keep real Excel tables and rows literal. Align manual fullwidth and Arabic semicolons in parsing and position lookup. Empty, duplicate, undo, stale input, multiple column and no-name analytic checks passed.
+- Chrome covered 36 layouts across 18 languages (3,456 assertions) and 272 checks for existing preview behavior. Rebuilt stale assets, checked all shared references and verified that the other 450 pages changed only their paste version reference.
+
 ### Protect keyboard scrolling and in-progress draws
 
 - Handle only a plain, unconsumed Space on the page when the spin button is visible at its center. Leave native controls, typing, held keys, Shift+Space, composition, dialogs and off-screen wheels alone.

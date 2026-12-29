@@ -791,7 +791,7 @@
     positions=new Map();
     if(projector.open)return;
     const raw=text.value,cells=text.dataset.sheet==='1'||/[\t\n]/.test(raw);
-    const parts=cells?/[^\t\n]+/gu:/[^\s,;|/\\·•ㆍ،，、]+/gu;
+    const parts=cells?/[^\t\n]+/gu:/[^\s,;|/\\·•ㆍ،，、؛；]+/gu;
     let i=0;
     for(const match of raw.matchAll(parts)){
       const name=match[0].trim();
@@ -1088,20 +1088,27 @@
   $('rp-import').append(splitOpen);
   function offerSplit(){
     splitOpen.hidden=state.example||!!pasteCheckpoint||!!beforeExclusions||
-      text.dataset.sheet==='1'||!/[^\s][ \u3000,;|/\\·•ㆍ،，、؛；]+[^\s]/u.test(text.value.trim());
+      text.dataset.sheet==='1'||!/\S(?:[^\S\r\n\t]|[,;|/\\·•ㆍ،，、؛；])+\S/u.test(text.value);
   }
   // Confirm the boundaries of a single ambiguous line before changing the
   // roster. A real spreadsheet grid reaches the column picker unchanged.
-  function reviewLine(raw,commit,button){
+  const allSeparators=/[\s,;|/\\·•ㆍ،，、؛；]+/u;
+  function reviewLine(raw,commit,button,append){
     if(state.busy||award.open||pendingAward||document.querySelector('dialog[open]'))return false;
-    const fields=raw.split(/[,;،，、؛；]+/u).map(s=>s.trim()).filter(Boolean);
-    if(fields.length<2||(!button&&!fields.some(s=>/\S\s+\S/u.test(s))))return false;
-    return openSplit(raw,commit);
+    if(button){
+      // readText cannot say whether a space belongs to a single Excel cell.
+      // Offer both interpretations, keeping the cell intact by default.
+      if(raw.split(allSeparators).filter(Boolean).length<2)return false;
+    }else{
+      const fields=raw.split(/[,;،，、؛；]+/u).map(s=>s.trim()).filter(Boolean);
+      if(fields.length<2||!fields.some(s=>/\S\s+\S/u.test(s)))return false;
+    }
+    return openSplit(raw,commit,append);
   }
   splitOpen.onclick=()=>{
     if(!state.busy&&!award.open&&!pendingAward&&!splitOpen.hidden)openSplit(text.value);
   };
-  function openSplit(raw,commit){
+  function openSplit(raw,commit,append=false){
     const before=lastInput;
     const modal=document.createElement('dialog');
     modal.id='rp-separators';modal.setAttribute('aria-labelledby','rp-separator-title');
@@ -1111,15 +1118,22 @@
       '<div role="radiogroup" aria-labelledby="rp-separator-title"></div>'+
       '<p role="status"></p><ol tabindex="0"></ol><button type="button" class="rp-primary"></button>';
     const get=s=>modal.querySelector(s),list=get('ol'),use=get('.rp-primary');
-    get('h2').textContent=splitText[0];use.textContent=splitText[4];
+    get('h2').textContent=splitText[0];use.textContent=append?splitText[6]:splitText[4];
     get('[data-close]').onclick=()=>modal.close();
-    const formats=[/[\n\t\r]+/u,/[\n\t\r,;،，、؛；]+/u,/[\s,;|/\\·•ㆍ،，、؛；]+/u];
+    const formats=[/[\n\t\r]+/u,/[\n\t\r,;،，、؛；]+/u,allSeparators];
     const choices=formats.map(pattern=>raw.split(pattern).map(v=>v.trim()).filter(Boolean));
     let proposed;
     function preview(values){
       proposed=values;
-      const unique=new Set(values).size;
-      get('p').textContent=entrySummary(unique,dup.checked?values.length:unique);
+      const full=append?state.raw.concat(values):values;
+      const unique=new Set(full).size;
+      const after=entrySummary(unique,dup.checked?full.length:unique);
+      if(append){
+        const from=document.createElement('bdi'),to=document.createElement('bdi');
+        from.textContent=entrySummary(listed.size,state.entries.length);
+        to.textContent=after;
+        get('p').replaceChildren(from,lang==='ar'?' ← ':' → ',to);
+      }else get('p').textContent=after;
       list.replaceChildren();
       for(const name of values.slice(0,100)){
         const item=document.createElement('li'),label=document.createElement('bdi');

@@ -29,7 +29,7 @@
     return out;
   }
   function singleLine(raw){
-    return raw.split(/[\s,;|/\\·•ㆍ،，、]+/u).filter(Boolean);
+    return raw.split(/[\s,;|/\\·•ㆍ،，、؛；]+/u).filter(Boolean);
   }
   function entries(el){
     const raw=el.value;
@@ -70,13 +70,13 @@
       let block=raw.replace(/\r\n?/g,'\n').replace(/\n+$/,'');
       // A clipboard button only exposes text. A keyboard paste can identify
       // an actual Excel cell through its table format. Always preserve that cell.
-      if(review&&all&&!selected&&(action||!fromExcel)&&!/[\t\r\n]/.test(raw)){
+      if(review&&(action||all&&!fromExcel)&&!selected&&!/[\t\r\n]/.test(raw)){
         const from=el.selectionStart,to=el.selectionEnd;
         if(review(raw,values=>{
           if(!values?.length||el.value!==old||el.readOnly||el.disabled)return;
           el.setSelectionRange(from,to);
           apply(values.join('\n'),true,action,values);
-        },action))return true;
+        },action,!all))return true;
       }
       if(mode!=='team'&&sheet){
         const matrix=selected?null:rows(raw);

@@ -176,7 +176,9 @@ async function main(){
     A.equal((html.match(/id="faq\d+-q"/g)||[]).length,6,l);
     const labels=JSON.parse(html.match(/id="wheel-actions-copy">(.+?)<\/script>/)[1]);
     A.equal(labels.lang,l);
-    A.equal(labels.split.length,6);
+    A.equal(labels.split.length,7);
+    A.equal(labels.split[6],body[l].appendList);
+    A.ok(labels.split[6].trim()&&labels.split[6]!==labels.split[4]);
     A.ok(labels.split.every(s=>s.trim()),'separator choices '+l);
     A.deepEqual([labels.range.open,labels.range.use],require('./wheel-number-copy.json')[l]);
     for(const key of ['bounds','first','last','prefix','skip','previous','invalid','empty','limit','prefixError'])A.ok(labels.range[key]?.trim(),l+' '+key);
