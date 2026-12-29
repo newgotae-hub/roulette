@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {pack,unpack,validate,languageCopy,TTL,MAX_BYTES,KEY}=require('../assets/js/wheel-file');
+const {pack,unpack,validate,rosterSummary,languageCopy,TTL,MAX_BYTES,KEY}=require('../assets/js/wheel-file');
 const {ALL_LOCALES:langs}=require('./legal-shared'),{prefix,asset,esc}=require('./event-page');
 const strings=require('./wheel-file-copy.json');
 const names=['001','김 민준','A, B','A / B','B & C','01','001','Élise','أحمد','=SUM(1,2)','צ','🦉','<img src=x>'];
@@ -14,6 +14,10 @@ for(const seconds of [2,3,4,5,6,7,8,9,10])for(const duplicates of [true,false]){
     for(const include of [true,false]){
       const raw=pack({settings,names,history},include),file=unpack(raw);
       assert.ok(raw);
+      const source=['A','A','B','C','A','D'];
+      assert.deepEqual(rosterSummary(unpack(pack({names:source,history:[],settings},false))),
+        {distinct:4,tickets:duplicates?6:4,sample:['A','B','C']});
+      assert.deepEqual(rosterSummary({names:[],settings}),{distinct:0,tickets:0,sample:[]});
       assert.deepEqual(file.names,names);assert.deepEqual(file.settings,settings);
       assert.deepEqual(file.history,include?history:[]);
       assert.equal(pack(file,include),raw);runs++;
@@ -58,7 +62,7 @@ for(const lang of langs){
   const html=fs.readFileSync('.'+base+'index.html','utf8');
   assert.deepEqual(Object.keys(t),Object.keys(strings.ko));
   for(const text of Object.values(t))assert.ok(html.includes(esc(text)),lang+' '+text);
-  for(const key of ['rpf-dialog','rpf-toggle','wheel-file-ui'])assert.equal(html.split('id="'+key+'"').length,2);
+  for(const key of ['rpf-dialog','rpf-toggle','wheel-file-ui','rpf-tickets','rpf-next-tickets'])assert.equal(html.split('id="'+key+'"').length,2);
   for(const file of ['css/pick-wheel.css','js/wheel-file.js','js/pick-wheel.js'])assert.ok(html.includes(asset('/assets/'+file)));
   assert.ok(html.indexOf('js/wheel-file.js')<html.indexOf('js/pick-wheel.js'));
   for(const at of [0,TTL,TTL+1,-1]){

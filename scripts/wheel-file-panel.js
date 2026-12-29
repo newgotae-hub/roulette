@@ -3,10 +3,12 @@ const {asset,icon,esc}=require('./event-page');
 const copy=require('./wheel-file-copy.json');
 function add(html,lang){
   const clean=html.replace(/<!--wheel-file-(\w+)-->[\s\S]*?<!--\/wheel-file-\1-->/g,'');
-  const t=copy[lang],cancel=esc(require('./seating-copy.json')[lang].cancel);
+  const t=copy[lang];
+  // Cancel returns to the file options. Only the X closes the window.
+  const cancel=esc(({fr:'Annuler',it:'Annulla'})[lang]||require('./seating-copy.json')[lang].cancel);
   const labels=JSON.parse(clean.match(/<script[^>]*id="rp-copy"[^>]*>([\s\S]*?)<\/script>/)[1]);
   const button=(id,txt,svg='',props='')=>`<button type="button" id="rpf-${id}" ${props}>${svg?icon(svg,17):''}<span>${esc(txt)}</span></button>`;
-  const counts=(key='')=>`<dl class="rpf-counts"><div><dt>${esc(labels.rosterTitle)}</dt><dd id="rpf-${key}count"></dd></div><div><dt>${esc(labels.historyTitle)}</dt><dd id="rpf-${key}wins"></dd></div></dl>`;
+  const counts=(key='')=>`<dl class="rpf-counts"><div><dt>${esc(labels.rosterTitle)}</dt><dd id="rpf-${key}count"></dd></div><div hidden><dt></dt><dd id="rpf-${key}tickets"></dd></div><div><dt>${esc(labels.historyTitle)}</dt><dd id="rpf-${key}wins"></dd></div></dl>`;
   const panel=`<!--wheel-file-panel--><template id="wheel-file-ui">
 ${button('toggle',t.toggle,'open','aria-haspopup="dialog" aria-controls="rpf-dialog"')}
 <dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="${esc(t.loss)}">

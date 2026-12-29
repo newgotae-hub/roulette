@@ -49,7 +49,7 @@
     if(!w)detail.append(make('p',u[10]));
     detail.append(field,copy,status);d.append(detail);
   }
-  function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored}){
+  function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored,rosterLabels}){
     const menu=$('wc-menu'),variant=$('wc-variant'),open=$('wc-library'),title=$('hero-title');
     const numberTool=w?.slug==='number-wheel'||w?.slug==='student-picker';
     const baseTitle=title.textContent,roster=$('participant-list');
@@ -167,12 +167,17 @@
     });
     menu.onkeydown=e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}};
     menu.onfocusout=e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false};
-    // A search result in All tools must protect a live roster like the wheel switcher.
-    $('rp-toolbox')?.addEventListener('click',e=>{
-      const link=e.target.closest('a[data-wheel]');
-      if(!link||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+    // The logo and Wheel tab point to the name wheel from a preset page.
+    // Reuse the same guard as the wheel menu. Never block opening a new tab.
+    function leaveWheel(e){
+      const link=e.target.closest?.('a[href]');
+      if(!link||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||
+        link.origin!==location.origin||link.hasAttribute('download')||link.target&&link.target!=='_self')return;
+      const home=w&&link.matches('a.rp-brand,.rp-main-nav a,#rp-toolbox a')&&link.pathname===(lang==='ko'?'/':'/'+lang+'/');
+      if(!home&&!link.matches('#rp-toolbox a[data-wheel]'))return;
       if(link.pathname!==location.pathname&&(locked()||!confirmReplace()))e.preventDefault();
-    });
+    }
+    document.querySelector('header.rp-header')?.addEventListener('click',leaveWheel);
     $('wc-tools').addEventListener('click',e=>{
       const a=e.target.closest('a');
       if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
@@ -222,7 +227,7 @@
       };
     }
     const search=make('input'),heading=make('h3',shelf[2]),found=make('div');
-    const [,,,tickets,,noMatches]=JSON.parse($('rp-copy').textContent).odds;
+    const noMatches=JSON.parse($('rp-copy').textContent).odds[5];
     heading.id='wc-local-title';found.id='wc-found';found.setAttribute('role','status');
     search.type='search';search.autocomplete='off';search.id='wc-find';search.dir='auto';
     search.spellcheck=false;search.placeholder=shelf[1];search.setAttribute('aria-label',shelf[1]);
@@ -263,9 +268,9 @@
         if(search.hidden)search.value='';
         for(const item of items){
           const row=make('div'),name=make('bdi',item.title),go=btn(''),del=btn(u[5]);
-          const data=RPWheelFile.unpack(item.list),unique=new Set(data.names).size;
-          const size=terms[0]+' '+unique.toLocaleString(lang);
-          const repeat=data.settings.duplicates&&data.names.length>unique?' · '+tickets+' '+data.names.length.toLocaleString(lang):'';
+          const summary=RPWheelFile.rosterSummary(RPWheelFile.unpack(item.list));
+          const size=terms[0]+' '+summary.distinct.toLocaleString(lang);
+          const repeat=summary.tickets>summary.distinct?' · '+rosterLabels.tickets+' '+summary.tickets.toLocaleString(lang):'';
           const time=make('small',new Date(item.updated).toLocaleDateString(lang)+' · '+size+repeat);
           const body=make('span');body.append(name,time);go.append(body,make('span',u[4]));
           go.setAttribute('aria-label',u[4]+' '+item.title+' · '+time.textContent);

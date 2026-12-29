@@ -111,7 +111,19 @@
       return data.names||typeof data.sound==='boolean'?data:null;
     }catch{return null}
   }
-  function mount({read,apply,locked,lang,closeLabel,isPreset}){
+  // Count eligible tickets, keeping the source rows intact for a future
+  // duplicate setting change. A preview lists different names, not tickets.
+  function rosterSummary({names,settings}){
+    const namesSeen=new Set(names);
+    const sample=[];
+    for(const name of namesSeen){
+      if(sample.length===3)break;
+      sample.push(name);
+    }
+    const distinct=namesSeen.size;
+    return {distinct,tickets:settings.duplicates?names.length:distinct,sample};
+  }
+  function mount({read,apply,locked,lang,closeLabel,isPreset,rosterLabels}){
     const template=document.getElementById('wheel-file-ui');
     if(!template)return;
     const $=id=>document.getElementById('rpf-'+id);
@@ -130,14 +142,25 @@
     function showError(key){
       error.hidden=false;error.textContent=error.dataset[key];
     }
+    function counts(prefix,data){
+      const summary=rosterSummary(data);
+      const names=$(prefix+'count'),wins=$(prefix+'wins'),tickets=$(prefix+'tickets');
+      names.previousElementSibling.textContent=rosterLabels.entries;
+      wins.previousElementSibling.textContent=rosterLabels.results;
+      tickets.previousElementSibling.textContent=rosterLabels.tickets;
+      names.textContent=summary.distinct.toLocaleString(lang);
+      wins.textContent=data.history.length.toLocaleString(lang);
+      tickets.textContent=summary.tickets.toLocaleString(lang);
+      tickets.parentElement.hidden=summary.tickets===summary.distinct;
+      return summary;
+    }
     function show(){
       if(!active())return;
       reset();
-      const {names,history}=read();
-      $('roster').disabled=!names.length;
-      $('all').disabled=!history.length;
-      $('count').textContent=names.length.toLocaleString(lang);
-      $('wins').textContent=history.length.toLocaleString(lang);
+      const data=read();
+      $('roster').disabled=!data.names.length;
+      $('all').disabled=!data.history.length;
+      counts('',data);
       dlg.showModal();
     }
     function save(include){
@@ -151,13 +174,12 @@
     }
     function pick(data){
       staged=data;
-      $('next-count').textContent=data.names.length.toLocaleString(lang);
-      $('next-wins').textContent=data.history.length.toLocaleString(lang);
+      const {sample,distinct}=counts('next-',data);
       const list=$('sample');list.replaceChildren();
-      for(const name of data.names.slice(0,3)){
+      for(const name of sample){
         const item=document.createElement('bdi');item.textContent=name;list.append(item);
       }
-      if(data.names.length>3)list.append('…');
+      if(distinct>sample.length)list.append('…');
       error.hidden=true;preview.hidden=false;controls.hidden=true;
       $('cancel').focus();
     }
@@ -213,5 +235,5 @@
     if(data)apply(data);
     return {lock(busy){toggle.disabled=busy}};
   }
-  return {validate,pack,unpack,languageCopy,parseSnapshot,mount,KEY,TTL,MAX_BYTES};
+  return {validate,pack,unpack,languageCopy,parseSnapshot,rosterSummary,mount,KEY,TTL,MAX_BYTES};
 });

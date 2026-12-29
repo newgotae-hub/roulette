@@ -1918,6 +1918,7 @@
   let restored=false;
   const wheelIO={
     isPreset:()=>library?.pristine(),
+    rosterLabels:{entries:entryLabel,tickets:ticketLabel,results:copy.historyTitle},
     lang,closeLabel:L[8],
     locked:()=>state.busy||award.open,
     read:()=>({batch:batchRange(),

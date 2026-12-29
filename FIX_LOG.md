@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Show effective counts on save and protect edited wheels on the way home
+
+- Show distinct names or choices and the effective number of tickets in file dialogs. Reuse those counts for the saved list. Keep every source row in the file and preview three distinct entries. Clarify the French and Italian preview cancellation label.
+- Guard the logo, Wheel tab and All tools route back to the name wheel when a user has a list or results on a preset page. Preserve direct navigation for untouched presets and new tabs. Exercised the relevant paths in Chrome in all 18 locales, including eligibility after imports, the original source rows, active-spin and open-result checks. Added summary assertions to the session-file test.
+
 ### Start tablet draws with roster and wheel in view, narrow exports while searching
 
 - Show the editor and wheel side by side at 631–960 CSS px with a full-width winners list beneath. Use a magnifier for wheel-only view, separate the clear and export controls and give Excel paste a 44px target. Preserve desktop and phone reading order.
