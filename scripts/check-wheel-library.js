@@ -87,6 +87,11 @@ for(const lang of ALL_LOCALES){
       A.ok(html.includes(asset('/assets/js/'+name+'.js')),route+' '+name);
     }
     for(const file of ['/assets/js/wheel-challenge.js','/assets/css/wheel-challenge.css','/assets/js/wheel-prompt.js'])A.equal(html.includes(asset(file)),suffix==='challenge-wheel',route);
+    const ui=require('./wheel-ui-copy.json')[lang];
+    A.deepEqual(copy.dial,ui,route+' wheel UI');
+    A.deepEqual(ui.sample,publicWheels.items.names.list,route+' wheel samples');
+    A.ok(ui.excludeTicket?.trim()&&ui.excludeTicket!==copy.autoExcludeLabel,route);
+    A.ok(ui.remaining.includes('{count}')&&ui.repeats.every(t=>t.includes('#')),route);
     const {people,items}=require('./wheel-count-copy.json')[lang];
     const expected=suffix&&suffix!=='student-picker'?{...people,...items}:people;
     for(const [key,value] of Object.entries(expected)){

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Show the actual exclusion rule before a mobile spin
+
+- Keep auto-exclude by the roster on handsets. Name the one-ticket rule only for repeated entries with weighting enabled, preserve the setting, keyboard focus and existing draw behavior across widths, and keep native switch rendering in forced colors.
+- Use the existing mobile nav for the alternate-language suggestion to protect the wheel height. Stage the per-locale display strings and check all 144 wheel pages against their sample data.
+- Chrome checked 72 responsive layouts, 30 width changes, 18 weighted draws, 18 additional 320x568 views, 306 language-prompt pairs and 18 live dismiss or language-switch actions with synthetic lists. Wheel, language, SEO, analytics and ads checks passed.
+
 ### Reuse counts when laying out repeated entries
 
 - Reserve adjacent sectors from the roster counts, retaining exact source indices and single-ticket exclusions. Reuse the counts for preview and draw setup. Skip canvas width reads on the dense numeric scale where no name size is needed.

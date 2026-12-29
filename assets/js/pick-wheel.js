@@ -42,7 +42,7 @@
   const say=(n,size)=>icon(n,size||18);
   const tool=(id,ico,label)=>'<button class="rp-plain" id="'+id+'" type="button" aria-label="'+label+'" title="'+label+'">'+say(ico)+'<span>'+label+'</span></button>';
   const close='<button type="button" class="rp-close" data-close aria-label="'+L[8]+'">'+say('x')+'</button>';
-  const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" id="'+name+'" '+(checked?'checked':'')+'></label>';
+  const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" role="switch" id="'+name+'" '+(checked?'checked':'')+'></label>';
   const ko=lang==='ko';
   const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames,tapHint,repeatOnly,listedTimes]=copy.odds;
   const [peopleLabel,ticketLabel]={
@@ -125,8 +125,13 @@
   // Match keyboard order to the first task. Keep the same inputs on rotation.
   const editor=$('roulette-controls'),stage=$('roulette-center'),settings=$('rp-settings');
   const compact=matchMedia('(max-width:630px)');
+  const exclusionRow=$('auto-exclude').closest('label'),exclusionText=exclusionRow.querySelector('span');
   function arrange(){
+    const focus=document.activeElement;
+    const keepFocus=settings.contains(focus)||exclusionRow.contains(focus);
     if(compact.matches){
+      // The rule for the next draw belongs beside the mobile roster.
+      if(exclusionRow.parentElement!==editor)editor.append(exclusionRow);
       (slot.isConnected?slot:stage).after(settings);
       settings.prepend($('rp-slice-hint'));
       settings.setAttribute('role','group');
@@ -135,7 +140,9 @@
       settings.removeAttribute('role');settings.removeAttribute('aria-label');
       editor.append(settings);
       $('roster-card').append($('rp-slice-hint'));
+      if(exclusionRow.parentElement!==settings)$('allow-duplicates').closest('label').after(exclusionRow);
     }
+    if(keepFocus&&document.activeElement!==focus)focus.focus({preventScroll:true});
   }
   stage.before(editor);
   // Reuse the live wheel. A second canvas could disagree with the pointer,
@@ -178,6 +185,22 @@
   };
   arrange();
   compact.addEventListener?.('change',arrange);
+  // On a phone, use space in the existing scrolling toolbar for the
+  // language suggestion. Keep the original switch and dismissal handlers.
+  document.addEventListener('DOMContentLoaded',()=>{
+    const hint=$('rp-language-hint'),header=document.querySelector('header.rp-header');
+    const nav=header?.querySelector('.rp-main-nav');
+    if(!hint||!nav)return;
+    function placeHint(){
+      if(!hint.isConnected)return;
+      const focus=document.activeElement;
+      if(compact.matches)nav.querySelector('a').after(hint);
+      else if(hint.parentElement===nav)header.before(hint);
+      if(hint.contains(focus)&&document.activeElement!==focus)focus.focus({preventScroll:true});
+    }
+    placeHint();
+    compact.addEventListener?.('change',placeHint);
+  });
   const spinLabel=$('spin-button').querySelector('span'), readyLabel=spinLabel.textContent;
   const canvas=$('wheel'),ctx=canvas.getContext('2d'), award=$('rp-award');
   const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false};
@@ -1238,6 +1261,8 @@
     if(updateText)paste.replace(text,state.raw,example);
     lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions,absences:attendance?.snapshot()};
     const count=state.entries.length,weighted=count>listed.size;
+    const rule=weighted?(copy.dial?.excludeTicket||copy.autoExcludeLabel):copy.autoExcludeLabel;
+    if(exclusionText.textContent!==rule)exclusionText.textContent=rule;
     distinctTally.hidden=!weighted;
     distinctTally.textContent=weighted?entryLabel+' '+listedNumber.format(listed.size)+' · '+ticketLabel:'';
     inspect.classList.toggle('has-ticket-count',weighted);

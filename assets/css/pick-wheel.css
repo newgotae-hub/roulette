@@ -319,9 +319,14 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   #roulette{grid-template-columns:minmax(0,1fr);grid-template-rows:auto;gap:12px}
   #roulette-controls,#roulette-center,#roulette #rp-settings,#history-card{grid-area:auto}
   #roulette-controls{min-height:0}
+  .rp-main-nav #rp-language-hint{max-width:min(53vw,205px);gap:0!important;padding:0 2px!important;border-radius:8px;background:#edf2f7!important;color:var(--rp-ink)!important}
+  .rp-main-nav #rp-language-hint button{font-size:13px!important;line-height:1.2!important;padding:2px 5px!important;white-space:normal;overflow-wrap:anywhere}
+  .rp-main-nav #rp-language-hint button:last-child{flex:none;font-size:18px!important}
+  .rp-main-nav #rp-language-hint button:focus-visible{outline:2px solid var(--rp-ink);outline-offset:-2px}
   #roulette-controls .rp-card-head{min-height:43px;padding:2px 13px;border:0}
   #roulette-controls .rp-card-head h2{font-size:16px}
-  #roulette #roster-card{padding:0 12px 11px}
+  #roulette #roster-card{padding:0 12px}
+  #roulette-controls>.rp-option{min-height:44px;margin:2px 12px;padding:5px 0;font-size:14px;line-height:1.35;font-weight:570;gap:10px;overflow-wrap:anywhere}
   #roulette #rp-import{margin-bottom:7px}
   #roulette #rp-import :is(.rp-paste,#rp-sample,#rp-restore-list){min-height:44px;font-size:13px}
   #roulette #roster-card textarea{height:clamp(75px,11svh,116px);min-height:0;flex:none;padding:9px 11px;border-radius:10px}
@@ -339,7 +344,10 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   #roulette #history-list .rp-new-record{animation:record-in .18s ease-out}
 }
 @keyframes record-in{from{opacity:.4;transform:translateY(-4px)}to{opacity:1;transform:none}}
-@media(forced-colors:active){#roulette #spin-duration,#roulette .rp-option input{appearance:auto}}
+@media(forced-colors:active){
+  #roulette #spin-duration,#roulette .rp-option input{appearance:auto}
+  #roulette .rp-option input:before{display:none}
+}
 
 #roulette #rp-repeats{font-size:13px;font-weight:600;color:#75420c;line-height:1.35}
 
