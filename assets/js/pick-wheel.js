@@ -600,6 +600,9 @@
     log.tabIndex=state.history.length?0:-1;
     if(records)records.hidden=!state.history.length;
     const pane=log;
+    // A filtered view can have one empty-state element and no winner rows.
+    // Never reuse its DOM when a new draw clears that filter.
+    const unfiltered=matched===null;
     if(newWinner||!state.history.length){query.value='';page=0}
     const awards=state.history.length>1&&state.history.some(row=>row.prize);
     const prompt=awards?searchName+' · '+JSON.parse($('wheel-actions-copy').textContent).tiers.prize:searchName;
@@ -643,7 +646,7 @@
       ranges.selectedIndex=page;
     }
     const end=size-page*pageSize,start=Math.max(0,end-pageSize);
-    const appendOnly=newWinner&&size>1&&size<=pageSize&&pane.childElementCount===size-1;
+    const appendOnly=newWinner&&unfiltered&&size>1&&size<=pageSize&&pane.childElementCount===size-1;
     if(!appendOnly)pane.replaceChildren();
     $('rp-wins').textContent=state.history.length;
     updateExports();
@@ -1933,7 +1936,9 @@
          !back.entry||back.entry!==window.navigation?.currentEntry?.id||
          back.route!==location.pathname||performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
       const parsed=window.RPWheelFile?.parseSnapshot(JSON.stringify({...back,saved:back.created}),lang,Date.now());
-      if(parsed?.names?.length)return parsed;
+      // The final automatic exclusion leaves no eligible names. The log
+      // and the source roster for Restore still belong to this exact visit.
+      if(parsed?.names?.length||parsed?.history?.length)return parsed;
     }catch{}
   }
   // A page restored by the browser already has the original roster and dialog.

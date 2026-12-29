@@ -110,6 +110,11 @@ function exerciseTransfers(labels){
   }
   A.deepEqual(restore().names,names);A.deepEqual(restore().settings,settings);
   A.equal(restore({json:file.pack({names,settings,history:[{name:'X',time:'10:00'}]},true)}).history[0].name,'X');
+  const finished=file.pack({names:[],settings,history:[{name:'X',time:'10:00',draw:1}]},true);
+  const last=restore({json:finished,before:{names:['X'],example:false}});
+  A.deepEqual(last.names,[]);A.equal(last.history[0].name,'X');
+  A.equal(last.before.names[0],'X');
+  A.equal(restore({json:finished,entry:'another-wheel'}),undefined);
   for(const p of [{entry:'different'},{route:'/'},{created:100001},{created:10000},{created:null},{json:'{'},{locale:'ja'}]){
     A.equal(restore(p),undefined);
   }

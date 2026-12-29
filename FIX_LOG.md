@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep prior winners visible after a filtered deletion and a completed draw
+
+- Rebuild the history panel whenever a new winner clears a filter. A no-results message was being reused as a winner row. Accept validated history-only return snapshots after the last automatic exclusion, without relaxing the entry, age, path or language checks.
+- Reproduced both failures with fictional rosters in the browser. Verified filtered redraws across 18 locales and 390, 820 and 1366 px (162 assertions), and restored an exhausted roster after a weighted-wheel visit in Korean, English and Arabic. Added a regression to check-wheel-actions. File, ring and transfer checks passed.
+
 ### Keep roster IDs out of the weighted wheel’s automatic selection
 
 - A two-column sheet headed Number and Name could give 1 and 9 ten and ninety percent. Honor localized identifier and entry-count headings, still allow manual overrides and preserve the two-column format without headings.
