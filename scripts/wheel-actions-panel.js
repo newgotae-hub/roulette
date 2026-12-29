@@ -40,7 +40,7 @@ function add(page,lang){
   const {first:from,last,prefix:head,skip,previous,omitted,ready,bounds,limit,prefixError,invalid:badNumber,empty}=require('./ticket-copy.json')[lang];
   const range={open:numberTitle,use,first:from,last,prefix:head,skip,previous,omitted,ready,bounds,limit,prefixError,invalid:badNumber,empty};
   const split=[...require('./wheel-split-copy.json')[lang],require('./seating-copy.json')[lang].apply];
-  const ui={lang,tiers,range,split,copyNames:t.copyNames,copied:t.copied,copyOrder:t.copyOrder,copyPrompt:t.copyPrompt,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
+  const ui={lang,tiers,range,split,editWeights:t.editWeights,stay:require('./seating-copy.json')[lang].cancel,leaveWeights:t.leaveWeights,weightedName:w.nav,copyNames:t.copyNames,copied:t.copied,copyOrder:t.copyOrder,copyPrompt:t.copyPrompt,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
     weightLimit:w.invalid,nameLimit:w.invalidName,'weighted-wheel':w.range,'presentation-order':p.range};
   const jump=(route,symbol,name)=>`<a href="${base}${route}/">${icon(symbol,17)}<span>${esc(name)}</span>${icon('arrow-right',16)}</a>`;
   const nav=wrap('nav',`<nav id="rp-next-tools" aria-label="${esc(t.next)}">${jump('weighted-wheel','loader-pinwheel',w.nav)}${jump('presentation-order','timer',p.nav)}</nav>`);

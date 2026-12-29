@@ -64,7 +64,7 @@ function toolbar(lang,wheels,selected,home){
   const picker=wheel?'<select id="wc-variant" aria-label="'+esc(wheel.name)+'">'+wheel.titles.map((title,i)=>'<option value="'+i+'">'+esc(title)+'</option>').join('')+'</select>':'';
   return '<div id="wc-tools"'+(wheel?' class="wc-purpose"':'')+'>'+
     '<details id="wc-menu"><summary>'+esc(ui[0])+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
-    (picker||'<nav class="wc-fast" aria-label="'+esc(modes[12])+'">'+links.slice(1).join('')+'</nav>')+
+    (picker||'<nav class="wc-fast" aria-label="'+esc(modes[12])+'">'+links.slice(1).join('')+extraLink+'</nav>')+
     (wheel?.codes?'<button type="button" id="wc-country-open" aria-haspopup="dialog" aria-controls="wc-countries" hidden>'+esc(wheel.filter[0])+'</button>':'')+
     (wheel?.colors?'<button type="button" id="wc-color-open" aria-label="HEX · '+esc(catalog[lang].spectrum[0])+'" title="'+esc(catalog[lang].spectrum[0])+'" aria-haspopup="dialog" aria-controls="wc-spectrum" hidden>HEX</button>':'')+
     '<button id="wc-library" type="button" aria-haspopup="dialog">'+icon('open',17)+'<span>'+esc(ui[1])+'</span></button></div>';

@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Move from odds to the weighted editor without losing the source on Back
+
+- Expose the weighted wheel in the desktop shortcut row and add a localized action under the odds table. Transfer all eligible sectors with their ticket weights, even when filtering the table. Show local limits and storage failures inline. Ask before leaving a draw with results, with Cancel focused.
+- A regular transfer has a fresh result log. On supported browsers a same-tab Back to the original Navigation API entry can restore the source roster, order, settings, original results, exclusion checkpoint and pending series. Return data is one-use, validated and scoped to the matched history entry, language and path. No private state in links, browser history state, analytics or permanent storage. Oversized drafts, blocked storage and unsupported browsers cannot guarantee Back restoration. Keep the export warning.
+- Verified 1,494 browser assertions in 72 views for clipboard, search, duplicates, blocked storage and Back. A further 792 checks over 36 views cover cancel, protected history, no inherited results and return. Tested an actual spin with exclusion, Back and full restoration of the six original tickets. Ran weighted, wheel file, actions, ring, assets, analytics, SEO and ad layout checks.
+
 ### Choose individual countries or combine continents on the country wheel
 
 - Keep continent presets, and add an on-demand editor for the existing 195 entries. Search in the current language or use a two-letter country code, include or remove regions, and preview the count. Explicit apply preserves draw settings. Draft edits never affect the wheel, and non-preset selections stay out of shared URLs.

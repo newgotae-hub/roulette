@@ -82,6 +82,9 @@
   function languageCopy(storage,locale,now){
     const raw=storage.getItem(KEY);if(!raw)return null;
     storage.removeItem(KEY);
+    return parseSnapshot(raw,locale,now);
+  }
+  function parseSnapshot(raw,locale,now){
     try{
       const obj=JSON.parse(raw);
       if(!obj||obj.locale!==locale||!Number.isSafeInteger(obj.saved)||obj.saved>now||now-obj.saved>TTL)return null;
@@ -210,5 +213,5 @@
     if(data)apply(data);
     return {lock(busy){toggle.disabled=busy}};
   }
-  return {validate,pack,unpack,languageCopy,mount,KEY,TTL,MAX_BYTES};
+  return {validate,pack,unpack,languageCopy,parseSnapshot,mount,KEY,TTL,MAX_BYTES};
 });

@@ -161,7 +161,9 @@
     $('wc-tools').addEventListener('click',e=>{
       const a=e.target.closest('a');
       if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;
-      if(locked()||a.getAttribute('aria-current')||!confirmReplace())e.preventDefault();
+      // Weighted wheels take the current entries. Their action handles history on transfer.
+      const moving=a.pathname.endsWith('/weighted-wheel/')&&window.RPWheelActions?.panel&&read().names.length;
+      if(locked()||a.getAttribute('aria-current')||!moving&&!confirmReplace())e.preventDefault();
     });
     if(variant){
       variant.onchange=()=>{

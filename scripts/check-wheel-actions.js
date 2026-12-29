@@ -2,6 +2,7 @@
 const fs=require('node:fs'),A=require('node:assert/strict'),vm=require('node:vm');
 const {asset,prefix}=require('./event-page'),{ALL_LOCALES:langs}=require('./legal-shared');
 const columns=require('../assets/js/pick-columns');
+for(const f of ['pick-wheel','pick-weighted','wheel-actions','wheel-library'])new vm.Script(fs.readFileSync('assets/js/'+f+'.js','utf8'),{filename:f});
 const F=require('../assets/js/wheel-actions'),W=require('../assets/js/weighted-engine');
 const P=require('../assets/js/presentation-engine'),R=require('../assets/js/record-sheet'),book=require('../assets/js/pick-workbook');
 const weighted=require('./weighted-copy.json'),body=require('./wheel-actions-copy.json');
@@ -52,8 +53,43 @@ function exerciseTransfers(labels){
   A.ok(confirmations[0].includes(labels.openWithout));A.equal(storage.size,0);
   approved=true;activate();A.equal(destinations.length,2);A.equal(storage.size,0);
   state.busy=true;activate();A.equal(destinations.length,2);A.equal(confirmations.length,2);
+  state.busy=false;approved=false;
+  parts['rp-edit-weights']=node();
+  parts['rp-edit-weights-error']={...node(),scrollIntoView(){}};
+  parts['rp-odds']={open:true};
+  const edit=parts['rp-edit-weights'],errorText=parts['rp-edit-weights-error'];
+  panel.prepareWeights(201);edit.onclick();
+  A.equal(destinations.length,2);A.equal(errorText.textContent,labels['weighted-wheel']);
+  state.entries=['A','B','A'];state.history=[{name:'B'}];panel.prepareWeights(2);
+  A.equal(errorText.hidden,true);edit.onclick();A.equal(destinations.length,2);
+  A.equal(confirmations.at(-1),labels.leaveWeights);A.equal(storage.size,0);
+  approved=true;edit.onclick();A.equal(destinations.length,3);
+  A.deepEqual(JSON.parse(storage.get('rp:weighted-wheel:wheel')).data.rows,[{name:'A',weight:'2'},{name:'B',weight:'1'}]);
+  parts['rp-odds'].open=false;edit.onclick();A.equal(destinations.length,3);
 }
 
+// The back path has no fallback to a different wheel or an earlier visit.
+{
+  const source=read('assets/js/pick-wheel.js');
+  const take=source.slice(source.indexOf('function backFromWeights()'),source.indexOf('// A page restored by the browser'));
+  const file=require('../assets/js/wheel-file'),settings={palette:1,seconds:4,duplicates:false,exclude:true};
+  const names=['007','X','007'],json=file.pack({names,settings},false);
+  function restore(part={},type='back_forward'){
+    let raw=JSON.stringify({entry:'original',route:'/en/',locale:'en',created:99000,json,...part});
+    const env={lang:'en',Date:{now:()=>100000},sessionStorage:{getItem:()=>raw,removeItem:()=>{raw=null}},
+      location:{pathname:'/en/'},performance:{getEntriesByType:()=>[{type}]},
+      window:{navigation:{currentEntry:{id:'original'}},RPWheelFile:file}};
+    const restored=vm.runInNewContext(take+';backFromWeights()',env);
+    A.equal(raw,null);
+    return restored;
+  }
+  A.deepEqual(restore().names,names);A.deepEqual(restore().settings,settings);
+  A.equal(restore({json:file.pack({names,settings,history:[{name:'X',time:'10:00'}]},true)}).history[0].name,'X');
+  for(const p of [{entry:'different'},{route:'/'},{created:100001},{created:10000},{created:null},{json:'{'},{locale:'ja'}]){
+    A.equal(restore(p),undefined);
+  }
+  A.equal(restore({},'reload'),undefined);A.equal(restore({},'navigate'),undefined);
+}
 async function main(){
   let paths=0,imports=0;
   for(const l of langs){
@@ -72,7 +108,7 @@ async function main(){
     A.ok(labels.tiers.skip&&labels.tiers.open&&guide.guideStep2Body.includes(labels.tiers.open),l);
     A.ok(labels.openWithout&&labels.replaceFirst);
     exerciseTransfers(labels);
-    for(const key of ['copyNames','copied','copyOrder','copyPrompt','excel','csv','nameLimit','weightLimit','weighted-wheel','presentation-order','pending'])A.ok(labels[key],key+' '+l);
+    for(const key of ['copyNames','copied','copyOrder','copyPrompt','excel','csv','nameLimit','weightLimit','weighted-wheel','presentation-order','pending','editWeights','leaveWeights','weightedName','stay'])A.ok(labels[key],key+' '+l);
     A.ok(html.includes(body[l].save));
     A.ok(html.includes(body[l].withWeights));
     A.equal(html.split('id="rp-next-tools"').length,2);

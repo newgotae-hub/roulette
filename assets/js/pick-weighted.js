@@ -445,7 +445,23 @@
     e.preventDefault();e.stopPropagation();
   },true);
   E.keepOnLocaleChange(()=>busy?null:{...snapshot(),example,landed,times:times.value});
-  const fromWheel=W.read(E.handoff('wheel')?.data),draft=E.handoff('resume')?.data;
+  const transfer=E.handoff('wheel'),fromWheel=W.read(transfer?.data),draft=E.handoff('resume')?.data;
+  // Hold the source in memory. Only a history traversal to that exact entry
+  // can restore its original state. Never use the return data in this editor.
+  const back=transfer?.back;
+  if(fromWheel&&back?.entry&&typeof back.json==='string'&&window.navigation){
+    window.navigation.addEventListener('navigate',event=>{
+      if(event.navigationType!=='traverse'||event.destination.id!==back.entry||
+         event.destination.sameDocument||event.signal.aborted)return;
+      const url=new URL(event.destination.url);
+      if(url.origin!==location.origin||url.pathname!==back.route)return;
+      try{
+        const key='rp:wheel:back-from-weights';
+        sessionStorage.setItem(key,JSON.stringify({...back,created:Date.now()}));
+        event.signal.addEventListener('abort',()=>{try{sessionStorage.removeItem(key)}catch{}},{once:true});
+      }catch{}
+    });
+  }
   let resume=null;
   if(!fromWheel&&draft){
     // Incomplete entries may move between languages, never through a saved file.

@@ -392,6 +392,20 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #roulette #rp-inspect:disabled svg{display:none}
 #roulette #rp-inspect:hover:enabled b{background:#354968}
 #roulette #rp-odds{width:min(470px,calc(100% - 24px));padding:18px;overflow:auto;overscroll-behavior:contain}
+#rp-odds #rp-edit-weights:not([hidden]){display:flex;align-items:center;justify-content:center;gap:8px;margin-top:9px;width:100%;min-height:44px;border:1px solid #d5dfeb;border-radius:10px;padding:7px 10px;color:#193b60;background:#fff;font:inherit;font-weight:600;font-size:14px;line-height:1.4;overflow-wrap:anywhere}
+#rp-odds #rp-edit-weights::after{content:'→';font-size:18px;line-height:1}
+[dir=rtl] #rp-odds #rp-edit-weights::after{content:'←'}
+#rp-odds #rp-edit-weights:is(:hover,:focus-visible){background:#f2f6fa}
+#rp-odds #rp-edit-weights:focus-visible{outline:2px solid #406695;outline-offset:2px}
+#rp-odds #rp-edit-weights-error{color:#9c321d;line-height:1.5;font-size:14px;margin-top:6px}
+#rp-leave-weights{color:#182338;text-align:start;overflow-wrap:anywhere}
+#rp-leave-weights h2{font-size:20px;font-weight:700;line-height:1.35}
+#rp-leave-weights p{margin:12px 0 18px;line-height:1.55;color:#394a61;font-size:15px}
+#rp-leave-weights form{display:flex;justify-content:flex-end;flex-wrap:wrap;gap:10px}
+#rp-leave-weights button{min-height:44px;min-width:70px;font-size:14px;font-weight:620;padding:9px 14px;border-radius:10px;white-space:normal}
+#rp-leave-weights button[value=cancel]{border:1px solid #ccd6e2}
+#rp-leave-weights button[value=go]{background:#172335;color:#fff}
+#rp-leave-weights button:focus-visible{outline:2px solid #406695;outline-offset:2px}
 #rp-odds .rp-close{min-width:44px;min-height:44px;flex:none}
 #rp-odds h2{font-size:19px;line-height:1.35;overflow-wrap:anywhere}
 #rp-name-search{width:100%;border:1px solid #c7d0dc;border-radius:9px;padding:9px 12px;font-size:16px;min-height:44px}

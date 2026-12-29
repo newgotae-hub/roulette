@@ -62,7 +62,10 @@
     '<input type="search" id="rp-name-search" autocomplete="off" spellcheck="false" placeholder="'+searchName+'" aria-label="'+searchName+'">'+
     '<label id="rp-duplicates-filter" hidden><input type="checkbox" id="rp-only-repeated">'+repeatOnly+'</label>'+
     '<div id="rp-odds-scroll" tabindex="0"><table aria-labelledby="rp-odds-title"><thead><tr><th scope="col">'+nameTitle+'</th><th scope="col">'+ticketsTitle+'</th><th scope="col">'+chanceTitle+'</th></tr></thead><tbody id="rp-matches"></tbody></table>'+
-    '<p role="status" id="rp-no-names" hidden>'+noNames+'</p><button id="rp-more-names" type="button" hidden>'+moreNames+'</button></div></dialog>'+
+    '<p role="status" id="rp-no-names" hidden>'+noNames+'</p><button id="rp-more-names" type="button" hidden>'+moreNames+'</button></div>'+
+    '<button id="rp-edit-weights" type="button" hidden></button><p role="status" id="rp-edit-weights-error" hidden></p></dialog>'+
+    '<dialog id="rp-leave-weights" aria-labelledby="rp-leave-name" aria-describedby="rp-leave-detail">'+
+    '<h2 id="rp-leave-name"></h2><p id="rp-leave-detail"></p><form method="dialog"><button value="cancel" autofocus></button><button value="go" class="rp-primary"></button></form></dialog>'+
     '<dialog id="rp-series-setup" aria-labelledby="rp-setup-title" aria-describedby="rp-rule">'+
     '<div class="rp-dialog-top"><h2 id="rp-setup-title">'+copy.series.title+'</h2>'+close+'</div>'+
     '<form id="rp-series-form"><label for="rp-series-count">'+copy.series.count+' <small id="rp-series-limit" dir="ltr"></small></label>'+
@@ -449,7 +452,7 @@
   let lastDraw=0;
   const exportRows=()=>matched&&limitExport.checked?matched.map(i=>state.history[i]):state.history;
   const exportCount=()=>matched&&limitExport.checked?matched.length:state.history.length;
-  if(nextTools)nextTools.panel=nextTools.attach({state,base,exportRows,exportCount,notify:message=>sayStatus(message,'error'),blocked:storageError});
+  if(nextTools)nextTools.panel=nextTools.attach({state,base,readSource:()=>wheelIO.isPreset()?null:wheelIO.read(),exportRows,exportCount,notify:message=>sayStatus(message,'error'),blocked:storageError});
   const records=window.RPRecords?.attach($('history-list'),()=>exportRows().map(({name,time,draw,prize},i)=>[draw??i+1,name,time,prize||'',0]));
   const log=$('history-list'),back=document.createElement('button');
   // A result belongs to the exact history entry, even with equal names.
@@ -918,6 +921,7 @@
     const name=underPointer(e);
     if(!name)return;
     indexText();neighbour(sectors.findIndex(s=>s.name===name));
+    nextTools?.panel?.prepareWeights?.(sectors.length);
     odds.showModal();
   };
   function underPointer(e){
@@ -974,7 +978,9 @@
   inspect.onclick=()=>{
     hidePeek();
     if(state.busy||!state.entries.length)return;
-    indexText();filter.value='';findNames();odds.showModal();
+    indexText();filter.value='';findNames();
+    nextTools?.panel?.prepareWeights?.(sectors.length);
+    odds.showModal();
   };
   filter.oninput=findNames;
   more.onclick=()=>{
@@ -1832,6 +1838,28 @@
     }
   };
   filePanel=window.RPWheelFile?.mount(wheelIO);
+  // The return address is a browser history entry, never a name or a URL parameter.
+  // Restore only a deliberate Back to this exact wheel, and consume the transfer once.
+  function backFromWeights(){
+    const key='rp:wheel:back-from-weights';
+    try{
+      const raw=sessionStorage.getItem(key);
+      if(!raw)return;
+      sessionStorage.removeItem(key);
+      const back=JSON.parse(raw),age=Date.now()-back.created;
+      if(!Number.isSafeInteger(back.created)||age<0||age>=90000||
+         !back.entry||back.entry!==window.navigation?.currentEntry?.id||
+         back.route!==location.pathname||performance.getEntriesByType('navigation')[0]?.type!=='back_forward')return;
+      const parsed=window.RPWheelFile?.parseSnapshot(JSON.stringify({...back,saved:back.created}),lang,Date.now());
+      if(parsed?.names?.length)return parsed;
+    }catch{}
+  }
+  // A page restored by the browser already has the original roster and dialog.
+  window.addEventListener('pageshow',event=>{
+    if(event.persisted)try{sessionStorage.removeItem('rp:wheel:back-from-weights')}catch{}
+  });
+  const returnSnapshot=backFromWeights();
+  if(!restored&&returnSnapshot)wheelIO.apply(returnSnapshot);
   const planned=paste.fromChooser?.('wheel');
   if(planned){
     continuation=null;lastBatch=null;removals.length=0;state.history=[];lastDraw=0;

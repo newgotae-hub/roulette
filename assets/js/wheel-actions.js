@@ -98,7 +98,7 @@
     return resetCopy;
   }
 
-  function attach({state,base,notify,blocked,exportRows=()=>state.history,exportCount=()=>state.history.length}){
+  function attach({state,base,notify,blocked,readSource,exportRows=()=>state.history,exportCount=()=>state.history.length}){
     const $=id=>document.getElementById(id);
     const t=JSON.parse($('wheel-actions-copy').textContent);
     const nav=$('rp-next-tools'),excel=document.createElement('button'),csv=$('export-history');
@@ -131,10 +131,42 @@
       copy.disabled=excel.disabled=csv.disabled=state.busy||!exportCount();
       for(const a of nav.children)if(state.busy)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled');
     }
+    function beforeMove(proceed){
+      if(!state.history.length){proceed();return}
+      const dlg=$('rp-leave-weights');
+      if(!dlg){if(window.confirm(t.leaveWeights))proceed();return}
+      if(dlg.open)return;
+      $('rp-leave-name').textContent=t.weightedName;
+      $('rp-leave-detail').textContent=t.leaveWeights;
+      dlg.querySelector('[value="cancel"]').textContent=t.stay;
+      dlg.querySelector('[value="go"]').textContent=t.editWeights;
+      dlg.returnValue='cancel';
+      const current=state.entries;
+      dlg.onclose=()=>{
+        dlg.onclose=null;
+        if(dlg.returnValue==='go'&&!state.busy&&state.entries===current)proceed();
+      };
+      dlg.showModal();
+    }
+    const problemFor=(route,payload)=>payload?.error==='name'?t.nameLimit:payload?.error==='weight'?t.weightLimit:t[route];
+    function moveWeights(payload){
+      const entry=window.navigation?.currentEntry?.id;
+      if(entry&&payload?.data&&readSource&&window.RPWheelFile){
+        const snap=readSource(),json=snap&&window.RPWheelFile.pack(snap,true);
+        // This one-use return snapshot belongs to the source only. The weighted
+        // editor opens the eligible rows in payload.data with an empty log.
+        if(json){
+          const back={json,entry,route:location.pathname,locale:t.lang,batch:snap.batch,angle:snap.angle,
+            before:snap.before,run:snap.run,sound:snap.sound,example:snap.example};
+          if(JSON.stringify(back).length<=1000000)payload.back=back;
+        }
+      }
+      return send(weighted,payload);
+    }
     function send(route,payload){
       const key='rp:'+route+':wheel';
       if(!payload||payload.error){
-        const problem=payload?.error==='name'?t.nameLimit:payload?.error==='weight'?t.weightLimit:t[route];
+        const problem=problemFor(route,payload);
         notify(problem);
         if(!window.confirm(problem+'\n\n'+t.openWithout))return false;
         try{sessionStorage.removeItem(key)}catch{}
@@ -142,7 +174,12 @@
         return true;
       }
       try{
-        sessionStorage.setItem(key,JSON.stringify(payload));
+        try{sessionStorage.setItem(key,JSON.stringify(payload))}
+        catch(error){
+          if(!payload.back)throw error;
+          delete payload.back;
+          sessionStorage.setItem(key,JSON.stringify(payload));
+        }
         location.assign(base+route+'/');
         return true;
       }catch{
@@ -157,12 +194,37 @@
       const route=a.pathname.split('/').filter(Boolean).pop();
       if(![weighted,presentation].includes(route)||a.pathname!==base+route+'/')return;
       if(state.busy){e.preventDefault();return}
-      if(!state.entries.length||state.example&&!nav.contains(a))return;
+      if(!state.entries.length||state.example&&!nav.contains(a)&&route!==weighted)return;
       e.preventDefault();
-      send(route,packet(route,state.entries,Date.now()));
+      if(route===weighted)beforeMove(()=>moveWeights(packet(route,state.entries,Date.now())));
+      else send(route,packet(route,state.entries,Date.now()));
     });
     const api={
       update,
+      prepareWeights(n){
+        const edit=$('rp-edit-weights'),error=$('rp-edit-weights-error');
+        edit.textContent=t.editWeights+' ('+n.toLocaleString(t.lang)+')';
+        edit.setAttribute('aria-label',edit.textContent+' · '+t.weightedName);
+        edit.title=t.weightedName;
+        edit.hidden=!n;
+        error.hidden=true;error.textContent='';
+        edit.onclick=()=>{
+          if(state.busy||!$('rp-odds').open||!state.entries.length)return;
+          // Always pass the complete, eligible list, even with a search or
+          // duplicates-only filter active. Never open an empty editor on failure.
+          const payload=packet(weighted,state.entries,Date.now());
+          if(!payload||payload.error){
+            error.textContent=problemFor(weighted,payload);
+            error.hidden=false;error.scrollIntoView({block:'nearest'});return;
+          }
+          beforeMove(()=>{
+            payload.created=Date.now();
+            if(!moveWeights(payload)){
+              error.textContent=blocked;error.hidden=false;error.scrollIntoView({block:'nearest'});
+            }
+          });
+        };
+      },
       bindRecord(button,readRows){
         return bindWinnerCopy({...t,copyOrder:t.copyNames},button,button,'rp-manual-record',readRows,false);
       },
