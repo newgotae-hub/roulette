@@ -485,8 +485,9 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-record-detail .rp-close{min-width:44px;height:44px}
 #rp-record-detail time{font-size:14px;color:#54647c;font-variant-numeric:tabular-nums}
 #rp-record-name{margin:14px 0 22px;max-height:40dvh;overflow:auto;white-space:pre-wrap;font-size:21px;line-height:1.45;font-weight:660}
-#rp-copy-record{width:100%;min-height:46px;font-weight:650;font-size:15px;line-height:1.4;border:1px solid #cbd4de;border-radius:11px;padding:7px 10px}
-#rp-copy-record:hover{background:#f0f4f7}
+:is(#rp-copy-record,#wc-history-image){width:100%;min-height:46px;font-weight:650;font-size:15px;line-height:1.4;border:1px solid #cbd4de;border-radius:11px;padding:7px 10px}
+:is(#rp-copy-record,#wc-history-image):hover{background:#f0f4f7}
+#wc-history-image{margin-top:9px}
 #rp-record-detail :focus-visible{outline:2px solid #406695;outline-offset:1px}
 
 #rp-peek:not([hidden]){

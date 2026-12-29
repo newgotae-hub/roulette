@@ -228,7 +228,7 @@ function build(page,lang,write,meta){
       });
       assert(h.includes('rel="canonical" href="'+url+'"'),url);
     }
-    const data={ui,modes,terms,wheel:w,lang,shelf:catalog[lang].shelf,presetPrivacy:w?catalog[lang].presetPrivacy:undefined,embed:asset('/assets/wheels/'+lang+'.html')+'#'+(slug||'names')};
+    const data={ui,modes,terms,wheel:w,lang,saveImage:catalog[lang].saveImage,shelf:catalog[lang].shelf,presetPrivacy:w?catalog[lang].presetPrivacy:undefined,embed:asset('/assets/wheels/'+lang+'.html')+'#'+(slug||'names')};
     const controls=toolbar(lang,wheels,selected,home);
     h=h.replace('</head>',tag('<link rel="stylesheet" href="'+asset('/assets/css/wheel-library.css')+'">')+'</head>')
       .replace('<section id="roulette"',s=>tag(controls)+s)

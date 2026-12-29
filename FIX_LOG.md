@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Download one past wheel result by its original draw number
+
+- Reopen a single winner from the log and render a local PNG, even for multi-spin and imported records. Start each past result masked and keep prize, time and other entries out of the image. Add the draw number to both preview and filename, balance long labels and clear the image on close. Retain public color and country details on the live award.
+- Chrome checked 2,248 conditions across all 18 languages and seven public tools, including image bytes, private state, copied values, focus return and phone layouts. Wheel, localized assets, SEO, analytics and ad readiness scripts passed.
+
 ### Show effective counts on save and protect edited wheels on the way home
 
 - Show distinct names or choices and the effective number of tickets in file dialogs. Reuse those counts for the saved list. Keep every source row in the file and preview three distinct entries. Clarify the French and Italian preview cancellation label.

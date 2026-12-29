@@ -51,6 +51,7 @@ for(const lang of ALL_LOCALES){
     A.ok(html.includes('data-clarity-mask="true"'),route);
     A.equal(config.embed,asset(frame)+'#'+(suffix||'names'));
     A.deepEqual(config.terms,words[lang].terms);
+    A.equal(config.saveImage,words[lang].saveImage);A.match(config.saveImage,/PNG/);
     A.deepEqual(config.shelf,words[lang].shelf);A.ok(config.shelf.length===3&&config.shelf.every(s=>s.trim()));
     A.equal(config.lang,lang);A.ok(codes['/'+(suffix?suffix+'/':'')]);
     for(const name of ['wheel-library','pick-wheel','wheel-file']){

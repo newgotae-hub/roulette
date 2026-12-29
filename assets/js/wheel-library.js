@@ -3,7 +3,7 @@
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id);
-  const {lang,ui:u,modes:m,terms,wheel:w,embed,presetPrivacy,shelf}=JSON.parse($('wc-data').textContent);
+  const {lang,ui:u,modes:m,terms,wheel:w,embed,presetPrivacy,shelf,saveImage}=JSON.parse($('wc-data').textContent);
   const make=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el};
   const btn=(label,id)=>{const el=make('button',label);el.type='button';if(id)el.id=id;return el};
   const storageKey='rp:my-wheels:v1';
@@ -49,7 +49,7 @@
     if(!w)detail.append(make('p',u[10]));
     detail.append(field,copy,status);d.append(detail);
   }
-  function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored,rosterLabels}){
+  function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored,rosterLabels,readRecord}){
     const menu=$('wc-menu'),variant=$('wc-variant'),open=$('wc-library'),title=$('hero-title');
     const numberTool=w?.slug==='number-wheel'||w?.slug==='student-picker';
     const baseTitle=title.textContent,roster=$('participant-list');
@@ -332,14 +332,14 @@
       if(d.open)return;
       input.value=search.value=found.textContent='';rows.replaceChildren();
     };
-    const result=makeResult({closeLabel,screenTitle,copyText,copyOK});
+    const result=makeResult({closeLabel,screenTitle,copyText,copyOK,readRecord,historyTitle:rosterLabels.results});
     return {sync,lock,result:entry=>{
       rangeControls();
       result(entry,publicIndex>=0);
     },pristine,canReplaceRange:altRange,currentRange,rememberRange};
   }
 
-  function makeResult({closeLabel,screenTitle,copyText,copyOK}){
+  function makeResult({closeLabel,screenTitle,copyText,copyOK,readRecord,historyTitle}){
     const award=$('rp-award'),action=btn(u[11],'wc-image'),color=btn('','wc-hex');
     action.setAttribute('aria-haspopup','dialog');
     const rgb=btn('','wc-rgb'),region=make('p'),codes=make('div');
@@ -351,36 +351,78 @@
       award.setAttribute('aria-describedby','rp-round wc-region');
     }
     const d=modal('wc-card',u[11],closeLabel),canvas=make('canvas'),ctx=canvas.getContext('2d');
-    const row=make('div'),show=make('input'),label=make('label',u[12]),save=btn(u[2]+' PNG','wc-download');
+    const row=make('div'),show=make('input'),label=make('label',u[12]),save=btn(saveImage,'wc-download');
     show.type='checkbox';show.id='wc-show';label.prepend(show);
     canvas.width=1200;canvas.height=630;canvas.setAttribute('role','img');
     row.append(label,save);d.append(canvas,row);
-    let current,hex,rgbText,place,sharePublic;
+    const detail=$('rp-record-detail'),pastImage=btn(u[11],'wc-history-image');
+    pastImage.setAttribute('aria-haspopup','dialog');detail.append(pastImage);
+    let current,hex,rgbText,place,sharePublic,preview;
+    // Balance unusually long names across lines without splitting combined characters.
+    function paintName(text,extra){
+      const area=extra?220:316,center=extra?258:303;
+      ctx.font='bold 100px system-ui';
+      const width=ctx.measureText(text).width;
+      const lines=[];
+      if(width>1500){
+        const glyphs=typeof Intl.Segmenter==='function'
+          ?Array.from(new Intl.Segmenter(lang).segment(text),s=>s.segment):Array.from(text);
+        const rows=Math.min(glyphs.length,Math.max(2,Math.round(Math.sqrt(width*area/132000))));
+        for(let i=0;i<rows;i++){
+          const size=Math.ceil(glyphs.length/(rows-i));
+          let end=size;
+          if(i<rows-1){
+            for(let j=size;j>=size*.72;j--)if(/\s/u.test(glyphs[j])){end=j;break}
+          }
+          lines.push(glyphs.splice(0,end).join('').trim());
+        }
+      }else lines.push(text);
+      const widest=Math.max(...lines.map(line=>ctx.measureText(line).width));
+      const px=Math.max(10,Math.floor(Math.min(136,103200/widest,area/(1.28*lines.length))));
+      ctx.font='bold '+px+'px system-ui';ctx.textBaseline='middle';
+      lines.forEach((line,i)=>ctx.fillText(line,600,center+(i-(lines.length-1)/2)*px*1.28,1040));
+      ctx.textBaseline='alphabetic';
+    }
     function paint(){
-      const name=show.checked?current.name:'••••';
-      ctx.fillStyle='#f3f6fa';ctx.fillRect(0,0,1200,630);
-      ctx.fillStyle='#162133';ctx.textAlign='start';ctx.direction=lang==='ar'?'rtl':'ltr';
-      ctx.font='bold 42px system-ui';ctx.fillText(screenTitle,lang==='ar'?1126:74,96,850);
-      ctx.direction='ltr';ctx.font='bold 34px system-ui';ctx.fillText('Randomly Pick',74,560);
+      if(!preview)return;
+      const {entry,historical}=preview,rtl=lang==='ar',title=historical?historyTitle:screenTitle;
+      const number='#'+entry.draw.toLocaleString(lang),name=show.checked?entry.name:'••••';
+      // An imported record may be unrelated to this page's public color or country set.
+      const extra=show.checked&&!historical&&(hex||place);
+      ctx.fillStyle='#f4f7fa';ctx.fillRect(0,0,1200,630);
+      ctx.fillStyle='#334760';ctx.textAlign='start';ctx.direction=rtl?'rtl':'ltr';
+      ctx.font='600 42px system-ui';ctx.fillText(title,rtl?1126:74,96,744);
+      ctx.direction='ltr';ctx.textAlign=rtl?'left':'right';
+      ctx.font='bold 44px system-ui';ctx.fillText(number,rtl?74:1126,96,268);
+      ctx.fillStyle='#162133';ctx.textAlign='left';ctx.font='bold 34px system-ui';ctx.fillText('Randomly Pick',74,560);
       ctx.textAlign='right';ctx.font='32px system-ui';ctx.fillStyle='#43536a';ctx.fillText('randomly-pick.com',1126,560);
       ctx.strokeStyle='#cad4e0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(74,488);ctx.lineTo(1126,488);ctx.stroke();
-      ctx.fillStyle=show.checked&&hex?hex:'#9cb4cd';ctx.beginPath();ctx.arc(lang==='ar'?106:1094,80,30,0,2*Math.PI);ctx.fill();
-      ctx.fillStyle='#152134';ctx.textAlign='center';ctx.textBaseline='middle';
-      let px=136;
-      while(px>42){ctx.font='bold '+px+'px system-ui';if(ctx.measureText(name).width<=1032)break;px-=4}
-      ctx.direction=lang==='ar'?'rtl':'ltr';
-      ctx.fillText(name,600,show.checked&&(hex||place)?268:307,1040);
-      if(show.checked&&(hex||place)){
-        ctx.direction=place&&lang==='ar'?'rtl':'ltr';ctx.font='44px system-ui';
-        ctx.fillText(hex?hex+'   '+rgbText:place,600,400,1020);
+      ctx.fillStyle='#152134';ctx.textAlign='center';ctx.direction=rtl?'rtl':'ltr';
+      paintName(name,extra);
+      if(extra){
+        ctx.direction=place&&rtl?'rtl':'ltr';ctx.font='44px system-ui';
+        const value=hex?hex+'   '+rgbText:place;
+        if(hex){
+          ctx.fillStyle=hex;ctx.beginPath();ctx.arc(560-ctx.measureText(value).width/2,404,21,0,2*Math.PI);ctx.fill();
+          ctx.fillStyle='#152134';
+        }
+        ctx.fillText(value,600,420,980);
       }
-      ctx.textBaseline='alphabetic';
-      canvas.setAttribute('aria-label',screenTitle+' · '+name);
+      canvas.setAttribute('aria-label',title+' · '+number+' · '+name+(extra?' · '+(hex||place):''));
+    }
+    function openImage(entry,historical){
+      if(!entry||d.open)return;
+      preview={entry,historical};
+      show.checked=!historical&&sharePublic;
+      paint();d.showModal();d.scrollTop=0;
     }
     show.onchange=paint;
-    action.onclick=()=>{show.checked=sharePublic;paint();d.showModal()};
+    action.onclick=()=>openImage(current,false);
+    pastImage.onclick=()=>openImage(readRecord(),true);
     save.onclick=()=>{
-      const link=make('a');link.download='randomly-pick.png';link.href=canvas.toDataURL('image/png');link.click();
+      if(!preview||!d.open)return;
+      const link=make('a');link.download='randomly-pick-'+preview.entry.draw+'.png';
+      link.href=canvas.toDataURL('image/png');link.click();
     };
     const copyValue=async(button,text)=>{
       const entry=current;
@@ -393,10 +435,16 @@
     rgb.onclick=()=>copyValue(rgb,rgbText);
     award.addEventListener('close',()=>{
       if(award.open)return;
-      if(d.open)d.close();
+      if(d.open&&!preview?.historical)d.close();
       current=undefined;
     });
-    d.onclose=()=>{ctx.clearRect(0,0,1200,630);canvas.removeAttribute('aria-label')};
+    detail.addEventListener('close',()=>{
+      if(!detail.open&&preview?.historical&&d.open)d.close();
+    });
+    d.onclose=()=>{
+      if(d.open)return;
+      preview=undefined;show.checked=false;ctx.clearRect(0,0,1200,630);canvas.removeAttribute('aria-label');
+    };
     return (entry,builtin)=>{
       sharePublic=builtin;current=entry;hex=w?.colors&&Object.hasOwn(w.colors,entry.name)?w.colors[entry.name]:null;
       codes.hidden=color.hidden=rgb.hidden=!hex;

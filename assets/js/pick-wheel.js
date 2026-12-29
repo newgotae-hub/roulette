@@ -674,7 +674,7 @@
       open.onclick=()=>{
         if(state.busy||detail.open)return;
         open.focus({preventScroll:true});
-        openedRecord={name,time};
+        openedRecord={name,time,draw};
         $('rp-record-heading').textContent=copy.historyTitle+' · '+draw.toLocaleString(lang);
         fullName.textContent=name;detail.querySelector('time').textContent=prize?time+' · '+prize:time;
         detail.showModal();detail.scrollTop=fullName.scrollTop=0;
@@ -1986,7 +1986,7 @@
     if(!result.error&&result.names.length>1)setList(result.names);
   }
   const actionsCopy=JSON.parse($('wheel-actions-copy').textContent);
-  library=collection?.mount({...wheelIO,storageError,palettes,drawTheme,restored:restored||!!planned,
+  library=collection?.mount({...wheelIO,readRecord:()=>detail.open?openedRecord:null,storageError,palettes,drawTheme,restored:restored||!!planned,
     absentCount:()=>attendance?.snapshot()?.away.size||0,defaultList:copy.textareaPlaceholder,screenTitle:$('hero-title').textContent,
     copyText:actionsCopy.copyPrompt,copyOK:actionsCopy.copied,limit:$('rpf-dialog')?.dataset.limit||storageError});
   if(document.fonts) document.fonts.ready.then(draw);
