@@ -1245,11 +1245,15 @@
       if(!modal.open||state.busy||rangeBlocked())return;
       const result=refresh();
       if(result.error)return;
+      const values=Object.fromEntries(Object.entries(fields).map(([key,field])=>[key,field.value]));
       modal.close();setList(result.names);
+      library?.rememberRange(values);
       $('spin-button').focus({preventScroll:true});
       stage.scrollIntoView({block:'nearest'});
     };
     return ()=>{
+      const current=library?.currentRange();
+      if(current)for(const [key,field] of Object.entries(fields))field.value=current[key]||'';
       past.parentElement.hidden=!state.history.length;past.checked=false;
       refresh();modal.showModal();fields.first.focus();fields.first.select();
     };

@@ -44,7 +44,7 @@
       [
         "숫자",
         "숫자 룰렛",
-        "1~10, 1~30, 1~100 중에서 고르세요. ‘번호 넣기’를 선택하면 007~035처럼 범위를 직접 지정할 수 있습니다."
+        "1~10, 1~30, 1~100 중에서 고르거나 ‘번호 넣기’로 시작과 끝을 정하세요."
       ],
       [
         "메뉴",
@@ -126,6 +126,15 @@
       "룰렛 파일 저장·열기",
       "저장한 룰렛 검색",
       "이 브라우저에 저장한 룰렛"
+    ],
+    "numberGuide": [
+      "숫자 룰렛 · 1~100 번호 뽑기와 제외 번호 설정",
+      "응모권이 007부터 035까지라면 두 번호를 그대로 입력하세요. 012와 020~022를 빼려면 제외할 번호에 012, 020-022를 적으세요. 29장 중 25장이 남습니다."
+    ],
+    "binaryGuide": [
+      "예 아니오 룰렛 · 두 가지 선택지 반반 뽑기",
+      "점심 메뉴가 두 개 남았다면 ‘예’와 ‘아니오’를 지우고 메뉴를 한 줄씩 적으세요. 같은 메뉴를 두 번 쓰면 중복 참여가 켜져 있을 때 그 메뉴가 뽑힐 확률은 3분의 2가 됩니다.",
+      "한 칸의 확률"
     ]
   },
   "en": {
@@ -173,7 +182,7 @@
       [
         "Numbers",
         "Random Number Wheel",
-        "Spin from 1 to 10, 30 or 100. Choose the number tool in the range menu to set your own endpoints, including leading zeros like 007."
+        "Spin 1–10, 1–30 or 1–100. Choose “Add numbers” for your own range or to skip numbers."
       ],
       [
         "Food",
@@ -255,6 +264,15 @@
       "Save or open a wheel file",
       "Search saved wheels",
       "Saved in this browser"
+    ],
+    "numberGuide": [
+      "Random Number Wheel – Spin 1 to 100 or Set a Range",
+      "For tickets 007 through 035, type both endpoints with their leading zeros. Enter 012, 020-022 in the exclusions box to remove four tickets. That leaves 25 of the original 29."
+    ],
+    "binaryGuide": [
+      "Yes or No Wheel – 50/50 Spinner with Optional Maybe",
+      "Choosing between two restaurants? Replace Yes and No with their names, one per line. If one appears twice and duplicates are on, it gets two of the three chances.",
+      "Chance per choice"
     ]
   },
   "ja": {
@@ -302,7 +320,7 @@
       [
         "数字",
         "数字ルーレット",
-        "1から10、30、100までの範囲で抽選できます。007から035のように桁をそろえるには、リストを空にして開始と終了の番号を指定します。"
+        "1〜10、1〜30、1〜100から選べます。「番号を入れる」で範囲や除外する番号を指定できます。"
       ],
       [
         "ご飯",
@@ -384,6 +402,15 @@
       "ファイルの保存・読み込み",
       "保存したルーレットを検索",
       "このブラウザに保存したルーレット"
+    ],
+    "numberGuide": [
+      "数字ルーレット｜1〜100の抽選・範囲指定と番号の除外",
+      "抽選券が007から035までなら、先頭の0を付けたまま入力します。除外する番号に「012, 020-022」と入れると、29枚から4枚を除いた25枚で抽選できます。"
+    ],
+    "binaryGuide": [
+      "二択ルーレット｜はい・いいえを半々で抽選",
+      "昼食の候補が2つなら、「はい」「いいえ」を消して料理名を1行ずつ入力します。重複を許可したまま片方を2回書くと、その料理が当たる確率は3分の2になります。",
+      "各項目の確率"
     ]
   },
   "zh-cn": {
@@ -431,7 +458,7 @@
       [
         "数字",
         "随机数字转盘",
-        "从1到10、30或100中抽取。要使用007到035这样的编号，请先清空列表，再设置起止号码。"
+        "可选 1 至 10、30 或 100。点击“添加编号”自定义范围或排除号码。"
       ],
       [
         "吃什么",
@@ -513,6 +540,15 @@
       "保存或打开转盘文件",
       "搜索已保存的转盘",
       "保存在此浏览器中的转盘"
+    ],
+    "numberGuide": [
+      "随机数字转盘｜1 到 100 抽号、自定义范围和排除号码",
+      "有 007 到 035 的抽奖券时，起止编号都要保留前面的零。在排除栏输入 012, 020-022，可去掉 4 张，从剩余的 25 张中抽取。"
+    ],
+    "binaryGuide": [
+      "二选一转盘｜随机选是或否，各占一半",
+      "午餐在两家店之间选不定时，把“是”和“否”换成店名，每行写一家。如果允许重复且其中一家写了两次，它被抽中的概率就会变成三分之二。",
+      "每项概率"
     ]
   },
   "zh-tw": {
@@ -560,7 +596,7 @@
       [
         "數字",
         "隨機數字轉盤",
-        "從1到10、30或100抽一個數字。若要用007到035這類編號，請清空清單後輸入起訖號碼。"
+        "可選 1 到 10、30 或 100。按「加入號碼」自訂範圍或排除號碼。"
       ],
       [
         "吃什麼",
@@ -642,6 +678,15 @@
       "儲存或開啟轉盤檔案",
       "搜尋已儲存的轉盤",
       "儲存在此瀏覽器的轉盤"
+    ],
+    "numberGuide": [
+      "隨機數字轉盤｜1 到 100 抽號、自訂範圍與排除號碼",
+      "抽獎券從 007 到 035 時，請保留開頭的零。排除欄填入 012, 020-022，就會從 29 張中扣掉 4 張，剩下 25 張可抽。"
+    ],
+    "binaryGuide": [
+      "二選一轉盤｜隨機選是或否，機率各半",
+      "午餐有兩家店可選時，把「是」和「否」改成店名，一行一家。若允許重複，而且其中一家寫了兩次，它被抽中的機率就會變成三分之二。",
+      "各項機率"
     ]
   },
   "es": {
@@ -689,7 +734,7 @@
       [
         "Números",
         "Ruleta de números aleatorios",
-        "Elige del 1 al 10, al 30 o al 100. Para usar números como 007 a 035, vacía la lista e indica el primero y el último."
+        "Gira del 1 al 10, al 30 o al 100. En «Añadir números» puedes elegir los límites y excluir números."
       ],
       [
         "Comida",
@@ -771,6 +816,15 @@
       "Guardar o abrir un archivo",
       "Buscar ruletas guardadas",
       "Ruletas guardadas en este navegador"
+    ],
+    "numberGuide": [
+      "Ruleta de números del 1 al 100 con rango personalizado",
+      "Para sortear boletos del 007 al 035, escribe ambos números con los ceros iniciales. Si excluyes 012, 020-022, quitas cuatro boletos y quedan 25 de los 29 originales."
+    ],
+    "binaryGuide": [
+      "Ruleta de sí o no al 50 % con opción de «Tal vez»",
+      "Si dudas entre dos restaurantes, sustituye Sí y No por sus nombres, uno por línea. Si permites duplicados y escribes uno dos veces, tendrá dos de las tres oportunidades.",
+      "Probabilidad por opción"
     ]
   },
   "fr": {
@@ -818,7 +872,7 @@
       [
         "Nombres",
         "Roue de nombres aléatoires",
-        "Tirez un nombre de 1 à 10, 30 ou 100. Pour aller de 007 à 035, videz la liste puis saisissez les deux bornes."
+        "Choisissez de 1 à 10, 30 ou 100. « Ajouter des numéros » permet de changer les bornes et d’exclure des numéros."
       ],
       [
         "Repas",
@@ -900,6 +954,15 @@
       "Enregistrer ou ouvrir un fichier",
       "Rechercher une roue",
       "Roues enregistrées dans ce navigateur"
+    ],
+    "numberGuide": [
+      "Roue des nombres de 1 à 100 avec numéros à exclure",
+      "Pour des billets allant de 007 à 035, gardez les zéros au début. Saisissez 012, 020-022 dans le champ des exclusions. Il reste 25 billets sur 29."
+    ],
+    "binaryGuide": [
+      "Roue oui ou non à 50/50 avec option « Peut-être »",
+      "Vous hésitez entre deux restaurants ? Remplacez Oui et Non par leurs noms, un par ligne. Si les doublons sont autorisés, le nom inscrit deux fois aura deux chances sur trois de sortir.",
+      "Chance par choix"
     ]
   },
   "de": {
@@ -947,7 +1010,7 @@
       [
         "Zahlen",
         "Zahlen-Glücksrad",
-        "Ziehe eine Zahl von 1 bis 10, 30 oder 100. Für Nummern wie 007 bis 035 leere die Liste und gib die erste und letzte Nummer ein."
+        "Wähle 1–10, 1–30 oder 1–100. Unter „Zahlen einfügen“ kannst du den Bereich ändern und Nummern ausschließen."
       ],
       [
         "Essen",
@@ -1029,6 +1092,15 @@
       "Rad als Datei speichern oder öffnen",
       "Gespeicherte Räder suchen",
       "In diesem Browser gespeichert"
+    ],
+    "numberGuide": [
+      "Zahlen-Glücksrad von 1 bis 100 mit freiem Zahlenbereich",
+      "Für Lose von 007 bis 035 gibst du die Nullen am Anfang mit ein. Trage 012, 020-022 als Ausnahmen ein. Damit entfallen vier der 29 Lose und 25 bleiben im Rad."
+    ],
+    "binaryGuide": [
+      "Ja-Nein-Glücksrad mit gleichen Chancen und „Vielleicht“",
+      "Zwei Lokale stehen zur Wahl? Ersetze Ja und Nein durch die Namen, einen pro Zeile. Sind doppelte Einträge erlaubt, bekommt ein zweimal genanntes Lokal zwei der drei Chancen.",
+      "Chance pro Eintrag"
     ]
   },
   "pt-br": {
@@ -1076,7 +1148,7 @@
       [
         "Números",
         "Roleta de números aleatórios",
-        "Sorteie de 1 a 10, 30 ou 100. Para usar números de 007 a 035, limpe a lista e informe o primeiro e o último."
+        "Escolha de 1 a 10, 30 ou 100. Em “Adicionar números”, defina o intervalo e os números que ficam de fora."
       ],
       [
         "Comida",
@@ -1158,6 +1230,15 @@
       "Salvar ou abrir um arquivo",
       "Buscar roletas salvas",
       "Roletas salvas neste navegador"
+    ],
+    "numberGuide": [
+      "Roleta de números de 1 a 100 com intervalo personalizado",
+      "Para bilhetes de 007 a 035, mantenha os zeros à esquerda. Digite 012, 020-022 no campo de exclusões para retirar quatro bilhetes. Sobram 25 dos 29 iniciais."
+    ],
+    "binaryGuide": [
+      "Roleta sim ou não com 50% de chance para cada opção",
+      "Em dúvida entre dois restaurantes? Troque Sim e Não pelos nomes, um por linha. Se as repetições estiverem ativadas, o nome que aparecer duas vezes terá duas chances em três.",
+      "Chance por opção"
     ]
   },
   "it": {
@@ -1205,7 +1286,7 @@
       [
         "Numeri",
         "Ruota dei numeri casuali",
-        "Estrai da 1 a 10, 30 o 100. Per numeri come 007 e 035, svuota la lista e inserisci il primo e l’ultimo numero."
+        "Scegli da 1 a 10, 30 o 100. Con «Aggiungi numeri» puoi impostare i limiti ed escludere alcuni numeri."
       ],
       [
         "Cibo",
@@ -1287,6 +1368,15 @@
       "Salva o apri un file",
       "Cerca tra le ruote salvate",
       "Ruote salvate in questo browser"
+    ],
+    "numberGuide": [
+      "Ruota dei numeri da 1 a 100 con intervallo personalizzato",
+      "Per i biglietti da 007 a 035, mantieni gli zeri iniziali. Scrivi 012, 020-022 tra le esclusioni. Togli così quattro biglietti e ne rimangono 25 su 29."
+    ],
+    "binaryGuide": [
+      "Ruota del sì o no al 50% con opzione «Forse»",
+      "Hai due ristoranti in mente? Sostituisci Sì e No con i nomi, uno per riga. Se ammetti i duplicati, il ristorante scritto due volte avrà due probabilità su tre di uscire.",
+      "Probabilità per voce"
     ]
   },
   "nl": {
@@ -1334,7 +1424,7 @@
       [
         "Getallen",
         "Rad met willekeurige getallen",
-        "Kies een getal van 1 tot 10, 30 of 100. Wis voor een reeks zoals 007 tot 035 de lijst en vul het eerste en laatste nummer in."
+        "Kies 1–10, 1–30 of 1–100. Met ‘Nummers toevoegen’ stel je zelf het bereik in en sluit je nummers uit."
       ],
       [
         "Eten",
@@ -1416,6 +1506,15 @@
       "Bestand opslaan of openen",
       "Opgeslagen draairaden zoeken",
       "Opgeslagen in deze browser"
+    ],
+    "numberGuide": [
+      "Getallenrad van 1 tot 100 met eigen bereik",
+      "Gebruik voor loten 007 tot en met 035 ook de nullen vooraan. Vul bij de uitgesloten nummers 012, 020-022 in. Zo vallen er vier loten af en blijven er 25 van de 29 over."
+    ],
+    "binaryGuide": [
+      "Ja-nee-rad met gelijke kansen en de optie Misschien",
+      "Twijfel je tussen twee restaurants? Vervang Ja en Nee door de namen, elk op een eigen regel. Als dubbele namen meetellen, heeft een restaurant dat er twee keer staat twee van de drie kansen.",
+      "Kans per keuze"
     ]
   },
   "ru": {
@@ -1463,7 +1562,7 @@
       [
         "Числа",
         "Колесо случайных чисел",
-        "Выберите число от 1 до 10, 30 или 100. Для диапазона от 007 до 035 очистите список и введите первый и последний номера."
+        "Выберите числа от 1 до 10, 30 или 100. Кнопка «Добавить номера» позволяет задать границы и исключить номера."
       ],
       [
         "Еда",
@@ -1545,6 +1644,15 @@
       "Сохранить или открыть файл",
       "Найти сохранённое колесо",
       "Колёса в этом браузере"
+    ],
+    "numberGuide": [
+      "Колесо случайных чисел от 1 до 100 со своим диапазоном",
+      "Для билетов с 007 по 035 введите оба номера с нулями в начале. В поле исключений укажите 012, 020-022. Из 29 билетов останется 25."
+    ],
+    "binaryGuide": [
+      "Колесо «Да или нет» с равными шансами и вариантом «Может быть»",
+      "Выбираете из двух кафе? Замените «Да» и «Нет» названиями, каждое с новой строки. Если повторы разрешены, у кафе, указанного дважды, будет два шанса из трёх.",
+      "Шанс для каждого"
     ]
   },
   "tr": {
@@ -1592,7 +1700,7 @@
       [
         "Sayılar",
         "Rastgele sayı çarkı",
-        "1 ile 10, 30 veya 100 arasında sayı çekin. 007 ile 035 gibi bir aralık için listeyi temizleyip ilk ve son numarayı girin."
+        "1–10, 1–30 veya 1–100 seçin. “Numara ekle” ile aralığı değiştirebilir ve bazı sayıları çıkarabilirsiniz."
       ],
       [
         "Yemek",
@@ -1674,6 +1782,15 @@
       "Dosya kaydet veya aç",
       "Kayıtlı çarklarda ara",
       "Bu tarayıcıda kayıtlı çarklar"
+    ],
+    "numberGuide": [
+      "1 ile 100 arası sayı çarkı ve özel sayı aralığı",
+      "007 ile 035 arasındaki biletlerin başındaki sıfırları da yazın. Hariç tutulacak numaralara 012, 020-022 girerseniz dört bilet çıkar. 29 biletten 25’i kalır."
+    ],
+    "binaryGuide": [
+      "Evet hayır çarkı ile iki seçenek arasında eşit şans",
+      "İki restoran arasında mı kaldınız? Evet ve Hayır yerine restoranların adlarını ayrı satırlara yazın. Tekrarlara izin verirseniz iki kez yazılan restoranın seçilme olasılığı üçte iki olur.",
+      "Seçenek başına olasılık"
     ]
   },
   "id": {
@@ -1721,7 +1838,7 @@
       [
         "Angka",
         "Roda angka acak",
-        "Undi angka dari 1 sampai 10, 30, atau 100. Untuk rentang seperti 007 sampai 035, kosongkan daftar lalu masukkan nomor awal dan akhir."
+        "Pilih 1–10, 1–30, atau 1–100. Ketuk “Tambah nomor” untuk menentukan rentang dan mengecualikan nomor tertentu."
       ],
       [
         "Makanan",
@@ -1803,6 +1920,15 @@
       "Simpan atau buka berkas",
       "Cari roda tersimpan",
       "Roda yang disimpan di peramban ini"
+    ],
+    "numberGuide": [
+      "Roda angka acak 1 sampai 100 dengan rentang khusus",
+      "Untuk tiket 007 hingga 035, ketik juga nol di depan. Masukkan 012, 020-022 di kolom pengecualian. Empat tiket dikeluarkan dan tersisa 25 dari 29 tiket."
+    ],
+    "binaryGuide": [
+      "Roda ya atau tidak dengan peluang 50% untuk setiap pilihan",
+      "Bingung memilih satu dari dua restoran? Ganti Ya dan Tidak dengan nama restoran, satu per baris. Jika entri ganda diizinkan, nama yang ditulis dua kali mendapat dua dari tiga peluang.",
+      "Peluang per pilihan"
     ]
   },
   "vi": {
@@ -1850,7 +1976,7 @@
       [
         "Số",
         "Vòng quay số ngẫu nhiên",
-        "Quay từ 1 đến 10, 30 hoặc 100. Để dùng dãy từ 007 đến 035, xóa danh sách rồi nhập số đầu và số cuối."
+        "Chọn 1–10, 1–30 hoặc 1–100. Nhấn “Thêm số” để đặt khoảng riêng và loại trừ một số vé."
       ],
       [
         "Món ăn",
@@ -1932,6 +2058,15 @@
       "Lưu hoặc mở tệp vòng quay",
       "Tìm vòng quay đã lưu",
       "Vòng quay lưu trên trình duyệt này"
+    ],
+    "numberGuide": [
+      "Vòng quay số ngẫu nhiên từ 1 đến 100, tùy chọn khoảng số",
+      "Với vé từ 007 đến 035, hãy nhập cả các số 0 ở đầu. Điền 012, 020-022 vào ô loại trừ để bỏ bốn vé. Trong 29 vé ban đầu còn lại 25 vé."
+    ],
+    "binaryGuide": [
+      "Vòng quay có hay không với xác suất 50% mỗi bên",
+      "Nếu đang phân vân giữa hai quán ăn, hãy thay Có và Không bằng tên hai quán, mỗi dòng một tên. Khi cho phép trùng lặp, quán được ghi hai lần có xác suất được chọn là 2/3.",
+      "Xác suất mỗi lựa chọn"
     ]
   },
   "ar": {
@@ -1979,7 +2114,7 @@
       [
         "أرقام",
         "عجلة الأرقام العشوائية",
-        "اختر رقمًا من 1 إلى 10 أو 30 أو 100. لاستخدام أرقام من 007 إلى 035، أفرغ القائمة وأدخل أول رقم وآخر رقم."
+        "اختر من 1 إلى 10 أو 30 أو 100. اضغط على «إضافة أرقام» لتحديد نطاق آخر أو استبعاد أرقام."
       ],
       [
         "الطعام",
@@ -2061,6 +2196,15 @@
       "حفظ ملف العجلة أو فتحه",
       "البحث في العجلات المحفوظة",
       "العجلات المحفوظة في هذا المتصفح"
+    ],
+    "numberGuide": [
+      "عجلة الأرقام العشوائية من 1 إلى 100 مع تحديد النطاق",
+      "للسحب من التذاكر المرقمة من 007 إلى 035، اكتب الأصفار في البداية. أدخل ⁦012, 020-022⁩ في خانة الاستبعاد لإزالة أربع تذاكر. ستبقى 25 تذكرة من أصل 29."
+    ],
+    "binaryGuide": [
+      "عجلة نعم أو لا بفرص متساوية وخيار «ربما»",
+      "إذا كنت تحتار بين مطعمين، فاكتب اسم كل مطعم في سطر بدلًا من نعم ولا. إذا سمحت بالتكرار وكتبت اسم أحدهما مرتين، فسيكون احتمال اختياره اثنين من ثلاثة.",
+      "احتمال كل خيار"
     ]
   },
   "hi": {
@@ -2108,7 +2252,7 @@
       [
         "नंबर",
         "रैंडम नंबर व्हील",
-        "1 से 10, 30 या 100 तक कोई नंबर चुनें। 007 से 035 जैसी सीमा के लिए सूची साफ़ करके पहला और आखिरी नंबर भरें।"
+        "1 से 10, 30 या 100 तक के नंबर चुनें। “नंबर जोड़ें” से सीमा तय करें या कुछ नंबर हटा दें।"
       ],
       [
         "खाना",
@@ -2190,6 +2334,15 @@
       "फ़ाइल सेव करें या खोलें",
       "सेव किए गए पहिए खोजें",
       "इस ब्राउज़र में सेव किए गए पहिए"
+    ],
+    "numberGuide": [
+      "1 से 100 तक रैंडम नंबर व्हील और अपनी पसंद की सीमा",
+      "007 से 035 तक के टिकटों के लिए शुरू के शून्य भी लिखें। चार टिकट हटाने के लिए बाहर रखने वाले नंबरों में 012, 020-022 लिखें। 29 में से 25 टिकट बचेंगे।"
+    ],
+    "binaryGuide": [
+      "हाँ या नहीं का पहिया – दोनों के लिए 50% मौका",
+      "दो रेस्तराँ में से एक चुनना है? हाँ और नहीं की जगह दोनों के नाम अलग-अलग पंक्तियों में लिखें। अगर दोहराव की अनुमति है, तो दो बार लिखे नाम के चुने जाने की संभावना तीन में से दो होगी।",
+      "हर विकल्प की संभावना"
     ]
   },
   "th": {
@@ -2237,7 +2390,7 @@
       [
         "ตัวเลข",
         "วงล้อสุ่มตัวเลข",
-        "สุ่มตั้งแต่ 1 ถึง 10, 30 หรือ 100 ถ้าต้องการเลข 007 ถึง 035 ให้ล้างรายการแล้วกรอกเลขเริ่มต้นและเลขสุดท้าย"
+        "เลือก 1–10, 1–30 หรือ 1–100 กด “เพิ่มหมายเลข” เพื่อตั้งช่วงเองหรือเว้นบางหมายเลข"
       ],
       [
         "อาหาร",
@@ -2319,6 +2472,15 @@
       "บันทึกหรือเปิดไฟล์วงล้อ",
       "ค้นหาวงล้อที่บันทึกไว้",
       "วงล้อที่บันทึกในเบราว์เซอร์นี้"
+    ],
+    "numberGuide": [
+      "วงล้อสุ่มตัวเลข 1 ถึง 100 กำหนดช่วงและยกเว้นเลขได้",
+      "ถ้าบัตรมีหมายเลข 007 ถึง 035 ให้พิมพ์เลขศูนย์ข้างหน้าด้วย ใส่ 012, 020-022 ในช่องยกเว้นเพื่อตัดบัตรออก 4 ใบ จาก 29 ใบจะเหลือ 25 ใบ"
+    ],
+    "binaryGuide": [
+      "วงล้อใช่หรือไม่ สุ่มสองตัวเลือกโอกาสเท่ากัน 50%",
+      "ถ้าเลือกร้านอาหารอยู่สองร้าน ให้แทนคำว่าใช่และไม่ด้วยชื่อร้าน บรรทัดละหนึ่งร้าน หากอนุญาตให้ชื่อซ้ำ ร้านที่พิมพ์สองครั้งจะมีโอกาสถูกเลือก 2 ใน 3",
+      "โอกาสของแต่ละตัวเลือก"
     ]
   }
 }

@@ -62,17 +62,42 @@
       const r=read();
       return !r.history.length&&(!r.names.length||pristine()||r.example)||window.confirm(u[7]);
     };
-    const altRange=()=>numberTool&&pristine();
+    // Only the untouched built-in list or the exact list created by the
+    // range editor may be replaced. Discard drafts when the roster changes.
+    let lastRange;
+    const altRange=()=>numberTool&&!read().history.length&&(publicIndex>=0||lastRange?.names===read().names);
+    function currentRange(){
+      if(!numberTool)return;
+      if(lastRange?.names===read().names)return lastRange.values;
+      if(publicIndex>=0)return {first:w.sets[publicIndex][0],last:w.sets[publicIndex].at(-1)};
+      return {first:'1',last:'30'};
+    }
+    function rangeControls(){
+      if(!numberTool)return;
+      const {names,before}=read(),disabled=!!before||!!names.length&&!altRange();
+      variant.options[variant.options.length-1].disabled=disabled;
+      $('rp-numbers').hidden=disabled;
+    }
+    function rememberRange(values){
+      if(!numberTool||read().history.length)return;
+      lastRange={names:read().names,values};
+      rangeControls();
+    }
     const custom=make('option',m[12]);
     if(variant){
       custom.value='';custom.disabled=true;variant.prepend(custom);
-      if(numberTool)variant.add(new Option($('rp-numbers').textContent,'custom'));
+      if(numberTool){
+        const button=$('rp-numbers');
+        variant.add(new Option(button.textContent,'custom'));
+        $('rp-import').append(button);
+      }
     }
     function sync(names){
       publicIndex=w?w.sets.findIndex(s=>s.length===names.length&&s.every((a,i)=>a===names[i])):-1;
       if(variant){
         variant.value=publicIndex<0?'':String(publicIndex);
-        if(numberTool)variant.options[variant.options.length-1].disabled=!!names.length&&!altRange()||!!read().before;
+        if(lastRange&&lastRange.names!==read().names)lastRange=undefined;
+        rangeControls();
       }
       if(w){
         if(publicIndex!==sharedIndex)sharedIndex=0;
@@ -95,7 +120,23 @@
       sharedIndex=i;
       sync(w.sets[i]);
     }
+    const presets=Array.from(document.querySelectorAll('.wc-probabilities [data-wc-apply]'));
+    for(const button of presets){
+      button.hidden=false;
+      button.onclick=()=>{
+        const index=Number(button.dataset.wcApply);
+        if(locked()||!w?.sets[index])return;
+        if(index!==publicIndex){
+          if(!confirmReplace())return;
+          choose(index);
+        }
+        const spin=$('spin-button');
+        spin.focus({preventScroll:true});
+        spin.scrollIntoView({block:'center'});
+      };
+    }
     function lock(busy){
+      for(const button of presets)button.disabled=busy;
       open.disabled=busy;
       if(variant)variant.disabled=busy;
       if(busy)menu.open=false;
@@ -257,9 +298,9 @@
     };
     const result=makeResult({closeLabel,screenTitle,copyText,copyOK});
     return {sync,lock,result:entry=>{
-      if(numberTool)variant.options[variant.options.length-1].disabled=true;
+      rangeControls();
       result(entry,publicIndex>=0);
-    },pristine,canReplaceRange:altRange};
+    },pristine,canReplaceRange:altRange,currentRange,rememberRange};
   }
 
   function makeResult({closeLabel,screenTitle,copyText,copyOK}){

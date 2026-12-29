@@ -81,13 +81,26 @@ function paletteDialog(lang){
     '<div class="wc-commands"><button type="button" id="wc-regenerate">'+esc(draw)+'</button>'+
     '<button type="button" id="wc-palette-save">'+esc(save)+'</button></div></dialog>';
 }
-function choices(wheel,lang){
-  const {ui,searchTitles,examples}=catalog[lang];
+function quickChoices(wheel,lang,copy){
+  const {terms,binaryGuide}=catalog[lang],numbered=wheel.slug==='number-wheel';
+  const apply=copy.applyLabel;
+  const rows=wheel.sets.map((list,i)=>{
+    const title=numbered?wheel.titles[i]:list.join(' / ');
+    const chance=list.length===2?'50%':'1 / '+list.length;
+    return '<tr><th scope="row"><bdi>'+esc(title)+'</bdi></th><td><bdi dir="ltr">'+chance+'</bdi></td>'+
+      '<td><button type="button" hidden data-wc-apply="'+i+'" aria-label="'+esc(apply+' · '+title)+'">'+esc(apply)+'</button></td></tr>';
+  });
+  return '<table class="wc-probabilities"><thead><tr><th scope="col">'+esc(terms[0])+'</th><th scope="col">'+esc(binaryGuide[2])+'</th><td></td></tr></thead><tbody>'+rows.join('')+'</tbody></table>';
+}
+function choices(wheel,lang,source){
+  const {ui,searchTitles,examples,numberGuide,binaryGuide}=catalog[lang];
   const index=routes.indexOf(wheel.slug)-2;
-  return '<section class="wc-examples" data-adsense-content="wheel" data-ad-after><h2>'+esc(searchTitles[index]||wheel.name)+'</h2>'+
-    (index<0?'':'<p>'+esc(examples[index])+'</p>')+
-    wheel.titles.map((title,i)=>{
-      const list=wheel.sets[i], summary=wheel.slug==='number-wheel'||wheel.exclude;
+  const guide=wheel.slug==='number-wheel'?numberGuide:wheel.slug==='yes-no-wheel'?binaryGuide:null;
+  const example=guide?guide[1]:examples[index];
+  return '<section class="wc-examples" data-adsense-content="wheel" data-ad-after><h2>'+esc(guide?guide[0]:searchTitles[index]||wheel.name)+'</h2>'+
+    (example?'<p>'+esc(example)+'</p>':'')+
+    (guide?quickChoices(wheel,lang,JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0])):wheel.titles.map((title,i)=>{
+      const list=wheel.sets[i], summary=wheel.exclude;
       const preview=summary?[list[0],list[1],list[2],'…',list.at(-1)]:list;
       const option=label=>{
         if(wheel.codes)return '<bdi>'+esc(label)+'</bdi> <bdi>('+wheel.codes[label]+')</bdi>';
@@ -98,7 +111,7 @@ function choices(wheel,lang){
       if(wheel.colors&&i)return '';
       if(wheel.slug==='country-wheel'&&!i||['food-wheel','challenge-wheel'].includes(wheel.slug)&&list.length>=12)return '';
       return '<details'+(wheel.colors?' open':'')+'><summary>'+esc(title)+' <bdi>('+list.length+')</bdi></summary><div class="'+(wheel.colors?'wc-colors':'wc-set')+'">'+preview.map(option).join(wheel.colors?'':' · ')+'</div></details>';
-    }).join('')+'<p>'+esc(ui[10])+'</p></section>';
+    }).join(''))+'<p>'+esc(ui[10])+'</p></section>';
 }
 // Keep the full roster reference within reach without repeating it before
 // the actual tool examples. The ad anchor is outside the disclosure.
@@ -122,14 +135,14 @@ function build(page,lang,write,meta){
     let h=clean;
     if(w){
       const url=origin+base+slug+'/';
-      const searchTitle=catalog[lang].searchTitles[selected-2]||w.name;
+      const searchTitle=slug==='number-wheel'?catalog[lang].numberGuide[0]:slug==='yes-no-wheel'?catalog[lang].binaryGuide[0]:catalog[lang].searchTitles[selected-2]||w.name;
       h=meta(h,searchTitle+' | Randomly Pick',w.name,w.tip)
         .replace(/(<link rel="(?:canonical|alternate)"[^>]*href="https:\/\/randomly-pick\.com\/(?:[a-z-]+\/)?)"/g,'$1'+slug+'/"')
         .replace(/property="og:url" content="[^"]+"/,'property="og:url" content="'+url+'"')
         .replace(/<meta name="keywords"[^>]+>/,'')
         .replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,(_,a,b)=>a+esc(w.tip)+b)
         .replace(/<script type="application\/ld\+json">[\s\S]*?<\/script>/g,s=>s.includes('"FAQPage"')?'':s)
-        .replace('<section id="guide"',s=>choices(w,lang)+s)
+        .replace('<section id="guide"',s=>choices(w,lang,clean)+s)
         .replace(/(<script type="application\/json" id="rp-copy">)([\s\S]*?)(<\/script>)/,(_,a,data,b)=>{
           const copy=JSON.parse(data);
           Object.assign(copy,{winner:'{name}',rosterTitle:terms[0],count:terms[0]+' · {count}',

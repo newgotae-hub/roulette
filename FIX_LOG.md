@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Edit the current number range and compare starter odds
+
+- Opening the editor on the 1–10 wheel previously proposed 1–30, even for the copied link. The number and student wheels now start from the selected range. A range created in the current tab can be revised before the first draw. Applying other entries removes that shortcut. Prefixes, exclusions and previous winners stay out of generated URLs.
+- Added localized guidance and a comparison of per-choice odds on the number and yes/no wheels. Applying a row focuses the wheel without spinning it and asks before replacing a custom list. The mobile editor stays alongside the Excel action.
+- Verified 1,872 range checks and 1,476 preset checks across 18 languages on desktop and phones, including a padded 007–035 range with four omissions, cancellation and unchanged pasted names. Wheel tests, SEO, export and sharing checks passed.
+
 ### Restore full-color sectors under the wheel names
 
 - The renderer used the label spacing radius as the end of the paint, leaving a white annulus behind the names. The home wheel, seven purpose wheels and their public embeds now carry each sector color to the rim. Name positions, grouped entries, probabilities and the spin curve stay the same.

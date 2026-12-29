@@ -64,7 +64,16 @@ for(const lang of ALL_LOCALES){
     }
     if(w.colors)A.ok(Object.values(w.colors).every(hex=>/^#[A-F0-9]{6}$/.test(hex)));
     A.ok(html.includes('href="'+base+'weighted-wheel/"'),route);
-    const target=words[lang].searchTitles[routes.indexOf(suffix)-2]||w.name;
+    const guide=suffix==='number-wheel'?words[lang].numberGuide:suffix==='yes-no-wheel'?words[lang].binaryGuide:null;
+    const target=guide?guide[0]:words[lang].searchTitles[routes.indexOf(suffix)-2]||w.name;
+    if(guide){
+      A.ok(html.includes(guide[1])&&html.includes(words[lang].binaryGuide[2]),route);
+      A.equal(html.split('data-wc-apply=').length,w.sets.length+1);
+      for(const pool of w.sets)A.ok(html.includes('dir="ltr">'+(pool.length===2?'50%':'1 / '+pool.length)+'</bdi>'),route);
+    }
+    if(suffix==='number-wheel'){
+      A.ok(w.tip.includes(require('./wheel-number-copy.json')[lang][0]),route);
+    }
     A.equal(html.match(/<title[^>]*>(.*?)<\/title>/)[1],target+' | Randomly Pick',route);
     A.equal(html.split('class="wc-reference"').length,2);
     A.ok(html.indexOf('data-ad-after')<html.indexOf('class="wc-reference"'));
