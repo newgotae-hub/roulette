@@ -79,13 +79,13 @@
     }else if(data.history.slice(start).some(row=>row.prize))return;
     return {before,manual:run.manual,example:run.example===true,tiers:tiers.length?tiers:undefined};
   }
-  function languageCopy(storage,locale,now,destination){
+  function languageCopy(storage,locale,now,destination,readRange){
     const raw=storage.getItem(KEY);if(!raw)return null;
     storage.removeItem(KEY);
     if(!destination)return null;
-    return parseSnapshot(raw,locale,now,destination);
+    return parseSnapshot(raw,locale,now,destination,readRange);
   }
-  function parseSnapshot(raw,locale,now,destination){
+  function parseSnapshot(raw,locale,now,destination,readRange){
     try{
       const obj=JSON.parse(raw);
       if(!obj||obj.locale!==locale||!Number.isSafeInteger(obj.saved)||obj.saved>now||now-obj.saved>TTL)return null;
@@ -120,6 +120,17 @@
       if(obj.run)data.run=resumeData(data,obj.run);
       if(typeof obj.sound==='boolean')data.sound=obj.sound;
       if(data.names&&obj.example===true)data.example=true;
+      // Only a one-use language switch can carry the origin of a public
+      // range. A roster with identical digits or an imported file cannot.
+      if(destination&&obj.numbers&&readRange&&data.names&&!obj.before&&!obj.example){
+        const {hash,linked}=obj.numbers;
+        const base=locale==='ko'?'/':'/'+locale+'/';
+        const range=readRange(hash);
+        if(range&&hash===range.hash&&typeof linked==='boolean'&&destination===base+(linked?hash:'')&&
+           data.names.length===range.names.length&&data.names.every((s,i)=>s===range.names[i])){
+          data.numbers={hash,linked};
+        }
+      }
       return data.names||typeof data.sound==='boolean'?data:null;
     }catch{return null}
   }
@@ -135,7 +146,7 @@
     const distinct=namesSeen.size;
     return {distinct,tickets:settings.duplicates?names.length:distinct,sample};
   }
-  function mount({read,apply,locked,lang,closeLabel,isPreset,rosterLabels}){
+  function mount({read,apply,locked,lang,closeLabel,isPreset,rosterLabels,numbersForLanguage}){
     const template=document.getElementById('wheel-file-ui');
     if(!template)return;
     const $=id=>document.getElementById('rpf-'+id);
@@ -236,7 +247,7 @@
         const json=hasList?pack(snap,true):null;
         if(hasList&&!json)throw Error('limits');
         const packet={locale:a.hreflang,destination:a.pathname+a.hash,saved:Date.now(),json,batch:snap.batch,angle:snap.angle,sound:snap.sound,example:snap.example,
-          settings:hasList?undefined:snap.settings};
+          numbers:numbersForLanguage?.(),settings:hasList?undefined:snap.settings};
         // Prefer the active list if the extra restore point exceeds tab storage.
         if(snap.run){
           try{sessionStorage.setItem(KEY,JSON.stringify({...packet,before:snap.before,run:snap.run}));return}catch{}
@@ -250,7 +261,7 @@
       }
     },true);
     let data;
-    try{data=languageCopy(sessionStorage,lang,Date.now(),location.pathname+location.hash)}catch{}
+    try{data=languageCopy(sessionStorage,lang,Date.now(),location.pathname+location.hash,window.PickTickets?.readRange)}catch{}
     if(data)apply(data);
     return {lock(busy){toggle.disabled=busy}};
   }

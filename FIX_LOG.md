@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Carry an unchanged public list of numbers across a language switch after a draw
+
+- Keep the next draw number when the last row is deleted individually. Carry explicit public range provenance only in the tab language packet. Rebuild the canonical range and require the correct home route, every ticket in order and no exclusions before offering it for sharing. Saved lists and manual entries of the same digits stay private.
+- Reproduced in three languages. After the change, 90 language transfers, 108 spins and 1,518 browser checks passed, with 60 range QR previews and 30 private cases. Added language and file regressions for all 18 locales. Core, localization, SEO, analytics and ad checks passed.
+
 ### Copy HEX and RGB directly from the color wheel reference
 
 - Keep the twelve named colors readable without JavaScript. Give every code its own 44px action, a success indicator and an inline selectable fallback if writing fails. Return focus to the actual palette opener and preserve pinned colors. No roster, draw or new analytics fields involved.

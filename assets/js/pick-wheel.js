@@ -1978,7 +1978,7 @@
       before:beforeExclusions,names:state.raw,history:state.history,lastDraw,sound:sound.checked,example:state.example,settings:{
       duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
     }}),
-    apply:({settings,names,before,angle,batch,run,history:past,lastDraw:serial,sound:soundOn,example=false,preset=false})=>{
+    apply:({settings,names,before,angle,batch,run,history:past,lastDraw:serial,sound:soundOn,example=false,preset=false,numbers})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
       if(preset){presetSettings=settings;return}
@@ -1992,6 +1992,7 @@
       query.value='';page=0;log.scrollTop=0;
       beforeExclusions=before||null;
       setList(names,example,true,true,false);
+      if(numbers)showNumbers(numbers.hash,numbers.linked);
       if(!names.length)delete text.dataset.sheet;
       if(run&&lastBatch)continuation={...run,...lastBatch};
       history();
@@ -1999,7 +2000,9 @@
     }
   };
   filePanel=window.RPWheelFile?.mount({...wheelIO,
-    isPreset:()=>wheelIO.isPreset()||!!sharedNumbers?.linked&&!state.history.length
+    // Deleting the last visible result does not reset the draw counter.
+    isPreset:()=>wheelIO.isPreset()||!!sharedNumbers?.linked&&!lastDraw&&!state.history.length,
+    numbersForLanguage:()=>beforeExclusions?undefined:sharedNumbers||undefined
   });
   // The return address is a browser history entry, never a name or a URL parameter.
   // Restore only a deliberate Back to this exact wheel, and consume the transfer once.
@@ -2039,7 +2042,7 @@
       $('spin-duration').value=presetSettings.seconds;$('spin-duration').oninput();
     }
     loadNumbers(preset);
-  }else if(preset&&!collection?.hasDefault)replaceFragment('');
+  }else if(preset&&!collection?.hasDefault&&!sharedNumbers?.linked)replaceFragment('');
   if(!collection?.hasDefault)window.addEventListener('hashchange',numberNavigation);
   const lesson=!planned&&!restored&&attendance?.lesson?.(location.hash);
   if(lesson){

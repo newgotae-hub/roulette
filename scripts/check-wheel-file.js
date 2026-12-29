@@ -1,6 +1,7 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
 const {pack,unpack,validate,rosterSummary,languageCopy,parseSnapshot,TTL,MAX_BYTES,KEY}=require('../assets/js/wheel-file');
+const {readRange}=require('../assets/js/ticket-range');
 const {ALL_LOCALES:langs}=require('./legal-shared'),{prefix,asset,esc}=require('./event-page');
 const strings=require('./wheel-file-copy.json');
 const names=['001','김 민준','A, B','A / B','B & C','01','001','Élise','أحمد','=SUM(1,2)','צ','🦉','<img src=x>'];
@@ -79,6 +80,32 @@ for(const lang of langs){
   storage.v=JSON.stringify(preset);
   assert.equal(languageCopy(storage,lang,101+TTL,route),null);
   const source={locale:lang,saved:100,json:raw};
+  for(const linked of [true,false]){
+    const numbers={hash:'#wheel-001-003',linked},destination=base+(linked?numbers.hash:'');
+    const numeric={names:['001','002','003'],history:[],lastDraw:1,settings};
+    const json=pack({...numeric,numbers},true);
+    assert.equal(unpack(json).numbers,undefined);
+    assert.equal(unpack(JSON.stringify({...JSON.parse(json),numbers})).numbers,undefined);
+    const send=(patch={})=>{
+      const packet={...source,json,destination,numbers,...patch};
+      storage.v=JSON.stringify(packet);
+      const copy=languageCopy(storage,lang,101,packet.destination,readRange);
+      assert.equal(storage.v,undefined);
+      return copy;
+    };
+    const kept=send();
+    assert.equal(kept.lastDraw,1);
+    assert.deepEqual(kept.numbers,numbers);
+    const played=pack({...numeric,history:[{name:'002',draw:1,time:'10:00'}]},true);
+    assert.deepEqual(send({json:played}).numbers,numbers);
+    for(const patch of [
+      {numbers:undefined},{numbers:{...numbers,linked:!linked}},{numbers:{...numbers,hash:'#wheel-1-3'}},
+      {numbers:{hash:42,linked}},{example:true},{before:{names:[...numeric.names,'004']}},
+      {destination:base+'food-wheel/'},{destination:base+'#wheel-010-013'},
+      ...[['001','003'],['001','X','003'],['003','002','001'],['001','001','003']].map(names=>({json:pack({...numeric,names},true)}))
+    ])assert.equal(send(patch).numbers,undefined);
+    assert.equal(parseSnapshot(JSON.stringify({...source,json,numbers}),lang,101,undefined,readRange).numbers,undefined);
+  }
   const destinations=[base,base+'#wheel-021-034',base+'food-wheel/',route,base+'food-wheel/#set-3'];
   for(const from of [...destinations,null,undefined])for(const to of [...destinations,undefined]){
     storage.v=JSON.stringify({...source,destination:from});
