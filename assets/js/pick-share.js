@@ -1,5 +1,5 @@
-/* The only payload is a verified canonical URL. No location.search, hash, form
-   values, third-party QR service or analytics event is used by this module. */
+/* Share canonical URLs and approved presets. A numeric range comes only from
+   the wheel that created or opened it. No arbitrary queries, fragments or lists. */
 (()=>{
   'use strict';
   const words=/* share-copy */{
@@ -229,16 +229,25 @@
   function code(canvas,encoded){
     const raw=atob(encoded),n=raw.charCodeAt(0);
     if(!Number.isInteger(n)||n<21||n>61||n%4!==1||raw.length!==1+Math.ceil(n*n/8))throw Error('Unavailable QR');
+    drawCode(canvas,n,i=>raw.charCodeAt((i>>3)+1)&(128>>(i%8)));
+  }
+  function drawCode(canvas,n,marked){
     const block=20;
     canvas.width=canvas.height=(n+8)*block;
     const ctx=canvas.getContext('2d',{alpha:false});
     ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);
     ctx.fillStyle='#101c2c';
     for(let i=0;i<n*n;i++){
-      if(raw.charCodeAt((i>>3)+1)&(128>>(i%8)))ctx.fillRect((i%n+4)*block,(Math.floor(i/n)+4)*block,block,block);
+      if(marked(i))ctx.fillRect((i%n+4)*block,(Math.floor(i/n)+4)*block,block,block);
     }
   }
-  async function paint(canvas,lang,route,example,index){
+  async function paint(canvas,lang,route,example,index,rangeURL){
+    if(rangeURL){
+      const {QrCode}=await import('./wheel-qr.js?v=14a3176769');
+      const data=QrCode.encodeText(rangeURL,QrCode.Ecc.MEDIUM),n=data.size;
+      drawCode(canvas,n,i=>data.getModule(i%n,Math.floor(i/n)));
+      return;
+    }
     if(example)return code(canvas,example.code);
     const source='/assets/public-qr/'+(index?'presets/':'')+lang+'.json?v='+(index?presetVersions:versions)[lang];
     if(index)route+='#set-'+index;
@@ -265,13 +274,21 @@
     const index=wheel?.index||0;
     if(!Number.isInteger(index)||index<0||index>6)return;
     if(index)url+='#set-'+index;
+    const numbers=!example&&!wheel&&route==='/'&&window.RPWheelLibrary?.publicNumbers?.(route);
+    const hash=numbers?.hash,parts=typeof hash==='string'&&/^#wheel-(\d{1,4})-(\d{1,4})$/.exec(hash);
+    const range=parts&&Number(parts[1])<Number(parts[2])?hash:'';
+    if(range)url+=range;
     const dialog=node('dialog');dialog.id='rp-public-link';dialog.dir=lang==='ar'?'rtl':'ltr';
     dialog.setAttribute('aria-labelledby','rpl-title');dialog.setAttribute('aria-describedby','rpl-info');
     const heading=node('div'),title=node('h2',example?.title||wheel?.title||t.heading),close=button('×','rpl-close');
     title.id='rpl-title';heading.className='rpl-head';
+    if(range){
+      const label=node('bdi',parts[1]+'–'+parts[2]);
+      label.dir='ltr';title.prepend(label,' · ');
+    }
     close.setAttribute('aria-label',t.close);close.title=t.close;
     heading.append(title,close);
-    const text=node('p',example?.privacy||wheel?.privacy||t.privacy);text.id='rpl-info';
+    const text=node('p',range&&numbers.privacy||example?.privacy||wheel?.privacy||t.privacy);text.id='rpl-info';
     const enlarge=button('','rpl-code'),canvas=node('canvas'),mark=node('bdi','randomly-pick.com');
     mark.dir='ltr';enlarge.setAttribute('aria-label',t.large);enlarge.title=t.large;
     enlarge.setAttribute('aria-pressed','false');enlarge.disabled=true;
@@ -284,7 +301,7 @@
     row.className='rpl-row';save.disabled=true;row.append(copy,save);
     if(typeof navigator.share==='function')row.append(share);
     dialog.append(heading,text,enlarge,field,row,answer);
-    if(!example)window.RPWheelLibrary?.appendEmbed(dialog,t,index);
+    if(!example)window.RPWheelLibrary?.appendEmbed(dialog,t,index,range);
     const message=value=>answer.textContent=value;
     let width=0;
     const fitAddress=()=>{
@@ -322,7 +339,7 @@
       if(!png)return;
       try{
         const a=node('a');
-        const slug=example?example.path.split('#')[1]:route==='/'?'wheel':route.slice(1,-1).split('/').join('-');
+        const slug=range?range.slice(1):example?example.path.split('#')[1]:route==='/'?'wheel':route.slice(1,-1).split('/').join('-');
         a.download='randomly-pick-'+lang+'-'+slug+(index?'-set-'+index:'')+'-qr.png';
         const href=URL.createObjectURL(png);
         a.href=href;a.hidden=true;dialog.append(a);
@@ -332,7 +349,7 @@
     document.body.append(dialog);dialog.showModal();
     fitAddress();resize?.observe(field);
     copy.focus({preventScroll:true});
-    paint(canvas,lang,route,example,index).then(()=>{
+    paint(canvas,lang,route,example,index,range?url:'').then(()=>{
       enlarge.disabled=false;
       canvas.toBlob(image=>{
         if(!image){save.hidden=true;return}

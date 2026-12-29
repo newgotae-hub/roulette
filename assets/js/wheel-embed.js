@@ -1,17 +1,20 @@
-/* This iframe only sees built-in choices. No editor, storage, tags, network
+/* This iframe only sees presets and validated number ranges. No editor, storage, tags, network
    requests, message channel or configurable redirect. */
 (()=>{
   'use strict';
   const data=JSON.parse(document.getElementById('public-wheels').textContent);
   const target=/^#([a-z-]+)(?:\/set-([1-6]))?$/.exec(location.hash);
-  const key=target&&Object.hasOwn(data.items,target[1])?target[1]:'names';
+  const range=window.PickTickets?.readRange(location.hash);
+  const key=range?'number-wheel':target&&Object.hasOwn(data.items,target[1])?target[1]:'names';
   const wheel=data.items[key],demo=key==='names';
   const button=document.querySelector('button'),canvas=button.querySelector('canvas');
   const label=button.querySelector('span'),out=document.querySelector('output'),ctx=canvas.getContext('2d');
   const index=Number(target?.[2]||0),variant=wheel.variants?.[index-1];
-  const original=variant?.list||wheel.list;
-  document.querySelector('h1').textContent=wheel.name+(variant?' · '+variant.title:'');
-  document.querySelector('a').href='https://randomly-pick.com'+data.base+(demo?'':key+'/')+(variant?'#set-'+index:'');
+  const original=range?.names||variant?.list||wheel.list;
+  const suffix=range?original[0]+'–'+original.at(-1):variant?.title;
+  document.querySelector('h1').textContent=wheel.name+(suffix?' · \u2066'+suffix+'\u2069':'');
+  const destination=range?range.hash:(demo?'':key+'/')+(variant?'#set-'+index:'');
+  document.querySelector('a').href='https://randomly-pick.com'+data.base+destination;
   const entries=original.slice();
   let running=false,rotation=0,remove=-1;
   const ready=demo?data.trial:data.spin;
@@ -32,7 +35,8 @@
       ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,399,-unit/2,unit/2);ctx.closePath();
       const fill=wheel.colors?.[name]||(!i?'#c1d6ed':i%2?'#edf2f8':'#dbe3ed');
       ctx.fillStyle=fill;
-      ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=entries.length>40?1:3;ctx.stroke();
+      ctx.fill();
+      if(entries.length<=360){ctx.strokeStyle='#fff';ctx.lineWidth=entries.length>40?1:3;ctx.stroke()}
       if(key==='challenge-wheel'&&window.RPWheelPrompt){
         window.RPWheelPrompt(ctx,name,unit,i*unit+rotation*Math.PI/180,labelInk(fill),true);
       }else if(entries.length<=36){

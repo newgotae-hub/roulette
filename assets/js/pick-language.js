@@ -190,14 +190,17 @@
         document.head.append(tagEl);
       });
       try{
-        library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3f109a9a77'),
-          load('script','/assets/js/pick-share.js?v=a9838c03e8')]);
+        library=library||Promise.all([load('link','/assets/css/pick-share.css?v=40f9237ba2'),
+          load('script','/assets/js/pick-share.js?v=0de9626f65')]);
         await library;
         window.RPPublicLink.open({el,lang,route,url,example});
       }catch{
         library=null;
         const index=window.RPWheelLibrary?.publicPreset?.(route)?.index;
-        const fragment=Number.isInteger(index)&&index>0&&index<=6?'#set-'+index:'';
+        const numbers=route==='/'&&window.RPWheelLibrary?.publicNumbers?.(route);
+        const range=typeof numbers?.hash==='string'&&/^#wheel-(\d{1,4})-(\d{1,4})$/.exec(numbers.hash);
+        const fragment=range&&Number(range[1])<Number(range[2])?range[0]:
+          Number.isInteger(index)&&index>0&&index<=6?'#set-'+index:'';
         window.prompt(name,example?.url||url+fragment);
       }finally{el.removeAttribute('aria-busy')}
     };

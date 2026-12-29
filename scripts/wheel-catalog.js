@@ -251,7 +251,7 @@ function widget(lang,wheels,html){
       variants:w.sets.slice(1).map((list,i)=>({list,title:w.titles[i+1]})),colors:w.colors,exclude:w.exclude}]))}};
   const h='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Randomly Pick</title><link rel="stylesheet" href="'+asset('/assets/css/wheel-embed.css')+'"></head><body>'+
     '<h1></h1><button id="roll" type="button"><canvas width="800" height="800"></canvas><span></span></button><output aria-live="polite"></output><a target="_blank" rel="noopener noreferrer">Randomly Pick ↗</a>'+
-    '<script type="application/json" id="public-wheels">'+json(data)+'</script><script src="'+asset('/assets/js/random.js')+'"></script><script src="'+asset('/assets/js/wheel-prompt.js')+'"></script><script src="'+asset('/assets/js/wheel-embed.js')+'"></script></body></html>\n';
+    '<script type="application/json" id="public-wheels">'+json(data)+'</script><script src="'+asset('/assets/js/random.js')+'"></script><script src="'+asset('/assets/js/wheel-prompt.js')+'"></script><script src="'+asset('/assets/js/ticket-range.js')+'"></script><script src="'+asset('/assets/js/wheel-embed.js')+'"></script></body></html>\n';
   const dest=path.join(__dirname,'../assets/wheels',lang+'.html');
   if(fs.existsSync(dest)&&fs.readFileSync(dest,'utf8').replace(/\r\n/g,'\n')===h)return;
   if(process.argv.includes('--check'))throw Error('Rebuild widget '+lang);

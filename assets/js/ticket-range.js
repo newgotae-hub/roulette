@@ -52,5 +52,19 @@
     available[index]=available[available.length-1];available.pop();
     return id;
   }
-  return {build,limit,take};
+  // Only short, consecutive, ascending public endpoints can travel in a link.
+  function rangeHash(first,last){
+    if(typeof first!=='string'||typeof last!=='string'||
+       !/^\d{1,4}$/.test(first)||!/^\d{1,4}$/.test(last)||Number(first)>=Number(last))return '';
+    return '#wheel-'+first+'-'+last;
+  }
+  function readRange(hash){
+    if(typeof hash!=='string')return null;
+    const parts=/^#wheel-(\d{1,4})-(\d{1,4})$/.exec(hash);
+    if(!parts||!rangeHash(parts[1],parts[2]))return null;
+    const {names,error}=build({start:parts[1],end:parts[2]});
+    if(error)return null;
+    return {hash:rangeHash(names[0],names.at(-1)),names};
+  }
+  return {build,limit,take,rangeHash,readRange};
 });

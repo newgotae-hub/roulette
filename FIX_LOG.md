@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Keep public number ranges intact through sharing and embedding
+
+- Re-sharing a received number wheel used to point to the empty homepage. Only approved ascending number links and plain ranges made in the home range dialog can produce a range URL, QR or embed. Never derive one from a typed list. Clear it on roster edits or exclusions, refuse to interrupt a draw or replace private entries on fragment navigation, and preserve leading zeroes across 18 languages.
+- Keep existing tool and preset QR files. Render numeric range QR codes locally on demand with the MIT-licensed Project Nayuki QR Code generator. Source blob e2ef90b2eede8b3ce36fc03dc21d9e4f66b06fdd, origin and license in assets/js/wheel-qr.js. No third-party requests or new analytics data. Refresh the shared loader revision while preserving canonical/alternate tags and all other page copy.
+- 90 QR round trips with OpenCV. Chrome passed 1326 assertions across 72 wheel scenarios, with 18 embeds and 18 language changes, and 162 assertions on 18 other entry points without the hidden team QA header. Node checked ranges, source limits, existing draws, 20520 unchanged language and canonical tags, analytics, ad readiness and SEO.
+
 ### Match each private language transfer to its wheel and public fragment
 
 - Canceling a locale navigation left a 90-second window in which a different wheel in that locale could take over the old roster. Bind the one-use packet to the requested path and fragment, discard it on mismatches, and keep separate Back restoration and saved files unchanged. No query parameters or new tracking.

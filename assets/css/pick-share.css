@@ -27,12 +27,20 @@ body:has(#rp-public-link[open]){overflow:hidden}
 #rp-public-link.rpl-wide{width:min(96vw,96dvh,950px);padding:15px}
 #rp-public-link.rpl-wide button.rpl-code{cursor:zoom-out;width:min(100%,calc(100dvh - 192px));margin:8px auto 3px;padding-bottom:15px}
 #rp-public-link.rpl-wide :is(textarea,.rpl-row,p,.rpl-answer){display:none}
+#rp-public-link h2:has(bdi){text-wrap:balance}
+#rp-public-link h2 bdi{white-space:nowrap}
+@media(max-width:355px){
+ #rp-public-link .rpl-head h2{font-size:17px}
+}
 @media(max-width:470px){
  #rp-public-link{padding:17px 16px 10px;border-radius:19px}
  #rp-public-link h2{font-size:19px}
  #rp-public-link textarea{font-size:16px}
  #rp-public-link button.rpl-code{width:min(100%,217px)}
  #rp-public-link.rpl-wide{padding:12px;width:calc(100vw - 14px)}
+}
+@media(max-height:655px) and (max-width:454px){
+ #rp-public-link:not(.rpl-wide) button.rpl-code{width:min(100%,184px);margin:6px auto}
 }
 @media(max-height:560px) and (min-width:455px){
  #rp-public-link:not(.rpl-wide)[open]{width:min(680px,calc(100vw - 30px));display:grid;grid-template-columns:minmax(125px,34%) minmax(0,1fr);gap:6px 20px;padding:16px}

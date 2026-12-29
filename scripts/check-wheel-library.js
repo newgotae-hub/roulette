@@ -59,6 +59,9 @@ A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMess
 const share=read('assets/js/pick-share.js'),router=read('assets/js/pick-language.js');
 const stamps=JSON.parse(share.split('/* qr-versions */')[1].split('/* /qr-versions */')[0]);
 A.ok(router.includes(asset('/assets/js/pick-share.js')));
+A.ok(router.includes(asset('/assets/css/pick-share.css')));
+A.ok(share.includes(asset('/assets/js/wheel-qr.js').replace('/assets/js/','./')));
+A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-qr.js')));
 for(const lang of ALL_LOCALES){
   const base=prefix(lang),seen=new Set(),descriptions=new Set();
   const qrFile='/assets/public-qr/'+lang+'.json',codes=JSON.parse(read('.'+qrFile));
@@ -67,6 +70,7 @@ for(const lang of ALL_LOCALES){
   const widget=read('.'+frame),publicWheels=data(widget,'public-wheels');
   A.equal(publicWheels.base,base);
   A.ok(widget.includes(asset('/assets/js/wheel-prompt.js')));
+  A.ok(widget.includes(asset('/assets/js/ticket-range.js')));
   A.ok(widget.includes('content="noindex"'));
   A.ok(!/(analytics|adsbygoogle|third-party-loader|pick-language|<input|<textarea)/i.test(widget));
   A.equal(Object.keys(publicWheels.items).length,8);
@@ -91,6 +95,7 @@ for(const lang of ALL_LOCALES){
     A.deepEqual(copy.dial,ui,route+' wheel UI');
     A.deepEqual(ui.sample,publicWheels.items.names.list,route+' wheel samples');
     A.ok(ui.excludeTicket?.trim()&&ui.excludeTicket!==copy.autoExcludeLabel,route);
+    A.ok(ui.rangePrivacy.trim()&&ui.keepDraw.trim(),route+' number links');
     A.ok(ui.remaining.includes('{count}')&&ui.repeats.every(t=>t.includes('#')),route);
     const {people,items}=require('./wheel-count-copy.json')[lang];
     const expected=suffix&&suffix!=='student-picker'?{...people,...items}:people;

@@ -1124,6 +1124,62 @@
     if(!pasteCheckpoint||state.busy||e.defaultPrevented||e.repeat||e.isComposing||e.shiftKey||e.altKey)return;
     if((e.ctrlKey||e.metaKey)&&e.code==='KeyZ'){e.preventDefault();undoPaste.click()}
   });
+  // A private list may happen to contain 001, 002, 003. Only an explicit
+  // public link or a complete anonymous range from the number tool opts in.
+  let sharedNumbers=null;
+  const rangeNote=document.createElement('p');
+  rangeNote.id='rp-range-note';rangeNote.setAttribute('role','status');
+  text.before(rangeNote);
+  const numberLinks=()=>document.querySelectorAll('#rp-languages a[hreflang]');
+  function showNumbers(hash,linked){
+    if(!hash||collection?.hasDefault)return;
+    sharedNumbers={hash,linked};
+    if(linked)for(const a of numberLinks())a.hash=hash;
+  }
+  function releaseNumbers(){
+    const range=sharedNumbers;
+    if(!range)return;
+    sharedNumbers=null;
+    if(!range.linked)return;
+    for(const a of numberLinks())if(a.hash===range.hash)a.hash='';
+    if(location.hash===range.hash)replaceFragment('');
+  }
+  function replaceFragment(hash){
+    try{window.history.replaceState(window.history.state,'',location.pathname+location.search+hash)}catch{}
+  }
+  if(collection&&!collection.hasDefault)collection.publicNumbers=route=>{
+    if(route!=='/'||!sharedNumbers||beforeExclusions||state.busy)return null;
+    return {hash:sharedNumbers.hash,privacy:dial.rangePrivacy};
+  };
+  function loadNumbers(range){
+    setList(range.names);
+    if(location.hash!==range.hash)replaceFragment(range.hash);
+    showNumbers(range.hash,true);
+  }
+  function numberNavigation(){
+    if(collection?.hasDefault)return;
+    const hash=location.hash;
+    if(!hash.startsWith('#wheel-')){
+      if(sharedNumbers?.linked)releaseNumbers();
+      return;
+    }
+    const range=PickTickets.readRange(hash);
+    const original=sharedNumbers?.linked?sharedNumbers.hash:'';
+    if(!range){replaceFragment(original);return}
+    if(range.hash===original){if(hash!==original)replaceFragment(original);return}
+    // Never interrupt a spin, silently replace a private roster, or mix
+    // previous results with an incoming range (including Back and Forward).
+    if(state.busy||pendingAward||document.querySelector('dialog[open]')||
+        state.history.length||lastDraw||beforeExclusions||!trial&&!sharedNumbers?.linked){
+      replaceFragment(original);
+      if(!state.busy&&!pendingAward&&!document.querySelector('dialog[open]')){
+        rangeNote.textContent=dial.keepDraw||'Open the other range in a new tab.';
+        rangeNote.scrollIntoView({block:'nearest'});
+      }
+      return;
+    }
+    loadNumbers(range);
+  }
   function setList(list,example=false,updateText=true,keepExclusions=false,keepAttendance=keepExclusions){
     if(state.busy)return;
     forgetPaste();
@@ -1132,6 +1188,8 @@
     applyList(list,example,updateText);
   }
   function applyList(list,example,updateText){
+    if(list!==state.raw)releaseNumbers();
+    rangeNote.textContent='';
     discardSeriesDraft();
     continuation=null;
     stopLocating();positions.clear();
@@ -1238,8 +1296,9 @@
     function updateLink(first,last){
       revision++;fallback.hidden=true;fallback.value='';url='';
       share.hidden=true;
-      if(!first||!last||!/^\d{1,4}$/.test(first)||!/^\d{1,4}$/.test(last)||first===last)return;
-      url='https://randomly-pick.com/'+(lang==='ko'?'':lang+'/')+'#wheel-'+first+'-'+last;
+      const hash=PickTickets.rangeHash(first,last);
+      if(!hash)return;
+      url='https://randomly-pick.com/'+(lang==='ko'?'':lang+'/')+hash;
       const label=copy.trial[5].replace('{range}','\u2066'+first+'–'+last+'\u2069');
       share.textContent=label;share.hidden=false;fallback.setAttribute('aria-label',label);
     }
@@ -1277,6 +1336,7 @@
       if(result.error)return;
       const values=Object.fromEntries(Object.entries(fields).map(([key,field])=>[key,field.value]));
       modal.close();setList(result.names);
+      if(url)showNumbers(new URL(url).hash,false);
       library?.rememberRange(values);
       $('spin-button').focus({preventScroll:true});
       stage.scrollIntoView({block:'nearest'});
@@ -1388,6 +1448,7 @@
     }
   }
   function lock(busy){
+    if(busy)rangeNote.textContent='';
     hidePeek();
     if(busy){stopLocating();forgetPaste()}
     state.busy=busy;
@@ -1937,7 +1998,9 @@
       restoreTurn(angle);
     }
   };
-  filePanel=window.RPWheelFile?.mount(wheelIO);
+  filePanel=window.RPWheelFile?.mount({...wheelIO,
+    isPreset:()=>wheelIO.isPreset()||!!sharedNumbers?.linked&&!state.history.length
+  });
   // The return address is a browser history entry, never a name or a URL parameter.
   // Restore only a deliberate Back to this exact wheel, and consume the transfer once.
   function backFromWeights(){
@@ -1968,11 +2031,16 @@
     setList(planned.names);history();
     document.dispatchEvent(new Event('rp:tool-handoff'));
   }
-  const preset=/^#wheel-(\d{1,4})-(\d{1,4})$/.exec(location.hash);
+  const preset=PickTickets.readRange(location.hash);
   if(preset&&!planned&&trial){
-    const result=PickTickets.build({start:preset[1],end:preset[2]});
-    if(!result.error&&result.names.length>1)setList(result.names);
-  }
+    if(presetSettings){
+      dup.checked=presetSettings.duplicates;exclude.checked=presetSettings.exclude;
+      state.palette=presetSettings.palette;
+      $('spin-duration').value=presetSettings.seconds;$('spin-duration').oninput();
+    }
+    loadNumbers(preset);
+  }else if(preset&&!collection?.hasDefault)replaceFragment('');
+  if(!collection?.hasDefault)window.addEventListener('hashchange',numberNavigation);
   const lesson=!planned&&!restored&&attendance?.lesson?.(location.hash);
   if(lesson){
     // A one-time setup request, not a shareable list. Reload must not reopen it.

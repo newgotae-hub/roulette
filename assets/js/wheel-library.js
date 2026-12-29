@@ -34,11 +34,12 @@
     if(!w||route!=='/'+w.slug+'/')return null;
     return {index:sharedIndex,title:w.name+' · '+w.titles[sharedIndex],privacy:presetPrivacy};
   }
-  function appendEmbed(d,t,index=0){
+  function appendEmbed(d,t,index=0,range=''){
     const detail=make('details'),summary=make('summary',u[9]),field=make('textarea'),copy=btn(terms[6]),status=make('div');
     detail.id='wc-embed';status.setAttribute('role','status');
     field.dir='ltr';field.readOnly=true;field.spellcheck=false;field.rows=4;field.setAttribute('aria-label',u[9]);
-    field.value='<iframe title="Randomly Pick" src="https://randomly-pick.com'+embed+(index?'/set-'+index:'')+'" width="420" height="510" style="max-width:100%;border:0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>';
+    const target=range&&!w?embed.split('#')[0]+range:embed+(index?'/set-'+index:'');
+    field.value='<iframe title="Randomly Pick" src="https://randomly-pick.com'+target+'" width="420" height="510" style="max-width:100%;border:0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>';
     field.onclick=()=>field.select();
     copy.onclick=async()=>{
       try{await navigator.clipboard.writeText(field.value);status.textContent=JSON.parse($('wheel-actions-copy').textContent).copied}
@@ -46,7 +47,7 @@
     };
     detail.ontoggle=()=>{if(detail.open)detail.scrollIntoView({block:'nearest'})};
     detail.append(summary);
-    if(!w)detail.append(make('p',u[10]));
+    if(!w&&!range)detail.append(make('p',u[10]));
     detail.append(field,copy,status);d.append(detail);
   }
   function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored,presetSettings,rosterLabels,readRecord}){

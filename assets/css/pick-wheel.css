@@ -304,6 +304,9 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #spin-duration::-moz-range-thumb{border:1px solid #cdd5df;border-radius:50%;width:19px;height:19px;
   background:white;box-shadow:0 1px 4px #1e2d4660}
 #roulette #roster-card textarea{line-height:1.5;scroll-padding-block:12px}
+#roulette #rp-range-note{font-size:14px;line-height:1.45;color:#354962;margin:1px 0 10px;overflow-wrap:anywhere;text-wrap:pretty}
+#roulette #rp-range-note:empty{display:none}
+#roulette #rp-range-note:lang(ko){word-break:keep-all}
 #roulette #roster-card textarea::placeholder{line-height:1.58}
 #roulette #roster-card textarea:focus{border-color:#435d78;box-shadow:0 0 0 3px #4c6b9020}
 @media(min-width:961px){

@@ -1,6 +1,22 @@
 'use strict';
 const assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path');
-const {build,take,limit}=require('../assets/js/ticket-range');
+const {build,take,limit,rangeHash,readRange}=require('../assets/js/ticket-range');
+for(const value of ['','#wheel-3-3','#wheel-06-6','#wheel-12-11','#wheel-1-10000',
+    '#wheel-A-1-3','#wheel-1-3&skip=2','#wheel-1-3#x','#wheel-1-3?qa=1','#wheel-1-3\n',
+    '#wheel-1.0-2','#wheel-1-٣','#wheel---2','#wheel- 1-3','#wheel-1-3-5',null,{}]){
+  assert.equal(readRange(value),null);
+}
+for(const args of [['9','9'],['99','90'],[1,2],['1','2,3'],['A1','A2'],['00','00000']]){
+  assert.equal(rangeHash(...args),'');
+}
+assert.deepEqual(readRange('#wheel-7-009'),{names:['007','008','009'],hash:'#wheel-007-009'});
+assert.equal(readRange('#wheel-0000-9999').names.length,limit);
+for(let first=0;first<60;first++)for(let digits=1;digits<=4;digits++){
+  const start=String(first).padStart(digits,'0'),end=String(first+12).padStart(digits,'0');
+  const result=readRange(rangeHash(start,end));
+  assert.deepEqual(result.names,build({start,end}).names);
+  assert.deepEqual(readRange(result.hash),result);
+}
 const data={start:'0101',end:'0120',prefix:'A-',skip:'104, 108-110'};
 const base=build(data);
 assert.equal(base.excluded,4);
