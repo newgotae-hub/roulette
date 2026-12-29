@@ -140,7 +140,7 @@
     const countries=w?.codes&&window.RPWheelCountries?.({
       w,lang,make,btn,modal,closeLabel,read,apply,choose,locked,confirmReplace
     });
-    const presets=Array.from(document.querySelectorAll('.wc-probabilities [data-wc-apply]'));
+    const presets=Array.from(document.querySelectorAll('.wc-examples [data-wc-apply]'));
     for(const button of presets){
       button.hidden=false;
       button.onclick=()=>{
@@ -410,5 +410,5 @@
       color.style.setProperty('--wc-color',hex||'transparent');
     };
   }
-  window.RPWheelLibrary={mount,appendEmbed,publicPreset,terms:w?terms:null,colors:w?.colors,hasDefault:!!w};
+  window.RPWheelLibrary={mount,appendEmbed,publicPreset,terms:w?terms:null,prompts:w?.clock?new Set(w.sets.flat()):null,colors:w?.colors,hasDefault:!!w};
 })();

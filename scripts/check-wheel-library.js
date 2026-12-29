@@ -18,6 +18,12 @@ A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMess
 A.ok(!/\b(?:fetch|XMLHttpRequest|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-library.js')));
 A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-countries.js')));
 new (require('node:vm').Script)(read('assets/js/wheel-countries.js'));
+const prompts=read('assets/js/wheel-prompt.js');
+new (require('node:vm').Script)(prompts);
+A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(prompts));
+const challenge=read('assets/js/wheel-challenge.js');
+new (require('node:vm').Script)(challenge);
+A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer|Math\.random|RLTRandom)\b/.test(challenge));
 const planner=read('assets/js/wheel-week.js');
 new (require('node:vm').Script)(planner);
 A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer|Math\.random)\b/.test(planner));
@@ -31,6 +37,7 @@ for(const lang of ALL_LOCALES){
   const frame='/assets/wheels/'+lang+'.html';
   const widget=read('.'+frame),publicWheels=data(widget,'public-wheels');
   A.equal(publicWheels.base,base);
+  A.ok(widget.includes(asset('/assets/js/wheel-prompt.js')));
   A.ok(widget.includes('content="noindex"'));
   A.ok(!/(analytics|adsbygoogle|third-party-loader|pick-language|<input|<textarea)/i.test(widget));
   A.equal(Object.keys(publicWheels.items).length,8);
@@ -49,6 +56,7 @@ for(const lang of ALL_LOCALES){
     for(const name of ['wheel-library','pick-wheel','wheel-file']){
       A.ok(html.includes(asset('/assets/js/'+name+'.js')),route+' '+name);
     }
+    for(const file of ['/assets/js/wheel-challenge.js','/assets/css/wheel-challenge.css','/assets/js/wheel-prompt.js'])A.equal(html.includes(asset(file)),suffix==='challenge-wheel',route);
     const {people,items}=require('./wheel-count-copy.json')[lang];
     const expected=suffix&&suffix!=='student-picker'?{...people,...items}:people;
     for(const [key,value] of Object.entries(expected)){
@@ -116,6 +124,18 @@ for(const lang of ALL_LOCALES){
       A.equal(copy.heroSubtitle,w.tip);A.ok(w.tip.includes('HEX'));
       A.ok(html.includes('id="wc-color-open"')&&html.includes('id="wc-spectrum"'));
     }else A.ok(!html.includes('wheel-spectrum.')&&!html.includes('id="wc-color-open"'));
+    if(suffix==='challenge-wheel'){
+      const {topics,act,draw,clock}=words[lang].guess;
+      A.deepEqual(w.clock,clock);A.ok(clock.length===8&&clock.every(c=>c.trim()));
+      A.deepEqual(w.titles.slice(3),topics);
+      A.deepEqual(w.sets.map(s=>s.length),[12,6,6,12,12]);
+      A.deepEqual(w.sets[0],[...w.sets[1],...w.sets[2]]);
+      A.deepEqual(w.sets.slice(3),[act,draw]);
+      A.equal(new Set(w.sets.flat()).size,36);
+      A.equal(html.split('data-wc-apply=').length,5);
+      A.ok(html.indexOf('wheel-challenge.js')>html.indexOf('pick-wheel.js'));
+      A.ok(w.tip.includes('30')&&w.tip.includes('60'));
+    }
     if(suffix==='food-wheel'){
       A.deepEqual(w.week,words[lang].week);A.ok(w.week.length===8&&w.week.every(s=>s.trim()));
       A.ok(html.includes('id="wc-week-open"')&&html.includes(words[lang].weekExample),route);

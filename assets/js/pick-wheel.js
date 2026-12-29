@@ -117,7 +117,7 @@
     '<dialog id="rp-record-detail" aria-labelledby="rp-record-heading" aria-describedby="rp-record-name" data-clarity-mask="true">'+
     '<div class="rp-dialog-top"><h2 id="rp-record-heading"></h2>'+close+'</div><time></time>'+
     '<p id="rp-record-name" dir="auto" tabindex="0"></p><button id="rp-copy-record" type="button"></button></dialog>'+
-    '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
+    '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div id="rp-award-effects" aria-hidden="true"></div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
     '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button>'+
     '<button type="button" id="rp-finish" class="rp-primary" hidden>'+historyLabel+'</button></div><button type="button" id="rp-remove-same" hidden></button></dialog>';
   const text=$('participant-list'), sound=$('sound-toggle'), dup=$('allow-duplicates'), exclude=$('auto-exclude');
@@ -393,6 +393,9 @@
     // The rim is part of each sector. Label spacing never changes the paint radius.
     const {radial,radius}=ring,edge=639;
     const swatch=collection?.colors;
+    // No prompt layout for personal names, uneven wedges or shortened labels.
+    const clues=collection?.prompts&&window.RPWheelPrompt&&showNames&&pieces===n&&pieces<=12&&
+      face.every(s=>collection.prompts.has(s.name));
     const fill=i=>swatch&&Object.hasOwn(swatch,face[i]?.name)?swatch[face[i].name]:color(i);
     const rotation=-Math.PI/2-a/2;
     // Render a continuous base where several tickets share a canvas pixel.
@@ -415,6 +418,10 @@
       const sector=face[i];
       const center=sector?(sector.start+(sector.count-1)/2)*a:i*a;
       ctx.save();ctx.rotate(-Math.PI/2+center);
+      if(clues){
+        window.RPWheelPrompt(ctx,sector.name,a,center+state.rotation*Math.PI/180,labelInk(fill(i)));
+        ctx.restore();continue;
+      }
       if(pieces<45){
         ctx.beginPath();ctx.arc(radius-28,0,state.palette?8:6,0,Math.PI*2);
         ctx.fillStyle=state.palette?'#ffffffd9':'#95a1b2';ctx.fill();
@@ -1389,10 +1396,11 @@
   }
   function burst(){
     if(!state.palette||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    const wrap=award.open?$('rp-award-effects'):$('confetti-layer');
     for(let i=0;i<44;i++){
       const dot=document.createElement('i');dot.className='rp-spark';dot.style.backgroundColor=palettes[state.palette][i%8];
       const a=i*Math.PI/22,r=110+Math.random()*175;
-      const wrap=award.open?award:$('confetti-layer');wrap.append(dot);
+      wrap.append(dot);
       const dx=Math.cos(a)*r,dy=Math.sin(a)*r;
       const effect=dot.animate([{transform:'translate(0,0) rotate(0deg)',opacity:0},{opacity:1,offset:.09},{transform:'translate('+dx+'px,'+dy+'px) rotate(360deg)',opacity:1,offset:.65},{transform:'translate('+dx+'px,'+(dy+65)+'px) rotate(510deg)',opacity:0}],{duration:1060,delay:Math.random()*100,easing:'ease-out'});
       effect.onfinish=()=>dot.remove();

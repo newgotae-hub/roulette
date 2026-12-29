@@ -10,6 +10,13 @@ How to use it:
 
 ## 2026-12-29
 
+### Let hosts run charades and drawing rounds from the challenge wheel
+
+- Keep the original 12 challenges and both six-item selections. Add 12 distinct charades and 12 drawing prompts per language. Preserve the old links and QR codes. Let a host preview each list and apply it without spinning, or share the new built-in choices directly. Add a local optional 30 or 60 second clock on single draws and manually advanced rounds that hides the prompt until the host returns. Pause, resume, restart and expiry never draw or write history.
+- Wrap built-in clues at word boundaries on the main and embedded challenge wheel. Keep personal names, sector geometry, colors to the edge, weighting, and spin behavior intact. Contain confetti within its own clipped layer so it cannot widen the result dialog. Rebalance narrow answer headings and leave room for Close.
+- Checked 36 mobile/desktop canvas views (4,861 checks), 18 phone countdown runs, six private landscape cases, five two-turn games and an actual expiry and restart. Checked the longest drawing prompts across all 18 languages during the effect, plus 24 typed and pasted name draws on phone and desktop. Counted the browser scrollbar on its actual side for RTL frames.
+- Decoded 378 public QR destinations, with 342 existing matrices byte-for-byte preserved. All 126 pages passed 6,552 link, widget and privacy assertions. Reviewed generated changes outside the 18 challenge pages against the prior version. Shared search data and versioned loaders were refreshed. Passed all 11 page generators, 1,026 localized page checks, wheel, analytics, SEO and ad readiness tests.
+
 ### Explain the distinct-name limit before a series and correct an excessive count in one action
 
 - The series dialog disabled Start without an explanation when four tickets represented three names and the host requested four winners. Show the ticket count and current maximum together, associate errors with the input, and offer a correction that returns focus to the count. The organizer still starts the draw explicitly. Prize plans keep their typed values and show the requested total versus availability, with invalid fields identified.

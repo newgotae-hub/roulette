@@ -72,6 +72,8 @@ body[data-rp-page] .rp-stage .rp-plain:hover:not(:disabled){background:#f4f6f9;c
   #rp-result{max-height:max(1lh,round(down,var(--result-limit),1lh))}
 }
 #rp-remove{color:#222939;background:#eef1f5;box-shadow:none}
+/* A decorative particle must never expand the result's scrollable area. */
+#rp-award-effects{position:absolute;inset:0;pointer-events:none;overflow:hidden;overflow:clip;border-radius:inherit;z-index:-1}
 .rp-spark{position:absolute;pointer-events:none;left:50%;top:28%;height:11px;width:7px;border-radius:2px;z-index:-1}
 
 body[data-rp-page=roulette]{--rp-panel:clamp(486px,calc(100svh - 248px),680px)}

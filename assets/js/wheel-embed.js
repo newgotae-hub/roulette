@@ -33,7 +33,9 @@
       const fill=wheel.colors?.[name]||(!i?'#c1d6ed':i%2?'#edf2f8':'#dbe3ed');
       ctx.fillStyle=fill;
       ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=entries.length>40?1:3;ctx.stroke();
-      if(entries.length<=36){
+      if(key==='challenge-wheel'&&window.RPWheelPrompt){
+        window.RPWheelPrompt(ctx,name,unit,i*unit+rotation*Math.PI/180,labelInk(fill),true);
+      }else if(entries.length<=36){
         // Only the text moves inward. Keep the colored edge at 399 and leave
         // room for the fixed pointer, including narrow classroom embeds.
         ctx.translate(entries.length<=10?286:309,0);
@@ -74,6 +76,7 @@
       const result=entries[i];
       out.textContent=result+(wheel.colors?'  '+wheel.colors[result]:'');
       if(wheel.exclude)remove=i;
+      if(key==='challenge-wheel')paint();
       running=false;label.textContent=ready;
     }
     if(matchMedia('(prefers-reduced-motion: reduce)').matches)finish();

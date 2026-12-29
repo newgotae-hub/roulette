@@ -191,7 +191,7 @@
       });
       try{
         library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3f109a9a77'),
-          load('script','/assets/js/pick-share.js?v=c53cceb952')]);
+          load('script','/assets/js/pick-share.js?v=a9838c03e8')]);
         await library;
         window.RPPublicLink.open({el,lang,route,url,example});
       }catch{

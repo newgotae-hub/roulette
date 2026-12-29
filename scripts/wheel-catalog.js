@@ -17,7 +17,7 @@ const hex=['#DF4141','#F47B20','#FACC32','#27A05B','#0D9488','#3277E3','#8B50C9'
 const seq=n=>Array.from({length:n},(_,i)=>String(i+1));
 const tag=source=>'<!--wheels-->'+source+'<!--/wheels-->';
 function datasets(lang){
-  const {ui,modes:m,items,dinner}=catalog[lang];
+  const {ui,modes:m,items,dinner,guess}=catalog[lang];
   assert.equal(ui.length,16);assert.equal(m.length,14);assert.equal(items.length,routes.length);
   const country=new Intl.DisplayNames([lang],{type:'region',fallback:'none'});
   const split=i=>items[i][3].split(',');
@@ -31,7 +31,8 @@ function datasets(lang){
     [24,30,36].map(seq),
     [colors,colors.slice(0,6),colors.slice(6)],
     [all.flat().sort(new Intl.Collator(lang).compare),...all],
-    [tasks,tasks.slice(0,6),tasks.slice(6)]
+    // Keep the three original sets at indices 0–2 for shared links.
+    [tasks,tasks.slice(0,6),tasks.slice(6),guess.act,guess.draw]
   ];
   const titles=[
     [answers.slice(0,2).join(' / '),'+ '+answers[2]],
@@ -39,7 +40,7 @@ function datasets(lang){
     [m[0],m[1],dinner.lunch+' (12)',dinner.label,m[2]+' (18)'],
     ['1 – 24','1 – 30','1 – 36'],
     [m[2],colors[0]+' – '+colors[5],colors[6]+' – '+colors.at(-1)],
-    m.slice(2,9),[m[2],m[9],m[10]]
+    m.slice(2,9),[m[0]+' (12)',m[9],m[10],...guess.topics]
   ];
   return items.map(([short,name,tip],i)=>{
     assert.equal(sets[i].length,titles[i].length);
@@ -49,6 +50,7 @@ function datasets(lang){
       assert(pool.every(s=>s&&s.trim()===s));
     }
     return {short,name,tip,slug:routes[i],titles:titles[i],sets:sets[i],exclude:i===3,
+      clock:i===6?guess.clock:undefined,
       week:i===2?catalog[lang].week:undefined,
       attendance:i===3?catalog[lang].attendance:undefined,
       filter:i===5?catalog[lang].countryPicker:undefined,
@@ -123,10 +125,12 @@ function choices(wheel,lang,source){
   const index=routes.indexOf(wheel.slug)-2;
   const guide=wheel.slug==='number-wheel'?numberGuide:wheel.slug==='yes-no-wheel'?binaryGuide:null;
   const example=guide?guide[1]:examples[index];
+  const copy=guide||wheel.clock?JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0]):null;
+  const apply=copy?.applyLabel;
   return '<section class="wc-examples" data-adsense-content="wheel" data-ad-after><h2>'+esc(guide?guide[0]:searchTitles[index]||wheel.name)+'</h2>'+
     (example?'<p>'+esc(example)+'</p>':'')+
     (wheel.week?'<p>'+esc(catalog[lang].weekExample)+'</p>':'')+
-    (guide?quickChoices(wheel,lang,JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0])):wheel.titles.map((title,i)=>{
+    (guide?quickChoices(wheel,lang,copy):wheel.titles.map((title,i)=>{
       const list=wheel.sets[i], summary=wheel.exclude;
       const preview=summary?[list[0],list[1],list[2],'…',list.at(-1)]:list;
       const option=label=>{
@@ -136,8 +140,12 @@ function choices(wheel,lang,source){
         return '<span><i style="background:'+hex+'"></i>'+esc(label)+' <bdi>'+hex+'</bdi><bdi dir="ltr">rgb('+rgb+')</bdi></span>';
       };
       if(wheel.colors&&i)return '';
-      if(wheel.slug==='country-wheel'&&!i||['food-wheel','challenge-wheel'].includes(wheel.slug)&&list.length>=12)return '';
-      return '<details'+(wheel.colors?' open':'')+'><summary>'+esc(title)+' <bdi>('+list.length+')</bdi></summary><div class="'+(wheel.colors?'wc-colors':'wc-set')+'">'+preview.map(option).join(wheel.colors?'':' · ')+'</div></details>';
+      if(wheel.slug==='country-wheel'&&!i||wheel.slug==='food-wheel'&&list.length>=12||wheel.clock&&!i)return '';
+      const info='<details'+(wheel.colors?' open':'')+'><summary>'+esc(title)+' <bdi>('+list.length+')</bdi></summary><div class="'+(wheel.colors?'wc-colors':'wc-set')+'">'+preview.map(option).join(wheel.colors?'':' · ')+'</div></details>';
+      if(!wheel.clock)return info;
+      const apply=JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0]).applyLabel;
+      return '<div class="wc-clue">'+info+'<button type="button" hidden data-wc-apply="'+i+'" aria-label="'+
+        esc(apply+' · '+title)+'">'+esc(apply)+'</button></div>';
     }).join(''))+'<p>'+esc(ui[10])+'</p></section>';
 }
 // Keep the full roster reference within reach without repeating it before
@@ -196,6 +204,11 @@ function build(page,lang,write,meta){
         h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-attendance.css')+'"></head>')
           .replace('<script src="/assets/js/pick-wheel.js',s=>attendanceDialog(w,lang)+'<script src="'+asset('/assets/js/wheel-attendance.js')+'"></script>'+s);
       }
+      if(w.clock){
+        h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-challenge.css')+'"></head>')
+          .replace('<script src="/assets/js/pick-wheel.js',s=>'<script src="'+asset('/assets/js/wheel-prompt.js')+'"></script>'+s)
+          .replace('</body>','<script src="'+asset('/assets/js/wheel-challenge.js')+'"></script></body>');
+      }
       if(w.week){
         h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-week.css')+'"></head>')
           .replace('</body>',menuDialog(w)+'<script src="'+asset('/assets/js/wheel-week.js')+'"></script></body>');
@@ -236,7 +249,7 @@ function widget(lang,wheels,html){
       variants:w.sets.slice(1).map((list,i)=>({list,title:w.titles[i+1]})),colors:w.colors,exclude:w.exclude}]))}};
   const h='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Randomly Pick</title><link rel="stylesheet" href="'+asset('/assets/css/wheel-embed.css')+'"></head><body>'+
     '<h1></h1><button id="roll" type="button"><canvas width="800" height="800"></canvas><span></span></button><output aria-live="polite"></output><a target="_blank" rel="noopener noreferrer">Randomly Pick ↗</a>'+
-    '<script type="application/json" id="public-wheels">'+json(data)+'</script><script src="'+asset('/assets/js/random.js')+'"></script><script src="'+asset('/assets/js/wheel-embed.js')+'"></script></body></html>\n';
+    '<script type="application/json" id="public-wheels">'+json(data)+'</script><script src="'+asset('/assets/js/random.js')+'"></script><script src="'+asset('/assets/js/wheel-prompt.js')+'"></script><script src="'+asset('/assets/js/wheel-embed.js')+'"></script></body></html>\n';
   const dest=path.join(__dirname,'../assets/wheels',lang+'.html');
   if(fs.existsSync(dest)&&fs.readFileSync(dest,'utf8').replace(/\r\n/g,'\n')===h)return;
   if(process.argv.includes('--check'))throw Error('Rebuild widget '+lang);

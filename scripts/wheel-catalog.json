@@ -28,8 +28,8 @@
       "북아메리카",
       "남아메리카",
       "오세아니아",
-      "몸으로 하기",
-      "말로 하기",
+      "동작 미션",
+      "말하기 미션",
       "색상 코드 복사",
       "룰렛 바꾸기",
       "이 이름으로 덮어쓸까요?"
@@ -71,7 +71,7 @@
       [
         "벌칙",
         "벌칙·미션 룰렛",
-        "로봇처럼 걷기부터 끝말잇기까지 12가지 중 하나를 뽑습니다. 앉아서 할 때는 ‘말로 하기’를 고르세요.",
+        "벌칙, 몸으로 말해요, 그림 퀴즈 중에서 고르세요. 결과 화면에서 30초나 60초를 누르면 문제가 가려지고 타이머가 시작됩니다.",
         "로봇 걷기,동물 흉내,하트 만들기,거울 놀이,무음 박수,얼음 자세,세 글자 삼행시,친구 칭찬,동물 셋 말하기,과일 다섯 개,뉴스 진행,끝말잇기"
       ]
     ],
@@ -91,7 +91,7 @@
       "학생 뽑기 · 엑셀 명단과 출석번호로 발표자 뽑기",
       "랜덤 색상 뽑기 · 색깔 룰렛과 HEX, RGB 코드",
       "랜덤 나라 뽑기 · 195개국과 대륙별 룰렛",
-      "벌칙 룰렛 · 몸짓과 말로 하는 미션 12가지"
+      "벌칙 룰렛 · 몸으로 말해요와 그림 퀴즈 등 미션 36개"
     ],
     "dinner": {
       "label": "저녁",
@@ -110,7 +110,7 @@
       "결석자를 표시하면 남은 학생만 룰렛에 올라갑니다. 늦게 온 학생의 체크를 풀어도 이미 뽑혀서 빠진 학생은 돌아오지 않습니다. 동명이인은 이름 옆에 번호를 붙여 주세요.",
       "자물쇠를 눌러 마음에 드는 색을 고정하세요. 새로 뽑으면 나머지 색만 바뀝니다. 색상 코드는 눌러서 복사하거나 다섯 가지 색을 PNG로 저장할 수 있습니다.",
       "한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
-      "‘동물 흉내’가 나오면 한 사람이 말없이 흉내 내고 나머지가 동물 이름을 맞힙니다. 정답을 먼저 맞힌 사람이 다음에 돌립니다."
+      "출제자만 화면을 보고 시간을 고르세요. 말없이 연기하거나 글자 없이 그림을 그립니다. ‘문제 보기’를 눌러 정답을 확인하세요. 먼저 맞힌 사람이 다음 문제를 냅니다."
     ],
     "presetPrivacy": "위에 표시된 목록이 열립니다. 직접 입력한 내용과 추첨 결과는 공유되지 않습니다.",
     "spectrum": [
@@ -168,7 +168,51 @@
       "명단",
       "뽑힌 학생 자동 제외",
       "룰렛"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "몸으로 말해요",
+        "그림 퀴즈"
+      ],
+      "act": [
+        "풍선 불기",
+        "안 열리는 병",
+        "얼음 위 걷기",
+        "낚시하기",
+        "강아지 산책",
+        "피자 반죽 돌리기",
+        "신 레몬 먹기",
+        "눈사람 만들기",
+        "날아가는 우산",
+        "선물 포장하기",
+        "비눗방울 불기",
+        "가방 싸기"
+      ],
+      "draw": [
+        "달 위의 고양이",
+        "바퀴 달린 컵",
+        "스키 타는 문어",
+        "구름 위의 성",
+        "날개 달린 집",
+        "리본 맨 선인장",
+        "왕관 쓴 개구리",
+        "달리는 나무",
+        "안경 쓴 해",
+        "잠자는 용",
+        "당근 로켓",
+        "우산 쓴 버섯"
+      ],
+      "clock": [
+        "문제 가리고 시간 재기",
+        "남은 시간",
+        "일시 정지",
+        "계속하기",
+        "다시 시작",
+        "문제 보기",
+        "잠시 멈춤",
+        "시간 종료"
+      ]
+    }
   },
   "en": {
     "ui": [
@@ -242,7 +286,7 @@
       [
         "Dares",
         "Dare Wheel",
-        "Spin for one of 12 dares. Pick Actions for a round of mime or Words for a game everyone can play from their seat.",
+        "Spin for a dare, play charades or draw a clue. Choose 30 or 60 seconds on the result to hide the prompt and start the clock.",
         "Walk like a robot,Mime an animal,Make a heart,Mirror a friend,Silent clap,Freeze,Make a rhyme,Give a compliment,Name 3 animals,Name 5 fruits,Read the news,Word chain"
       ]
     ],
@@ -262,7 +306,7 @@
       "Random Student Picker by Name or Class Number",
       "Random Color Generator – Color Wheel with HEX and RGB",
       "Random Country Generator – 195 Countries by Continent",
-      "Dare Wheel – 12 Party Challenges"
+      "Dare Wheel – 36 Dares, Charades and Drawing Prompts"
     ],
     "dinner": {
       "label": "Dinner",
@@ -281,7 +325,7 @@
       "If a student arrives late, uncheck their name under Absent. Students already picked and removed stay out. Add a class number to distinguish students with the same name.",
       "Lock the colors you want to keep and generate new ones for the remaining slots. Click a code to copy it or save all five colors as a PNG.",
       "Use the two-letter codes for a geography quiz. Have a friend read a code, guess the country, then open its continent below to check.",
-      "If you draw “Mime an animal”, act it out without speaking. Whoever guesses the animal first gets the next spin."
+      "Only the player giving clues should see the spin. Act without speaking or draw without letters. Tap “Show prompt” to check the answer. The first person to guess takes the next turn."
     ],
     "presetPrivacy": "The link opens the list shown above. Your edits and spin results stay private.",
     "spectrum": [
@@ -339,7 +383,51 @@
       "Class list",
       "Skip students already picked",
       "Wheels"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Charades",
+        "Draw & guess"
+      ],
+      "act": [
+        "Inflate a balloon",
+        "Stuck jar lid",
+        "Walk on ice",
+        "Go fishing",
+        "Walk a dog",
+        "Toss pizza dough",
+        "Bite a lemon",
+        "Build a snowman",
+        "Runaway umbrella",
+        "Wrap a gift",
+        "Blow bubbles",
+        "Pack a bag"
+      ],
+      "draw": [
+        "Cat on the moon",
+        "Cup on wheels",
+        "Skiing octopus",
+        "Castle in the clouds",
+        "Flying house",
+        "Cactus with a bow",
+        "Frog with a crown",
+        "Running tree",
+        "Sun in glasses",
+        "Sleeping dragon",
+        "Carrot rocket",
+        "Mushroom with an umbrella"
+      ],
+      "clock": [
+        "Hide prompt and start timer",
+        "Time left",
+        "Pause",
+        "Resume",
+        "Restart",
+        "Show prompt",
+        "Paused",
+        "Time’s up"
+      ]
+    }
   },
   "ja": {
     "ui": [
@@ -413,7 +501,7 @@
       [
         "お題",
         "お題ルーレット",
-        "次の人のお題を動きと言葉から選べます。座ったまま遊ぶときは言葉のお題に切り替えましょう。",
+        "罰ゲームのお題を決めたり、ジェスチャーやお絵かきで遊んだりできます。結果画面で30秒か60秒を選ぶと、お題が隠れてタイマーが始まります。",
         "ロボット歩き,動物のまね,ハートを作る,鏡のまね,無音の拍手,静止ポーズ,韻を踏む,友達を褒める,動物を3つ,果物を5つ,ニュースを読む,しりとり"
       ]
     ],
@@ -433,7 +521,7 @@
       "指名ルーレット｜名前・出席番号で抽選",
       "色ルーレット｜ランダムカラーのHEX・RGBコード",
       "国ルーレット｜世界195か国から大陸別に抽選",
-      "お題ルーレット｜罰ゲームにも使える12のお題"
+      "お題ルーレット｜罰ゲーム・ジェスチャー・お絵かき36題"
     ],
     "dinner": {
       "label": "晩ご飯",
@@ -452,7 +540,7 @@
       "遅れて来た人は「欠席者」でチェックを外すと抽選に加わります。すでに当たって外れた人は戻りません。同姓同名の人は出席番号で区別してください。",
       "残したい色の下にある鍵を押すと、その色を固定してほかの色だけ引き直せます。コードを押すとコピーできます。5色まとめてPNGで保存することもできます。",
       "2文字の国コードを読んで国名を当ててみましょう。下で大陸を開くと、国名とコードを照合できます。",
-      "動物のものまねが当たったら、声を出さずに演じます。最初に動物の名前を当てた人が次に回します。"
+      "出題者だけが画面を見て時間を選びます。声を出さずに演じるか、文字を使わずに絵を描きましょう。「お題を見る」で答え合わせ。最初に当てた人が次の出題者です。"
     ],
     "presetPrivacy": "上に表示されたリストが開きます。入力した内容や抽選結果は共有されません。",
     "spectrum": [
@@ -510,7 +598,51 @@
       "名簿",
       "当たった人を次回から除く",
       "ほか"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "ジェスチャー",
+        "お絵かき"
+      ],
+      "act": [
+        "風船を膨らます",
+        "開かない瓶",
+        "氷の上を歩く",
+        "魚釣り",
+        "犬の散歩",
+        "ピザ生地を回す",
+        "レモンをかじる",
+        "雪だるま作り",
+        "飛ばされる傘",
+        "贈り物を包む",
+        "シャボン玉",
+        "荷造り"
+      ],
+      "draw": [
+        "月にいる猫",
+        "車輪のついたカップ",
+        "スキーをするタコ",
+        "雲の上の城",
+        "翼のある家",
+        "リボンをつけたサボテン",
+        "王冠をかぶったカエル",
+        "走る木",
+        "眼鏡をかけた太陽",
+        "眠る竜",
+        "にんじんロケット",
+        "傘をさすキノコ"
+      ],
+      "clock": [
+        "お題を隠してスタート",
+        "残り時間",
+        "一時停止",
+        "再開",
+        "もう一度",
+        "お題を見る",
+        "一時停止中",
+        "時間切れ"
+      ]
+    }
   },
   "zh-cn": {
     "ui": [
@@ -584,7 +716,7 @@
       [
         "挑战",
         "大冒险转盘",
-        "为下一位玩家抽一个动作或语言挑战。想坐着玩就只选语言类。",
+        "转动转盘抽取大冒险任务，或玩你比我猜、你画我猜。在结果页选择 30 秒或 60 秒，题目会隐藏并开始倒计时。",
         "机器人走路,模仿动物,双手比心,模仿搭档,无声鼓掌,定格造型,说句押韵的话,夸夸朋友,说三种动物,说五种水果,播报新闻,成语接龙"
       ]
     ],
@@ -604,7 +736,7 @@
       "课堂随机点名器｜姓名或学号抽签",
       "随机颜色转盘｜复制 HEX 和 RGB 色值",
       "随机国家转盘｜从 195 个国家按洲抽取",
-      "大冒险转盘｜12 个动作和语言挑战"
+      "大冒险转盘｜36 道挑战、你比我猜和你画我猜题目"
     ],
     "dinner": {
       "label": "晚餐",
@@ -623,7 +755,7 @@
       "迟到的学生到校后，在“缺席”中取消勾选即可。已经抽中并移出的学生不会重新参加。遇到同名学生，请在姓名后加上学号。",
       "点击锁形图标保留喜欢的颜色，再次生成时只会更换其余颜色。点按色值即可复制，也可以把5种颜色一起保存为 PNG 图片。",
       "请朋友读出两位国家代码，试着猜出国名。展开下面各洲的列表就能核对答案。",
-      "抽到模仿动物时，只能做动作，不能出声。第一个猜出动物的人来转下一轮。"
+      "只有出题的人看转盘。比划时不能说话，画画时不能写字。点“查看题目”核对答案，最先猜中的人出下一题。"
     ],
     "presetPrivacy": "链接会打开上方所示的列表。你输入的内容和抽奖结果不会分享给他人。",
     "spectrum": [
@@ -681,7 +813,51 @@
       "学生名单",
       "自动排除已抽中的学生",
       "转盘"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "你比我猜",
+        "你画我猜"
+      ],
+      "act": [
+        "吹气球",
+        "拧不开的瓶盖",
+        "在冰上走",
+        "钓鱼",
+        "遛狗",
+        "抛披萨面团",
+        "咬柠檬",
+        "堆雪人",
+        "被吹走的伞",
+        "包装礼物",
+        "吹泡泡",
+        "收拾行李"
+      ],
+      "draw": [
+        "月亮上的猫",
+        "带轮子的杯子",
+        "滑雪的章鱼",
+        "云上的城堡",
+        "长翅膀的房子",
+        "系蝴蝶结的仙人掌",
+        "戴王冠的青蛙",
+        "奔跑的树",
+        "戴眼镜的太阳",
+        "睡着的龙",
+        "胡萝卜火箭",
+        "撑伞的蘑菇"
+      ],
+      "clock": [
+        "隐藏题目并开始计时",
+        "剩余时间",
+        "暂停",
+        "继续",
+        "重新计时",
+        "查看题目",
+        "已暂停",
+        "时间到"
+      ]
+    }
   },
   "zh-tw": {
     "ui": [
@@ -755,7 +931,7 @@
       [
         "挑戰",
         "大冒險轉盤",
-        "為下一位玩家抽一個動作或口說挑戰。想坐著玩時，只選口說題目就好。",
+        "轉動轉盤抽大冒險任務，也可以玩比手畫腳或你畫我猜。在結果畫面選 30 秒或 60 秒，就會隱藏題目並開始倒數。",
         "機器人走路,模仿動物,雙手比心,模仿夥伴,無聲拍手,定格擺拍,說句押韻的話,稱讚朋友,說三種動物,說五種水果,播報新聞,詞語接龍"
       ]
     ],
@@ -775,7 +951,7 @@
       "課堂隨機抽籤｜用姓名或座號點名",
       "顏色轉盤｜隨機選色並複製 HEX、RGB 色碼",
       "隨機國家轉盤｜按洲抽出 195 國中的一國",
-      "大冒險轉盤｜12 個動作和口說挑戰"
+      "大冒險轉盤｜36 道挑戰、比手畫腳與你畫我猜題目"
     ],
     "dinner": {
       "label": "晚餐",
@@ -794,7 +970,7 @@
       "遲到的學生到班後，在「缺席」中取消勾選即可。已經抽中並移出的學生不會再加入。有同名的學生時，請在姓名後加上座號。",
       "按下鎖頭就能保留喜歡的顏色，重新產生時只會更換其他顏色。點選色碼即可複製，也可以把5種顏色一起存成 PNG 圖片。",
       "請朋友念出兩個字母的國家代碼，試著猜出國名。展開下方各洲的清單就能對答案。",
-      "抽到模仿動物時，只能做動作，不能出聲。第一個猜中的人轉下一輪。"
+      "只有出題的人看轉盤。比手畫腳時不能說話，畫圖時不能寫字。按「查看題目」核對答案，最先猜中的人出下一題。"
     ],
     "presetPrivacy": "連結會開啟上方顯示的清單。你輸入的內容和抽籤結果不會分享給他人。",
     "spectrum": [
@@ -852,7 +1028,51 @@
       "學生名單",
       "自動排除已抽中的學生",
       "轉盤"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "比手畫腳",
+        "你畫我猜"
+      ],
+      "act": [
+        "吹氣球",
+        "轉不開的瓶蓋",
+        "在冰上走",
+        "釣魚",
+        "遛狗",
+        "拋披薩麵團",
+        "咬檸檬",
+        "堆雪人",
+        "被吹走的傘",
+        "包裝禮物",
+        "吹泡泡",
+        "收拾行李"
+      ],
+      "draw": [
+        "月亮上的貓",
+        "有輪子的杯子",
+        "滑雪的章魚",
+        "雲上的城堡",
+        "有翅膀的房子",
+        "繫蝴蝶結的仙人掌",
+        "戴王冠的青蛙",
+        "奔跑的樹",
+        "戴眼鏡的太陽",
+        "睡著的龍",
+        "紅蘿蔔火箭",
+        "撐傘的蘑菇"
+      ],
+      "clock": [
+        "隱藏題目並開始倒數",
+        "剩餘時間",
+        "暫停",
+        "繼續",
+        "重新計時",
+        "查看題目",
+        "已暫停",
+        "時間到"
+      ]
+    }
   },
   "es": {
     "ui": [
@@ -926,7 +1146,7 @@
       [
         "Retos",
         "Ruleta de retos",
-        "Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.",
+        "Gira la ruleta para elegir un reto, hacer mímica o dibujar. Al ver el resultado, elige 30 o 60 segundos para ocultar la pista y empezar la cuenta atrás.",
         "Anda como un robot,Imita un animal,Forma un corazón,Haz de espejo,Aplaude sin ruido,Quédate inmóvil,Inventa una rima,Di un cumplido,Nombra 3 animales,Di 5 frutas,Da las noticias,Encadena palabras"
       ]
     ],
@@ -946,7 +1166,7 @@
       "Ruleta de alumnos por nombre o número de lista",
       "Ruleta de colores con códigos HEX y RGB",
       "Ruleta de países por continente · 195 países",
-      "Ruleta de retos · 12 pruebas de gestos y palabras"
+      "Ruleta de retos · 36 desafíos de mímica, dibujo y palabras"
     ],
     "dinner": {
       "label": "Cena",
@@ -965,7 +1185,7 @@
       "Si alguien llega tarde, desmarca su nombre en Ausentes. Quienes ya salieron y quedaron fuera no vuelven a entrar. Añade un número si hay dos estudiantes con el mismo nombre.",
       "Usa el candado para conservar los colores que te gusten. Al generar otra paleta solo cambiarán los demás. Pulsa un código para copiarlo o guarda los cinco colores en PNG.",
       "Pide a alguien que lea un código de dos letras y adivina el país. Abre la lista del continente para comprobarlo.",
-      "Si te toca imitar a un animal, hazlo sin hablar. La primera persona que lo adivine gira la ruleta."
+      "Solo quien da las pistas mira la ruleta. Haz mímica sin hablar o dibuja sin usar letras. Pulsa «Ver pista» para comprobar la respuesta. Quien acierte primero gira la ruleta."
     ],
     "presetPrivacy": "El enlace abre la lista indicada arriba. No se comparten tus cambios ni los resultados.",
     "spectrum": [
@@ -1023,7 +1243,51 @@
       "Lista de clase",
       "Excluir a quienes ya salieron",
       "Ruletas"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Mímica",
+        "Dibuja y adivina"
+      ],
+      "act": [
+        "Inflar un globo",
+        "Tapa atascada",
+        "Caminar sobre hielo",
+        "Pescar",
+        "Pasear al perro",
+        "Lanzar masa de pizza",
+        "Morder un limón",
+        "Hacer un muñeco de nieve",
+        "Paraguas que se vuela",
+        "Envolver un regalo",
+        "Hacer pompas de jabón",
+        "Hacer la maleta"
+      ],
+      "draw": [
+        "Gato en la luna",
+        "Taza con ruedas",
+        "Pulpo esquiando",
+        "Castillo en las nubes",
+        "Casa con alas",
+        "Cactus con lazo",
+        "Rana con corona",
+        "Árbol que corre",
+        "Sol con gafas",
+        "Dragón dormido",
+        "Cohete de zanahoria",
+        "Seta con paraguas"
+      ],
+      "clock": [
+        "Ocultar la pista e iniciar el reloj",
+        "Tiempo restante",
+        "Pausar",
+        "Continuar",
+        "Reiniciar",
+        "Ver pista",
+        "En pausa",
+        "Se acabó el tiempo"
+      ]
+    }
   },
   "fr": {
     "ui": [
@@ -1097,7 +1361,7 @@
       [
         "Défis",
         "Roue des défis",
-        "Tirez un geste ou un défi verbal pour la personne suivante. Choisissez les mots si tout le monde veut rester assis.",
+        "Tournez la roue pour tirer un gage, un mime ou un dessin. Sur le résultat, choisissez 30 ou 60 secondes pour cacher le sujet et lancer le chrono.",
         "Marche en robot,Imite un animal,Forme un cœur,Fais le miroir,Applaudis sans bruit,Prends la pose,Trouve une rime,Fais un compliment,Cite 3 animaux,Cite 5 fruits,Présente le journal,Enchaîne les mots"
       ]
     ],
@@ -1117,7 +1381,7 @@
       "Tirage au sort des élèves par nom ou numéro",
       "Roue des couleurs · Tirage au sort avec codes HEX et RGB",
       "Roue des pays · 195 pays à tirer par continent",
-      "Roue des défis · 12 jeux de gestes et de mots"
+      "Roue des défis · 36 gages, mimes et dessins à deviner"
     ],
     "dinner": {
       "label": "Dîner",
@@ -1136,7 +1400,7 @@
       "Si un élève arrive en retard, décochez son nom dans Absents. Les élèves déjà tirés au sort et retirés restent hors du tirage. Ajoutez un numéro pour distinguer les homonymes.",
       "Cliquez sur le cadenas pour garder une couleur. Seules les autres changeront au prochain tirage. Cliquez sur un code pour le copier ou enregistrez la palette en PNG.",
       "Demandez à un ami de lire un code à deux lettres et devinez le pays. Dépliez le continent pour vérifier la réponse.",
-      "Si vous devez imiter un animal, mimez-le en silence. La première personne qui le reconnaît tourne la roue."
+      "Seule la personne qui fait deviner regarde la roue. Mimez sans parler ou dessinez sans lettres. Touchez « Voir le sujet » pour vérifier la réponse. La première personne qui trouve prend la main."
     ],
     "presetPrivacy": "Le lien ouvre la liste indiquée ci-dessus. Vos modifications et les résultats restent privés.",
     "spectrum": [
@@ -1194,7 +1458,51 @@
       "Élèves",
       "Retirer les élèves déjà tirés au sort",
       "Roues"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Mimes",
+        "Dessins à deviner"
+      ],
+      "act": [
+        "Gonfler un ballon",
+        "Bocal coincé",
+        "Marcher sur la glace",
+        "Pêcher",
+        "Promener un chien",
+        "Faire tourner une pâte à pizza",
+        "Croquer un citron",
+        "Faire un bonhomme de neige",
+        "Parapluie qui s’envole",
+        "Emballer un cadeau",
+        "Faire des bulles",
+        "Faire sa valise"
+      ],
+      "draw": [
+        "Chat sur la lune",
+        "Tasse à roulettes",
+        "Pieuvre à skis",
+        "Château dans les nuages",
+        "Maison ailée",
+        "Cactus à nœud papillon",
+        "Grenouille couronnée",
+        "Arbre qui court",
+        "Soleil à lunettes",
+        "Dragon endormi",
+        "Fusée carotte",
+        "Champignon sous un parapluie"
+      ],
+      "clock": [
+        "Cacher le sujet et lancer le chrono",
+        "Temps restant",
+        "Pause",
+        "Reprendre",
+        "Recommencer",
+        "Voir le sujet",
+        "En pause",
+        "Temps écoulé"
+      ]
+    }
   },
   "de": {
     "ui": [
@@ -1268,7 +1576,7 @@
       [
         "Aufgaben",
         "Aufgaben-Glücksrad",
-        "Ziehe eine Bewegung oder ein Wortspiel für die nächste Person. Für eine Runde im Sitzen kannst du nur Wortspiele wählen.",
+        "Dreh das Rad für eine Aufgabe, eine Pantomime oder eine Zeichenidee. Wähle beim Ergebnis 30 oder 60 Sekunden, um den Begriff auszublenden und die Zeit zu starten.",
         "Roboter imitieren,Tier nachmachen,Herz formen,Spiegel spielen,Lautlos klatschen,Stillstehen,Reim finden,Kompliment machen,3 Tiere nennen,5 Früchte nennen,Nachrichten lesen,Wortkette"
       ]
     ],
@@ -1288,7 +1596,7 @@
       "Schüler nach Namen oder Nummer auslosen",
       "Farben-Glücksrad mit HEX- und RGB-Werten",
       "Länder-Glücksrad für 195 Länder nach Kontinent",
-      "Glücksrad mit 12 lustigen Pflichtaufgaben"
+      "Glücksrad mit 36 Aufgaben, Pantomimen und Zeichenideen"
     ],
     "dinner": {
       "label": "Abendessen",
@@ -1307,7 +1615,7 @@
       "Wer später kommt, kann über „Fehlende“ wieder teilnehmen. Entferne dazu das Häkchen. Bereits gezogene und entfernte Namen bleiben draußen. Unterscheide gleiche Namen mit einer Nummer.",
       "Mit dem Schloss hältst du eine Farbe fest. Beim nächsten Klick ändern sich nur die übrigen Farben. Kopiere einen Farbcode per Klick oder speichere alle fünf Farben als PNG.",
       "Lass dir einen Ländercode mit zwei Buchstaben vorlesen und rate das Land. Klappe den Kontinent auf, um die Antwort zu prüfen.",
-      "Wenn du ein Tier nachmachen sollst, darfst du dabei nicht sprechen. Wer das Tier zuerst errät, dreht als Nächstes."
+      "Nur wer den Begriff darstellt, schaut auf das Rad. Spielt ohne Worte oder zeichnet ohne Buchstaben. Mit „Begriff zeigen“ löst ihr auf. Wer zuerst richtig rät, dreht als Nächstes."
     ],
     "presetPrivacy": "Der Link öffnet die oben genannte Liste. Deine Änderungen und Ergebnisse bleiben privat.",
     "spectrum": [
@@ -1365,7 +1673,51 @@
       "Klassenliste",
       "Gezogene Namen entfernen",
       "Räder"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Pantomime",
+        "Zeichnen und raten"
+      ],
+      "act": [
+        "Ballon aufblasen",
+        "Festsitzender Deckel",
+        "Auf Eis gehen",
+        "Angeln",
+        "Hund ausführen",
+        "Pizzateig werfen",
+        "In eine Zitrone beißen",
+        "Schneemann bauen",
+        "Schirm fliegt weg",
+        "Geschenk einpacken",
+        "Seifenblasen pusten",
+        "Koffer packen"
+      ],
+      "draw": [
+        "Katze auf dem Mond",
+        "Tasse auf Rädern",
+        "Krake auf Skiern",
+        "Wolkenschloss",
+        "Haus mit Flügeln",
+        "Kaktus mit Schleife",
+        "Frosch mit Krone",
+        "Rennender Baum",
+        "Sonne mit Brille",
+        "Schlafender Drache",
+        "Karottenrakete",
+        "Pilz mit Regenschirm"
+      ],
+      "clock": [
+        "Begriff ausblenden und Timer starten",
+        "Restzeit",
+        "Pause",
+        "Fortsetzen",
+        "Neu starten",
+        "Begriff zeigen",
+        "Pausiert",
+        "Zeit abgelaufen"
+      ]
+    }
   },
   "pt-br": {
     "ui": [
@@ -1439,7 +1791,7 @@
       [
         "Desafios",
         "Roleta de desafios",
-        "Sorteie um gesto ou um desafio com palavras para o próximo jogador. Para brincar sem sair da cadeira, escolha palavras.",
+        "Gire a roleta para escolher uma prenda, uma mímica ou um desenho. No resultado, toque em 30 ou 60 segundos para esconder o tema e iniciar a contagem.",
         "Ande como robô,Imite um animal,Faça um coração,Imite um amigo,Aplauda sem som,Vire estátua,Invente uma rima,Faça um elogio,Diga 3 animais,Diga 5 frutas,Dê uma notícia,Ligue palavras"
       ]
     ],
@@ -1459,7 +1811,7 @@
       "Sorteio de alunos por nome ou número da chamada",
       "Roleta de cores com códigos HEX e RGB",
       "Roleta de países · 195 países por continente",
-      "Roleta de desafios · 12 jogos de gestos e palavras"
+      "Roleta de desafios · 36 prendas, mímicas e desenhos"
     ],
     "dinner": {
       "label": "Jantar",
@@ -1478,7 +1830,7 @@
       "Se alguém chegar atrasado, desmarque o nome em Ausentes. Quem já foi sorteado e retirado continua fora. Diferencie alunos com o mesmo nome pelo número da chamada.",
       "Use o cadeado para manter as cores de que você gostou. Só as outras vão mudar no próximo sorteio. Toque em um código para copiá-lo ou salve a paleta em PNG.",
       "Peça a alguém que leia um código de duas letras e adivinhe o país. Abra a lista do continente para conferir.",
-      "Se cair a imitação de um animal, faça a mímica sem falar. Quem acertar primeiro gira a roleta."
+      "Só quem vai dar a pista olha a roleta. Faça mímica sem falar ou desenhe sem usar letras. Toque em “Ver tema” para conferir a resposta. Quem acertar primeiro gira a roleta."
     ],
     "presetPrivacy": "O link abre a lista indicada acima. Suas alterações e os resultados ficam só com você.",
     "spectrum": [
@@ -1536,7 +1888,51 @@
       "Turma",
       "Retirar quem já foi sorteado",
       "Roletas"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Mímica",
+        "Desenhe e adivinhe"
+      ],
+      "act": [
+        "Encher um balão",
+        "Tampa emperrada",
+        "Andar no gelo",
+        "Pescar",
+        "Passear com o cachorro",
+        "Girar massa de pizza",
+        "Morder um limão",
+        "Fazer um boneco de neve",
+        "Guarda-chuva voando",
+        "Embrulhar um presente",
+        "Fazer bolhas de sabão",
+        "Arrumar a mala"
+      ],
+      "draw": [
+        "Gato na Lua",
+        "Xícara com rodas",
+        "Polvo esquiando",
+        "Castelo nas nuvens",
+        "Casa com asas",
+        "Cacto com laço",
+        "Sapo de coroa",
+        "Árvore correndo",
+        "Sol de óculos",
+        "Dragão dormindo",
+        "Foguete de cenoura",
+        "Cogumelo de guarda-chuva"
+      ],
+      "clock": [
+        "Esconder o tema e iniciar a contagem",
+        "Tempo restante",
+        "Pausar",
+        "Continuar",
+        "Reiniciar",
+        "Ver tema",
+        "Em pausa",
+        "Tempo esgotado"
+      ]
+    }
   },
   "it": {
     "ui": [
@@ -1610,7 +2006,7 @@
       [
         "Sfide",
         "Ruota delle sfide",
-        "Estrai un gesto o un gioco di parole per chi è di turno. Scegli le parole per giocare da seduti.",
+        "Gira la ruota per scegliere una sfida, un mimo o un disegno. Quando esce il risultato, scegli 30 o 60 secondi per nasconderlo e avviare il timer.",
         "Cammina da robot,Imita un animale,Forma un cuore,Fai da specchio,Applaudi in silenzio,Fai la statua,Inventa una rima,Fai un complimento,Nomina 3 animali,Di’ 5 frutti,Leggi le notizie,Catena di parole"
       ]
     ],
@@ -1630,7 +2026,7 @@
       "Estrazione alunni per nome o numero di registro",
       "Ruota dei colori con codici HEX e RGB",
       "Ruota dei paesi · 195 paesi per continente",
-      "Ruota delle sfide · 12 obblighi divertenti"
+      "Ruota delle sfide · 36 obblighi, mimi e disegni da indovinare"
     ],
     "dinner": {
       "label": "Cena",
@@ -1649,7 +2045,7 @@
       "Se qualcuno arriva in ritardo, togli la spunta al suo nome in Assenti. Chi è già stato estratto e rimosso resta fuori. Aggiungi il numero di registro per distinguere gli omonimi.",
       "Usa il lucchetto per mantenere i colori che preferisci. Al prossimo giro cambieranno solo gli altri. Tocca un codice per copiarlo o salva i cinque colori in PNG.",
       "Fatti leggere un codice di due lettere e indovina il paese. Apri la lista del continente per controllare la risposta.",
-      "Se devi imitare un animale, fallo senza parlare. Chi indovina per primo gira la ruota."
+      "Solo chi dà gli indizi guarda la ruota. Mima senza parlare o disegna senza lettere. Tocca «Mostra il tema» per controllare la risposta. Chi indovina per primo gira la ruota."
     ],
     "presetPrivacy": "Il link apre l’elenco indicato sopra. Le modifiche e i risultati restano privati.",
     "spectrum": [
@@ -1707,7 +2103,51 @@
       "Classe",
       "Escludi chi è già stato estratto",
       "Ruote"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Mimi",
+        "Disegna e indovina"
+      ],
+      "act": [
+        "Gonfiare un palloncino",
+        "Barattolo bloccato",
+        "Camminare sul ghiaccio",
+        "Pescare",
+        "Portare a spasso il cane",
+        "Far girare la pizza",
+        "Mordere un limone",
+        "Fare un pupazzo di neve",
+        "Ombrello che vola via",
+        "Incartare un regalo",
+        "Fare bolle di sapone",
+        "Preparare la valigia"
+      ],
+      "draw": [
+        "Gatto sulla luna",
+        "Tazza con le ruote",
+        "Polpo sugli sci",
+        "Castello tra le nuvole",
+        "Casa con le ali",
+        "Cactus con un fiocco",
+        "Rana con la corona",
+        "Albero che corre",
+        "Sole con gli occhiali",
+        "Drago addormentato",
+        "Razzo a carota",
+        "Fungo con l’ombrello"
+      ],
+      "clock": [
+        "Nascondi il tema e avvia il timer",
+        "Tempo rimasto",
+        "Pausa",
+        "Riprendi",
+        "Ricomincia",
+        "Mostra il tema",
+        "In pausa",
+        "Tempo scaduto"
+      ]
+    }
   },
   "nl": {
     "ui": [
@@ -1781,7 +2221,7 @@
       [
         "Opdrachten",
         "Opdrachtenrad",
-        "Draai voor een beweging of een woordspel voor de volgende speler. Kies woorden voor een ronde waarbij iedereen kan blijven zitten.",
+        "Draai voor een opdracht, een uitbeeldspel of een tekenraadsel. Kies na de draai 30 of 60 seconden om de opdracht te verbergen en de tijd te starten.",
         "Loop als robot,Doe een dier na,Maak een hart,Speel spiegel,Klap zonder geluid,Sta stil,Verzin een rijm,Geef een compliment,Noem 3 dieren,Noem 5 vruchten,Lees het nieuws,Woordketting"
       ]
     ],
@@ -1801,7 +2241,7 @@
       "Een leerling kiezen op naam of nummer",
       "Kleurenrad met HEX- en RGB-codes",
       "Landenrad met 195 landen per werelddeel",
-      "Opdrachtenrad met 12 uitbeeld- en woordspelletjes"
+      "Opdrachtenrad · 36 opdrachten, gebaren en tekenraadsels"
     ],
     "dinner": {
       "label": "Avondeten",
@@ -1820,7 +2260,7 @@
       "Komt een leerling later binnen? Haal dan het vinkje bij Afwezig weg. Eerder gekozen en verwijderde leerlingen blijven buiten de loting. Zet een nummer achter gelijke namen.",
       "Zet je favoriete kleuren vast met het slotje. Bij de volgende trekking veranderen alleen de andere kleuren. Tik op een code om die te kopiëren of bewaar alle vijf kleuren als PNG.",
       "Laat iemand een landcode van twee letters voorlezen en raad het land. Klap het werelddeel open om het antwoord te controleren.",
-      "Beeld een dier uit zonder te praten. Wie het als eerste raadt, mag daarna draaien."
+      "Alleen de speler die de hints geeft kijkt naar het rad. Beeld uit zonder te praten of teken zonder letters. Tik op ‘Toon opdracht’ om het antwoord te controleren. Wie het als eerste raadt, draait daarna."
     ],
     "presetPrivacy": "De link opent de lijst die hierboven staat. Je wijzigingen en de uitslagen blijven privé.",
     "spectrum": [
@@ -1878,7 +2318,51 @@
       "Klaslijst",
       "Gekozen leerlingen overslaan",
       "Wielen"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Uitbeelden",
+        "Teken en raad"
+      ],
+      "act": [
+        "Ballon opblazen",
+        "Vastzittend deksel",
+        "Op ijs lopen",
+        "Vissen",
+        "Hond uitlaten",
+        "Pizzadeeg draaien",
+        "In een citroen bijten",
+        "Sneeuwpop maken",
+        "Wegwaaiende paraplu",
+        "Cadeau inpakken",
+        "Bellen blazen",
+        "Koffer inpakken"
+      ],
+      "draw": [
+        "Kat op de maan",
+        "Kopje op wielen",
+        "Octopus op ski’s",
+        "Kasteel in de wolken",
+        "Huis met vleugels",
+        "Cactus met een strik",
+        "Kikker met een kroon",
+        "Rennende boom",
+        "Zon met een bril",
+        "Slapende draak",
+        "Wortelraket",
+        "Paddenstoel met paraplu"
+      ],
+      "clock": [
+        "Verberg opdracht en start timer",
+        "Resterende tijd",
+        "Pauze",
+        "Hervatten",
+        "Opnieuw",
+        "Toon opdracht",
+        "Gepauzeerd",
+        "Tijd is om"
+      ]
+    }
   },
   "ru": {
     "ui": [
@@ -1952,7 +2436,7 @@
       [
         "Задания",
         "Рулетка заданий",
-        "Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.",
+        "Крутите колесо, чтобы выбрать задание, пантомиму или тему для рисунка. Выберите 30 или 60 секунд, чтобы скрыть ответ и запустить таймер.",
         "Иди как робот,Изобрази зверя,Сложи сердце,Будь зеркалом,Беззвучный хлопок,Замри,Подбери рифму,Сделай комплимент,Назови 3 зверей,Назови 5 фруктов,Прочти новости,Цепочка слов"
       ]
     ],
@@ -1972,7 +2456,7 @@
       "Случайный выбор ученика по имени или номеру",
       "Генератор случайных цветов с кодами HEX и RGB",
       "Рулетка стран · 195 стран по континентам",
-      "Рулетка заданий · 12 игр со словами и жестами"
+      "Рулетка заданий · 36 заданий, пантомим и тем для рисования"
     ],
     "dinner": {
       "label": "Ужин",
@@ -1991,7 +2475,7 @@
       "Если ученик опоздал, снимите отметку в разделе «Кого нет». Уже выбранные и исключённые ученики в список не вернутся. Чтобы различать тёзок, добавьте номера по журналу.",
       "Нажмите на замок под цветом, который хотите оставить. При следующем подборе изменятся только остальные цвета. Нажмите на код, чтобы скопировать его, или сохраните палитру в PNG.",
       "Пусть друг прочитает код из двух букв, а вы угадайте страну. Раскройте список по континенту и проверьте ответ.",
-      "Если выпало задание изобразить животное, покажите его без слов. Кто первым угадает, крутит колесо следующим."
+      "На колесо смотрит только ведущий. Покажите задание без слов или нарисуйте его без букв. Нажмите «Показать задание», чтобы проверить ответ. Следующий ход у того, кто первым угадал."
     ],
     "presetPrivacy": "По ссылке откроется список, указанный выше. Ваши правки и результаты останутся у вас.",
     "spectrum": [
@@ -2049,7 +2533,51 @@
       "Список класса",
       "Исключать выбранных учеников",
       "Ещё"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Пантомима",
+        "Нарисуй и угадай"
+      ],
+      "act": [
+        "Надуть шарик",
+        "Тугая крышка",
+        "Идти по льду",
+        "Ловить рыбу",
+        "Гулять с собакой",
+        "Крутить тесто для пиццы",
+        "Укусить лимон",
+        "Лепить снеговика",
+        "Зонт унесло ветром",
+        "Упаковать подарок",
+        "Пускать пузыри",
+        "Собирать чемодан"
+      ],
+      "draw": [
+        "Кот на Луне",
+        "Чашка на колёсах",
+        "Осьминог на лыжах",
+        "Замок в облаках",
+        "Дом с крыльями",
+        "Кактус с бантом",
+        "Лягушка в короне",
+        "Бегущее дерево",
+        "Солнце в очках",
+        "Спящий дракон",
+        "Ракета из моркови",
+        "Гриб под зонтом"
+      ],
+      "clock": [
+        "Скрыть задание и запустить таймер",
+        "Осталось времени",
+        "Пауза",
+        "Продолжить",
+        "Сначала",
+        "Показать задание",
+        "Пауза",
+        "Время вышло"
+      ]
+    }
   },
   "tr": {
     "ui": [
@@ -2123,7 +2651,7 @@
       [
         "Görevler",
         "Cesaret çarkı",
-        "Sıradaki oyuncu için hareket veya sözcük görevi çekin. Oturarak oynamak için sözcükleri seçin.",
+        "Görev, sessiz sinema veya çizim konusu için çarkı çevir. Sonuçta 30 ya da 60 saniyeyi seçerek konuyu gizle ve süreyi başlat.",
         "Robot gibi yürü,Hayvan taklidi yap,Kalp yap,Ayna ol,Sessiz alkış,Donup kal,Kafiye bul,İltifat et,3 hayvan say,5 meyve say,Haber sun,Kelime zinciri"
       ]
     ],
@@ -2143,7 +2671,7 @@
       "İsim veya numarayla rastgele öğrenci seçme",
       "HEX ve RGB kodlarıyla renk çarkı",
       "Ülke çarkı · Kıtalara göre 195 ülke",
-      "Cesaret çarkı · 12 hareket ve kelime görevi"
+      "Cesaret çarkı · 36 görev, sessiz sinema ve çizim konusu"
     ],
     "dinner": {
       "label": "Akşam yemeği",
@@ -2162,7 +2690,7 @@
       "Geç gelen öğrencinin adının yanındaki işareti Yoklama bölümünden kaldırın. Daha önce seçilip çıkarılan öğrenciler listeye geri dönmez. Adları aynı olanlar için numara ekleyin.",
       "Beğendiğiniz renkleri kilitleyin. Tekrar seçim yaptığınızda yalnızca diğer renkler değişir. Kopyalamak için koda dokunun veya beş rengi PNG olarak kaydedin.",
       "Bir arkadaşınız iki harfli kodu okusun, siz ülkeyi tahmin edin. Kontrol etmek için aşağıdaki kıta listesini açın.",
-      "Hayvan taklidi çıkarsa konuşmadan canlandırın. Hayvanı ilk bilen çarkı çevirir."
+      "Çarka yalnızca ipucu verecek kişi baksın. Konuyu konuşmadan canlandır ya da harf kullanmadan çiz. Yanıtı kontrol etmek için “Konuyu göster” düğmesine dokun. Sıradaki turu ilk bilen oynar."
     ],
     "presetPrivacy": "Bağlantı yukarıda belirtilen listeyi açar. Değişiklikleriniz ve çekiliş sonuçları paylaşılmaz.",
     "spectrum": [
@@ -2220,7 +2748,51 @@
       "Sınıf listesi",
       "Seçilen öğrencileri çıkar",
       "Çarklar"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Sessiz sinema",
+        "Çiz ve bil"
+      ],
+      "act": [
+        "Balon şişirmek",
+        "Sıkışmış kapak",
+        "Buzda yürümek",
+        "Balık tutmak",
+        "Köpek gezdirmek",
+        "Pizza hamuru çevirmek",
+        "Limon ısırmak",
+        "Kardan adam yapmak",
+        "Uçan şemsiye",
+        "Hediye paketlemek",
+        "Köpük üflemek",
+        "Bavul hazırlamak"
+      ],
+      "draw": [
+        "Aydaki kedi",
+        "Tekerlekli fincan",
+        "Kayak yapan ahtapot",
+        "Bulutlarda şato",
+        "Kanatlı ev",
+        "Fiyonklu kaktüs",
+        "Taçlı kurbağa",
+        "Koşan ağaç",
+        "Gözlüklü güneş",
+        "Uyuyan ejderha",
+        "Havuç roket",
+        "Şemsiyeli mantar"
+      ],
+      "clock": [
+        "Konuyu gizle ve süreyi başlat",
+        "Kalan süre",
+        "Duraklat",
+        "Devam et",
+        "Yeniden başlat",
+        "Konuyu göster",
+        "Duraklatıldı",
+        "Süre doldu"
+      ]
+    }
   },
   "id": {
     "ui": [
@@ -2294,7 +2866,7 @@
       [
         "Tantangan",
         "Spin tantangan",
-        "Undi gerakan atau permainan kata untuk pemain berikutnya. Pilih kata jika ingin bermain sambil duduk.",
+        "Putar roda untuk memilih tantangan, tebak gaya, atau tebak gambar. Setelah hasil muncul, pilih 30 atau 60 detik untuk menyembunyikan soal dan memulai hitung mundur.",
         "Jalan bak robot,Tirukan hewan,Buat bentuk hati,Jadi cermin,Tepuk tanpa suara,Diam seperti patung,Buat rima,Puji teman,Sebut 3 hewan,Sebut 5 buah,Baca berita,Sambung kata"
       ]
     ],
@@ -2314,7 +2886,7 @@
       "Acak nama siswa atau nomor absen",
       "Spin warna acak dengan kode HEX dan RGB",
       "Spin negara · 195 negara menurut benua",
-      "Spin tantangan · 12 permainan gerak dan kata"
+      "Spin tantangan · 36 ide aksi, tebak gaya dan tebak gambar"
     ],
     "dinner": {
       "label": "Makan malam",
@@ -2333,7 +2905,7 @@
       "Jika ada siswa yang terlambat, hapus centang di samping namanya di menu Absen. Siswa yang sudah terpilih dan dikeluarkan tetap tidak ikut. Bedakan nama yang sama dengan nomor absen.",
       "Ketuk ikon gembok untuk mempertahankan warna yang Anda suka. Saat diacak lagi, hanya warna lain yang berubah. Ketuk kode untuk menyalinnya atau simpan palet sebagai PNG.",
       "Minta teman membacakan kode dua huruf lalu tebak negaranya. Buka daftar benua untuk memeriksa jawaban.",
-      "Jika diminta menirukan hewan, peragakan tanpa bersuara. Orang pertama yang menebak dengan benar mendapat giliran memutar roda."
+      "Hanya pemberi petunjuk yang boleh melihat roda. Peragakan tanpa bicara atau gambarlah tanpa huruf. Ketuk “Lihat soal” untuk mencocokkan jawaban. Penebak pertama yang benar mendapat giliran berikutnya."
     ],
     "presetPrivacy": "Tautan membuka daftar yang tertera di atas. Perubahan dan hasil undian Anda tidak dibagikan.",
     "spectrum": [
@@ -2391,7 +2963,51 @@
       "Daftar siswa",
       "Lewati siswa yang sudah terpilih",
       "Roda"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Tebak gaya",
+        "Tebak gambar"
+      ],
+      "act": [
+        "Meniup balon",
+        "Tutup stoples macet",
+        "Berjalan di atas es",
+        "Memancing",
+        "Mengajak anjing jalan",
+        "Memutar adonan piza",
+        "Menggigit lemon",
+        "Membuat manusia salju",
+        "Payung tertiup angin",
+        "Membungkus kado",
+        "Meniup gelembung",
+        "Mengemas koper"
+      ],
+      "draw": [
+        "Kucing di bulan",
+        "Cangkir beroda",
+        "Gurita bermain ski",
+        "Istana di awan",
+        "Rumah bersayap",
+        "Kaktus berpita",
+        "Katak bermahkota",
+        "Pohon berlari",
+        "Matahari berkacamata",
+        "Naga tidur",
+        "Roket wortel",
+        "Jamur berpayung"
+      ],
+      "clock": [
+        "Sembunyikan soal dan mulai hitung mundur",
+        "Sisa waktu",
+        "Jeda",
+        "Lanjutkan",
+        "Mulai ulang",
+        "Lihat soal",
+        "Dijeda",
+        "Waktu habis"
+      ]
+    }
   },
   "vi": {
     "ui": [
@@ -2465,7 +3081,7 @@
       [
         "Thử thách",
         "Vòng quay thử thách",
-        "Chọn một động tác hoặc trò chơi chữ cho người tiếp theo. Chọn từ ngữ để mọi người có thể chơi ngay tại chỗ.",
+        "Quay để chọn thử thách, diễn tả bằng động tác hoặc vẽ cho cả nhóm đoán. Khi có kết quả, chọn 30 hoặc 60 giây để ẩn đề và đếm ngược.",
         "Đi như rô-bốt,Bắt chước con vật,Tạo hình tim,Làm gương,Vỗ tay im lặng,Đứng im,Đặt câu có vần,Khen một người,Kể 3 con vật,Kể 5 loại quả,Đọc bản tin,Nối từ"
       ]
     ],
@@ -2485,7 +3101,7 @@
       "Gọi tên ngẫu nhiên theo danh sách hoặc số thứ tự",
       "Vòng quay màu sắc với mã HEX và RGB",
       "Vòng quay quốc gia · 195 nước theo châu lục",
-      "Vòng quay thử thách · 12 trò vận động và đố chữ"
+      "Vòng quay thử thách · 36 trò diễn tả, đố chữ và vẽ hình"
     ],
     "dinner": {
       "label": "Bữa tối",
@@ -2504,7 +3120,7 @@
       "Nếu học sinh đến muộn, hãy bỏ dấu chọn bên cạnh tên trong mục Vắng. Những học sinh đã được chọn và loại khỏi danh sách sẽ không tự động tham gia lại. Thêm số thứ tự để phân biệt các em trùng tên.",
       "Nhấn biểu tượng ổ khóa để giữ màu bạn thích. Lần sau chỉ những màu còn lại thay đổi. Nhấn vào mã màu để sao chép hoặc lưu cả 5 màu dưới dạng PNG.",
       "Nhờ một người đọc mã gồm hai chữ cái rồi đoán tên nước. Mở danh sách theo châu lục để kiểm tra đáp án.",
-      "Nếu phải bắt chước một con vật, hãy diễn tả bằng động tác và không phát ra tiếng. Ai đoán đúng đầu tiên sẽ quay tiếp."
+      "Chỉ người ra gợi ý được nhìn vòng quay. Hãy diễn mà không nói hoặc vẽ mà không viết chữ. Nhấn “Xem đề” để kiểm tra đáp án. Ai đoán đúng đầu tiên sẽ quay lượt tiếp theo."
     ],
     "presetPrivacy": "Liên kết mở danh sách ghi ở trên. Các thay đổi và kết quả quay của bạn sẽ không được chia sẻ.",
     "spectrum": [
@@ -2562,7 +3178,51 @@
       "Danh sách lớp",
       "Bỏ qua học sinh đã được chọn",
       "Thêm"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "Đoán động tác",
+        "Vẽ và đoán"
+      ],
+      "act": [
+        "Thổi bóng bay",
+        "Nắp lọ bị kẹt",
+        "Đi trên băng",
+        "Câu cá",
+        "Dắt chó đi dạo",
+        "Xoay đế bánh pizza",
+        "Cắn quả chanh",
+        "Đắp người tuyết",
+        "Ô bị gió cuốn",
+        "Gói quà",
+        "Thổi bong bóng xà phòng",
+        "Xếp đồ vào vali"
+      ],
+      "draw": [
+        "Mèo trên mặt trăng",
+        "Cốc có bánh xe",
+        "Bạch tuộc trượt tuyết",
+        "Lâu đài trên mây",
+        "Nhà có cánh",
+        "Xương rồng đeo nơ",
+        "Ếch đội vương miện",
+        "Cây đang chạy",
+        "Mặt trời đeo kính",
+        "Rồng đang ngủ",
+        "Tên lửa cà rốt",
+        "Nấm che ô"
+      ],
+      "clock": [
+        "Ẩn đề và bắt đầu đếm ngược",
+        "Thời gian còn lại",
+        "Tạm dừng",
+        "Tiếp tục",
+        "Bắt đầu lại",
+        "Xem đề",
+        "Đã tạm dừng",
+        "Hết giờ"
+      ]
+    }
   },
   "ar": {
     "ui": [
@@ -2636,7 +3296,7 @@
       [
         "تحديات",
         "عجلة التحديات",
-        "اختر حركة أو تحديًا بالكلمات للاعب التالي. اختَر الكلمات فقط إذا أردتم اللعب جلوسًا.",
+        "أدر العجلة لاختيار تحدٍّ أو مشهد تمثّله أو فكرة ترسمها. اختر 30 أو 60 ثانية عند ظهور النتيجة لإخفاء المطلوب وبدء العد التنازلي.",
         "امشِ مثل الروبوت,قلّد حيوانًا,شكّل قلبًا,قلّد صديقًا,صفّق بصمت,اثبت مكانك,ابحث عن قافية,امدح صديقًا,سمّ 3 حيوانات,سمّ 5 فواكه,اقرأ الأخبار,سلسلة كلمات"
       ]
     ],
@@ -2656,7 +3316,7 @@
       "اختيار طالب عشوائي بالاسم أو الرقم",
       "عجلة الألوان مع رموز HEX وRGB",
       "عجلة الدول لاختيار دولة من 195 حسب القارة",
-      "عجلة التحديات مع 12 لعبة حركية ولفظية"
+      "عجلة التحديات · 36 تحديًا للتمثيل والرسم والكلمات"
     ],
     "dinner": {
       "label": "العشاء",
@@ -2675,7 +3335,7 @@
       "إذا حضر طالب متأخرًا، فأزل العلامة بجانب اسمه في قائمة الغياب. لن يعود إلى القرعة من سبق اختيارهم واستبعادهم. أضف أرقام الطلاب للتمييز بين الأسماء المتطابقة.",
       "اضغط على القفل للاحتفاظ باللون الذي يعجبك. عند توليد لوحة جديدة ستتغير الألوان الأخرى فقط. اضغط على الرمز لنسخه أو احفظ الألوان الخمسة في صورة PNG.",
       "اطلب من صديق قراءة رمز من حرفين وحاول تخمين الدولة. افتح قائمة القارة للتحقق من إجابتك.",
-      "إذا طُلب منك تقليد حيوان فمثّله دون كلام. أول من يعرف الحيوان يدير العجلة في الجولة التالية."
+      "ينظر إلى العجلة من سيعطي التلميحات فقط. مثّل من دون كلام أو ارسم من دون حروف. اضغط على «عرض المطلوب» للتحقق من الإجابة. من يخمّن الإجابة أولًا يدير العجلة في الجولة التالية."
     ],
     "presetPrivacy": "يفتح الرابط القائمة المذكورة أعلاه. لن تتم مشاركة تعديلاتك أو نتائج السحب.",
     "spectrum": [
@@ -2733,7 +3393,51 @@
       "قائمة الصف",
       "استبعاد من سبق اختيارهم",
       "المزيد"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "تمثيل صامت",
+        "ارسم وخمّن"
+      ],
+      "act": [
+        "نفخ بالون",
+        "غطاء عالق",
+        "المشي على الجليد",
+        "صيد السمك",
+        "التنزّه مع كلب",
+        "تدوير عجينة البيتزا",
+        "قضم ليمونة",
+        "صنع رجل ثلج",
+        "مظلة تطير مع الريح",
+        "تغليف هدية",
+        "نفخ فقاعات الصابون",
+        "حزم حقيبة"
+      ],
+      "draw": [
+        "قطة على القمر",
+        "كوب بعجلات",
+        "أخطبوط يتزلج",
+        "قلعة فوق السحاب",
+        "بيت بجناحين",
+        "صبّار بشريط ملوّن",
+        "ضفدع بتاج",
+        "شجرة تركض",
+        "شمس بنظارة",
+        "تنين نائم",
+        "صاروخ من الجزر",
+        "فطر يحمل مظلة"
+      ],
+      "clock": [
+        "إخفاء المطلوب وبدء العد التنازلي",
+        "الوقت المتبقي",
+        "إيقاف مؤقت",
+        "متابعة",
+        "إعادة البدء",
+        "عرض المطلوب",
+        "متوقف مؤقتًا",
+        "انتهى الوقت"
+      ]
+    }
   },
   "hi": {
     "ui": [
@@ -2807,7 +3511,7 @@
       [
         "चुनौती",
         "चैलेंज व्हील",
-        "अगले खिलाड़ी के लिए अभिनय या शब्दों का खेल चुनें। बैठकर खेलने के लिए सिर्फ़ शब्दों वाली चुनौतियाँ रखें।",
+        "चुनौती, अभिनय या चित्र का विषय चुनने के लिए पहिया घुमाएँ। नतीजे पर 30 या 60 सेकंड चुनें। विषय छिप जाएगा और उलटी गिनती शुरू होगी।",
         "रोबोट की चाल,जानवर की नकल,दिल बनाएँ,आईना बनें,बिना आवाज़ ताली,मूर्ति बनें,तुक मिलाएँ,तारीफ़ करें,3 जानवर बताएँ,5 फल बताएँ,खबर पढ़ें,शब्दों की कड़ी"
       ]
     ],
@@ -2827,7 +3531,7 @@
       "नाम या रोल नंबर से छात्र चुनें",
       "रंगों का पहिया और HEX व RGB कोड",
       "महाद्वीप के अनुसार 195 देशों में से एक देश चुनें",
-      "चैलेंज व्हील के लिए 12 खेल और शब्दों की चुनौतियाँ"
+      "चैलेंज व्हील · इशारों, चित्रों और शब्दों के 36 खेल"
     ],
     "dinner": {
       "label": "रात",
@@ -2846,7 +3550,7 @@
       "देर से आने वाले विद्यार्थी के नाम से “अनुपस्थित” का निशान हटा दें। पहले चुने और हटाए गए विद्यार्थी सूची में वापस नहीं आएँगे। एक जैसे नामों में फ़र्क करने के लिए रोल नंबर जोड़ें।",
       "पसंद का रंग रखने के लिए ताले पर टैप करें। अगली बार सिर्फ़ बाकी रंग बदलेंगे। कोड कॉपी करने के लिए उस पर टैप करें या पाँचों रंगों को PNG में सेव करें।",
       "किसी दोस्त से दो अक्षरों का कोड पढ़ने को कहें और देश का नाम बताएँ। जवाब जाँचने के लिए महाद्वीप की सूची खोलें।",
-      "जानवर की नकल करने की बारी आए तो बिना बोले अभिनय करें। जो पहले सही नाम बताए, वही अगली बार पहिया घुमाए।"
+      "सिर्फ़ इशारा देने वाला खिलाड़ी पहिया देखे। बिना बोले अभिनय करें या बिना अक्षर लिखे चित्र बनाएँ। जवाब मिलाने के लिए “विषय देखें” दबाएँ। जो पहले सही जवाब दे, अगली बारी उसकी है।"
     ],
     "presetPrivacy": "लिंक से ऊपर दी गई सूची खुलेगी। आपके बदलाव और ड्रॉ के नतीजे साझा नहीं होंगे।",
     "spectrum": [
@@ -2904,7 +3608,51 @@
       "कक्षा सूची",
       "चुने गए विद्यार्थियों को हटाएँ",
       "और"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "इशारों में बताओ",
+        "चित्र बनाकर बताओ"
+      ],
+      "act": [
+        "गुब्बारा फुलाना",
+        "फँसा हुआ ढक्कन",
+        "बर्फ़ पर चलना",
+        "मछली पकड़ना",
+        "कुत्ते को टहलाना",
+        "पिज़्ज़ा का आटा घुमाना",
+        "नींबू चखना",
+        "बर्फ़ का पुतला बनाना",
+        "उड़ता हुआ छाता",
+        "तोहफ़ा बाँधना",
+        "बुलबुले बनाना",
+        "बैग भरना"
+      ],
+      "draw": [
+        "चाँद पर बिल्ली",
+        "पहियों वाला कप",
+        "स्की करता ऑक्टोपस",
+        "बादलों में महल",
+        "पंखों वाला घर",
+        "फ़ीता लगा कैक्टस",
+        "मुकुट वाला मेंढक",
+        "दौड़ता पेड़",
+        "चश्मे वाला सूरज",
+        "सोता हुआ ड्रैगन",
+        "गाजर का रॉकेट",
+        "छाते वाला मशरूम"
+      ],
+      "clock": [
+        "विषय छिपाकर टाइमर चलाएँ",
+        "बाकी समय",
+        "रोकें",
+        "जारी रखें",
+        "फिर से शुरू करें",
+        "विषय देखें",
+        "रुका हुआ",
+        "समय पूरा हुआ"
+      ]
+    }
   },
   "th": {
     "ui": [
@@ -2978,7 +3726,7 @@
       [
         "ภารกิจ",
         "วงล้อสุ่มภารกิจ",
-        "สุ่มท่าทางหรือเกมคำสำหรับผู้เล่นคนถัดไป ถ้าอยากนั่งเล่นให้เลือกเฉพาะคำพูด",
+        "หมุนวงล้อสุ่มภารกิจ เล่นทายท่าหรือวาดภาพให้เพื่อนทาย เมื่อเห็นผลให้เลือก 30 หรือ 60 วินาทีเพื่อซ่อนโจทย์และเริ่มนับถอยหลัง",
         "เดินแบบหุ่นยนต์,เลียนแบบสัตว์,ทำมือรูปหัวใจ,ทำท่าตามเพื่อน,ปรบมือไร้เสียง,ยืนนิ่ง,หาคำคล้องจอง,ชมเพื่อน,บอกชื่อสัตว์ 3 ตัว,บอกผลไม้ 5 ชนิด,อ่านข่าว,ต่อคำ"
       ]
     ],
@@ -2998,7 +3746,7 @@
       "วงล้อสุ่มเลขที่หรือสุ่มชื่อนักเรียน",
       "วงล้อสุ่มสีพร้อมรหัส HEX และ RGB",
       "วงล้อสุ่มประเทศจาก 195 ประเทศ แยกตามทวีป",
-      "วงล้อบทลงโทษแบบเล่นสนุก 12 ภารกิจ"
+      "วงล้อบทลงโทษ 36 ภารกิจ ทั้งทายท่าและวาดภาพ"
     ],
     "dinner": {
       "label": "มื้อเย็น",
@@ -3017,7 +3765,7 @@
       "หากนักเรียนมาสาย ให้เอาเครื่องหมายถูกหน้าชื่อออกในเมนูขาดเรียน นักเรียนที่สุ่มได้และนำออกไปแล้วจะไม่กลับเข้ามา หากมีชื่อซ้ำกันให้ใส่เลขที่กำกับ",
       "กดรูปแม่กุญแจเพื่อล็อกสีที่ชอบ เมื่อสุ่มใหม่จะเปลี่ยนเฉพาะสีที่ไม่ได้ล็อก แตะรหัสสีเพื่อคัดลอก หรือบันทึกทั้งห้าสีเป็นภาพ PNG",
       "ให้เพื่อนอ่านรหัสประเทศสองตัวอักษรแล้วลองทายชื่อประเทศ เปิดรายชื่อในแต่ละทวีปเพื่อตรวจคำตอบ",
-      "หากต้องเลียนแบบสัตว์ ให้แสดงท่าทางโดยไม่ออกเสียง คนที่ทายถูกก่อนจะได้หมุนวงล้อครั้งต่อไป"
+      "ให้คนใบ้ดูวงล้อคนเดียว ทำท่าโดยไม่พูดหรือวาดภาพโดยไม่เขียนตัวอักษร แตะ “ดูโจทย์” เพื่อตรวจคำตอบ คนที่ทายถูกก่อนจะได้หมุนรอบถัดไป"
     ],
     "presetPrivacy": "ลิงก์จะเปิดรายการที่ระบุไว้ด้านบน ข้อมูลที่คุณแก้ไขและผลการสุ่มจะไม่ถูกแชร์",
     "spectrum": [
@@ -3075,6 +3823,50 @@
       "รายชื่อ",
       "ข้ามนักเรียนที่สุ่มได้แล้ว",
       "อื่น ๆ"
-    ]
+    ],
+    "guess": {
+      "topics": [
+        "ทายท่า",
+        "วาดภาพให้ทาย"
+      ],
+      "act": [
+        "เป่าลูกโป่ง",
+        "ฝาขวดเปิดไม่ออก",
+        "เดินบนน้ำแข็ง",
+        "ตกปลา",
+        "พาสุนัขเดินเล่น",
+        "หมุนแป้งพิซซ่า",
+        "กัดมะนาว",
+        "ปั้นตุ๊กตาหิมะ",
+        "ร่มปลิว",
+        "ห่อของขวัญ",
+        "เป่าฟองสบู่",
+        "จัดกระเป๋า"
+      ],
+      "draw": [
+        "แมวบนดวงจันทร์",
+        "ถ้วยติดล้อ",
+        "หมึกยักษ์เล่นสกี",
+        "ปราสาทบนเมฆ",
+        "บ้านมีปีก",
+        "กระบองเพชรติดโบ",
+        "กบสวมมงกุฎ",
+        "ต้นไม้วิ่ง",
+        "ดวงอาทิตย์ใส่แว่น",
+        "มังกรหลับ",
+        "จรวดแครอต",
+        "เห็ดกางร่ม"
+      ],
+      "clock": [
+        "ซ่อนโจทย์และเริ่มจับเวลา",
+        "เวลาที่เหลือ",
+        "หยุดชั่วคราว",
+        "นับต่อ",
+        "เริ่มใหม่",
+        "ดูโจทย์",
+        "หยุดไว้ชั่วคราว",
+        "หมดเวลา"
+      ]
+    }
   }
 }
