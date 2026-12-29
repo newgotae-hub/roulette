@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Reuse counts when laying out repeated entries
+
+- Reserve adjacent sectors from the roster counts, retaining exact source indices and single-ticket exclusions. Reuse the counts for preview and draw setup. Skip canvas width reads on the dense numeric scale where no name size is needed.
+- 5,498 synthetic rosters and 266,953 tickets matched the former grouping and indices. Chrome: 57 spins, 1,779 checks over 18 locales and three 10,000-row inputs. File, ring, paste, prizes, SEO, ad and event checks passed. No change to the sampler or paint radius.
+
 ### Keep personally entered wheels private when they match a built-in set
 
 - Track explicitly chosen presets by roster identity. Protect identical manual, pasted, file and saved lists from implicit replacement, reset, changed languages or showing a name by default on a result image. Carry only settings and sound to the matching translated public route in a one-use tab handoff.

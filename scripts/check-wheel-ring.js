@@ -15,7 +15,9 @@ const dial=vm.runInNewContext(`let sectors=[],ticketOrder=[],state={};
   ${extract('atPointer','physicalSpin')}
   ${source.slice(source.indexOf('  function nameAt('),source.indexOf('  canvas.onclick='))}
   ({fit:fitRingLabel,marks:dialMarks,hit(x,y,ring,rotation){return nameAt(x,y,ring,rotation,state.entries,sectors,ticketOrder)},load(entries,unique=false){
-    state.entries=entries;groupDial(entries,unique);
+    const counts=new Map();
+    for(const name of entries)counts.set(name,(counts.get(name)||0)+1);
+    state.entries=entries;groupDial(entries,unique,counts);
     if(sectors.length>165)return {sectors,ticketOrder,radius:493,marks:dialMarks(sectors,2*Math.PI/entries.length)};
     return {sectors,ticketOrder,...ringLayout(2*Math.PI/entries.length)};
   },pick(rotation){state.rotation=rotation;return atPointer()}})`);
@@ -50,6 +52,25 @@ function verify(entries){
   }
   cases++;
   return radius;
+}
+// Every ticket must refer to its original row, even when duplicate rows are
+// interleaved. This is also the row removed by the single-ticket action.
+for(const entries of [['C','A','C','B','B','A','C'],['007','7','007','7','٧','007'],
+  ['__proto__','constructor','__proto__','🚀','constructor'],
+  Array.from({length:10000},(_,i)=>'X'+(i===9999?3:i)),
+  Array.from({length:10000},(_,i)=>'X'+(i*17%111))]){
+  const expected=new Map();
+  entries.forEach((name,i)=>{
+    if(!expected.has(name))expected.set(name,[]);
+    expected.get(name).push(i);
+  });
+  const {sectors,ticketOrder}=dial.load(entries);
+  assert.deepEqual(Array.from(ticketOrder),[...expected.values()].flat());
+  let cursor=0;
+  const segments=[...expected].map(([name,indices])=>{
+    const start=cursor;cursor+=indices.length;return [name,start,indices.length];
+  });
+  assert.deepEqual(Array.from(sectors,s=>[s.name,s.start,s.count]),segments);
 }
 const people=Array.from({length:165},(_,i)=>'P'+i);
 assert.equal(verify(people.slice(0,16)),verify(people.slice(0,17)));

@@ -236,22 +236,27 @@
     }
     return base;
   }
-  function groupDial(entries,unique=false){
+  function groupDial(entries,unique,counts){
     if(unique){
       ticketOrder=entries.map((_,i)=>i);
       sectors=entries.map((name,start)=>({name,start,count:1}));
     }else{
-      const groups=new Map();
-      entries.forEach((name,index)=>{
-        if(!groups.has(name))groups.set(name,[]);
-        groups.get(name).push(index);
-      });
-      ticketOrder=[];
-      sectors=Array.from(groups,([name,indices])=>{
-        const start=ticketOrder.length;
-        for(const index of indices)ticketOrder.push(index);
-        return {name,start,count:indices.length};
-      });
+      // Reserve each sector at the first occurrence. Fill its ticket slots
+      // in original row order without allocating a list for every name.
+      const next=new Map();
+      sectors=[];ticketOrder=new Array(entries.length);
+      let start=0;
+      for(let i=0;i<entries.length;i++){
+        const name=entries[i];
+        let slot=next.get(name);
+        if(slot===undefined){
+          const count=counts.get(name);
+          sectors.push({name,start,count});
+          slot=start;start+=count;
+        }
+        ticketOrder[slot]=i;
+        next.set(name,slot+1);
+      }
     }
     if(sectors.length<=165){
       const labels=ringNames(sectors.map(s=>s.name));
@@ -385,10 +390,13 @@
     const reserved=showNames?new Set(face.flatMap(s=>[s.name,s.label])):null;
     // Keep short mobile labels near 12 CSS pixels, without enlarging
     // the disc or changing the desktop face. The arc still limits width.
-    const cap=purpose&&pieces<5?60:innerWidth<=830?Math.min(68,Math.max(48,Math.round(15360/(canvas.clientWidth||300)))):43;
+    // Dense wheels use the index scale and never paint individual labels.
+    // Reading a width here would synchronously lay out the entire new roster.
+    const faceWidth=showNames?canvas.clientWidth:0;
+    const cap=!showNames?0:purpose&&pieces<5?60:innerWidth<=830?Math.min(68,Math.max(48,Math.round(15360/(faceWidth||300)))):43;
     const ring=showNames?ringLayout(a,face):n?{radius:493,marks:dialMarks(sectors,a)}:{radius:639};
     // On small screens a visible outer label can still be too small to read.
-    const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
+    const labelPixels=showNames?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*faceWidth/1280:0;
     $('rp-slice-hint').hidden=!n||showNames&&labelPixels>=8;
     const stagger=showNames&&pieces>=48;
     if(stagger)ring.radius=344;
@@ -1003,7 +1011,7 @@
     peek.classList.toggle('below',e.clientY<$('wheel-shadow').getBoundingClientRect().top+canvas.offsetHeight/2);
     if(peekName.textContent!==name){
       peekName.textContent=name;
-      const count=sectors.find(s=>s.name===name).count;
+      const count=dup.checked?listed.get(name):1;
       peekChance.textContent=percent.format(count/state.entries.length);
     }
     peek.hidden=false;
@@ -1221,7 +1229,7 @@
     listed.clear();
     for(const name of state.raw)listed.set(name,(listed.get(name)||0)+1);
     state.entries=dup.checked?state.raw.slice():[...listed.keys()];
-    groupDial(state.entries,state.entries.length===listed.size);
+    groupDial(state.entries,state.entries.length===listed.size,listed);
     const extra=state.raw.length-listed.size;
     onlyRepeated.parentElement.hidden=!extra;
     onlyRepeated.checked=false;
@@ -1617,7 +1625,7 @@
   launch.onclick=()=>openSeriesSetup(3);
   function openSeriesSetup(suggested){
     if(state.busy||pendingAward||award.open||report.open||setup.open)return;
-    const n=new Set(state.entries).size;
+    const n=listed.size;
     if(!n){dismissView();setListError(true);return}
     if(!hasSeriesDraft){
       tiers.reset(n);
@@ -1647,7 +1655,7 @@
     if(plan?.error)return;
     const goal=plan?plan.total:Number(amount.value);
     if(!Number.isSafeInteger(goal)||goal<1)return;
-    if(goal>new Set(state.entries).size)return;
+    if(goal>listed.size)return;
     series={goal,tiers:plan?.tiers,manual:goal>1&&manual.checked,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
     setup.close();
     discardSeriesDraft();
@@ -1912,7 +1920,7 @@
       $('rp-result').textContent=result;
       library?.result(entry);
       // Check eligible slices only. A repeated row in a deduplicated roster cannot win again.
-      const others=dup.checked && n>1 ? state.entries.reduce((total,entry)=>total+(entry===name),-1) : 0;
+      const others=dup.checked?listed.get(name)-1:0;
       let note=last?completeLabel:auto?remainingLabel:repeatLabel;
       if(others>0 && copy.duplicateAuto && copy.duplicateManual){
         note=auto?copy.duplicateAuto:copy.duplicateManual;
