@@ -3,252 +3,324 @@
     "people": {
       "whole": "1 이상의 정수를 입력하세요.",
       "cap": "중복 없이 최대 {n}명까지 뽑을 수 있어요.",
-      "fix": "{n}명으로 수정"
+      "fix": "{n}명으로 수정",
+      "drawCount": "{n}명 뽑기",
+      "weightedRule": "응모권 한 장당 확률은 같습니다. 당첨된 이름의 응모권은 모두 빠집니다."
     },
     "items": {
       "count": "뽑을 개수",
       "pause": "하나씩 확인하고 다음 추첨",
       "rule": "한 번에 하나씩 뽑습니다. 같은 항목은 다시 뽑히지 않습니다.",
       "cap": "중복 없이 최대 {n}개까지 뽑을 수 있어요.",
-      "fix": "{n}개로 수정"
+      "fix": "{n}개로 수정",
+      "drawCount": "{n}개 뽑기",
+      "weightedRule": "매번 응모권 한 장을 뽑고, 당첨된 항목의 응모권은 모두 뺍니다."
     }
   },
   "en": {
     "people": {
       "whole": "Enter a whole number of 1 or more.",
       "cap": "Each name can win once. You can pick up to {n}.",
-      "fix": "Use {n}"
+      "fix": "Use {n}",
+      "drawCount": "Draw {n}",
+      "weightedRule": "Each ticket has the same chance. When a name wins, all its tickets are removed."
     },
     "items": {
       "count": "Number of picks",
       "pause": "Pause after each pick",
       "rule": "Each spin picks one item. All copies of that item leave the wheel.",
       "cap": "Each item can be picked once. You can pick up to {n}.",
-      "fix": "Use {n}"
+      "fix": "Use {n}",
+      "drawCount": "Pick {n}",
+      "weightedRule": "Each spin draws one ticket and removes all tickets for the selected option."
     }
   },
   "ja": {
     "people": {
       "whole": "1以上の整数を入力してください。",
       "cap": "同じ名前は1回しか当たりません。最大{n}人までです。",
-      "fix": "{n}人に変更"
+      "fix": "{n}人に変更",
+      "drawCount": "{n}人を抽選",
+      "weightedRule": "1口ごとの当選確率は同じです。当選した名前の応募分はすべて除外します。"
     },
     "items": {
       "count": "抽選する数",
       "pause": "結果を1つずつ確認する",
       "rule": "1回につき1つ選びます。同じ項目は次の抽選からすべて外れます。",
       "cap": "同じ項目は1回しか選ばれません。最大{n}個までです。",
-      "fix": "{n}個に変更"
+      "fix": "{n}個に変更",
+      "drawCount": "{n}件を抽選",
+      "weightedRule": "1口ずつ抽選し、選ばれた項目の応募分をすべて除外します。"
     }
   },
   "zh-cn": {
     "people": {
       "whole": "请输入大于或等于 1 的整数。",
       "cap": "同一姓名只能中一次，最多可抽 {n} 人。",
-      "fix": "改为 {n} 人"
+      "fix": "改为 {n} 人",
+      "drawCount": "抽取 {n} 人",
+      "weightedRule": "每张票的中奖机会相同。抽中一个姓名后，该姓名下的所有票都会移除。"
     },
     "items": {
       "count": "抽取数量",
       "pause": "每抽一项就暂停",
       "rule": "每次抽取一项。抽中的项和所有重复项都会从转盘上移除。",
       "cap": "相同的项只能抽中一次，最多可抽 {n} 项。",
-      "fix": "改为 {n} 项"
+      "fix": "改为 {n} 项",
+      "drawCount": "抽取 {n} 项",
+      "weightedRule": "每次抽一张票，抽中某个选项后会移除该选项的所有票。"
     }
   },
   "zh-tw": {
     "people": {
       "whole": "請輸入大於或等於 1 的整數。",
       "cap": "同名者只會中獎一次，最多可抽 {n} 人。",
-      "fix": "改為 {n} 人"
+      "fix": "改為 {n} 人",
+      "drawCount": "抽出 {n} 人",
+      "weightedRule": "每張票的中獎機會相同。抽中一個姓名後，會移除該姓名的所有票。"
     },
     "items": {
       "count": "抽取數量",
       "pause": "每抽一項就暫停",
       "rule": "每次抽出一項。抽中的項目和重複的項目都會從轉盤上移除。",
       "cap": "相同的項目只能抽中一次，最多可抽 {n} 項。",
-      "fix": "改為 {n} 項"
+      "fix": "改為 {n} 項",
+      "drawCount": "抽出 {n} 項",
+      "weightedRule": "每次抽一張票，抽中某個選項後會移除該選項的所有票。"
     }
   },
   "es": {
     "people": {
       "whole": "Escribe un número entero mayor que cero.",
       "cap": "Cada nombre solo puede ganar una vez. El máximo es {n}.",
-      "fix": "Usar {n}"
+      "fix": "Usar {n}",
+      "drawCount": "Sortear {n}",
+      "weightedRule": "Todos los boletos tienen la misma probabilidad. Al salir un nombre, se retiran todos sus boletos."
     },
     "items": {
       "count": "Número de opciones a elegir",
       "pause": "Pausar después de cada giro",
       "rule": "En cada giro sale una opción. Se retiran todas sus copias antes del siguiente giro.",
       "cap": "Cada opción solo puede salir una vez. El máximo es {n}.",
-      "fix": "Usar {n}"
+      "fix": "Usar {n}",
+      "drawCount": "Elegir {n}",
+      "weightedRule": "En cada giro se saca un boleto y se retiran todos los de la opción elegida."
     }
   },
   "fr": {
     "people": {
       "whole": "Saisissez un nombre entier supérieur à zéro.",
       "cap": "Chaque nom ne peut gagner qu’une fois. Le maximum est de {n}.",
-      "fix": "Utiliser {n}"
+      "fix": "Utiliser {n}",
+      "drawCount": "Tirer au sort ({n})",
+      "weightedRule": "Chaque ticket a la même chance de gagner. Dès qu’un nom est tiré, tous ses tickets sont retirés."
     },
     "items": {
       "count": "Nombre de choix à tirer",
       "pause": "Faire une pause après chaque tirage",
       "rule": "Chaque tour désigne un choix. Toutes les cases correspondantes sont retirées avant le tour suivant.",
       "cap": "Chaque choix ne peut sortir qu’une fois. Le maximum est de {n}.",
-      "fix": "Utiliser {n}"
+      "fix": "Utiliser {n}",
+      "drawCount": "Tirer au sort ({n})",
+      "weightedRule": "À chaque tour, on tire un ticket puis on retire tous les tickets de l’option choisie."
     }
   },
   "de": {
     "people": {
       "whole": "Gib eine ganze Zahl ab 1 ein.",
       "cap": "Jeder Name kann nur einmal gewinnen. Das Maximum liegt bei {n}.",
-      "fix": "Auf {n} setzen"
+      "fix": "Auf {n} setzen",
+      "drawCount": "{n} ziehen",
+      "weightedRule": "Jedes Los hat die gleiche Chance. Wird ein Name gezogen, scheiden alle seine Lose aus."
     },
     "items": {
       "count": "Anzahl der Ziehungen",
       "pause": "Nach jeder Ziehung pausieren",
       "rule": "Pro Dreh wird ein Eintrag gezogen. Danach werden alle Felder mit diesem Eintrag entfernt.",
       "cap": "Jeder Eintrag kann nur einmal gezogen werden. Das Maximum liegt bei {n}.",
-      "fix": "Auf {n} setzen"
+      "fix": "Auf {n} setzen",
+      "drawCount": "{n} ziehen",
+      "weightedRule": "Pro Drehung wird ein Los gezogen. Dann scheiden alle Lose dieser Option aus."
     }
   },
   "pt-br": {
     "people": {
       "whole": "Digite um número inteiro maior que zero.",
       "cap": "Cada nome só pode ganhar uma vez. O limite é {n}.",
-      "fix": "Usar {n}"
+      "fix": "Usar {n}",
+      "drawCount": "Sortear {n}",
+      "weightedRule": "Cada bilhete tem a mesma chance. Quando um nome é sorteado, todos os seus bilhetes saem da lista."
     },
     "items": {
       "count": "Quantidade de opções",
       "pause": "Pausar após cada giro",
       "rule": "Cada giro sorteia uma opção. Todas as cópias dessa opção saem da roleta.",
       "cap": "Cada opção só pode sair uma vez. O limite é {n}.",
-      "fix": "Usar {n}"
+      "fix": "Usar {n}",
+      "drawCount": "Sortear {n}",
+      "weightedRule": "A cada giro, um bilhete é sorteado e todos os bilhetes dessa opção saem da lista."
     }
   },
   "it": {
     "people": {
       "whole": "Inserisci un numero intero maggiore di zero.",
       "cap": "Ogni nome può vincere una sola volta. Il limite è {n}.",
-      "fix": "Imposta {n}"
+      "fix": "Imposta {n}",
+      "drawCount": "Estrai {n}",
+      "weightedRule": "Ogni biglietto ha la stessa probabilità di vincere. Quando esce un nome, vengono tolti tutti i suoi biglietti."
     },
     "items": {
       "count": "Numero di voci da estrarre",
       "pause": "Pausa dopo ogni estrazione",
       "rule": "A ogni giro viene estratta una voce. Tutti gli spicchi con quella voce vengono rimossi.",
       "cap": "Ogni voce può uscire una sola volta. Il limite è {n}.",
-      "fix": "Imposta {n}"
+      "fix": "Imposta {n}",
+      "drawCount": "Estrai {n}",
+      "weightedRule": "A ogni giro si estrae un biglietto e si tolgono tutti i biglietti dell’opzione estratta."
     }
   },
   "nl": {
     "people": {
       "whole": "Vul een geheel getal van 1 of hoger in.",
       "cap": "Elke naam kan maar één keer winnen. Het maximum is {n}.",
-      "fix": "Instellen op {n}"
+      "fix": "Instellen op {n}",
+      "drawCount": "Trek er {n}",
+      "weightedRule": "Elk lot heeft evenveel kans. Zodra een naam wint, vervallen alle loten van die naam."
     },
     "items": {
       "count": "Aantal keuzes",
       "pause": "Pauze na elke draai",
       "rule": "Bij elke draai valt de keuze op één optie. Alle vakken met die optie verdwijnen van het rad.",
       "cap": "Elke optie kan maar één keer gekozen worden. Het maximum is {n}.",
-      "fix": "Instellen op {n}"
+      "fix": "Instellen op {n}",
+      "drawCount": "Kies er {n}",
+      "weightedRule": "Bij elke draai trek je één lot. Alle loten van de gekozen optie vallen daarna af."
     }
   },
   "ru": {
     "people": {
       "whole": "Введите целое число от 1 и выше.",
       "cap": "Каждое имя может выиграть лишь один раз. Максимум — {n}.",
-      "fix": "Указать {n}"
+      "fix": "Указать {n}",
+      "drawCount": "Выбрать {n}",
+      "weightedRule": "У каждого билета одинаковые шансы. После выигрыша удаляются все билеты с этим именем."
     },
     "items": {
       "count": "Сколько вариантов выбрать",
       "pause": "Пауза после каждого вращения",
       "rule": "За одно вращение выпадает один вариант. Затем с колеса исчезают все секторы с этим вариантом.",
       "cap": "Каждый вариант может выпасть лишь один раз. Максимум — {n}.",
-      "fix": "Указать {n}"
+      "fix": "Указать {n}",
+      "drawCount": "Выбрать {n}",
+      "weightedRule": "Каждый раз выпадает один билет. Все билеты выбранного варианта удаляются."
     }
   },
   "tr": {
     "people": {
       "whole": "En az 1 olan bir tam sayı girin.",
       "cap": "Her isim yalnızca bir kez kazanabilir. En fazla {n} kişi seçebilirsiniz.",
-      "fix": "{n} olarak ayarla"
+      "fix": "{n} olarak ayarla",
+      "drawCount": "{n} kişi seç",
+      "weightedRule": "Her biletin şansı eşittir. Bir isim kazandığında o isme ait tüm biletler çıkarılır."
     },
     "items": {
       "count": "Seçilecek öğe sayısı",
       "pause": "Her turdan sonra duraklat",
       "rule": "Her turda bir öğe seçilir. Bu öğenin yer aldığı tüm dilimler çarktan çıkarılır.",
       "cap": "Her öğe yalnızca bir kez seçilebilir. En fazla {n} öğe seçebilirsiniz.",
-      "fix": "{n} olarak ayarla"
+      "fix": "{n} olarak ayarla",
+      "drawCount": "{n} seçenek seç",
+      "weightedRule": "Her turda bir bilet çekilir. Aynı seçeneğe ait diğer biletler de çıkarılır."
     }
   },
   "id": {
     "people": {
       "whole": "Masukkan bilangan bulat minimal 1.",
       "cap": "Setiap nama hanya bisa menang sekali. Batasnya {n} pemenang.",
-      "fix": "Ubah ke {n}"
+      "fix": "Ubah ke {n}",
+      "drawCount": "Undi {n} nama",
+      "weightedRule": "Peluang setiap tiket sama. Saat satu nama menang, semua tiket atas nama itu dikeluarkan."
     },
     "items": {
       "count": "Jumlah pilihan yang diundi",
       "pause": "Jeda setelah setiap putaran",
       "rule": "Setiap putaran memilih satu opsi. Semua bagian roda dengan opsi tersebut akan dihapus.",
       "cap": "Setiap opsi hanya bisa terpilih sekali. Batasnya {n} pilihan.",
-      "fix": "Ubah ke {n}"
+      "fix": "Ubah ke {n}",
+      "drawCount": "Pilih {n}",
+      "weightedRule": "Satu tiket diundi tiap putaran. Semua tiket untuk opsi yang menang dikeluarkan."
     }
   },
   "vi": {
     "people": {
       "whole": "Nhập số nguyên lớn hơn 0.",
       "cap": "Mỗi tên chỉ được trúng một lần. Bạn có thể chọn tối đa {n} người.",
-      "fix": "Đổi thành {n}"
+      "fix": "Đổi thành {n}",
+      "drawCount": "Chọn {n} người",
+      "weightedRule": "Mỗi vé có cơ hội trúng như nhau. Khi một tên trúng, tất cả vé mang tên đó sẽ bị loại."
     },
     "items": {
       "count": "Số mục cần chọn",
       "pause": "Tạm dừng sau mỗi lần quay",
       "rule": "Mỗi lượt chọn một mục. Mọi ô có cùng nội dung với mục đã chọn sẽ bị loại khỏi vòng quay.",
       "cap": "Mỗi mục chỉ được chọn một lần. Bạn có thể chọn tối đa {n} mục.",
-      "fix": "Đổi thành {n}"
+      "fix": "Đổi thành {n}",
+      "drawCount": "Chọn {n} mục",
+      "weightedRule": "Mỗi lượt rút một vé rồi loại tất cả vé của mục vừa được chọn."
     }
   },
   "ar": {
     "people": {
       "whole": "أدخل عددًا صحيحًا لا يقل عن ١.",
       "cap": "يفوز كل اسم مرة واحدة فقط. الحد الأقصى هو {n}.",
-      "fix": "ضبط العدد على {n}"
+      "fix": "ضبط العدد على {n}",
+      "drawCount": "اسحب {n}",
+      "weightedRule": "لكل تذكرة الفرصة نفسها. عند فوز اسم تُستبعد كل التذاكر التي تحمل هذا الاسم."
     },
     "items": {
       "count": "عدد العناصر المطلوب اختيارها",
       "pause": "توقف بعد كل اختيار",
       "rule": "تختار العجلة عنصرًا واحدًا في كل دورة، ثم تُزال كل الخانات التي تحمل هذا العنصر.",
       "cap": "يمكن اختيار كل عنصر مرة واحدة فقط. الحد الأقصى هو {n}.",
-      "fix": "ضبط العدد على {n}"
+      "fix": "ضبط العدد على {n}",
+      "drawCount": "اختر {n}",
+      "weightedRule": "تُسحب تذكرة واحدة في كل دورة ثم تُستبعد كل تذاكر الخيار الفائز."
     }
   },
   "hi": {
     "people": {
       "whole": "1 या उससे बड़ी पूर्ण संख्या लिखें।",
       "cap": "हर नाम सिर्फ़ एक बार जीत सकता है। आप ज़्यादा से ज़्यादा {n} नाम चुन सकते हैं।",
-      "fix": "संख्या {n} करें"
+      "fix": "संख्या {n} करें",
+      "drawCount": "{n} नाम चुनें",
+      "weightedRule": "हर टिकट का मौका बराबर है। नाम चुने जाने पर उसके सभी टिकट हटा दिए जाते हैं।"
     },
     "items": {
       "count": "कितने विकल्प चुनने हैं",
       "pause": "हर चयन के बाद रुकें",
       "rule": "हर बार एक विकल्प चुना जाता है। उस विकल्प वाले सभी खाने अगले दौर से हट जाते हैं।",
       "cap": "हर विकल्प सिर्फ़ एक बार चुना जा सकता है। आप ज़्यादा से ज़्यादा {n} विकल्प चुन सकते हैं।",
-      "fix": "संख्या {n} करें"
+      "fix": "संख्या {n} करें",
+      "drawCount": "{n} चुनें",
+      "weightedRule": "हर बार एक टिकट निकाला जाता है। चुने गए विकल्प के सभी टिकट हटा दिए जाते हैं।"
     }
   },
   "th": {
     "people": {
       "whole": "กรอกจำนวนเต็มตั้งแต่ 1 ขึ้นไป",
       "cap": "แต่ละชื่อชนะได้ครั้งเดียว สุ่มได้สูงสุด {n} คน",
-      "fix": "เปลี่ยนเป็น {n} คน"
+      "fix": "เปลี่ยนเป็น {n} คน",
+      "drawCount": "สุ่ม {n} คน",
+      "weightedRule": "ทุกสิทธิ์มีโอกาสเท่ากัน เมื่อชื่อใดได้รับเลือก ระบบจะตัดสิทธิ์ทั้งหมดของชื่อนั้นออก"
     },
     "items": {
       "count": "จำนวนรายการที่ต้องการสุ่ม",
       "pause": "หยุดหลังสุ่มแต่ละรายการ",
       "rule": "วงล้อจะสุ่มครั้งละหนึ่งรายการ แล้วนำช่องที่ตรงกับรายการนั้นออกทั้งหมด",
       "cap": "แต่ละรายการถูกเลือกได้ครั้งเดียว สุ่มได้สูงสุด {n} รายการ",
-      "fix": "เปลี่ยนเป็น {n} รายการ"
+      "fix": "เปลี่ยนเป็น {n} รายการ",
+      "drawCount": "สุ่ม {n} รายการ",
+      "weightedRule": "แต่ละรอบจะสุ่มหนึ่งสิทธิ์ แล้วนำทุกสิทธิ์ของตัวเลือกที่ได้ออก"
     }
   }
 }

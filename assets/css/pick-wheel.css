@@ -403,6 +403,13 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-series-report #rp-series-list{margin:0 0 18px;list-style:decimal;max-height:42dvh;padding:0 8px;padding-inline-start:42px;overflow:auto;border-block:1px solid #dfe4e9}
 #rp-series-list li{padding:11px 6px;line-height:1.4;font-size:18px;font-weight:650}
 #rp-series-list li+li{border-block-start:1px solid #eaeef2}
+#rp-series-setup #rp-rule strong{display:block;margin-bottom:3px;color:#253c58;font-weight:650;font-variant-numeric:tabular-nums}
+#rp-series-setup #rp-setup-title{min-width:0;text-wrap:balance}
+@media(max-width:380px){
+  #roulette #rp-setup-title{font-size:18px}
+  #roulette .rp-stage-bar:not(:has(#winner-banner:is([data-tone=winner],[data-tone=error]))) #rp-series-open{max-width:calc(100% - 100px);padding-inline:3px;text-wrap:balance}
+  #roulette .rp-stage-bar:not(:has(#winner-banner:is([data-tone=winner],[data-tone=error]))) #rp-series-open svg{display:none}
+}
 #rp-series-list li::marker{font-variant-numeric:tabular-nums;font-size:15px;font-weight:500;color:#55637a}
 #rp-series-restore{width:100%;min-height:44px;margin-top:6px}
 @media(max-width:630px){

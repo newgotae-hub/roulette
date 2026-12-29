@@ -64,7 +64,8 @@ for(const lang of ALL_LOCALES){
       A.ok(value.trim(),lang+' '+key);
       A.equal(copy.series[key],value,route+' '+key);
     }
-    for(const key of ['cap','fix'])A.equal(copy.series[key].split('{n}').length,2,route+' '+key);
+    for(const key of ['cap','fix','drawCount'])A.equal(copy.series[key].split('{n}').length,2,route+' '+key);
+    A.ok(copy.series.weightedRule.trim()&&copy.series.rule!==copy.series.weightedRule,route);
     if(lang!=='en')A.notEqual(copy.allowDuplicatesLabel,'Allow duplicates');
     for(const file of ['/assets/js/wheel-countries.js','/assets/css/wheel-countries.css']){
       A.equal(html.includes(asset(file)),suffix==='country-wheel',route+' '+file);

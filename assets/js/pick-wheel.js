@@ -180,6 +180,7 @@
   const spinLabel=$('spin-button').querySelector('span'), readyLabel=spinLabel.textContent;
   const canvas=$('wheel'),ctx=canvas.getContext('2d'), award=$('rp-award');
   const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false};
+  let hasSeriesDraft=false;
   if(lang==='ar')award.dir='rtl';
   let pendingAward=null,drawnRing;
   let filePanel,library;
@@ -1191,6 +1192,7 @@
     applyList(list,example,updateText);
   }
   function applyList(list,example,updateText){
+    discardSeriesDraft();
     continuation=null;
     stopLocating();positions.clear();
     state.example=example;state.raw=list.slice();
@@ -1516,6 +1518,13 @@
     if(lang==='ar')dialog.dir='rtl';
   }
   const tiers=WheelPrizes($('rp-series-form'),updateAmount);
+  // Closing setup is reversible. Editing eligibility or drawing ends this in-page draft.
+  function discardSeriesDraft(){
+    if(!hasSeriesDraft)return;
+    hasSeriesDraft=false;
+    tiers.reset(0);
+    amount.value='';
+  }
   const syncAmount=PickPrizes.bindCount(amount,changeAmount);
   const countNote=$('rp-count-note'),countFix=$('rp-count-fix');
   // The limit is the number of distinct eligible names, even with weighted tickets.
@@ -1550,7 +1559,9 @@
     syncAmount();
     const n=plan?plan.total:Number(amount.value);
     const valid=plan?!plan.error:amount.validity.valid&&Number.isSafeInteger(n)&&n>=1&&n<=Number(amount.max);
-    $('rp-series-start').disabled=!valid;
+    const start=$('rp-series-start');
+    start.disabled=!valid;
+    start.textContent=valid?renderString(seriesText.drawCount,'n',n.toLocaleString(lang)):copy.spinButtonLabel;
     manual.disabled=!valid||n<2;
     manual.parentElement.hidden=Number(amount.max)<2;
     amount.setAttribute('aria-invalid',String(!plan&&!valid));
@@ -1573,13 +1584,26 @@
     if(state.busy||pendingAward||award.open||report.open)return;
     const n=new Set(state.entries).size;
     if(!n){dismissView();setListError(true);return}
-    tiers.reset(n);
+    if(!hasSeriesDraft){
+      tiers.reset(n);
+      amount.value=String(Math.min(3,n));
+      hasSeriesDraft=true;
+    }
     amount.max=String(n);
+    const rule=$('rp-rule');
+    if(n<state.entries.length){
+      const summary=document.createElement('strong');
+      summary.textContent=entrySummary(n,state.entries.length);
+      rule.replaceChildren(summary,' ',seriesText.weightedRule);
+    }else rule.textContent=seriesText.rule;
     countFix.textContent=renderString(seriesText.fix,'n',n.toLocaleString(lang));
-    amount.value=String(Math.min(3,n));
     $('rp-series-limit').textContent=n===1?'1':'1 – '+n.toLocaleString(lang);
     updateAmount();
     setup.showModal();
+    // Keyboard users can replace the suggested count without opening a phone keyboard.
+    if(!amount.disabled&&matchMedia('(min-width:961px) and (pointer:fine)').matches){
+      amount.focus({preventScroll:true});amount.select();
+    }
   };
   $('rp-series-form').onsubmit=e=>{
     e.preventDefault();
@@ -1591,6 +1615,7 @@
     if(goal>new Set(state.entries).size)return;
     series={goal,tiers:plan?.tiers,manual:goal>1&&manual.checked,rows:[],before:state.raw.slice(),example:state.example,stop:false,waiting:false};
     setup.close();
+    discardSeriesDraft();
     startSeries();
   };
   function startSeries(){
@@ -1734,6 +1759,7 @@
     if(!state.busy)source.focus({preventScroll:true});
   };
   function recordWinner(name,prize){
+    discardSeriesDraft();
     continuation=null;
     const entry={draw:++lastDraw,name,time:new Date().toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'})};
     if(prize)entry.prize=prize;

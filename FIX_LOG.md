@@ -8,6 +8,14 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-30
+
+### Keep the multi-spin setup until the roster or draw changes
+
+- Show distinct entries alongside weighted tickets and clarify whole-name elimination. The primary action confirms the valid total, including tiers pasted from Excel. Closing setup preserves inputs in this page only. Eligibility changes and draws discard the draft.
+- Keep long action labels and titles readable on narrow screens. On desktop the suggested count is selected for keyboard editing. No change to the sampler, ticket counts, colors or tracking.
+- Chrome: 36 combinations over all 18 locales at 320px and selected 390/820/1280px layouts, 1,098 checks including stop, resume, prize order, restore and reset. Static, ticket, prize, paste, XLSX, analytics, SEO and ad readiness checks passed.
+
 ## 2026-12-29
 
 ### Align wheel return counts with visible use
