@@ -245,8 +245,7 @@ function build(page,lang,write,meta){
 }
 function widget(lang,wheels,html){
   const copy=JSON.parse(html.match(/id="rp-copy">([\s\S]*?)<\/script>/)[1]);
-  const text=fs.readFileSync(path.join(__dirname,'../assets/js/pick-wheel.js'),'utf8');
-  const sample=text.match(new RegExp("^    '?"+lang+"'?:'([^|]+)",'m'))[1].split(' ');
+  const sample=copy.dial.sample;
   const data={base:prefix(lang),spin:copy.spinButtonLabel,trial:copy.trial[0],again:copy.revealSpin,
     items:{names:{name:catalog[lang].ui[15],list:sample},...Object.fromEntries(wheels.map(w=>[w.slug,{name:w.name,list:w.sets[0],
       variants:w.sets.slice(1).map((list,i)=>({list,title:w.titles[i+1]})),colors:w.colors,exclude:w.exclude}]))}};

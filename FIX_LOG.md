@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Load only the current wheel language at startup
+
+- Read wheel control labels and sample names from the localized page instead of shipping and splitting parallel dictionaries in the shared script. Keep a fallback for older cached pages. The embed generator now uses the same source and all 18 widgets remain byte-identical.
+- Across 144 existing pages the combined normalized HTML, wheel JS and wheel CSS were 4974 to 5172 bytes smaller under Node gzip than 5e457ad1c before staging the localized labels. These are file comparisons, not field timings.
+- Chrome: 36 responsive views, 756 label and interaction checks, 18 samples and 18 spins. Wheel, Excel, language, SEO, analytics and ad readiness checks passed.
+
 ### Show the actual exclusion rule before a mobile spin
 
 - Keep auto-exclude by the roster on handsets. Name the one-ticket rule only for repeated entries with weighting enabled, preserve the setting, keyboard focus and existing draw behavior across widths, and keep native switch rendering in forced colors.

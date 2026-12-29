@@ -5,31 +5,13 @@
   const $ = id=>document.getElementById(id);
   const copy=JSON.parse($('rp-copy').textContent);
   const actionsCopy=JSON.parse($('wheel-actions-copy').textContent);
-  const labels={
-    ko:'민준 서연 지훈 하윤 도윤 수아 예준 지우|이름이나 항목 추가|추가|여러 개 입력|섞기|추첨 설정|색상 변경|전체 삭제|닫기|예시 명단|명단 편집|한 장 제외|한 번 더|이 명단으로 팀 나누기|명단을 모두 지울까요?|돌리는 중|예시 불러오기|항목 삭제|명단을 붙여넣으세요|추첨 완료|남은 응모권 {count}장|같은 이름이 또 뽑힐 수 있어요.|당첨 내역 보기',
-    en:'Alex Mia Jamie Noah Luna Kai Ella Max|Add a name or choice|Add|Bulk edit|Shuffle|Settings|Change colors|Clear all|Close|Sample list|Edit entries|Remove one entry|Spin again|Use this list for teams|Clear all entries?|Spinning|Try a sample|Delete entry|Paste a list|Draw complete|Entries left · {count}|This name can win again.|View draw history',
-    ja:'太郎 花子 健太 美咲 翔太 葵 大輝 結衣|名前や項目を追加|追加|一括入力|シャッフル|抽選設定|配色変更|全て削除|閉じる|サンプル|リスト編集|1口除外|もう一度|チーム分けに使う|全て削除しますか？|抽選中|例を使う|項目を削除|リストを貼り付け|抽選終了|残り{count}口|同じ名前が再び当たることがあります。|当選履歴を見る',
-    'zh-cn':'小明 小雨 小杰 小雅 小林 小楠 小宇 小梦|添加姓名或选项|添加|批量输入|打乱|抽奖设置|配色|全部清空|关闭|示例|编辑名单|移除一次机会|再抽一次|用此名单分组|清空名单？|抽奖中|加载示例|删除|粘贴名单|抽奖结束|剩余 {count} 次机会|这个名字还能再次中奖。|查看中奖记录',
-    'zh-tw':'小明 小雨 小傑 小雅 小林 小楠 小宇 小夢|加入姓名或選項|加入|批次輸入|打亂|抽獎設定|配色|全部清空|關閉|範例|編輯名單|移除一次機會|再抽一次|用此名單分組|清空名單？|抽獎中|載入範例|刪除|貼上名單|抽獎結束|剩餘 {count} 次機會|這個名字還能再次中獎。|查看中獎紀錄',
-    es:'Ana Leo Hugo Zoe Lucas Alma Alex Mia|Añadir una opción|Añadir|Editar lista|Mezclar|Opciones|Colores|Borrar todo|Cerrar|Ejemplo|Editar|Quitar una participación|Girar de nuevo|Formar equipos|¿Borrar la lista?|Girando|Ejemplo|Eliminar|Pegar lista|Sorteo terminado|Participaciones restantes · {count}|Este nombre puede volver a salir.|Ver historial',
-    fr:'Ana Léo Hugo Zoé Lucas Alma Alex Mia|Ajouter un nom|Ajouter|Modifier|Mélanger|Réglages|Couleurs|Tout effacer|Fermer|Exemple|Modifier|Retirer une participation|Relancer|Former des équipes|Effacer la liste ?|En cours|Exemple|Supprimer|Coller une liste|Tirage terminé|Participations restantes · {count}|Ce nom peut gagner à nouveau.|Voir l’historique',
-    de:'Anna Leo Hugo Zoe Lukas Emil Alex Mia|Namen hinzufügen|Hinzufügen|Liste ändern|Mischen|Optionen|Farben|Alle löschen|Schließen|Beispiel|Bearbeiten|Ein Los entfernen|Erneut drehen|Teams bilden|Liste löschen?|Drehen|Beispiel|Löschen|Liste einfügen|Ziehung beendet|Übrige Lose · {count}|Dieser Name kann erneut gewinnen.|Verlauf ansehen',
-    'pt-br':'Ana Leo Hugo Zoe Lucas Alma Alex Mia|Adicionar nome|Adicionar|Editar lista|Embaralhar|Opções|Cores|Limpar|Fechar|Exemplo|Editar|Retirar uma chance|Girar de novo|Formar times|Limpar lista?|Girando|Exemplo|Excluir|Colar lista|Sorteio concluído|Chances restantes · {count}|Este nome pode sair de novo.|Ver histórico',
-    it:'Anna Leo Ugo Zoe Luca Alma Alex Mia|Aggiungi nome|Aggiungi|Modifica|Mescola|Opzioni|Colori|Cancella|Chiudi|Esempio|Modifica|Togli una partecipazione|Gira ancora|Crea squadre|Cancellare tutto?|In corso|Esempio|Elimina|Incolla elenco|Estrazione conclusa|Partecipazioni rimaste · {count}|Questo nome può uscire di nuovo.|Vedi cronologia',
-    ru:'Аня Лев Ира Олег Макс Даша Маша Юра|Добавить имя|Добавить|Весь список|Перемешать|Настройки|Цвета|Очистить|Закрыть|Пример|Изменить|Убрать один билет|Ещё раз|Разделить на команды|Очистить список?|Вращение|Пример|Удалить|Вставить список|Розыгрыш завершён|Осталось билетов · {count}|Это имя может выпасть снова.|Показать результаты',
-    ar:'سارة علي نور كريم عمر ليلى آدم مريم|أضف اسماً|إضافة|تعديل القائمة|خلط|الإعدادات|الألوان|مسح الكل|إغلاق|مثال|تعديل|حذف فرصة واحدة|مرة أخرى|إنشاء فرق|مسح القائمة؟|جارٍ الدوران|مثال|حذف|الصق القائمة|اكتمل السحب|الفرص المتبقية · {count}|قد يفوز هذا الاسم مجددًا.|عرض سجل السحب',
-    hi:'आरव सिया रवि मीरा रोहन रिया राज काव्या|नाम जोड़ें|जोड़ें|सूची बदलें|मिलाएँ|सेटिंग|रंग|साफ़ करें|बंद करें|उदाहरण|बदलें|एक पर्ची हटाएँ|फिर घुमाएँ|टीमें बनाएँ|सूची हटाएँ?|घूम रहा है|उदाहरण|हटाएँ|सूची डालें|ड्रॉ पूरा हुआ|बची पर्चियाँ · {count}|यह नाम फिर जीत सकता है।|पिछले नतीजे देखें',
-    tr:'Ada Efe Ela Can Mert Ece Ali Oya|Ad ekle|Ekle|Düzenle|Karıştır|Ayarlar|Renkler|Temizle|Kapat|Örnek|Düzenle|Bir hakkı sil|Tekrar çevir|Takım oluştur|Liste silinsin mi?|Dönüyor|Örnek|Sil|Listeyi yapıştır|Çekiliş bitti|Kalan hak · {count}|Bu ad tekrar kazanabilir.|Geçmişi gör',
-    id:'Ari Citra Bima Dewi Eko Fitri Adi Ayu|Tambah nama|Tambah|Edit daftar|Acak|Pengaturan|Warna|Hapus semua|Tutup|Contoh|Edit|Hapus satu entri|Putar lagi|Buat tim|Hapus daftar?|Berputar|Contoh|Hapus|Tempel daftar|Undian selesai|Sisa entri · {count}|Nama ini bisa menang lagi.|Lihat riwayat',
-    vi:'An Hà Minh Mai Hùng Lan Nam Vy|Thêm tên|Thêm|Sửa danh sách|Trộn|Cài đặt|Màu|Xóa hết|Đóng|Ví dụ|Sửa|Bỏ một lượt|Quay tiếp|Chia đội|Xóa danh sách?|Đang quay|Ví dụ|Xóa|Dán danh sách|Đã quay xong|Còn {count} lượt|Tên này có thể trúng lại.|Xem lịch sử',
-    th:'พลอย ต้น แก้ว มิน เมย์ นนท์ ปอ ฟ้า|เพิ่มชื่อ|เพิ่ม|แก้ไขรายชื่อ|สลับ|ตั้งค่า|สี|ล้างทั้งหมด|ปิด|ตัวอย่าง|แก้ไข|ลบหนึ่งสิทธิ์|หมุนอีกครั้ง|แบ่งทีม|ล้างรายชื่อ?|กำลังหมุน|ตัวอย่าง|ลบ|วางรายชื่อ|จับรางวัลเสร็จแล้ว|เหลือ {count} สิทธิ์|ชื่อนี้มีโอกาสชนะอีก|ดูประวัติการจับรางวัล',
-    nl:'Anna Leo Hugo Zoë Lucas Emma Alex Mia|Naam toevoegen|Toevoegen|Lijst bewerken|Schudden|Instellingen|Kleuren|Wissen|Sluiten|Voorbeeld|Bewerken|Eén lot weghalen|Opnieuw|Teams maken|Lijst wissen?|Draaien|Voorbeeld|Verwijderen|Plak de lijst|Trekking voltooid|Loten over · {count}|Deze naam kan opnieuw winnen.|Geschiedenis bekijken'
-  };
-  const [timeLabel,storageError]={"ko":["시각","저장 공간이 차단되어 있어요. 명단을 복사해 주세요."],"en":["Time","Storage unavailable. Please copy the list."],"ja":["時刻","保存できません。名簿をコピーしてください。"],"zh-cn":["时间","无法保存，请复制名单。"],"zh-tw":["時間","無法儲存，請複製名單。"],"es":["Hora","No se pudo guardar. Copia la lista."],"fr":["Heure","Stockage indisponible. Copiez la liste."],"de":["Uhrzeit","Speichern nicht möglich. Liste kopieren."],"pt-br":["Hora","Não foi possível salvar. Copie a lista."],"hi":["समय","सहेज नहीं सके। सूची कॉपी करें।"],"ar":["الوقت","تعذّر الحفظ. انسخ القائمة."],"ru":["Время","Сохранение недоступно. Скопируйте список."],"id":["Waktu","Gagal menyimpan. Salin daftar."],"tr":["Saat","Kaydedilemedi. Listeyi kopyalayın."],"it":["Ora","Salvataggio non disponibile. Copia la lista."],"vi":["Thời gian","Không lưu được. Hãy sao chép danh sách."],"th":["เวลา","บันทึกไม่ได้ โปรดคัดลอกรายชื่อ"],"nl":["Tijd","Opslaan mislukt. Kopieer de lijst."]}[lang];
-  const L=labels[lang].split('|');
+  // The page carries its own language. Fall back only for HTML cached
+  // before these controls were added to the per-language page data.
+  const dial=copy.dial||{"sample":["Alex","Mia","Jamie","Noah","Luna","Kai","Ella","Max"],"shuffle":"Shuffle","settings":"Settings","colors":"Change colors","reset":"Clear all","close":"Close","sampleTitle":"Sample list","remove":"Remove one entry","again":"Spin again","teams":"Use this list for teams","clearConfirm":"Clear all entries?","useSample":"Try a sample","complete":"Draw complete","remaining":"Entries left · {count}","canRepeat":"This name can win again.","history":"View draw history","time":"Time","storageError":"Storage unavailable. Please copy the list.","peopleLabel":"Names","ticketLabel":"Tickets","repeats":["Repeats: #","Skipped: #"],"excludeTicket":"Remove only the winning ticket"};
+  const {time:timeLabel,storageError,sample,peopleLabel,ticketLabel,repeats:repeatLabels}=dial;
+  const {complete:completeLabel,remaining:remainingLabel,canRepeat:repeatLabel,history:historyLabel}=dial;
   const purpose=window.RPWheelLibrary?.terms;
-  if(purpose)L[11]=purpose[2];
-  const [completeLabel,remainingLabel,repeatLabel,historyLabel]=L.slice(19);
+  const removeLabel=purpose?purpose[2]:dial.remove;
   // Index zero is the unpainted, high-contrast wheel. Keep color themes opt-in.
   const palettes=[
     ['#f6f8fb','#dce2eb','#e8edf4'],
@@ -41,30 +23,10 @@
   const app=$('roulette');
   const say=(n,size)=>icon(n,size||18);
   const tool=(id,ico,label)=>'<button class="rp-plain" id="'+id+'" type="button" aria-label="'+label+'" title="'+label+'">'+say(ico)+'<span>'+label+'</span></button>';
-  const close='<button type="button" class="rp-close" data-close aria-label="'+L[8]+'">'+say('x')+'</button>';
+  const close='<button type="button" class="rp-close" data-close aria-label="'+dial.close+'">'+say('x')+'</button>';
   const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" role="switch" id="'+name+'" '+(checked?'checked':'')+'></label>';
   const ko=lang==='ko';
   const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames,tapHint,repeatOnly,listedTimes]=copy.odds;
-  const [peopleLabel,ticketLabel]={
-   "ko": ["이름","응모권"],
-   "en": ["Names","Tickets"],
-   "ja": ["名前","口数"],
-   "zh-cn": ["姓名","票数"],
-   "zh-tw": ["姓名","票數"],
-   "es": ["Nombres","Boletos"],
-   "fr": ["Noms","Billets"],
-   "de": ["Namen","Lose"],
-   "pt-br": ["Nomes","Bilhetes"],
-   "it": ["Nomi","Biglietti"],
-   "nl": ["Namen","Loten"],
-   "ru": ["Имена","Билеты"],
-   "tr": ["İsim","Bilet"],
-   "id": ["Nama","Tiket"],
-   "vi": ["Tên","Số vé"],
-   "ar": ["الأسماء","التذاكر"],
-   "hi": ["नाम","टिकट"],
-   "th": ["ชื่อ","สิทธิ์"]
-  }[lang];
   // A row can be a ticket, whereas a sector represents one distinct name.
   // For food, countries etc. use the local heading for items instead of names.
   const entryLabel=purpose&&copy.odds[2]===purpose[0]?purpose[0]:peopleLabel;
@@ -77,14 +39,14 @@
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
     '<div id="wheel-shadow"><canvas id="wheel" width="1280" height="1280"></canvas></div>'+
     '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
-    '<div class="rp-stage-bar"><bdi id="rp-active-prize"></bdi>'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
+    '<div class="rp-stage-bar"><bdi id="rp-active-prize"></bdi>'+tool('rp-palette','palette',dial.colors)+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',dial.shuffle)+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
-    '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko&&!purpose?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><span id="rp-distinct" hidden></span><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
-    '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p><span id="rp-slice-hint" hidden>'+tapHint+'</span></div>'+
+    '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko&&!purpose?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><span id="rp-distinct" hidden></span><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':dial.reset)+'</button></div>'+
+    '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':dial.useSample)+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p><span id="rp-slice-hint" hidden>'+tapHint+'</span></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
     '<section id="history-card" class="rp-editor" aria-labelledby="rp-history-title" data-clarity-mask="true"><div class="rp-card-head"><h2 id="rp-history-title">'+say('history')+copy.historyTitle+'<b id="rp-wins"></b></h2><button id="export-history" type="button">'+say('download',16)+(ko?'엑셀 저장':copy.exportLabel)+'</button></div><div id="history-list" data-clarity-mask="true"></div></section>'+
-    '<div id="rp-bridge"><button type="button" id="rp-to-party">'+say('party-popper',17)+'<span>'+(ko?'게임으로 뽑기':toolNames[2])+'</span>'+say('arrow-right',16)+'</button><button type="button" id="rp-to-teams">'+say('users-round',17)+'<span>'+L[13]+'</span>'+say('arrow-right',16)+'</button></div>'+
+    '<div id="rp-bridge"><button type="button" id="rp-to-party">'+say('party-popper',17)+'<span>'+(ko?'게임으로 뽑기':toolNames[2])+'</span>'+say('arrow-right',16)+'</button><button type="button" id="rp-to-teams">'+say('users-round',17)+'<span>'+dial.teams+'</span>'+say('arrow-right',16)+'</button></div>'+
     '<dialog id="rp-odds" aria-labelledby="rp-odds-title" data-clarity-mask="true">'+
     '<div class="rp-dialog-top"><h2 id="rp-odds-title">'+oddsTitle+'</h2>'+close+'</div>'+
     '<input type="search" id="rp-name-search" autocomplete="off" spellcheck="false" placeholder="'+searchName+'" aria-label="'+searchName+'">'+
@@ -119,7 +81,7 @@
     '<div class="rp-dialog-top"><h2 id="rp-record-heading"></h2>'+close+'</div><time></time>'+
     '<p id="rp-record-name" dir="auto" tabindex="0"></p><button id="rp-copy-record" type="button"></button></dialog>'+
     '<dialog id="rp-award" aria-labelledby="rp-result" aria-describedby="rp-round"><div class="rp-dialog-top">'+close+'</div><div id="rp-award-effects" aria-hidden="true"></div><div class="rp-medal">'+say('trophy',38)+'</div><h2 id="rp-result" data-clarity-mask="true"></h2>'+
-    '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+L[11]+'</button><button type="button" id="rp-again" class="rp-primary">'+L[12]+'</button>'+
+    '<p id="rp-round"></p><div class="rp-result-tools"><button id="rp-remove" type="button">'+removeLabel+'</button><button type="button" id="rp-again" class="rp-primary">'+dial.again+'</button>'+
     '<button type="button" id="rp-finish" class="rp-primary" hidden>'+historyLabel+'</button></div><button type="button" id="rp-remove-same" hidden></button></dialog>';
   const text=$('participant-list'), sound=$('sound-toggle'), dup=$('allow-duplicates'), exclude=$('auto-exclude');
   // Match keyboard order to the first task. Keep the same inputs on rotation.
@@ -135,7 +97,7 @@
       (slot.isConnected?slot:stage).after(settings);
       settings.prepend($('rp-slice-hint'));
       settings.setAttribute('role','group');
-      settings.setAttribute('aria-label',L[5]);
+      settings.setAttribute('aria-label',dial.settings);
     }else{
       settings.removeAttribute('role');settings.removeAttribute('aria-label');
       editor.append(settings);
@@ -153,7 +115,7 @@
   projector.setAttribute('aria-label',copy.enlarge);
   const zoomIcon='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'+
     '<circle cx="10" cy="10" r="7.2"/><path d="m15.2 15.2 6 6M10 6.8v6.4M6.8 10h6.4"/></svg>';
-  for(const [button,id,label,icon] of [[enlarge,'rp-zoom',copy.enlarge,zoomIcon],[leave,'rp-zoom-exit',L[8],say('x',20)]]){
+  for(const [button,id,label,icon] of [[enlarge,'rp-zoom',copy.enlarge,zoomIcon],[leave,'rp-zoom-exit',dial.close,say('x',20)]]){
     button.type='button';button.id=id;button.title=label;
     button.setAttribute('aria-label',label);button.innerHTML=icon;
   }
@@ -209,7 +171,6 @@
   let pendingAward=null,drawnRing;
   let filePanel,library;
   const collection=window.RPWheelLibrary;
-  const sample=L[0].split(' ');
   // This drawing layer never becomes the roster, even for a fraction of a spin.
   const trialSlices=sample.map((name,start)=>({name,label:name,start,count:1}));
   const [tryLabel,tryTitle,tryNote,tryEnter,tryLead]=copy.trial;
@@ -513,7 +474,7 @@
       ctx.restore();
     }
     ctx.restore();
-    canvas.setAttribute('aria-label',trial?L[9]+' · '+sample.join(', '):entrySummary(face.length,n));
+    canvas.setAttribute('aria-label',trial?dial.sampleTitle+' · '+sample.join(', '):entrySummary(face.length,n));
   }
   const nextTools=window.RPWheelActions;
   let matched=null;
@@ -736,80 +697,6 @@
     }
     if(newWinner)pane.scrollTop=0;
   }
-  const repeatLabels={
-    "ko": [
-      "중복 #건",
-      "#건 제외"
-    ],
-    "en": [
-      "Repeats: #",
-      "Skipped: #"
-    ],
-    "ja": [
-      "重複 #件",
-      "#件除外"
-    ],
-    "zh-cn": [
-      "重复 # 项",
-      "已排除 # 项"
-    ],
-    "zh-tw": [
-      "重複 # 筆",
-      "已排除 # 筆"
-    ],
-    "es": [
-      "Repeticiones: #",
-      "Omitidas: #"
-    ],
-    "fr": [
-      "Doublons : #",
-      "Ignorés : #"
-    ],
-    "de": [
-      "Doppelt: #",
-      "Entfernt: #"
-    ],
-    "pt-br": [
-      "Repetições: #",
-      "Ignoradas: #"
-    ],
-    "hi": [
-      "दोहराव: #",
-      "हटाए गए: #"
-    ],
-    "ar": [
-      "التكرارات: #",
-      "المستبعدة: #"
-    ],
-    "ru": [
-      "Повторы: #",
-      "Пропущено: #"
-    ],
-    "id": [
-      "Duplikat: #",
-      "Dilewati: #"
-    ],
-    "tr": [
-      "Tekrar: #",
-      "Atlanan: #"
-    ],
-    "it": [
-      "Duplicati: #",
-      "Esclusi: #"
-    ],
-    "vi": [
-      "Trùng: #",
-      "Đã bỏ: #"
-    ],
-    "th": [
-      "ซ้ำ # รายการ",
-      "ตัดออก # รายการ"
-    ],
-    "nl": [
-      "Dubbel: #",
-      "Overgeslagen: #"
-    ]
-  };
   const repeats=$('rp-repeats'),onlyRepeated=$('rp-only-repeated');
   const listed=new Map(),listedNumber=new Intl.NumberFormat(lang);
   onlyRepeated.onchange=()=>findNames();
@@ -881,7 +768,7 @@
   for(const delta of [-1,1,0]){
     const btn=document.createElement('button');
     btn.type='button';btn.innerHTML=say(delta?'chevron-right':'x',18);
-    btn.setAttribute('aria-label',delta<0?copy.previousSlice:delta?copy.nextSlice:L[8]);
+    btn.setAttribute('aria-label',delta<0?copy.previousSlice:delta?copy.nextSlice:dial.close);
     btn.setAttribute('aria-controls',text.id);
     btn.onclick=()=>{
       if(delta)selectHit(hit+delta);
@@ -1099,7 +986,7 @@
   let beforeExclusions=null;
   const attendance=window.RPWheelAttendance?.({
     read:()=>({names:state.raw,before:beforeExclusions}),
-    locked:()=>state.busy,closeLabel:L[8],
+    locked:()=>state.busy,closeLabel:dial.close,
     change:(names,before)=>{
       beforeExclusions=before;
       setList(names,false,true,true);
@@ -1257,11 +1144,11 @@
     onlyRepeated.parentElement.hidden=!extra;
     onlyRepeated.checked=false;
     repeats.hidden=!extra;
-    repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
+    repeats.textContent=extra?repeatLabels[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
     lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions,absences:attendance?.snapshot()};
     const count=state.entries.length,weighted=count>listed.size;
-    const rule=weighted?(copy.dial?.excludeTicket||copy.autoExcludeLabel):copy.autoExcludeLabel;
+    const rule=weighted?dial.excludeTicket:copy.autoExcludeLabel;
     if(exclusionText.textContent!==rule)exclusionText.textContent=rule;
     distinctTally.hidden=!weighted;
     distinctTally.textContent=weighted?entryLabel+' '+listedNumber.format(listed.size)+' · '+ticketLabel:'';
@@ -1294,7 +1181,7 @@
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
     library?.sync(state.raw,list);
     attendance?.sync();
-    draw();sayStatus(example&&!weighted?L[9]:count?entrySummary(listed.size,count):'');
+    draw();sayStatus(example&&!weighted?dial.sampleTitle:count?entrySummary(listed.size,count):'');
   }
   // The empty roster can be filled without writing over a pasted sheet.
   const rangeCopy=actionsCopy.range;
@@ -1423,7 +1310,7 @@
     }
   };
   dup.onchange=()=>setList(state.raw,state.example,false,true);
-  $('reset-list').onclick=()=>{if(!state.example&&!library?.pristine()&&state.entries.length>1&&!window.confirm(L[14]))return;setList([]);delete text.dataset.sheet;text.focus()};
+  $('reset-list').onclick=()=>{if(!state.example&&!library?.pristine()&&state.entries.length>1&&!window.confirm(dial.clearConfirm))return;setList([]);delete text.dataset.sheet;text.focus()};
   $('rp-sample').onclick=()=>{setList(sample,true);text.focus();text.select()};
   // Only the palette is remembered automatically. Named saves are opt-in.
   try{
@@ -1909,10 +1796,10 @@
     '<h2 id="rp-trial-name"></h2><p id="rp-trial-note"></p>'+
     '<div class="rp-result-tools"><button type="button"></button><button type="button" class="rp-primary"></button></div>';
   app.append(demo);
-  demo.querySelector('span').textContent=L[9];
+  demo.querySelector('span').textContent=dial.sampleTitle;
   $('rp-trial-note').textContent=tryNote;
   const [again,enter]=demo.querySelectorAll('.rp-result-tools button');
-  again.textContent=L[12];enter.textContent=tryEnter;
+  again.textContent=dial.again;enter.textContent=tryEnter;
   demo.querySelector('[data-close]').onclick=()=>demo.close();
   enter.onclick=()=>{demo.close();text.focus();text.scrollIntoView({block:'nearest'})};
   again.onclick=()=>{demo.close();spin()};
@@ -2019,7 +1906,7 @@
   const wheelIO={
     isPreset:()=>library?.pristine(),
     rosterLabels:{entries:entryLabel,tickets:ticketLabel,results:copy.historyTitle},
-    lang,closeLabel:L[8],
+    lang,closeLabel:dial.close,
     locked:()=>state.busy||award.open,
     read:()=>({batch:batchRange(),
       run:canResume(lastBatch)?{
