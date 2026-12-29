@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### First spin and shareable number wheels
+
+- Show a localized eight-name practice wheel on first use. Keep its result outside the roster, history, exclusions, file exports and real draw events. Restore the normal action and instructions on entry.
+- Offer a copyable, locale-specific link for consecutive short numbers only, preserving leading zeroes. Ignore malformed fragments and hide the link for prefixes, omitted numbers and previous-winner filters. No participant names or results go into URLs.
+- Verified in 18 languages with 396 trial and real-list checks and 234 number-link checks.
+
 ### Isolate Pages retries and resume paused spins across languages
 
 - [Deployment procedure and failure evidence](DEPLOY_AUTOMATION_2026-12-29.md)

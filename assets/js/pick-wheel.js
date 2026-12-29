@@ -148,6 +148,11 @@
   let pendingAward=null,drawnRing;
   let filePanel;
   const sample=L[0].split(' ');
+  // This drawing layer never becomes the roster, even for a fraction of a spin.
+  const trialSlices=sample.map((name,start)=>({name,label:name,start,count:1}));
+  const [tryLabel,tryTitle,tryNote,tryEnter,tryLead]=copy.trial;
+  const subtitle=$('hero-subtitle'),regularLead=subtitle?.textContent;
+  let trial=false;
   const renderString=(value,key,repl)=>value.replace('{'+key+'}',()=>String(repl));
   const paste=window.RPickPaste;
   const sayStatus=(message,kind='')=>{const el=$('winner-banner');el.textContent=message;el.dataset.tone=kind};
@@ -236,8 +241,8 @@
   // Space labels on a separate ring. Only the real sector centers determine
   // the pointer and odds. Average the two tightest circular layouts so a
   // crowded run expands equally in both directions, including across zero.
-  function ringLayout(step){
-    const centers=sectors.map(s=>(s.start+(s.count-1)/2)*step);
+  function ringLayout(step,groups=sectors){
+    const centers=groups.map(s=>(s.start+(s.count-1)/2)*step);
     const count=centers.length,turn=2*Math.PI;
     const gaps=centers.map((c,i)=>(centers[i+1]??(centers[0]+turn))-c);
     const minGap=Math.min(...gaps);
@@ -322,16 +327,17 @@
   function draw(){
     hidePeek();
 
-    const n=state.entries.length, pieces=sectors.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
+    const face=trial?trialSlices:sectors;
+    const n=trial?sample.length:state.entries.length, pieces=face.length||(state.palette?8:0), a=2*Math.PI/(n||pieces||1);
     ctx.clearRect(0,0,1280,1280);ctx.save();ctx.translate(640,640);
     if(!pieces)drawDial();
     const showNames=n>0&&pieces<=165;
     stage.classList.toggle('rp-packed',!!n&&pieces>=24);
-    const reserved=showNames?new Set(sectors.flatMap(s=>[s.name,s.label])):null;
+    const reserved=showNames?new Set(face.flatMap(s=>[s.name,s.label])):null;
     // Keep short mobile labels near 12 CSS pixels, without enlarging
     // the disc or changing the desktop face. The arc still limits width.
     const cap=innerWidth<=830?Math.min(68,Math.max(48,Math.round(15360/(canvas.clientWidth||300)))):43;
-    const ring=showNames?ringLayout(a):n?{radius:493,marks:dialMarks(sectors,a)}:{radius:639};
+    const ring=showNames?ringLayout(a,face):n?{radius:493,marks:dialMarks(sectors,a)}:{radius:639};
     // On small screens a visible outer label can still be too small to read.
     const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
     $('rp-slice-hint').hidden=!n||showNames&&labelPixels>=8;
@@ -348,8 +354,8 @@
       ctx.beginPath();ctx.arc(0,0,radius,0,2*Math.PI);ctx.fill();
     }
     for(let i=0;i<pieces;i++){
-      const start=rotation+(sectors[i]?.start??i)*a;
-      const span=(sectors[i]?.count??1)*a;
+      const start=rotation+(face[i]?.start??i)*a;
+      const span=(face[i]?.count??1)*a;
       if(dense&&span*radius<1)continue;
       ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,start,start+span);ctx.closePath();
       ctx.fillStyle=color(i);ctx.fill();
@@ -357,7 +363,7 @@
     }
     if(ring.marks)drawScale(ring);
     else for(let i=0;i<pieces;i++){
-      const sector=sectors[i];
+      const sector=face[i];
       const center=sector?(sector.start+(sector.count-1)/2)*a:i*a;
       ctx.save();ctx.rotate(-Math.PI/2+center);
       if(pieces<45){
@@ -411,7 +417,7 @@
       ctx.restore();
     }
     ctx.restore();
-    canvas.setAttribute('aria-label',renderString(copy.count,'count',n));
+    canvas.setAttribute('aria-label',trial?L[9]+' · '+sample.join(', '):renderString(copy.count,'count',n));
   }
   const nextTools=window.RPWheelActions;
   let matched=null;
@@ -1096,6 +1102,13 @@
     if(updateText)paste.replace(text,state.raw,example);
     lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions};
     const count=state.entries.length;tally.textContent=count;
+    trial=!count&&!text.value&&!beforeExclusions&&!lastDraw&&!state.history.length;
+    if(subtitle)subtitle.textContent=trial?tryLead:regularLead;
+    $('spin-button').classList.toggle('rp-trial',trial);
+    if(!state.busy){
+      spinLabel.textContent=trial?tryLabel:readyLabel;
+      $('spin-button').setAttribute('aria-label',trial?tryLabel+' · '+tryTitle:spinAria);
+    }
     enlarge.hidden=!count||state.busy;
     inspect.disabled=state.busy||!count;
     inspect.setAttribute('aria-label',count+' · '+oddsTitle);
@@ -1160,11 +1173,39 @@
       btn.onclick=()=>{fields.first.value='1';fields.last.value=String(n);refresh()};
       get('.rp-presets').append(btn);
     }
+    // Share only a short, contiguous public range. Never serialize a roster or its omissions.
+    const share=document.createElement('button'),fallback=document.createElement('input');
+    share.id='rp-number-link';share.type='button';share.setAttribute('aria-live','polite');
+    fallback.id='rp-number-url';fallback.readOnly=true;fallback.dir='ltr';fallback.hidden=true;
+    use.after(share,fallback);
+    const copied=JSON.parse($('wheel-actions-copy').textContent).copied;
+    let url='',revision=0;
+    function updateLink(first,last){
+      revision++;fallback.hidden=true;fallback.value='';url='';
+      share.hidden=true;
+      if(!first||!last||!/^\d{1,4}$/.test(first)||!/^\d{1,4}$/.test(last)||first===last)return;
+      url='https://randomly-pick.com/'+(lang==='ko'?'':lang+'/')+'#wheel-'+first+'-'+last;
+      const label=copy.trial[5].replace('{range}','\u2066'+first+'–'+last+'\u2069');
+      share.textContent=label;share.hidden=false;fallback.setAttribute('aria-label',label);
+    }
+    share.onclick=async()=>{
+      if(!modal.open||!url)return;
+      const current=++revision;
+      try{
+        await navigator.clipboard.writeText(url);
+        if(current===revision&&modal.open)share.textContent=copied;
+      }catch{
+        if(current!==revision||!modal.open)return;
+        fallback.value=url;fallback.hidden=false;fallback.focus();fallback.select();
+      }
+    };
     const fmt=new Intl.NumberFormat(lang);
     function refresh(){
       const result=PickTickets.build({start:fields.first.value,end:fields.last.value,prefix:fields.prefix.value,
         skip:fields.skip.value,previous:past.checked?state.history.map(row=>row.name):[]});
       const {error,names,excluded,history}=result;
+      if(error||fields.prefix.value.trim()||fields.skip.value.trim()||past.checked)updateLink();
+      else updateLink(names[0],names.at(-1));
       const key=error==='bounds'||error==='limit'?'last':error==='prefixError'?'prefix':'skip';
       for(const [k,field] of Object.entries(fields))field.setAttribute('aria-invalid',String(!!error&&(k===key||k==='first'&&key==='last')));
       use.disabled=!!error;summary.classList.toggle('rp-number-error',!!error);
@@ -1289,7 +1330,7 @@
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
     filePanel?.lock(busy);
     updateExports();
-    spinLabel.textContent=busy?'…':readyLabel;
+    spinLabel.textContent=busy?'…':trial?tryLabel:readyLabel;
     for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;
     if(!busy){$('reset-list').disabled=!text.value;$('rp-to-teams').disabled=state.entries.length<2;$('rp-shuffle').disabled=state.entries.length<2;$('rp-sample').disabled=state.example}
     app.classList.toggle('is-spinning',busy);
@@ -1557,11 +1598,12 @@
   reveal.textContent=copy.revealSpin;
   $('rp-shuffle').after(reveal);
   // Shared by the transient readout and the final decision.
-  function atPointer(){
-    const n=state.entries.length;
-    return ticketOrder[Math.floor((360-state.rotation%360)*n/360+.5)%n];
+  function atPointer(demoCount=0){
+    const n=demoCount||state.entries.length;
+    const index=Math.floor((360-state.rotation%360)*n/360+.5)%n;
+    return demoCount?index:ticketOrder[index];
   }
-  function physicalSpin(seconds,reduced,complete){
+  function physicalSpin(seconds,reduced,complete,demoCount=0){
     // Angles are clockwise degrees. The dynamics never use names or segment count.
     // Speed decays with the square of the remaining time, reaching zero
     // smoothly. Vary launch speed by one full turn of total travel.
@@ -1591,7 +1633,7 @@
       state.rotation%=360;
       // Use the same single-turn value for the painted pointer and a locale restore.
       canvas.style.transform='rotate('+state.rotation+'deg)';
-      const winner=atPointer();
+      const winner=atPointer(demoCount);
       setTimeout(()=>{
         pointerName.textContent='';
         complete(winner);
@@ -1617,8 +1659,32 @@
     const shift=top<0?top-8:bottom>innerHeight?bottom-innerHeight+8:0;
     if(shift)window.scrollBy({top:shift,behavior:'instant'});
   }
+  // The practice result lives outside the real award and export pipeline.
+  const demo=document.createElement('dialog');
+  demo.id='rp-trial-result';demo.setAttribute('aria-labelledby','rp-trial-name');
+  demo.setAttribute('aria-describedby','rp-trial-note');
+  demo.innerHTML='<div class="rp-dialog-top"><span></span>'+close+'</div>'+
+    '<h2 id="rp-trial-name"></h2><p id="rp-trial-note"></p>'+
+    '<div class="rp-result-tools"><button type="button"></button><button type="button" class="rp-primary"></button></div>';
+  app.append(demo);
+  demo.querySelector('span').textContent=L[9];
+  $('rp-trial-note').textContent=tryNote;
+  const [again,enter]=demo.querySelectorAll('.rp-result-tools button');
+  again.textContent=L[12];enter.textContent=tryEnter;
+  demo.querySelector('[data-close]').onclick=()=>demo.close();
+  enter.onclick=()=>{demo.close();text.focus();text.scrollIntoView({block:'nearest'})};
+  again.onclick=()=>{demo.close();spin()};
+  function practice(){
+    lock(true);revealDial();sayStatus(tryTitle);
+    physicalSpin(Number($('spin-duration').value),matchMedia('(prefers-reduced-motion: reduce)').matches,index=>{
+      lock(false);draw();sayStatus('');
+      $('rp-trial-name').textContent=renderString(copy.winner,'name',sample[index]);
+      demo.showModal();enter.focus({preventScroll:true});
+    },sample.length);
+  }
   function spin(){
-    if(state.busy||pendingAward||award.open||setup.open||report.open||odds.open||detail.open)return;
+    if(state.busy||pendingAward||award.open||setup.open||report.open||odds.open||detail.open||demo.open)return;
+    if(trial){practice();return}
     const n=state.entries.length;
     if(!n){dismissView();setListError(true);return}
     document.dispatchEvent(new Event('rp:tool-start'));
@@ -1730,6 +1796,11 @@
     continuation=null;lastBatch=null;removals.length=0;state.history=[];lastDraw=0;
     setList(planned.names);history();
     document.dispatchEvent(new Event('rp:tool-handoff'));
+  }
+  const preset=/^#wheel-(\d{1,4})-(\d{1,4})$/.exec(location.hash);
+  if(preset&&!planned&&trial){
+    const result=PickTickets.build({start:preset[1],end:preset[2]});
+    if(!result.error&&result.names.length>1)setList(result.names);
   }
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});

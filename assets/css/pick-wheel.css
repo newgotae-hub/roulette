@@ -608,3 +608,15 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 #roulette .rp-stage-bar:has(#rp-reveal-spin:not([hidden])){justify-content:center;gap:12px}
 #roulette #rp-reveal-spin{background:white;color:var(--rp-ink);border:1px solid #c6d0db;border-radius:12px;font:inherit;font-size:14px;font-weight:610;padding:6px 12px;min-height:44px;max-width:54%;overflow-wrap:anywhere}
 #roulette #rp-reveal-spin:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+#roulette .rp-spin.rp-trial span{font-size:clamp(12px,1.28vw,19px);letter-spacing:0}
+#rp-trial-result{max-height:calc(100dvh - 24px);overflow:auto;overflow-wrap:anywhere;text-align:center;padding:16px 20px 20px}
+#rp-trial-result .rp-dialog-top{color:#546278;font-size:14px;font-weight:600}
+#rp-trial-result .rp-close{width:44px;height:44px;border-radius:12px}
+#rp-trial-name{font-size:clamp(24px,5vw,32px);line-height:1.25;margin:14px 0 8px;letter-spacing:-.02em}
+#rp-trial-note{color:#526079;line-height:1.5;font-size:15px;margin:0 0 24px;text-wrap:pretty}
+#rp-trial-result .rp-result-tools button:first-child{min-height:46px;flex:auto;padding:8px 12px;border:1px solid var(--rp-line);border-radius:12px;font-weight:600}
+#rp-trial-result button:focus-visible{outline:2px solid var(--rp-ink);outline-offset:3px}
+@media(max-width:400px){#rp-trial-result .rp-result-tools{flex-direction:column-reverse}}
+#rp-number-link{min-height:44px;color:#23476a;font-size:14px;font-weight:600;overflow-wrap:anywhere}
+#rp-number-link:hover{text-decoration:underline}
+#rp-number-wheel #rp-number-url{margin:0}
