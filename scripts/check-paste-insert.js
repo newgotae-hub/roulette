@@ -8,17 +8,18 @@ vm.runInNewContext(fs.readFileSync('assets/js/pick-paste.js','utf8'),{
   window,document,InputEvent:class {},MutationObserver:class {observe(){}}
 });
 const paste=window.RPickPaste;
-function insert(old,from,to,block,mode='list',sheet=false,parser=null){
+function insert(old,from,to,block,mode='list',sheet=false,parser=null,review=null,excel=false){
   const field={value:old,selectionStart:from,selectionEnd:to,dataset:sheet?{sheet:'1'}:{},
     focus(){},addEventListener(){},dispatchEvent(){},
+    setSelectionRange(a,b){this.selectionStart=a;this.selectionEnd=b},
     setRangeText(text,start,end){
       this.value=this.value.slice(0,start)+text+this.value.slice(end);
       this.selectionStart=this.selectionEnd=start+text.length;
     }};
   if(parser)paste.setManualParser(field,parser);
-  const handler=paste.bind(field,{append(){}},mode);
+  const handler=paste.bind(field,{append(){}},mode,review);
   let taken=false;
-  handler({clipboardData:{types:[],getData:()=>block},preventDefault(){taken=true}});
+  handler({clipboardData:{types:excel?['text/html']:[],getData:key=>key==='text/html'?'<table></table>':block},preventDefault(){taken=true}});
   assert(taken);
   return field;
 }
@@ -53,4 +54,21 @@ assert.equal(insert('Gold(2),Silver',14,14,'Box (3)\r\n','ladder',false,parse.re
   'Gold\nGold\nSilver\nBox (3)');
 assert.equal(insert('Gold(2)',0,0,block,'ladder',true,parse.results).value,
   'Sam Lee\n007\nGold(2)');
-console.log('Paste cases passed:',count+7);
+// A full unstructured paste can be reviewed without changing the roster.
+let commit,reviews=0;
+const review=(raw,apply)=>{reviews++;assert.equal(raw,'Sam Lee, Jo Park');commit=apply;return true};
+const prepared=insert('ONE',0,3,'Sam Lee, Jo Park','list',false,null,review);
+assert.equal(prepared.value,'ONE');
+commit(['Sam Lee','Jo Park']);
+assert.deepEqual([...paste.entries(prepared)],['Sam Lee','Jo Park']);
+const pending=insert('',0,0,'Sam Lee, Jo Park','list',false,null,review);
+pending.value='newer';
+commit(['Sam Lee','Jo Park']);
+assert.equal(pending.value,'newer');
+const oneCell=insert('',0,0,'Sam Lee, Jo Park','list',false,null,review,true);
+assert.deepEqual([...paste.entries(oneCell)],['Sam Lee, Jo Park']);
+const grid=insert('',0,0,'A, Team\tB Team\r\n','list',false,null,review);
+assert.deepEqual([...paste.entries(grid)],['A, Team','B Team']);
+insert('ORBIT',2,2,'insert','list',false,null,review);
+assert.equal(reviews,2);
+console.log('Paste cases passed:',count+7,'plus review, stale input, literal cell and range checks');

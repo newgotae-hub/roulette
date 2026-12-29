@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Review ambiguous pasted lists before changing the wheel
+
+- For whole-list pastes of a single comma or semicolon list with compound names, preview the proposed entries first. The clipboard button can also keep a single literal cell. Keep real spreadsheet tables, partial insertions, manual typing, per-ticket weighting, cancellation and undo intact. Localize the one-entry option and counts for 18 locales. The shared paste helper changes only its asset version on 450 pages outside the eight wheel routes.
+- Verified in browser with synthetic names and clipboard events at 320px in 18 locales, plus 820px and 1366px samples. Checked 234 manual separator, 252 undo and 162 insertion assertions. Checked canonical and alternate links, translations, shared assets, analytics, ad readiness, wheel labels, roster transfers and tickets.
+
 ### Keep prior winners visible after a filtered deletion and a completed draw
 
 - Rebuild the history panel whenever a new winner clears a filter. A no-results message was being reused as a winner row. Accept validated history-only return snapshots after the last automatic exclusion, without relaxing the entry, age, path or language checks.

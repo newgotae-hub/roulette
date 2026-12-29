@@ -1085,9 +1085,19 @@
     splitOpen.hidden=state.example||!!pasteCheckpoint||!!beforeExclusions||
       text.dataset.sheet==='1'||!/[^\s][ \u3000,;|/\\·•ㆍ،，、؛；]+[^\s]/u.test(text.value.trim());
   }
+  // Confirm the boundaries of a single ambiguous line before changing the
+  // roster. A real spreadsheet grid reaches the column picker unchanged.
+  function reviewLine(raw,commit,button){
+    if(state.busy||award.open||pendingAward||document.querySelector('dialog[open]'))return false;
+    const fields=raw.split(/[,;،，、؛；]+/u).map(s=>s.trim()).filter(Boolean);
+    if(fields.length<2||(!button&&!fields.some(s=>/\S\s+\S/u.test(s))))return false;
+    return openSplit(raw,commit);
+  }
   splitOpen.onclick=()=>{
-    if(state.busy||award.open||pendingAward||splitOpen.hidden)return;
-    const before=lastInput,raw=text.value;
+    if(!state.busy&&!award.open&&!pendingAward&&!splitOpen.hidden)openSplit(text.value);
+  };
+  function openSplit(raw,commit){
+    const before=lastInput;
     const modal=document.createElement('dialog');
     modal.id='rp-separators';modal.setAttribute('aria-labelledby','rp-separator-title');
     modal.setAttribute('data-clarity-mask','true');
@@ -1115,20 +1125,31 @@
         tail.textContent='… +'+(values.length-100).toLocaleString(lang);list.append(tail);
       }
       list.scrollTop=0;
-      use.disabled=!values.length||values.length===state.raw.length&&values.every((v,i)=>v===state.raw[i])&&raw===values.join('\n');
+      const unchanged=!commit&&values.length===state.raw.length&&values.every((v,i)=>v===state.raw[i])&&raw===values.join('\n');
+      use.disabled=!values.length||unchanged;
     }
     const initial=/[,;،，、؛；]/u.test(raw)?1:/[\n\t]/.test(raw)?2:0;
     choices.forEach((values,i)=>{
       const label=document.createElement('label'),radio=document.createElement('input');
       radio.type='radio';radio.name='rp-separator';radio.checked=i===initial;
       radio.onchange=()=>preview(values);
-      label.append(radio,document.createTextNode(splitText[i+1]));
+      const desc=document.createElement('span'),count=document.createElement('span');
+      desc.textContent=i===0&&!/[\n\r\t]/.test(raw)?splitText[5]||splitText[1]:splitText[i+1];
+      const total=dup.checked?values.length:new Set(values).size;
+      count.textContent=total.toLocaleString(lang);count.className='rp-split-count';
+      label.append(radio,desc,count);
+      // Identical interpretations do not need a second control.
+      if(i!==initial){
+        const same=choices[initial];
+        if(same.length===values.length&&same.every((s,j)=>s===values[j]))label.hidden=true;
+      }
       get('[role=radiogroup]').append(label);
     });
     modal.onclose=()=>modal.remove();
     use.onclick=()=>{
-      if(!modal.open||state.busy||before!==lastInput||raw!==text.value||!proposed?.length)return;
+      if(!modal.open||state.busy||before!==lastInput||!proposed?.length||(!commit&&raw!==text.value))return;
       modal.close();
+      if(commit){commit(proposed);return}
       setList(proposed);
       pasteCheckpoint=before;
       undoPaste.lastChild.textContent=copy.undoRecord;
@@ -1136,7 +1157,8 @@
       text.focus({preventScroll:true});
     };
     app.append(modal);preview(choices[initial]);modal.showModal();
-  };
+    return true;
+  }
 
   function forgetPaste(){
     pasteCheckpoint=null;undoPaste.hidden=true;undoPaste.lastChild.textContent=copy.undoPaste;
@@ -1323,7 +1345,7 @@
     rangeDialog??=createRange();
     rangeDialog();
   };
-  const pasteHere=paste.bind(text,$('rp-import'));
+  const pasteHere=paste.bind(text,$('rp-import'),'list',reviewLine);
   document.addEventListener('paste',e=>{
     if(projector.open||state.busy||award.open||e.defaultPrevented||e.target.isContentEditable||e.target.closest('input,textarea,select,dialog')||app.getBoundingClientRect().bottom<0)return;
     if(!text.dataset.example)text.setSelectionRange(text.value.length,text.value.length);

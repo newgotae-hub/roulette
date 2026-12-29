@@ -46,7 +46,7 @@
   // A tool may have its own manual separators or quantity notation.
   const manualParsers=new WeakMap();
   function setManualParser(field,parse){manualParsers.set(field,parse)}
-  function bind(el,host,mode='list'){
+  function bind(el,host,mode='list',review=null){
     if(!el||!host)return;
     const btn=document.createElement('button');
     btn.type='button';btn.id='paste-'+el.id;btn.className='rp-paste';
@@ -68,6 +68,16 @@
       const all=el.dataset.example==='1'||!old.trim()||el.selectionStart===0&&el.selectionEnd===old.length;
       let first=all?0:action?old.length:el.selectionStart,last=all?old.length:action?old.length:el.selectionEnd;
       let block=raw.replace(/\r\n?/g,'\n').replace(/\n+$/,'');
+      // A clipboard button only exposes text. A keyboard paste can identify
+      // an actual Excel cell through its table format. Always preserve that cell.
+      if(review&&all&&!selected&&(action||!fromExcel)&&!/[\t\r\n]/.test(raw)){
+        const from=el.selectionStart,to=el.selectionEnd;
+        if(review(raw,values=>{
+          if(!values?.length||el.value!==old||el.readOnly||el.disabled)return;
+          el.setSelectionRange(from,to);
+          apply(values.join('\n'),true,action,values);
+        },action))return true;
+      }
       if(mode!=='team'&&sheet){
         const matrix=selected?null:rows(raw);
         if(matrix&&window.RPickColumns?.offer(el,matrix,(values,replaceAll)=>{

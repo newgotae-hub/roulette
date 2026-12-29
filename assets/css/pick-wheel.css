@@ -652,7 +652,11 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 #rp-separators{width:min(410px,94vw);max-height:calc(100dvh - 24px);box-sizing:border-box;overflow:auto;padding:18px;overflow-wrap:anywhere;text-align:start}
 #rp-separators label{display:flex;align-items:center;gap:10px;min-height:44px;cursor:pointer;line-height:1.4;font-size:15px}
 #rp-separators input{flex:none;width:18px;height:18px;accent-color:#19263d}
-#rp-separators p{font-size:14px;font-weight:630;line-height:1.6;margin-block:8px}
+#rp-separators label[hidden]{display:none}
+#rp-separators label{padding-inline:7px;border-radius:8px}
+#rp-separators label:has(input:checked){background:#f0f4f8;color:#142942;font-weight:600}
+#rp-separators .rp-split-count{margin-inline-start:auto;font-size:14px;font-variant-numeric:tabular-nums;color:#475b73}
+#rp-separators p{font-size:14px;font-weight:630;line-height:1.6;margin-block:12px 6px}
 #rp-separators ol{margin:0 0 14px;max-height:30dvh;min-height:44px;overflow:auto;list-style:decimal;padding:9px 12px;padding-inline-start:42px;background:#f5f7fa;border-radius:9px;line-height:1.7;font-size:16px}
 #rp-separators li::marker{color:#64728a;font-variant-numeric:tabular-nums}
 #rp-separators .rp-primary{width:100%;padding:8px 14px;min-height:46px;font-size:16px}
