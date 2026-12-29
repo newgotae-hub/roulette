@@ -6,7 +6,7 @@
 })(function(W){
   'use strict';
   const weighted='weighted-wheel',presentation='presentation-order';
-  const weightTitle=/^(?:가중치|비율|확률|weights?|ratio|probability|重み|比率|权重|權重|peso|poids|gewicht|вес|الوزن|भार|bobot|ağırlık|trọng số|น้ำหนัก)$/iu;
+  const weightTitle=/^(?:가중치|비율|확률|응모(?:권)?\s*수|응모\s*횟수|티켓\s*수|weights?|ratio|probability|ticket count|number of (?:entries|tickets)|重み|比率|応募口数|权重|權重|抽奖次数|抽獎次數|peso|poids|gewicht|вес|الوزن|भार|bobot|ağırlık|trọng số|น้ำหนัก)$/iu;
   const labelTitle=/^(?:항목|항목명|선택지|이름|name|item|label|choice|option|entry|名前|項目|选项|選項|姓名|opción|opção|choix|eintrag|scelta|keuze|вариант|seçenek|الخيار|विकल्प|pilihan|lựa chọn|ตัวเลือก)$/iu;
   const heading=s=>String(s??'').trim().replace(/^AĞIRLIK$/u,'Ağırlık');
   function sheetHeader(row){
@@ -16,16 +16,26 @@
     if(weights.length!==1)return null;
     return {name:cols.findIndex(h=>labelTitle.test(h)),weight:weights[0]};
   }
+  // The plain paste flow must still use the original cells if someone edits
+  // a weight here, switches columns, or decides to use names only.
+  function sheetRows(rows,name,weight,prefix='',edits=new Map()){
+    if(!Number.isInteger(name)||!Number.isInteger(weight)||name<0||weight<0||
+      name===weight||String(weight)===prefix||!Array.isArray(rows)||rows.length<2||rows.length>W.limit+1)return null;
+    return Array.from(rows.slice(1),row=>{
+      const extra=prefix!==''&&String(name)!==prefix?row[prefix]:'';
+      const value=row[name]||'';
+      return {name:extra&&value?extra+' '+value:value,weight:edits.get(row)??row[weight]??''};
+    });
+  }
+  function checkedSheet(rows){
+    const model=W.compile(rows);
+    const long=rows?.findIndex(r=>typeof r.weight!=='string'||r.weight.length>64);
+    if(long>=0&&!model.errors.some(e=>e.i===long&&e.key==='invalid'))model.errors.push({key:'invalid',i:long});
+    const data=model.errors.length?null:W.read({rows,history:[],duration:5});
+    return {data,model};
+  }
   function fromSheet(rows,name,weight,prefix=''){
-    if(!Number.isInteger(name)||!Number.isInteger(weight)||name===weight||
-      name<0||weight<0||String(weight)===prefix||!Array.isArray(rows)||rows.length<2||rows.length>W.limit+1)return null;
-    const entries=[];
-    for(let i=1;i<rows.length;i++){
-      const row=rows[i],extra=prefix!==''&&String(name)!==prefix?row[prefix]:'';
-      if(!row[name]||!row[weight])return null;
-      entries.push({name:extra?extra+' '+row[name]:row[name],weight:row[weight]});
-    }
-    return W.read({rows:entries,history:[],duration:5});
+    return checkedSheet(sheetRows(rows,name,weight,prefix)).data;
   }
   function packet(route,names,created){
     if(![weighted,presentation].includes(route)||!Array.isArray(names)||!names.length||
@@ -131,15 +141,15 @@
       copy.disabled=excel.disabled=csv.disabled=state.busy||!exportCount();
       for(const a of nav.children)if(state.busy)a.setAttribute('aria-disabled','true');else a.removeAttribute('aria-disabled');
     }
-    function beforeMove(proceed){
+    function beforeMove(proceed,message=t.leaveWeights,go=t.editWeights){
       if(!state.history.length){proceed();return}
       const dlg=$('rp-leave-weights');
-      if(!dlg){if(window.confirm(t.leaveWeights))proceed();return}
+      if(!dlg){if(window.confirm(message))proceed();return}
       if(dlg.open)return;
       $('rp-leave-name').textContent=t.weightedName;
-      $('rp-leave-detail').textContent=t.leaveWeights;
+      $('rp-leave-detail').textContent=message;
       dlg.querySelector('[value="cancel"]').textContent=t.stay;
-      dlg.querySelector('[value="go"]').textContent=t.editWeights;
+      dlg.querySelector('[value="go"]').textContent=go;
       dlg.returnValue='cancel';
       const current=state.entries;
       dlg.onclose=()=>{
@@ -238,24 +248,97 @@
         if(head.name>=0){
           primary.value=String(head.name);skip.checked=true;
         }
-        let selection=null;
+        const box=$('rp-sheet-weights'),jump=$('rp-jump-weights'),simple=$('rp-sheet-values'),apply=$('rp-sheet-apply');
+        const label=apply.dataset.label,body=$('rp-weight-rows'),w=t.weightSheet;
+        const format=new Intl.NumberFormat(t.lang,{style:'percent',maximumFractionDigits:2});
+        const pct=n=>n>0&&n<.0001?'<'+format.format(.0001):n<1&&n>.9999?'>'+format.format(.9999):format.format(n);
+        const edits=new Map();
+        let selection=null,entries=null,cells=[];
+        const replacing=()=>isReplacement||swap.checked;
+        function status(text){
+          error.hidden=!text;
+          if(error.textContent!==text)error.textContent=text;
+        }
+        function validate(fresh=false){
+          const {model,data:payload}=checkedSheet(entries),problem=model.errors[0];
+          selection=replacing()?payload:null;
+          action.hidden=!replacing()||!entries;
+          action.disabled=!selection;
+          const invalid=new Set(model.errors.filter(e=>e.key==='invalid').map(e=>e.i));
+          for(const [i,cell] of cells.entries()){
+            const value=payload?pct(W.ticks(payload.rows[i].weight)/model.total):'—';
+            if(cell.chance.textContent!==value)cell.chance.textContent=value;
+            cell.input.setAttribute('aria-invalid',String(invalid.has(i)));
+          }
+          const at=problem?.i;
+          const item=at==null?'':w.item+' '+(at+1).toLocaleString(t.lang)+' · ';
+          status(problem?item+w[problem.key]:selection?'':t.replaceFirst);
+          // The first update comes before showModal, when every offset is zero.
+          const target=cells[at];
+          if(fresh&&target)Promise.resolve().then(()=>{
+            if(dialog.open&&target===cells[at])box.scrollTop=Math.max(0,target.row.offsetTop-45);
+          });
+        }
+        function showRows(){
+          const fragment=document.createDocumentFragment();
+          cells=entries.map(({name,weight},i)=>{
+            const row=document.createElement('tr'),title=document.createElement('th');
+            const index=(i+1).toLocaleString(t.lang),text=document.createElement('bdi');
+            title.scope='row';title.id='rp-weight-item-'+i;
+            text.textContent=name||'—';text.title=name;
+            title.textContent=index+'. ';title.append(text);
+            const editor=document.createElement('td'),input=document.createElement('input');
+            input.type='text';input.inputMode='decimal';input.dir='ltr';input.autocomplete='off';
+            input.spellcheck=false;input.value=weight;
+            input.setAttribute('aria-labelledby',title.id+' rp-weight-col');
+            input.setAttribute('aria-describedby','rp-sheet-weighted-error');
+            // Leave the column chooser's change event alone and keep focus while typing.
+            input.onchange=e=>e.stopPropagation();
+            input.oninput=()=>{
+              const value=input.value.trim();
+              edits.set(data.rows[i+1],value);entries[i].weight=value;
+              validate();
+            };
+            editor.append(input);
+            const chance=document.createElement('td');chance.dir='ltr';
+            row.append(title,editor,chance);fragment.append(row);
+            return {row,input,chance};
+          });
+          body.replaceChildren(fragment);box.scrollTop=0;
+          jump.hidden=entries.length<5;
+        }
         action.onclick=()=>{
-          if(!selection||state.busy||!dialog.open||!(isReplacement||swap.checked))return;
-          if(!send(weighted,{created:Date.now(),data:selection})){
-            error.hidden=false;error.textContent=blocked;
-          }else dialog.close();
+          const chosen=selection;
+          if(!chosen||state.busy||!dialog.open||!replacing())return;
+          beforeMove(()=>{
+            if(chosen!==selection||!dialog.open||state.busy||!replacing())return;
+            if(!moveWeights({created:Date.now(),data:chosen})){
+              status(blocked);error.scrollIntoView({block:'nearest'});
+            }else dialog.close();
+          },t.leaveSheet,t.withWeights);
         };
+        function reset(){
+          cells=[];entries=selection=null;
+          body.replaceChildren();box.hidden=jump.hidden=true;simple.hidden=false;
+          action.hidden=true;action.disabled=true;status('');
+        }
+        jump.onclick=()=>{(selection?action:$('rp-sheet-cancel')).focus()};
+        apply.dataset.label=t.withoutWeights;
+        dialog.setAttribute('data-weights','');
         return {
           update(){
-            const proposed=skip.checked&&primary.value!=='all'?fromSheet(data.rows,Number(primary.value),head.weight,prefix.value):null;
-            // The pasted table has no weights for the pre-existing entries.
-            // Never drop those rows or silently assign them a probability.
-            selection=isReplacement||swap.checked?proposed:null;
-            error.hidden=!proposed||!!selection;
-            error.textContent=error.hidden?'':t.replaceFirst;
-            action.hidden=!selection;
+            reset();
+            if(!skip.checked||primary.value==='all')return;
+            if(Number(primary.value)===head.weight||prefix.value===String(head.weight)){status(w.sameColumn);return}
+            entries=sheetRows(data.rows,Number(primary.value),head.weight,prefix.value,edits);
+            if(!entries){status(w.range);return}
+            simple.hidden=true;box.hidden=false;
+            showRows();validate(true);
           },
-          close(){action.hidden=true;action.onclick=null;error.hidden=true;error.textContent='';selection=null}
+          close(){
+            reset();edits.clear();action.onclick=jump.onclick=null;apply.dataset.label=label;
+            dialog.removeAttribute('data-weights');
+          }
         };
       }
     };

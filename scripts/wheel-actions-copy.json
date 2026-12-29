@@ -2,7 +2,7 @@
   "ko": {
     "save": "당첨 내역에서 순번과 시각을 확인하세요. 007처럼 앞에 0이 있는 번호는 Excel로 저장하면 그대로 남아요. CSV도 받을 수 있어요.",
     "next": "명단 그대로 다른 도구 쓰기",
-    "withWeights": "가중치까지 확률 룰렛으로 가져가기",
+    "withWeights": "확률 룰렛으로 열기",
     "replaceFirst": "붙여넣은 표의 가중치만 사용하려면 기존 명단 바꾸기를 선택하세요.",
     "openWithout": "명단을 옮기지 않고 도구를 열까요?",
     "copyNames": "이름 복사",
@@ -10,12 +10,15 @@
     "copyOrder": "당첨 순서대로 이름을 복사합니다.",
     "copyPrompt": "선택된 이름을 복사하세요.",
     "editWeights": "전체 항목 비율 조정",
-    "leaveWeights": "현재 명단과 응모 수만 확률 룰렛으로 옮깁니다. 추첨 내역을 저장하지 않았다면 먼저 저장하세요. 계속할까요?"
+    "leaveWeights": "현재 명단과 응모 수만 확률 룰렛으로 옮깁니다. 추첨 내역을 저장하지 않았다면 먼저 저장하세요. 계속할까요?",
+    "withoutWeights": "가중치 없이 적용",
+    "leaveSheet": "붙여넣은 항목과 가중치만 확률 룰렛으로 옮깁니다. 지금까지의 추첨 내역은 옮겨지지 않아요. 계속할까요?",
+    "jumpWeights": "적용 버튼으로 이동"
   },
   "en": {
     "save": "Check the draw order and time in History. Save as Excel to keep leading zeros in entries like 007, or download a CSV.",
     "next": "Use this list in another tool",
-    "withWeights": "Open the weighted wheel with these weights",
+    "withWeights": "Open weighted wheel",
     "replaceFirst": "Select “Replace the current list” to use only the rows and weights you just pasted.",
     "openWithout": "Open this tool without transferring the list?",
     "copyNames": "Copy names",
@@ -23,12 +26,15 @@
     "copyOrder": "Copy names in draw order.",
     "copyPrompt": "Copy the selected names.",
     "editWeights": "Edit all weights",
-    "leaveWeights": "Only the current entries and their weights will open on the weighted wheel. Save any results you want to keep first. Continue?"
+    "leaveWeights": "Only the current entries and their weights will open on the weighted wheel. Save any results you want to keep first. Continue?",
+    "withoutWeights": "Use without weights",
+    "leaveSheet": "Only the pasted choices and weights will open on the weighted wheel. Your draw history won’t carry over. Continue?",
+    "jumpWeights": "Skip to actions"
   },
   "ja": {
     "save": "履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。",
     "next": "同じリストを別のツールで使う",
-    "withWeights": "重み付きでルーレットに移す",
+    "withWeights": "重み付きルーレットへ",
     "replaceFirst": "貼り付けた表の項目と重みだけを使うには、リストの置き換えを選択してください。",
     "openWithout": "リストを引き継がずにツールを開きますか？",
     "copyNames": "名前をコピー",
@@ -36,12 +42,15 @@
     "copyOrder": "当選順に名前をコピーします。",
     "copyPrompt": "選択した名前をコピーしてください。",
     "editWeights": "全項目の比率を調整",
-    "leaveWeights": "重み付きルーレットには現在の項目と口数だけが引き継がれます。残したい抽選履歴は先に保存してください。続けますか？"
+    "leaveWeights": "重み付きルーレットには現在の項目と口数だけが引き継がれます。残したい抽選履歴は先に保存してください。続けますか？",
+    "withoutWeights": "重みなしで使う",
+    "leaveSheet": "貼り付けた項目と重みだけを重み付きルーレットに移します。抽選履歴は引き継がれません。続けますか？",
+    "jumpWeights": "操作ボタンに移動"
   },
   "zh-cn": {
     "save": "在记录中查看抽取顺序和时间。要保留 007 这样的前导零，请保存为 Excel。也可以下载 CSV。",
     "next": "在其他工具中使用此名单",
-    "withWeights": "将选项和权重带到加权转盘",
+    "withWeights": "打开加权转盘",
     "replaceFirst": "如需仅使用刚粘贴的项目和权重，请选择替换现有名单。",
     "openWithout": "不导入名单，直接打开工具吗？",
     "copyNames": "复制姓名",
@@ -49,12 +58,15 @@
     "copyOrder": "按中奖顺序复制姓名。",
     "copyPrompt": "请复制选中的姓名。",
     "editWeights": "调整全部权重",
-    "leaveWeights": "加权转盘只会带入当前选项和权重。如需保留抽取记录，请先保存。要继续吗？"
+    "leaveWeights": "加权转盘只会带入当前选项和权重。如需保留抽取记录，请先保存。要继续吗？",
+    "withoutWeights": "不使用权重",
+    "leaveSheet": "只会把粘贴的选项和权重带到加权转盘，不会带上抽取记录。要继续吗？",
+    "jumpWeights": "跳到操作按钮"
   },
   "zh-tw": {
     "save": "在紀錄中查看抽出順序和時間。若要保留 007 開頭的零，請儲存為 Excel。也可下載 CSV。",
     "next": "在其他工具使用這份名單",
-    "withWeights": "將選項與權重帶到加權轉盤",
+    "withWeights": "開啟加權轉盤",
     "replaceFirst": "若只想使用剛貼上的項目和權重，請選擇取代原有名單。",
     "openWithout": "要直接開啟工具，不帶入名單嗎？",
     "copyNames": "複製姓名",
@@ -62,12 +74,15 @@
     "copyOrder": "依中獎順序複製姓名。",
     "copyPrompt": "請複製選取的姓名。",
     "editWeights": "調整所有權重",
-    "leaveWeights": "加權轉盤只會帶入目前的項目和權重。如要保留抽選紀錄，請先儲存。要繼續嗎？"
+    "leaveWeights": "加權轉盤只會帶入目前的項目和權重。如要保留抽選紀錄，請先儲存。要繼續嗎？",
+    "withoutWeights": "不使用權重",
+    "leaveSheet": "只有貼上的選項與權重會帶到加權轉盤，抽選紀錄不會一併帶過去。要繼續嗎？",
+    "jumpWeights": "跳到操作按鈕"
   },
   "es": {
     "save": "Consulta el orden y la hora en el historial. Guarda en Excel para conservar los ceros iniciales de números como 007. También puedes descargar un CSV.",
     "next": "Usar esta lista en otra herramienta",
-    "withWeights": "Llevar las opciones y sus pesos a la ruleta",
+    "withWeights": "Abrir ruleta con pesos",
     "replaceFirst": "Elige reemplazar la lista para usar solo las filas y los pesos que acabas de pegar.",
     "openWithout": "¿Quieres abrir la herramienta sin transferir la lista?",
     "copyNames": "Copiar nombres",
@@ -75,12 +90,15 @@
     "copyOrder": "Copiar los nombres en el orden del sorteo.",
     "copyPrompt": "Copia los nombres seleccionados.",
     "editWeights": "Ajustar todos los pesos",
-    "leaveWeights": "Solo se transferirán las opciones actuales y sus pesos a la ruleta ponderada. Guarda primero los resultados que quieras conservar. ¿Continuar?"
+    "leaveWeights": "Solo se transferirán las opciones actuales y sus pesos a la ruleta ponderada. Guarda primero los resultados que quieras conservar. ¿Continuar?",
+    "withoutWeights": "Usar sin pesos",
+    "leaveSheet": "Solo se pasarán a la ruleta las opciones y los pesos que pegaste. No se incluirá el historial de sorteos. ¿Continuar?",
+    "jumpWeights": "Ir a los botones"
   },
   "pt-br": {
     "save": "Veja a ordem e o horário no histórico. Salve no Excel para manter os zeros à esquerda em números como 007. Também é possível baixar um CSV.",
     "next": "Usar esta lista em outra ferramenta",
-    "withWeights": "Abrir a roleta com estes pesos",
+    "withWeights": "Abrir roleta com pesos",
     "replaceFirst": "Selecione a opção de substituir a lista para usar apenas os itens e pesos que você colou.",
     "openWithout": "Abrir a ferramenta sem transferir a lista?",
     "copyNames": "Copiar nomes",
@@ -88,12 +106,15 @@
     "copyOrder": "Copiar os nomes na ordem do sorteio.",
     "copyPrompt": "Copie os nomes selecionados.",
     "editWeights": "Ajustar todos os pesos",
-    "leaveWeights": "Só as opções atuais e seus pesos vão para a roleta ponderada. Salve antes os resultados que quiser manter. Continuar?"
+    "leaveWeights": "Só as opções atuais e seus pesos vão para a roleta ponderada. Salve antes os resultados que quiser manter. Continuar?",
+    "withoutWeights": "Usar sem pesos",
+    "leaveSheet": "Só as opções e os pesos que você colou serão levados para a roleta. O histórico de sorteios não será transferido. Continuar?",
+    "jumpWeights": "Ir para os botões"
   },
   "fr": {
     "save": "Consultez l’ordre et l’heure des tirages dans l’historique. Enregistrez au format Excel pour garder les zéros au début de numéros comme 007. Le format CSV est aussi disponible.",
     "next": "Utiliser cette liste dans un autre outil",
-    "withWeights": "Ouvrir la roue avec ces poids",
+    "withWeights": "Ouvrir la roue pondérée",
     "replaceFirst": "Choisissez de remplacer la liste pour utiliser uniquement les lignes et les poids que vous venez de coller.",
     "openWithout": "Ouvrir cet outil sans transférer la liste ?",
     "copyNames": "Copier les noms",
@@ -101,12 +122,15 @@
     "copyOrder": "Copier les noms dans l’ordre du tirage.",
     "copyPrompt": "Copiez les noms sélectionnés.",
     "editWeights": "Modifier tous les poids",
-    "leaveWeights": "Seuls les choix actuels et leurs poids seront transférés à la roue pondérée. Enregistrez d’abord les résultats à conserver. Continuer ?"
+    "leaveWeights": "Seuls les choix actuels et leurs poids seront transférés à la roue pondérée. Enregistrez d’abord les résultats à conserver. Continuer ?",
+    "withoutWeights": "Sans pondération",
+    "leaveSheet": "Seuls les choix et les poids collés seront transférés vers la roue pondérée. L’historique des tirages restera ici. Continuer ?",
+    "jumpWeights": "Aller aux boutons"
   },
   "de": {
     "save": "Im Verlauf siehst du Reihenfolge und Uhrzeit. Speichere als Excel-Datei, damit führende Nullen wie bei 007 erhalten bleiben. Auch CSV ist verfügbar.",
     "next": "Diese Liste in einem anderen Werkzeug verwenden",
-    "withWeights": "Mit diesen Gewichten zum Glücksrad",
+    "withWeights": "Gewichtetes Glücksrad öffnen",
     "replaceFirst": "Wähle „Aktuelle Liste ersetzen“, um nur die gerade eingefügten Einträge und Gewichte zu verwenden.",
     "openWithout": "Dieses Werkzeug ohne die Liste öffnen?",
     "copyNames": "Namen kopieren",
@@ -114,12 +138,15 @@
     "copyOrder": "Namen in der Reihenfolge der Ziehung kopieren.",
     "copyPrompt": "Kopiere die markierten Namen.",
     "editWeights": "Alle Gewichte ändern",
-    "leaveWeights": "Nur die aktuellen Einträge und ihre Gewichte werden ins gewichtete Glücksrad übernommen. Speichere vorher die Ergebnisse, die du behalten möchtest. Fortfahren?"
+    "leaveWeights": "Nur die aktuellen Einträge und ihre Gewichte werden ins gewichtete Glücksrad übernommen. Speichere vorher die Ergebnisse, die du behalten möchtest. Fortfahren?",
+    "withoutWeights": "Ohne Gewichtung",
+    "leaveSheet": "Nur die eingefügten Einträge und Gewichte werden übernommen. Der Ziehungsverlauf wird nicht übertragen. Fortfahren?",
+    "jumpWeights": "Zu den Schaltflächen"
   },
   "it": {
     "save": "Controlla l’ordine e l’ora delle estrazioni nella cronologia. Salva in Excel per conservare gli zeri iniziali di numeri come 007. Puoi anche scaricare un CSV.",
     "next": "Usa questo elenco in un altro strumento",
-    "withWeights": "Apri la ruota con questi pesi",
+    "withWeights": "Apri ruota con pesi",
     "replaceFirst": "Scegli di sostituire l’elenco per usare solo le voci e i pesi appena incollati.",
     "openWithout": "Vuoi aprire questo strumento senza trasferire l’elenco?",
     "copyNames": "Copia nomi",
@@ -127,12 +154,15 @@
     "copyOrder": "Copia i nomi in ordine di estrazione.",
     "copyPrompt": "Copia i nomi selezionati.",
     "editWeights": "Modifica tutti i pesi",
-    "leaveWeights": "Alla ruota ponderata passeranno solo le voci attuali e i relativi pesi. Salva prima i risultati che vuoi conservare. Continuare?"
+    "leaveWeights": "Alla ruota ponderata passeranno solo le voci attuali e i relativi pesi. Salva prima i risultati che vuoi conservare. Continuare?",
+    "withoutWeights": "Usa senza pesi",
+    "leaveSheet": "Alla ruota passeranno solo le opzioni e i pesi che hai incollato. La cronologia delle estrazioni non verrà trasferita. Continuare?",
+    "jumpWeights": "Vai ai pulsanti"
   },
   "nl": {
     "save": "Bekijk de volgorde en tijd in de geschiedenis. Sla op als Excel-bestand om de nullen vooraan in 007 te behouden. Je kunt ook een CSV downloaden.",
     "next": "Gebruik deze lijst in een andere tool",
-    "withWeights": "Open het rad met deze gewichten",
+    "withWeights": "Gewogen rad openen",
     "replaceFirst": "Kies voor het vervangen van de lijst om alleen de zojuist geplakte items en gewichten te gebruiken.",
     "openWithout": "Deze tool openen zonder de lijst over te nemen?",
     "copyNames": "Namen kopiëren",
@@ -140,12 +170,15 @@
     "copyOrder": "Kopieer de namen in volgorde van trekking.",
     "copyPrompt": "Kopieer de geselecteerde namen.",
     "editWeights": "Alle gewichten wijzigen",
-    "leaveWeights": "Alleen de huidige opties en hun gewichten gaan mee naar het gewogen rad. Sla eerst de resultaten op die je wilt bewaren. Doorgaan?"
+    "leaveWeights": "Alleen de huidige opties en hun gewichten gaan mee naar het gewogen rad. Sla eerst de resultaten op die je wilt bewaren. Doorgaan?",
+    "withoutWeights": "Zonder weging",
+    "leaveSheet": "Alleen de geplakte keuzes en gewichten gaan mee naar het rad. De trekkingsgeschiedenis gaat niet mee. Doorgaan?",
+    "jumpWeights": "Ga naar de knoppen"
   },
   "ru": {
     "save": "Порядок и время розыгрыша видны в истории. Сохраните в Excel, чтобы не потерять нули в начале номера 007. Можно также скачать CSV.",
     "next": "Использовать список в другом инструменте",
-    "withWeights": "Открыть колесо с этими весами",
+    "withWeights": "Открыть колесо с весами",
     "replaceFirst": "Выберите замену списка, чтобы использовать только что вставленные строки и их веса.",
     "openWithout": "Открыть инструмент без переноса списка?",
     "copyNames": "Копировать имена",
@@ -153,12 +186,15 @@
     "copyOrder": "Копировать имена в порядке розыгрыша.",
     "copyPrompt": "Скопируйте выделенные имена.",
     "editWeights": "Изменить все веса",
-    "leaveWeights": "На колесо с весами перейдут только текущие варианты и их веса. Сначала сохраните нужные результаты. Продолжить?"
+    "leaveWeights": "На колесо с весами перейдут только текущие варианты и их веса. Сначала сохраните нужные результаты. Продолжить?",
+    "withoutWeights": "Без весов",
+    "leaveSheet": "На колесо перейдут только вставленные варианты и их веса. История розыгрышей не переносится. Продолжить?",
+    "jumpWeights": "Перейти к кнопкам"
   },
   "tr": {
     "save": "Geçmişte çekiliş sırasını ve saatini kontrol edin. 007 gibi numaraların başındaki sıfırları korumak için Excel olarak kaydedin. CSV de indirebilirsiniz.",
     "next": "Bu listeyi başka bir araçta kullan",
-    "withWeights": "Çarkı bu ağırlıklarla aç",
+    "withWeights": "Ağırlıklı çarkı aç",
     "replaceFirst": "Yalnızca yapıştırdığınız satırları ve ağırlıkları kullanmak için mevcut listeyi değiştirme seçeneğini işaretleyin.",
     "openWithout": "Listeyi aktarmadan aracı açmak istiyor musunuz?",
     "copyNames": "Adları kopyala",
@@ -166,12 +202,15 @@
     "copyOrder": "Adları çekiliş sırasına göre kopyala.",
     "copyPrompt": "Seçili adları kopyalayın.",
     "editWeights": "Tüm ağırlıkları düzenle",
-    "leaveWeights": "Ağırlıklı çarka yalnızca mevcut seçenekler ve ağırlıkları aktarılır. Saklamak istediğiniz sonuçları önce kaydedin. Devam edilsin mi?"
+    "leaveWeights": "Ağırlıklı çarka yalnızca mevcut seçenekler ve ağırlıkları aktarılır. Saklamak istediğiniz sonuçları önce kaydedin. Devam edilsin mi?",
+    "withoutWeights": "Ağırlıksız kullan",
+    "leaveSheet": "Çarka yalnızca yapıştırdığınız seçenekler ve ağırlıklar aktarılır. Çekiliş geçmişi aktarılmaz. Devam edilsin mi?",
+    "jumpWeights": "Düğmelere geç"
   },
   "ar": {
     "save": "راجع ترتيب السحب ووقته في السجل. احفظ بتنسيق Excel للاحتفاظ بالأصفار في بداية أرقام مثل 007. يمكنك أيضًا تنزيل ملف CSV.",
     "next": "استخدام القائمة في أداة أخرى",
-    "withWeights": "فتح العجلة بهذه الأوزان",
+    "withWeights": "فتح العجلة بالأوزان",
     "replaceFirst": "اختر استبدال القائمة لاستخدام العناصر والأوزان التي لصقتها للتو فقط.",
     "openWithout": "هل تريد فتح الأداة دون نقل القائمة؟",
     "copyNames": "نسخ الأسماء",
@@ -179,12 +218,15 @@
     "copyOrder": "نسخ الأسماء حسب ترتيب السحب.",
     "copyPrompt": "انسخ الأسماء المحددة.",
     "editWeights": "تعديل جميع الأوزان",
-    "leaveWeights": "ستنتقل الخيارات الحالية وأوزانها فقط إلى العجلة المرجّحة. احفظ أولاً النتائج التي تريد الاحتفاظ بها. هل تريد المتابعة؟"
+    "leaveWeights": "ستنتقل الخيارات الحالية وأوزانها فقط إلى العجلة المرجّحة. احفظ أولاً النتائج التي تريد الاحتفاظ بها. هل تريد المتابعة؟",
+    "withoutWeights": "استخدام بلا أوزان",
+    "leaveSheet": "سننقل الخيارات والأوزان التي لصقتها فقط إلى العجلة. لن ينتقل سجل السحوبات. هل تريد المتابعة؟",
+    "jumpWeights": "الانتقال إلى أزرار الإجراءات"
   },
   "hi": {
     "save": "इतिहास में ड्रॉ का क्रम और समय देखें। 007 जैसे नंबरों के शुरुआती शून्य बनाए रखने के लिए Excel में सेव करें। CSV भी डाउनलोड कर सकते हैं।",
     "next": "यह सूची दूसरे टूल में इस्तेमाल करें",
-    "withWeights": "इन भारों के साथ पहिया खोलें",
+    "withWeights": "भार वाला पहिया खोलें",
     "replaceFirst": "सिर्फ़ वे नाम और भार इस्तेमाल करने के लिए जिन्हें आपने अभी पेस्ट किया है, पुरानी सूची बदलने का विकल्प चुनें।",
     "openWithout": "क्या सूची ले जाए बिना यह टूल खोलें?",
     "copyNames": "नाम कॉपी करें",
@@ -192,12 +234,15 @@
     "copyOrder": "चुने गए नाम उसी क्रम में कॉपी करें।",
     "copyPrompt": "चयनित नाम कॉपी करें।",
     "editWeights": "सभी के भार बदलें",
-    "leaveWeights": "भार वाले पहिए पर सिर्फ़ मौजूदा विकल्प और उनके भार जाएँगे। जो नतीजे रखने हैं उन्हें पहले सहेज लें। आगे बढ़ें?"
+    "leaveWeights": "भार वाले पहिए पर सिर्फ़ मौजूदा विकल्प और उनके भार जाएँगे। जो नतीजे रखने हैं उन्हें पहले सहेज लें। आगे बढ़ें?",
+    "withoutWeights": "बिना भार के लगाएँ",
+    "leaveSheet": "पहिए पर सिर्फ़ चिपकाए गए विकल्प और उनके भार जाएँगे। पिछले नतीजे साथ नहीं जाएँगे। आगे बढ़ें?",
+    "jumpWeights": "बटन पर जाएँ"
   },
   "id": {
     "save": "Lihat urutan dan waktu undian di riwayat. Simpan dalam format Excel agar angka nol di depan nomor seperti 007 tetap ada. CSV juga tersedia.",
     "next": "Gunakan daftar ini di alat lain",
-    "withWeights": "Buka roda dengan bobot ini",
+    "withWeights": "Buka roda berbobot",
     "replaceFirst": "Pilih opsi untuk mengganti daftar jika ingin memakai hanya baris dan bobot yang baru ditempel.",
     "openWithout": "Buka alat ini tanpa membawa daftar?",
     "copyNames": "Salin nama",
@@ -205,12 +250,15 @@
     "copyOrder": "Salin nama sesuai urutan undian.",
     "copyPrompt": "Salin nama yang dipilih.",
     "editWeights": "Ubah semua bobot",
-    "leaveWeights": "Hanya pilihan saat ini dan bobotnya yang akan dibawa ke roda berbobot. Simpan dahulu hasil yang ingin Anda pertahankan. Lanjutkan?"
+    "leaveWeights": "Hanya pilihan saat ini dan bobotnya yang akan dibawa ke roda berbobot. Simpan dahulu hasil yang ingin Anda pertahankan. Lanjutkan?",
+    "withoutWeights": "Tanpa bobot",
+    "leaveSheet": "Hanya pilihan dan bobot yang ditempel yang akan dipindahkan ke roda. Riwayat undian tidak ikut dipindahkan. Lanjutkan?",
+    "jumpWeights": "Ke tombol tindakan"
   },
   "vi": {
     "save": "Xem thứ tự và thời gian quay trong lịch sử. Lưu dưới dạng Excel để giữ các số 0 đầu dãy như 007. Bạn cũng có thể tải tệp CSV.",
     "next": "Dùng danh sách này trong công cụ khác",
-    "withWeights": "Mở vòng quay với các trọng số này",
+    "withWeights": "Mở vòng quay có trọng số",
     "replaceFirst": "Chọn thay thế danh sách để chỉ dùng các mục và trọng số vừa dán.",
     "openWithout": "Mở công cụ mà không chuyển danh sách?",
     "copyNames": "Sao chép tên",
@@ -218,12 +266,15 @@
     "copyOrder": "Sao chép tên theo thứ tự bốc thăm.",
     "copyPrompt": "Sao chép các tên đã chọn.",
     "editWeights": "Chỉnh tất cả trọng số",
-    "leaveWeights": "Chỉ các mục hiện tại và trọng số tương ứng được chuyển sang vòng quay có trọng số. Hãy lưu trước các kết quả cần giữ. Tiếp tục?"
+    "leaveWeights": "Chỉ các mục hiện tại và trọng số tương ứng được chuyển sang vòng quay có trọng số. Hãy lưu trước các kết quả cần giữ. Tiếp tục?",
+    "withoutWeights": "Bỏ qua trọng số",
+    "leaveSheet": "Chỉ các lựa chọn và trọng số vừa dán được chuyển sang vòng quay. Lịch sử quay sẽ không được chuyển. Tiếp tục?",
+    "jumpWeights": "Đến các nút thao tác"
   },
   "th": {
     "save": "ดูอันดับและเวลาในประวัติ บันทึกเป็น Excel เพื่อเก็บเลขศูนย์นำหน้าในหมายเลขอย่าง 007 หรือดาวน์โหลดเป็น CSV ก็ได้",
     "next": "ใช้รายชื่อนี้กับเครื่องมืออื่น",
-    "withWeights": "เปิดวงล้อพร้อมค่าน้ำหนักเหล่านี้",
+    "withWeights": "เปิดวงล้อถ่วงน้ำหนัก",
     "replaceFirst": "เลือกแทนที่รายชื่อเดิมเพื่อใช้เฉพาะรายการและน้ำหนักที่เพิ่งวาง",
     "openWithout": "เปิดเครื่องมือโดยไม่โอนรายชื่อหรือไม่",
     "copyNames": "คัดลอกชื่อ",
@@ -231,6 +282,9 @@
     "copyOrder": "คัดลอกชื่อตามลำดับที่จับได้",
     "copyPrompt": "โปรดคัดลอกชื่อที่เลือก",
     "editWeights": "ปรับน้ำหนักทุกรายการ",
-    "leaveWeights": "ระบบจะย้ายเฉพาะรายการปัจจุบันและน้ำหนักไปยังวงล้อถ่วงน้ำหนัก โปรดบันทึกผลที่ต้องการเก็บไว้ก่อน ต้องการดำเนินการต่อไหม"
+    "leaveWeights": "ระบบจะย้ายเฉพาะรายการปัจจุบันและน้ำหนักไปยังวงล้อถ่วงน้ำหนัก โปรดบันทึกผลที่ต้องการเก็บไว้ก่อน ต้องการดำเนินการต่อไหม",
+    "withoutWeights": "ใช้โดยไม่ถ่วงน้ำหนัก",
+    "leaveSheet": "ระบบจะย้ายเฉพาะตัวเลือกและน้ำหนักที่วางไปยังวงล้อ โดยไม่ย้ายประวัติการสุ่ม ต้องการดำเนินการต่อไหม",
+    "jumpWeights": "ข้ามไปยังปุ่มดำเนินการ"
   }
 }

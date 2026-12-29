@@ -235,6 +235,36 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-sheet-dialog #rp-sheet-weighted:hover span{text-decoration:underline;text-underline-offset:4px}
 #rp-sheet-dialog :is(#rp-sheet-weighted,#rp-sheet-weighted-error)[hidden]{display:none!important}
 #rp-sheet-dialog #rp-sheet-weighted-error{color:#963b19}
+/* When a sheet has an explicit weight column, show the actual odds before
+   leaving the roster. Keep the ordinary paste available and unmistakable. */
+#rp-sheet-dialog[data-weights][open]{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:10px;max-height:min(94vh,calc(100dvh - 20px));padding:16px}
+#rp-sheet-dialog[data-weights]>:not(#rp-sheet-primary-row,#rp-sheet-extra){grid-column:1 / -1}
+#rp-sheet-dialog[data-weights]>div{min-width:0}
+#rp-sheet-dialog[data-weights] :is(#rp-sheet-primary-row,#rp-sheet-extra){display:flex;flex-direction:column;justify-content:flex-end}
+#rp-sheet-dialog[data-weights] select{margin:4px 0}
+#rp-sheet-dialog[data-weights] h2{margin-bottom:8px}
+#rp-sheet-dialog[data-weights] #rp-sheet-preview{padding:8px 10px;margin-top:4px}
+#rp-sheet-dialog #rp-jump-weights:not(:focus){position:absolute;width:1px;height:1px;min-height:0;padding:0;border:0;overflow:hidden;clip-path:inset(50%)}
+#rp-sheet-dialog #rp-jump-weights:focus{width:100%;margin-block:5px}
+#rp-sheet-dialog[data-weights] #rp-sheet-weighted-error{margin-top:5px;font-weight:550}
+#rp-sheet-dialog[data-weights] #rp-sheet-weighted{width:100%;margin:12px 0 0;background:#202d44;color:#fff;padding:10px 12px}
+#rp-sheet-dialog[data-weights] #rp-sheet-weighted:disabled{background:#e7ebf1;color:#52617a;cursor:default}
+#rp-sheet-dialog[data-weights] #rp-sheet-weighted:disabled span{text-decoration:none}
+#rp-sheet-dialog[data-weights] .rp-sheet-actions{padding-top:10px}
+#rp-sheet-dialog[data-weights] #rp-sheet-apply{color:#243550;background:white;border-color:#dce2ea;flex:2 1 auto}
+#rp-sheet-dialog[data-weights] #rp-sheet-cancel{flex:1 0 28%}
+#rp-sheet-weights{position:relative;overflow:auto;max-height:209px;scroll-padding-top:42px;margin-top:4px}
+#rp-sheet-weights table{width:100%;table-layout:fixed;border-spacing:0;line-height:1.4;text-align:start;font-size:14px;font-variant-numeric:tabular-nums}
+#rp-sheet-weights th,#rp-sheet-weights td{padding:3px 0;border:none;font-weight:590;text-align:inherit}
+#rp-sheet-weights thead th{background:#f4f6f9;color:#4e5e76;font-size:13px;position:sticky;top:0;z-index:1}
+#rp-sheet-weights th:nth-child(2){width:31%;text-align:center}
+#rp-sheet-weights th:last-child{width:32%;text-align:end}
+#rp-sheet-weights td:last-child{text-align:right}
+#rp-sheet-weights tbody th{overflow:hidden;white-space:nowrap;text-overflow:ellipsis;padding-inline-end:6px}
+#rp-sheet-weights input{display:block;box-sizing:border-box;width:100%;min-width:0;border-radius:7px;padding:6px 4px;min-height:36px;border:1px solid #cbd3df;background:white;color:inherit;font:inherit;font-size:16px;text-align:center}
+#rp-sheet-weights input[aria-invalid=true]{border-color:#ad441f;background:#fff7f3}
+#rp-sheet-weights input:focus{outline:2px solid #48678f;outline-offset:1px}
+[dir=rtl] #rp-sheet-weights td:last-child{text-align:left}
 :lang(ar) :is(#rp-next-tools a,#rp-sheet-weighted) svg:last-child{transform:scaleX(-1)}
 @media(max-width:760px){
   #rp-next-tools{flex:1 1 100%;gap:6px 16px}

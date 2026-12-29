@@ -40,17 +40,20 @@ function add(page,lang){
   const {first:from,last,prefix:head,skip,previous,omitted,ready,bounds,limit,prefixError,invalid:badNumber,empty}=require('./ticket-copy.json')[lang];
   const range={open:numberTitle,use,first:from,last,prefix:head,skip,previous,omitted,ready,bounds,limit,prefixError,invalid:badNumber,empty};
   const split=[...require('./wheel-split-copy.json')[lang],require('./seating-copy.json')[lang].apply];
-  const ui={lang,tiers,range,split,editWeights:t.editWeights,stay:require('./seating-copy.json')[lang].cancel,leaveWeights:t.leaveWeights,weightedName:w.nav,copyNames:t.copyNames,copied:t.copied,copyOrder:t.copyOrder,copyPrompt:t.copyPrompt,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
+  const weightSheet=Object.fromEntries(['weight','item','chance','range','invalid','invalidName','sameColumn','zero'].map(k=>[k,w[k]]));
+  const ui={lang,tiers,range,split,weightSheet,withWeights:t.withWeights,withoutWeights:t.withoutWeights,leaveSheet:t.leaveSheet,editWeights:t.editWeights,stay:require('./seating-copy.json')[lang].cancel,leaveWeights:t.leaveWeights,weightedName:w.nav,copyNames:t.copyNames,copied:t.copied,copyOrder:t.copyOrder,copyPrompt:t.copyPrompt,winner,columns,pending,replaceFirst:t.replaceFirst,openWithout:t.openWithout,csv:data.exportLabel,excel:r.export,error:r.error,
     weightLimit:w.invalid,nameLimit:w.invalidName,'weighted-wheel':w.range,'presentation-order':p.range};
   const jump=(route,symbol,name)=>`<a href="${base}${route}/">${icon(symbol,17)}<span>${esc(name)}</span>${icon('arrow-right',16)}</a>`;
   const nav=wrap('nav',`<nav id="rp-next-tools" aria-label="${esc(t.next)}">${jump('weighted-wheel','loader-pinwheel',w.nav)}${jump('presentation-order','timer',p.nav)}</nav>`);
   const js=wrap('js',`<script type="application/json" id="wheel-actions-copy">${JSON.stringify(ui).replaceAll('<','\\u003c')}</script>
 ${['pick-workbook','ticket-range','weighted-engine','draw-prizes','wheel-prizes','wheel-actions'].map(name=>`<script src="${asset('/assets/js/'+name+'.js')}"></script>`).join('\n')}`);
-  const sheet=wrap('sheet',`<button type="button" id="rp-sheet-weighted" hidden>${icon('loader-pinwheel',17)}<span>${esc(t.withWeights)}</span>${icon('arrow-right',16)}</button><p role="status" id="rp-sheet-weighted-error" hidden></p>`);
+  const odds=wrap('weighttable',`<button type="button" id="rp-jump-weights" hidden>${esc(t.jumpWeights)}</button><div id="rp-sheet-weights" hidden><table><thead><tr><th scope="col">${esc(w.item)}</th><th scope="col" id="rp-weight-col">${esc(w.weight)}</th><th scope="col">${esc(w.chance)}</th></tr></thead><tbody id="rp-weight-rows"></tbody></table></div>`);
+  const sheet=wrap('sheet',`<p role="status" id="rp-sheet-weighted-error" hidden></p><button type="button" id="rp-sheet-weighted" hidden>${icon('loader-pinwheel',17)}<span>${esc(t.withWeights)}</span>${icon('arrow-right',16)}</button>`);
   const out=html.replace('<section id="guide"',s=>nav+s)
+    .replace('<div id="rp-sheet-values"></div>',s=>s+odds)
     .replace('<div class="rp-sheet-actions">',s=>sheet+s)
     .replace('<script src="/assets/js/pick-wheel.js',s=>js+s);
-  for(const id of ['rp-next-tools','rp-sheet-weighted','wheel-actions-copy']){
+  for(const id of ['rp-next-tools','rp-sheet-weighted','rp-sheet-weights','wheel-actions-copy']){
     if(out.split('id="'+id+'"').length!==2)throw Error('Wheel actions '+id+' '+lang);
   }
   if(!ui.csv||!ui.nameLimit||!p.range||!ui.excel)throw Error('Wheel labels '+lang);

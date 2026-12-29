@@ -19,11 +19,11 @@ const tsv=matrix=>matrix.map(r=>r.map(v=>/["\t\n]/.test(v)?'"'+v.replaceAll('"',
 
 function exerciseTransfers(labels){
   const storage=new Map(),destinations=[],warnings=[],confirmations=[];
-  const node=()=>({setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},removeAttribute(k){delete this[k]},append(){},prepend(){},before(){},after(){},parentElement:{after(){}},children:[],contains:()=>true});
-  const parts=Object.fromEntries(['wheel-actions-copy','rp-bridge','export-history','rp-next-tools','rp-sheet-weighted','rp-sheet-weighted-error'].map(k=>[k,node()]));
+  const node=()=>({replaceChildren(){},textContent:'',dataset:{label:'Apply'},setAttribute(k,v){this[k]=v},getAttribute(k){return this[k]},removeAttribute(k){delete this[k]},append(){},prepend(){},before(){},after(){},parentElement:{after(){}},children:[],contains:()=>true});
+  const parts=Object.fromEntries(['wheel-actions-copy','rp-bridge','export-history','rp-next-tools','rp-sheet-weighted','rp-sheet-weighted-error','rp-weight-rows','rp-sheet-values','rp-sheet-weights','rp-sheet-apply','rp-jump-weights'].map(k=>[k,node()]));
   parts['wheel-actions-copy'].textContent=JSON.stringify(labels);
   const listen={},base='/',scope={clearTimeout,module:{},window:{RPWeighted:W},
-    document:{getElementById:k=>parts[k],createElement:node,addEventListener:(k,f)=>listen[k]=f},
+    document:{getElementById:k=>parts[k],createElement:node,createDocumentFragment:node,addEventListener:(k,f)=>listen[k]=f},
     sessionStorage:{setItem:(k,v)=>storage.set(k,v),removeItem:k=>storage.delete(k)},
     location:{origin:'https://example.test',assign:s=>destinations.push(s)}
   };
@@ -33,9 +33,26 @@ function exerciseTransfers(labels){
   const state={busy:false,history:[],entries:['007'],example:false};
   const panel=scope.window.RPWheelActions.attach({state,base,notify:x=>warnings.push(x),blocked:'unavailable'});
   const input={data:{rows:[['Name','Weight'],['A','3'],['B','2']]},primary:{value:'0'},prefix:{value:''},
-    skip:{checked:false},swap:{checked:false},isReplacement:false,dialog:{open:true,close(){this.open=false}}};
+    skip:{checked:false},swap:{checked:false},isReplacement:false,dialog:{...node(),open:true,close(){this.open=false}}};
   const action=parts['rp-sheet-weighted'],error=parts['rp-sheet-weighted-error'];
   const extra=panel.sheet(input);
+  A.equal(parts['rp-sheet-apply'].dataset.label,labels.withoutWeights);
+  A.ok(labels.withoutWeights&&labels.withWeights&&labels.leaveSheet);
+  for(const prop of ['weight','chance','item','zero','range','invalid','invalidName','sameColumn'])A.ok(labels.weightSheet[prop]);
+  const original=input.data.rows;
+  input.swap.checked=true;
+  for(const [rows,key] of [
+    [[['A','3'],['B','-2']],'invalid'],[[['B','1.123']],'invalid'],[[['B','']],'invalid'],
+    [[['B','0'],['A','0']],'zero'],[[['','5']],'invalidName'],[[['B','0'.repeat(70)+'1']],'invalid'],
+    [Array.from({length:201},()=>['B','1']),'range']
+  ]){
+    input.data.rows=[original[0],...rows];extra.update();
+    A.equal(error.hidden,false);A.ok(error.textContent.includes(labels.weightSheet[key]),key);
+    A.equal(action.disabled,true);action.onclick();A.equal(storage.size,0);
+  }
+  input.data.rows=original;input.prefix.value='1';extra.update();
+  A.equal(error.textContent,labels.weightSheet.sameColumn);A.equal(action.disabled,true);
+  input.prefix.value='';input.swap.checked=false;
   extra.update();A.equal(action.hidden,true);A.equal(error.textContent,labels.replaceFirst);
   action.onclick();A.equal(destinations.length,0);
   input.swap.checked=true;extra.update();A.equal(action.hidden,false);A.equal(error.hidden,true);
@@ -44,6 +61,7 @@ function exerciseTransfers(labels){
   A.deepEqual(destinations,['/weighted-wheel/']);
   A.deepEqual(JSON.parse(storage.get('rp:weighted-wheel:wheel')).data.rows,[{name:'A',weight:'3'},{name:'B',weight:'2'}]);
   A.equal(error.textContent,'');A.equal(action.hidden,true);A.equal(action.onclick,null);
+  A.equal(parts['rp-sheet-apply'].dataset.label,'Apply');
   const fresh=panel.sheet({...input,isReplacement:true,swap:{checked:false}});
   fresh.update();A.equal(action.hidden,false);fresh.close();
   storage.clear();
@@ -66,6 +84,13 @@ function exerciseTransfers(labels){
   approved=true;edit.onclick();A.equal(destinations.length,3);
   A.deepEqual(JSON.parse(storage.get('rp:weighted-wheel:wheel')).data.rows,[{name:'A',weight:'2'},{name:'B',weight:'1'}]);
   parts['rp-odds'].open=false;edit.onclick();A.equal(destinations.length,3);
+  approved=false;storage.clear();input.dialog.open=true;
+  const again=panel.sheet(input);again.update();
+  action.onclick();A.equal(confirmations.at(-1),labels.leaveSheet);A.equal(input.dialog.open,true);
+  A.equal(storage.size,0);A.equal(destinations.length,3);
+  approved=true;action.onclick();A.equal(destinations.length,4);A.equal(input.dialog.open,false);
+  A.deepEqual(JSON.parse(storage.get('rp:weighted-wheel:wheel')).data.rows,[{name:'A',weight:'3'},{name:'B',weight:'2'}]);
+  again.close();
 }
 
 // The back path has no fallback to a different wheel or an earlier visit.
@@ -154,7 +179,10 @@ async function main(){
       paths++;
     }
   }
-  for(const head of [['번호','이름'],['학번','이름','점수'],['ID','Name','Rank'],['Weight','가중치','Name'],['name'],[]])A.equal(F.sheetHeader(head),null);
+  for(const heading of ['ticket count','number of entries','응모 수','응모권 수','응모횟수','티켓 수','応募口数','抽奖次数','抽獎次數']){
+    A.deepEqual(F.sheetHeader([heading,'Name']),{name:1,weight:0});
+  }
+  for(const head of [['이름','응모권'],['Name','Ticket'],['ID','Name','Ticket number'],['이름','티켓번호'],['번호','이름'],['학번','이름','점수'],['ID','Name','Rank'],['Weight','가중치','Name'],['name'],[]])A.equal(F.sheetHeader(head),null);
   for(const body of [[['A','-1']],[['A','0']],[['','1']],[['A','1'],['B','']],[['A','3.123']],[['A','10001']],[['A'.repeat(81),'1']]]){
     A.equal(F.fromSheet([['항목','가중치'],...body],0,1),null);
   }

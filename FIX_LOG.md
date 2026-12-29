@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Preview and repair Excel weights before choosing a wheel
+
+- An invalid weight previously left only an unlabeled ordinary apply action. Show editable weights and per-row odds, focus the preview on the first invalid item, and distinguish the unweighted action. Retain explicit replacement and confirm before leaving a draw history. Restore the prior wheel on supported Back navigation.
+- Checked 162 browser views in 18 languages with 7,938 assertions, plus six real draw and return paths in five languages and blocked storage. The column, paste, transfer, file, wheel, library, build, SEO and ad readiness checks passed.
+
 ### Let hosts run charades and drawing rounds from the challenge wheel
 
 - Keep the original 12 challenges and both six-item selections. Add 12 distinct charades and 12 drawing prompts per language. Preserve the old links and QR codes. Let a host preview each list and apply it without spinning, or share the new built-in choices directly. Add a local optional 30 or 60 second clock on single draws and manually advanced rounds that hides the prompt until the host returns. Pause, resume, restart and expiry never draw or write history.
