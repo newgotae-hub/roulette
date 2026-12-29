@@ -1259,7 +1259,7 @@
     $('rp-sample').hidden=!!beforeExclusions||!!count&&!example;$('rp-sample').disabled=state.busy||example;
     shownRecord=null;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
-    library?.sync(state.raw);
+    library?.sync(state.raw,list);
     attendance?.sync();
     draw();sayStatus(example&&!weighted?L[9]:count?entrySummary(listed.size,count):'');
   }
@@ -1982,7 +1982,7 @@
     const key=el.id.replace(/-([a-z])/g,(_,s)=>s.toUpperCase());if(copy[key])el.textContent=copy[key];
   }
   history();setList([]);delete text.dataset.sheet;
-  let restored=false;
+  let restored=false,presetSettings;
   const wheelIO={
     isPreset:()=>library?.pristine(),
     rosterLabels:{entries:entryLabel,tickets:ticketLabel,results:copy.historyTitle},
@@ -1997,9 +1997,10 @@
       before:beforeExclusions,names:state.raw,history:state.history,lastDraw,sound:sound.checked,example:state.example,settings:{
       duplicates:dup.checked,exclude:exclude.checked,seconds:Number($('spin-duration').value),palette:state.palette
     }}),
-    apply:({settings,names,before,angle,batch,run,history:past,lastDraw:serial,sound:soundOn,example=false})=>{
+    apply:({settings,names,before,angle,batch,run,history:past,lastDraw:serial,sound:soundOn,example=false,preset=false})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
+      if(preset){presetSettings=settings;return}
       restored=true;
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
@@ -2059,7 +2060,7 @@
     exclude.checked=true;
     setList(lesson.names);
   }
-  library=collection?.mount({...wheelIO,readRecord:()=>detail.open?openedRecord:null,storageError,palettes,drawTheme,restored:restored||!!planned||!!lesson,
+  library=collection?.mount({...wheelIO,presetSettings,readRecord:()=>detail.open?openedRecord:null,storageError,palettes,drawTheme,restored:restored||!!planned||!!lesson,
     absentCount:()=>attendance?.snapshot()?.away.size||0,defaultList:copy.textareaPlaceholder,screenTitle:$('hero-title').textContent,
     copyText:actionsCopy.copyPrompt,copyOK:actionsCopy.copied,limit:$('rpf-dialog')?.dataset.limit||storageError});
   if(lesson){

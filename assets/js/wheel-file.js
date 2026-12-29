@@ -79,15 +79,22 @@
     }else if(data.history.slice(start).some(row=>row.prize))return;
     return {before,manual:run.manual,example:run.example===true,tiers:tiers.length?tiers:undefined};
   }
-  function languageCopy(storage,locale,now){
+  function languageCopy(storage,locale,now,destination){
     const raw=storage.getItem(KEY);if(!raw)return null;
     storage.removeItem(KEY);
-    return parseSnapshot(raw,locale,now);
+    return parseSnapshot(raw,locale,now,destination);
   }
-  function parseSnapshot(raw,locale,now){
+  function parseSnapshot(raw,locale,now,destination){
     try{
       const obj=JSON.parse(raw);
       if(!obj||obj.locale!==locale||!Number.isSafeInteger(obj.saved)||obj.saved>now||now-obj.saved>TTL)return null;
+      if(obj.preset!==undefined){
+        // Public options are translated at the destination. Do not import
+        // entries, history or anything else in a settings-only handoff.
+        const settings=settingsOnly(obj.settings);
+        if(!destination||obj.preset!==destination||!settings||typeof obj.sound!=='boolean')return null;
+        return {preset:true,settings,sound:obj.sound};
+      }
       const data=obj.json===null?{}:unpack(obj.json);
       if(!data)return null;
       // A session-only checkpoint is never part of pack() or a user file.
@@ -210,8 +217,14 @@
       if(!a||a.origin!==location.origin||e.defaultPrevented||e.metaKey||e.ctrlKey||
          e.altKey||e.shiftKey||e.button!==0||a.target&&a.target!=='_self')return;
       if(!active()){e.preventDefault();e.stopPropagation();return}
-      // An untouched preset is public. Let the destination render its own translated pool.
-      if(isPreset?.()){try{sessionStorage.removeItem(KEY)}catch{}return}
+      if(isPreset?.()){
+        const {settings,sound}=read();
+        try{
+          sessionStorage.removeItem(KEY);
+          sessionStorage.setItem(KEY,JSON.stringify({locale:a.hreflang,saved:Date.now(),preset:a.pathname+a.hash,settings,sound}));
+        }catch{} // A public preset can still load without tab storage.
+        return;
+      }
       const snap=read(),hasList=!!(snap.names.length||snap.history.length);
       try{
         const json=hasList?pack(snap,true):null;
@@ -231,7 +244,7 @@
       }
     },true);
     let data;
-    try{data=languageCopy(sessionStorage,lang,Date.now())}catch{}
+    try{data=languageCopy(sessionStorage,lang,Date.now(),location.pathname+location.hash)}catch{}
     if(data)apply(data);
     return {lock(busy){toggle.disabled=busy}};
   }

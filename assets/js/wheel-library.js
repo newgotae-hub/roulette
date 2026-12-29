@@ -49,14 +49,16 @@
     if(!w)detail.append(make('p',u[10]));
     detail.append(field,copy,status);d.append(detail);
   }
-  function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored,rosterLabels,readRecord}){
+  function mount({read,apply,locked,absentCount,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored,presetSettings,rosterLabels,readRecord}){
     const menu=$('wc-menu'),variant=$('wc-variant'),open=$('wc-library'),title=$('hero-title');
     const numberTool=w?.slug==='number-wheel'||w?.slug==='student-picker';
     const baseTitle=title.textContent,roster=$('participant-list');
     const langLinks=Array.from(document.querySelectorAll('#rp-languages a[hreflang]'));
     const safeLink=a=>a.getAttribute('href').split('#')[0];
     const note=$('hero-subtitle'),lead=note.textContent;
-    let publicIndex=-1;
+    // A typed, saved or imported list can exactly match a built-in set.
+    // Only choose() can mark the actual roster as public.
+    let publicIndex=-1,prepared;
     const pristine=()=>publicIndex>=0&&!read().history.length;
     const confirmReplace=()=>{
       const r=read();
@@ -106,9 +108,12 @@
     }
     const countryOdds=w?.codes?JSON.parse($('rp-copy').textContent).odds[0]:null;
     const percent=countryOdds&&new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2});
-    function sync(names){
+    function sync(names,source){
       const away=absentCount();
-      publicIndex=w&&!away?w.sets.findIndex(s=>s.length===names.length&&s.every((a,i)=>a===names[i])):-1;
+      // Toggling duplicate entries copies the same raw roster.
+      if(prepared&&source===prepared)prepared=names;
+      if(away||prepared!==names)prepared=undefined;
+      publicIndex=prepared?sharedIndex:-1;
       const pool=countryOdds&&names.length&&names.length<=w.sets[0].length&&
         names.every(n=>Object.hasOwn(w.codes,n))&&new Set(names).size===names.length;
       if(variant){
@@ -121,7 +126,8 @@
           meal.setAttribute('aria-label',mealAction+' · '+w.titles[to]);
         }
         if(w?.codes)custom.textContent=pool&&publicIndex<0?names.length+' / '+w.sets[0].length:m[12];
-        if(lastRange&&lastRange.names!==read().names)lastRange=undefined;
+        if(lastRange&&lastRange.names===source)lastRange.names=names;
+        if(lastRange&&lastRange.names!==names)lastRange=undefined;
         rangeControls();
       }
       if(w){
@@ -141,6 +147,7 @@
           }
         }else if(matches||names.length)note.textContent=matches?lead:defaultList;
         if(matches)roster.dataset.example='1';
+        else if(!read().example)delete roster.dataset.example;
       }
     }
     function updateLinks(){
@@ -153,8 +160,11 @@
       if(!Number.isInteger(i)||!w.sets[i])return;
       const s=read();
       apply({names:w.sets[i],history:[],settings:settings||{...s.settings,exclude:w.exclude,duplicates:true}});
+      const current=read().names;
+      if(current===s.names)return;
+      prepared=current;
       sharedIndex=i;
-      sync(w.sets[i]);
+      sync(current);
     }
     const countries=w?.codes&&window.RPWheelCountries?.({
       w,lang,make,btn,modal,closeLabel,read,apply,choose,locked,confirmReplace
@@ -215,7 +225,7 @@
         choose(i);
       };
       const initial=/^#set-([1-6])$/.exec(location.hash)?.[1];
-      if(!restored)choose(initial&&w.sets[initial]?Number(initial):0);
+      if(!restored)choose(initial&&w.sets[initial]?Number(initial):0,presetSettings);
       else sync(read().names);
       window.addEventListener('hashchange',()=>{
         if(location.hash&&!/^#set-[1-6]$/.test(location.hash))return;

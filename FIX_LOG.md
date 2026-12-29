@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Keep personally entered wheels private when they match a built-in set
+
+- Track explicitly chosen presets by roster identity. Protect identical manual, pasted, file and saved lists from implicit replacement, reset, changed languages or showing a name by default on a result image. Carry only settings and sound to the matching translated public route in a one-use tab handoff.
+- Chrome: 72 language routes with 1,073 checks and 72 additional runs with 1,307 privacy and settings checks. Five former failures now pass all 76 assertions. Meal switch 780 checks. Validated preset, file, ticket, ring, transfer, GA4, ad readiness, local search and SEO checks.
+
 ### Keep the latest 100 results in place for long draws
 
 - Prepend one winner and drop the oldest visible row when the same first page is still open. Rebuild on search, paging, undo and empty histories. Cache common wheel labels once per page.

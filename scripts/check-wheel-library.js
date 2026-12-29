@@ -12,6 +12,35 @@ function data(html,id){
   A.equal(html.split(marker).length,2,id);
   return JSON.parse(html.split(marker)[1].split('</script>')[0]);
 }
+// A manual copy of a public set must never gain the "replace on paste"
+// or "show on image" defaults. Exercise the actual chooser and sync code.
+{
+  const lib=read('assets/js/wheel-library.js');
+  const between=(start,end)=>{
+    const a=lib.indexOf(start),b=lib.indexOf(end,a+1);
+    A.ok(a>=0&&b>a,start);return lib.slice(a,b);
+  };
+  const w={sets:[[1,2],[1,2,3],[4,5,6]].map(list=>list.map(String)),exclude:false};
+  const roster={dataset:{}};
+  let names=[];
+  const flow=require('node:vm').runInNewContext([
+    'let sharedIndex=0;',
+    between('    let publicIndex=', '    const confirmReplace='),
+    between('    function sync(names','    function updateLinks('),
+    between('    function choose(i,','    const countries='),
+    '({choose,sync,pristine,shared:()=>sharedIndex})'
+  ].join('\n'),{w,roster,note:{},lead:'',defaultList:'',variant:null,countryOdds:null,
+    read:()=>({names,history:[],settings:{}}),apply:data=>{names=data.names.slice()},
+    updateLinks(){},absentCount:()=>0});
+  for(let i=0;i<w.sets.length;i++){
+    flow.choose(i);
+    A.equal(flow.pristine(),true);A.equal(flow.shared(),i);A.equal(roster.dataset.example,'1');
+    const previous=names;names=names.slice();flow.sync(names,previous);
+    A.equal(flow.pristine(),true);A.equal(flow.shared(),i);
+    names=w.sets[i].slice();flow.sync(names);
+    A.equal(flow.pristine(),false);A.equal(flow.shared(),0);A.equal(roster.dataset.example,undefined);
+  }
+}
 let count=0,sets=0;
 const widgetJS=read('assets/js/wheel-embed.js');
 A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(widgetJS));

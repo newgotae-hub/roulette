@@ -65,6 +65,19 @@ for(const lang of langs){
   for(const key of ['rpf-dialog','rpf-toggle','wheel-file-ui','rpf-tickets','rpf-next-tickets'])assert.equal(html.split('id="'+key+'"').length,2);
   for(const file of ['css/pick-wheel.css','js/wheel-file.js','js/pick-wheel.js'])assert.ok(html.includes(asset('/assets/'+file)));
   assert.ok(html.indexOf('js/wheel-file.js')<html.indexOf('js/pick-wheel.js'));
+  const route=base+'food-wheel/#set-2';
+  const preset={locale:lang,saved:100,preset:route,settings,sound:false};
+  for(const patch of [{},{json:raw,before:{names},example:true},{settings:{...settings,foo:1}}]){
+    storage.v=JSON.stringify({...preset,...patch});
+    assert.deepEqual(languageCopy(storage,lang,101,route),{preset:true,settings,sound:false});
+    assert.equal(languageCopy(storage,lang,101,route),null);
+  }
+  for(const patch of [{preset:base+'food-wheel/'},{preset:null},{saved:102},{sound:'false'},{settings:{...settings,seconds:60}}]){
+    storage.v=JSON.stringify({...preset,...patch});
+    assert.equal(languageCopy(storage,lang,101,route),null);
+  }
+  storage.v=JSON.stringify(preset);
+  assert.equal(languageCopy(storage,lang,101+TTL,route),null);
   for(const at of [0,TTL,TTL+1,-1]){
     storage.v=JSON.stringify({locale:lang,json:raw,saved:100});
     assert.deepEqual(languageCopy(storage,lang,100+at),at>=0&&at<=TTL?init:null);
