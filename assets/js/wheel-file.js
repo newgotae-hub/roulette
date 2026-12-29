@@ -82,6 +82,7 @@
   function languageCopy(storage,locale,now,destination){
     const raw=storage.getItem(KEY);if(!raw)return null;
     storage.removeItem(KEY);
+    if(!destination)return null;
     return parseSnapshot(raw,locale,now,destination);
   }
   function parseSnapshot(raw,locale,now,destination){
@@ -95,6 +96,10 @@
         if(!destination||obj.preset!==destination||!settings||typeof obj.sound!=='boolean')return null;
         return {preset:true,settings,sound:obj.sound};
       }
+      // Language switches can be interrupted. Only the requested wheel
+      // and its exact public fragment may consume a private handoff. The
+      // separate Back checkpoint supplies neither destination field.
+      if(obj.destination!==destination)return null;
       const data=obj.json===null?{}:unpack(obj.json);
       if(!data)return null;
       // A session-only checkpoint is never part of pack() or a user file.
@@ -227,9 +232,10 @@
       }
       const snap=read(),hasList=!!(snap.names.length||snap.history.length);
       try{
+        sessionStorage.removeItem(KEY);
         const json=hasList?pack(snap,true):null;
         if(hasList&&!json)throw Error('limits');
-        const packet={locale:a.hreflang,saved:Date.now(),json,batch:snap.batch,angle:snap.angle,sound:snap.sound,example:snap.example,
+        const packet={locale:a.hreflang,destination:a.pathname+a.hash,saved:Date.now(),json,batch:snap.batch,angle:snap.angle,sound:snap.sound,example:snap.example,
           settings:hasList?undefined:snap.settings};
         // Prefer the active list if the extra restore point exceeds tab storage.
         if(snap.run){

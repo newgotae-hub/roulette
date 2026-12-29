@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Match each private language transfer to its wheel and public fragment
+
+- Canceling a locale navigation left a 90-second window in which a different wheel in that locale could take over the old roster. Bind the one-use packet to the requested path and fragment, discard it on mismatches, and keep separate Back restoration and saved files unchanged. No query parameters or new tracking.
+- Reproduced all 6 wrong restores on an interrupted language switch before this change. Chrome checked 36 matching navigations and 36 interrupted paths across all 18 languages with 504 assertions. The file suite now includes 756 destination combinations in addition to the existing session checks. Wheel, Excel, SEO, analytics and ad readiness tests passed.
+
 ### Load only the current wheel language at startup
 
 - Read wheel control labels and sample names from the localized page instead of shipping and splitting parallel dictionaries in the shared script. Keep a fallback for older cached pages. The embed generator now uses the same source and all 18 widgets remain byte-identical.

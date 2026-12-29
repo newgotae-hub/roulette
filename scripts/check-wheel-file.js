@@ -1,6 +1,6 @@
 'use strict';
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {pack,unpack,validate,rosterSummary,languageCopy,TTL,MAX_BYTES,KEY}=require('../assets/js/wheel-file');
+const {pack,unpack,validate,rosterSummary,languageCopy,parseSnapshot,TTL,MAX_BYTES,KEY}=require('../assets/js/wheel-file');
 const {ALL_LOCALES:langs}=require('./legal-shared'),{prefix,asset,esc}=require('./event-page');
 const strings=require('./wheel-file-copy.json');
 const names=['001','김 민준','A, B','A / B','B & C','01','001','Élise','أحمد','=SUM(1,2)','צ','🦉','<img src=x>'];
@@ -78,53 +78,62 @@ for(const lang of langs){
   }
   storage.v=JSON.stringify(preset);
   assert.equal(languageCopy(storage,lang,101+TTL,route),null);
-  for(const at of [0,TTL,TTL+1,-1]){
-    storage.v=JSON.stringify({locale:lang,json:raw,saved:100});
-    assert.deepEqual(languageCopy(storage,lang,100+at),at>=0&&at<=TTL?init:null);
-    assert.equal(languageCopy(storage,lang,100+at),null);
+  const source={locale:lang,saved:100,json:raw};
+  const destinations=[base,base+'#wheel-021-034',base+'food-wheel/',route,base+'food-wheel/#set-3'];
+  for(const from of [...destinations,null,undefined])for(const to of [...destinations,undefined]){
+    storage.v=JSON.stringify({...source,destination:from});
+    assert.deepEqual(languageCopy(storage,lang,101,to),to&&to===from?init:null);
+    assert.equal(storage.v,undefined);
   }
-  storage.v=JSON.stringify({locale:lang,json:raw,saved:100,sound:false});
-  const handoff=languageCopy(storage,lang,101);
+  assert.deepEqual(parseSnapshot(JSON.stringify(source),lang,101),init); // exact Back return
+  assert.equal(parseSnapshot(JSON.stringify({...source,destination:route}),lang,101),null);
+  for(const at of [0,TTL,TTL+1,-1]){
+    storage.v=JSON.stringify({locale:lang,destination:base,json:raw,saved:100});
+    assert.deepEqual(languageCopy(storage,lang,100+at,base),at>=0&&at<=TTL?init:null);
+    assert.equal(languageCopy(storage,lang,100+at,base),null);
+  }
+  storage.v=JSON.stringify({locale:lang,destination:base,json:raw,saved:100,sound:false});
+  const handoff=languageCopy(storage,lang,101,base);
   assert.equal(handoff.sound,false);assert.equal(pack(handoff,true),raw);
   assert.equal(unpack(JSON.stringify({...init,sound:true})).sound,undefined);
-  storage.v=JSON.stringify({locale:lang,json:null,saved:100,sound:false});
-  assert.deepEqual(languageCopy(storage,lang,101),{sound:false});
+  storage.v=JSON.stringify({locale:lang,destination:base,json:null,saved:100,sound:false});
+  assert.deepEqual(languageCopy(storage,lang,101,base),{sound:false});
   for(const angle of [0,42.12345,359.999,null,-1,360,'42']){
-    storage.v=JSON.stringify({locale:lang,json:raw,saved:100,angle});
-    const result=languageCopy(storage,lang,101);
+    storage.v=JSON.stringify({locale:lang,destination:base,json:raw,saved:100,angle});
+    const result=languageCopy(storage,lang,101,base);
     assert.equal(result.angle,angle===null||typeof angle==='number'&&angle>=0&&angle<360?angle:undefined);
     assert.equal(pack(result,true),raw);
   }
   const batch={start:1,size:2,goal:3};
   for(const value of [batch,{...batch,start:-1},{...batch,size:0},{...batch,goal:1},{...batch,start:history.length},{...batch,size:1.5}]){
-    storage.v=JSON.stringify({locale:lang,json:raw,saved:100,batch:value});
-    const current=languageCopy(storage,lang,101);
+    storage.v=JSON.stringify({locale:lang,destination:base,json:raw,saved:100,batch:value});
+    const current=languageCopy(storage,lang,101,base);
     assert.deepEqual(current.batch,value===batch?batch:undefined);
     assert.equal(pack(current,true),raw);
   }
   const before={names:[...names,'Excluded entry'],example:false};
-  storage.v=JSON.stringify({locale:lang,json:raw,saved:100,before});
-  const restored=languageCopy(storage,lang,101);
+  storage.v=JSON.stringify({locale:lang,destination:base,json:raw,saved:100,before});
+  const restored=languageCopy(storage,lang,101,base);
   assert.deepEqual(restored.before,before);
   assert.equal(pack(restored,true),raw);
   assert.equal(pack(restored,false).includes('Excluded entry'),false);
   assert.equal(unpack(JSON.stringify({...init,before})).before,undefined);
-  storage.v=JSON.stringify({locale:lang,json:null,saved:100,settings,before});
-  assert.deepEqual(languageCopy(storage,lang,101),{settings,names:[],history:[],before});
-  storage.v=JSON.stringify({locale:lang,json:raw,saved:100,before:{names:[...names,'  ']}});
-  assert.equal(languageCopy(storage,lang,101).before,undefined);
+  storage.v=JSON.stringify({locale:lang,destination:base,json:null,saved:100,settings,before});
+  assert.deepEqual(languageCopy(storage,lang,101,base),{settings,names:[],history:[],before});
+  storage.v=JSON.stringify({locale:lang,destination:base,json:raw,saved:100,before:{names:[...names,'  ']}});
+  assert.equal(languageCopy(storage,lang,101,base).before,undefined);
   const run={manual:true,before:true,tiers:[{name:'Gold',count:1},{name:'Silver',count:2}]};
-  const pausedRun={locale:lang,saved:100,batch:{start:0,size:1,goal:3},before:{names:['A','B','A','C']},
+  const pausedRun={locale:lang,destination:base,saved:100,batch:{start:0,size:1,goal:3},before:{names:['A','B','A','C']},
     json:pack({settings,names:['B','C'],history:[{name:'A',time:'09:00',prize:'Gold'}]},true)};
   for(const candidate of [run,{...run,before:['A','C','B']},{...run,tiers:[]},{...run,tiers:[{name:'Other',count:3}]},{...run,manual:1},{...run,tiers:[{name:'Gold',count:1.5}]}]){
     storage.v=JSON.stringify({...pausedRun,run:candidate});
-    const restoredRun=languageCopy(storage,lang,101);
+    const restoredRun=languageCopy(storage,lang,101,base);
     assert.equal(!!restoredRun.run,candidate===run);
     if(restoredRun.run)assert.equal(restoredRun.run.before,restoredRun.before.names);
     assert.equal(pack(restoredRun,true),pausedRun.json);
     assert.equal(storage.v,undefined);
   }
-  storage.v=JSON.stringify({locale:'invalid',json:raw,saved:100});
-  assert.equal(languageCopy(storage,lang,100),null);assert.equal(storage.v,undefined);
+  storage.v=JSON.stringify({locale:'invalid',destination:base,json:raw,saved:100});
+  assert.equal(languageCopy(storage,lang,100,base),null);assert.equal(storage.v,undefined);
 }
 console.log('Wheel session files',{runs,langs:langs.length,large:wide.length});
