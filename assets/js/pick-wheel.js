@@ -4,6 +4,7 @@
   const {lang, icon, base, names: toolNames} = window.RPick;
   const $ = id=>document.getElementById(id);
   const copy=JSON.parse($('rp-copy').textContent);
+  const actionsCopy=JSON.parse($('wheel-actions-copy').textContent);
   const labels={
     ko:'민준 서연 지훈 하윤 도윤 수아 예준 지우|이름이나 항목 추가|추가|여러 개 입력|섞기|추첨 설정|색상 변경|전체 삭제|닫기|예시 명단|명단 편집|한 장 제외|한 번 더|이 명단으로 팀 나누기|명단을 모두 지울까요?|돌리는 중|예시 불러오기|항목 삭제|명단을 붙여넣으세요|추첨 완료|남은 응모권 {count}장|같은 이름이 또 뽑힐 수 있어요.|당첨 내역 보기',
     en:'Alex Mia Jamie Noah Luna Kai Ella Max|Add a name or choice|Add|Bulk edit|Shuffle|Settings|Change colors|Clear all|Close|Sample list|Edit entries|Remove one entry|Spin again|Use this list for teams|Clear all entries?|Spinning|Try a sample|Delete entry|Paste a list|Draw complete|Entries left · {count}|This name can win again.|View draw history',
@@ -596,6 +597,13 @@
     if(shownRecord&&state.history.at(-1)===shownRecord.entry&&items.includes(shownRecord.entry))showSingleWinner(shownRecord.entry,shownRecord.excluded);
     log.querySelector('[data-index="'+restored+'"]')?.lastElementChild?.focus();
   };
+  function canPrependWinner(pane,size){
+    // Rows on page one retain their record indices when a draw is appended.
+    // A search, an older page or the empty state needs a fresh first page.
+    return matched===null&&page===0&&size>1&&
+      pane.childElementCount===Math.min(size-1,pageSize)&&
+      pane.firstElementChild?.dataset.index===String(size-2);
+  }
   function history(newWinner=false,restoreAt=null){
     if(!newWinner)syncBatch();
     back.hidden=!removals.length;
@@ -603,12 +611,11 @@
     log.tabIndex=state.history.length?0:-1;
     if(records)records.hidden=!state.history.length;
     const pane=log;
-    // A filtered view can have one empty-state element and no winner rows.
-    // Never reuse its DOM when a new draw clears that filter.
+    const appendOnly=newWinner&&canPrependWinner(pane,state.history.length);
     const unfiltered=matched===null;
     if(newWinner||!state.history.length){query.value='';page=0}
     const awards=state.history.length>1&&state.history.some(row=>row.prize);
-    const prompt=awards?searchName+' · '+JSON.parse($('wheel-actions-copy').textContent).tiers.prize:searchName;
+    const prompt=awards?searchName+' · '+actionsCopy.tiers.prize:searchName;
     query.placeholder=prompt;query.setAttribute('aria-label',copy.historyTitle+' · '+prompt);
     tools.hidden=state.history.length<=10&&!query.value&&!awards;
     log.classList.toggle('rp-many-wins',lastDraw>=1000);
@@ -651,7 +658,6 @@
       ranges.selectedIndex=page;
     }
     const end=size-page*pageSize,start=Math.max(0,end-pageSize);
-    const appendOnly=newWinner&&unfiltered&&size>1&&size<=pageSize&&pane.childElementCount===size-1;
     if(!appendOnly)pane.replaceChildren();
     $('rp-wins').textContent=state.history.length;
     updateExports();
@@ -690,8 +696,10 @@
       if(newWinner&&i===state.history.length-1)row.classList.add('rp-new-record');
       pane.prepend(row);
     };
-    if(appendOnly)addRow(state.history.at(-1),state.history.length-1);
-    else for(let j=start;j<end;j++){
+    if(appendOnly){
+      if(size>pageSize)pane.lastElementChild.remove();
+      addRow(state.history.at(-1),state.history.length-1);
+    }else for(let j=start;j<end;j++){
       const index=indices?indices[j]:j;
       addRow(state.history[index],index);
     }
@@ -1081,7 +1089,7 @@
   undoPaste.setAttribute('aria-keyshortcuts','Control+Z Meta+Z');
   $('rp-import').append(undoPaste);
   let lastInput=null,pasteCheckpoint=null;
-  const splitText=JSON.parse($('wheel-actions-copy').textContent).split;
+  const splitText=actionsCopy.split;
   const splitOpen=document.createElement('button');
   splitOpen.type='button';splitOpen.id='rp-split';splitOpen.hidden=true;
   splitOpen.textContent=splitText[0];splitOpen.setAttribute('aria-haspopup','dialog');
@@ -1256,7 +1264,7 @@
     draw();sayStatus(example&&!weighted?L[9]:count?entrySummary(listed.size,count):'');
   }
   // The empty roster can be filled without writing over a pasted sheet.
-  const rangeCopy=JSON.parse($('wheel-actions-copy').textContent).range;
+  const rangeCopy=actionsCopy.range;
   const rangeOpen=document.createElement('button');
   rangeOpen.id='rp-numbers';rangeOpen.type='button';
   rangeOpen.setAttribute('aria-haspopup','dialog');
@@ -1305,7 +1313,7 @@
     share.id='rp-number-link';share.type='button';share.setAttribute('aria-live','polite');
     fallback.id='rp-number-url';fallback.readOnly=true;fallback.dir='ltr';fallback.hidden=true;
     use.after(share,fallback);
-    const copied=JSON.parse($('wheel-actions-copy').textContent).copied;
+    const copied=actionsCopy.copied;
     let url='',revision=0;
     function updateLink(first,last){
       revision++;fallback.hidden=true;fallback.value='';url='';
@@ -1431,7 +1439,7 @@
     if(state.busy||!exportCount())return;
     const selected=exportRows(),awards=selected.some(row=>row.prize);
     const header=[lang==='ko'?'순번':'#',copy.rosterTitle,timeLabel];
-    if(awards)header.push(JSON.parse($('wheel-actions-copy').textContent).tiers.prize);
+    if(awards)header.push(actionsCopy.tiers.prize);
     const rows=[header,...selected.map(({name,time,draw,prize},i)=>[draw??i+1,name,time,...(awards?[prize||'']:[])])];
     const csv=rows.map(row=>row.map(x=>'"'+String(x).replace(/^(?=[\t\r\n]|\s*[=+\-@＝＋－＠])/u,"'").replace(/"/g,'""')+'"').join(',')).join('\r\n');
     const a=document.createElement('a');a.download='randomly-pick-'+Date.now()+'.csv';a.href=URL.createObjectURL(new Blob(['\ufeff',csv],{type:'text/csv;charset=utf-8'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
@@ -1768,7 +1776,7 @@
   };
   $('rp-series-excel').onclick=()=>{
     if(!completed)return;
-    const t=JSON.parse($('wheel-actions-copy').textContent);
+    const t=actionsCopy;
     try{
       const sheet=nextTools.workbook(completed.rows.map(({name,time,prize})=>({name,time,prize})),t);
       window.PickWorkbook.download(sheet,'randomly-pick-series-'+Date.now());
@@ -2051,7 +2059,6 @@
     exclude.checked=true;
     setList(lesson.names);
   }
-  const actionsCopy=JSON.parse($('wheel-actions-copy').textContent);
   library=collection?.mount({...wheelIO,readRecord:()=>detail.open?openedRecord:null,storageError,palettes,drawTheme,restored:restored||!!planned||!!lesson,
     absentCount:()=>attendance?.snapshot()?.away.size||0,defaultList:copy.textareaPlaceholder,screenTitle:$('hero-title').textContent,
     copyText:actionsCopy.copyPrompt,copyOK:actionsCopy.copied,limit:$('rpf-dialog')?.dataset.limit||storageError});

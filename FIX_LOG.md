@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Keep the latest 100 results in place for long draws
+
+- Prepend one winner and drop the oldest visible row when the same first page is still open. Rebuild on search, paging, undo and empty histories. Cache common wheel labels once per page.
+- Chrome: 500 checks across 18 languages and 49 draws, plus 130 on matched desktop, tablet and phone runs. Four repeated updates over 100 records created 4 rows instead of 400. Verified detail, undo, search and the 10,000th draw. Ring, files, Excel, prizes, GA4, localized pages, SEO and ad readiness passed.
+
 ### Preview one-line Excel text and distinguish adding from replacing
 
 - The paste button can review space, pipe and other ambiguous breaks before inserting a single line. Keep a cell intact by default for a space or pipe. When appending, report the resulting distinct and ticket counts, and do not change the old list until confirmation.

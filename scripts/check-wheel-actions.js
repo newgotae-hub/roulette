@@ -14,6 +14,19 @@ const read=f=>fs.readFileSync(f,'utf8');
     const a=src.indexOf(start),b=src.indexOf(end,a+1);
     A.ok(a>=0&&b>a,start);return src.slice(a,b);
   };
+  const context={page:0,pageSize:100,matched:null};
+  const canAdd=vm.runInNewContext(fragment('  function canPrependWinner(', '  function history(')+';canPrependWinner',context);
+  for(const size of [2,10,100,101,102,201,10000]){
+    const pane={childElementCount:Math.min(100,size-1),firstElementChild:{dataset:{index:String(size-2)}}};
+    A.equal(canAdd(pane,size),true);
+    context.page=1;A.equal(canAdd(pane,size),false);context.page=0;
+    for(const indices of [[],[0]]){context.matched=indices;A.equal(canAdd(pane,size),false)}
+    context.matched=null;
+    A.equal(canAdd({...pane,childElementCount:pane.childElementCount-1},size),false);
+    A.equal(canAdd({...pane,firstElementChild:{dataset:{}}},size),false);
+  }
+  A.equal(canAdd({childElementCount:1},1),false);
+
   let down,spins=0,hit=true,opened=false;
   const button={getBoundingClientRect:()=>({top:0,left:0,width:44,height:44}),contains:el=>el===button};
   const state={busy:false,example:false,entries:['A','B']};
