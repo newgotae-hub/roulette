@@ -1,0 +1,33 @@
+/* Loaded only by the color wheel. The wheel itself keeps its usual controls. */
+#wc-tools #wc-color-open{font-size:13px;font-weight:650;gap:6px;min-width:44px;color:#263f61}
+#wc-tools #wc-color-open[hidden]{display:none}
+#wc-color-open::before{content:"";width:15px;height:17px;border-radius:4px;background:linear-gradient(90deg,#267b77 33.33%,#e0ac44 33.33% 66.67%,#c16054 66.67%)}
+#wc-spectrum{width:min(505px,calc(100% - 24px));font-variant-numeric:tabular-nums}
+#wc-spectrum button{min-height:44px}
+#wc-palette{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:16px 0 6px}
+.wc-tone{display:grid;justify-items:stretch;min-width:0}
+.wc-tone button{position:relative;padding:0;border-radius:9px}
+.wc-tone button:first-child{height:clamp(90px,25dvh,167px);box-shadow:inset 0 0 0 1px #101c2c24}
+.wc-tone button[aria-pressed=true]:first-child:after{content:"";position:absolute;bottom:12px;width:16px;height:16px;border:4px solid #fff;background:#172335;border-radius:50%;box-shadow:0 0 0 1px #13233d73}
+.wc-tone button:last-child{background:transparent;color:#617086}
+.wc-tone button[aria-pressed=true]:last-child{color:#fff;background:#253751}
+.wc-tone [aria-pressed=false] svg .wc-held,.wc-tone [aria-pressed=true] svg .wc-free{display:none}
+#wc-spectrum .wc-code{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;font:600 16px/1.25 ui-monospace,monospace;letter-spacing:0;background:none;border-radius:8px}
+#wc-spectrum #wc-hex-copy{font-size:25px;font-weight:660}
+#wc-spectrum .wc-code:after{content:"";width:10px;height:12px;border:1.5px solid #607082;border-radius:2px;box-shadow:-3px -3px white,-4.5px -4.5px #607082}
+#wc-spectrum .wc-reader{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%)}
+#wc-color-status{display:grid;place-items:center;min-height:38px;margin:4px auto 8px;text-align:center;font-size:13px;line-height:1.45;color:#415576}
+#wc-spectrum .wc-commands{display:flex;align-items:stretch;justify-content:center;gap:10px;background:transparent;margin:0;border:0;padding:0}
+#wc-spectrum .wc-commands button{padding:9px 13px;border:1px solid #cbd5e1;border-radius:10px;line-height:1.35;font-size:15px;font-weight:600}
+#wc-spectrum #wc-regenerate{background:#172335;color:#fff;flex:1;border-color:#172335}
+#wc-spectrum #wc-regenerate:disabled{opacity:.5;cursor:default}
+#wc-palette-save{max-width:45%;background:white}
+@media(max-width:630px){
+  #wc-tools.wc-purpose:has(#wc-color-open){gap:5px}
+  #wc-tools:has(#wc-color-open) #wc-variant{flex:1;max-width:37%;min-width:65px}
+  #wc-tools:has(#wc-color-open) #wc-menu{max-width:34%}
+  #wc-tools:has(#wc-color-open) #wc-library{width:38px}
+  #wc-color-open::before{display:none}
+  #wc-palette{gap:4px}
+  #wc-spectrum .wc-commands button{font-size:14px;padding:8px}
+}

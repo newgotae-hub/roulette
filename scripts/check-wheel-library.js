@@ -70,6 +70,13 @@ for(const lang of ALL_LOCALES){
     A.ok(html.includes('data-adsense-content="wheel" data-ad-after'));
     if(routes.indexOf(suffix)>=2)A.ok(html.includes(words[lang].examples[routes.indexOf(suffix)-2]),route);
     A.equal(copy.title,target+' | Randomly Pick',route);
+    if(suffix==='color-wheel'){
+      A.ok(html.includes(asset('/assets/js/wheel-spectrum.js'))&&html.includes(asset('/assets/css/wheel-spectrum.css')));
+      A.equal(html.split('class="wc-tone"').length,6);
+      for(const label of words[lang].spectrum)A.ok(label.trim().length&&html.includes(label),route+' '+label);
+      A.equal(copy.heroSubtitle,w.tip);A.ok(w.tip.includes('HEX'));
+      A.ok(html.includes('id="wc-color-open"')&&html.includes('id="wc-spectrum"'));
+    }else A.ok(!html.includes('wheel-spectrum.')&&!html.includes('id="wc-color-open"'));
     if(suffix==='food-wheel'){
       A.deepEqual(w.sets.map(pool=>pool.length),[6,6,12,6,18]);
       A.deepEqual(w.sets[2],[...w.sets[0],...w.sets[1]]);

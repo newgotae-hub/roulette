@@ -64,7 +64,22 @@ function toolbar(lang,wheels,selected,home){
   return '<div id="wc-tools"'+(wheel?' class="wc-purpose"':'')+'>'+
     '<details id="wc-menu"><summary>'+esc(ui[0])+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
     (picker||'<nav class="wc-fast" aria-label="'+esc(modes[12])+'">'+links.slice(1).join('')+'</nav>')+
+    (wheel?.colors?'<button type="button" id="wc-color-open" aria-label="HEX · '+esc(catalog[lang].spectrum[0])+'" title="'+esc(catalog[lang].spectrum[0])+'" aria-haspopup="dialog" aria-controls="wc-spectrum" hidden>HEX</button>':'')+
     '<button id="wc-library" type="button" aria-haspopup="dialog">'+icon('open',17)+'<span>'+esc(ui[1])+'</span></button></div>';
+}
+function paletteDialog(lang){
+  const {spectrum:[title,draw,lock,selected,save,tip,allHeld]}=catalog[lang];
+  const pin='<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">'+
+    '<rect x="4" y="10" width="16" height="12" rx="3"/><path d="M12 15v2"/>'+
+    '<path class="wc-held" d="M7 10V7a5 5 0 0 1 10 0v3"/><path class="wc-free" d="M7 10V7a5 5 0 0 1 9-3"/></svg>';
+  const tone='<div class="wc-tone"><button type="button"></button><button type="button" title="'+esc(lock)+'">'+pin+'</button></div>';
+  return '<dialog class="wc-modal" id="wc-spectrum" aria-labelledby="wc-spectrum-title" data-selected="'+esc(selected)+'" data-help="'+esc(tip)+'" data-unlock="'+esc(allHeld)+'">'+
+    '<header><h2 id="wc-spectrum-title">'+esc(title)+'</h2><button class="wc-close" type="button">×</button></header>'+
+    '<div id="wc-palette" dir="ltr">'+tone.repeat(5)+'</div>'+
+    '<button class="wc-code" type="button" id="wc-hex-copy" dir="ltr"></button><button class="wc-code" type="button" id="wc-rgb-copy" dir="ltr"></button>'+
+    '<output id="wc-color-status" aria-live="polite" aria-atomic="true"></output>'+
+    '<div class="wc-commands"><button type="button" id="wc-regenerate">'+esc(draw)+'</button>'+
+    '<button type="button" id="wc-palette-save">'+esc(save)+'</button></div></dialog>';
 }
 function choices(wheel,lang){
   const {ui,searchTitles,examples}=catalog[lang];
@@ -126,6 +141,10 @@ function build(page,lang,write,meta){
           return a+json(copy)+b;
         });
       h=purposeHelp(h);
+      if(w.colors){
+        h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-spectrum.css')+'"></head>')
+          .replace('</body>',paletteDialog(lang)+'<script src="'+asset('/assets/js/wheel-spectrum.js')+'"></script></body>');
+      }
       h=h.replace(/(<script type="application\/json" id="wheel-actions-copy">)([\s\S]*?)(<\/script>)/,(_,a,data,b)=>{
         const c=JSON.parse(data);
         c.copyNames=c.copyOrder=terms[5];

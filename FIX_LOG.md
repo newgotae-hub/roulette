@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Generate and keep individual HEX colors on the color wheel
+
+- The color generator offered only twelve fixed names. Its HEX control now draws five distinct 24-bit RGB colors in the browser. Visitors can lock individual colors, redraw the rest, copy HEX or RGB and export a labeled PNG. Closing the palette keeps the choices on the current page without touching the wheel entries or results.
+- Added localized controls and examples on the existing 18 color-wheel pages. Only those pages load the two new assets. The regular three-column wheel, its twelve named colors, Excel paste and draw logic are unchanged.
+- Tested 320, 390 and 1280 pixel layouts, keyboard focus after Escape, copy fallback, retained colors and the actual pixel values in exported PNGs. The catalog check covers asset scope, five swatches and localized labels.
+
 ### Keep the selected public wheel when sharing
 
 - Selecting dinner previously copied the general food wheel link and embedded the first lunch list. The public link, native share, address bar, QR image and embedded wheel now carry the same numbered choice across seven tools and 18 languages. Edited lists return to the base link. Shared URLs never contain typed entries, query parameters or winners.
