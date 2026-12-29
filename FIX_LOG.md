@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Protect keyboard scrolling and in-progress draws
+
+- Handle only a plain, unconsumed Space on the page when the spin button is visible at its center. Leave native controls, typing, held keys, Shift+Space, composition, dialogs and off-screen wheels alone.
+- Keep the same tab on the wheel during an active draw when a tool or logo is pressed. Preserve modified clicks and ordinary roster handoffs once the result is ready. Add regression checks for keys and transfer routes.
+- Chrome reproduced accidental starts and unblocked tool links before the change. 619 assertions passed over 32 scenarios, plus 60 checks on six real local journeys from spin to team, seating or party. Rebuilt assets and verified localized pages, draw paths, SEO, analytics and ad readiness.
+
 ### Carry classroom counts to a student draw and link suitable wheels by task
 
 - The classroom calculator can open student draw setup with bounded class size and first-lesson count. No pupil names, automatic draw or new storage. Reject malformed input, honor existing transfers and restore, and consume the counts once.

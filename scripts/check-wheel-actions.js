@@ -7,6 +7,50 @@ const F=require('../assets/js/wheel-actions'),W=require('../assets/js/weighted-e
 const P=require('../assets/js/presentation-engine'),R=require('../assets/js/record-sheet'),book=require('../assets/js/pick-workbook');
 const weighted=require('./weighted-copy.json'),body=require('./wheel-actions-copy.json');
 const read=f=>fs.readFileSync(f,'utf8');
+// Exercise the actual shortcut and transfer handlers independently of animation timing.
+{
+  const src=read('assets/js/pick-wheel.js');
+  const fragment=(start,end)=>{
+    const a=src.indexOf(start),b=src.indexOf(end,a+1);
+    A.ok(a>=0&&b>a,start);return src.slice(a,b);
+  };
+  let down,spins=0,hit=true,opened=false;
+  const button={getBoundingClientRect:()=>({top:0,left:0,width:44,height:44}),contains:el=>el===button};
+  const state={busy:false,example:false,entries:['A','B']};
+  const document={body:{},addEventListener:(kind,cb)=>{A.equal(kind,'keydown');down=cb},
+    elementFromPoint:()=>hit?button:null,querySelector:()=>opened};
+  vm.runInNewContext(fragment('  function spinShortcut(e){',"  for(const el of document.querySelectorAll('#guide"),{document,state,$:()=>button,spin:()=>spins++});
+  function press(flags={}){
+    let blocked=false;
+    down({target:document.body,code:'Space',preventDefault(){blocked=true},...flags});
+    return blocked;
+  }
+  for(const flag of ['repeat','defaultPrevented','isComposing','ctrlKey','altKey','metaKey','shiftKey'])A.equal(press({[flag]:true}),false,flag);
+  for(const options of [{keyCode:229},{code:'Enter'},{target:button}])A.equal(press(options),false);
+  hit=false;A.equal(press(),false);hit=true;
+  opened=true;A.equal(press(),false);opened=false;
+  A.equal(spins,0);A.equal(press(),true);A.equal(spins,1);
+
+  const bind=new vm.Script(fragment('  const toolLinks=document.querySelectorAll(', "  document.querySelectorAll('.rp-wheel-layout [data-close]"));
+  for(const lang of langs){
+    const base=prefix(lang);
+    const paths={'team-generator':'rp:teams','seating-chart':'rp:seats',party:'rp:party',ladder:null,'guides/balanced-team-generator':null};
+    const links=Object.keys(paths).map(name=>({name,pathname:base+name+'/',hasAttribute:()=>false,addEventListener(type,fn){this.click=fn}}));
+    let sent;
+    bind.runInNewContext({state,base,document:{querySelectorAll:()=>links},transfer:key=>{sent=key}});
+    for(const link of links){
+      const click=(opts={})=>{
+        let prevented=false;sent=null;link.click({...opts,preventDefault(){prevented=true}});return [prevented,sent];
+      };
+      state.busy=true;
+      A.deepEqual(click(),[true,null]);
+      for(const flag of ['shiftKey','metaKey','ctrlKey','altKey','button'])A.deepEqual(click({[flag]:true}),[false,null]);
+      state.busy=false;
+      A.deepEqual(click(),[!!paths[link.name],paths[link.name]],lang+' '+link.name);
+      state.example=true;A.deepEqual(click(),[false,null]);state.example=false;
+    }
+  }
+}
 const w={};
 vm.runInNewContext(read('assets/js/pick-paste.js'),{window:w,document:{documentElement:{lang:'ko'}}});
 const {rows}=w.RPickPaste;

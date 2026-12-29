@@ -1390,12 +1390,20 @@
   }
   $('rp-to-teams').onclick=()=>transfer('rp:teams',base+'team-generator/');
   $('rp-to-party').onclick=()=>transfer('rp:party',base+'party/');
-  document.querySelectorAll(':is(.rp-main-nav,#rp-toolbox) a:is([href$="/seating-chart/"],[href$="/party/"],[href$="/team-generator/"])').forEach(link=>{
+  // A same-tab tool change would abandon the pending winner. Keep modified
+  // clicks and new tabs native; only a plain, idle click may move the roster.
+  const toolLinks=document.querySelectorAll('header.rp-header :is(.rp-brand,.rp-main-nav a,#rp-toolbox a)[href]');
+  for(const link of toolLinks){
     link.addEventListener('click',e=>{
-      if(e.defaultPrevented||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||state.busy||!state.entries.length||state.example)return;
-      e.preventDefault();transfer(link.pathname.endsWith('/party/')?'rp:party':link.pathname.endsWith('/seating-chart/')?'rp:seats':'rp:teams',link.href);
+      if(e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey||
+        link.hasAttribute('download')||link.target&&link.target!=='_self')return;
+      if(state.busy){e.preventDefault();return}
+      if(!state.entries.length||state.example)return;
+      const key=link.pathname===base+'party/'?'rp:party':link.pathname===base+'seating-chart/'?'rp:seats':
+        link.pathname===base+'team-generator/'?'rp:teams':null;
+      if(key){e.preventDefault();transfer(key,link.href)}
     });
-  });
+  }
   document.querySelectorAll('.rp-wheel-layout [data-close]').forEach(b=>b.onclick=()=>b.closest('dialog').close());
   $('spin-duration').oninput=()=>{
     const field=$('spin-duration');
@@ -1441,6 +1449,10 @@
     hidePeek();
     if(busy){stopLocating();forgetPaste()}
     state.busy=busy;
+    for(const link of toolLinks){
+      if(busy)link.setAttribute('aria-disabled','true');
+      else link.removeAttribute('aria-disabled');
+    }
     query.disabled=ranges.disabled=busy;
     repeats.disabled=restoreList.disabled=back.disabled=clearLog.disabled=busy;
     splitOpen.disabled=rangeOpen.disabled=exact.disabled=limitExport.disabled=busy;
@@ -1933,11 +1945,17 @@
   $('spin-button').onclick=spin;
   const spinAria=copy.spinButtonLabel.includes(readyLabel)?copy.spinButtonLabel:readyLabel+' · '+copy.spinButtonLabel;
   $('spin-button').setAttribute('aria-label',spinAria);
-  document.addEventListener('keydown',e=>{
-    if(!e.repeat&&e.code==='Space'&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&e.target===document.body&&app.getBoundingClientRect().bottom>120){
-      e.preventDefault();spin();
-    }
-  });
+  function spinShortcut(e){
+    // Respect scrolling, input methods, dialogs and native button activation.
+    if(e.code!=='Space'||e.defaultPrevented||e.repeat||e.isComposing||e.keyCode===229||
+      e.shiftKey||e.altKey||e.ctrlKey||e.metaKey||e.target!==document.body||
+      state.busy||document.querySelector('dialog[open]'))return;
+    const button=$('spin-button');
+    const {left,top,width,height}=button.getBoundingClientRect();
+    if(button.disabled||!width||!height||!button.contains(document.elementFromPoint(left+width/2,top+height/2)))return;
+    e.preventDefault();spin();
+  }
+  document.addEventListener('keydown',spinShortcut);
   for(const el of document.querySelectorAll('#guide [id]')){
     const key=el.id.replace(/-([a-z])/g,(_,s)=>s.toUpperCase());if(copy[key])el.textContent=copy[key];
   }
