@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Measure repeat wheel visits and tailor localized tools to search intent
+
+- Across 18 locales, count one visit per wheel type after a 30-minute gap and flag returns within 90 days. Use one bounded, browser-local timestamp map after the analytics library loads. Respect privacy controls, unavailable storage and QA routes. The new GA4 event carries the fixed tool group and two counters only. Document the behavior in each privacy notice.
+- Refine localized titles for food, student, country, color, challenge and weighted wheels. Preserve shared preset numbers. Add six dinner choices per language, copyable RGB values alongside HEX, and two-letter country codes with continent names. Put use-specific examples ahead of a disclosure for the existing general wheel instructions.
+- Verify routing and telemetry in isolated clocks, including reloads, language changes, expiry and disabled storage. Check generated catalogs, pointer results, the Excel path, sharing, mobile layouts, localized titles and SEO. Keep private keyword exports and analytics results out of the deployment.
+
 ### Seven purpose wheels with private reuse and sharing
 
 - Add yes/no, numbers, meals, students, colors, countries and challenges to each of the 18 wheel homes. Build 126 canonical pages with 432 selectable pools, reciprocal locale links, public QR codes, guide handouts and isolated tool counts. The main wheel still resolves the final pointer and accepts Excel input.

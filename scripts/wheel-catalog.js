@@ -17,7 +17,7 @@ const hex=['#DF4141','#F47B20','#FACC32','#27A05B','#0D9488','#3277E3','#8B50C9'
 const seq=n=>Array.from({length:n},(_,i)=>String(i+1));
 const tag=source=>'<!--wheels-->'+source+'<!--/wheels-->';
 function datasets(lang){
-  const {ui,modes:m,items}=catalog[lang];
+  const {ui,modes:m,items,dinner}=catalog[lang];
   assert.equal(ui.length,16);assert.equal(m.length,14);assert.equal(items.length,routes.length);
   const country=new Intl.DisplayNames([lang],{type:'region',fallback:'none'});
   const split=i=>items[i][3].split(',');
@@ -26,7 +26,8 @@ function datasets(lang){
   const sets=[
     [answers.slice(0,2),answers],
     [10,30,100].map(seq),
-    [menu.slice(0,6),menu.slice(6),menu],
+    // Keep preset 2 unchanged for previously shared links.
+    [menu.slice(0,6),menu.slice(6),menu,dinner.choices,[...menu,...dinner.choices]],
     [24,30,36].map(seq),
     [colors,colors.slice(0,6),colors.slice(6)],
     [all.flat().sort(new Intl.Collator(lang).compare),...all],
@@ -35,7 +36,7 @@ function datasets(lang){
   const titles=[
     [answers.slice(0,2).join(' / '),'+ '+answers[2]],
     ['1 – 10','1 – 30','1 – 100'],
-    [m[0],m[1],m[2]],
+    [m[0],m[1],dinner.lunch+' (12)',dinner.label,m[2]+' (18)'],
     ['1 – 24','1 – 30','1 – 36'],
     [m[2],colors[0]+' – '+colors[5],colors[6]+' – '+colors.at(-1)],
     m.slice(2,9),[m[2],m[9],m[10]]
@@ -48,6 +49,7 @@ function datasets(lang){
       assert(pool.every(s=>s&&s.trim()===s));
     }
     return {short,name,tip,slug:routes[i],titles:titles[i],sets:sets[i],exclude:i===3,
+      codes:i===5?Object.fromEntries(regions.flat().map(code=>[country.of(code),code])):undefined,
       colors:i===4?Object.fromEntries(colors.map((s,j)=>[s,hex[j]])):undefined};
   });
 }
@@ -56,23 +58,45 @@ function toolbar(lang,wheels,selected,home){
   const wheel=wheels[selected];
   const links=[{short:ui[15],name:home,slug:''},...wheels].map(({short,name,slug},j)=>
     '<a href="'+base+(slug?slug+'/':'')+'" title="'+esc(name)+'"'+(j===selected+1?' aria-current="page"':'')+'>'+esc(short)+'</a>');
+  const weighted=require('./weighted-copy.json')[lang].nav;
+  const extraLink='<a href="'+base+'weighted-wheel/">'+esc(weighted)+'</a>';
   const picker=wheel?'<select id="wc-variant" aria-label="'+esc(wheel.name)+'">'+wheel.titles.map((title,i)=>'<option value="'+i+'">'+esc(title)+'</option>').join('')+'</select>':'';
   return '<div id="wc-tools"'+(wheel?' class="wc-purpose"':'')+'>'+
-    '<details id="wc-menu"><summary>'+esc(ui[0])+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+'</nav></details>'+
+    '<details id="wc-menu"><summary>'+esc(ui[0])+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
     (picker||'<nav class="wc-fast" aria-label="'+esc(modes[12])+'">'+links.slice(1).join('')+'</nav>')+
     '<button id="wc-library" type="button" aria-haspopup="dialog">'+icon('open',17)+'<span>'+esc(ui[1])+'</span></button></div>';
 }
 function choices(wheel,lang){
-  const {ui}=catalog[lang];
-  return '<section class="wc-examples" data-adsense-content="wheel"><h2>'+esc(wheel.name)+'</h2><p>'+esc(wheel.tip)+'</p>'+
+  const {ui,searchTitles,examples}=catalog[lang];
+  const index=routes.indexOf(wheel.slug)-2;
+  return '<section class="wc-examples" data-adsense-content="wheel" data-ad-after><h2>'+esc(searchTitles[index]||wheel.name)+'</h2>'+
+    (index<0?'':'<p>'+esc(examples[index])+'</p>')+
     wheel.titles.map((title,i)=>{
       const list=wheel.sets[i], summary=wheel.slug==='number-wheel'||wheel.exclude;
       const preview=summary?[list[0],list[1],list[2],'…',list.at(-1)]:list;
-      const option=label=>wheel.colors?'<span><i style="background:'+wheel.colors[label]+'"></i>'+esc(label)+' <bdi>'+wheel.colors[label]+'</bdi></span>':esc(label);
+      const option=label=>{
+        if(wheel.codes)return '<bdi>'+esc(label)+'</bdi> <bdi>('+wheel.codes[label]+')</bdi>';
+        if(!wheel.colors)return esc(label);
+        const hex=wheel.colors[label],rgb=hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ');
+        return '<span><i style="background:'+hex+'"></i>'+esc(label)+' <bdi>'+hex+'</bdi><bdi dir="ltr">rgb('+rgb+')</bdi></span>';
+      };
       if(wheel.colors&&i)return '';
-      if(wheel.slug==='country-wheel'&&!i||['food-wheel','challenge-wheel'].includes(wheel.slug)&&list.length===12)return '';
+      if(wheel.slug==='country-wheel'&&!i||['food-wheel','challenge-wheel'].includes(wheel.slug)&&list.length>=12)return '';
       return '<details'+(wheel.colors?' open':'')+'><summary>'+esc(title)+' <bdi>('+list.length+')</bdi></summary><div class="'+(wheel.colors?'wc-colors':'wc-set')+'">'+preview.map(option).join(wheel.colors?'':' · ')+'</div></details>';
     }).join('')+'<p>'+esc(ui[10])+'</p></section>';
+}
+// Keep the full roster reference within reach without repeating it before
+// the actual tool examples. The ad anchor is outside the disclosure.
+function purposeHelp(html){
+  const start=html.indexOf('<section id="guide"');
+  const end=html.indexOf('<!-- adsense-content-start -->',start);
+  assert(start!==-1&&end>start);
+  const section=html.slice(start,end);
+  const heading=section.match(/<h2 id="guide-title"[^>]*>[^<]+<\/h2>/)?.[0];
+  const names=html.slice(end).match(/<div data-tool-editorial="1" data-editorial-tool="roulette">[\s\S]*?<\/div>/)?.[0];
+  assert(heading&&names,'Missing shared wheel instructions');
+  return html.slice(0,start)+'<details class="wc-reference"><summary>'+heading+'</summary>'+
+    section.replace(heading,'').replace(/^[ \t]+$/gm,'')+names+'</details>'+html.slice(end).replace(names,'').replace(/^[ \t]+$/gm,'');
 }
 function build(page,lang,write,meta){
   const {ui,modes,terms}=catalog[lang],base=prefix(lang),wheels=datasets(lang);
@@ -83,7 +107,8 @@ function build(page,lang,write,meta){
     let h=clean;
     if(w){
       const url=origin+base+slug+'/';
-      h=meta(h,w.name+' | Randomly Pick',w.name,w.tip)
+      const searchTitle=catalog[lang].searchTitles[selected-2]||w.name;
+      h=meta(h,searchTitle+' | Randomly Pick',w.name,w.tip)
         .replace(/(<link rel="(?:canonical|alternate)"[^>]*href="https:\/\/randomly-pick\.com\/(?:[a-z-]+\/)?)"/g,'$1'+slug+'/"')
         .replace(/property="og:url" content="[^"]+"/,'property="og:url" content="'+url+'"')
         .replace(/<meta name="keywords"[^>]+>/,'')
@@ -95,10 +120,12 @@ function build(page,lang,write,meta){
           Object.assign(copy,{winner:'{name}',rosterTitle:terms[0],count:terms[0]+' · {count}',
             historyTitle:terms[1],historyEmpty:terms[4],autoExcludeLabel:terms[3]});
           copy.odds[2]=terms[0];
-          for(const k of ['title','metaOgTitle','metaTwitterTitle','heroTitle'])copy[k]=w.name;
+          for(const k of ['title','metaOgTitle','metaTwitterTitle'])copy[k]=searchTitle+' | Randomly Pick';
+          copy.heroTitle=w.name;
           for(const k of ['heroSubtitle','metaDescription','metaOgDescription','metaTwitterDescription'])copy[k]=w.tip;
           return a+json(copy)+b;
         });
+      h=purposeHelp(h);
       h=h.replace(/(<script type="application\/json" id="wheel-actions-copy">)([\s\S]*?)(<\/script>)/,(_,a,data,b)=>{
         const c=JSON.parse(data);
         c.copyNames=c.copyOrder=terms[5];

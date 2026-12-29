@@ -59,7 +59,22 @@ for(const lang of ALL_LOCALES){
       sets++;
     }
     if(w.colors)A.ok(Object.values(w.colors).every(hex=>/^#[A-F0-9]{6}$/.test(hex)));
+    A.ok(html.includes('href="'+base+'weighted-wheel/"'),route);
+    const target=words[lang].searchTitles[routes.indexOf(suffix)-2]||w.name;
+    A.equal(html.match(/<title[^>]*>(.*?)<\/title>/)[1],target+' | Randomly Pick',route);
+    A.equal(html.split('class="wc-reference"').length,2);
+    A.ok(html.indexOf('data-ad-after')<html.indexOf('class="wc-reference"'));
+    A.ok(html.includes('data-adsense-content="wheel" data-ad-after'));
+    if(routes.indexOf(suffix)>=2)A.ok(html.includes(words[lang].examples[routes.indexOf(suffix)-2]),route);
+    A.equal(copy.title,target+' | Randomly Pick',route);
+    if(suffix==='food-wheel'){
+      A.deepEqual(w.sets.map(pool=>pool.length),[6,6,12,6,18]);
+      A.deepEqual(w.sets[2],[...w.sets[0],...w.sets[1]]);
+      A.deepEqual(w.sets[4],[...w.sets[2],...w.sets[3]]);
+    }
     if(suffix==='country-wheel'){
+      A.equal(new Set(Object.values(w.codes)).size,195);
+      A.ok(w.sets[0].every(name=>/^[A-Z]{2}$/.test(w.codes[name])));
       A.equal(w.sets[0].length,195);A.deepEqual(w.sets.slice(1).flat().sort(),w.sets[0].slice().sort());
     }
     count++;

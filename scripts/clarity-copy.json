@@ -2,91 +2,109 @@
   "ko": {
     "notice": "일부 도구는 클릭과 스크롤 등 화면 사용 흐름을 살펴보기 위해 Microsoft Clarity를 사용할 수 있습니다. 세션 재생 화면에 글자가 드러나지 않도록 도구 화면에 마스킹을 적용합니다. 브라우저에서 전역 개인정보 보호 제어(GPC)를 보내면 이 사이트는 Google Analytics와 Clarity를 불러오지 않습니다.",
     "link": "Microsoft 개인정보처리방침",
-    "result": "일부 도구에서는 사용자가 작업을 시작하거나 결과를 확인했을 때, 또는 다른 도구의 명단을 불러왔을 때 각 항목을 페이지를 연 뒤 한 번씩만 집계합니다. 이 이벤트에는 도구 종류와 진행 단계만 추가합니다. 이름, 명단, 점수, 추첨 결과, 파일 이름과 내용은 포함하지 않습니다."
+    "result": "일부 도구에서는 사용자가 작업을 시작하거나 결과를 확인했을 때, 또는 다른 도구의 명단을 불러왔을 때 각 항목을 페이지를 연 뒤 한 번씩만 집계합니다. 이 이벤트에는 도구 종류와 진행 단계만 추가합니다. 이름, 명단, 점수, 추첨 결과, 파일 이름과 내용은 포함하지 않습니다.",
+    "wheel": "이 브라우저에 룰렛 종류별 마지막 이용 시각을 저장합니다. 30분 이상 지나 90일 이내에 같은 룰렛을 다시 열면 재방문으로 셉니다. 이 집계에는 룰렛 종류와 방문·재방문 여부만 보내고 저장한 시각은 보내지 않습니다. 브라우저에서 사이트 데이터를 지우면 기록이 사라집니다."
   },
   "en": {
     "notice": "Some tools may use Microsoft Clarity to review clicks and scrolling in session replays. We mask text in the tool interface. When a browser sends Global Privacy Control (GPC), this site does not load Google Analytics or Clarity.",
     "link": "Microsoft Privacy Statement",
-    "result": "On some tools we count the first action started, the first result and the first successful list transfer from another tool, each at most once per page load. These events add only the tool and step. They exclude names, lists, scores, draw results, file names and file contents."
+    "result": "On some tools we count the first action started, the first result and the first successful list transfer from another tool, each at most once per page load. These events add only the tool and step. They exclude names, lists, scores, draw results, file names and file contents.",
+    "wheel": "This browser keeps the last time you used each type of wheel. Opening the same wheel after at least 30 minutes and within 90 days counts as a return. This count sends the wheel type and visit flags, never the stored time. Clear site data to reset it."
   },
   "ja": {
     "notice": "一部のツールでは、クリックやスクロールをセッション再生で確認するため Microsoft Clarity を使用する場合があります。ツール画面の文字にはマスキングを設定しています。ブラウザから Global Privacy Control（GPC）が送られた場合、Google Analytics と Clarity を読み込みません。",
     "link": "Microsoft のプライバシーに関する声明",
-    "result": "一部のツールでは、操作の開始、結果の表示、他のツールからのリストの読み込み完了を、ページを開くたびにそれぞれ1回まで集計します。各イベントに追加するのはツールの種類と操作の段階だけです。名前、リスト、得点、抽選結果、ファイル名やファイルの内容は含みません。"
+    "result": "一部のツールでは、操作の開始、結果の表示、他のツールからのリストの読み込み完了を、ページを開くたびにそれぞれ1回まで集計します。各イベントに追加するのはツールの種類と操作の段階だけです。名前、リスト、得点、抽選結果、ファイル名やファイルの内容は含みません。",
+    "wheel": "このブラウザにルーレットの種類ごとの最終利用時刻を保存します。30分以上経ってから90日以内に同じ種類を開くと再訪として数えます。集計には種類と訪問・再訪の区分だけを送り、保存した時刻は送りません。サイトデータを消去すると記録を削除できます。"
   },
   "zh-cn": {
     "notice": "部分工具可能使用 Microsoft Clarity，通过会话回放了解点击和滚动情况。工具界面的文字已设置遮罩。浏览器发出全球隐私控制（GPC）信号时，本站不会加载 Google Analytics 或 Clarity。",
     "link": "Microsoft 隐私声明",
-    "result": "部分工具会统计开始操作、生成结果和成功从其他工具导入名单这三个步骤。每次加载页面时，每个步骤最多统计一次。事件中仅添加工具类型和操作步骤，不含姓名、名单、分数、抽取结果、文件名或文件内容。"
+    "result": "部分工具会统计开始操作、生成结果和成功从其他工具导入名单这三个步骤。每次加载页面时，每个步骤最多统计一次。事件中仅添加工具类型和操作步骤，不含姓名、名单、分数、抽取结果、文件名或文件内容。",
+    "wheel": "浏览器会按转盘类型保存上次使用时间。间隔至少 30 分钟且在 90 天内再次打开同类转盘，计为回访。统计时仅发送转盘类型和访问、回访标记，不发送保存的时间。清除网站数据即可删除记录。"
   },
   "zh-tw": {
     "notice": "部分工具可能使用 Microsoft Clarity，透過工作階段重播了解點擊及捲動情形。工具畫面的文字已設定遮罩。瀏覽器送出全域隱私權控制（GPC）訊號時，本站不會載入 Google Analytics 或 Clarity。",
     "link": "Microsoft 隱私權聲明",
-    "result": "部分工具會統計開始操作、產生結果，以及從其他工具成功匯入名單這三個步驟。每次載入頁面時，每個步驟最多統計一次。事件中只會加入工具類型和操作步驟，不含姓名、名單、分數、抽選結果、檔名或檔案內容。"
+    "result": "部分工具會統計開始操作、產生結果，以及從其他工具成功匯入名單這三個步驟。每次載入頁面時，每個步驟最多統計一次。事件中只會加入工具類型和操作步驟，不含姓名、名單、分數、抽選結果、檔名或檔案內容。",
+    "wheel": "瀏覽器會依轉盤種類記下上次使用時間。間隔至少 30 分鐘且在 90 天內再開啟同一類轉盤，就算回訪。統計時只傳送轉盤種類和造訪、回訪標記，不傳送儲存的時間。清除網站資料即可刪除紀錄。"
   },
   "es": {
     "notice": "Algunas herramientas pueden usar Microsoft Clarity para revisar clics y desplazamientos en las grabaciones de sesión. Ocultamos el texto de la interfaz en esas grabaciones. Si el navegador envía la señal Global Privacy Control (GPC), el sitio no carga Google Analytics ni Clarity.",
     "link": "Declaración de privacidad de Microsoft",
-    "result": "En algunas herramientas contamos cuándo se inicia una acción, se obtiene un resultado o se importa correctamente una lista desde otra herramienta. Cada paso se cuenta como máximo una vez por carga de página. Estos eventos solo añaden el tipo de herramienta y el paso. Excluyen nombres, listas, puntuaciones, resultados de sorteos y nombres y contenidos de archivos."
+    "result": "En algunas herramientas contamos cuándo se inicia una acción, se obtiene un resultado o se importa correctamente una lista desde otra herramienta. Cada paso se cuenta como máximo una vez por carga de página. Estos eventos solo añaden el tipo de herramienta y el paso. Excluyen nombres, listas, puntuaciones, resultados de sorteos y nombres y contenidos de archivos.",
+    "wheel": "El navegador guarda la hora del último uso de cada tipo de ruleta. Volver a abrir la misma ruleta entre 30 minutos y 90 días después cuenta como una visita recurrente. Para este recuento solo enviamos el tipo de ruleta y los indicadores de visita y retorno. La hora se queda en el navegador. Borra los datos del sitio para eliminarla."
   },
   "fr": {
     "notice": "Certains outils peuvent utiliser Microsoft Clarity pour revoir les clics et le défilement des sessions. Nous masquons le texte de l’interface dans ces enregistrements. Si le navigateur envoie le signal Global Privacy Control (GPC), le site ne charge ni Google Analytics ni Clarity.",
     "link": "Déclaration de confidentialité Microsoft",
-    "result": "Certaines fonctionnalités comptent le début d’une action, l’obtention d’un résultat et l’importation réussie d’une liste depuis un autre outil, au plus une fois par étape et par chargement de page. Ces événements précisent seulement le type d’outil et l’étape. Ils n’incluent ni noms, ni listes, ni scores, ni résultats de tirage, ni noms ou contenus de fichiers."
+    "result": "Certaines fonctionnalités comptent le début d’une action, l’obtention d’un résultat et l’importation réussie d’une liste depuis un autre outil, au plus une fois par étape et par chargement de page. Ces événements précisent seulement le type d’outil et l’étape. Ils n’incluent ni noms, ni listes, ni scores, ni résultats de tirage, ni noms ou contenus de fichiers.",
+    "wheel": "Le navigateur garde l’heure de la dernière utilisation de chaque type de roue. Une nouvelle ouverture entre 30 minutes et 90 jours plus tard compte comme un retour. Seuls le type de roue et les indicateurs de visite et de retour sont transmis pour ce calcul. L’heure reste dans le navigateur. Effacez les données du site pour la supprimer."
   },
   "pt-br": {
     "notice": "Algumas ferramentas podem usar o Microsoft Clarity para rever cliques e rolagens nas gravações de sessão. Mascaramos o texto da interface nessas gravações. Quando o navegador envia o sinal Global Privacy Control (GPC), o site não carrega o Google Analytics nem o Clarity.",
     "link": "Declaração de Privacidade da Microsoft",
-    "result": "Em algumas ferramentas, contamos o início de uma ação, a obtenção de um resultado e a importação bem-sucedida de uma lista de outra ferramenta. Cada etapa é contada no máximo uma vez por carregamento da página. Esses eventos acrescentam apenas o tipo de ferramenta e a etapa, sem nomes, listas, pontuações, resultados de sorteios, nomes ou conteúdos de arquivos."
+    "result": "Em algumas ferramentas, contamos o início de uma ação, a obtenção de um resultado e a importação bem-sucedida de uma lista de outra ferramenta. Cada etapa é contada no máximo uma vez por carregamento da página. Esses eventos acrescentam apenas o tipo de ferramenta e a etapa, sem nomes, listas, pontuações, resultados de sorteios, nomes ou conteúdos de arquivos.",
+    "wheel": "O navegador guarda o horário do último uso de cada tipo de roleta. Abrir a mesma roleta de novo entre 30 minutos e 90 dias depois conta como retorno. Para essa contagem, enviamos apenas o tipo de roleta e os indicadores de visita e retorno. O horário fica no navegador. Limpe os dados do site para apagá-lo."
   },
   "de": {
     "notice": "Einige Werkzeuge können Microsoft Clarity nutzen, um Klicks und Scrollbewegungen in Sitzungsaufzeichnungen nachzuvollziehen. Texte in der Bedienoberfläche werden maskiert. Bei einem Global-Privacy-Control-Signal (GPC) des Browsers lädt diese Website weder Google Analytics noch Clarity.",
     "link": "Microsoft-Datenschutzerklärung",
-    "result": "Bei einigen Werkzeugen zählen wir den Start einer Aktion, ein angezeigtes Ergebnis und den erfolgreichen Import einer Liste aus einem anderen Werkzeug. Jeder Schritt zählt pro Seitenaufruf höchstens einmal. Die Ereignisse ergänzen nur die Art des Werkzeugs und den Schritt. Namen, Listen, Punkte, Ziehungsergebnisse, Dateinamen und Dateiinhalte bleiben außen vor."
+    "result": "Bei einigen Werkzeugen zählen wir den Start einer Aktion, ein angezeigtes Ergebnis und den erfolgreichen Import einer Liste aus einem anderen Werkzeug. Jeder Schritt zählt pro Seitenaufruf höchstens einmal. Die Ereignisse ergänzen nur die Art des Werkzeugs und den Schritt. Namen, Listen, Punkte, Ziehungsergebnisse, Dateinamen und Dateiinhalte bleiben außen vor.",
+    "wheel": "Dieser Browser merkt sich für jedes Glücksrad die letzte Nutzungszeit. Wer dasselbe Rad nach 30 Minuten bis 90 Tagen wieder öffnet, zählt als wiederkehrend. Für diese Statistik senden wir nur den Radtyp und Angaben zu Besuch und Wiederkehr. Die Uhrzeit bleibt im Browser. Du kannst sie mit den Websitedaten löschen."
   },
   "it": {
     "notice": "Alcuni strumenti possono usare Microsoft Clarity per esaminare clic e scorrimenti nelle registrazioni delle sessioni. Mascheriamo il testo dell’interfaccia. Se il browser trasmette il segnale Global Privacy Control (GPC), il sito non carica Google Analytics né Clarity.",
     "link": "Informativa sulla privacy di Microsoft",
-    "result": "Per alcuni strumenti contiamo l’avvio di un’azione, la comparsa di un risultato e l’importazione riuscita di un elenco da un altro strumento. Ogni passaggio viene contato al massimo una volta per caricamento della pagina. Questi eventi aggiungono solo il tipo di strumento e il passaggio. Non includono nomi, elenchi, punteggi, esiti delle estrazioni, nomi o contenuti dei file."
+    "result": "Per alcuni strumenti contiamo l’avvio di un’azione, la comparsa di un risultato e l’importazione riuscita di un elenco da un altro strumento. Ogni passaggio viene contato al massimo una volta per caricamento della pagina. Questi eventi aggiungono solo il tipo di strumento e il passaggio. Non includono nomi, elenchi, punteggi, esiti delle estrazioni, nomi o contenuti dei file.",
+    "wheel": "Il browser memorizza l’ora dell’ultimo uso di ogni tipo di ruota. Riaprire la stessa ruota dopo almeno 30 minuti ed entro 90 giorni conta come ritorno. Per questo conteggio inviamo solo il tipo di ruota e gli indicatori di visita e ritorno. L’ora resta nel browser. Cancella i dati del sito per eliminarla."
   },
   "nl": {
     "notice": "Sommige hulpmiddelen kunnen Microsoft Clarity gebruiken om klikken en scrollen in sessieopnamen te bekijken. We maskeren tekst in de interface. Als de browser het signaal Global Privacy Control (GPC) stuurt, laadt de site Google Analytics en Clarity niet.",
     "link": "Privacyverklaring van Microsoft",
-    "result": "Bij sommige hulpmiddelen tellen we het starten van een actie, het tonen van een resultaat en het succesvol overnemen van een lijst uit een ander hulpmiddel. Elke stap telt hooguit één keer per keer dat de pagina wordt geladen. Deze gebeurtenissen voegen alleen het soort hulpmiddel en de stap toe. Namen, lijsten, scores, uitslagen van lotingen, bestandsnamen en bestandsinhoud blijven buiten beschouwing."
+    "result": "Bij sommige hulpmiddelen tellen we het starten van een actie, het tonen van een resultaat en het succesvol overnemen van een lijst uit een ander hulpmiddel. Elke stap telt hooguit één keer per keer dat de pagina wordt geladen. Deze gebeurtenissen voegen alleen het soort hulpmiddel en de stap toe. Namen, lijsten, scores, uitslagen van lotingen, bestandsnamen en bestandsinhoud blijven buiten beschouwing.",
+    "wheel": "Deze browser bewaart per soort rad wanneer je het voor het laatst gebruikte. Open je hetzelfde rad na minstens 30 minuten en binnen 90 dagen, dan telt dat als terugkeer. Voor deze telling sturen we alleen het soort rad en de aanduidingen voor bezoek en terugkeer door. Het tijdstip blijft in de browser. Wis de sitegegevens om het te verwijderen."
   },
   "ru": {
     "notice": "Некоторые инструменты могут использовать Microsoft Clarity для просмотра нажатий и прокрутки в записях сеансов. Текст в интерфейсе скрывается маской. Если браузер отправляет сигнал Global Privacy Control (GPC), сайт не загружает Google Analytics и Clarity.",
     "link": "Заявление о конфиденциальности Microsoft",
-    "result": "В некоторых инструментах мы учитываем начало действия, получение результата и успешный импорт списка из другого инструмента. Каждый этап учитывается не более одного раза за загрузку страницы. В событие добавляются только тип инструмента и этап, без имён, списков, баллов, результатов розыгрышей, названий и содержимого файлов."
+    "result": "В некоторых инструментах мы учитываем начало действия, получение результата и успешный импорт списка из другого инструмента. Каждый этап учитывается не более одного раза за загрузку страницы. В событие добавляются только тип инструмента и этап, без имён, списков, баллов, результатов розыгрышей, названий и содержимого файлов.",
+    "wheel": "Браузер сохраняет время последнего использования каждого вида колеса. Если открыть такое же колесо через 30 минут или позже, но не позднее чем через 90 дней, мы засчитаем повторный визит. Для подсчёта передаются только тип колеса и признаки визита и возврата. Время остаётся в браузере. Удалить его можно при очистке данных сайта."
   },
   "hi": {
     "notice": "कुछ टूल सत्र की रिकॉर्डिंग में क्लिक और स्क्रॉल देखने के लिए Microsoft Clarity का इस्तेमाल कर सकते हैं। टूल के इंटरफ़ेस का टेक्स्ट रिकॉर्डिंग में छिपाया जाता है। ब्राउज़र से Global Privacy Control (GPC) संकेत मिलने पर साइट Google Analytics और Clarity को लोड नहीं करती।",
     "link": "Microsoft गोपनीयता कथन",
-    "result": "कुछ टूल में हम काम शुरू होने, नतीजा मिलने और दूसरे टूल से सूची सफलतापूर्वक आने की गिनती करते हैं। पेज लोड होने पर हर चरण को अधिकतम एक बार गिना जाता है। इन इवेंट में सिर्फ़ टूल का प्रकार और चरण जोड़े जाते हैं। इनमें नाम, सूची, अंक, ड्रॉ के नतीजे, फ़ाइल के नाम या उसकी सामग्री शामिल नहीं होती।"
+    "result": "कुछ टूल में हम काम शुरू होने, नतीजा मिलने और दूसरे टूल से सूची सफलतापूर्वक आने की गिनती करते हैं। पेज लोड होने पर हर चरण को अधिकतम एक बार गिना जाता है। इन इवेंट में सिर्फ़ टूल का प्रकार और चरण जोड़े जाते हैं। इनमें नाम, सूची, अंक, ड्रॉ के नतीजे, फ़ाइल के नाम या उसकी सामग्री शामिल नहीं होती।",
+    "wheel": "यह ब्राउज़र हर तरह के पहिए के आखिरी इस्तेमाल का समय रखता है। कम से कम 30 मिनट बाद और 90 दिनों के भीतर उसी तरह का पहिया फिर खोलने पर वापसी गिनी जाती है। इस गिनती के लिए सिर्फ़ पहिए का प्रकार और आने व लौटने के संकेत भेजे जाते हैं। समय ब्राउज़र में रहता है। इसे हटाने के लिए साइट का डेटा मिटाएँ।"
   },
   "ar": {
     "notice": "قد تستخدم بعض الأدوات Microsoft Clarity لمراجعة النقر والتمرير في تسجيلات الجلسات. نطبّق إخفاء النصوص على واجهة الأداة. عندما يرسل المتصفح إشارة التحكّم العالمي في الخصوصية (GPC)، لا يحمّل الموقع Google Analytics أو Clarity.",
     "link": "بيان خصوصية Microsoft",
-    "result": "في بعض الأدوات نحصي بدء الإجراء وظهور النتيجة ونجاح استيراد قائمة من أداة أخرى. نحتسب كل خطوة مرة واحدة على الأكثر عند كل تحميل للصفحة. لا نضيف إلى هذه الأحداث سوى نوع الأداة والخطوة، من دون أسماء أو قوائم أو نقاط أو نتائج سحب أو أسماء ملفات أو محتوياتها."
+    "result": "في بعض الأدوات نحصي بدء الإجراء وظهور النتيجة ونجاح استيراد قائمة من أداة أخرى. نحتسب كل خطوة مرة واحدة على الأكثر عند كل تحميل للصفحة. لا نضيف إلى هذه الأحداث سوى نوع الأداة والخطوة، من دون أسماء أو قوائم أو نقاط أو نتائج سحب أو أسماء ملفات أو محتوياتها.",
+    "wheel": "يحفظ المتصفح وقت آخر استخدام لكل نوع من العجلات. نعدّ فتح النوع نفسه بعد 30 دقيقة على الأقل وخلال 90 يومًا زيارة متكررة. يقتصر ما نرسله لهذا العدّ على نوع العجلة ومؤشري الزيارة والعودة. يبقى الوقت في المتصفح ويمكن حذفه بمسح بيانات الموقع."
   },
   "id": {
     "notice": "Beberapa alat dapat memakai Microsoft Clarity untuk meninjau klik dan pengguliran dalam rekaman sesi. Kami menyamarkan teks antarmuka alat pada rekaman. Jika browser mengirim sinyal Global Privacy Control (GPC), situs tidak memuat Google Analytics atau Clarity.",
     "link": "Pernyataan Privasi Microsoft",
-    "result": "Di beberapa alat, kami menghitung saat tindakan dimulai, hasil ditampilkan, dan daftar berhasil diimpor dari alat lain. Setiap langkah dihitung paling banyak sekali setiap kali halaman dimuat. Peristiwa ini hanya menambahkan jenis alat dan langkah, tanpa nama, daftar, skor, hasil undian, nama file, maupun isi file."
+    "result": "Di beberapa alat, kami menghitung saat tindakan dimulai, hasil ditampilkan, dan daftar berhasil diimpor dari alat lain. Setiap langkah dihitung paling banyak sekali setiap kali halaman dimuat. Peristiwa ini hanya menambahkan jenis alat dan langkah, tanpa nama, daftar, skor, hasil undian, nama file, maupun isi file.",
+    "wheel": "Peramban ini menyimpan waktu terakhir Anda menggunakan setiap jenis roda. Membuka jenis yang sama setidaknya 30 menit kemudian dan dalam 90 hari dihitung sebagai kunjungan kembali. Untuk hitungan ini, yang dikirim hanya jenis roda serta penanda kunjungan dan kunjungan kembali. Waktu tetap di peramban. Hapus data situs untuk menghapusnya."
   },
   "tr": {
     "notice": "Bazı araçlar oturum kayıtlarında tıklama ve kaydırma hareketlerini incelemek için Microsoft Clarity kullanabilir. Araç arayüzündeki metinleri maskeliyoruz. Tarayıcı Global Privacy Control (GPC) sinyali gönderdiğinde site Google Analytics veya Clarity yüklemez.",
     "link": "Microsoft Gizlilik Bildirimi",
-    "result": "Bazı araçlarda işlemin başlamasını, sonucun gösterilmesini ve başka bir araçtan listenin başarıyla aktarılmasını sayarız. Her adım, sayfa her yüklendiğinde en fazla bir kez sayılır. Bu etkinliklere yalnızca araç türü ve işlem adımı eklenir. Adlar, listeler, puanlar, çekiliş sonuçları, dosya adları ve içerikleri eklenmez."
+    "result": "Bazı araçlarda işlemin başlamasını, sonucun gösterilmesini ve başka bir araçtan listenin başarıyla aktarılmasını sayarız. Her adım, sayfa her yüklendiğinde en fazla bir kez sayılır. Bu etkinliklere yalnızca araç türü ve işlem adımı eklenir. Adlar, listeler, puanlar, çekiliş sonuçları, dosya adları ve içerikleri eklenmez.",
+    "wheel": "Bu tarayıcı her çark türünün son kullanım zamanını saklar. Aynı çarkı en az 30 dakika sonra ve 90 gün içinde yeniden açarsanız bu bir geri dönüş sayılır. Bu sayım için yalnızca çark türü ve ziyaret ile geri dönüş işaretleri gönderilir. Zaman bilgisi tarayıcıda kalır. Silmek için site verilerini temizleyin."
   },
   "vi": {
     "notice": "Một số công cụ có thể dùng Microsoft Clarity để xem lại thao tác nhấp và cuộn trong bản ghi phiên. Chúng tôi che văn bản trên giao diện công cụ. Khi trình duyệt gửi tín hiệu Global Privacy Control (GPC), trang không tải Google Analytics hay Clarity.",
     "link": "Điều khoản về quyền riêng tư của Microsoft",
-    "result": "Ở một số công cụ, chúng tôi đếm lúc bắt đầu thao tác, lúc có kết quả và khi nhập thành công danh sách từ công cụ khác. Mỗi bước chỉ được tính tối đa một lần mỗi lần tải trang. Các sự kiện này chỉ bổ sung loại công cụ và bước thực hiện, không kèm tên, danh sách, điểm số, kết quả bốc thăm, tên tệp hoặc nội dung tệp."
+    "result": "Ở một số công cụ, chúng tôi đếm lúc bắt đầu thao tác, lúc có kết quả và khi nhập thành công danh sách từ công cụ khác. Mỗi bước chỉ được tính tối đa một lần mỗi lần tải trang. Các sự kiện này chỉ bổ sung loại công cụ và bước thực hiện, không kèm tên, danh sách, điểm số, kết quả bốc thăm, tên tệp hoặc nội dung tệp.",
+    "wheel": "Trình duyệt lưu thời điểm gần nhất bạn dùng từng loại vòng quay. Mở lại cùng loại sau ít nhất 30 phút và trong vòng 90 ngày được tính là một lượt quay lại. Để thống kê, chúng tôi chỉ gửi loại vòng quay và dấu hiệu truy cập, quay lại. Thời điểm đã lưu nằm trong trình duyệt. Bạn có thể xóa bằng cách xóa dữ liệu trang web."
   },
   "th": {
     "notice": "เครื่องมือบางรายการอาจใช้ Microsoft Clarity เพื่อดูการคลิกและการเลื่อนหน้าจอจากการบันทึกเซสชัน เราตั้งค่าให้ปิดบังข้อความบนหน้าจอเครื่องมือ เมื่อเบราว์เซอร์ส่งสัญญาณ Global Privacy Control (GPC) เว็บไซต์จะไม่โหลด Google Analytics หรือ Clarity",
     "link": "คำชี้แจงสิทธิส่วนบุคคลของ Microsoft",
-    "result": "ในบางเครื่องมือ เรานับการเริ่มใช้งาน การแสดงผลลัพธ์ และการนำเข้ารายชื่อจากเครื่องมืออื่นสำเร็จ โดยนับแต่ละขั้นตอนไม่เกินหนึ่งครั้งต่อการโหลดหน้าเว็บแต่ละครั้ง ข้อมูลเหตุการณ์ที่เพิ่มมีเพียงประเภทเครื่องมือและขั้นตอน ไม่รวมชื่อ รายชื่อ คะแนน ผลการจับฉลาก ชื่อไฟล์ หรือเนื้อหาไฟล์"
+    "result": "ในบางเครื่องมือ เรานับการเริ่มใช้งาน การแสดงผลลัพธ์ และการนำเข้ารายชื่อจากเครื่องมืออื่นสำเร็จ โดยนับแต่ละขั้นตอนไม่เกินหนึ่งครั้งต่อการโหลดหน้าเว็บแต่ละครั้ง ข้อมูลเหตุการณ์ที่เพิ่มมีเพียงประเภทเครื่องมือและขั้นตอน ไม่รวมชื่อ รายชื่อ คะแนน ผลการจับฉลาก ชื่อไฟล์ หรือเนื้อหาไฟล์",
+    "wheel": "เบราว์เซอร์นี้เก็บเวลาที่ใช้วงล้อแต่ละประเภทครั้งล่าสุด การเปิดวงล้อประเภทเดิมอีกครั้งหลังจากอย่างน้อย 30 นาทีและภายใน 90 วันจะนับเป็นการกลับมาใช้ซ้ำ การนับนี้ส่งเฉพาะประเภทวงล้อและตัวบ่งชี้การเข้าชมกับการกลับมาใช้ซ้ำ เวลาจะอยู่ในเบราว์เซอร์ คุณลบได้โดยล้างข้อมูลเว็บไซต์"
   }
 }

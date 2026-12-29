@@ -194,13 +194,20 @@
   function makeResult({closeLabel,screenTitle,copyText,copyOK}){
     const award=$('rp-award'),action=btn(u[11],'wc-image'),color=btn('','wc-hex');
     action.setAttribute('aria-haspopup','dialog');
-    award.append(color,action);
+    const rgb=btn('','wc-rgb'),region=make('p'),codes=make('div');
+    region.id='wc-region';codes.id='wc-values';
+    codes.append(color,rgb);
+    award.append(codes,action);
+    if(w?.codes){
+      $('rp-round').after(region);
+      award.setAttribute('aria-describedby','rp-round wc-region');
+    }
     const d=modal('wc-card',u[11],closeLabel),canvas=make('canvas'),ctx=canvas.getContext('2d');
     const row=make('div'),show=make('input'),label=make('label',u[12]),save=btn(u[2]+' PNG','wc-download');
     show.type='checkbox';show.id='wc-show';label.prepend(show);
     canvas.width=1200;canvas.height=630;canvas.setAttribute('role','img');
     row.append(label,save);d.append(canvas,row);
-    let current,hex,sharePublic;
+    let current,hex,rgbText,place,sharePublic;
     function paint(){
       const name=show.checked?current.name:'••••';
       ctx.fillStyle='#f3f6fa';ctx.fillRect(0,0,1200,630);
@@ -214,8 +221,11 @@
       let px=136;
       while(px>42){ctx.font='bold '+px+'px system-ui';if(ctx.measureText(name).width<=1032)break;px-=4}
       ctx.direction=lang==='ar'?'rtl':'ltr';
-      ctx.fillText(name,600,show.checked&&hex?268:307,1040);
-      if(show.checked&&hex){ctx.direction='ltr';ctx.font='44px system-ui';ctx.fillText(hex,600,400)}
+      ctx.fillText(name,600,show.checked&&(hex||place)?268:307,1040);
+      if(show.checked&&(hex||place)){
+        ctx.direction=place&&lang==='ar'?'rtl':'ltr';ctx.font='44px system-ui';
+        ctx.fillText(hex?hex+'   '+rgbText:place,600,400,1020);
+      }
       ctx.textBaseline='alphabetic';
       canvas.setAttribute('aria-label',screenTitle+' · '+name);
     }
@@ -224,10 +234,15 @@
     save.onclick=()=>{
       const link=make('a');link.download='randomly-pick.png';link.href=canvas.toDataURL('image/png');link.click();
     };
-    color.onclick=async()=>{
-      try{await navigator.clipboard.writeText(hex);color.textContent=copyOK+' · '+hex}
-      catch{window.prompt(copyText,hex)}
+    const copyValue=async(button,text)=>{
+      const entry=current;
+      try{
+        await navigator.clipboard.writeText(text);
+        if(current===entry)button.textContent=copyOK+' · '+text;
+      }catch{if(current===entry)window.prompt(copyText,text)}
     };
+    color.onclick=()=>copyValue(color,hex);
+    rgb.onclick=()=>copyValue(rgb,rgbText);
     award.addEventListener('close',()=>{
       if(award.open)return;
       if(d.open)d.close();
@@ -236,8 +251,19 @@
     d.onclose=()=>{ctx.clearRect(0,0,1200,630);canvas.removeAttribute('aria-label')};
     return (entry,builtin)=>{
       sharePublic=builtin;current=entry;hex=w?.colors&&Object.hasOwn(w.colors,entry.name)?w.colors[entry.name]:null;
-      color.hidden=!hex;
+      codes.hidden=color.hidden=rgb.hidden=!hex;
+      rgbText=hex?'rgb('+hex.slice(1).match(/../g).map(x=>parseInt(x,16)).join(', ')+')':'';
       color.textContent=hex?m[11]+'  '+hex:'';
+      rgb.textContent=rgbText;
+      rgb.dir='ltr';
+      rgb.setAttribute('aria-label',m[11]+' '+rgbText);
+      place='';
+      if(w?.codes&&Object.hasOwn(w.codes,entry.name)){
+        const i=w.sets.findIndex((pool,j)=>j>0&&pool.includes(entry.name));
+        if(i>0)place=w.titles[i]+' · '+w.codes[entry.name];
+      }
+      region.hidden=!place;
+      region.textContent=place;
       color.style.setProperty('--wc-color',hex||'transparent');
     };
   }

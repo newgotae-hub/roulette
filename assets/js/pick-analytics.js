@@ -37,12 +37,60 @@
     allow_google_signals: false,
     allow_ad_personalization_signals: false
   });
+
+  const allowed = () => !(navigator.globalPrivacyControl || window['ga-disable-' + id] ||
+    window.__TEAM_GENERATOR_LOCAL_QA__ || document.documentElement.getAttribute('data-team-generator-qa') === 'true');
+  // One visit per wheel type, across languages and tabs. Only the GA script's
+  // load event enables storage. There is no generated user or device ID.
+  const wheelTypes = ['wheel', 'weighted-wheel', 'yes-no-wheel', 'number-wheel',
+    'food-wheel', 'student-picker', 'color-wheel', 'country-wheel', 'challenge-wheel'];
+  if (wheelTypes.includes(page)) {
+    const storageKey = 'rp:wheel-activity:v1';
+    const gap = 30 * 60 * 1000, horizon = 90 * 24 * 60 * 60 * 1000;
+    function record() {
+      if (!allowed() || document.prerendering) return;
+      const now = Date.now();
+      let last;
+      try {
+        const raw = localStorage.getItem(storageKey);
+        let previous;
+        try { previous = JSON.parse(raw); } catch {}
+        const current = {};
+        for (const key of wheelTypes) {
+          const time = previous?.[key];
+          if (Number.isSafeInteger(time) && time > 0 && time <= now && now - time <= horizon) {
+            current[key] = time;
+          }
+        }
+        last = current[page];
+        current[page] = now;
+        localStorage.setItem(storageKey, JSON.stringify(current));
+      } catch { return; } // A browser without storage cannot provide a reliable denominator.
+      if (last && now - last < gap) return;
+      tag('event', 'wheel_visit', {
+        send_to: id, content_group: page,
+        rp_wheel_visits: 1, rp_wheel_returns: last ? 1 : 0
+      });
+    }
+    function visit() {
+      if (!allowed() || document.prerendering) return;
+      // Serialize matching visits when two tabs open at once.
+      if (navigator.locks?.request) {
+        navigator.locks.request(storageKey, record).catch(() => {});
+      } else record();
+    }
+    script.onload = () => {
+      if (!allowed()) return;
+      if (document.prerendering) document.addEventListener('prerenderingchange', visit, {once:true});
+      else visit();
+      document.addEventListener('rp:tool-start', visit);
+      window.addEventListener('pageshow', e => { if (e.persisted) visit(); });
+    };
+  }
   document.head.appendChild(script);
 
   // Count only the first start, successful import and result per document.
-  // These signals carry no data. Even the legacy result events are never read.
-  const allowed = () => !(navigator.globalPrivacyControl || window['ga-disable-' + id] ||
-    window.__TEAM_GENERATOR_LOCAL_QA__ || document.documentElement.getAttribute('data-team-generator-qa') === 'true');
+  // None of these listeners reads a result payload.
   if (/^(wheel|luckydraw|ladder|team-generator|coinflip|dice|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard)$/.test(page)) {
     const seen = document.currentScript?.rpSeen;
     function count(signal, eventName) {

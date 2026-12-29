@@ -47,9 +47,9 @@
         "1~10, 1~30, 1~100 중에서 고르세요. ‘번호 넣기’를 선택하면 007~035처럼 범위를 직접 지정할 수 있습니다."
       ],
       [
-        "점심",
-        "점심 메뉴 룰렛",
-        "근처에서 먹기 힘든 메뉴는 빼고, 자주 가는 식당은 한 줄씩 추가하세요. 마음에 드는 게 없으면 ‘다른 메뉴’를 눌러 보세요.",
+        "메뉴",
+        "메뉴 룰렛",
+        "점심 12가지와 저녁 6가지 중에서 골라 보세요. 자주 가는 식당을 넣으려면 한 줄에 하나씩 적으세요.",
         "비빔밥,쌀국수,돈가스,김치찌개,초밥,샌드위치,제육볶음,칼국수,카레,냉면,김밥,파스타"
       ],
       [
@@ -60,18 +60,18 @@
       [
         "색상",
         "랜덤 색상 룰렛",
-        "그림에 쓸 색을 뽑고 결과창에서 HEX 코드를 복사하세요. 세 가지 색으로 팔레트를 만들려면 자동 제외를 켜고 세 번 돌리세요.",
+        "뽑은 색의 HEX 코드나 RGB 값을 눌러 복사하세요. 서로 다른 세 가지 색이 필요하면 자동 제외를 켜고 세 번 돌리세요.",
         "빨강,주황,노랑,초록,청록,파랑,보라,분홍,갈색,회색,남색,연두"
       ],
       [
         "나라",
         "랜덤 나라 뽑기",
-        "전 세계 또는 대륙별로 나라를 뽑아 수도를 맞혀 보세요. 대륙을 고르면 그 안에 있는 나라끼리만 같은 확률로 뽑습니다."
+        "195개 나라에서 무작위로 한 곳을 뽑습니다. 결과에서 대륙과 국가 코드를 확인하거나 대륙을 골라 범위를 좁히세요."
       ],
       [
-        "미션",
-        "랜덤 미션 룰렛",
-        "몸짓이나 말로 할 수 있는 짧은 미션을 뽑아 보세요. 자리에 앉아서 진행한다면 말로 하는 미션만 고르세요.",
+        "벌칙",
+        "벌칙·미션 룰렛",
+        "로봇처럼 걷기부터 끝말잇기까지 12가지 중 하나를 뽑습니다. 앉아서 할 때는 ‘말로 하기’를 고르세요.",
         "로봇 걷기,동물 흉내,하트 만들기,거울 놀이,무음 박수,얼음 자세,세 글자 삼행시,친구 칭찬,동물 셋 말하기,과일 다섯 개,뉴스 진행,끝말잇기"
       ]
     ],
@@ -85,6 +85,32 @@
       "삽입 코드 복사",
       "저장한 룰렛이 없습니다. 명단을 입력한 뒤 여기서 저장하세요.",
       "명단 입력하기"
+    ],
+    "searchTitles": [
+      "오늘 뭐 먹지? 점심·저녁 메뉴 룰렛",
+      "학생 뽑기 · 엑셀 명단과 출석번호로 발표자 뽑기",
+      "랜덤 색상 뽑기 · 색깔 룰렛과 HEX, RGB 코드",
+      "랜덤 나라 뽑기 · 195개국과 대륙별 룰렛",
+      "벌칙 룰렛 · 몸짓과 말로 하는 미션 12가지"
+    ],
+    "dinner": {
+      "label": "저녁",
+      "choices": [
+        "삼겹살",
+        "닭볶음탕",
+        "순두부찌개",
+        "떡볶이",
+        "고등어구이",
+        "마라탕"
+      ],
+      "lunch": "점심"
+    },
+    "examples": [
+      "점심에 국수와 비빔밥 중 하나만 고르려면 두 메뉴만 남기세요. 여럿이 먹을 때는 모두 먹을 수 있는 메뉴부터 추리면 다시 돌릴 일이 줄어듭니다.",
+      "결석한 학생의 번호는 먼저 빼세요. 동명이인은 이름 옆에 출석번호를 붙여 두면 누가 뽑혔는지 바로 알 수 있습니다.",
+      "웹 디자인에는 #으로 시작하는 HEX 코드를, 그림 도구에는 빨강·초록·파랑 순서의 RGB 값을 붙여넣으세요. 두 값은 같은 색입니다.",
+      "한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
+      "‘동물 흉내’가 나오면 한 사람이 말없이 흉내 내고 나머지가 동물 이름을 맞힙니다. 정답을 먼저 맞힌 사람이 다음에 돌립니다."
     ]
   },
   "en": {
@@ -135,9 +161,9 @@
         "Spin from 1 to 10, 30 or 100. Choose the number tool in the range menu to set your own endpoints, including leading zeros like 007."
       ],
       [
-        "Lunch",
-        "What to Eat Wheel",
-        "Pick a lunch spot or a dish. Remove anything you can’t get nearby and type a local favorite on its own line. Switch menus for more ideas.",
+        "Food",
+        "Food Wheel",
+        "Pick from 12 lunch ideas or 6 dinners. Cross off dishes you can’t get today, or replace the list with your favorite restaurants, one per line.",
         "Tacos,Ramen,Pizza,Salad,Curry,Sandwich,Sushi,Burrito,Pasta,Soup,Dumplings,Burger"
       ],
       [
@@ -147,19 +173,19 @@
       ],
       [
         "Colors",
-        "Random Color Wheel",
-        "Spin for a color and copy its HEX code from the result. To build a three-color palette, turn on automatic removal and spin three times.",
+        "Random Color Generator",
+        "Spin the 12-color wheel and copy the HEX or RGB value. Turn on automatic removal to pick a palette without repeating a color.",
         "Red,Orange,Yellow,Green,Teal,Blue,Purple,Pink,Brown,Gray,Indigo,Lime"
       ],
       [
         "Countries",
         "Random Country Generator",
-        "Pick a country worldwide or within a continent and name its capital. A smaller pool gives each country a higher chance of coming up."
+        "Spin for one of 195 countries, or narrow the draw to a continent. Each result includes the continent and two-letter country code."
       ],
       [
-        "Challenges",
-        "Random Challenge Wheel",
-        "Choose an action or a word challenge for the next player. Switch to words for a round everyone can play from their seat.",
+        "Dares",
+        "Dare Wheel",
+        "Spin for one of 12 dares. Pick Actions for a round of mime or Words for a game everyone can play from their seat.",
         "Walk like a robot,Mime an animal,Make a heart,Mirror a friend,Silent clap,Freeze,Make a rhyme,Give a compliment,Name 3 animals,Name 5 fruits,Read the news,Word chain"
       ]
     ],
@@ -173,6 +199,32 @@
       "Copy embed code",
       "No wheels saved. Add entries, then come back here to save them.",
       "Add entries"
+    ],
+    "searchTitles": [
+      "Food Wheel – What to Eat for Lunch or Dinner",
+      "Random Student Picker by Name or Class Number",
+      "Random Color Generator – Color Wheel with HEX and RGB",
+      "Random Country Generator – 195 Countries by Continent",
+      "Dare Wheel – 12 Party Challenges"
+    ],
+    "dinner": {
+      "label": "Dinner",
+      "choices": [
+        "Stir-fry",
+        "Roast chicken",
+        "Enchiladas",
+        "Baked potato",
+        "Lasagna",
+        "Fried rice"
+      ],
+      "lunch": "Lunch"
+    },
+    "examples": [
+      "Deciding between tacos and ramen? Leave just those two lines. For a group meal, remove any dish someone can’t eat before spinning.",
+      "Remove absent students first. Give classmates with the same name different labels, such as Sam 12 and Sam 19, so each turn is clear.",
+      "The HEX code and the three RGB numbers describe the same color. Paste the code into CSS or enter the red, green and blue values in a drawing app.",
+      "Use the two-letter codes for a geography quiz. Have a friend read a code, guess the country, then open its continent below to check.",
+      "If you draw “Mime an animal”, act it out without speaking. Whoever guesses the animal first gets the next spin."
     ]
   },
   "ja": {
@@ -223,9 +275,9 @@
         "1から10、30、100までの範囲で抽選できます。007から035のように桁をそろえるには、リストを空にして開始と終了の番号を指定します。"
       ],
       [
-        "ランチ",
-        "お昼ごはんルーレット",
-        "今日のランチを決めましょう。近くにない料理を消して、行きつけの店を1行ずつ追加できます。別のメニューも試せます。",
+        "ご飯",
+        "ご飯ルーレット",
+        "昼ご飯は12品、晩ご飯は6品から選べます。候補を消したり、よく行くお店を1行に1軒ずつ書き足したりできます。",
         "カレー,ラーメン,寿司,そば,親子丼,サンドイッチ,うどん,餃子,とんかつ,パスタ,牛丼,おにぎり"
       ],
       [
@@ -235,8 +287,8 @@
       ],
       [
         "色",
-        "ランダム色ルーレット",
-        "回して色を決め、結果からHEXコードをコピーできます。自動除外をオンにして3回回せば、3色のパレットになります。",
+        "色ルーレット",
+        "回して色を決め、結果からHEX / RGBコードをコピーできます。自動除外をオンにして3回回せば、3色のパレットになります。",
         "赤,オレンジ,黄,緑,青緑,青,紫,ピンク,茶,グレー,藍,黄緑"
       ],
       [
@@ -261,6 +313,32 @@
       "埋め込みコードをコピー",
       "保存したルーレットはありません。項目を入力してからここで保存できます。",
       "項目を入力"
+    ],
+    "searchTitles": [
+      "ご飯ルーレット｜今日のランチと晩ご飯",
+      "指名ルーレット｜名前・出席番号で抽選",
+      "色ルーレット｜ランダムカラーのHEX・RGBコード",
+      "国ルーレット｜世界195か国から大陸別に抽選",
+      "お題ルーレット｜罰ゲームにも使える12のお題"
+    ],
+    "dinner": {
+      "label": "晩ご飯",
+      "choices": [
+        "焼き魚",
+        "肉じゃが",
+        "お好み焼き",
+        "鍋",
+        "ハンバーグ",
+        "生姜焼き"
+      ],
+      "lunch": "昼ご飯"
+    },
+    "examples": [
+      "カレーかラーメンで迷ったら、2つだけ残して回します。グループで使うときは、食べられない料理を先に外してください。",
+      "欠席者の番号を先に外します。同姓同名の人は名前に出席番号を添えると、誰が当たったか分かります。",
+      "HEXとRGBは同じ色の表記です。CSSにはHEXを、描画ソフトには赤・緑・青の順でRGBの数値を入力できます。",
+      "2文字の国コードを読んで国名を当ててみましょう。下で大陸を開くと、国名とコードを照合できます。",
+      "動物のものまねが当たったら、声を出さずに演じます。最初に動物の名前を当てた人が次に回します。"
     ]
   },
   "zh-cn": {
@@ -311,9 +389,9 @@
         "从1到10、30或100中抽取。要使用007到035这样的编号，请先清空列表，再设置起止号码。"
       ],
       [
-        "午餐",
+        "吃什么",
         "今天吃什么转盘",
-        "转一转选午餐。删掉附近买不到的菜，把常去的店名分行填入，也可以换一份菜单。",
+        "午餐有 12 道菜，晚餐有 6 道。删掉今天不想吃的菜，或把常去的餐馆填进去，每行一家。",
         "牛肉面,炒饭,饺子,麻辣烫,盖浇饭,三明治,米线,馄饨,烤鸭,披萨,炒面,寿司"
       ],
       [
@@ -324,7 +402,7 @@
       [
         "颜色",
         "随机颜色转盘",
-        "抽取绘画用色后，从结果中复制HEX色号。开启自动移除并转三次，就能得到三种不同的颜色。",
+        "抽取绘画用色后，从结果中复制HEX / RGB色号。开启自动移除并转三次，就能得到三种不同的颜色。",
         "红色,橙色,黄色,绿色,青色,蓝色,紫色,粉色,棕色,灰色,靛蓝,黄绿"
       ],
       [
@@ -334,7 +412,7 @@
       ],
       [
         "挑战",
-        "随机挑战转盘",
+        "大冒险转盘",
         "为下一位玩家抽一个动作或语言挑战。想坐着玩就只选语言类。",
         "机器人走路,模仿动物,双手比心,模仿搭档,无声鼓掌,定格造型,说句押韵的话,夸夸朋友,说三种动物,说五种水果,播报新闻,成语接龙"
       ]
@@ -349,6 +427,32 @@
       "复制嵌入代码",
       "还没有保存的转盘。请先输入选项，再回到这里保存。",
       "输入选项"
+    ],
+    "searchTitles": [
+      "今天吃什么？午餐和晚餐转盘",
+      "课堂随机点名器｜姓名或学号抽签",
+      "随机颜色转盘｜复制 HEX 和 RGB 色值",
+      "随机国家转盘｜从 195 个国家按洲抽取",
+      "大冒险转盘｜12 个动作和语言挑战"
+    ],
+    "dinner": {
+      "label": "晚餐",
+      "choices": [
+        "番茄炒蛋",
+        "酸菜鱼",
+        "火锅",
+        "宫保鸡丁",
+        "红烧肉",
+        "麻婆豆腐"
+      ],
+      "lunch": "午餐"
+    },
+    "examples": [
+      "在牛肉面和炒饭之间拿不定主意？只留下这两行。和朋友一起吃时，先删掉有人不能吃的菜。",
+      "先删掉请假同学的学号。遇到同名的学生，在姓名后加上学号就能分清。",
+      "HEX 和 RGB 表示同一种颜色。可以把 HEX 复制到 CSS，或在绘图软件里依次填入红、绿、蓝三个数值。",
+      "请朋友读出两位国家代码，试着猜出国名。展开下面各洲的列表就能核对答案。",
+      "抽到模仿动物时，只能做动作，不能出声。第一个猜出动物的人来转下一轮。"
     ]
   },
   "zh-tw": {
@@ -399,9 +503,9 @@
         "從1到10、30或100抽一個數字。若要用007到035這類編號，請清空清單後輸入起訖號碼。"
       ],
       [
-        "午餐",
+        "吃什麼",
         "午餐吃什麼轉盤",
-        "轉一下選午餐。刪除附近買不到的餐點，每行填入一家常去的店，也能換份菜單試試。",
+        "今天吃什麼？午餐有 12 種選擇，晚餐有 6 種。刪掉今天不想吃的，也可以每行加一家常去的店。",
         "牛肉麵,滷肉飯,水餃,雞腿便當,鍋貼,三明治,粥,乾麵,炒飯,壽司,義大利麵,咖哩飯"
       ],
       [
@@ -412,7 +516,7 @@
       [
         "顏色",
         "隨機顏色轉盤",
-        "選出繪畫用色後，可在結果複製HEX色碼。開啟自動移除後轉三次，就能搭配三種不同的顏色。",
+        "選出繪畫用色後，可在結果複製HEX / RGB色碼。開啟自動移除後轉三次，就能搭配三種不同的顏色。",
         "紅色,橘色,黃色,綠色,藍綠,藍色,紫色,粉紅,棕色,灰色,靛藍,黃綠"
       ],
       [
@@ -422,7 +526,7 @@
       ],
       [
         "挑戰",
-        "隨機挑戰轉盤",
+        "大冒險轉盤",
         "為下一位玩家抽一個動作或口說挑戰。想坐著玩時，只選口說題目就好。",
         "機器人走路,模仿動物,雙手比心,模仿夥伴,無聲拍手,定格擺拍,說句押韻的話,稱讚朋友,說三種動物,說五種水果,播報新聞,詞語接龍"
       ]
@@ -437,6 +541,32 @@
       "複製嵌入碼",
       "還沒有儲存的轉盤。請先輸入選項，再回到這裡儲存。",
       "輸入選項"
+    ],
+    "searchTitles": [
+      "午餐吃什麼轉盤｜也能抽晚餐",
+      "課堂隨機抽籤｜用姓名或座號點名",
+      "顏色轉盤｜隨機選色並複製 HEX、RGB 色碼",
+      "隨機國家轉盤｜按洲抽出 195 國中的一國",
+      "大冒險轉盤｜12 個動作和口說挑戰"
+    ],
+    "dinner": {
+      "label": "晚餐",
+      "choices": [
+        "火鍋",
+        "鹽水雞",
+        "炒米粉",
+        "雞肉飯",
+        "牛排",
+        "麻油雞"
+      ],
+      "lunch": "午餐"
+    },
+    "examples": [
+      "牛肉麵和滷肉飯選不出來？只留下這兩行。大家一起吃飯時，先刪掉有人不能吃的餐點。",
+      "先移除請假同學的座號。遇到同名的同學，在姓名後加座號就能分辨。",
+      "HEX 和 RGB 代表同一種顏色。把 HEX 貼到 CSS，或在繪圖軟體中依序輸入紅、綠、藍三個數值。",
+      "請朋友念出兩個字母的國家代碼，試著猜出國名。展開下方各洲的清單就能對答案。",
+      "抽到模仿動物時，只能做動作，不能出聲。第一個猜中的人轉下一輪。"
     ]
   },
   "es": {
@@ -489,7 +619,7 @@
       [
         "Comida",
         "Ruleta de comida",
-        "Gira para elegir qué comer hoy. Quita lo que no haya cerca y escribe un restaurante por línea. Cambia de menú para ver más ideas.",
+        "Elige entre 12 ideas para el almuerzo y 6 para la cena. Quita los platos que no te apetezcan o escribe tus restaurantes favoritos, uno por línea.",
         "Tacos,Pasta,Ensalada,Arroz con pollo,Sopa,Bocadillo,Pizza,Empanadas,Tortilla,Sushi,Lentejas,Hamburguesa"
       ],
       [
@@ -500,7 +630,7 @@
       [
         "Colores",
         "Ruleta de colores",
-        "Gira y copia el código HEX del color elegido. Activa la eliminación automática y gira tres veces para crear una paleta de tres colores.",
+        "Gira y copia el código HEX / RGB del color elegido. Activa la eliminación automática y gira tres veces para crear una paleta de tres colores.",
         "Rojo,Naranja,Amarillo,Verde,Verde azulado,Azul,Violeta,Rosa,Marrón,Gris,Índigo,Lima"
       ],
       [
@@ -525,6 +655,32 @@
       "Copiar código de inserción",
       "No hay ruletas guardadas. Añade opciones y vuelve para guardarlas.",
       "Añadir opciones"
+    ],
+    "searchTitles": [
+      "Ruleta de comida para elegir qué comer hoy",
+      "Ruleta de alumnos por nombre o número de lista",
+      "Ruleta de colores con códigos HEX y RGB",
+      "Ruleta de países por continente · 195 países",
+      "Ruleta de retos · 12 pruebas de gestos y palabras"
+    ],
+    "dinner": {
+      "label": "Cena",
+      "choices": [
+        "Gazpacho",
+        "Merluza al horno",
+        "Pollo asado",
+        "Croquetas",
+        "Crema de calabaza",
+        "Verduras a la plancha"
+      ],
+      "lunch": "Almuerzo"
+    },
+    "examples": [
+      "¿Tacos o pasta? Deja solo esas dos líneas. Si coméis en grupo, quita antes los platos que alguien no pueda comer.",
+      "Quita los números de quienes falten. Si dos alumnos se llaman igual, añade el número de lista junto a cada nombre.",
+      "HEX y RGB representan el mismo color. Pega el código HEX en CSS o introduce los tres valores de rojo, verde y azul en tu programa de dibujo.",
+      "Pide a alguien que lea un código de dos letras y adivina el país. Abre la lista del continente para comprobarlo.",
+      "Si te toca imitar a un animal, hazlo sin hablar. La primera persona que lo adivine gira la ruleta."
     ]
   },
   "fr": {
@@ -576,19 +732,19 @@
       ],
       [
         "Repas",
-        "Roue du repas",
-        "Que manger ce midi ? Retirez les plats introuvables près de chez vous et ajoutez un restaurant par ligne. Changez de menu pour varier.",
+        "Roue des repas",
+        "La roue propose 6 plats pour le dîner et 12 pour le déjeuner. Retirez les plats qui ne vous tentent pas ou ajoutez vos restaurants, un par ligne.",
         "Quiche,Pâtes,Salade,Couscous,Sandwich,Curry,Pizza,Sushis,Soupe,Galette,Burger,Riz sauté"
       ],
       [
         "Élèves",
-        "Roue de tirage des élèves",
+        "Tirage au sort des élèves",
         "Utilisez les numéros de la classe ou effacez-les et collez une colonne de prénoms Excel. Chaque élève tiré sort de la liste pour laisser son tour aux autres."
       ],
       [
         "Couleurs",
         "Roue des couleurs aléatoires",
-        "Tournez la roue et copiez le code HEX de la couleur obtenue. Activez le retrait automatique et lancez trois tirages pour composer une palette.",
+        "Tournez la roue et copiez le code HEX / RGB de la couleur obtenue. Activez le retrait automatique et lancez trois tirages pour composer une palette.",
         "Rouge,Orange,Jaune,Vert,Sarcelle,Bleu,Violet,Rose,Brun,Gris,Indigo,Vert citron"
       ],
       [
@@ -613,6 +769,32 @@
       "Copier le code d’intégration",
       "Aucune roue enregistrée. Ajoutez des choix puis revenez ici pour les enregistrer.",
       "Ajouter des choix"
+    ],
+    "searchTitles": [
+      "Que manger ce soir ? La roue des repas",
+      "Tirage au sort des élèves par nom ou numéro",
+      "Roue des couleurs · Tirage au sort avec codes HEX et RGB",
+      "Roue des pays · 195 pays à tirer par continent",
+      "Roue des défis · 12 jeux de gestes et de mots"
+    ],
+    "dinner": {
+      "label": "Dîner",
+      "choices": [
+        "Gratin dauphinois",
+        "Omelette",
+        "Ratatouille",
+        "Poulet rôti",
+        "Saumon au four",
+        "Tarte aux tomates"
+      ],
+      "lunch": "Déjeuner"
+    },
+    "examples": [
+      "Vous hésitez entre une quiche et des pâtes ? Gardez ces deux lignes. Pour un repas à plusieurs, retirez les plats que certains ne peuvent pas manger.",
+      "Retirez les numéros des absents. Si deux élèves portent le même prénom, ajoutez leur numéro à côté du prénom.",
+      "Les codes HEX et RGB représentent la même couleur. Collez le code HEX dans votre CSS ou saisissez les valeurs de rouge, vert et bleu dans votre logiciel de dessin.",
+      "Demandez à un ami de lire un code à deux lettres et devinez le pays. Dépliez le continent pour vérifier la réponse.",
+      "Si vous devez imiter un animal, mimez-le en silence. La première personne qui le reconnaît tourne la roue."
     ]
   },
   "de": {
@@ -664,8 +846,8 @@
       ],
       [
         "Essen",
-        "Was essen wir heute?",
-        "Dreh das Rad fürs Mittagessen. Streiche, was es in der Nähe nicht gibt, und ergänze pro Zeile ein Lieblingslokal. Wechsle das Menü für weitere Ideen.",
+        "Was soll ich essen?",
+        "Wähle aus 12 Ideen fürs Mittagessen und 6 fürs Abendessen. Streiche Gerichte oder trage deine Lieblingsrestaurants ein, eins pro Zeile.",
         "Döner,Pasta,Salat,Curry,Suppe,Pizza,Sushi,Burger,Flammkuchen,Wraps,Ramen,Bratkartoffeln"
       ],
       [
@@ -675,8 +857,8 @@
       ],
       [
         "Farben",
-        "Zufallsfarbenrad",
-        "Drehe das Rad und kopiere den HEX-Code der Farbe. Entferne gezogene Farben automatisch und drehe dreimal für eine Palette aus drei Farben.",
+        "Farben-Glücksrad",
+        "Drehe das Rad und kopiere den HEX / RGB-Code der Farbe. Entferne gezogene Farben automatisch und drehe dreimal für eine Palette aus drei Farben.",
         "Rot,Orange,Gelb,Grün,Petrol,Blau,Violett,Rosa,Braun,Grau,Indigo,Limette"
       ],
       [
@@ -701,6 +883,32 @@
       "Einbettungscode kopieren",
       "Noch kein Rad gespeichert. Gib Einträge ein und speichere sie dann hier.",
       "Einträge eingeben"
+    ],
+    "searchTitles": [
+      "Was soll ich essen? Glücksrad für die Essenswahl",
+      "Schüler nach Namen oder Nummer auslosen",
+      "Farben-Glücksrad mit HEX- und RGB-Werten",
+      "Länder-Glücksrad für 195 Länder nach Kontinent",
+      "Glücksrad mit 12 lustigen Pflichtaufgaben"
+    ],
+    "dinner": {
+      "label": "Abendessen",
+      "choices": [
+        "Ofengemüse",
+        "Spätzle",
+        "Lasagne",
+        "Fisch mit Reis",
+        "Linseneintopf",
+        "Bratkartoffeln mit Ei"
+      ],
+      "lunch": "Mittagessen"
+    },
+    "examples": [
+      "Döner oder Pasta? Lass nur diese beiden Zeilen stehen. Wenn ihr zusammen esst, streicht vorher alle Gerichte, die jemand nicht essen kann.",
+      "Entferne zuerst die Nummern der Abwesenden. Bei gleichen Namen hilft die Nummer aus der Klassenliste direkt hinter dem Namen.",
+      "HEX und RGB geben dieselbe Farbe an. Kopiere den HEX-Code ins CSS oder trage die Werte für Rot, Grün und Blau im Zeichenprogramm ein.",
+      "Lass dir einen Ländercode mit zwei Buchstaben vorlesen und rate das Land. Klappe den Kontinent auf, um die Antwort zu prüfen.",
+      "Wenn du ein Tier nachmachen sollst, darfst du dabei nicht sprechen. Wer das Tier zuerst errät, dreht als Nächstes."
     ]
   },
   "pt-br": {
@@ -751,9 +959,9 @@
         "Sorteie de 1 a 10, 30 ou 100. Para usar números de 007 a 035, limpe a lista e informe o primeiro e o último."
       ],
       [
-        "Almoço",
-        "Roleta do almoço",
-        "O que comer hoje? Tire os pratos que não encontrar por perto e escreva um restaurante por linha. Troque o cardápio para ver outras opções.",
+        "Comida",
+        "Roleta de comida",
+        "Escolha entre 12 ideias para o almoço e 6 para o jantar. Tire os pratos que não quiser ou escreva seus restaurantes favoritos, um por linha.",
         "Feijoada,Macarrão,Salada,Frango grelhado,Pastel,Sanduíche,Pizza,Estrogonofe,Sushi,Tapioca,Lasanha,Hambúrguer"
       ],
       [
@@ -764,7 +972,7 @@
       [
         "Cores",
         "Roleta de cores",
-        "Gire e copie o código HEX da cor sorteada. Ative a remoção automática e gire três vezes para montar uma paleta de três cores.",
+        "Gire e copie o código HEX / RGB da cor sorteada. Ative a remoção automática e gire três vezes para montar uma paleta de três cores.",
         "Vermelho,Laranja,Amarelo,Verde,Verde-azulado,Azul,Roxo,Rosa,Marrom,Cinza,Índigo,Lima"
       ],
       [
@@ -789,6 +997,32 @@
       "Copiar código de incorporação",
       "Nenhuma roleta salva. Adicione opções e volte aqui para salvar.",
       "Adicionar opções"
+    ],
+    "searchTitles": [
+      "Roleta de comida para decidir o que comer hoje",
+      "Sorteio de alunos por nome ou número da chamada",
+      "Roleta de cores com códigos HEX e RGB",
+      "Roleta de países · 195 países por continente",
+      "Roleta de desafios · 12 jogos de gestos e palavras"
+    ],
+    "dinner": {
+      "label": "Jantar",
+      "choices": [
+        "Escondidinho",
+        "Moqueca",
+        "Omelete",
+        "Arroz de forno",
+        "Caldo verde",
+        "Frango assado"
+      ],
+      "lunch": "Almoço"
+    },
+    "examples": [
+      "Feijoada ou macarrão? Deixe só essas duas linhas. Para comer em grupo, tire antes os pratos que alguém não pode comer.",
+      "Retire os números de quem faltou. Para distinguir alunos com o mesmo nome, acrescente o número da chamada ao lado do nome.",
+      "HEX e RGB representam a mesma cor. Cole o código HEX no CSS ou use os valores de vermelho, verde e azul no aplicativo de desenho.",
+      "Peça a alguém que leia um código de duas letras e adivinhe o país. Abra a lista do continente para conferir.",
+      "Se cair a imitação de um animal, faça a mímica sem falar. Quem acertar primeiro gira a roleta."
     ]
   },
   "it": {
@@ -839,9 +1073,9 @@
         "Estrai da 1 a 10, 30 o 100. Per numeri come 007 e 035, svuota la lista e inserisci il primo e l’ultimo numero."
       ],
       [
-        "Pranzo",
-        "Ruota del pranzo",
-        "Cosa mangiare oggi? Togli i piatti che non trovi in zona e scrivi un ristorante per riga. Cambia menù per altre idee.",
+        "Cibo",
+        "Ruota del cibo",
+        "Scegli fra 6 idee per la cena e 12 per il pranzo. Elimina i piatti che non ti vanno o scrivi i tuoi ristoranti preferiti, uno per riga.",
         "Pasta,Pizza,Insalata,Risotto,Panino,Zuppa,Piadina,Sushi,Lasagne,Gnocchi,Focaccia,Hamburger"
       ],
       [
@@ -852,7 +1086,7 @@
       [
         "Colori",
         "Ruota dei colori casuali",
-        "Gira e copia il codice HEX del colore estratto. Attiva la rimozione automatica e gira tre volte per creare una tavolozza di tre colori.",
+        "Gira e copia il codice HEX / RGB del colore estratto. Attiva la rimozione automatica e gira tre volte per creare una tavolozza di tre colori.",
         "Rosso,Arancione,Giallo,Verde,Verde acqua,Blu,Viola,Rosa,Marrone,Grigio,Indaco,Lime"
       ],
       [
@@ -877,6 +1111,32 @@
       "Copia codice da incorporare",
       "Nessuna ruota salvata. Aggiungi le opzioni e torna qui per salvarle.",
       "Aggiungi opzioni"
+    ],
+    "searchTitles": [
+      "Cosa mangiare stasera? Ruota del cibo",
+      "Estrazione alunni per nome o numero di registro",
+      "Ruota dei colori con codici HEX e RGB",
+      "Ruota dei paesi · 195 paesi per continente",
+      "Ruota delle sfide · 12 obblighi divertenti"
+    ],
+    "dinner": {
+      "label": "Cena",
+      "choices": [
+        "Frittata",
+        "Pollo al forno",
+        "Parmigiana",
+        "Minestrone",
+        "Polpette",
+        "Orata al forno"
+      ],
+      "lunch": "Pranzo"
+    },
+    "examples": [
+      "Pasta o pizza? Lascia solo queste due righe. Se mangiate insieme, togli prima i piatti che qualcuno non può mangiare.",
+      "Togli i numeri degli assenti. Se due alunni hanno lo stesso nome, aggiungi accanto il numero di registro.",
+      "HEX e RGB indicano lo stesso colore. Incolla il codice HEX nel CSS o inserisci i valori di rosso, verde e blu nel programma di disegno.",
+      "Fatti leggere un codice di due lettere e indovina il paese. Apri la lista del continente per controllare la risposta.",
+      "Se devi imitare un animale, fallo senza parlare. Chi indovina per primo gira la ruota."
     ]
   },
   "nl": {
@@ -927,9 +1187,9 @@
         "Kies een getal van 1 tot 10, 30 of 100. Wis voor een reeks zoals 007 tot 035 de lijst en vul het eerste en laatste nummer in."
       ],
       [
-        "Lunch",
+        "Eten",
         "Wat eten we vandaag?",
-        "Draai voor de lunch. Schrap wat in de buurt niet te krijgen is en zet elk eettentje op een eigen regel. Wissel van menu voor meer ideeën.",
+        "Kies uit 12 lunchgerechten en 6 ideeën voor het avondeten. Schrap wat je niet lust of vul je favoriete restaurants in, één per regel.",
         "Broodje kaas,Soep,Salade,Tosti,Wrap,Pasta,Pizza,Sushi,Pannenkoek,Burger,Curry,Noedels"
       ],
       [
@@ -939,13 +1199,13 @@
       ],
       [
         "Kleuren",
-        "Willekeurige kleuren draaien",
-        "Draai en kopieer de HEX-code van de gekozen kleur. Zet automatisch verwijderen aan en draai drie keer voor een palet van drie kleuren.",
+        "Kleurenrad",
+        "Draai en kopieer de HEX / RGB-code van de gekozen kleur. Zet automatisch verwijderen aan en draai drie keer voor een palet van drie kleuren.",
         "Rood,Oranje,Geel,Groen,Blauwgroen,Blauw,Paars,Roze,Bruin,Grijs,Indigo,Limoen"
       ],
       [
         "Landen",
-        "Willekeurig land kiezen",
+        "Landenrad",
         "Kies een land uit de hele wereld of één werelddeel en raad de hoofdstad. Bij minder landen maakt elk land meer kans."
       ],
       [
@@ -965,6 +1225,32 @@
       "Insluitcode kopiëren",
       "Geen opgeslagen wielen. Voeg keuzes toe en sla ze hier op.",
       "Keuzes toevoegen"
+    ],
+    "searchTitles": [
+      "Wat eten we vandaag? Draai aan het rad",
+      "Een leerling kiezen op naam of nummer",
+      "Kleurenrad met HEX- en RGB-codes",
+      "Landenrad met 195 landen per werelddeel",
+      "Opdrachtenrad met 12 uitbeeld- en woordspelletjes"
+    ],
+    "dinner": {
+      "label": "Avondeten",
+      "choices": [
+        "Stamppot",
+        "Lasagne",
+        "Traybake",
+        "Nasi",
+        "Chili con carne",
+        "Roerbakgroenten"
+      ],
+      "lunch": "Lunch"
+    },
+    "examples": [
+      "Een tosti of soep? Laat alleen die twee regels staan. Eten jullie samen, haal dan eerst weg wat iemand niet kan eten.",
+      "Haal eerst de nummers van afwezige leerlingen weg. Zet bij gelijke namen het nummer uit de klassenlijst achter de naam.",
+      "HEX en RGB geven dezelfde kleur aan. Plak de HEX-code in CSS of vul de waarden voor rood, groen en blauw in je tekenprogramma in.",
+      "Laat iemand een landcode van twee letters voorlezen en raad het land. Klap het werelddeel open om het antwoord te controleren.",
+      "Beeld een dier uit zonder te praten. Wie het als eerste raadt, mag daarna draaien."
     ]
   },
   "ru": {
@@ -1015,9 +1301,9 @@
         "Выберите число от 1 до 10, 30 или 100. Для диапазона от 007 до 035 очистите список и введите первый и последний номера."
       ],
       [
-        "Обед",
-        "Что съесть на обед?",
-        "Уберите блюда, которых нет поблизости, и впишите любимые кафе по одному в строке. Смените меню, чтобы попробовать другие варианты.",
+        "Еда",
+        "Что поесть?",
+        "Выберите из 12 вариантов для обеда и 6 для ужина. Уберите блюда, которые вам не подходят, или впишите любимые кафе по одному в строке.",
         "Борщ,Пельмени,Салат,Плов,Сэндвич,Паста,Пицца,Суши,Шаурма,Блины,Лапша,Бургер"
       ],
       [
@@ -1028,7 +1314,7 @@
       [
         "Цвета",
         "Колесо случайных цветов",
-        "Выберите цвет и скопируйте его HEX-код. Включите автоматическое исключение и крутите три раза, чтобы собрать палитру.",
+        "Выберите цвет и скопируйте его HEX / RGB-код. Включите автоматическое исключение и крутите три раза, чтобы собрать палитру.",
         "Красный,Оранжевый,Жёлтый,Зелёный,Бирюзовый,Синий,Фиолетовый,Розовый,Коричневый,Серый,Индиго,Салатовый"
       ],
       [
@@ -1038,7 +1324,7 @@
       ],
       [
         "Задания",
-        "Колесо заданий",
+        "Рулетка заданий",
         "Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.",
         "Иди как робот,Изобрази зверя,Сложи сердце,Будь зеркалом,Беззвучный хлопок,Замри,Подбери рифму,Сделай комплимент,Назови 3 зверей,Назови 5 фруктов,Прочти новости,Цепочка слов"
       ]
@@ -1053,6 +1339,32 @@
       "Копировать код вставки",
       "Сохранённых колёс нет. Добавьте варианты и вернитесь сюда для сохранения.",
       "Добавить варианты"
+    ],
+    "searchTitles": [
+      "Что поесть? Рулетка для обеда и ужина",
+      "Случайный выбор ученика по имени или номеру",
+      "Генератор случайных цветов с кодами HEX и RGB",
+      "Рулетка стран · 195 стран по континентам",
+      "Рулетка заданий · 12 игр со словами и жестами"
+    ],
+    "dinner": {
+      "label": "Ужин",
+      "choices": [
+        "Гречка с грибами",
+        "Котлеты",
+        "Запечённая рыба",
+        "Рагу",
+        "Жаркое",
+        "Омлет"
+      ],
+      "lunch": "Обед"
+    },
+    "examples": [
+      "Борщ или пельмени? Оставьте только эти две строки. Если едите вместе, сначала уберите блюда, которые кому-то нельзя.",
+      "Уберите номера отсутствующих. Если у учеников одинаковые имена, добавьте к имени номер по журналу.",
+      "HEX и RGB обозначают один цвет. Вставьте код HEX в CSS или введите значения красного, зелёного и синего в графическом редакторе.",
+      "Пусть друг прочитает код из двух букв, а вы угадайте страну. Раскройте список по континенту и проверьте ответ.",
+      "Если выпало задание изобразить животное, покажите его без слов. Кто первым угадает, крутит колесо следующим."
     ]
   },
   "tr": {
@@ -1104,8 +1416,8 @@
       ],
       [
         "Yemek",
-        "Ne yesem çarkı",
-        "Öğle yemeği için çevirin. Yakında bulamayacağınız yemekleri silip her satıra bir lokanta yazın. Başka menüleri de deneyebilirsiniz.",
+        "Yemek çarkı",
+        "Öğle için 12, akşam için 6 yemek arasından seçim yapın. İstemediğiniz yemekleri silin veya her satıra sevdiğiniz bir restoranı yazın.",
         "Döner,Mantı,Pide,Çorba,Pilav,Salata,Köfte,Lahmacun,Makarna,Tost,Izgara tavuk,Pizza"
       ],
       [
@@ -1116,7 +1428,7 @@
       [
         "Renkler",
         "Rastgele renk çarkı",
-        "Çıkan rengin HEX kodunu kopyalayın. Üç renkli bir palet için otomatik çıkarmayı açıp çarkı üç kez çevirin.",
+        "Çıkan rengin HEX / RGB kodunu kopyalayın. Üç renkli bir palet için otomatik çıkarmayı açıp çarkı üç kez çevirin.",
         "Kırmızı,Turuncu,Sarı,Yeşil,Turkuaz,Mavi,Mor,Pembe,Kahverengi,Gri,Çivit,Limon yeşili"
       ],
       [
@@ -1126,7 +1438,7 @@
       ],
       [
         "Görevler",
-        "Görev çarkı",
+        "Cesaret çarkı",
         "Sıradaki oyuncu için hareket veya sözcük görevi çekin. Oturarak oynamak için sözcükleri seçin.",
         "Robot gibi yürü,Hayvan taklidi yap,Kalp yap,Ayna ol,Sessiz alkış,Donup kal,Kafiye bul,İltifat et,3 hayvan say,5 meyve say,Haber sun,Kelime zinciri"
       ]
@@ -1141,6 +1453,32 @@
       "Yerleştirme kodunu kopyala",
       "Kayıtlı çark yok. Seçenekleri ekleyip kaydetmek için buraya dönün.",
       "Seçenek ekle"
+    ],
+    "searchTitles": [
+      "Bugün ne yesem? Yemek çarkı",
+      "İsim veya numarayla rastgele öğrenci seçme",
+      "HEX ve RGB kodlarıyla renk çarkı",
+      "Ülke çarkı · Kıtalara göre 195 ülke",
+      "Cesaret çarkı · 12 hareket ve kelime görevi"
+    ],
+    "dinner": {
+      "label": "Akşam yemeği",
+      "choices": [
+        "Karnıyarık",
+        "İmam bayıldı",
+        "Izgara balık",
+        "Tavuk sote",
+        "Musakka",
+        "Kuru fasulye"
+      ],
+      "lunch": "Öğle yemeği"
+    },
+    "examples": [
+      "Döner mi mantı mı? Yalnızca bu iki satırı bırakın. Birlikte yiyecekseniz önce gruptan birinin yiyemediği yemekleri çıkarın.",
+      "Gelmeyen öğrencilerin numaralarını silin. Aynı adı taşıyan öğrencileri ayırt etmek için adlarının yanına okul numaralarını ekleyin.",
+      "HEX ve RGB aynı rengi gösterir. HEX kodunu CSS içine yapıştırın veya çizim uygulamasına kırmızı, yeşil ve mavi değerlerini girin.",
+      "Bir arkadaşınız iki harfli kodu okusun, siz ülkeyi tahmin edin. Kontrol etmek için aşağıdaki kıta listesini açın.",
+      "Hayvan taklidi çıkarsa konuşmadan canlandırın. Hayvanı ilk bilen çarkı çevirir."
     ]
   },
   "id": {
@@ -1191,30 +1529,30 @@
         "Undi angka dari 1 sampai 10, 30, atau 100. Untuk rentang seperti 007 sampai 035, kosongkan daftar lalu masukkan nomor awal dan akhir."
       ],
       [
-        "Makan siang",
-        "Roda pilihan makanan",
-        "Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.",
+        "Makanan",
+        "Spin makanan",
+        "Pilih dari 12 menu makan siang atau 6 menu makan malam. Hapus menu yang tidak diinginkan atau masukkan nama rumah makan favorit, satu per baris.",
         "Nasi goreng,Soto,Mi ayam,Gado-gado,Bakso,Sate,Nasi padang,Ayam geprek,Pecel,Rawon,Sop buntut,Rendang"
       ],
       [
         "Siswa",
-        "Roda acak siswa",
+        "Acak nama siswa",
         "Pakai nomor absen atau hapus nomor dan tempel satu kolom nama dari Excel. Siswa yang terpilih keluar dari daftar agar semua mendapat giliran."
       ],
       [
         "Warna",
-        "Roda warna acak",
-        "Putar dan salin kode HEX warna yang terpilih. Aktifkan penghapusan otomatis dan putar tiga kali untuk membuat palet tiga warna.",
+        "Spin warna",
+        "Putar dan salin kode HEX / RGB warna yang terpilih. Aktifkan penghapusan otomatis dan putar tiga kali untuk membuat palet tiga warna.",
         "Merah,Jingga,Kuning,Hijau,Toska,Biru,Ungu,Merah muda,Cokelat,Abu-abu,Nila,Hijau limau"
       ],
       [
         "Negara",
-        "Roda negara acak",
+        "Spin negara",
         "Pilih negara dari seluruh dunia atau satu benua lalu tebak ibu kotanya. Makin sedikit negara dalam daftar, makin besar peluang tiap negara."
       ],
       [
         "Tantangan",
-        "Roda tantangan",
+        "Spin tantangan",
         "Undi gerakan atau permainan kata untuk pemain berikutnya. Pilih kata jika ingin bermain sambil duduk.",
         "Jalan bak robot,Tirukan hewan,Buat bentuk hati,Jadi cermin,Tepuk tanpa suara,Diam seperti patung,Buat rima,Puji teman,Sebut 3 hewan,Sebut 5 buah,Baca berita,Sambung kata"
       ]
@@ -1229,6 +1567,32 @@
       "Salin kode sematan",
       "Belum ada roda tersimpan. Tambahkan pilihan lalu kembali untuk menyimpan.",
       "Tambahkan pilihan"
+    ],
+    "searchTitles": [
+      "Makan apa hari ini? Spin makanan",
+      "Acak nama siswa atau nomor absen",
+      "Spin warna acak dengan kode HEX dan RGB",
+      "Spin negara · 195 negara menurut benua",
+      "Spin tantangan · 12 permainan gerak dan kata"
+    ],
+    "dinner": {
+      "label": "Makan malam",
+      "choices": [
+        "Ayam bakar",
+        "Ikan goreng",
+        "Capcai",
+        "Nasi uduk",
+        "Sayur asem",
+        "Tumis kangkung"
+      ],
+      "lunch": "Makan siang"
+    },
+    "examples": [
+      "Nasi goreng atau soto? Sisakan dua baris itu saja. Jika makan bersama, coret dulu hidangan yang tidak bisa dimakan salah satu anggota kelompok.",
+      "Hapus nomor siswa yang tidak hadir. Jika ada nama yang sama, tambahkan nomor absen di samping nama masing-masing.",
+      "HEX dan RGB mewakili warna yang sama. Tempel kode HEX ke CSS atau masukkan nilai merah, hijau, dan biru ke aplikasi menggambar.",
+      "Minta teman membacakan kode dua huruf lalu tebak negaranya. Buka daftar benua untuk memeriksa jawaban.",
+      "Jika diminta menirukan hewan, peragakan tanpa bersuara. Orang pertama yang menebak dengan benar mendapat giliran memutar roda."
     ]
   },
   "vi": {
@@ -1279,20 +1643,20 @@
         "Quay từ 1 đến 10, 30 hoặc 100. Để dùng dãy từ 007 đến 035, xóa danh sách rồi nhập số đầu và số cuối."
       ],
       [
-        "Bữa trưa",
-        "Vòng quay hôm nay ăn gì",
-        "Chọn món trưa bằng vòng quay. Bỏ các món khó tìm và thêm mỗi quán quen vào một dòng. Đổi thực đơn để có thêm lựa chọn.",
+        "Món ăn",
+        "Vòng quay món ăn",
+        "Chọn trong 12 món cho bữa trưa hoặc 6 món cho bữa tối. Xóa món bạn không thích hoặc thêm quán quen, mỗi dòng một quán.",
         "Phở,Cơm tấm,Bún chả,Bánh mì,Bún bò,Gỏi cuốn,Cơm gà,Mì Quảng,Bún riêu,Bánh xèo,Hủ tiếu,Cháo"
       ],
       [
         "Học sinh",
-        "Vòng quay gọi tên học sinh",
+        "Gọi tên học sinh ngẫu nhiên",
         "Dùng số thứ tự hoặc xóa các số rồi dán một cột tên từ Excel. Bạn đã được gọi sẽ ra khỏi danh sách để nhường lượt cho các bạn khác."
       ],
       [
         "Màu",
-        "Vòng quay màu ngẫu nhiên",
-        "Quay rồi sao chép mã HEX của màu đã chọn. Bật tự động loại kết quả và quay ba lần để có bảng ba màu.",
+        "Vòng quay màu sắc",
+        "Quay rồi sao chép mã HEX / RGB của màu đã chọn. Bật tự động loại kết quả và quay ba lần để có bảng ba màu.",
         "Đỏ,Cam,Vàng,Xanh lá,Xanh ngọc,Xanh dương,Tím,Hồng,Nâu,Xám,Chàm,Xanh chanh"
       ],
       [
@@ -1317,6 +1681,32 @@
       "Sao chép mã nhúng",
       "Chưa lưu vòng quay nào. Thêm lựa chọn rồi quay lại đây để lưu.",
       "Thêm lựa chọn"
+    ],
+    "searchTitles": [
+      "Hôm nay ăn gì? Vòng quay món ăn",
+      "Gọi tên ngẫu nhiên theo danh sách hoặc số thứ tự",
+      "Vòng quay màu sắc với mã HEX và RGB",
+      "Vòng quay quốc gia · 195 nước theo châu lục",
+      "Vòng quay thử thách · 12 trò vận động và đố chữ"
+    ],
+    "dinner": {
+      "label": "Bữa tối",
+      "choices": [
+        "Cá kho",
+        "Canh chua",
+        "Lẩu gà",
+        "Thịt kho trứng",
+        "Rau muống xào",
+        "Bò lúc lắc"
+      ],
+      "lunch": "Bữa trưa"
+    },
+    "examples": [
+      "Phở hay cơm tấm? Chỉ giữ lại hai dòng đó. Nếu đi ăn cùng nhóm, hãy bỏ trước những món có người không ăn được.",
+      "Bỏ số thứ tự của những bạn vắng mặt. Nếu trùng tên, hãy thêm số thứ tự của từng bạn sau tên.",
+      "HEX và RGB biểu thị cùng một màu. Dán mã HEX vào CSS hoặc nhập ba giá trị đỏ, lục và lam vào ứng dụng vẽ.",
+      "Nhờ một người đọc mã gồm hai chữ cái rồi đoán tên nước. Mở danh sách theo châu lục để kiểm tra đáp án.",
+      "Nếu phải bắt chước một con vật, hãy diễn tả bằng động tác và không phát ra tiếng. Ai đoán đúng đầu tiên sẽ quay tiếp."
     ]
   },
   "ar": {
@@ -1367,9 +1757,9 @@
         "اختر رقمًا من 1 إلى 10 أو 30 أو 100. لاستخدام أرقام من 007 إلى 035، أفرغ القائمة وأدخل أول رقم وآخر رقم."
       ],
       [
-        "الغداء",
-        "عجلة اختيار الغداء",
-        "ماذا نأكل اليوم؟ احذف الأطباق غير المتاحة وأضف مطعمًا في كل سطر. جرّب قائمة أخرى لمزيد من الأفكار.",
+        "الطعام",
+        "عجلة الطعام",
+        "اختر من بين 12 طبقًا للغداء و6 أطباق للعشاء. احذف ما لا تريده أو أضف مطاعمك المفضلة، مطعمًا في كل سطر.",
         "شاورما,كبسة,فلافل,فتوش,مكرونة,كفتة,بيتزا,مندي,شوربة,دجاج مشوي,سمك,برغر"
       ],
       [
@@ -1380,12 +1770,12 @@
       [
         "ألوان",
         "عجلة الألوان العشوائية",
-        "أدر العجلة وانسخ رمز HEX للون المختار. لتكوين لوحة من ثلاثة ألوان، فعّل الاستبعاد التلقائي وأدر العجلة ثلاث مرات.",
+        "أدر العجلة وانسخ رمز HEX / RGB للون المختار. لتكوين لوحة من ثلاثة ألوان، فعّل الاستبعاد التلقائي وأدر العجلة ثلاث مرات.",
         "أحمر,برتقالي,أصفر,أخضر,فيروزي,أزرق,بنفسجي,وردي,بني,رمادي,نيلي,ليموني"
       ],
       [
         "دول",
-        "عجلة اختيار دولة عشوائية",
+        "عجلة الدول",
         "اختر دولة من العالم أو من قارة محددة وحاول تخمين عاصمتها. كلما قلّ عدد الدول زاد احتمال اختيار كل واحدة منها."
       ],
       [
@@ -1405,6 +1795,32 @@
       "نسخ رمز التضمين",
       "لا توجد عجلات محفوظة. أضف خيارات ثم ارجع إلى هنا لحفظها.",
       "إضافة خيارات"
+    ],
+    "searchTitles": [
+      "ماذا آكل اليوم؟ عجلة الطعام للغداء والعشاء",
+      "اختيار طالب عشوائي بالاسم أو الرقم",
+      "عجلة الألوان مع رموز HEX وRGB",
+      "عجلة الدول لاختيار دولة من 195 حسب القارة",
+      "عجلة التحديات مع 12 لعبة حركية ولفظية"
+    ],
+    "dinner": {
+      "label": "العشاء",
+      "choices": [
+        "سمبوسة",
+        "مطبق",
+        "فطائر",
+        "مثلوثة",
+        "حمص",
+        "مسخن"
+      ],
+      "lunch": "الغداء"
+    },
+    "examples": [
+      "شاورما أم كبسة؟ اترك هذين السطرين فقط. إذا كنتم ستأكلون معًا فاحذف أولًا الأطباق التي لا يستطيع أحدكم تناولها.",
+      "احذف أرقام الغائبين أولًا. إذا تشابه اسمان فأضف رقم كل طالب بجانب اسمه لتمييزه.",
+      "يمثّل رمزا HEX وRGB اللون نفسه. الصق رمز HEX في CSS أو أدخل قيم الأحمر والأخضر والأزرق في برنامج الرسم.",
+      "اطلب من صديق قراءة رمز من حرفين وحاول تخمين الدولة. افتح قائمة القارة للتحقق من إجابتك.",
+      "إذا طُلب منك تقليد حيوان فمثّله دون كلام. أول من يعرف الحيوان يدير العجلة في الجولة التالية."
     ]
   },
   "hi": {
@@ -1457,7 +1873,7 @@
       [
         "खाना",
         "आज क्या खाएँ?",
-        "दोपहर का खाना चुनें। जो आस-पास न मिले उसे हटाएँ और हर लाइन में एक पसंदीदा रेस्तराँ लिखें। दूसरे मेन्यू में और विकल्प मिलेंगे।",
+        "दोपहर के लिए 12 और रात के लिए 6 व्यंजनों में से चुनें। जो पसंद न हो उसे हटा दें या हर लाइन में अपने एक पसंदीदा रेस्तराँ का नाम लिखें।",
         "दाल चावल,डोसा,राजमा,बिरयानी,पराठा,सैंडविच,पाव भाजी,इडली,पुलाव,पनीर,छोले भटूरे,खिचड़ी"
       ],
       [
@@ -1468,7 +1884,7 @@
       [
         "रंग",
         "रैंडम रंग चुनें",
-        "चक्र घुमाकर चुने गए रंग का HEX कोड कॉपी करें। तीन अलग रंग पाने के लिए अपने आप हटाने का विकल्प चालू करके तीन बार घुमाएँ।",
+        "चक्र घुमाकर चुने गए रंग का HEX / RGB कोड कॉपी करें। तीन अलग रंग पाने के लिए अपने आप हटाने का विकल्प चालू करके तीन बार घुमाएँ।",
         "लाल,नारंगी,पीला,हरा,फ़िरोज़ी,नीला,बैंगनी,गुलाबी,भूरा,स्लेटी,जामुनी,नींबू हरा"
       ],
       [
@@ -1478,7 +1894,7 @@
       ],
       [
         "चुनौती",
-        "चुनौतियों का चक्र",
+        "चैलेंज व्हील",
         "अगले खिलाड़ी के लिए अभिनय या शब्दों का खेल चुनें। बैठकर खेलने के लिए सिर्फ़ शब्दों वाली चुनौतियाँ रखें।",
         "रोबोट की चाल,जानवर की नकल,दिल बनाएँ,आईना बनें,बिना आवाज़ ताली,मूर्ति बनें,तुक मिलाएँ,तारीफ़ करें,3 जानवर बताएँ,5 फल बताएँ,खबर पढ़ें,शब्दों की कड़ी"
       ]
@@ -1493,6 +1909,32 @@
       "एम्बेड कोड कॉपी करें",
       "कोई चक्र सहेजा नहीं है। विकल्प जोड़कर उन्हें यहाँ सहेजें।",
       "विकल्प जोड़ें"
+    ],
+    "searchTitles": [
+      "आज क्या खाएं? दोपहर और रात का खाना चुनें",
+      "नाम या रोल नंबर से छात्र चुनें",
+      "रंगों का पहिया और HEX व RGB कोड",
+      "महाद्वीप के अनुसार 195 देशों में से एक देश चुनें",
+      "चैलेंज व्हील के लिए 12 खेल और शब्दों की चुनौतियाँ"
+    ],
+    "dinner": {
+      "label": "रात",
+      "choices": [
+        "कढ़ी चावल",
+        "भरवाँ शिमला मिर्च",
+        "पालक पनीर",
+        "मसाला भिंडी",
+        "वेज कोरमा",
+        "आलू गोभी"
+      ],
+      "lunch": "दोपहर"
+    },
+    "examples": [
+      "डोसा या राजमा? बस ये दो लाइनें रहने दें। साथ खाना हो तो पहले वे व्यंजन हटा दें जो कोई नहीं खा सकता।",
+      "पहले अनुपस्थित छात्रों के रोल नंबर हटाएँ। अगर दो नाम एक जैसे हैं तो हर नाम के आगे रोल नंबर लिखें।",
+      "HEX और RGB एक ही रंग दिखाते हैं। CSS में HEX कोड पेस्ट करें या ड्रॉइंग ऐप में लाल, हरे और नीले रंग के मान भरें।",
+      "किसी दोस्त से दो अक्षरों का कोड पढ़ने को कहें और देश का नाम बताएँ। जवाब जाँचने के लिए महाद्वीप की सूची खोलें।",
+      "जानवर की नकल करने की बारी आए तो बिना बोले अभिनय करें। जो पहले सही नाम बताए, वही अगली बार पहिया घुमाए।"
     ]
   },
   "th": {
@@ -1543,9 +1985,9 @@
         "สุ่มตั้งแต่ 1 ถึง 10, 30 หรือ 100 ถ้าต้องการเลข 007 ถึง 035 ให้ล้างรายการแล้วกรอกเลขเริ่มต้นและเลขสุดท้าย"
       ],
       [
-        "มื้อเที่ยง",
+        "อาหาร",
         "วงล้อสุ่มอาหาร",
-        "เที่ยงนี้กินอะไรดี ลบเมนูที่หาซื้อยากแล้วใส่ชื่อร้านที่ชอบบรรทัดละร้าน ลองสลับเมนูเพื่อดูตัวเลือกอื่น",
+        "เลือกจากเมนูกลางวัน 12 อย่างหรือมื้อเย็น 6 อย่าง ลบเมนูที่ไม่อยากกินหรือใส่ชื่อร้านโปรดบรรทัดละร้าน",
         "ข้าวมันไก่,ผัดไทย,ข้าวผัด,ก๋วยเตี๋ยว,ส้มตำ,กะเพรา,ข้าวหมูแดง,ราดหน้า,สุกี้,ข้าวซอย,แกงเขียวหวาน,ข้าวไข่เจียว"
       ],
       [
@@ -1556,7 +1998,7 @@
       [
         "สี",
         "วงล้อสุ่มสี",
-        "หมุนแล้วคัดลอกรหัส HEX ของสีที่ได้ เปิดการนำผลออกอัตโนมัติแล้วหมุนสามครั้งเพื่อสร้างชุดสีสามสี",
+        "หมุนแล้วคัดลอกรหัส HEX / RGB ของสีที่ได้ เปิดการนำผลออกอัตโนมัติแล้วหมุนสามครั้งเพื่อสร้างชุดสีสามสี",
         "แดง,ส้ม,เหลือง,เขียว,เขียวอมฟ้า,น้ำเงิน,ม่วง,ชมพู,น้ำตาล,เทา,คราม,เขียวมะนาว"
       ],
       [
@@ -1581,6 +2023,32 @@
       "คัดลอกโค้ดฝัง",
       "ยังไม่มีวงล้อที่บันทึกไว้ เพิ่มตัวเลือกแล้วกลับมาบันทึกที่นี่",
       "เพิ่มตัวเลือก"
+    ],
+    "searchTitles": [
+      "วันนี้กินอะไรดี? วงล้อสุ่มอาหาร",
+      "วงล้อสุ่มเลขที่หรือสุ่มชื่อนักเรียน",
+      "วงล้อสุ่มสีพร้อมรหัส HEX และ RGB",
+      "วงล้อสุ่มประเทศจาก 195 ประเทศ แยกตามทวีป",
+      "วงล้อบทลงโทษแบบเล่นสนุก 12 ภารกิจ"
+    ],
+    "dinner": {
+      "label": "มื้อเย็น",
+      "choices": [
+        "หมูกระทะ",
+        "ต้มยำกุ้ง",
+        "ปลาทอด",
+        "แกงจืด",
+        "ข้าวต้มปลา",
+        "ลาบหมู"
+      ],
+      "lunch": "มื้อกลางวัน"
+    },
+    "examples": [
+      "ข้าวมันไก่หรือผัดไทยดี ลองเหลือแค่สองบรรทัดนี้ ถ้ากินด้วยกันหลายคน ให้ลบเมนูที่มีคนกินไม่ได้ออกก่อน",
+      "ลบเลขที่ของนักเรียนที่ขาดเรียนก่อน ถ้ามีชื่อซ้ำกันให้ใส่เลขที่ต่อท้ายชื่อเพื่อแยกแต่ละคน",
+      "HEX และ RGB แทนสีเดียวกัน วางรหัส HEX ใน CSS หรือใส่ค่าแดง เขียว และน้ำเงินในโปรแกรมวาดรูป",
+      "ให้เพื่อนอ่านรหัสประเทศสองตัวอักษรแล้วลองทายชื่อประเทศ เปิดรายชื่อในแต่ละทวีปเพื่อตรวจคำตอบ",
+      "หากต้องเลียนแบบสัตว์ ให้แสดงท่าทางโดยไม่ออกเสียง คนที่ทายถูกก่อนจะได้หมุนวงล้อครั้งต่อไป"
     ]
   }
 }

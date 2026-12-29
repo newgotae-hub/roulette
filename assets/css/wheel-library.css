@@ -3,13 +3,13 @@ body[data-rp-page=roulette] main:has(#wc-tools)>[data-rp-heading]{padding:22px 0
 body[data-rp-page=roulette] main:has(.wc-purpose)>[data-rp-heading] #hero-subtitle{max-width:72ch;font-size:15px}
 #wc-tools,.wc-modal,.wc-examples,#wc-embed{color:#1b2839;overflow-wrap:anywhere}
 #wc-tools{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;align-self:center;width:var(--rp-width);margin:4px auto 15px;font-size:14px;font-weight:580;line-height:1.35}
-#wc-tools :is(a,button,summary),.wc-modal button,#wc-embed summary,#wc-embed button,#wc-hex,#wc-image{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;cursor:pointer;font:inherit;color:inherit;text-decoration:none}
+#wc-tools :is(a,button,summary),.wc-modal button,#wc-embed summary,#wc-embed button,#wc-hex,#wc-rgb,#wc-image{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;cursor:pointer;font:inherit;color:inherit;text-decoration:none}
 #wc-tools :is(button,summary){padding:0;background:transparent}
 #wc-tools summary{list-style:none}
 #wc-tools summary::-webkit-details-marker{display:none}
 #wc-tools :is(button,summary) svg{flex:none}
 #wc-tools :is(a,button,summary):hover,#wc-embed summary:hover,#wc-image:hover,.wc-modal button:hover{color:#0c1728;text-decoration:underline;text-underline-offset:4px}
-#wc-tools :focus-visible,.wc-modal :focus-visible,.wc-examples summary:focus-visible,#wc-image:focus-visible,#wc-hex:focus-visible{outline:3px solid #476aa1;outline-offset:2px;border-radius:5px}
+#wc-tools :focus-visible,.wc-modal :focus-visible,.wc-examples summary:focus-visible,#wc-image:focus-visible,#wc-hex:focus-visible,#wc-rgb:focus-visible{outline:3px solid #476aa1;outline-offset:2px;border-radius:5px}
 #wc-tools #wc-library{color:#263f61;position:relative}
 #wc-tools:not(.wc-purpose) #wc-library{padding-inline-start:18px}
 #wc-tools:not(.wc-purpose) #wc-library:before{content:"";position:absolute;inset-inline-start:0;width:1px;height:16px;background:#ced7e1}
@@ -26,7 +26,7 @@ body[data-rp-page=roulette] main:has(.wc-purpose)>[data-rp-heading] #hero-subtit
 .wc-modal h2{font-size:22px;font-weight:720;line-height:1.35;letter-spacing:-.025em;margin:0}
 .wc-modal .wc-close{font-size:24px;width:40px;flex:none;background:#f4f6fa;border-radius:50%}
 .wc-modal p,#wc-embed p{font-size:14px;line-height:1.55;color:#52647a;margin:10px 0 16px;word-break:keep-all}
-.wc-modal [hidden],#wc-hex[hidden]{display:none!important}
+.wc-modal [hidden],#wc-hex[hidden],#wc-values[hidden],#wc-region[hidden]{display:none!important}
 .wc-modal label,.wc-modal legend{font-size:14px;font-weight:620}
 .wc-modal form{margin-top:6px}
 .wc-modal input:not([type=checkbox]){min-width:0;flex:1;border:1px solid #bdcad9;font:inherit;font-size:16px;background:white;color:#1b2839;padding:10px;border-radius:9px;min-height:44px}
@@ -50,7 +50,7 @@ body[data-rp-page=roulette] main:has(.wc-purpose) #hero-subtitle{text-wrap:prett
 #wc-shelf fieldset button{border:2px solid transparent;border-radius:10px;padding:6px;gap:1px}
 #wc-shelf fieldset button[aria-pressed=true]{border-color:#273b52}
 #wc-shelf fieldset span{width:12px;height:22px;border-radius:3px;box-shadow:inset 0 0 0 1px #1520300b}
-#wc-image,#wc-hex{margin:8px auto 0;color:#3b5774;font-size:14px;font-weight:580}
+#wc-image,#wc-hex,#wc-rgb{margin:8px auto 0;color:#3b5774;font-size:14px;font-weight:580}
 #wc-hex:before{content:"";width:18px;height:18px;border-radius:4px;background:var(--wc-color)}
 #rp-award:has(#wc-image){max-height:calc(100dvh - 22px);overflow:auto;overscroll-behavior:contain}
 #wc-card canvas{display:block;width:100%;height:auto;border-radius:12px;margin:16px 0}
@@ -68,7 +68,8 @@ body[data-rp-page=roulette] main:has(.wc-purpose) #hero-subtitle{text-wrap:prett
 .wc-examples details{border-block-end:1px solid #e2e8ef;margin:0}
 .wc-examples details>div{padding:4px 0 16px}
 .wc-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
-.wc-colors span{display:flex;align-items:center;gap:7px}
+.wc-colors span{display:grid;grid-template-columns:1em 1fr;align-items:center;gap:2px 8px}
+.wc-colors span bdi{grid-column:2;font-variant-numeric:tabular-nums}
 .wc-colors i{flex:none;width:1em;height:1em;border-radius:4px}
 .wc-colors bdi{font-size:13px;letter-spacing:.01em}
 @media(max-width:1150px){
@@ -109,3 +110,16 @@ body[data-rp-page=roulette] main:has(.wc-purpose) #hero-subtitle{text-wrap:prett
   #roulette #roulette-controls #roster-card{min-height:0;padding-bottom:8px}
   #roulette.rp-wheel-layout{row-gap:9px}
 }
+
+#wc-values{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:0 12px;margin:6px auto 0}
+#wc-values button{margin:0;min-height:44px;font-variant-numeric:tabular-nums;overflow-wrap:anywhere;max-width:100%}
+#wc-values button:hover{text-decoration:underline;text-underline-offset:3px}
+#wc-region{margin:0 0 12px;font-size:15px;line-height:1.4;color:#45566e}
+
+.wc-reference{width:min(var(--rp-width),840px);margin:20px auto 32px;padding-block:10px;border-block:1px solid #d7e1ed;line-height:1.6;overflow-wrap:anywhere;color:#243752}
+.wc-reference>summary{cursor:pointer;padding:10px 2px;min-height:44px;list-style:revert}
+.wc-reference>summary:focus-visible{outline:3px solid #476aa1;outline-offset:2px}
+.wc-reference>summary #guide-title{display:inline;font-size:17px;font-weight:650}
+.wc-reference #guide{padding:6px 0 18px;margin:0;width:100%}
+.wc-reference [data-tool-editorial]{margin:6px 0 18px;font-size:15px}
+.wc-reference [data-tool-editorial] h2{font-size:16px;font-weight:650}

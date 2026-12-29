@@ -10,12 +10,13 @@ const route = js('pick-language'), analytics = js('pick-analytics');
 const id = 'G-9415RVEK2W';
 function visit(url, lang, opts = {}) {
   const scripts = [], listeners = {};
-  let loader;
+  let loader, gaTag, pageshow;
   const document = {
-    documentElement: {lang, getAttribute: () => null},
+    prerendering: !!opts.prerendering, documentElement: {lang, getAttribute: () => null},
     body: {getAttribute: key => key==='data-clarity-mask'&&!opts.unmasked?'true':null},
     head: {appendChild: element => {
       scripts.push(element.src);
+      if(element.src.endsWith('/gtag/js?id='+id))gaTag=element;
       if(element.src.startsWith('/assets/js/pick-analytics.js?'))loader=element;
     }},
     referrer: opts.direct ? '' : 'https://example.org/private?name=PRIVATE',
@@ -26,13 +27,15 @@ function visit(url, lang, opts = {}) {
   };
   const context = vm.createContext({
     document, URL, location: new URL(url), navigator: {languages:[lang], ...opts},
-    localStorage: {getItem: key => key === 'rlt-lang' ? opts.saved : null},
+    addEventListener:(n,fn)=>{if(n==='pageshow')pageshow=fn},
+    Date:opts.clock?class extends Date {static now(){return opts.clock()}}:Date,
+    localStorage: opts.storage||{getItem: key => key === 'rlt-lang' ? opts.saved : null},
     performance: {getEntriesByType: () => [{type:'navigate'}]}
   });
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event13')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event14')) {
     const poison=new Proxy({},{get(){throw Error('Read a private early event')}});
     for (const key of opts.early || []) {
       listeners[key](poison);
@@ -45,7 +48,7 @@ function visit(url, lang, opts = {}) {
     delete document.currentScript;
     analytics.runInContext(context);
   }
-  return {context, scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
+  return {loaded:gaTag?.onload, pageshow:e=>pageshow?.(e), context, scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
 }
 const wheels=require('./wheel-routes.json'), additions=wheels.length*18;
 let purpose=0,starts=0,handoffs=0;
@@ -209,3 +212,68 @@ assert.equal(visit(home,'ko',{direct:true,saved:'en'}).redirected,home+'en/');
 assert(!visit(home,'ko',{saved:'en'}).redirected);
 assert(!visit(home+'ja/','ja',{direct:true,saved:'en'}).redirected);
 assert.equal(visit(home+'?lang=fr','ko',{direct:true,saved:'en'}).redirected,home+'fr/');
+
+// Use a synthetic clock and a GA loader stub. No requests, cookies or real lists.
+const minute=60000, day=1440*minute;
+let now=1800000000000;
+const marker='rp:wheel-activity:v1';
+const tracked=['wheel','weighted-wheel',...wheels];
+const set=new Map();
+const browser={
+  getItem(k){if(k==='rlt-lang')return null;assert.equal(k,marker);return set.get(k)??null;},
+  setItem(k,v){assert.equal(k,marker);set.set(k,v);}
+};
+function measure(path,lang='ko',opts={}) {
+  const r=visit(home+path,lang,{...opts,storage:opts.storage||browser,clock:()=>now});
+  r.loaded?.();
+  assert(!JSON.stringify(r.queue).includes('PRIVATE'));
+  r.hits=()=>Array.from(r.queue).filter(a=>a[1]==='wheel_visit').map(a=>({...a[2]}));
+  return r;
+}
+let visits=0;
+for(const locale of require('./legal-shared').ALL_LOCALES)for(const slug of tracked){
+  set.clear();
+  const path=(locale==='ko'?'':locale+'/')+(slug==='wheel'?'':slug+'/');
+  const url=path+'?roster=PRIVATE#PRIVATE';
+  const hit=repeat=>({send_to:id,content_group:slug,rp_wheel_visits:1,rp_wheel_returns:repeat});
+  const first=measure(url,locale);
+  assert.deepEqual(first.hits(),[hit(0)],url);
+  assert.deepEqual(JSON.parse(set.get(marker)),{[slug]:now});
+  first.pageshow?.({persisted:true});
+  assert.deepEqual(first.hits(),[hit(0)]);
+  now+=29*minute;
+  const same=measure(slug==='wheel'?'':slug+'/', 'ko');
+  assert.deepEqual(same.hits(),[]);
+  now+=minute;
+  assert.deepEqual(measure(url,locale).hits(),[]);
+  now+=30*minute;
+  const again=measure(url,locale);
+  assert.deepEqual(again.hits(),[hit(1)]);
+  now+=90*day;
+  again.pageshow({persisted:true});
+  assert.deepEqual(again.hits(),[hit(1),hit(1)]);
+  now+=90*day+1;
+  assert.deepEqual(measure(url,locale).hits(),[hit(0)]);
+  visits++;
+}
+assert.equal(visits,162);set.clear();
+for(const url of ['food-wheel/?qa=1','?qa_headless=1','team-generator/','dice/','games/']){
+  assert.deepEqual(measure(url).hits(),[]);
+}
+assert.deepEqual(measure('color-wheel/','ko',{globalPrivacyControl:true}).hits(),[]);
+const denied=visit(home,'ko',{storage:browser,clock:()=>now});
+denied.context['ga-disable-'+id]=true;denied.loaded();
+assert.equal(set.size,0);
+const blocked=measure('food-wheel/','ko',{storage:{getItem:()=>null,setItem(){throw Error('blocked')}}});
+assert.deepEqual(blocked.hits(),[]);
+assert.equal(blocked.queue.length,2);
+set.set(marker,JSON.stringify({PRIVATE:now,wheel:now+1,'country-wheel':now-91*day}));
+assert.equal(measure('').hits()[0].rp_wheel_returns,0);
+assert.deepEqual(JSON.parse(set.get(marker)),{wheel:now});
+assert.equal(measure('student-picker/').hits()[0].rp_wheel_returns,0);
+now+=31*minute;
+const delayed=measure('en/','en',{prerendering:true});
+assert.deepEqual(delayed.hits(),[]);
+delayed.context.document.prerendering=false;delayed.listeners.prerenderingchange();
+assert.equal(delayed.hits()[0].rp_wheel_returns,1);
+console.log({wheelVisitPaths:visits,gapMinutes:30,windowDays:90});

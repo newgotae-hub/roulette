@@ -2,7 +2,7 @@
   "ko": {
     "totalWeight": "전체 가중치",
     "nav": "확률 룰렛",
-    "title": "확률 룰렛 · 가중치로 돌림판 만들기",
+    "title": "확률 룰렛 · 엑셀로 가중치 설정하기",
     "intro": "항목마다 비율을 정하세요. 엑셀에서 항목과 가중치 두 열을 붙여넣으면 룰렛 크기와 당첨 확률이 바로 바뀝니다.",
     "item": "항목",
     "weight": "가중치",
@@ -47,7 +47,7 @@
   "en": {
     "totalWeight": "Total weight",
     "nav": "Weighted wheel",
-    "title": "Weighted Random Wheel and Probability Calculator",
+    "title": "Weighted Wheel – Set and Calculate Probabilities",
     "intro": "Set a weight for each choice or paste two Excel columns. The wheel shows the share and probability of every outcome.",
     "item": "Choice",
     "weight": "Weight",
@@ -92,7 +92,7 @@
   "ja": {
     "totalWeight": "重みの合計",
     "nav": "確率ルーレット",
-    "title": "確率ルーレット・重み付き抽選",
+    "title": "確率ルーレット｜重みを設定して抽選",
     "intro": "選択肢ごとに重みを設定します。Excelから項目と重みの2列を貼り付けると、ルーレットの面積と当選確率が変わります。",
     "item": "項目",
     "weight": "重み",
@@ -137,7 +137,7 @@
   "zh-cn": {
     "totalWeight": "总权重",
     "nav": "概率转盘",
-    "title": "概率转盘与加权随机抽取",
+    "title": "加权转盘｜设置每项的抽中概率",
     "intro": "为每个选项设置权重，或从 Excel 粘贴选项和权重两列。转盘会显示各项所占的面积和抽中概率。",
     "item": "选项",
     "weight": "权重",
@@ -182,7 +182,7 @@
   "zh-tw": {
     "totalWeight": "總權重",
     "nav": "機率轉盤",
-    "title": "機率轉盤與加權隨機抽籤",
+    "title": "加權轉盤｜自訂抽籤機率",
     "intro": "替每個選項設定權重，或從 Excel 貼上選項和權重兩欄。轉盤會顯示各選項所占的面積與抽中機率。",
     "item": "選項",
     "weight": "權重",
@@ -227,7 +227,7 @@
   "es": {
     "totalWeight": "Peso total",
     "nav": "Ruleta con pesos",
-    "title": "Ruleta de probabilidades con pesos personalizados",
+    "title": "Ruleta con porcentajes y pesos personalizados",
     "intro": "Asigna un peso a cada opción o pega dos columnas de Excel. La ruleta muestra el tamaño y la probabilidad de cada sector.",
     "item": "Opción",
     "weight": "Peso",
@@ -272,7 +272,7 @@
   "fr": {
     "totalWeight": "Poids total",
     "nav": "Roue pondérée",
-    "title": "Roue de tirage au sort à probabilités réglables",
+    "title": "Roue pondérée avec calcul des probabilités",
     "intro": "Indiquez un poids par choix ou collez deux colonnes Excel. La roue affiche la part et la probabilité de chaque résultat.",
     "item": "Choix",
     "weight": "Poids",
@@ -317,7 +317,7 @@
   "pt-br": {
     "totalWeight": "Peso total",
     "nav": "Roleta com pesos",
-    "title": "Roleta de probabilidades com pesos personalizados",
+    "title": "Roleta com porcentagem e pesos personalizados",
     "intro": "Defina um peso para cada opção ou cole duas colunas do Excel. Veja a fatia e a chance de cada resultado na roleta.",
     "item": "Opção",
     "weight": "Peso",
@@ -362,7 +362,7 @@
   "de": {
     "totalWeight": "Gesamtgewicht",
     "nav": "Gewichtetes Rad",
-    "title": "Glücksrad mit einstellbaren Wahrscheinlichkeiten",
+    "title": "Glücksrad mit eigenen Wahrscheinlichkeiten",
     "intro": "Lege für jede Auswahl ein Gewicht fest oder füge zwei Excel-Spalten ein. Das Rad zeigt den Anteil und die Chance jedes Eintrags.",
     "item": "Eintrag",
     "weight": "Gewicht",
@@ -407,7 +407,7 @@
   "it": {
     "totalWeight": "Peso totale",
     "nav": "Ruota ponderata",
-    "title": "Ruota della fortuna con probabilità personalizzate",
+    "title": "Ruota con percentuali e pesi personalizzati",
     "intro": "Assegna un peso a ogni scelta o incolla due colonne da Excel. La ruota mostra il settore e la probabilità di ogni risultato.",
     "item": "Scelta",
     "weight": "Peso",
@@ -452,7 +452,7 @@
   "nl": {
     "totalWeight": "Totaal gewicht",
     "nav": "Gewogen rad",
-    "title": "Rad van fortuin met instelbare kansen",
+    "title": "Gewogen rad met instelbare kansen",
     "intro": "Geef elke keuze een gewicht of plak twee kolommen uit Excel. Het rad laat per keuze de grootte van het vak en de kans zien.",
     "item": "Keuze",
     "weight": "Gewicht",
@@ -497,7 +497,7 @@
   "ru": {
     "totalWeight": "Суммарный вес",
     "nav": "Колесо с весами",
-    "title": "Колесо выбора с настройкой вероятностей",
+    "title": "Рулетка с шансами для каждого варианта",
     "intro": "Назначьте каждому варианту вес или вставьте два столбца из Excel. Колесо покажет долю и вероятность каждого исхода.",
     "item": "Вариант",
     "weight": "Вес",
@@ -542,7 +542,7 @@
   "hi": {
     "totalWeight": "कुल भार",
     "nav": "भार वाला पहिया",
-    "title": "संभावना तय करके घुमाने वाला चयन चक्र",
+    "title": "हर विकल्प की संभावना तय करने वाला पहिया",
     "intro": "हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।",
     "item": "विकल्प",
     "weight": "भार",
@@ -587,7 +587,7 @@
   "ar": {
     "totalWeight": "إجمالي الوزن",
     "nav": "عجلة مرجّحة",
-    "title": "عجلة اختيار باحتمالات وأوزان قابلة للتعديل",
+    "title": "عجلة احتمالات بأوزان تختارها لكل خيار",
     "intro": "عيّن وزنًا لكل خيار أو الصق عمودين من Excel. تعرض العجلة حصة كل خيار واحتمال ظهوره.",
     "item": "الخيار",
     "weight": "الوزن",
@@ -632,7 +632,7 @@
   "id": {
     "totalWeight": "Total bobot",
     "nav": "Roda berbobot",
-    "title": "Roda acak dengan peluang yang bisa diatur",
+    "title": "Roda acak dengan bobot dan peluang pilihan",
     "intro": "Beri bobot pada setiap pilihan atau tempel dua kolom dari Excel. Roda menampilkan porsi dan peluang setiap hasil.",
     "item": "Pilihan",
     "weight": "Bobot",
@@ -677,7 +677,7 @@
   "tr": {
     "totalWeight": "Toplam ağırlık",
     "nav": "Ağırlıklı çark",
-    "title": "Ayarlanabilir olasılıklı çekiliş çarkı",
+    "title": "Ağırlıklı çark ve olasılık hesabı",
     "intro": "Her seçeneğe ağırlık verin veya Excel'den iki sütun yapıştırın. Çark her sonucun payını ve seçilme olasılığını gösterir.",
     "item": "Seçenek",
     "weight": "Ağırlık",
@@ -722,7 +722,7 @@
   "vi": {
     "totalWeight": "Tổng trọng số",
     "nav": "Vòng quay có trọng số",
-    "title": "Vòng quay ngẫu nhiên tùy chỉnh xác suất",
+    "title": "Vòng quay tùy chỉnh tỉ lệ trúng",
     "intro": "Đặt trọng số cho từng lựa chọn hoặc dán hai cột từ Excel. Vòng quay hiển thị tỉ lệ và xác suất của từng kết quả.",
     "item": "Lựa chọn",
     "weight": "Trọng số",
@@ -767,7 +767,7 @@
   "th": {
     "totalWeight": "น้ำหนักรวม",
     "nav": "วงล้อถ่วงน้ำหนัก",
-    "title": "วงล้อสุ่มปรับน้ำหนักและความน่าจะเป็น",
+    "title": "วงล้อกำหนดเปอร์เซ็นต์ด้วยน้ำหนักของแต่ละตัวเลือก",
     "intro": "กำหนดน้ำหนักแต่ละตัวเลือกหรือวางข้อมูลสองคอลัมน์จาก Excel วงล้อจะแสดงสัดส่วนและโอกาสของแต่ละผลลัพธ์",
     "item": "ตัวเลือก",
     "weight": "น้ำหนัก",
