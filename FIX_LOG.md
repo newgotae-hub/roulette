@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep the selected public wheel when sharing
+
+- Selecting dinner previously copied the general food wheel link and embedded the first lunch list. The public link, native share, address bar, QR image and embedded wheel now carry the same numbered choice across seven tools and 18 languages. Edited lists return to the base link. Shared URLs never contain typed entries, query parameters or winners.
+- The isolated widget uses the selected list for both its first spin and refills. The sharing dialog names the destination even after a private edit. The other public tools keep their original links.
+- Run `python scripts/public-qr.py --presets` after changing the available groups, then `node scripts/check-sharing.js` and rebuild the shared assets and search pages. The offline reader decoded all 342 extra QR destinations. The catalog and sharing checks cover the embedded lists and the 954 existing canonical links.
+
 ### Measure repeat wheel visits and tailor localized tools to search intent
 
 - Across 18 locales, count one visit per wheel type after a 30-minute gap and flag returns within 90 days. Use one bounded, browser-local timestamp map after the analytics library loads. Respect privacy controls, unavailable storage and QA routes. The new GA4 event carries the fixed tool group and two counters only. Document the behavior in each privacy notice.

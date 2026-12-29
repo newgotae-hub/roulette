@@ -133,7 +133,7 @@ function build(page,lang,write,meta){
       });
       assert(h.includes('rel="canonical" href="'+url+'"'),url);
     }
-    const data={ui,modes,terms,wheel:w,lang,embed:asset('/assets/wheels/'+lang+'.html')+'#'+(slug||'names')};
+    const data={ui,modes,terms,wheel:w,lang,presetPrivacy:w?catalog[lang].presetPrivacy:undefined,embed:asset('/assets/wheels/'+lang+'.html')+'#'+(slug||'names')};
     const controls=toolbar(lang,wheels,selected,home);
     h=h.replace('</head>',tag('<link rel="stylesheet" href="'+asset('/assets/css/wheel-library.css')+'">')+'</head>')
       .replace('<section id="roulette"',s=>tag(controls)+s)
@@ -150,7 +150,8 @@ function widget(lang,wheels,html){
   const text=fs.readFileSync(path.join(__dirname,'../assets/js/pick-wheel.js'),'utf8');
   const sample=text.match(new RegExp("^    '?"+lang+"'?:'([^|]+)",'m'))[1].split(' ');
   const data={base:prefix(lang),spin:copy.spinButtonLabel,trial:copy.trial[0],again:copy.revealSpin,
-    items:{names:{name:catalog[lang].ui[15],list:sample},...Object.fromEntries(wheels.map(w=>[w.slug,{name:w.name,list:w.sets[0],colors:w.colors,exclude:w.exclude}]))}};
+    items:{names:{name:catalog[lang].ui[15],list:sample},...Object.fromEntries(wheels.map(w=>[w.slug,{name:w.name,list:w.sets[0],
+      variants:w.sets.slice(1).map((list,i)=>({list,title:w.titles[i+1]})),colors:w.colors,exclude:w.exclude}]))}};
   const h='<!doctype html><html lang="'+lang+'" dir="'+(lang==='ar'?'rtl':'ltr')+'"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Randomly Pick</title><link rel="stylesheet" href="'+asset('/assets/css/wheel-embed.css')+'"></head><body>'+
     '<h1></h1><button id="roll" type="button"><canvas width="800" height="800"></canvas><span></span></button><output aria-live="polite"></output><a target="_blank" rel="noopener noreferrer">Randomly Pick ↗</a>'+
     '<script type="application/json" id="public-wheels">'+json(data)+'</script><script src="'+asset('/assets/js/random.js')+'"></script><script src="'+asset('/assets/js/wheel-embed.js')+'"></script></body></html>\n';

@@ -47,7 +47,10 @@ for(const lang of ALL_LOCALES){
       A.ok(!config.wheel);continue;
     }
     const w=config.wheel;
+    A.ok(config.presetPrivacy&&config.presetPrivacy===words[lang].presetPrivacy);
     A.equal(w.slug,suffix);A.equal(publicWheel.name,w.name);A.deepEqual(publicWheel.list,w.sets[0]);
+    A.deepEqual(publicWheel.variants,w.sets.slice(1).map((list,i)=>({list,title:w.titles[i+1]})));
+    A.equal(publicWheel.exclude,w.exclude);
     A.deepEqual(publicWheel.colors,w.colors);A.equal(w.exclude,suffix==='student-picker');
     A.equal(copy.winner,'{name}');A.equal(copy.historyTitle,config.terms[1]);
     A.equal(copy.heroTitle,w.name);A.ok(!seen.has(w.name));seen.add(w.name);

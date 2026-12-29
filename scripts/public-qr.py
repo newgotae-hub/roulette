@@ -1,4 +1,6 @@
-"""Build QR matrices for the site's canonical public tools and guides only.
+"""Build QR matrices for the site's public tools, guides and built-in wheel choices.
+
+Use --presets to build or verify the separate wheel QR files after generating pages.
 
 Run python scripts/public-qr.py after sitemap generation (requires qrcode 8.2,
 OpenCV and numpy for offline verification). No roster, results or query strings.
@@ -75,16 +77,41 @@ def verify(encoded, url):
         raise ValueError('Unexpected target for ' + url)
 
 
+def preset_targets(groups):
+    """Only built-in wheel groups may add a numeric fragment to a public URL."""
+    slugs = json.loads((ROOT / 'scripts' / 'wheel-routes.json').read_text(encoding='utf8'))
+    result = {}
+    for lang, urls in groups.items():
+        presets = result[lang] = {}
+        for slug in slugs:
+            route = '/' + slug + '/'
+            url = urls[route]
+            doc = ROOT / url[len(ORIGIN):].strip('/') / 'index.html'
+            block = re.search(r'<script type="application/json" id="wc-data">(.*?)</script>',
+                              doc.read_text(encoding='utf8'), re.S)
+            data = json.loads(block[1])
+            wheel = data['wheel']
+            assert data['lang'] == lang and wheel['slug'] == slug
+            assert 2 <= len(wheel['sets']) <= 7
+            for index in range(1, len(wheel['sets'])):
+                fragment = '#set-' + str(index)
+                presets[route + fragment] = url + fragment
+    return result
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--check', action='store_true')
+    parser.add_argument('--presets', action='store_true')
     options = parser.parse_args()
+    output = OUTPUT / 'presets' if options.presets else OUTPUT
+    groups = preset_targets(targets()) if options.presets else targets()
     if not options.check:
-        OUTPUT.mkdir(exist_ok=True)
+        output.mkdir(exist_ok=True, parents=True)
     count = 0
     total_bytes = 0
-    for lang, urls in sorted(targets().items()):
-        path = OUTPUT / (lang + '.json')
+    for lang, urls in sorted(groups.items()):
+        path = output / (lang + '.json')
         if options.check:
             codes = json.loads(path.read_text(encoding='ascii'))
             assert set(codes) == set(urls)
@@ -97,7 +124,7 @@ def main():
             text = json.dumps(codes, indent=2, sort_keys=True) + '\n'
             path.write_bytes(text.encode('ascii'))
         total_bytes += path.stat().st_size
-    print(f'{count} canonical public QR destinations decoded. {total_bytes} bytes over 18 languages.')
+    print(f'{count} public QR destinations decoded. {total_bytes} bytes over 18 languages.')
 
 
 if __name__ == '__main__':

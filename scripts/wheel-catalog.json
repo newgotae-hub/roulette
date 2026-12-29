@@ -11,7 +11,7 @@
       "현재 명단과 추첨 내역을 지우고 새로 시작할까요?",
       "저장한 명단과 설정은 이 브라우저에 남습니다. ‘내 룰렛’에서 삭제할 수 있습니다. 공용 기기에서는 저장하지 마세요.",
       "웹사이트에 넣기",
-      "링크와 삽입 코드는 기본 룰렛만 엽니다. 수정한 항목과 추첨 내역은 포함되지 않습니다.",
+      "링크나 삽입 코드로는 룰렛에 준비된 목록만 열 수 있습니다. 직접 입력한 내용과 추첨 결과는 포함되지 않습니다.",
       "결과 이미지",
       "결과 표시",
       "저장했습니다.",
@@ -111,7 +111,8 @@
       "웹 디자인에는 #으로 시작하는 HEX 코드를, 그림 도구에는 빨강·초록·파랑 순서의 RGB 값을 붙여넣으세요. 두 값은 같은 색입니다.",
       "한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
       "‘동물 흉내’가 나오면 한 사람이 말없이 흉내 내고 나머지가 동물 이름을 맞힙니다. 정답을 먼저 맞힌 사람이 다음에 돌립니다."
-    ]
+    ],
+    "presetPrivacy": "위에 표시된 목록이 열립니다. 직접 입력한 내용과 추첨 결과는 공유되지 않습니다."
   },
   "en": {
     "ui": [
@@ -125,7 +126,7 @@
       "Replace the list and clear the current results?",
       "Lists and settings you save stay in this browser. Delete them in My wheels. Avoid saving on a shared device.",
       "Embed on a site",
-      "Links and embeds open the default wheel. Your edits and results stay out of them.",
+      "Links and embeds open built-in lists only. They never include your edits or spin results.",
       "Result image",
       "Show result",
       "Saved.",
@@ -225,7 +226,8 @@
       "The HEX code and the three RGB numbers describe the same color. Paste the code into CSS or enter the red, green and blue values in a drawing app.",
       "Use the two-letter codes for a geography quiz. Have a friend read a code, guess the country, then open its continent below to check.",
       "If you draw “Mime an animal”, act it out without speaking. Whoever guesses the animal first gets the next spin."
-    ]
+    ],
+    "presetPrivacy": "The link opens the list shown above. Your edits and spin results stay private."
   },
   "ja": {
     "ui": [
@@ -239,7 +241,7 @@
       "今のリストと抽選履歴を消して切り替えますか？",
       "保存したリストと設定はこのブラウザに残ります。マイルーレットから削除できます。共用端末では保存をお控えください。",
       "サイトに埋め込む",
-      "リンクと埋め込みでは初期状態が開きます。編集内容や結果は含まれません。",
+      "リンクや埋め込みで開けるのは用意されたリストだけです。入力した内容や抽選結果は含まれません。",
       "結果の画像",
       "結果を表示",
       "保存しました。",
@@ -339,7 +341,8 @@
       "HEXとRGBは同じ色の表記です。CSSにはHEXを、描画ソフトには赤・緑・青の順でRGBの数値を入力できます。",
       "2文字の国コードを読んで国名を当ててみましょう。下で大陸を開くと、国名とコードを照合できます。",
       "動物のものまねが当たったら、声を出さずに演じます。最初に動物の名前を当てた人が次に回します。"
-    ]
+    ],
+    "presetPrivacy": "上に表示されたリストが開きます。入力した内容や抽選結果は共有されません。"
   },
   "zh-cn": {
     "ui": [
@@ -353,7 +356,7 @@
       "替换当前列表并清空抽取记录？",
       "仅将你主动保存的列表和设置保留在此浏览器中，可从“我的转盘”删除。请勿在公用设备上保存。",
       "嵌入网站",
-      "链接和嵌入代码仅打开默认转盘，不含修改内容或抽取结果。",
+      "链接和嵌入代码只能打开预设列表，不包含你输入的内容和抽奖结果。",
       "结果图片",
       "显示结果",
       "已保存。",
@@ -453,7 +456,8 @@
       "HEX 和 RGB 表示同一种颜色。可以把 HEX 复制到 CSS，或在绘图软件里依次填入红、绿、蓝三个数值。",
       "请朋友读出两位国家代码，试着猜出国名。展开下面各洲的列表就能核对答案。",
       "抽到模仿动物时，只能做动作，不能出声。第一个猜出动物的人来转下一轮。"
-    ]
+    ],
+    "presetPrivacy": "链接会打开上方所示的列表。你输入的内容和抽奖结果不会分享给他人。"
   },
   "zh-tw": {
     "ui": [
@@ -467,7 +471,7 @@
       "要取代目前的清單並清除抽選紀錄嗎？",
       "這個瀏覽器只會保留你主動儲存的清單和設定，可從「我的轉盤」刪除。請勿在共用裝置上儲存。",
       "嵌入網站",
-      "連結和嵌入碼只會開啟預設轉盤，不包含編輯內容或抽選結果。",
+      "連結和嵌入程式碼只能開啟預設清單，不包含你輸入的內容和抽籤結果。",
       "結果圖片",
       "顯示結果",
       "已儲存。",
@@ -567,7 +571,8 @@
       "HEX 和 RGB 代表同一種顏色。把 HEX 貼到 CSS，或在繪圖軟體中依序輸入紅、綠、藍三個數值。",
       "請朋友念出兩個字母的國家代碼，試著猜出國名。展開下方各洲的清單就能對答案。",
       "抽到模仿動物時，只能做動作，不能出聲。第一個猜中的人轉下一輪。"
-    ]
+    ],
+    "presetPrivacy": "連結會開啟上方顯示的清單。你輸入的內容和抽籤結果不會分享給他人。"
   },
   "es": {
     "ui": [
@@ -581,7 +586,7 @@
       "¿Sustituir la lista y borrar los resultados actuales?",
       "Solo se conservan en este navegador las listas y los ajustes que guardes. Puedes borrarlos en Mis ruletas. Evita guardar en equipos compartidos.",
       "Insertar en una web",
-      "El enlace y el código abren la ruleta original sin tus cambios ni resultados.",
+      "Los enlaces y el código para insertar solo abren listas predefinidas. No incluyen tus cambios ni los resultados.",
       "Imagen del resultado",
       "Mostrar resultado",
       "Guardado.",
@@ -681,7 +686,8 @@
       "HEX y RGB representan el mismo color. Pega el código HEX en CSS o introduce los tres valores de rojo, verde y azul en tu programa de dibujo.",
       "Pide a alguien que lea un código de dos letras y adivina el país. Abre la lista del continente para comprobarlo.",
       "Si te toca imitar a un animal, hazlo sin hablar. La primera persona que lo adivine gira la ruleta."
-    ]
+    ],
+    "presetPrivacy": "El enlace abre la lista indicada arriba. No se comparten tus cambios ni los resultados."
   },
   "fr": {
     "ui": [
@@ -695,7 +701,7 @@
       "Remplacer la liste et effacer les résultats actuels ?",
       "Seuls les listes et réglages enregistrés ici restent dans ce navigateur. Supprimez-les dans Mes roues. Évitez tout enregistrement sur un appareil partagé.",
       "Intégrer à un site",
-      "Le lien et le code ouvrent la roue initiale, sans vos modifications ni vos résultats.",
+      "Les liens et les codes d’intégration ouvrent uniquement les listes proposées. Vos modifications et les résultats restent privés.",
       "Image du résultat",
       "Afficher le résultat",
       "Enregistré.",
@@ -795,7 +801,8 @@
       "Les codes HEX et RGB représentent la même couleur. Collez le code HEX dans votre CSS ou saisissez les valeurs de rouge, vert et bleu dans votre logiciel de dessin.",
       "Demandez à un ami de lire un code à deux lettres et devinez le pays. Dépliez le continent pour vérifier la réponse.",
       "Si vous devez imiter un animal, mimez-le en silence. La première personne qui le reconnaît tourne la roue."
-    ]
+    ],
+    "presetPrivacy": "Le lien ouvre la liste indiquée ci-dessus. Vos modifications et les résultats restent privés."
   },
   "de": {
     "ui": [
@@ -809,7 +816,7 @@
       "Liste ersetzen und bisherige Ergebnisse löschen?",
       "Gespeicherte Listen und Einstellungen bleiben in diesem Browser. Unter „Meine Räder“ kannst du sie löschen. Speichere nichts auf gemeinsam genutzten Geräten.",
       "In Website einbetten",
-      "Link und Einbettung öffnen das ursprüngliche Rad ohne deine Änderungen und Ergebnisse.",
+      "Links und eingebettete Räder zeigen nur vorgegebene Listen. Deine Änderungen und Ergebnisse bleiben privat.",
       "Ergebnisbild",
       "Ergebnis zeigen",
       "Gespeichert.",
@@ -909,7 +916,8 @@
       "HEX und RGB geben dieselbe Farbe an. Kopiere den HEX-Code ins CSS oder trage die Werte für Rot, Grün und Blau im Zeichenprogramm ein.",
       "Lass dir einen Ländercode mit zwei Buchstaben vorlesen und rate das Land. Klappe den Kontinent auf, um die Antwort zu prüfen.",
       "Wenn du ein Tier nachmachen sollst, darfst du dabei nicht sprechen. Wer das Tier zuerst errät, dreht als Nächstes."
-    ]
+    ],
+    "presetPrivacy": "Der Link öffnet die oben genannte Liste. Deine Änderungen und Ergebnisse bleiben privat."
   },
   "pt-br": {
     "ui": [
@@ -923,7 +931,7 @@
       "Substituir a lista e limpar os resultados atuais?",
       "Só ficam neste navegador as listas e configurações que você salvar. Apague em Minhas roletas. Evite salvar em aparelhos compartilhados.",
       "Incorporar ao site",
-      "O link e o código abrem a roleta original, sem suas alterações ou resultados.",
+      "Os links e o código de incorporação abrem apenas as listas prontas. Suas edições e os resultados ficam de fora.",
       "Imagem do resultado",
       "Mostrar resultado",
       "Salvo.",
@@ -1023,7 +1031,8 @@
       "HEX e RGB representam a mesma cor. Cole o código HEX no CSS ou use os valores de vermelho, verde e azul no aplicativo de desenho.",
       "Peça a alguém que leia um código de duas letras e adivinhe o país. Abra a lista do continente para conferir.",
       "Se cair a imitação de um animal, faça a mímica sem falar. Quem acertar primeiro gira a roleta."
-    ]
+    ],
+    "presetPrivacy": "O link abre a lista indicada acima. Suas alterações e os resultados ficam só com você."
   },
   "it": {
     "ui": [
@@ -1037,7 +1046,7 @@
       "Sostituire la lista e cancellare i risultati attuali?",
       "Le liste e le impostazioni che salvi restano in questo browser. Eliminale da Le mie ruote. Evita di salvare su dispositivi condivisi.",
       "Incorpora nel sito",
-      "Link e codice aprono la ruota iniziale senza le tue modifiche o i risultati.",
+      "I link e il codice da incorporare aprono solo gli elenchi predefiniti. Le modifiche e i risultati restano privati.",
       "Immagine del risultato",
       "Mostra risultato",
       "Salvato.",
@@ -1137,7 +1146,8 @@
       "HEX e RGB indicano lo stesso colore. Incolla il codice HEX nel CSS o inserisci i valori di rosso, verde e blu nel programma di disegno.",
       "Fatti leggere un codice di due lettere e indovina il paese. Apri la lista del continente per controllare la risposta.",
       "Se devi imitare un animale, fallo senza parlare. Chi indovina per primo gira la ruota."
-    ]
+    ],
+    "presetPrivacy": "Il link apre l’elenco indicato sopra. Le modifiche e i risultati restano privati."
   },
   "nl": {
     "ui": [
@@ -1151,7 +1161,7 @@
       "De lijst vervangen en de resultaten wissen?",
       "Lijsten en instellingen die je opslaat, blijven in deze browser. Verwijder ze via Mijn wielen. Sla niets op een gedeeld apparaat op.",
       "Op een site insluiten",
-      "De link en insluitcode openen het standaardwiel zonder je wijzigingen of resultaten.",
+      "Links en ingesloten draairaden openen alleen de standaardlijsten. Je wijzigingen en de uitslagen blijven privé.",
       "Afbeelding van uitslag",
       "Uitslag tonen",
       "Opgeslagen.",
@@ -1251,7 +1261,8 @@
       "HEX en RGB geven dezelfde kleur aan. Plak de HEX-code in CSS of vul de waarden voor rood, groen en blauw in je tekenprogramma in.",
       "Laat iemand een landcode van twee letters voorlezen en raad het land. Klap het werelddeel open om het antwoord te controleren.",
       "Beeld een dier uit zonder te praten. Wie het als eerste raadt, mag daarna draaien."
-    ]
+    ],
+    "presetPrivacy": "De link opent de lijst die hierboven staat. Je wijzigingen en de uitslagen blijven privé."
   },
   "ru": {
     "ui": [
@@ -1265,7 +1276,7 @@
       "Заменить список и очистить результаты?",
       "Списки и настройки сохраняются в этом браузере по вашему выбору. Удалить их можно в разделе «Мои колёса». Не сохраняйте их на общем устройстве.",
       "Встроить на сайт",
-      "Ссылка и код открывают исходное колесо без ваших правок и результатов.",
+      "Ссылки и встроенные колёса открывают только готовые списки. Ваши изменения и результаты в них не попадают.",
       "Картинка с итогом",
       "Показать результат",
       "Сохранено.",
@@ -1365,7 +1376,8 @@
       "HEX и RGB обозначают один цвет. Вставьте код HEX в CSS или введите значения красного, зелёного и синего в графическом редакторе.",
       "Пусть друг прочитает код из двух букв, а вы угадайте страну. Раскройте список по континенту и проверьте ответ.",
       "Если выпало задание изобразить животное, покажите его без слов. Кто первым угадает, крутит колесо следующим."
-    ]
+    ],
+    "presetPrivacy": "По ссылке откроется список, указанный выше. Ваши правки и результаты останутся у вас."
   },
   "tr": {
     "ui": [
@@ -1379,7 +1391,7 @@
       "Liste değiştirilsin ve sonuçlar silinsin mi?",
       "Kaydettiğiniz liste ve ayarlar bu tarayıcıda kalır. Çarklarım bölümünden silebilirsiniz. Ortak cihazlarda kaydetmeyin.",
       "Siteye ekle",
-      "Bağlantı ve kod ilk çarkı açar. Değişiklikleriniz ve sonuçlarınız paylaşılmaz.",
+      "Bağlantılar ve yerleştirme kodları yalnızca hazır listeleri açar. Değişiklikleriniz ve sonuçlar paylaşılmaz.",
       "Sonuç görseli",
       "Sonucu göster",
       "Kaydedildi.",
@@ -1479,7 +1491,8 @@
       "HEX ve RGB aynı rengi gösterir. HEX kodunu CSS içine yapıştırın veya çizim uygulamasına kırmızı, yeşil ve mavi değerlerini girin.",
       "Bir arkadaşınız iki harfli kodu okusun, siz ülkeyi tahmin edin. Kontrol etmek için aşağıdaki kıta listesini açın.",
       "Hayvan taklidi çıkarsa konuşmadan canlandırın. Hayvanı ilk bilen çarkı çevirir."
-    ]
+    ],
+    "presetPrivacy": "Bağlantı yukarıda belirtilen listeyi açar. Değişiklikleriniz ve çekiliş sonuçları paylaşılmaz."
   },
   "id": {
     "ui": [
@@ -1493,7 +1506,7 @@
       "Ganti daftar dan hapus hasil saat ini?",
       "Daftar dan pengaturan yang Anda simpan tetap di peramban ini. Hapus dari Roda saya. Jangan simpan di perangkat bersama.",
       "Sematkan di situs",
-      "Tautan dan kode membuka roda awal tanpa perubahan atau hasil Anda.",
+      "Tautan dan kode sematan hanya membuka daftar bawaan. Perubahan dan hasil undian Anda tidak disertakan.",
       "Gambar hasil",
       "Tampilkan hasil",
       "Tersimpan.",
@@ -1593,7 +1606,8 @@
       "HEX dan RGB mewakili warna yang sama. Tempel kode HEX ke CSS atau masukkan nilai merah, hijau, dan biru ke aplikasi menggambar.",
       "Minta teman membacakan kode dua huruf lalu tebak negaranya. Buka daftar benua untuk memeriksa jawaban.",
       "Jika diminta menirukan hewan, peragakan tanpa bersuara. Orang pertama yang menebak dengan benar mendapat giliran memutar roda."
-    ]
+    ],
+    "presetPrivacy": "Tautan membuka daftar yang tertera di atas. Perubahan dan hasil undian Anda tidak dibagikan."
   },
   "vi": {
     "ui": [
@@ -1607,7 +1621,7 @@
       "Thay danh sách và xóa kết quả hiện tại?",
       "Danh sách và cài đặt bạn lưu nằm trong trình duyệt này. Bạn có thể xóa ở Vòng quay của tôi. Đừng lưu trên thiết bị dùng chung.",
       "Nhúng vào trang web",
-      "Liên kết và mã nhúng mở vòng quay gốc, không kèm chỉnh sửa hay kết quả của bạn.",
+      "Liên kết và mã nhúng chỉ mở danh sách có sẵn, không kèm nội dung bạn sửa hay kết quả quay.",
       "Ảnh kết quả",
       "Hiện kết quả",
       "Đã lưu.",
@@ -1707,7 +1721,8 @@
       "HEX và RGB biểu thị cùng một màu. Dán mã HEX vào CSS hoặc nhập ba giá trị đỏ, lục và lam vào ứng dụng vẽ.",
       "Nhờ một người đọc mã gồm hai chữ cái rồi đoán tên nước. Mở danh sách theo châu lục để kiểm tra đáp án.",
       "Nếu phải bắt chước một con vật, hãy diễn tả bằng động tác và không phát ra tiếng. Ai đoán đúng đầu tiên sẽ quay tiếp."
-    ]
+    ],
+    "presetPrivacy": "Liên kết mở danh sách ghi ở trên. Các thay đổi và kết quả quay của bạn sẽ không được chia sẻ."
   },
   "ar": {
     "ui": [
@@ -1721,7 +1736,7 @@
       "هل تريد استبدال القائمة ومسح النتائج الحالية؟",
       "تبقى القوائم والإعدادات التي تحفظها في هذا المتصفح. يمكنك حذفها من «عجلاتي». تجنب الحفظ على جهاز مشترك.",
       "تضمين في موقع",
-      "يفتح الرابط ورمز التضمين العجلة الأصلية من دون تعديلاتك أو نتائجك.",
+      "لا تفتح الروابط وأكواد التضمين إلا القوائم الجاهزة. ولا تشمل تعديلاتك أو نتائج السحب.",
       "صورة النتيجة",
       "إظهار النتيجة",
       "تم الحفظ.",
@@ -1821,7 +1836,8 @@
       "يمثّل رمزا HEX وRGB اللون نفسه. الصق رمز HEX في CSS أو أدخل قيم الأحمر والأخضر والأزرق في برنامج الرسم.",
       "اطلب من صديق قراءة رمز من حرفين وحاول تخمين الدولة. افتح قائمة القارة للتحقق من إجابتك.",
       "إذا طُلب منك تقليد حيوان فمثّله دون كلام. أول من يعرف الحيوان يدير العجلة في الجولة التالية."
-    ]
+    ],
+    "presetPrivacy": "يفتح الرابط القائمة المذكورة أعلاه. لن تتم مشاركة تعديلاتك أو نتائج السحب."
   },
   "hi": {
     "ui": [
@@ -1835,7 +1851,7 @@
       "सूची बदलकर अभी के नतीजे मिटाएँ?",
       "आपकी सहेजी सूचियाँ और सेटिंग इसी ब्राउज़र में रहती हैं। इन्हें मेरे चक्र से हटा सकते हैं। साझा डिवाइस पर न सहेजें।",
       "साइट में जोड़ें",
-      "लिंक और कोड से शुरुआती चक्र खुलेगा। आपके बदलाव या नतीजे शामिल नहीं होंगे।",
+      "लिंक और एम्बेड कोड से केवल पहले से तैयार सूचियाँ खुलती हैं। आपके बदलाव और ड्रॉ के नतीजे इनमें शामिल नहीं होते।",
       "नतीजे की तस्वीर",
       "नतीजा दिखाएँ",
       "सहेजा गया।",
@@ -1935,7 +1951,8 @@
       "HEX और RGB एक ही रंग दिखाते हैं। CSS में HEX कोड पेस्ट करें या ड्रॉइंग ऐप में लाल, हरे और नीले रंग के मान भरें।",
       "किसी दोस्त से दो अक्षरों का कोड पढ़ने को कहें और देश का नाम बताएँ। जवाब जाँचने के लिए महाद्वीप की सूची खोलें।",
       "जानवर की नकल करने की बारी आए तो बिना बोले अभिनय करें। जो पहले सही नाम बताए, वही अगली बार पहिया घुमाए।"
-    ]
+    ],
+    "presetPrivacy": "लिंक से ऊपर दी गई सूची खुलेगी। आपके बदलाव और ड्रॉ के नतीजे साझा नहीं होंगे।"
   },
   "th": {
     "ui": [
@@ -1949,7 +1966,7 @@
       "เปลี่ยนรายการและล้างผลเดิมหรือไม่",
       "รายการและการตั้งค่าที่คุณบันทึกจะอยู่ในเบราว์เซอร์นี้ ลบได้ที่วงล้อของฉัน ไม่ควรบันทึกบนอุปกรณ์ที่ใช้ร่วมกัน",
       "ฝังในเว็บไซต์",
-      "ลิงก์และโค้ดจะเปิดวงล้อเริ่มต้นโดยไม่มีรายการที่แก้ไขหรือผลของคุณ",
+      "ลิงก์และโค้ดฝังจะแสดงเฉพาะรายการที่มีให้ โดยไม่รวมข้อมูลที่คุณแก้ไขหรือผลการสุ่ม",
       "รูปผลการสุ่ม",
       "แสดงผล",
       "บันทึกแล้ว",
@@ -2049,6 +2066,7 @@
       "HEX และ RGB แทนสีเดียวกัน วางรหัส HEX ใน CSS หรือใส่ค่าแดง เขียว และน้ำเงินในโปรแกรมวาดรูป",
       "ให้เพื่อนอ่านรหัสประเทศสองตัวอักษรแล้วลองทายชื่อประเทศ เปิดรายชื่อในแต่ละทวีปเพื่อตรวจคำตอบ",
       "หากต้องเลียนแบบสัตว์ ให้แสดงท่าทางโดยไม่ออกเสียง คนที่ทายถูกก่อนจะได้หมุนวงล้อครั้งต่อไป"
-    ]
+    ],
+    "presetPrivacy": "ลิงก์จะเปิดรายการที่ระบุไว้ด้านบน ข้อมูลที่คุณแก้ไขและผลการสุ่มจะไม่ถูกแชร์"
   }
 }

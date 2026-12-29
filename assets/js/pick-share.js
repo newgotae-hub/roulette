@@ -220,6 +220,7 @@
     "failed": "แสดงคิวอาร์โค้ดไม่ได้ โปรดคัดลอกที่อยู่ด้านล่าง"
   }
 }/* /share-copy */;
+  const presetVersions=/* preset-versions */{"ko":"460ccf86b8","en":"f8651189cc","ja":"4fe21f5d9f","zh-cn":"bb9cb7d5d2","zh-tw":"5597a9b991","es":"83d9c66f87","fr":"de39bbb81f","de":"0d4baf6b07","pt-br":"d97f34a264","hi":"cfed4aae22","ar":"73f255bdab","ru":"c49c8715ae","id":"0baee798b2","tr":"c8d86ca903","it":"7ac0954038","vi":"79db2137fe","th":"7123cfec93","nl":"13ad23e3f3"}/* /preset-versions */;
   const versions=/* qr-versions */{"ko":"48d331370d","en":"801d024b89","ja":"14790a3ea6","zh-cn":"1df6b62138","zh-tw":"4a89656090","es":"4832ee1c92","fr":"c8ecd8a34d","de":"d22db0be50","pt-br":"b74c98e56c","hi":"618267322d","ar":"33b28705aa","ru":"d7d53721ee","id":"d19ee21667","tr":"1a77eda314","it":"dcdb95a97e","vi":"6f093762f4","th":"9d89ebcea8","nl":"8f5e61fb51"}/* /qr-versions */;
   const node=(tag,s='')=>{const el=document.createElement(tag);el.textContent=s;return el};
   const button=(text,kind)=>{
@@ -237,9 +238,10 @@
       if(raw.charCodeAt((i>>3)+1)&(128>>(i%8)))ctx.fillRect((i%n+4)*block,(Math.floor(i/n)+4)*block,block,block);
     }
   }
-  async function paint(canvas,lang,route,example){
+  async function paint(canvas,lang,route,example,index){
     if(example)return code(canvas,example.code);
-    const source='/assets/public-qr/'+lang+'.json?v='+versions[lang];
+    const source='/assets/public-qr/'+(index?'presets/':'')+lang+'.json?v='+(index?presetVersions:versions)[lang];
+    if(index)route+='#set-'+index;
     const res=await fetch(source,{credentials:'omit',referrerPolicy:'no-referrer',redirect:'error'});
     if(!res.ok)throw Error('QR data unavailable');
     const data=await res.json();
@@ -259,13 +261,17 @@
       if(route!=='/guides/'&&preset.path.split('#')[0]!==new URL(expected).pathname)return;
       example=preset;url=preset.url;
     }
+    const wheel=!example&&window.RPWheelLibrary?.publicPreset?.(route);
+    const index=wheel?.index||0;
+    if(!Number.isInteger(index)||index<0||index>6)return;
+    if(index)url+='#set-'+index;
     const dialog=node('dialog');dialog.id='rp-public-link';dialog.dir=lang==='ar'?'rtl':'ltr';
     dialog.setAttribute('aria-labelledby','rpl-title');dialog.setAttribute('aria-describedby','rpl-info');
-    const heading=node('div'),title=node('h2',example?.title||t.heading),close=button('×','rpl-close');
+    const heading=node('div'),title=node('h2',example?.title||wheel?.title||t.heading),close=button('×','rpl-close');
     title.id='rpl-title';heading.className='rpl-head';
     close.setAttribute('aria-label',t.close);close.title=t.close;
     heading.append(title,close);
-    const text=node('p',example?.privacy||t.privacy);text.id='rpl-info';
+    const text=node('p',example?.privacy||wheel?.privacy||t.privacy);text.id='rpl-info';
     const enlarge=button('','rpl-code'),canvas=node('canvas'),mark=node('bdi','randomly-pick.com');
     mark.dir='ltr';enlarge.setAttribute('aria-label',t.large);enlarge.title=t.large;
     enlarge.setAttribute('aria-pressed','false');enlarge.disabled=true;
@@ -278,7 +284,7 @@
     row.className='rpl-row';save.disabled=true;row.append(copy,save);
     if(typeof navigator.share==='function')row.append(share);
     dialog.append(heading,text,enlarge,field,row,answer);
-    if(!example)window.RPWheelLibrary?.appendEmbed(dialog,t);
+    if(!example)window.RPWheelLibrary?.appendEmbed(dialog,t,index);
     const message=value=>answer.textContent=value;
     let width=0;
     const fitAddress=()=>{
@@ -317,7 +323,7 @@
       try{
         const a=node('a');
         const slug=example?example.path.split('#')[1]:route==='/'?'wheel':route.slice(1,-1).split('/').join('-');
-        a.download='randomly-pick-'+lang+'-'+slug+'-qr.png';
+        a.download='randomly-pick-'+lang+'-'+slug+(index?'-set-'+index:'')+'-qr.png';
         const href=URL.createObjectURL(png);
         a.href=href;a.hidden=true;dialog.append(a);
         try{a.click()}finally{a.remove();setTimeout(()=>URL.revokeObjectURL(href),6000)}
@@ -326,7 +332,7 @@
     document.body.append(dialog);dialog.showModal();
     fitAddress();resize?.observe(field);
     copy.focus({preventScroll:true});
-    paint(canvas,lang,route,example).then(()=>{
+    paint(canvas,lang,route,example,index).then(()=>{
       enlarge.disabled=false;
       canvas.toBlob(image=>{
         if(!image){save.hidden=true;return}

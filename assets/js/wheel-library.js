@@ -3,7 +3,7 @@
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id);
-  const {lang,ui:u,modes:m,terms,wheel:w,embed}=JSON.parse($('wc-data').textContent);
+  const {lang,ui:u,modes:m,terms,wheel:w,embed,presetPrivacy}=JSON.parse($('wc-data').textContent);
   const make=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el};
   const btn=(label,id)=>{const el=make('button',label);el.type='button';if(id)el.id=id;return el};
   const storageKey='rp:my-wheels:v1';
@@ -28,18 +28,26 @@
     close.onclick=()=>d.close();
     return d;
   }
-  function appendEmbed(d,t){
+  // A list edited, imported or restored on this device is never a link target.
+  let sharedIndex=0;
+  function publicPreset(route){
+    if(!w||route!=='/'+w.slug+'/')return null;
+    return {index:sharedIndex,title:w.name+' · '+w.titles[sharedIndex],privacy:presetPrivacy};
+  }
+  function appendEmbed(d,t,index=0){
     const detail=make('details'),summary=make('summary',u[9]),field=make('textarea'),copy=btn(terms[6]),status=make('div');
     detail.id='wc-embed';status.setAttribute('role','status');
     field.dir='ltr';field.readOnly=true;field.spellcheck=false;field.rows=4;field.setAttribute('aria-label',u[9]);
-    field.value='<iframe title="Randomly Pick" src="https://randomly-pick.com'+embed+'" width="420" height="510" style="max-width:100%;border:0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>';
+    field.value='<iframe title="Randomly Pick" src="https://randomly-pick.com'+embed+(index?'/set-'+index:'')+'" width="420" height="510" style="max-width:100%;border:0" loading="lazy" referrerpolicy="no-referrer" sandbox="allow-scripts allow-popups allow-popups-to-escape-sandbox"></iframe>';
     field.onclick=()=>field.select();
     copy.onclick=async()=>{
       try{await navigator.clipboard.writeText(field.value);status.textContent=JSON.parse($('wheel-actions-copy').textContent).copied}
       catch{field.focus();field.select();status.textContent=t.manual}
     };
     detail.ontoggle=()=>{if(detail.open)detail.scrollIntoView({block:'nearest'})};
-    detail.append(summary,make('p',u[10]),field,copy,status);d.append(detail);
+    detail.append(summary);
+    if(!w)detail.append(make('p',u[10]));
+    detail.append(field,copy,status);d.append(detail);
   }
   function mount({read,apply,locked,closeLabel,storageError,palettes,drawTheme,defaultList,screenTitle,copyText,copyOK,limit,restored}){
     const menu=$('wc-menu'),variant=$('wc-variant'),open=$('wc-library'),title=$('hero-title');
@@ -67,15 +75,24 @@
         if(numberTool)variant.options[variant.options.length-1].disabled=!!names.length&&!altRange()||!!read().before;
       }
       if(w){
-        for(const a of langLinks)a.href=safeLink(a)+(publicIndex>0?'#set-'+publicIndex:'');
+        if(publicIndex!==sharedIndex)sharedIndex=0;
+        updateLinks();
         const matches=publicIndex>=0;
         if(matches||names.length)note.textContent=matches?lead:defaultList;
         if(matches)roster.dataset.example='1';
       }
     }
+    function updateLinks(){
+      const fragment=sharedIndex?'#set-'+sharedIndex:'';
+      for(const a of langLinks)a.href=safeLink(a)+fragment;
+      if(location.hash===fragment||location.hash&&!/^#set-\d+$/.test(location.hash))return;
+      try{history.replaceState(history.state,'',location.pathname+location.search+fragment)}catch{}
+    }
     function choose(i){
+      if(!Number.isInteger(i)||!w.sets[i])return;
       const s=read();
       apply({names:w.sets[i],history:[],settings:{...s.settings,exclude:w.exclude,duplicates:true}});
+      sharedIndex=i;
       sync(w.sets[i]);
     }
     function lock(busy){
@@ -105,6 +122,12 @@
       const initial=/^#set-([1-6])$/.exec(location.hash)?.[1];
       if(!restored)choose(initial&&w.sets[initial]?Number(initial):0);
       else sync(read().names);
+      window.addEventListener('hashchange',()=>{
+        if(location.hash&&!/^#set-[1-6]$/.test(location.hash))return;
+        const i=Number(location.hash.slice(5));
+        if(!w.sets[i]||i===publicIndex||locked()||!confirmReplace()){updateLinks();return}
+        choose(i);
+      });
     }
 
     // Sort by last explicit use. Do not display any saved title on page load.
@@ -267,5 +290,5 @@
       color.style.setProperty('--wc-color',hex||'transparent');
     };
   }
-  window.RPWheelLibrary={mount,appendEmbed,terms:w?terms:null,colors:w?.colors,hasDefault:!!w};
+  window.RPWheelLibrary={mount,appendEmbed,publicPreset,terms:w?terms:null,colors:w?.colors,hasDefault:!!w};
 })();

@@ -3,13 +3,16 @@
 (()=>{
   'use strict';
   const data=JSON.parse(document.getElementById('public-wheels').textContent);
-  const key=Object.hasOwn(data.items,location.hash.slice(1))?location.hash.slice(1):'names';
+  const target=/^#([a-z-]+)(?:\/set-([1-6]))?$/.exec(location.hash);
+  const key=target&&Object.hasOwn(data.items,target[1])?target[1]:'names';
   const wheel=data.items[key],demo=key==='names';
   const button=document.querySelector('button'),canvas=button.querySelector('canvas');
   const label=button.querySelector('span'),out=document.querySelector('output'),ctx=canvas.getContext('2d');
-  document.querySelector('h1').textContent=wheel.name;
-  document.querySelector('a').href='https://randomly-pick.com'+data.base+(demo?'':key+'/');
-  const entries=wheel.list.slice();
+  const index=Number(target?.[2]||0),variant=wheel.variants?.[index-1];
+  const original=variant?.list||wheel.list;
+  document.querySelector('h1').textContent=wheel.name+(variant?' · '+variant.title:'');
+  document.querySelector('a').href='https://randomly-pick.com'+data.base+(demo?'':key+'/')+(variant?'#set-'+index:'');
+  const entries=original.slice();
   let running=false,rotation=0,remove=-1;
   const ready=demo?data.trial:data.spin;
   label.textContent=ready;
@@ -41,7 +44,7 @@
     if(running){finish();return}
     if(remove>=0){
       entries.splice(remove,1);
-      if(!entries.length)entries.push(...wheel.list);
+      if(!entries.length)entries.push(...original);
       remove=-1;paint();
     }
     running=true;label.textContent=data.again;out.textContent='';

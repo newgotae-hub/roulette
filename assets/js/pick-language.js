@@ -178,12 +178,14 @@
       });
       try{
         library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3f109a9a77'),
-          load('script','/assets/js/pick-share.js?v=0f9d06aece')]);
+          load('script','/assets/js/pick-share.js?v=868aecda16')]);
         await library;
         window.RPPublicLink.open({el,lang,route,url,example});
       }catch{
         library=null;
-        window.prompt(name,example?.url||url);
+        const index=window.RPWheelLibrary?.publicPreset?.(route)?.index;
+        const fragment=Number.isInteger(index)&&index>0&&index<=6?'#set-'+index:'';
+        window.prompt(name,example?.url||url+fragment);
       }finally{el.removeAttribute('aria-busy')}
     };
     const samples=window.PickActivity;

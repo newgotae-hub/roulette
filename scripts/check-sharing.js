@@ -11,7 +11,8 @@ function update(f,s){
   if(check)throw Error('Rebuild '+f+' with node scripts/check-sharing.js');
   fs.writeFileSync(f,s);
 }
-const maps={},versions={},labels={};
+const maps={},versions={},presetVersions={},labels={};
+const {datasets}=require('./wheel-catalog');
 const words=JSON.parse(read(dialog).split('/* share-copy */')[1].split('/* /share-copy */')[0]);
 const urls=name=>Array.from(read(name).matchAll(/<loc>(https:\/\/randomly-pick\.com[^<]+)<\/loc>/g),m=>m[1]);
 const allUrls=new Set([...urls('sitemap-main.xml'),...urls('sitemap-locales.xml')]);
@@ -20,6 +21,14 @@ const routes=urls('sitemap-main.xml').map(url=>new URL(url).pathname)
 assert.ok(routes.length>=44);
 let checked=0;
 for(const lang of langs){
+  const file=read('assets/public-qr/presets/'+lang+'.json'),presets=JSON.parse(file);
+  presetVersions[lang]=stamp(file);
+  const allowed=datasets(lang).flatMap(w=>w.sets.slice(1).map((_,i)=>'/'+w.slug+'/#set-'+(i+1)));
+  assert.deepEqual(Object.keys(presets).sort(),allowed.sort(),'Run python scripts/public-qr.py --presets');
+  for(const key of allowed){
+    const bytes=Buffer.from(presets[key],'base64'),n=bytes[0];
+    assert.ok(n>=21&&n<=61&&n%4===1&&bytes.length===1+Math.ceil(n*n/8),key);
+  }
   const data=read('assets/public-qr/'+lang+'.json');
   versions[lang]=stamp(data);labels[lang]=words[lang].share;
   assert.deepEqual(Object.keys(words[lang]),Object.keys(words.ko));
@@ -40,8 +49,11 @@ for(const lang of langs){
     checked++;
   }
 }
-const render=read(dialog).replace(/\/\* qr-versions \*\/.*?\/\* \/qr-versions \*\//,()=>'/* qr-versions */'+JSON.stringify(versions)+'/* /qr-versions */');
+const render=read(dialog)
+  .replace(/\/\* preset-versions \*\/.*?\/\* \/preset-versions \*\//,()=>'/* preset-versions */'+JSON.stringify(presetVersions)+'/* /preset-versions */')
+  .replace(/\/\* qr-versions \*\/.*?\/\* \/qr-versions \*\//,()=>'/* qr-versions */'+JSON.stringify(versions)+'/* /qr-versions */');
 update(dialog,render);
+assert.ok(render.includes('/* preset-versions */'+JSON.stringify(presetVersions)+'/* /preset-versions */'));
 const entry=read(loader).replace(/\/\* public-labels \*\/.*?\/\* \/public-labels \*\//,()=>'/* public-labels */'+JSON.stringify(labels)+'/* /public-labels */')
   .replace(/(\/assets\/(?:js|css)\/pick-share\.(?:js|css))\?v=[a-z0-9]+/g,(_,file)=>file+'?v='+stamp(read('.'+file)));
 assert.ok(entry.includes('pick-share.js?v='+stamp(render)));
