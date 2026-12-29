@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Report distinct wheel names and tickets separately across 18 languages
+
+- In a 10-row sample containing seven names, the wheel used the correct 10 tickets but described 10 people. Show both totals in the same header, accessible wheel name, status, and separator preview. Preserve the text field label, odds, repeat filter and existing drawing behavior.
+- Verified 16,848 browser assertions across 216 localized views. Compared weighted vs deduplicated odds and restored canvas output, batch limit, repeated entries and class absences. All 144 HTML edits are local asset versions only. Ring, actions, file, library, analytics, ad, SEO and asset checks passed.
+
 ### Handle class absences separately from drawn names in 18 student pickers
 
 - Search by name or number and skip matching rows as a group. The open tab holds absences separately from automatic winner removals. Rejoining restores eligible tickets only, preserves remaining order and keeps history. Editing the list or reloading clears those marks. Public links and named saves do not include parked rows.

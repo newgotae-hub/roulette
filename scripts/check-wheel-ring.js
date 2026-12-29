@@ -101,13 +101,20 @@ assert.equal(labelInk('#4549A7'),'#fff');
 assert.equal(labelInk('#FACC32'),'#131c2d');
 
 // Use the renderer's actual canvas calls, including both label layouts.
+const summarize=vm.runInNewContext(source.slice(source.indexOf('  function entrySummary('),source.indexOf('  app.innerHTML='))+';entrySummary',{
+  lang:'ko',entryLabel:'이름',ticketLabel:'응모권',copy:{count:'총 {count}명'},renderString:(s,key,n)=>s.replace('{'+key+'}',n)
+});
+assert.equal(summarize(7,10),'이름 7 · 응모권 10');
+assert.equal(summarize(7,7),'총 7명');
+assert.equal(summarize(1,10000),'이름 1 · 응모권 10,000');
 const paintRadii=vm.runInNewContext(`
   (n)=>{
     const radii=[],trial=false,innerWidth=390,purpose=false,collection=null,state={entries:Array(n),palette:1,rotation:0};
     const sectors=Array.from({length:n},(_,i)=>({name:''+i,label:''+i,start:i,count:1}));
     const ctx=new Proxy({arc(x,y,r){if(!x&&!y)radii.push(r)},measureText(){return {width:30}}},{get:(o,k)=>o[k]||(()=>{})});
     const palettes=[[],['#766bfa','#ffa98a','#ffda69','#79dfbd']],stage={classList:{toggle(){}}};
-    const hidePeek=()=>{},canvas={clientWidth:310,setAttribute(){}},$=()=>({}),renderString=()=>'',copy={};
+    const hidePeek=()=>{},canvas={clientWidth:310,setAttribute(){}},$=()=>({}),renderString=()=>'',copy={},lang='en';
+    ${source.slice(source.indexOf('  function entrySummary('),source.indexOf('  app.innerHTML='))}
     let drawnRing;
     ${extract('color','drawDial')}
     ${extract('ringLayout','draw')}

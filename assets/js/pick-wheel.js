@@ -44,6 +44,33 @@
   const opt=(name,label,checked)=>'<label class="rp-option"><span>'+label+'</span><input type="checkbox" id="'+name+'" '+(checked?'checked':'')+'></label>';
   const ko=lang==='ko';
   const [oddsTitle,searchName,nameTitle,ticketsTitle,chanceTitle,noNames,moreNames,tapHint,repeatOnly,listedTimes]=copy.odds;
+  const [peopleLabel,ticketLabel]={
+   "ko": ["이름","응모권"],
+   "en": ["Names","Tickets"],
+   "ja": ["名前","口数"],
+   "zh-cn": ["姓名","票数"],
+   "zh-tw": ["姓名","票數"],
+   "es": ["Nombres","Boletos"],
+   "fr": ["Noms","Billets"],
+   "de": ["Namen","Lose"],
+   "pt-br": ["Nomes","Bilhetes"],
+   "it": ["Nomi","Biglietti"],
+   "nl": ["Namen","Loten"],
+   "ru": ["Имена","Билеты"],
+   "tr": ["İsim","Bilet"],
+   "id": ["Nama","Tiket"],
+   "vi": ["Tên","Số vé"],
+   "ar": ["الأسماء","التذاكر"],
+   "hi": ["नाम","टिकट"],
+   "th": ["ชื่อ","สิทธิ์"]
+  }[lang];
+  // A row can be a ticket, whereas a sector represents one distinct name.
+  // For food, countries etc. use the local heading for items instead of names.
+  const entryLabel=purpose&&copy.odds[2]===purpose[0]?purpose[0]:peopleLabel;
+  function entrySummary(distinct,tickets){
+    if(distinct===tickets)return renderString(copy.count,'count',tickets.toLocaleString(lang));
+    return entryLabel+' '+distinct.toLocaleString(lang)+' · '+ticketLabel+' '+tickets.toLocaleString(lang);
+  }
   app.innerHTML=
     '<div class="rp-stage" data-clarity-mask="true" id="roulette-center">'+
     '<div class="rp-disc"><div class="rp-pointer" aria-hidden="true"><svg viewBox="0 0 48 52"><path d="M5 6 Q3 1 9 3 L22 9 Q24 10 26 9 L39 3 Q45 1 43 6 L27 46 Q24 52 21 46 Z" fill="currentColor" stroke="white" stroke-width="2.5"/></svg></div>'+
@@ -51,7 +78,7 @@
     '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
     '<div class="rp-stage-bar"><bdi id="rp-active-prize"></bdi>'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
-    '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko&&!purpose?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
+    '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko&&!purpose?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><span id="rp-distinct" hidden></span><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
     '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p><span id="rp-slice-hint" hidden>'+tapHint+'</span></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
@@ -442,7 +469,7 @@
       ctx.restore();
     }
     ctx.restore();
-    canvas.setAttribute('aria-label',trial?L[9]+' · '+sample.join(', '):renderString(copy.count,'count',n));
+    canvas.setAttribute('aria-label',trial?L[9]+' · '+sample.join(', '):entrySummary(face.length,n));
   }
   const nextTools=window.RPWheelActions;
   let matched=null;
@@ -479,7 +506,7 @@
   }
   function clearWinnerStatus(){
     if($('winner-banner').dataset.tone==='winner'){
-      sayStatus(state.entries.length?renderString(copy.count,'count',state.entries.length):'');
+      sayStatus(state.entries.length?entrySummary(listed.size,state.entries.length):'');
     }
   }
   const detail=$('rp-record-detail'),fullName=$('rp-record-name'),copyRecord=$('rp-copy-record');
@@ -735,7 +762,7 @@
     onlyRepeated.checked=true;
     inspect.click();
   };
-  const tally=$('participant-count');
+  const tally=$('participant-count'),distinctTally=$('rp-distinct');
   const odds=$('rp-odds'),inspect=$('rp-inspect'),filter=$('rp-name-search');
   const matches=$('rp-matches'),more=$('rp-more-names'),empty=$('rp-no-names');
   const percent=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:4});
@@ -1064,8 +1091,8 @@
     let proposed;
     function preview(values){
       proposed=values;
-      const count=dup.checked?values.length:new Set(values).size;
-      get('p').textContent=renderString(copy.count,'count',count.toLocaleString(lang));
+      const unique=new Set(values).size;
+      get('p').textContent=entrySummary(unique,dup.checked?values.length:unique);
       list.replaceChildren();
       for(const name of values.slice(0,100)){
         const item=document.createElement('li'),label=document.createElement('bdi');
@@ -1140,7 +1167,11 @@
     repeats.textContent=extra?(repeatLabels[lang]||repeatLabels.en)[dup.checked?0:1].replace('#',extra):'';
     if(updateText)paste.replace(text,state.raw,example);
     lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions,absences:attendance?.snapshot()};
-    const count=state.entries.length;tally.textContent=count;
+    const count=state.entries.length,weighted=count>listed.size;
+    distinctTally.hidden=!weighted;
+    distinctTally.textContent=weighted?entryLabel+' '+listedNumber.format(listed.size)+' · '+ticketLabel:'';
+    inspect.classList.toggle('has-ticket-count',weighted);
+    tally.textContent=weighted?listedNumber.format(count):count;
     trial=!collection?.hasDefault&&!count&&!text.value&&!beforeExclusions&&!lastDraw&&!state.history.length;
     if(subtitle)subtitle.textContent=trial?tryLead:regularLead;
     $('spin-button').classList.toggle('rp-trial',trial);
@@ -1150,7 +1181,7 @@
     }
     enlarge.hidden=!count||state.busy;
     inspect.disabled=state.busy||!count;
-    inspect.setAttribute('aria-label',count+' · '+oddsTitle);
+    inspect.setAttribute('aria-label',(weighted?entrySummary(listed.size,count):count)+' · '+oddsTitle);
     if(!listError.hidden && (count || updateText))setListError(false);
     canvas.classList.toggle('has-slices',count>0);
     editor.classList.toggle('has-entries',count>0);
@@ -1168,7 +1199,7 @@
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
     library?.sync(state.raw);
     attendance?.sync();
-    draw();sayStatus(example?L[9]:count?renderString(copy.count,'count',count):'');
+    draw();sayStatus(example&&!weighted?L[9]:count?entrySummary(listed.size,count):'');
   }
   // The empty roster can be filled without writing over a pasted sheet.
   const rangeCopy=JSON.parse($('wheel-actions-copy').textContent).range;

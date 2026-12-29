@@ -634,3 +634,13 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 #rp-number-link{min-height:44px;color:#23476a;font-size:14px;font-weight:600;overflow-wrap:anywhere}
 #rp-number-link:hover{text-decoration:underline}
 #rp-number-wheel #rp-number-url{margin:0}
+
+/* One header in the same position. The text area keeps its stable name. */
+#rp-list-title:has(+ #rp-inspect.has-ticket-count){
+  position:absolute;white-space:nowrap;inline-size:1px;block-size:1px;overflow:hidden;clip-path:inset(50%)
+}
+#roulette #rp-inspect.has-ticket-count{gap:4px;min-width:0;font-size:14px;line-height:1.4;letter-spacing:-.01em;padding:3px 0}
+#roulette #rp-distinct{font-variant-numeric:tabular-nums;font-weight:620;text-align:start;color:var(--rp-ink);word-break:keep-all}
+#roulette #rp-distinct[hidden]{display:none}
+#roulette #rp-inspect.has-ticket-count:hover:enabled{text-decoration:underline;text-underline-offset:4px}
+#roulette #rp-inspect.has-ticket-count #participant-count{font-weight:650;color:var(--rp-ink);background:transparent;padding:0}
