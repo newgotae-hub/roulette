@@ -3,7 +3,7 @@
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id);
-  const {lang,ui:u,modes:m,terms,wheel:w,embed,presetPrivacy}=JSON.parse($('wc-data').textContent);
+  const {lang,ui:u,modes:m,terms,wheel:w,embed,presetPrivacy,shelf}=JSON.parse($('wc-data').textContent);
   const make=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el};
   const btn=(label,id)=>{const el=make('button',label);el.type='button';if(id)el.id=id;return el};
   const storageKey='rp:my-wheels:v1';
@@ -139,7 +139,27 @@
     rows.id='wc-saved';message.setAttribute('role','status');message.id='wc-message';
     const add=btn(terms[8],'wc-add');
     add.onclick=()=>{d.close();roster.focus();roster.scrollIntoView({block:'nearest'})};
-    d.append(tip,label,form,message,add,rows);
+    // File exports may include results. Named wheels keep just the list and settings.
+    const file=$('rpf-toggle'),tools=make('div'),files=btn(shelf[0],'wc-files');
+    tools.id='wc-storage';
+    files.setAttribute('aria-haspopup','dialog');files.setAttribute('aria-controls','rpf-dialog');
+    if(file){
+      const icon=file.querySelector('svg');
+      if(icon)files.prepend(icon.cloneNode(true));
+      files.onclick=()=>{
+        if(locked()||file.disabled)return;
+        d.close();file.click();
+      };
+    }
+    const search=make('input'),heading=make('h3',shelf[2]),found=make('div');
+    const [,,,tickets,,noMatches]=JSON.parse($('rp-copy').textContent).odds;
+    heading.id='wc-local-title';found.id='wc-found';found.setAttribute('role','status');
+    search.type='search';search.autocomplete='off';search.id='wc-find';search.dir='auto';
+    search.spellcheck=false;search.placeholder=shelf[1];search.setAttribute('aria-label',shelf[1]);
+    search.setAttribute('aria-controls','wc-saved');
+    rows.setAttribute('role','group');rows.setAttribute('aria-labelledby',heading.id);
+    tools.append(add);if(file)tools.append(files);
+    d.append(tip,label,form,message,tools,heading,search,found,rows);
     const theme=make('fieldset'),legend=make('legend',u[14]);theme.append(legend);
     const swatches=palettes.map((colors,i)=>{
       const el=btn('');el.setAttribute('aria-label',i?u[14]+' '+i:m[0]);
@@ -151,15 +171,35 @@
     });
     function themes(){swatches.forEach((b,i)=>b.setAttribute('aria-pressed',String(read().settings.palette===i)))}
     d.append(theme);
+    const fold=s=>s.trim().normalize('NFKC').toLocaleLowerCase(lang);
+    function filter(){
+      const needle=fold(search.value);
+      let matches=0;
+      for(const row of rows.children){
+        row.hidden=!!needle&&!fold(row.querySelector('bdi').textContent).includes(needle);
+        if(!row.hidden)matches++;
+      }
+      rows.scrollTop=0;
+      found.textContent=!needle?'':matches?shelf[2]+' · '+matches.toLocaleString(lang):noMatches;
+    }
+    search.oninput=filter;
     function list(){
       rows.replaceChildren();
+      heading.hidden=search.hidden=rows.hidden=true;found.textContent='';
       try{
-        for(const item of load()){
+        const items=load();
+        heading.hidden=rows.hidden=!items.length;
+        search.hidden=items.length<4;
+        if(search.hidden)search.value='';
+        for(const item of items){
           const row=make('div'),name=make('bdi',item.title),go=btn(''),del=btn(u[5]);
-          const count=RPWheelFile.unpack(item.list).names.length;
-          const time=make('small',new Date(item.updated).toLocaleDateString(lang)+'  ·  '+count.toLocaleString(lang));
+          const data=RPWheelFile.unpack(item.list),unique=new Set(data.names).size;
+          const size=terms[0]+' '+unique.toLocaleString(lang);
+          const repeat=data.settings.duplicates&&data.names.length>unique?' · '+tickets+' '+data.names.length.toLocaleString(lang):'';
+          const time=make('small',new Date(item.updated).toLocaleDateString(lang)+' · '+size+repeat);
           const body=make('span');body.append(name,time);go.append(body,make('span',u[4]));
-          go.setAttribute('aria-label',u[4]+' '+item.title);del.setAttribute('aria-label',u[5]+' '+item.title);
+          go.setAttribute('aria-label',u[4]+' '+item.title+' · '+time.textContent);
+          del.setAttribute('aria-label',u[5]+' '+item.title);
           go.onclick=()=>{
             if(locked()||!confirmReplace())return;
             try{
@@ -176,11 +216,15 @@
             if(!window.confirm(u[6]+'\n'+item.title))return;
             try{
               store(load().filter(r=>r.title!==item.title||r.list!==item.list));
-              message.textContent='';list();input.focus();
+              message.textContent='';list();
+              if(!rows.childElementCount&&form.hidden&&!message.textContent)message.textContent=terms[7];
+              const next=rows.querySelector(':scope > div:not([hidden]) > button');
+              (next||(!search.hidden?search:form.hidden?add:input)).focus();
             }catch{message.textContent=storageError}
           };
           row.append(go,del);rows.append(row);
         }
+        filter();
       }catch{message.textContent=storageError}
     }
     form.onsubmit=e=>{
@@ -194,19 +238,23 @@
         const entries=load();
         if(entries.some(a=>a.title===name)&&!window.confirm(m[13]))return;
         store([{title:name,list:raw,updated:Date.now()},...entries.filter(r=>r.title!==name)]);
-        list();message.textContent=u[13];input.value='';
+        search.value='';list();message.textContent=u[13];input.value='';
       }catch{message.textContent=storageError}
     };
     open.onclick=()=>{
       if(locked())return;
       const empty=!read().names.length;
       label.hidden=form.hidden=empty;
-      message.textContent='';input.value='';themes();list();
+      message.textContent='';input.value=search.value='';themes();list();
       add.hidden=!empty;
       if(empty&&!rows.childElementCount&&!message.textContent)message.textContent=terms[7];
-      d.showModal();if(!empty)input.focus({preventScroll:true});
+      d.showModal();d.scrollTop=0;
+      if(!empty)input.focus({preventScroll:true});
     };
-    d.onclose=()=>{input.value='';rows.replaceChildren()};
+    d.onclose=()=>{
+      if(d.open)return;
+      input.value=search.value=found.textContent='';rows.replaceChildren();
+    };
     const result=makeResult({closeLabel,screenTitle,copyText,copyOK});
     return {sync,lock,result:entry=>{
       if(numberTool)variant.options[variant.options.length-1].disabled=true;

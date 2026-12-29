@@ -32,6 +32,19 @@ body[data-rp-page=roulette] main:has(.wc-purpose)>[data-rp-heading] #hero-subtit
 .wc-modal input:not([type=checkbox]){min-width:0;flex:1;border:1px solid #bdcad9;font:inherit;font-size:16px;background:white;color:#1b2839;padding:10px;border-radius:9px;min-height:44px}
 .wc-modal :is(#wc-save,#wc-download),#wc-embed button{padding:9px 14px;font-size:14px;min-height:44px;background:#172335;color:white;border-radius:9px;font-weight:630;max-width:51%}
 #wc-message:empty{display:none}
+#wc-storage{display:flex;align-items:center;flex-wrap:wrap;gap:6px 16px;margin:10px 0}
+#wc-storage #wc-files{color:#244870;justify-content:flex-start;text-align:start;min-height:44px;font-size:14px;font-weight:600}
+#wc-storage #wc-files svg{flex:none}
+#wc-local-title{border-top:1px solid #dfe5ec;font-size:15px;line-height:1.4;margin:5px 0 7px;padding-top:13px;font-weight:660}
+#wc-shelf #wc-find{display:block;width:100%;box-sizing:border-box}
+#wc-found:not(:empty){margin-block:8px;font-size:13px;color:#415777}
+#wc-shelf #wc-saved{margin:5px 0 12px;overscroll-behavior:contain}
+#wc-saved>div:first-child{border-top:0}
+#wc-saved button:first-child>span:first-child{min-width:0;overflow-wrap:anywhere}
+#wc-saved button:first-child>span:last-child{flex:none}
+#wc-saved button:last-child{flex:none;max-width:30%}
+#wc-shelf button[aria-haspopup=dialog]{border:0;background:none;padding:0}
+#wc-shelf #wc-add{min-height:44px}
 #wc-shelf #wc-add{padding:9px 15px;background:#172335;color:white;font-weight:600;border-radius:8px}
 #wc-shelf #wc-add[hidden]{display:none}
 #wc-tools.wc-purpose #wc-library span{max-width:16ch}

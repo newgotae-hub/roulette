@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Find a saved wheel or reopen a local draw file from My wheels
+
+- The first screen now links to the file panel from My wheels, even with an empty roster. File imports still require a preview and explicit confirmation. The original file panel remains available below the results.
+- Four or more locally saved wheels reveal a title filter that normalizes case and full-width text. Saved rows distinguish unique entries from repeated tickets. Names and file contents stay out of the URL. Only the open library shows saved titles.
+- Fixed focus when removing the last match. Verified 1,458 browser checks across 54 desktop and phone cases in 18 languages, including invalid input, cancel, recovery with history, search and return focus. Paste, file, ring and spreadsheet regression tests also passed.
+
 ### Generate and keep individual HEX colors on the color wheel
 
 - The color generator offered only twelve fixed names. Its HEX control now draws five distinct 24-bit RGB colors in the browser. Visitors can lock individual colors, redraw the rest, copy HEX or RGB and export a labeled PNG. Closing the palette keeps the choices on the current page without touching the wheel entries or results.
