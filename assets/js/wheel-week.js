@@ -82,7 +82,7 @@
     pools=[];source.replaceChildren();
     for(const [key,list] of options){
       const duplicate=pools.findIndex(p=>p.length===list.length&&p.every((n,i)=>n===list[i]));
-      const label=key===current||key===w.titles[3]?key+' ('+list.length+')':key;
+      const label=key===current?key+' ('+list.length+')':key;
       if(duplicate>=0){source.options[duplicate].text=label;continue}
       source.add(new Option(label,String(pools.length)));
       pools.push(list);

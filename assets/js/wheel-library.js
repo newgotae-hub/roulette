@@ -83,7 +83,19 @@
       lastRange={names:read().names,values};
       rangeControls();
     }
-    const custom=make('option',m[12]);
+    const custom=make('option',w?.week?w.week[2]:m[12]);
+    const meal=w?.week?btn('','wc-meal-switch'):null;
+    const mealAction=meal&&JSON.parse($('rp-copy').textContent).applyLabel;
+    if(meal){
+      meal.hidden=true;
+      meal.setAttribute('aria-controls','participant-list wc-variant');
+      $('rp-import').append(meal);
+      meal.onclick=()=>{
+        if(locked()||publicIndex<0||!confirmReplace())return;
+        choose(publicIndex===3?2:3);
+        meal.focus({preventScroll:true});
+      };
+    }
     if(variant){
       custom.value='';custom.disabled=true;variant.prepend(custom);
       if(numberTool){
@@ -101,6 +113,13 @@
         names.every(n=>Object.hasOwn(w.codes,n))&&new Set(names).size===names.length;
       if(variant){
         variant.value=publicIndex<0?'':String(publicIndex);
+        if(meal){
+          // Keep the two original lunch sets and their shared URLs intact.
+          meal.hidden=publicIndex<0;
+          const to=publicIndex===3?2:3;
+          meal.textContent=w.titles[to];
+          meal.setAttribute('aria-label',mealAction+' · '+w.titles[to]);
+        }
         if(w?.codes)custom.textContent=pool&&publicIndex<0?names.length+' / '+w.sets[0].length:m[12];
         if(lastRange&&lastRange.names!==read().names)lastRange=undefined;
         rangeControls();
@@ -160,6 +179,7 @@
       open.disabled=busy;
       if(variant)variant.disabled=busy;
       if(countries)countries.disabled=busy;
+      if(meal)meal.disabled=busy;
       if(busy)menu.open=false;
     }
     document.addEventListener('click',e=>{

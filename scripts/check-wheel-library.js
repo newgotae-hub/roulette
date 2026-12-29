@@ -142,6 +142,11 @@ for(const lang of ALL_LOCALES){
       A.ok(html.includes('id="wc-week-open"')&&html.includes(words[lang].weekExample),route);
       A.ok(html.indexOf('wheel-week.js')>html.indexOf('pick-wheel.js'),route);
       A.deepEqual(w.sets.map(pool=>pool.length),[6,6,12,6,18]);
+      const {lunch,label,entry}=words[lang].dinner;
+      A.deepEqual(w.titles.slice(0,4),[lunch+' A',lunch+' B',lunch+' (12)',label+' (6)']);
+      A.ok(entry.includes(lang==='ko'?'엑셀':'Excel'),route);A.equal(copy.textareaPlaceholder,entry);
+      A.ok(!html.includes('(6) <bdi>(6)</bdi>'),route);
+      for(const i of [0,1,3])A.ok(html.includes('data-wc-apply="'+i+'"'),route);
       A.deepEqual(w.sets[2],[...w.sets[0],...w.sets[1]]);
       A.deepEqual(w.sets[4],[...w.sets[2],...w.sets[3]]);
     }

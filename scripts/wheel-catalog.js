@@ -37,7 +37,7 @@ function datasets(lang){
   const titles=[
     [answers.slice(0,2).join(' / '),'+ '+answers[2]],
     ['1 – 10','1 – 30','1 – 100'],
-    [m[0],m[1],dinner.lunch+' (12)',dinner.label,m[2]+' (18)'],
+    [dinner.lunch+' A',dinner.lunch+' B',dinner.lunch+' (12)',dinner.label+' (6)',m[2]+' (18)'],
     ['1 – 24','1 – 30','1 – 36'],
     [m[2],colors[0]+' – '+colors[5],colors[6]+' – '+colors.at(-1)],
     m.slice(2,9),[m[0]+' (12)',m[9],m[10],...guess.topics]
@@ -65,9 +65,10 @@ function toolbar(lang,wheels,selected,home){
     '<a href="'+base+(slug?slug+'/':'')+'" title="'+esc(name)+'"'+(j===selected+1?' aria-current="page"':'')+'>'+esc(short)+'</a>');
   const weighted=require('./weighted-copy.json')[lang].nav;
   const extraLink='<a href="'+base+'weighted-wheel/">'+esc(weighted)+'</a>';
+  const menuLabel=wheel?.week?'<span class="wc-wheel-word">'+esc(ui[0])+'</span><span class="wc-wheel-icon" aria-hidden="true">'+icon('loader-pinwheel',19)+'</span>':esc(ui[0]);
   const picker=wheel?'<select id="wc-variant" aria-label="'+esc(wheel.name)+'">'+wheel.titles.map((title,i)=>'<option value="'+i+'"'+(lang==='ar'&&/^\d/.test(title)?' dir="ltr"':'')+'>'+esc(title)+'</option>').join('')+'</select>':'';
   return '<div id="wc-tools"'+(wheel?' class="wc-purpose"':'')+'>'+
-    '<details id="wc-menu"><summary>'+(wheel?.attendance?'<span class="wc-roll-wide">'+esc(ui[0])+'</span><span aria-hidden="true" class="wc-roll-short">'+esc(wheel.attendance[10])+'</span>':esc(ui[0]))+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
+    '<details id="wc-menu"><summary>'+(wheel?.attendance?'<span class="wc-roll-wide">'+esc(ui[0])+'</span><span aria-hidden="true" class="wc-roll-short">'+esc(wheel.attendance[10])+'</span>':menuLabel)+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
     (picker||'<nav class="wc-fast" aria-label="'+esc(modes[12])+'">'+links.slice(1).join('')+extraLink+'</nav>')+
     (wheel?.attendance?'<button type="button" id="wc-attendance-open" aria-haspopup="dialog" aria-controls="wc-attendance" hidden>'+esc(wheel.attendance[0])+'</button>':'')+
     (wheel?.week?'<button type="button" id="wc-week-open" aria-haspopup="dialog" aria-controls="wc-week" hidden>'+esc(wheel.week[0])+'</button>':'')+
@@ -141,8 +142,9 @@ function choices(wheel,lang,source){
       };
       if(wheel.colors&&i)return '';
       if(wheel.slug==='country-wheel'&&!i||wheel.slug==='food-wheel'&&list.length>=12||wheel.clock&&!i)return '';
-      const info='<details'+(wheel.colors?' open':'')+'><summary>'+esc(title)+' <bdi>('+list.length+')</bdi></summary><div class="'+(wheel.colors?'wc-colors':'wc-set')+'">'+preview.map(option).join(wheel.colors?'':' · ')+'</div></details>';
-      if(!wheel.clock)return info;
+      const summaryTitle=wheel.week?title.replace(/ \(6\)$/,''):title;
+      const info='<details'+(wheel.colors?' open':'')+'><summary>'+esc(summaryTitle)+' <bdi>('+list.length+')</bdi></summary><div class="'+(wheel.colors?'wc-colors':'wc-set')+'">'+preview.map(option).join(wheel.colors?'':' · ')+'</div></details>';
+      if(!wheel.clock&&!wheel.week)return info;
       const apply=JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0]).applyLabel;
       return '<div class="wc-clue">'+info+'<button type="button" hidden data-wc-apply="'+i+'" aria-label="'+
         esc(apply+' · '+title)+'">'+esc(apply)+'</button></div>';
@@ -195,6 +197,7 @@ function build(page,lang,write,meta){
             Object.assign(copy.series,require('./wheel-count-copy.json')[lang].items);
           }
           for(const k of ['title','metaOgTitle','metaTwitterTitle'])copy[k]=searchTitle+' | Randomly Pick';
+          if(w.week)copy.textareaPlaceholder=catalog[lang].dinner.entry;
           copy.heroTitle=w.name;
           for(const k of ['heroSubtitle','metaDescription','metaOgDescription','metaTwitterDescription'])copy[k]=w.tip;
           return a+json(copy)+b;

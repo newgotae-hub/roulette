@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Show lunch and dinner choices directly on the food wheel
+
+- Name both starter lunch sets and add a direct dinner or lunch switch next to Excel. Use dish and restaurant prompts, keep shared set numbers stable, allow applying an example, and avoid repeating dinner counts in the five-day menu.
+- All 90 preset and embed pools keep their previous order. Chrome passed 2,916 checks at 36 language/width combinations including 320px, focus, cancellation, swap and five-day results. Wheel, localized SEO, analytics and ad readiness checks passed.
+
 ### Download one past wheel result by its original draw number
 
 - Reopen a single winner from the log and render a local PNG, even for multi-spin and imported records. Start each past result masked and keep prize, time and other entries out of the image. Add the draw number to both preview and filename, balance long labels and clear the image on close. Retain public color and country details on the live award.
