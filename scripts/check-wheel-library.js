@@ -16,6 +16,8 @@ let count=0,sets=0;
 const widgetJS=read('assets/js/wheel-embed.js');
 A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(widgetJS));
 A.ok(!/\b(?:fetch|XMLHttpRequest|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-library.js')));
+A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-countries.js')));
+new (require('node:vm').Script)(read('assets/js/wheel-countries.js'));
 const share=read('assets/js/pick-share.js'),router=read('assets/js/pick-language.js');
 const stamps=JSON.parse(share.split('/* qr-versions */')[1].split('/* /qr-versions */')[0]);
 A.ok(router.includes(asset('/assets/js/pick-share.js')));
@@ -43,6 +45,10 @@ for(const lang of ALL_LOCALES){
       A.ok(html.includes(asset('/assets/js/'+name+'.js')),route+' '+name);
     }
     if(lang!=='en')A.notEqual(copy.allowDuplicatesLabel,'Allow duplicates');
+    for(const file of ['/assets/js/wheel-countries.js','/assets/css/wheel-countries.css']){
+      A.equal(html.includes(asset(file)),suffix==='country-wheel',route+' '+file);
+    }
+    A.equal(html.includes('id="wc-country-open"'),suffix==='country-wheel');
     if(!suffix){
       for(const slug of routes)A.ok(html.includes('href="'+base+slug+'/"'),slug);
       A.ok(!config.wheel);continue;
@@ -93,6 +99,9 @@ for(const lang of ALL_LOCALES){
       A.deepEqual(w.sets[4],[...w.sets[2],...w.sets[3]]);
     }
     if(suffix==='country-wheel'){
+      A.deepEqual(w.filter,words[lang].countryPicker);A.ok(w.filter.length===7&&w.filter.every(s=>s.trim()));
+      A.ok(html.indexOf('wheel-countries.js')<html.indexOf('pick-wheel.js'));
+      A.equal(copy.heroSubtitle,w.tip);A.ok(w.tip.includes('195'));
       A.equal(new Set(Object.values(w.codes)).size,195);
       A.ok(w.sets[0].every(name=>/^[A-Z]{2}$/.test(w.codes[name])));
       A.equal(w.sets[0].length,195);A.deepEqual(w.sets.slice(1).flat().sort(),w.sets[0].slice().sort());

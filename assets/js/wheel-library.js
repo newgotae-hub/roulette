@@ -92,10 +92,15 @@
         $('rp-import').append(button);
       }
     }
+    const countryOdds=w?.codes?JSON.parse($('rp-copy').textContent).odds[0]:null;
+    const percent=countryOdds&&new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2});
     function sync(names){
       publicIndex=w?w.sets.findIndex(s=>s.length===names.length&&s.every((a,i)=>a===names[i])):-1;
+      const pool=countryOdds&&names.length&&names.length<=w.sets[0].length&&
+        names.every(n=>Object.hasOwn(w.codes,n))&&new Set(names).size===names.length;
       if(variant){
         variant.value=publicIndex<0?'':String(publicIndex);
+        if(w?.codes)custom.textContent=pool&&publicIndex<0?names.length+' / '+w.sets[0].length:m[12];
         if(lastRange&&lastRange.names!==read().names)lastRange=undefined;
         rangeControls();
       }
@@ -103,7 +108,10 @@
         if(publicIndex!==sharedIndex)sharedIndex=0;
         updateLinks();
         const matches=publicIndex>=0;
-        if(matches||names.length)note.textContent=matches?lead:defaultList;
+        if(pool&&publicIndex!==0){
+          const count=make('bdi',names.length+' / '+w.sets[0].length);count.dir='ltr';
+          note.replaceChildren(w.filter[6]+' ',count,' · '+countryOdds+' ',make('bdi',percent.format(1/names.length)));
+        }else if(matches||names.length)note.textContent=matches?lead:defaultList;
         if(matches)roster.dataset.example='1';
       }
     }
@@ -113,13 +121,16 @@
       if(location.hash===fragment||location.hash&&!/^#set-\d+$/.test(location.hash))return;
       try{history.replaceState(history.state,'',location.pathname+location.search+fragment)}catch{}
     }
-    function choose(i){
+    function choose(i,settings){
       if(!Number.isInteger(i)||!w.sets[i])return;
       const s=read();
-      apply({names:w.sets[i],history:[],settings:{...s.settings,exclude:w.exclude,duplicates:true}});
+      apply({names:w.sets[i],history:[],settings:settings||{...s.settings,exclude:w.exclude,duplicates:true}});
       sharedIndex=i;
       sync(w.sets[i]);
     }
+    const countries=w?.codes&&window.RPWheelCountries?.({
+      w,lang,make,btn,modal,closeLabel,read,apply,choose,locked,confirmReplace
+    });
     const presets=Array.from(document.querySelectorAll('.wc-probabilities [data-wc-apply]'));
     for(const button of presets){
       button.hidden=false;
@@ -139,6 +150,7 @@
       for(const button of presets)button.disabled=busy;
       open.disabled=busy;
       if(variant)variant.disabled=busy;
+      if(countries)countries.disabled=busy;
       if(busy)menu.open=false;
     }
     document.addEventListener('click',e=>{

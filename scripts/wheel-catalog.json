@@ -66,7 +66,7 @@
       [
         "나라",
         "랜덤 나라 뽑기",
-        "195개 나라에서 무작위로 한 곳을 뽑습니다. 결과에서 대륙과 국가 코드를 확인하거나 대륙을 골라 범위를 좁히세요."
+        "195개 나라에서 한 곳을 뽑습니다. 대륙을 여러 개 고르거나 국가 이름과 코드로 검색해 원하는 나라만 남길 수 있습니다."
       ],
       [
         "벌칙",
@@ -135,6 +135,15 @@
       "예 아니오 룰렛 · 두 가지 선택지 반반 뽑기",
       "점심 메뉴가 두 개 남았다면 ‘예’와 ‘아니오’를 지우고 메뉴를 한 줄씩 적으세요. 같은 메뉴를 두 번 쓰면 중복 참여가 켜져 있을 때 그 메뉴가 뽑힐 확률은 3분의 2가 됩니다.",
       "한 칸의 확률"
+    ],
+    "countryPicker": [
+      "나라 선택",
+      "나라 이름 또는 코드 검색",
+      "전체 선택",
+      "전체 해제",
+      "일치하는 나라가 없습니다.",
+      "적용",
+      "선택"
     ]
   },
   "en": {
@@ -204,7 +213,7 @@
       [
         "Countries",
         "Random Country Generator",
-        "Spin for one of 195 countries, or narrow the draw to a continent. Each result includes the continent and two-letter country code."
+        "Draw from 195 countries. Combine continents or find individual countries by name or two-letter code."
       ],
       [
         "Dares",
@@ -273,6 +282,15 @@
       "Yes or No Wheel – 50/50 Spinner with Optional Maybe",
       "Choosing between two restaurants? Replace Yes and No with their names, one per line. If one appears twice and duplicates are on, it gets two of the three chances.",
       "Chance per choice"
+    ],
+    "countryPicker": [
+      "Choose countries",
+      "Search by country or code",
+      "Select all",
+      "Clear all",
+      "No countries found.",
+      "Apply",
+      "Selected"
     ]
   },
   "ja": {
@@ -342,7 +360,7 @@
       [
         "国",
         "世界の国ルーレット",
-        "世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。"
+        "195か国からランダムに1か国を選びます。複数の大陸を組み合わせたり、国名や2文字の国コードで検索したりできます。"
       ],
       [
         "お題",
@@ -411,6 +429,15 @@
       "二択ルーレット｜はい・いいえを半々で抽選",
       "昼食の候補が2つなら、「はい」「いいえ」を消して料理名を1行ずつ入力します。重複を許可したまま片方を2回書くと、その料理が当たる確率は3分の2になります。",
       "各項目の確率"
+    ],
+    "countryPicker": [
+      "国を選ぶ",
+      "国名または国コードで検索",
+      "すべて選択",
+      "すべて解除",
+      "該当する国がありません。",
+      "適用",
+      "選択中"
     ]
   },
   "zh-cn": {
@@ -480,7 +507,7 @@
       [
         "国家",
         "随机国家转盘",
-        "在全球或指定大洲抽一个国家，猜猜它的首都。候选国家越少，每个国家被抽中的概率越高。"
+        "从195个国家中随机抽取一个。可以同时选择多个大洲，也可以按国家名称或两位字母代码搜索。"
       ],
       [
         "挑战",
@@ -549,6 +576,15 @@
       "二选一转盘｜随机选是或否，各占一半",
       "午餐在两家店之间选不定时，把“是”和“否”换成店名，每行写一家。如果允许重复且其中一家写了两次，它被抽中的概率就会变成三分之二。",
       "每项概率"
+    ],
+    "countryPicker": [
+      "选择国家",
+      "输入国家名称或代码",
+      "全选",
+      "全部取消",
+      "没有找到匹配的国家。",
+      "应用",
+      "已选"
     ]
   },
   "zh-tw": {
@@ -618,7 +654,7 @@
       [
         "國家",
         "隨機國家轉盤",
-        "從全球或指定洲別抽一個國家，猜猜它的首都。候選國家越少，每個國家被抽到的機率越高。"
+        "從 195 個國家中隨機抽出一個。可同時選取多個洲，也能用國名或兩個字母的國家代碼搜尋。"
       ],
       [
         "挑戰",
@@ -687,6 +723,15 @@
       "二選一轉盤｜隨機選是或否，機率各半",
       "午餐有兩家店可選時，把「是」和「否」改成店名，一行一家。若允許重複，而且其中一家寫了兩次，它被抽中的機率就會變成三分之二。",
       "各項機率"
+    ],
+    "countryPicker": [
+      "選擇國家",
+      "輸入國家名稱或代碼",
+      "全選",
+      "全部取消",
+      "找不到符合的國家。",
+      "套用",
+      "已選"
     ]
   },
   "es": {
@@ -756,7 +801,7 @@
       [
         "Países",
         "Ruleta de países",
-        "Elige un país del mundo o de un continente y adivina su capital. Cuantos menos países haya, más opciones tiene cada uno de salir."
+        "Sortea un país entre 195. Puedes combinar varios continentes o buscar cada país por su nombre o código de dos letras."
       ],
       [
         "Retos",
@@ -825,6 +870,15 @@
       "Ruleta de sí o no al 50 % con opción de «Tal vez»",
       "Si dudas entre dos restaurantes, sustituye Sí y No por sus nombres, uno por línea. Si permites duplicados y escribes uno dos veces, tendrá dos de las tres oportunidades.",
       "Probabilidad por opción"
+    ],
+    "countryPicker": [
+      "Elegir países",
+      "Buscar por país o código",
+      "Seleccionar todo",
+      "Desmarcar todo",
+      "No se encontraron países.",
+      "Aplicar",
+      "Selección"
     ]
   },
   "fr": {
@@ -894,7 +948,7 @@
       [
         "Pays",
         "Roue des pays",
-        "Tirez un pays du monde ou d’un continent et trouvez sa capitale. Moins il reste de pays, plus chacun a de chances de sortir."
+        "Tirez au sort un pays parmi 195. Combinez plusieurs continents ou cherchez un pays par son nom ou son code à deux lettres."
       ],
       [
         "Défis",
@@ -963,6 +1017,15 @@
       "Roue oui ou non à 50/50 avec option « Peut-être »",
       "Vous hésitez entre deux restaurants ? Remplacez Oui et Non par leurs noms, un par ligne. Si les doublons sont autorisés, le nom inscrit deux fois aura deux chances sur trois de sortir.",
       "Chance par choix"
+    ],
+    "countryPicker": [
+      "Choisir les pays",
+      "Rechercher un pays ou un code",
+      "Tout sélectionner",
+      "Tout désélectionner",
+      "Aucun pays trouvé.",
+      "Appliquer",
+      "Sélection"
     ]
   },
   "de": {
@@ -1032,7 +1095,7 @@
       [
         "Länder",
         "Zufälliges Land ziehen",
-        "Ziehe ein Land weltweit oder aus einem Kontinent und errate die Hauptstadt. Bei weniger Ländern steigt die Chance für jedes einzelne."
+        "Lose eines von 195 Ländern aus. Kombiniere mehrere Kontinente oder suche einzelne Länder nach ihrem Namen oder dem zweistelligen Ländercode."
       ],
       [
         "Aufgaben",
@@ -1101,6 +1164,15 @@
       "Ja-Nein-Glücksrad mit gleichen Chancen und „Vielleicht“",
       "Zwei Lokale stehen zur Wahl? Ersetze Ja und Nein durch die Namen, einen pro Zeile. Sind doppelte Einträge erlaubt, bekommt ein zweimal genanntes Lokal zwei der drei Chancen.",
       "Chance pro Eintrag"
+    ],
+    "countryPicker": [
+      "Länder wählen",
+      "Land oder Ländercode suchen",
+      "Alle auswählen",
+      "Auswahl aufheben",
+      "Keine Länder gefunden.",
+      "Übernehmen",
+      "Ausgewählt"
     ]
   },
   "pt-br": {
@@ -1170,7 +1242,7 @@
       [
         "Países",
         "Roleta de países",
-        "Sorteie um país do mundo ou de um continente e tente acertar a capital. Quanto menor a lista, maior a chance de cada país."
+        "Sorteie um entre 195 países. Combine continentes ou busque cada país pelo nome ou pelo código de duas letras."
       ],
       [
         "Desafios",
@@ -1239,6 +1311,15 @@
       "Roleta sim ou não com 50% de chance para cada opção",
       "Em dúvida entre dois restaurantes? Troque Sim e Não pelos nomes, um por linha. Se as repetições estiverem ativadas, o nome que aparecer duas vezes terá duas chances em três.",
       "Chance por opção"
+    ],
+    "countryPicker": [
+      "Escolher países",
+      "Pesquisar país ou código",
+      "Selecionar tudo",
+      "Desmarcar tudo",
+      "Nenhum país encontrado.",
+      "Aplicar",
+      "Selecionados"
     ]
   },
   "it": {
@@ -1308,7 +1389,7 @@
       [
         "Paesi",
         "Ruota dei paesi",
-        "Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno."
+        "Estrai a sorte un paese tra 195. Puoi combinare più continenti o cercare un paese per nome o per codice di due lettere."
       ],
       [
         "Sfide",
@@ -1377,6 +1458,15 @@
       "Ruota del sì o no al 50% con opzione «Forse»",
       "Hai due ristoranti in mente? Sostituisci Sì e No con i nomi, uno per riga. Se ammetti i duplicati, il ristorante scritto due volte avrà due probabilità su tre di uscire.",
       "Probabilità per voce"
+    ],
+    "countryPicker": [
+      "Scegli i paesi",
+      "Cerca un paese o un codice",
+      "Seleziona tutto",
+      "Deseleziona tutto",
+      "Nessun paese trovato.",
+      "Applica",
+      "Selezionati"
     ]
   },
   "nl": {
@@ -1446,7 +1536,7 @@
       [
         "Landen",
         "Landenrad",
-        "Kies een land uit de hele wereld of één werelddeel en raad de hoofdstad. Bij minder landen maakt elk land meer kans."
+        "Loot één van de 195 landen. Combineer werelddelen of zoek een land op naam of op de landcode van twee letters."
       ],
       [
         "Opdrachten",
@@ -1515,6 +1605,15 @@
       "Ja-nee-rad met gelijke kansen en de optie Misschien",
       "Twijfel je tussen twee restaurants? Vervang Ja en Nee door de namen, elk op een eigen regel. Als dubbele namen meetellen, heeft een restaurant dat er twee keer staat twee van de drie kansen.",
       "Kans per keuze"
+    ],
+    "countryPicker": [
+      "Landen kiezen",
+      "Zoek op land of landcode",
+      "Alles selecteren",
+      "Alles wissen",
+      "Geen landen gevonden.",
+      "Toepassen",
+      "Geselecteerd"
     ]
   },
   "ru": {
@@ -1584,7 +1683,7 @@
       [
         "Страны",
         "Генератор случайных стран",
-        "Выберите страну мира или одного континента и назовите столицу. Чем меньше стран в списке, тем выше шанс каждой из них."
+        "Выберите случайную страну из 195. Можно объединить несколько частей света или найти отдельные страны по названию или двухбуквенному коду."
       ],
       [
         "Задания",
@@ -1653,6 +1752,15 @@
       "Колесо «Да или нет» с равными шансами и вариантом «Может быть»",
       "Выбираете из двух кафе? Замените «Да» и «Нет» названиями, каждое с новой строки. Если повторы разрешены, у кафе, указанного дважды, будет два шанса из трёх.",
       "Шанс для каждого"
+    ],
+    "countryPicker": [
+      "Выбрать страны",
+      "Поиск по названию или коду",
+      "Выбрать все",
+      "Снять выделение",
+      "Страны не найдены.",
+      "Применить",
+      "Выбрано"
     ]
   },
   "tr": {
@@ -1722,7 +1830,7 @@
       [
         "Ülkeler",
         "Rastgele ülke çarkı",
-        "Dünyadan veya bir kıtadan ülke seçip başkentini tahmin edin. Listede daha az ülke varsa her birinin seçilme şansı artar."
+        "195 ülke arasından rastgele bir ülke seçin. Birden fazla kıtayı birleştirebilir, ülkeleri adlarına veya iki harfli kodlarına göre arayabilirsiniz."
       ],
       [
         "Görevler",
@@ -1791,6 +1899,15 @@
       "Evet hayır çarkı ile iki seçenek arasında eşit şans",
       "İki restoran arasında mı kaldınız? Evet ve Hayır yerine restoranların adlarını ayrı satırlara yazın. Tekrarlara izin verirseniz iki kez yazılan restoranın seçilme olasılığı üçte iki olur.",
       "Seçenek başına olasılık"
+    ],
+    "countryPicker": [
+      "Ülke seç",
+      "Ülke adı veya koduyla ara",
+      "Tümünü seç",
+      "Seçimi kaldır",
+      "Ülke bulunamadı.",
+      "Uygula",
+      "Seçilen"
     ]
   },
   "id": {
@@ -1860,7 +1977,7 @@
       [
         "Negara",
         "Spin negara",
-        "Pilih negara dari seluruh dunia atau satu benua lalu tebak ibu kotanya. Makin sedikit negara dalam daftar, makin besar peluang tiap negara."
+        "Undi satu dari 195 negara. Gabungkan beberapa benua atau cari negara berdasarkan nama atau kode dua huruf."
       ],
       [
         "Tantangan",
@@ -1929,6 +2046,15 @@
       "Roda ya atau tidak dengan peluang 50% untuk setiap pilihan",
       "Bingung memilih satu dari dua restoran? Ganti Ya dan Tidak dengan nama restoran, satu per baris. Jika entri ganda diizinkan, nama yang ditulis dua kali mendapat dua dari tiga peluang.",
       "Peluang per pilihan"
+    ],
+    "countryPicker": [
+      "Pilih negara",
+      "Cari nama atau kode negara",
+      "Pilih semua",
+      "Hapus pilihan",
+      "Negara tidak ditemukan.",
+      "Terapkan",
+      "Dipilih"
     ]
   },
   "vi": {
@@ -1998,7 +2124,7 @@
       [
         "Quốc gia",
         "Vòng quay quốc gia ngẫu nhiên",
-        "Chọn một nước trên thế giới hoặc trong một châu lục rồi đoán thủ đô. Danh sách càng ngắn, cơ hội của mỗi nước càng cao."
+        "Quay để chọn ngẫu nhiên một trong 195 quốc gia. Bạn có thể chọn nhiều châu lục hoặc tìm từng nước theo tên hay mã hai chữ cái."
       ],
       [
         "Thử thách",
@@ -2067,6 +2193,15 @@
       "Vòng quay có hay không với xác suất 50% mỗi bên",
       "Nếu đang phân vân giữa hai quán ăn, hãy thay Có và Không bằng tên hai quán, mỗi dòng một tên. Khi cho phép trùng lặp, quán được ghi hai lần có xác suất được chọn là 2/3.",
       "Xác suất mỗi lựa chọn"
+    ],
+    "countryPicker": [
+      "Chọn quốc gia",
+      "Tìm theo tên hoặc mã quốc gia",
+      "Chọn tất cả",
+      "Bỏ chọn tất cả",
+      "Không tìm thấy quốc gia nào.",
+      "Áp dụng",
+      "Đã chọn"
     ]
   },
   "ar": {
@@ -2136,7 +2271,7 @@
       [
         "دول",
         "عجلة الدول",
-        "اختر دولة من العالم أو من قارة محددة وحاول تخمين عاصمتها. كلما قلّ عدد الدول زاد احتمال اختيار كل واحدة منها."
+        "اسحب دولة عشوائيًا من بين 195 دولة. يمكنك اختيار عدة قارات معًا أو البحث عن دولة باسمها أو برمزها المكوّن من حرفين."
       ],
       [
         "تحديات",
@@ -2205,6 +2340,15 @@
       "عجلة نعم أو لا بفرص متساوية وخيار «ربما»",
       "إذا كنت تحتار بين مطعمين، فاكتب اسم كل مطعم في سطر بدلًا من نعم ولا. إذا سمحت بالتكرار وكتبت اسم أحدهما مرتين، فسيكون احتمال اختياره اثنين من ثلاثة.",
       "احتمال كل خيار"
+    ],
+    "countryPicker": [
+      "اختيار الدول",
+      "ابحث باسم الدولة أو رمزها",
+      "تحديد الكل",
+      "إلغاء تحديد الكل",
+      "لم يتم العثور على دول.",
+      "تطبيق",
+      "المحدّد"
     ]
   },
   "hi": {
@@ -2274,7 +2418,7 @@
       [
         "देश",
         "कोई देश चुनें",
-        "दुनिया या किसी महाद्वीप से एक देश चुनकर उसकी राजधानी बताएँ। सूची छोटी होने पर हर देश के चुने जाने की संभावना बढ़ती है।"
+        "195 देशों में से कोई एक देश निकालें। आप कई महाद्वीप एक साथ चुन सकते हैं या नाम और दो अक्षरों वाले कोड से देश खोज सकते हैं।"
       ],
       [
         "चुनौती",
@@ -2343,6 +2487,15 @@
       "हाँ या नहीं का पहिया – दोनों के लिए 50% मौका",
       "दो रेस्तराँ में से एक चुनना है? हाँ और नहीं की जगह दोनों के नाम अलग-अलग पंक्तियों में लिखें। अगर दोहराव की अनुमति है, तो दो बार लिखे नाम के चुने जाने की संभावना तीन में से दो होगी।",
       "हर विकल्प की संभावना"
+    ],
+    "countryPicker": [
+      "देश चुनें",
+      "देश का नाम या कोड खोजें",
+      "सभी चुनें",
+      "सभी हटाएँ",
+      "कोई देश नहीं मिला।",
+      "लागू करें",
+      "चुने गए देश"
     ]
   },
   "th": {
@@ -2412,7 +2565,7 @@
       [
         "ประเทศ",
         "วงล้อสุ่มประเทศ",
-        "สุ่มประเทศจากทั่วโลกหรือเลือกทวีปแล้วทายเมืองหลวง ยิ่งมีประเทศในรายการน้อย โอกาสออกแต่ละประเทศก็ยิ่งสูง"
+        "สุ่ม 1 ประเทศจาก 195 ประเทศ เลือกได้หลายทวีปพร้อมกัน หรือค้นหาประเทศด้วยชื่อหรือรหัสสองตัวอักษร"
       ],
       [
         "ภารกิจ",
@@ -2481,6 +2634,15 @@
       "วงล้อใช่หรือไม่ สุ่มสองตัวเลือกโอกาสเท่ากัน 50%",
       "ถ้าเลือกร้านอาหารอยู่สองร้าน ให้แทนคำว่าใช่และไม่ด้วยชื่อร้าน บรรทัดละหนึ่งร้าน หากอนุญาตให้ชื่อซ้ำ ร้านที่พิมพ์สองครั้งจะมีโอกาสถูกเลือก 2 ใน 3",
       "โอกาสของแต่ละตัวเลือก"
+    ],
+    "countryPicker": [
+      "เลือกประเทศ",
+      "ค้นหาชื่อหรือรหัสประเทศ",
+      "เลือกทั้งหมด",
+      "ยกเลิกทั้งหมด",
+      "ไม่พบประเทศที่ค้นหา",
+      "นำไปใช้",
+      "เลือกแล้ว"
     ]
   }
 }

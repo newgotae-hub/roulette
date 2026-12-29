@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Choose individual countries or combine continents on the country wheel
+
+- Keep continent presets, and add an on-demand editor for the existing 195 entries. Search in the current language or use a two-letter country code, include or remove regions, and preview the count. Explicit apply preserves draw settings. Draft edits never affect the wheel, and non-preset selections stay out of shared URLs.
+- Show equal per-country odds only for a unique set of known countries. Changes after a draw or manual entry still require confirmation. Lock selection during a spin. Load the editor and its styles only on country pages.
+- Verified 1,836 browser assertions on 54 views across 18 locales at 320, 390, 1280 px. Checked a real 91-country spin, automatic exclusion, history and restore. Checked generated assets, catalog, wheel rim, SEO and ad placement guardrails.
+
 ### Edit the current number range and compare starter odds
 
 - Opening the editor on the 1–10 wheel previously proposed 1–30, even for the copied link. The number and student wheels now start from the selected range. A range created in the current tab can be revised before the first draw. Applying other entries removes that shortcut. Prefixes, exclusions and previous winners stay out of generated URLs.

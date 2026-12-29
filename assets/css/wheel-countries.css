@@ -1,0 +1,34 @@
+/* Search stays within reach when scrolling the 195-country list. */
+#wc-tools #wc-country-open[hidden]{display:none}
+#wc-tools #wc-country-open{color:#214b80;font-weight:650;min-height:44px;min-width:0}
+#wc-countries{width:min(570px,calc(100% - 24px));height:min(690px,calc(100dvh - 28px));padding-block:16px;overflow:auto}
+#wc-countries[open]{display:flex;flex-direction:column;gap:10px}
+#wc-countries #wc-country-search{width:100%;flex:none}
+#wc-country-actions,#wc-country-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none}
+#wc-country-actions{margin-block:-6px;font-size:14px;font-weight:560;color:#234774}
+#wc-country-actions button{padding:0;background:transparent}
+#wc-country-actions button:disabled{color:#677588;cursor:default;text-decoration:none}
+#wc-country-list{padding-inline:5px;overflow:auto;overscroll-behavior:contain;flex:auto;min-height:88px;border-block:1px solid #dbe3ec;scroll-padding:8px}
+#wc-country-list>div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px;padding-block:6px}
+#wc-continents{border-bottom:1px solid #dbe3ec}
+#wc-country-list label{display:flex;gap:10px;align-items:center;min-height:44px;line-height:1.37;cursor:pointer;color:#172a40;padding-block:4px}
+#wc-country-list input{width:18px;height:18px;flex:none;accent-color:#1c3552;cursor:pointer}
+#wc-country-rows label{font-weight:450;font-size:15px}
+#wc-country-list bdi{font-weight:520;font-size:13px;color:#576983;margin-inline-start:auto;font-variant-numeric:tabular-nums}
+#wc-country-foot{padding-top:2px;line-height:1.35;font-size:14px;font-weight:570}
+#wc-country-foot bdi{white-space:nowrap;font-variant-numeric:tabular-nums}
+#wc-country-foot button{min-width:92px;min-height:44px;background:#172335;color:#fff;border-radius:10px;font:inherit;padding:8px 16px}
+#wc-country-foot button:disabled{cursor:default;text-decoration:none;background:#e1e7ee;color:#4b5b70}
+@media(max-width:480px){
+ #wc-tools:has(#wc-country-open) #wc-variant{max-width:30%;flex-shrink:0}
+ #wc-countries{padding:10px 13px 12px;gap:8px}
+ #wc-country-list>div{grid-template-columns:minmax(0,1fr)}
+ #wc-country-list label{min-height:45px}
+ #wc-country-foot button{padding-inline:12px}
+}
+@media(max-height:420px){
+ #wc-countries{padding-block:6px;gap:4px}
+ #wc-countries h2{font-size:17px}
+ #wc-country-actions{margin-block:-3px}
+ #wc-country-foot{position:sticky;bottom:0;background:white}
+}

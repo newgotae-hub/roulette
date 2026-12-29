@@ -49,6 +49,7 @@ function datasets(lang){
       assert(pool.every(s=>s&&s.trim()===s));
     }
     return {short,name,tip,slug:routes[i],titles:titles[i],sets:sets[i],exclude:i===3,
+      filter:i===5?catalog[lang].countryPicker:undefined,
       codes:i===5?Object.fromEntries(regions.flat().map(code=>[country.of(code),code])):undefined,
       colors:i===4?Object.fromEntries(colors.map((s,j)=>[s,hex[j]])):undefined};
   });
@@ -64,6 +65,7 @@ function toolbar(lang,wheels,selected,home){
   return '<div id="wc-tools"'+(wheel?' class="wc-purpose"':'')+'>'+
     '<details id="wc-menu"><summary>'+esc(ui[0])+icon('chevron-down',15)+'</summary><nav aria-label="'+esc(ui[0])+'">'+links.join('')+extraLink+'</nav></details>'+
     (picker||'<nav class="wc-fast" aria-label="'+esc(modes[12])+'">'+links.slice(1).join('')+'</nav>')+
+    (wheel?.codes?'<button type="button" id="wc-country-open" aria-haspopup="dialog" aria-controls="wc-countries" hidden>'+esc(wheel.filter[0])+'</button>':'')+
     (wheel?.colors?'<button type="button" id="wc-color-open" aria-label="HEX · '+esc(catalog[lang].spectrum[0])+'" title="'+esc(catalog[lang].spectrum[0])+'" aria-haspopup="dialog" aria-controls="wc-spectrum" hidden>HEX</button>':'')+
     '<button id="wc-library" type="button" aria-haspopup="dialog">'+icon('open',17)+'<span>'+esc(ui[1])+'</span></button></div>';
 }
@@ -154,6 +156,10 @@ function build(page,lang,write,meta){
           return a+json(copy)+b;
         });
       h=purposeHelp(h);
+      if(w.codes){
+        h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-countries.css')+'"></head>')
+          .replace('<script src="/assets/js/pick-wheel.js',s=>'<script src="'+asset('/assets/js/wheel-countries.js')+'"></script>'+s);
+      }
       if(w.colors){
         h=h.replace('</head>','<link rel="stylesheet" href="'+asset('/assets/css/wheel-spectrum.css')+'"></head>')
           .replace('</body>',paletteDialog(lang)+'<script src="'+asset('/assets/js/wheel-spectrum.js')+'"></script></body>');
