@@ -182,7 +182,10 @@ function build(page,lang,write,meta){
             copy.rosterTitle=w.attendance[8];
             copy.count=w.attendance[8]+' · {count}';
             copy.autoExcludeLabel=w.attendance[9];
-          }else copy.odds[2]=terms[0];
+          }else{
+            copy.odds[2]=terms[0];
+            Object.assign(copy.series,require('./wheel-count-copy.json')[lang].items);
+          }
           for(const k of ['title','metaOgTitle','metaTwitterTitle'])copy[k]=searchTitle+' | Randomly Pick';
           copy.heroTitle=w.name;
           for(const k of ['heroSubtitle','metaDescription','metaOgDescription','metaTwitterDescription'])copy[k]=w.tip;

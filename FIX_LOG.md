@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Explain the distinct-name limit before a series and correct an excessive count in one action
+
+- The series dialog disabled Start without an explanation when four tickets represented three names and the host requested four winners. Show the ticket count and current maximum together, associate errors with the input, and offer a correction that returns focus to the count. The organizer still starts the draw explicitly. Prize plans keep their typed values and show the requested total versus availability, with invalid fields identified.
+- Use item-specific count, pause and removal language on the six non-person wheels. Keep names for the main wheel and student picker. Preserve ticket weights, winner selection, exact wheel edge, result history, saved lists and the original spin timings.
+- Verified 144 pages at 320 px and 36 additional phone and desktop views across 18 languages. Checked localized digits, a one-name list, 1,200 entries, tab-separated prizes, invalid counts and keyboard recovery. Four actual three-winner runs in Korean, English, Japanese and Arabic retained all four tickets on restore with history intact. Retested all eight Korean variants after tightening the mobile wording. Compared the 144 generated pages against the base, allowing only three versioned assets and the series strings. Wheel, file, prizes, language, search, SEO and ad readiness checks passed.
+
 ### Find seven purpose wheels from All tools and align the localized home entry points
 
 - Searching All tools for Korean meal and country wheels previously returned no match. Expose the seven existing destinations in a separate group, index localized task labels and preserve unsaved wheel inputs when navigation is canceled. Keep the horizontal tabs and the 18 language paths. Refresh stale weighted tool search labels.

@@ -97,7 +97,7 @@ async function main(){
     const copy=JSON.parse(html.match(/id="rp-copy">([^<]+)/)[1]);
     const {title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries,...guide}=require('./wheel-series-copy.json')[l];
     for(const value of [pause,next,finish,resume,review,restoreSeries])A.ok(value?.trim(),l);
-    A.deepEqual(copy.series,{title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries},l);
+    A.deepEqual(copy.series,{...require('./wheel-count-copy.json')[l].people,title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries},l);
     for(const [key,text] of Object.entries(guide))A.equal(copy[key],text,l+' '+key);
     A.equal((html.match(/id="faq\d+-q"/g)||[]).length,6,l);
     const labels=JSON.parse(html.match(/id="wheel-actions-copy">(.+?)<\/script>/)[1]);

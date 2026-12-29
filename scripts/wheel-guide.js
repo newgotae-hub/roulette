@@ -7,7 +7,7 @@ const words=require('./wheel-series-copy.json');
 // builder derives FAQ schema from the resulting questions, where present.
 function refine(html,lang){
   const {title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries,...guide}=words[lang];
-  const series={title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries};
+  const series={...require('./wheel-count-copy.json')[lang].people,title,count,rule,stop,stopping,restore,excel,pause,next,finish,resume,review,restoreSeries};
   const obsolete=[2,7];
   let page=html.replace(/<script type="application\/json" id="rp-copy">([^<]+)<\/script>/,(_,raw)=>{
     const {prev:previousSlice,next:nextSlice}=require('./record-copy.json')[lang];

@@ -97,8 +97,10 @@
     '<div class="rp-dialog-top"><h2 id="rp-setup-title">'+copy.series.title+'</h2>'+close+'</div>'+
     '<form id="rp-series-form"><label for="rp-series-count">'+copy.series.count+' <small id="rp-series-limit" dir="ltr"></small></label>'+
     '<div class="rp-number"><button type="button" id="rp-series-minus" aria-label="'+copy.series.count+' −1">−</button>'+
-    '<input type="number" inputmode="numeric" step="1" required min="1" id="rp-series-count" aria-describedby="rp-series-limit rp-rule">'+
+    '<input type="number" inputmode="numeric" step="1" required min="1" id="rp-series-count" aria-describedby="rp-series-limit rp-count-note rp-rule">'+
     '<button type="button" id="rp-series-plus" aria-label="'+copy.series.count+' +1">+</button></div>'+
+    '<div id="rp-count-help"><span id="rp-count-note" role="status" aria-atomic="true"></span>'+
+    '<button type="button" id="rp-count-fix" aria-controls="rp-series-count" hidden></button></div>'+
     '<label id="rp-step-option"><input type="checkbox" id="rp-step-mode"><span>'+copy.series.pause+'</span></label>'+
     '<p id="rp-rule">'+copy.series.rule+'</p>'+
     '<button class="rp-primary" type="submit" id="rp-series-start">'+copy.spinButtonLabel+'</button></form></dialog>'+
@@ -1478,6 +1480,31 @@
   }
   const tiers=WheelPrizes($('rp-series-form'),updateAmount);
   const syncAmount=PickPrizes.bindCount(amount,changeAmount);
+  const countNote=$('rp-count-note'),countFix=$('rp-count-fix');
+  // The limit is the number of distinct eligible names, even with weighted tickets.
+  // Correcting a count must never start a draw or change the underlying list.
+  function explainCount(invalid){
+    const max=Number(amount.max);
+    const excess=invalid&&amount.validity.valid&&Number(amount.value)>max;
+    let message='';
+    if(excess){
+      const limit=renderString(seriesText.cap,'n',max.toLocaleString(lang));
+      message=state.entries.length>max?entrySummary(max,state.entries.length)+'\n'+limit:limit;
+    }else if(invalid)message=seriesText.whole;
+    if(countNote.textContent!==message)countNote.textContent=message;
+    countFix.hidden=!excess;
+    $('rp-rule').hidden=excess;
+  }
+  countFix.onclick=()=>{
+    if(countFix.hidden||amount.disabled||!setup.open)return;
+    amount.value=amount.max;
+    updateAmount();
+    amount.focus({preventScroll:true});
+    amount.select();
+  };
+  amount.addEventListener('keydown',e=>{
+    if(e.key==='Enter'&&(e.repeat||e.isComposing))e.preventDefault();
+  });
   function updateAmount(){
     const plan=tiers.validate();
     amount.disabled=!!plan;
@@ -1489,11 +1516,13 @@
     $('rp-series-start').disabled=!valid;
     manual.disabled=!valid||n<2;
     manual.parentElement.hidden=Number(amount.max)<2;
-    amount.setAttribute('aria-invalid',String(!valid));
+    amount.setAttribute('aria-invalid',String(!plan&&!valid));
+    explainCount(!plan&&!valid);
     $('rp-series-minus').disabled=valid&&n<=1;
-    $('rp-series-plus').disabled=valid&&n>=Number(amount.max);
+    $('rp-series-plus').disabled=!countFix.hidden||(valid&&n>=Number(amount.max));
   }
   function changeAmount(by){
+    if(by>0&&!countFix.hidden)return;
     const max=Number(amount.max);
     const value=Number(amount.value)||0;
     const next=by>0?Math.floor(value)+1:Math.ceil(value)-1;
@@ -1509,6 +1538,7 @@
     if(!n){dismissView();setListError(true);return}
     tiers.reset(n);
     amount.max=String(n);
+    countFix.textContent=renderString(seriesText.fix,'n',n.toLocaleString(lang));
     amount.value=String(Math.min(3,n));
     $('rp-series-limit').textContent=n===1?'1':'1 – '+n.toLocaleString(lang);
     updateAmount();

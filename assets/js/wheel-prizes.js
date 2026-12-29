@@ -29,7 +29,17 @@ window.WheelPrizes=function(form,update){
     const draft=Array.from(rows.children,r=>({name:r.children[0].value,count:r.children[1].value}));
     const result=badPaste?{error:'invalid'}:P.validate(draft,max);
     note.classList.toggle('bad',!!result.error);
-    note.textContent=result.error?t[result.error]:t.total+' · '+result.total+' / '+max;
+    const fmt=n=>n.toLocaleString(window.RPick.lang);
+    const total=result.total==null?'':t.total+' · '+fmt(result.total)+' / '+fmt(max);
+    const message=[total,t[result.error]].filter(Boolean).join('\n');
+    if(note.textContent!==message)note.textContent=message;
+    for(const [i,row] of Array.from(rows.children).entries()){
+      const {name,count}=draft[i];
+      // Use the same parsing rules as the draw, including localized digits.
+      const invalid=key=>!badPaste&&result.error==='invalid'&&
+        !!P.validate([{name:key===0?name:'x',count:key===1?count:1}],Number.MAX_SAFE_INTEGER).error;
+      for(const j of [0,1])row.children[j].setAttribute('aria-invalid',String(invalid(j)));
+    }
     add.disabled=draft.length>=P.maxTiers;
     return result;
   }
@@ -48,6 +58,7 @@ window.WheelPrizes=function(form,update){
     n.dir='ltr';n.inputMode='numeric';n.value=String(count);n.placeholder=t.count;
     for(const input of [item,n]){
       input.autocomplete='off';input.spellcheck=false;
+      input.setAttribute('aria-describedby',note.id);
       input.addEventListener('keydown',event=>{
         if(event.key==='Enter'&&!event.isComposing){
           event.preventDefault();
