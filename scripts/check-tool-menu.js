@@ -28,7 +28,7 @@ for(const lang of ALL_LOCALES){
     assert.ok(matches.includes('<loc>https://randomly-pick.com/'+route+'</loc>'),route+' not in sitemap');
     checks++;
   }
-  const {links,labels,terms}=require('./tool-directory').data(lang);
+  const {links,labels,terms,wheels,wheelGroup}=require('./tool-directory').data(lang);
   const prefix=lang==='ko'?'':lang+'/';
   const destinations=new Set(ordered);
   for(const id of ['search','empty','events',...Object.keys(links)])assert.ok(labels[id]?.trim(),lang+' missing '+id);
@@ -43,5 +43,18 @@ for(const lang of ALL_LOCALES){
     checks++;
   }
   assert.equal(destinations.size,25,lang+' missing tool');
+  assert.ok(wheelGroup.trim());
+  assert.deepEqual(Object.keys(wheels),require('./wheel-routes.json'));
+  for(const [slug,label] of Object.entries(wheels)){
+    const route=prefix+slug+'/';
+    const html=fs.readFileSync(route+'index.html','utf8');
+    const directory=JSON.parse(html.split('id="rp-directory">')[1].split('</script>')[0]);
+    assert.equal(directory.wheels[slug],label,route);
+    assert.equal(directory.terms[slug],terms[slug],route);
+    assert.ok(label.trim()&&terms[slug].trim(),route);
+    assert.ok(matches.includes('<loc>https://randomly-pick.com/'+route+'</loc>'),route);
+    destinations.add(route);checks++;
+  }
+  assert.equal(destinations.size,32,lang+' missing purpose wheel');
 }
 console.log('Navigation:',checks,'localized menu destinations in the correct site maps and no duplicates.');

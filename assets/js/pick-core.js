@@ -93,17 +93,45 @@
     groups[2].push('schedule','records','qr');
   }
   const entries=[];
-  const fold=s=>s.toLocaleLowerCase(lang).normalize('NFC').replace(/[\s\p{P}]+/gu,'');
+  function fold(value){
+    let s=value.normalize('NFKC').toLocaleLowerCase(lang);
+    // Accept unaccented Latin keyboards without stripping vowels from other scripts.
+    if(/^(es|fr|pt-br|tr|it|de|vi|nl)$/.test(lang)){
+      s=s.normalize('NFD').replace(/(\p{Script=Latin})\p{M}+/gu,'$1').normalize('NFC');
+      if(lang==='vi')s=s.replace(/đ/g,'d');
+      if(lang==='tr')s=s.replace(/ı/g,'i');
+    }
+    return s.replace(/[\s\p{P}]+/gu,'');
+  }
+  const wheelIcons={
+    'yes-no-wheel':'circle-dot-dashed','number-wheel':'list','food-wheel':'loader-pinwheel',
+    'student-picker':'users-round','color-wheel':'palette','country-wheel':'globe','challenge-wheel':'wand-sparkles'
+  };
+  function wheelLink(slug){
+    const a=document.createElement('a'),label=document.createElement('span');
+    a.href=base+slug+'/';
+    a.dataset.wheel=slug;
+    if(location.pathname===a.pathname)a.setAttribute('aria-current','page');
+    a.innerHTML=icon(wheelIcons[slug],18);
+    label.textContent=extra.wheels[slug];
+    a.append(label);
+    return a;
+  }
+  const wheelGroup=groups.length;
+  if(extra?.wheels)groups.push(Object.keys(extra.wheels));
   groups.forEach((slugs,i)=>{
     const list=document.createElement('div'),heading=document.createElement('strong');
     heading.id='rp-group-'+i;
-    heading.textContent=i===2&&extra?extra.labels.events:groupNames[i];
+    if(i===wheelGroup){
+      list.className='rp-wheel-links';heading.textContent=extra.wheelGroup;
+    }else heading.textContent=i===2&&extra?extra.labels.events:groupNames[i];
     list.setAttribute('role','group');
     list.setAttribute('aria-labelledby',heading.id);
     list.append(heading);
     for(const slug of slugs){
       const idx=order.indexOf(slug);
-      const link=idx<0?guideLink(slug):links[idx].cloneNode(true);
+      const link=i===wheelGroup?wheelLink(slug):idx<0?guideLink(slug):links[idx].cloneNode(true);
+      if(slug==='roulette'&&link.pathname!==location.pathname)link.removeAttribute('aria-current');
       list.append(link);
       entries.push({link,text:fold([link.textContent,extra?.terms[slug],slug].join('|'))});
     }

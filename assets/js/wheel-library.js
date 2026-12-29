@@ -167,6 +167,12 @@
     });
     menu.onkeydown=e=>{if(e.key==='Escape'){menu.open=false;menu.querySelector('summary').focus()}};
     menu.onfocusout=e=>{if(e.relatedTarget&&!menu.contains(e.relatedTarget))menu.open=false};
+    // A search result in All tools must protect a live roster like the wheel switcher.
+    $('rp-toolbox')?.addEventListener('click',e=>{
+      const link=e.target.closest('a[data-wheel]');
+      if(!link||e.defaultPrevented||e.button||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey)return;
+      if(link.pathname!==location.pathname&&(locked()||!confirmReplace()))e.preventDefault();
+    });
     $('wc-tools').addEventListener('click',e=>{
       const a=e.target.closest('a');
       if(!a||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button)return;

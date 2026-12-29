@@ -1173,7 +1173,7 @@
     inspect.classList.toggle('has-ticket-count',weighted);
     tally.textContent=weighted?listedNumber.format(count):count;
     trial=!collection?.hasDefault&&!count&&!text.value&&!beforeExclusions&&!lastDraw&&!state.history.length;
-    if(subtitle)subtitle.textContent=trial?tryLead:regularLead;
+    if(subtitle)subtitle.textContent=trial?tryLead:!purpose&&listed.size>1&&copy.multiLead?copy.multiLead:regularLead;
     $('spin-button').classList.toggle('rp-trial',trial);
     if(!state.busy){
       spinLabel.textContent=trial?tryLabel:readyLabel;

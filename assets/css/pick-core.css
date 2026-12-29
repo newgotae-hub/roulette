@@ -218,3 +218,14 @@ body[data-rp-page] :is(button,a,input,textarea,select):focus-visible{outline:2px
   body[data-rp-page=guides] main>.grid>.card{display:block;padding:18px 0 10px}
   body[data-rp-page=guides] main>.grid>.card h2{margin-bottom:6px}
 }
+
+/* Dedicated wheels belong to the finder, below the existing three tool groups. */
+.rp-actions #rp-toolbox .rp-wheel-links{
+  grid-column:1/-1;
+  grid-template-columns:repeat(auto-fit,minmax(min(159px,100%),1fr));
+  column-gap:8px;
+}
+.rp-actions #rp-toolbox .rp-wheel-links a{line-height:1.35}
+@media(max-width:760px){
+  .rp-actions #rp-toolbox .rp-wheel-links{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:4px}
+}

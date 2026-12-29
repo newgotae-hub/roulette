@@ -31,7 +31,23 @@ function data(lang) {
       'seating-chart':'좌석 배치 자리 바꾸기',balance:'팀 밸런스 교환',party:'핀볼 막차 구슬 오리 경주 야시장 원 탈출'};
     for(const [k,v] of Object.entries(aliases))terms[k]=[terms[k],v].filter(Boolean).join(' ');
   }
-  return {labels,links,terms};
+  // Include dedicated wheels in the tool finder without enlarging the main tab bar.
+  const {ui,items,searchTitles,binaryGuide,numberGuide,attendance,week}=require('./wheel-catalog.json')[lang];
+  const wheelTitles=[binaryGuide[0],numberGuide[0],...searchTitles];
+  const wheels={};
+  const aliases={
+    ko:['예 아니오 예스노 반반','숫자뽑기 번호룰렛','점심메뉴추천 저녁메뉴추천 음식룰렛 식단','결석자 학생룰렛 출석부','색깔뽑기 팔레트','나라룰렛 국가뽑기','미션룰렛 벌칙뽑기'],
+    en:['yes no','number picker','random food generator meal planner','class picker attendance','colour picker palette','country picker','challenges'],
+    hi:['','संख्या','','','','',''],
+    ja:['二択','番号ルーレット','食べ物ルーレット','出席番号ルーレット','カラー','国旗','罰ゲームルーレット'],
+    'zh-tw':['','','今天吃什麼','','','',''],
+    'pt-br':['','','','','roleta de cores','roleta de países','']
+  }[lang];
+  require('./wheel-routes.json').forEach((slug,i)=>{
+    wheels[slug]=items[i][1];
+    terms[slug]=[wheelTitles[i],items[i][0],aliases?.[i],i===2&&week[0],i===3&&attendance[0]].filter(Boolean).join(' ');
+  });
+  return {labels,links,terms,wheels,wheelGroup:ui[0]};
 }
 
 function add(html) {

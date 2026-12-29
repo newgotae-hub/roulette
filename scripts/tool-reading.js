@@ -47,6 +47,11 @@ function refine(page, lang, i) {
   if (i === 0) {
     page = page.replace(/(<script type="application\/json" id="rp-copy">)([\s\S]*?)(<\/script>)/, (_, tag, data, end) => {
       const copy = JSON.parse(data);
+      const home = require('./search-copy.json')[lang];
+      copy.heroTitle = home.titles[0].split(/ · | – /)[0];
+      for (const key of ['title', 'metaOgTitle', 'metaTwitterTitle']) copy[key] = home.titles[0] + ' | Randomly Pick';
+      if (lang === 'ja') copy.spinButtonLabel = 'ルーレットを回す';
+      copy.multiLead = home.multiLead;
       copy.heroSubtitle = lead;
       Object.assign(copy, feedback);
       return tag + JSON.stringify(copy).replaceAll('<', '\\u003c') + end;

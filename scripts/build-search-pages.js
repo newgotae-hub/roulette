@@ -118,7 +118,7 @@ function build(lang,{titles,copy}) {
     if(!page.includes('class="draw-tip"') || (page.match(/<a data-game=/g)||[]).length!==Object.keys(routes).length-1)throw Error(lang+slug);
     write(base+slug+'/',page);
   });
-  const ko=['룰렛 돌리기 · 랜덤 돌림판 뽑기','랜덤 번호 추첨기 · 무작위 번호 뽑기와 로또 6/45','사다리타기 게임 · 엑셀 명단으로 사다리 뽑기','랜덤 팀 나누기 · 점수로 균형 맞추기','동전 던지기 · 앞면 뒷면 코인 토스','주사위 굴리기 · 3D 주사위 1~12개'];
+  const ko=[titles[0],'랜덤 번호 추첨기 · 무작위 번호 뽑기와 로또 6/45','사다리타기 게임 · 엑셀 명단으로 사다리 뽑기','랜덤 팀 나누기 · 점수로 균형 맞추기','동전 던지기 · 앞면 뒷면 코인 토스','주사위 굴리기 · 3D 주사위 1~12개'];
   tools.forEach((suffix,i)=>{
     const dir=base+suffix;
     if(suffix==='games/')return write(dir,gallery(read(dir),lang));

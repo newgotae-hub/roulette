@@ -34,9 +34,13 @@
       ctx.fillStyle=fill;
       ctx.fill();ctx.strokeStyle='#fff';ctx.lineWidth=entries.length>40?1:3;ctx.stroke();
       if(entries.length<=36){
-        ctx.translate(350,0);ctx.rotate(Math.PI/2);ctx.font='600 '+(entries.length>24?23:31)+'px system-ui';
+        // Only the text moves inward. Keep the colored edge at 399 and leave
+        // room for the fixed pointer, including narrow classroom embeds.
+        ctx.translate(entries.length<=10?286:309,0);
+        ctx.rotate(Math.cos(i*unit)<-1e-6?-Math.PI/2:Math.PI/2);
+        ctx.font='600 '+(entries.length>24?23:31)+'px system-ui';
         ctx.textBaseline='middle';ctx.textAlign='center';ctx.fillStyle=labelInk(fill);
-        const width=Math.min(286,1920/entries.length);
+        const width=Math.min(240,1660/entries.length);
         let letters=Array.from(name);
         if(ctx.measureText(name).width>width){
           while(letters.length>1&&ctx.measureText(letters.join('')+'…').width>width)letters.pop();

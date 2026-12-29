@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Find seven purpose wheels from All tools and align the localized home entry points
+
+- Searching All tools for Korean meal and country wheels previously returned no match. Expose the seven existing destinations in a separate group, index localized task labels and preserve unsaved wheel inputs when navigation is canceled. Keep the horizontal tabs and the 18 language paths. Refresh stale weighted tool search labels.
+- Separate Japanese name draws from the two-choice wheel, revise six home titles using observed search terms, align localized metadata and point to the actual single or multi-spin control after pasting. Move embedded wheel text clear of the pointer without changing edge paint or hit geometry.
+- Verified 7,344 browser checks on 108 search views, 7,002 on 180 entry views, and 1,872 on 144 embedded wheels (pointer, edge and actual result). Manually exercised Korean keyboard and Arabic mobile navigation. Reviewed all 756 generated pages, 18 widgets and six localized manifest descriptions. All generator checks, menu, app, languages, analytics, wheel, SEO and ad tests passed.
+
 ### Report distinct wheel names and tickets separately across 18 languages
 
 - In a 10-row sample containing seven names, the wheel used the correct 10 tickets but described 10 people. Show both totals in the same header, accessible wheel name, status, and separator preview. Preserve the text field label, odds, repeat filter and existing drawing behavior.

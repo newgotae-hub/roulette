@@ -175,6 +175,7 @@ function build(page,lang,write,meta){
         .replace('<section id="guide"',s=>choices(w,lang,clean)+s)
         .replace(/(<script type="application\/json" id="rp-copy">)([\s\S]*?)(<\/script>)/,(_,a,data,b)=>{
           const copy=JSON.parse(data);
+          delete copy.multiLead;
           Object.assign(copy,{winner:'{name}',rosterTitle:terms[0],count:terms[0]+' · {count}',
             historyTitle:terms[1],historyEmpty:terms[4],autoExcludeLabel:terms[3]});
           if(w.attendance){
