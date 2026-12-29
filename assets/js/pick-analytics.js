@@ -44,11 +44,14 @@
   // load event enables storage. There is no generated user or device ID.
   const wheelTypes = ['wheel', 'weighted-wheel', 'yes-no-wheel', 'number-wheel',
     'food-wheel', 'student-picker', 'color-wheel', 'country-wheel', 'challenge-wheel'];
+  let recordActivity;
   if (wheelTypes.includes(page)) {
     const storageKey = 'rp:wheel-activity:v1';
     const gap = 30 * 60 * 1000, horizon = 90 * 24 * 60 * 60 * 1000;
+    const visible = () => allowed() && !document.prerendering && document.visibilityState === 'visible';
     function record() {
-      if (!allowed() || document.prerendering) return;
+      // A queued tab may have lost foreground access while waiting for the lock.
+      if (!visible()) return;
       const now = Date.now();
       let last;
       try {
@@ -73,7 +76,7 @@
       });
     }
     function visit() {
-      if (!allowed() || document.prerendering) return;
+      if (!visible()) return;
       // Serialize matching visits when two tabs open at once.
       if (navigator.locks?.request) {
         navigator.locks.request(storageKey, record).catch(() => {});
@@ -83,7 +86,8 @@
       if (!allowed()) return;
       if (document.prerendering) document.addEventListener('prerenderingchange', visit, {once:true});
       else visit();
-      document.addEventListener('rp:tool-start', visit);
+      recordActivity = visit;
+      document.addEventListener('visibilitychange', visit);
       window.addEventListener('pageshow', e => { if (e.persisted) visit(); });
     };
   }
@@ -96,6 +100,9 @@
     function count(signal, eventName) {
       let counted = false;
       const emit = () => {
+        // Refresh the inactivity window on subsequent uses, keeping the
+        // documented one event per action per page load. Never inspect payloads.
+        recordActivity?.();
         if (counted || !allowed()) return;
         counted = true;
         tag('event', eventName, {send_to: id, content_group: page});

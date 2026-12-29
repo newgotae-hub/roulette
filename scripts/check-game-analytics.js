@@ -9,9 +9,28 @@ const js = name => new vm.Script(read('assets/js/' + name + '.js'), {filename: n
 const route = js('pick-language'), analytics = js('pick-analytics');
 const id = 'G-9415RVEK2W';
 function visit(url, lang, opts = {}) {
-  const scripts = [], listeners = {};
+  const scripts = [], listeners = {}, bindings = new Map();
+  // The loader and the installed script can listen to the same signal at once.
+  function add(name,fn,options){
+    const handlers=bindings.get(name)||new Map();
+    handlers.set(fn,!!options?.once);
+    bindings.set(name,handlers);
+    listeners[name]=arg=>{
+      for(const [callback,once] of [...handlers]){
+        if(!handlers.has(callback))continue;
+        if(once)remove(name,callback);
+        callback(arg);
+      }
+    };
+  }
+  function remove(name,fn){
+    const handlers=bindings.get(name);
+    handlers?.delete(fn);
+    if(!handlers?.size){bindings.delete(name);delete listeners[name]}
+  }
   let loader, gaTag, pageshow;
   const document = {
+    visibilityState:opts.hidden?'hidden':'visible',
     prerendering: !!opts.prerendering, documentElement: {lang, getAttribute: () => null},
     body: {getAttribute: key => key==='data-clarity-mask'&&!opts.unmasked?'true':null},
     head: {appendChild: element => {
@@ -22,8 +41,8 @@ function visit(url, lang, opts = {}) {
     referrer: opts.direct ? '' : 'https://example.org/private?name=PRIVATE',
     createElement: () => ({}),
     querySelector: selector => scripts.some(src => selector.includes(src)),
-    addEventListener: (name, fn) => {listeners[name] = fn;},
-    removeEventListener: (name,fn) => {if(!fn||listeners[name]===fn)delete listeners[name];}
+    addEventListener:add,
+    removeEventListener:remove
   };
   const context = vm.createContext({
     document, URL, location: new URL(url), navigator: {languages:[lang], ...opts},
@@ -35,11 +54,11 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event15')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event16')) {
     const poison=new Proxy({},{get(){throw Error('Read a private early event')}});
     for (const key of opts.early || []) {
       listeners[key](poison);
-      listeners[key](poison);
+      listeners[key]?.(poison); // A once-only early listener may already have been removed.
     }
     document.currentScript=loader;
     analytics.runInContext(context);
@@ -277,6 +296,64 @@ assert.deepEqual(delayed.hits(),[]);
 delayed.context.document.prerendering=false;delayed.listeners.prerenderingchange();
 assert.equal(delayed.hits()[0].rp_wheel_returns,1);
 console.log({wheelVisitPaths:visits,gapMinutes:30,windowDays:90});
+
+const activityCases=[];
+for(const locale of require('./legal-shared').ALL_LOCALES){
+  const prefix=locale==='ko'?'':locale+'/';
+  for(const slug of tracked){
+    const url=prefix+(slug==='wheel'?'':slug+'/');
+    set.clear();
+    const hidden=measure(url,locale,{hidden:true});
+    hidden.pageshow({persisted:true});
+    assert.deepEqual(hidden.hits(),[],url+' unseen background tab');
+    assert.equal(set.size,0);
+    now+=31*minute;
+    hidden.context.document.visibilityState='visible';
+    hidden.listeners.visibilitychange();
+    hidden.listeners['rp:tool-start']();
+    assert.deepEqual(hidden.hits().map(e=>e.rp_wheel_returns),[0],url+' initial foreground');
+    // A passive background completion does not open a new visible visit.
+    hidden.context.document.visibilityState='hidden';
+    hidden.listeners.visibilitychange();
+    now+=31*minute;
+    hidden.listeners['rp:tool-result']();
+    assert.equal(hidden.hits().length,1);
+    hidden.context.document.visibilityState='visible';
+    hidden.listeners.visibilitychange();
+    hidden.pageshow({persisted:true});
+    assert.deepEqual(hidden.hits().map(e=>e.rp_wheel_returns),[0,1],url+' restored tab');
+    const signal=slug==='food-wheel'?'rp:wheel-menu':slug==='color-wheel'?'rp:wheel-palette':
+      slug==='country-wheel'?'rp:wheel-country':slug==='weighted-wheel'?'rp:wheel-copy-link':'rp:wheel-paste';
+    const poison=new Proxy({},{get(){throw Error('Unexpected user data access')}});
+    now+=20*minute;hidden.listeners[signal](poison);
+    now+=20*minute;hidden.listeners['rp:tool-start'](poison);
+    now+=20*minute;hidden.listeners[signal](poison);
+    assert.equal(hidden.hits().length,2,url+' active without a 30 minute gap');
+    now+=30*minute;hidden.listeners[signal](poison);
+    assert.deepEqual(hidden.hits().map(e=>e.rp_wheel_returns),[0,1,1],url+' feature-only return');
+    // Visits span tabs. Starts, results and successful actions stay once per document.
+    assert.equal(Array.from(hidden.queue).filter(a=>a[0]==='event'&&a[1]!=='wheel_visit').length,3);
+    assert.deepEqual(JSON.parse(set.get(marker)),{[slug]:now});
+    activityCases.push(url);
+  }
+}
+set.clear();
+const noConsent=measure('food-wheel/','ko',{hidden:true});
+noConsent.context.document.visibilityState='visible';
+noConsent.context['ga-disable-'+id]=true;
+noConsent.listeners.visibilitychange();
+noConsent.listeners['rp:wheel-menu']();
+assert.equal(set.size,0);
+assert.equal(noConsent.hits().length,0);
+const pending=[];
+const active=measure('en/','en',{locks:{request(key,fn){assert.equal(key,marker);pending.push(fn);return Promise.resolve()}}});
+active.context.document.visibilityState='hidden';pending.shift()();
+assert.equal(set.size,0);
+active.context.document.visibilityState='visible';
+active.listeners.visibilitychange();pending.shift()();
+assert.equal(active.hits().length,1);
+console.log({wheelActivityPaths:activityCases.length});
+
 
 // Model both orders (feature before/after the analytics loader) on every
 // localized wheel. A denied or failed operation does not add a queued event.

@@ -73,7 +73,7 @@
       (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix))) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event15';
+    analytics.src = '/assets/js/pick-analytics.js?v=event16';
     // A receiving tool can finish its local import before this async module arrives.
     // Preserve only which fixed milestones happened. Never queue DOM events or data.
     if (!/^(?:party|games|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix)) {

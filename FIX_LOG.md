@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Align wheel return counts with visible use
+
+- Wait for the first visible tab before recording wheel_visit. Recheck visibility after the cross-tab lock and use the existing fixed activity signals to refresh the 30-minute inactivity window. Keep milestones once per document, the 90-day horizon and all privacy and QA exclusions. No new identifiers, event names or payload fields.
+- Reproduced an unseen-tab false visit. Added multiple-listener coverage for 162 routes and verified 1,728 feature cases. In Chrome the real spin and weekly menu events passed 216 checks against an offline tag stub in all languages. In 1,026 HTML files and two generators only the version of the shared language loader changed.
+
 ### Show lunch and dinner choices directly on the food wheel
 
 - Name both starter lunch sets and add a direct dinner or lunch switch next to Excel. Use dish and restaurant prompts, keep shared set numbers stable, allow applying an example, and avoid repeating dinner counts in the five-day menu.
