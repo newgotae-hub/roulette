@@ -101,11 +101,6 @@ function build(lang,{titles,copy}) {
     const dir=games+folder.name+'/';
     if(fs.existsSync(file(dir)))write(dir,read(dir));
   }
-  for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){
-    const url=base+dir+'/';
-    const page=preview(read(url));
-    write(url,dir==='guides'||dir.startsWith('guides/')?require('./guide-tool-links').enhance(page,lang,dir.split('/')[1]):page);
-  }
   const source=version(require('./party-report').addReport(require('./column-dialog').columnPrompt(links(preview(read(party)),lang),lang),lang));
   write(party,source);
   Object.entries(routes).forEach(([key,slug],i)=>{
@@ -167,8 +162,14 @@ function build(lang,{titles,copy}) {
     if(i===4||i===5)page=require('./chance-panel').add(page,lang,i===4);
     if(i===1||i===3)page=require('./activity-guide').enhance(page,lang,i===1?'draw':'quiz');
     if(i<=2)page=require('./tool-reading').refine(page,lang,i);
+    if(i===0)page=require('./wheel-catalog').build(page,lang,write,meta);
     write(dir,page);
   });
+  for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){
+    const url=base+dir+'/';
+    const page=preview(read(url));
+    write(url,dir==='guides'||dir.startsWith('guides/')?require('./guide-tool-links').enhance(page,lang,dir.split('/')[1]):page);
+  }
 }
 module.exports={links,stripLinks,preview,gallery,version};
 if(require.main===module)for(const [lang,words] of Object.entries(content))build(lang,words);

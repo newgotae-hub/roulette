@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="it" data-third-party="ads">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-1010168647313500">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js?v=5576d778d9"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://flagcdn.com">
+    <title>Ruota dei paesi | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://randomly-pick.com/it/country-wheel/"><!--rp-search--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/it/"},{"@type":"ListItem","position":2,"name":"Ruota dei paesi","item":"https://randomly-pick.com/it/country-wheel/"}]}</script><!--/rp-search-->
+    <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/country-wheel/">
+    <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/country-wheel/">
+    <link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/country-wheel/">
+    <link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/country-wheel/">
+    <link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/country-wheel/">
+    <link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/country-wheel/">
+    <link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/country-wheel/">
+    <link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/country-wheel/">
+    <link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/country-wheel/">
+    <link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/country-wheel/">
+    <link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/country-wheel/">
+    <link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/country-wheel/">
+    <link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/country-wheel/">
+    <link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/country-wheel/">
+    <link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/country-wheel/">
+    <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/country-wheel/">
+    <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/country-wheel/">
+    <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/country-wheel/">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/country-wheel/">
+    <meta id="meta-og-title" property="og:title" content="Ruota dei paesi | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://randomly-pick.com/it/country-wheel/">
+    <meta property="og:site_name" content="Randomly Pick">
+    <meta property="og:image" content="https://randomly-pick.com/og/og-it.svg">
+    <meta property="og:image:alt" content="Randomly Pick roulette preview image">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="meta-twitter-title" name="twitter:title" content="Ruota dei paesi | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.">
+    <meta name="twitter:image" content="https://randomly-pick.com/og/og-it.svg">
+    <style>
+      html.i18n-pending body { visibility: hidden; }
+    </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ruota dei paesi",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.",
+  "inLanguage": "it",
+  "url": "https://randomly-pick.com/it/country-wheel/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+  <link rel="stylesheet" href="/assets/css/pick-base.css">
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --line: #e2e8f0;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --accent: #0f172a;
+            --wheel-a: #f8fafc;
+            --wheel-b: #e2e8f0;
+            --winner: #16a34a;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 20%, #ffffff 0%, var(--bg) 45%, #eef2f7 100%);
+        }
+
+        #wheel {
+            transition: transform 4800ms cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        #wheel-shadow {
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        #confetti-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 45;
+        }
+
+        .powder-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            animation: powderBurst 900ms cubic-bezier(0.18, 0.84, 0.3, 1) forwards;
+            animation-delay: var(--delay, 0ms);
+            background: var(--color, #cbd5e1);
+        }
+
+        @keyframes powderBurst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            18% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(
+                    calc(-50% + var(--tx, 0px)),
+                    calc(-50% + var(--ty, 0px))
+                ) scale(1.15) rotate(360deg);
+            }
+        }
+
+        .fullscreen-hint-pop {
+            animation: hintPopIn 260ms ease-out, hintBob 1.9s ease-in-out 260ms infinite;
+        }
+
+        @keyframes hintPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(6px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes hintBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+    </style>
+
+    <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=110dc8be57">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/it.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"><!--wheels--><link rel="stylesheet" href="/assets/css/wheel-library.css?v=876d26b711"><!--/wheels--></head>
+<body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
+
+
+    <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 min-w-8 min-h-8 aspect-square shrink-0 bg-slate-900 text-white rounded-lg flex items-center justify-center font-semibold text-lg tracking-tighter">
+                        <span>R</span><span style="display:inline-block;font-size:1.18em;line-height:1;transform:translateX(1.4px) translateY(-0.2px);">.</span>
+                    </div>
+                    <span class="text-base font-semibold tracking-tight text-slate-900">Randomly Pick</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a id="nav-spin" href="/it/" class="text-sm font-medium text-slate-900">Ruota</a>
+                    <a id="nav-lotto" href="/it/luckydraw/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Sorteggio</a>
+                    <a id="nav-history" href="/it/ladder/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Scala</a>
+                    <a id="nav-team" href="/it/team-generator/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Squadre</a>
+                    <a id="nav-coin" href="/it/coinflip/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Moneta</a>
+                    <a id="nav-dice" href="/it/dice/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Dadi</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+                            <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+                            <span id="fullscreen-label">Schermo intero</span>
+                        </button>
+                        <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
+                            <span id="fullscreen-hint-text">Tocca Schermo intero per la modalità focus.</span>
+                            <span class="absolute -top-1.5 right-4 w-3 h-3 bg-slate-900 rotate-45"></span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Cambia lingua">
+                            <span id="lang-button-label">Lingua</span>
+                            <img id="lang-current-flag" src="https://flagcdn.com/w20/it.png" alt="Italiano" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
+                            <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Cerca lingua">
+                            <div id="lang-list" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section data-rp-old-nav class="md:hidden relative border-b border-slate-200/70 bg-white/90 backdrop-blur">
+        <div class="px-4 py-2 overflow-x-auto hide-scrollbar">
+            <nav class="flex items-center gap-2 min-w-max">
+                <a href="/it/" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">Ruota</a>
+                <a href="/it/luckydraw/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Lotto</a>
+                <a href="/it/ladder/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Scala</a>
+                <a id="mnav-team" href="/it/team-generator/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Squadre</a>
+                <a href="/it/coinflip/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Moneta</a>
+                <a href="/it/dice/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Dadi</a>
+                <button id="lang-trigger-mobile" type="button" aria-label="Cambia lingua" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600">
+                    <img id="lang-current-flag-mobile" src="https://flagcdn.com/w20/it.png" alt="Italiano" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                </button>
+
+            </nav>
+        </div>
+
+        <div id="lang-menu-mobile" class="hidden fixed right-4 top-14 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2" style="z-index:2147483647">
+                <input id="lang-search-mobile" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Cerca lingua">
+                <div id="lang-list-mobile" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+            </div>
+    </section>
+
+    <main class="flex-grow flex flex-col">
+        <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Ruota dei paesi</h1>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.</p>
+        </section>
+
+        <!--wheels--><div id="wc-tools" class="wc-purpose"><details id="wc-menu"><summary>Altre ruote<svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-down"/></svg></summary><nav aria-label="Altre ruote"><a href="/it/" title="Ruota dei nomi">Nomi</a><a href="/it/yes-no-wheel/" title="Ruota del sì o no">Sì o no</a><a href="/it/number-wheel/" title="Ruota dei numeri casuali">Numeri</a><a href="/it/food-wheel/" title="Ruota del pranzo">Pranzo</a><a href="/it/student-picker/" title="Ruota degli alunni">Alunni</a><a href="/it/color-wheel/" title="Ruota dei colori casuali">Colori</a><a href="/it/country-wheel/" title="Ruota dei paesi" aria-current="page">Paesi</a><a href="/it/challenge-wheel/" title="Ruota delle sfide">Sfide</a></nav></details><select id="wc-variant" aria-label="Ruota dei paesi"><option value="0">Tutti</option><option value="1">Asia</option><option value="2">Europa</option><option value="3">Africa</option><option value="4">America del Nord</option><option value="5">America del Sud</option><option value="6">Oceania</option></select><button id="wc-library" type="button" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Le mie ruote</span></button></div><!--/wheels--><section id="roulette" class="rp-wheel-layout"></section>
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Usa questo elenco in un altro strumento"><a href="/it/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Ruota ponderata</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/it/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Presentazioni</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section class="wc-examples" data-adsense-content="wheel"><h2>Ruota dei paesi</h2><p>Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.</p><details><summary>Asia <bdi>(48)</bdi></summary><div class="wc-set">Afghanistan · Arabia Saudita · Armenia · Azerbaigian · Bahrein · Bangladesh · Bhutan · Brunei · Cambogia · Cina · Cipro · Corea del Nord · Corea del Sud · Emirati Arabi Uniti · Filippine · Georgia · Giappone · Giordania · India · Indonesia · Iran · Iraq · Israele · Kazakistan · Kirghizistan · Kuwait · Laos · Libano · Malaysia · Maldive · Mongolia · Myanmar (Birmania) · Nepal · Oman · Pakistan · Qatar · Singapore · Siria · Sri Lanka · Tagikistan · Territori Palestinesi · Thailandia · Timor Est · Turchia · Turkmenistan · Uzbekistan · Vietnam · Yemen</div></details><details><summary>Europa <bdi>(44)</bdi></summary><div class="wc-set">Albania · Andorra · Austria · Belgio · Bielorussia · Bosnia ed Erzegovina · Bulgaria · Cechia · Città del Vaticano · Croazia · Danimarca · Estonia · Finlandia · Francia · Germania · Grecia · Irlanda · Islanda · Italia · Lettonia · Liechtenstein · Lituania · Lussemburgo · Macedonia del Nord · Malta · Moldavia · Monaco · Montenegro · Norvegia · Paesi Bassi · Polonia · Portogallo · Regno Unito · Romania · Russia · San Marino · Serbia · Slovacchia · Slovenia · Spagna · Svezia · Svizzera · Ucraina · Ungheria</div></details><details><summary>Africa <bdi>(54)</bdi></summary><div class="wc-set">Algeria · Angola · Benin · Botswana · Burkina Faso · Burundi · Camerun · Capo Verde · Ciad · Comore · Congo - Kinshasa · Congo-Brazzaville · Costa d’Avorio · Egitto · Eritrea · Eswatini · Etiopia · Gabon · Gambia · Ghana · Gibuti · Guinea · Guinea Equatoriale · Guinea-Bissau · Kenya · Lesotho · Liberia · Libia · Madagascar · Malawi · Mali · Marocco · Mauritania · Mauritius · Mozambico · Namibia · Niger · Nigeria · Repubblica Centrafricana · Ruanda · São Tomé e Príncipe · Senegal · Seychelles · Sierra Leone · Somalia · Sud Sudan · Sudafrica · Sudan · Tanzania · Togo · Tunisia · Uganda · Zambia · Zimbabwe</div></details><details><summary>America del Nord <bdi>(23)</bdi></summary><div class="wc-set">Antigua e Barbuda · Bahamas · Barbados · Belize · Canada · Costa Rica · Cuba · Dominica · El Salvador · Giamaica · Grenada · Guatemala · Haiti · Honduras · Messico · Nicaragua · Panama · Repubblica Dominicana · Saint Kitts e Nevis · Saint Lucia · Saint Vincent e Grenadine · Stati Uniti · Trinidad e Tobago</div></details><details><summary>America del Sud <bdi>(12)</bdi></summary><div class="wc-set">Argentina · Bolivia · Brasile · Cile · Colombia · Ecuador · Guyana · Paraguay · Perù · Suriname · Uruguay · Venezuela</div></details><details><summary>Oceania <bdi>(14)</bdi></summary><div class="wc-set">Australia · Figi · Isole Marshall · Isole Salomone · Kiribati · Micronesia · Nauru · Nuova Zelanda · Palau · Papua Nuova Guinea · Samoa · Tonga · Tuvalu · Vanuatu</div></details><p>Link e codice aprono la ruota iniziale senza le tue modifiche o i risultati.</p></section><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Come usare la ruota</h2>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">Inserisci i nomi</h3>
+                        <p id="guide-step1-body" class="mt-2 text-sm text-slate-600">Incolla un elenco da Excel oppure scegli “Aggiungi numeri” quando l’elenco è vuoto. Seleziona da 1 a 30 e inserisci 4, 8-10 tra i numeri da escludere. Ne rimarranno 26.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">Estrai uno o più nomi</h3>
+                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">Per un solo vincitore, gira la ruota una volta. Per assegnare un primo premio e tre secondi premi, attiva “Estrazione per premio” in “Giri in serie” e inserisci prima 1 e poi 3. Ogni nome può vincere una sola volta per serie.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">Copiare o salvare i risultati</h3>
+                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">Nei risultati della serie, «Copia nomi» copia solo i vincitori della serie in ordine di estrazione. Per includere le estrazioni precedenti, copia i nomi o scarica il file Excel dalla cronologia.</p>
+                    </article>
+                </div><!--wheel-file-help--><section class="rpf-help"><h3>Riutilizzare un elenco o riprendere un’estrazione</h3><p>Prima del primo giro, usa Salva o apri per salvare solo l’elenco. Durante una pausa includi anche i vincitori per riprendere senza chi è già stato escluso. Il file ripristina i duplicati, l’esclusione automatica, la durata e i colori. L’audio mantiene l’impostazione attuale.</p></section><!--/wheel-file-help-->
+                <div class="mt-8">
+                    <h3 id="faq-title" class="text-base font-semibold text-slate-900">FAQ</h3>
+                    <details class="mt-3 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Quali formati di input sono supportati?</summary>
+                        <p id="faq1-a" class="mt-2 text-sm text-slate-600">Scrivi un nome per riga o incolla una cella di Excel per persona. Per “Anna Riva, Luca Sala” scegli “Separa nomi” e poi “Virgole o punti e virgola”. Verifica che l’anteprima mostri due persone. Aggiungi un numero per distinguere gli omonimi.</p>
+                    </details>
+
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">Posso aprire i risultati in Excel?</summary>
+                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">Controlla l’ordine e l’ora delle estrazioni nella cronologia. Salva in Excel per conservare gli zeri iniziali di numeri come 007. Puoi anche scaricare un CSV.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">Cosa succede se interrompo la serie?</summary>
+                        <p id="faq4-a" class="mt-2 text-sm text-slate-600">Al termine del giro in corso vedrai i vincitori in ordine. Scegli “Riprendi l’estrazione” nei risultati per iniziare il giro successivo senza chi ha già vinto.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq5-q" class="cursor-pointer text-sm font-medium text-slate-900">Come riutilizzo lo stesso elenco?</summary>
+                        <p id="faq5-a" class="mt-2 text-sm text-slate-600">Dopo aver escluso un vincitore, scegli «Ripristina elenco» sopra i nomi o nei risultati della serie. La cronologia resta invariata. Ripristina l’elenco prima di modificarlo.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq6-q" class="cursor-pointer text-sm font-medium text-slate-900">Come cambiano le probabilità se ripeto un nome?</summary>
+                        <p id="faq6-a" class="mt-2 text-sm text-slate-600">Con i duplicati attivi, le partecipazioni dello stesso nome formano un solo spicchio. Con 2 su 4, il nome occupa metà ruota e ha il 50% di probabilità di uscire al primo giro. Nel giro singolo la rimozione automatica toglie una partecipazione. In serie si eliminano tutte quelle del vincitore. Anche dopo un solo giro puoi eliminare tutte le voci con il nome del vincitore dalla finestra del risultato.</p>
+                    </details>
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq8-q" class="cursor-pointer text-sm font-medium text-slate-900">Come vengono gestiti i miei dati?</summary>
+                        <p id="faq8-a" class="mt-2 text-sm text-slate-600">I dati restano nel browser e non vengono inviati a server esterni.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- adsense-content-start -->
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Perché un nome ripetuto occupa più spazio</h2>
+          <p>Inserisci Anna, Anna e Luca. Con i duplicati attivi, Anna ha 2 possibilità su 3 di vincere al primo giro. Senza duplicati ne ha 1 su 2. Se ci sono due persone di nome Anna, aggiungi il cognome di ciascuna nella stessa cella di Excel del nome.</p>
+        </div>
+        <nav class="rp-reading-links" aria-label="Guide correlate">
+          <h2><a href="/it/guides/">Guide correlate<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/it/guides/which-random-tool-to-use/">Quale strumento casuale conviene usare</a></li><li><a href="/it/guides/fair-random-draw/">Come gestire un sorteggio casuale corretto</a></li><li><a href="/it/guides/classroom-random-picker/">Come usare i selettori casuali in classe</a></li></ul>
+        </nav>
+      </div>
+    </section>
+    <!-- adsense-content-end -->
+  <!--draw-links--><details class="rp-related"><summary>Altri strumenti e giochi</summary><nav class="draw-links" aria-label="Giochi a sorte"><a href="/it/party/">Giochi a sorte</a><a href="/it/pinball-picker/">Sorteggio con biglie</a><a href="/it/random-group-game/">Gruppi casuali</a><a href="/it/duck-race/">Gara di paperelle</a><a href="/it/random-order/">Ordine casuale</a><a href="/it/circle-escape/">Corsa delle bandiere</a><a href="/it/marble-race/">Gara di biglie con nomi</a><a href="/it/seating-chart/">Generatore di posti in classe</a><a href="/it/bracket-maker/">Crea un tabellone per tornei</a><a href="/it/round-robin/">Girone</a><a href="/it/bingo-card-generator/">Bingo</a><a href="/it/presentation-order/">Presentazioni</a><a href="/it/weighted-wheel/">Ruota ponderata</a><a href="/it/classroom-jobs/">Incarichi</a><a href="/it/group-stage/">Fase a gironi</a><a href="/it/raffle-tickets/">Biglietti numerati</a><a href="/it/team-scoreboard/">Tabellone</a><a data-reading-tool href="/it/luckydraw/">Generatore di numeri casuali</a><a data-reading-tool href="/it/ladder/">Sorteggio con scale</a><a data-reading-tool href="/it/team-generator/">Squadre casuali</a><a data-reading-tool href="/it/coinflip/">Testa o croce online</a><a data-reading-tool href="/it/dice/">Dadi online</a></nav></details><!--/draw-links--></main>
+
+    <footer class="border-t border-slate-200/60 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Tutti i diritti riservati.</span>
+                    <a href="/it/about/" class="text-xs text-slate-500">Creato da Juntae Ko</a>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <a id="footer-terms" href="/it/terms/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Termini di servizio</a>
+                <a id="footer-privacy" href="/it/privacy/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Informativa sulla privacy</a>
+        <a id="footer-about" href="/it/about/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Chi siamo</a>
+                <a id="footer-contact" href="/it/contact/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Contatti</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Crea scorciatoia</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Crea scorciatoia</h2></div>
+<p>L’app si apre sulla ruota. Sui dispositivi compatibili, tieni premuta l’icona per accedere agli altri strumenti.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Per aprire gli strumenti serve una connessione a internet. La scorciatoia non contiene elenchi né risultati.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Chiudi</button><button id="rp-install-now" type="button" hidden>Installa app</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Premi {key} per aggiungere questo strumento ai preferiti.","ios":"In Safari tocca Condividi, quindi Aggiungi alla schermata Home.","mobile":"Nel menu del browser cerca Aggiungi a schermata Home o Installa app."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
+
+    <script src="/assets/js/random.js"></script>
+    <script type="application/json" id="rp-copy">{"title":"Ruota dei paesi","metaDescription":"Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.","metaOgTitle":"Ruota dei paesi","metaOgDescription":"Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.","metaTwitterTitle":"Ruota dei paesi","metaTwitterDescription":"Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.","navSpin":"Ruota","navLotto":"Sorteggio","navHistory":"Scala","navCoin":"Moneta","navDice":"Dadi","navGuide":"Guida","languageButton":"Lingua","languageSearchPh":"Cerca lingua","spinButtonLabel":"Avvia","heroTitle":"Ruota dei paesi","heroSubtitle":"Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.","rosterTitle":"Opzioni","resetLabel":"Reimposta","applyLabel":"Applica","autoExcludeLabel":"Rimuovi dopo il giro","allowDuplicatesLabel":"Consenti duplicati","soundLabel":"Effetti audio","durationLabel":"Durata rotazione","historyTitle":"Risultati","exportLabel":"Esporta CSV","guideTitle":"Come usare la ruota","guideStep1Title":"Inserisci i nomi","guideStep1Body":"Incolla un elenco da Excel oppure scegli “Aggiungi numeri” quando l’elenco è vuoto. Seleziona da 1 a 30 e inserisci 4, 8-10 tra i numeri da escludere. Ne rimarranno 26.","guideStep2Title":"Estrai uno o più nomi","guideStep2Body":"Per un solo vincitore, gira la ruota una volta. Per assegnare un primo premio e tre secondi premi, attiva “Estrazione per premio” in “Giri in serie” e inserisci prima 1 e poi 3. Ogni nome può vincere una sola volta per serie.","guideStep3Title":"Copiare o salvare i risultati","guideStep3Body":"Nei risultati della serie, «Copia nomi» copia solo i vincitori della serie in ordine di estrazione. Per includere le estrazioni precedenti, copia i nomi o scarica il file Excel dalla cronologia.","faqTitle":"FAQ","faq1Q":"Quali formati di input sono supportati?","faq1A":"Scrivi un nome per riga o incolla una cella di Excel per persona. Per “Anna Riva, Luca Sala” scegli “Separa nomi” e poi “Virgole o punti e virgola”. Verifica che l’anteprima mostri due persone. Aggiungi un numero per distinguere gli omonimi.","faq4Q":"Cosa succede se interrompo la serie?","faq4A":"Al termine del giro in corso vedrai i vincitori in ordine. Scegli “Riprendi l’estrazione” nei risultati per iniziare il giro successivo senza chi ha già vinto.","faq5Q":"Come riutilizzo lo stesso elenco?","faq5A":"Dopo aver escluso un vincitore, scegli «Ripristina elenco» sopra i nomi o nei risultati della serie. La cronologia resta invariata. Ripristina l’elenco prima di modificarlo.","faq6Q":"Come cambiano le probabilità se ripeto un nome?","faq6A":"Con i duplicati attivi, le partecipazioni dello stesso nome formano un solo spicchio. Con 2 su 4, il nome occupa metà ruota e ha il 50% di probabilità di uscire al primo giro. Nel giro singolo la rimozione automatica toglie una partecipazione. In serie si eliminano tutte quelle del vincitore. Anche dopo un solo giro puoi eliminare tutte le voci con il nome del vincitore dalla finestra del risultato.","faq8Q":"Come vengono gestiti i miei dati?","faq8A":"I dati restano nel browser e non vengono inviati a server esterni.","footerTerms":"Termini di servizio","footerPrivacy":"Informativa sulla privacy","footerContact":"Contatti","textareaPlaceholder":"Incolla da Excel o scrivi un nome per riga.","bannerReady":"Applica la lista e premi SPIN per iniziare.","count":"Opzioni · {count}","seconds":"{value}s","wheelEmptyTitle":"Inserisci partecipanti","wheelEmptySub":"Digita o incolla i nomi a sinistra","historyEmpty":"Nessun risultato per ora.","historyDeleteAria":"Rimuovi voce storico","resetDone":"La lista è stata reimpostata.","needAtLeastOne":"Inserisci almeno un partecipante.","applied":"{count} voci applicate. Premi SPIN per iniziare.","noParticipants":"Inserisci un nome o incolla un elenco.","spinning":"Estrazione in corso...","winner":"{name}","noExport":"Non ci sono dati da esportare.","fullscreenHint":"Tocca Schermo intero per la modalità focus.","fullscreen":"Schermo intero","fullscreenExit":"Esci da schermo intero","fullscreenUnsupported":"Il fullscreen non è supportato in questo browser.","fullscreenFailed":"Impossibile attivare il fullscreen.","undoRecord":"Annulla","duplicateManual":"Se ne togli una, a questo nome ne restano {same}.","duplicateAuto":"Questo nome ha {same} delle {count} partecipazioni rimaste.","onlySame":"Le {count} partecipazioni rimaste sono tutte dello stesso nome.","series":{"title":"Giri in serie","count":"Numero di vincitori","rule":"Ogni giro sceglie una persona. Prima del giro successivo vengono rimossi tutti gli spicchi con il nome estratto.","stop":"Ferma","stopping":"Stop dopo questo giro","restore":"Ripristina elenco","excel":"Salva questa estrazione in Excel","pause":"Fai una pausa dopo ogni estrazione","next":"Prossima estrazione","finish":"Termina qui","resume":"Riprendi l’estrazione","review":"Ultima serie di estrazioni","restoreSeries":"Ripristina l’elenco precedente a questa serie"},"faq3Q":"Posso aprire i risultati in Excel?","faq3A":"Controlla l’ordine e l’ora delle estrazioni nella cronologia. Salva in Excel per conservare gli zeri iniziali di numeri come 007. Puoi anche scaricare un CSV.","odds":["Probabilità al prossimo giro","Cerca un nome","Opzioni","Biglietti","Probabilità","Nessun nome trovato.","Mostra altri","Tocca uno spicchio per vedere il nome","Solo nomi ripetuti","{n} volte nella lista"],"clearLog":["Svuota cronologia","Eliminare tutti i risultati ({n})? La lista attuale resterà invariata."],"historyScope":"La copia e il salvataggio includono tutti i vincitori.","previousSlice":"Indietro","nextSlice":"Avanti","undoPaste":"Annulla incolla","matchesOnly":"Copia e salva solo i risultati","excludeName":"Rimuovi tutte le voci con questo nome ({n})","locate":"Trova nell’elenco","enlarge":"Ingrandisci solo la ruota","exactMatch":"Corrispondenza esatta","revealSpin":"Vedi risultato","trial":["Prova","Gira con i nomi di esempio","Questo giro di prova non viene salvato nella cronologia.","Inserisci la mia lista","Incolla la lista da Excel o seleziona “Prova” per fare un giro di prova.","Copia link alla ruota {range}"]}</script>
+<nav aria-label="Strumenti correlati" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
+    <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Strumenti correlati</strong>
+    <a href="/it/" style="margin-right:12px">Ruota</a>
+    <a href="/it/luckydraw/" style="margin-right:12px">Sorteggio</a>
+    <a href="/it/ladder/" style="margin-right:12px">Scala</a>
+    <a href="/it/coinflip/" style="margin-right:12px">Moneta</a>
+    <a href="/it/dice/">Dadi</a>
+  </nav>
+  <script src="/assets/js/pick-paste.js?v=08c35c83b3"></script>
+  <script type="application/json" id="rp-directory">{"labels":{"search":"Cerca strumenti","empty":"Nessun risultato. Prova un’altra parola.","events":"Eventi e lezioni","find":"Scegli uno strumento","odds":"Probabilità di vincita","schedule":"Scaletta estrazione","records":"Consegna premi","pairs":"Rotazione coppie","time":"Durata del torneo","balance":"Equilibrio squadre","qr":"Avviso con codice QR"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Ruota dei nomi","luckydraw":"Generatore di numeri casuali","ladder":"Sorteggio con scale","team-generator":"Squadre casuali","coinflip":"Testa o croce online","dice":"Dadi online","seating-chart":"Generatore di posti in classe","bracket-maker":"Crea un tabellone per tornei","round-robin":"Generatore di calendario e classifica del girone","bingo-card-generator":"Generatore di cartelle per bingo con estrazione","presentation-order":"Sorteggio dell’ordine di presentazione con timer","weighted-wheel":"Ruota della fortuna con probabilità personalizzate","classroom-jobs":"Crea la tabella degli incarichi in classe","group-stage":"Sorteggio dei gironi e calendario delle partite","raffle-tickets":"Crea biglietti per la lotteria numerati con matrice in PDF","team-scoreboard":"Tabellone segnapunti per squadre con timer per quiz","find":"Quale strumento di estrazione usare per il tuo gruppo?","odds":"Calcolo delle probabilità di vincita e regole per un’estrazione equa","schedule":"Scaletta dell’estrazione e lista di controllo","records":"Elenco vincitori e consegna premi","pairs":"Generatore di coppie casuali a rotazione per la classe","time":"Quanto dura un torneo a eliminazione o un girone all’italiana?","balance":"Equilibrare le squadre con uno scambio","qr":"Guide per lezioni ed eventi e locandine con codici QR","party":"Sorteggio con biglie Gruppi casuali Gara di paperelle Ordine casuale Corsa delle bandiere Gara di biglie con nomi"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
+  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gestisci vincitori" data-href="/it/guides/winner-records/#records" data-blocked="Consenti al sito di salvare dati per trasferire i risultati." data-limit="Controlla codici e colonne. Massimo 20.000 righe."></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
+<button type="button" id="rpf-toggle" aria-haspopup="dialog" aria-controls="rpf-dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Salva o apri</span></button>
+<dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="Cambiando lingua potresti perdere l’elenco e la cronologia. Continuare?">
+<div class="rp-dialog-top"><h2 id="rpf-title">Salva o apri</h2><button type="button" class="rp-close" id="rpf-close" aria-label="Chiudi"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="rpf-controls">
+<dl class="rpf-counts"><div><dt>Partecipanti</dt><dd id="rpf-count"></dd></div><div><dt>Storico vincitori</dt><dd id="rpf-wins"></dd></div></dl>
+<button type="button" id="rpf-roster" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Salva solo l’elenco attuale</span></button>
+<button type="button" id="rpf-all" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Salva elenco e vincitori</span></button>
+<p>Il file JSON salvato sul dispositivo contiene nomi. Può essere modificato e non prova l’esito di un’estrazione.</p>
+<button type="button" id="rpf-browse" class="rp-primary"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Apri file della ruota</span></button>
+<input id="rpf-file" type="file" hidden accept=".json,application/json">
+</div>
+<div id="rpf-preview" hidden>
+<dl class="rpf-counts"><div><dt>Partecipanti</dt><dd id="rpf-next-count"></dd></div><div><dt>Storico vincitori</dt><dd id="rpf-next-wins"></dd></div></dl>
+<div id="rpf-sample" data-clarity-mask="true"></div>
+<p id="rpf-warning">L’elenco e la cronologia attuali saranno sostituiti. Se il file contiene solo l’elenco, la cronologia verrà cancellata.</p>
+<button type="button" id="rpf-apply" class="rp-primary" aria-describedby="rpf-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Continua con questo file</span></button>
+<button type="button" id="rpf-cancel" ><span>Chiudi</span></button>
+</div>
+<p id="rpf-error" role="alert" hidden data-invalid="Scegli un file JSON salvato con questa ruota. L’elenco e la cronologia restano invariati." data-limit="Limite di 4 MB, 10.000 voci e 10.000 risultati. Abbrevia le voci troppo lunghe."></p>
+</dialog>
+</template><script src="/assets/js/wheel-file.js?v=6cc49bdfbc"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"it","tiers":{"skip":"La prima riga è un’intestazione","open":"Estrazione per premio","invalid":"Compila da 1 a 40 righe con un nome e un numero intero maggiore di zero per ciascun premio.","short":"I biglietti rimasti non bastano. Riduci il numero di vincitori.","first":"1° premio","second":"2° premio","prize":"Premio","count":"Persone","del":"Elimina","sheet":"Incolla due colonne da Excel con il nome del premio e il numero di vincitori.","add":"Aggiungi premio","total":"Vincitori / biglietti rimasti"},"range":{"open":"Aggiungi numeri","use":"Usa questi numeri","first":"Primo numero","last":"Ultimo numero","prefix":"Prefisso","skip":"Numeri da escludere","previous":"Escludi anche i numeri identici già estratti in questa scheda","omitted":"Esclusi","ready":"In gara","bounds":"Inserisci interi non negativi fino a 12 cifre in ordine crescente.","limit":"Puoi creare fino a 10.000 biglietti alla volta.","prefixError":"Inizia con una lettera. Usa fino a 12 lettere, cifre, punti, trattini o trattini bassi.","invalid":"Biglietto non valido o fuori intervallo","empty":"Non restano biglietti. Controlla le esclusioni."},"split":["Separa nomi","A capo","Virgole o punti e virgola","Spazi e punteggiatura","Applica"],"copyNames":"Copia risultati","copied":"Copiato","copyOrder":"Copia risultati","copyPrompt":"Copia i nomi selezionati.","winner":"Vincitore o biglietto","columns":["Turno","Codice","Ora","Premio","Consegna"],"pending":"In attesa","replaceFirst":"Scegli di sostituire l’elenco per usare solo le voci e i pesi appena incollati.","openWithout":"Vuoi aprire questo strumento senza trasferire l’elenco?","csv":"Esporta CSV","excel":"Salva tutto in Excel","error":"Controlla codici e colonne. Massimo 20.000 righe.","weightLimit":"Inserisci un peso da 0 a 10000 con al massimo due decimali.","nameLimit":"Usa da 1 a 80 caratteri per scelta.","weighted-wheel":"Inserisci da 1 a 200 scelte.","presentation-order":"Inserisci da 1 a 200 persone o gruppi, uno per riga."}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
+<script src="/assets/js/draw-prizes.js?v=7e9e73547f"></script>
+<script src="/assets/js/wheel-prizes.js?v=b104e27cde"></script>
+<script src="/assets/js/wheel-actions.js?v=4788ddb646"></script><!--/wa-js--><!--wheels--><script type="application/json" id="wc-data">{"ui":["Altre ruote","Le mie ruote","Salva","Nome della ruota","Apri","Elimina","Eliminare questa ruota salvata?","Sostituire la lista e cancellare i risultati attuali?","Le liste e le impostazioni che salvi restano in questo browser. Eliminale da Le mie ruote. Evita di salvare su dispositivi condivisi.","Incorpora nel sito","Link e codice aprono la ruota iniziale senza le tue modifiche o i risultati.","Immagine del risultato","Mostra risultato","Salvato.","Tema","Nomi"],"modes":["Predefinito","Altro menù","Tutti","Asia","Europa","Africa","America del Nord","America del Sud","Oceania","Gesti","Parole","Copia codice colore","Cambia ruota","Sovrascrivere la ruota con questo nome?"],"terms":["Opzioni","Risultati","Rimuovi la voce","Rimuovi dopo il giro","Nessun risultato per ora.","Copia risultati","Copia codice da incorporare","Nessuna ruota salvata. Aggiungi le opzioni e torna qui per salvarle.","Aggiungi opzioni"],"wheel":{"short":"Paesi","name":"Ruota dei paesi","tip":"Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno.","slug":"country-wheel","titles":["Tutti","Asia","Europa","Africa","America del Nord","America del Sud","Oceania"],"sets":[["Afghanistan","Albania","Algeria","Andorra","Angola","Antigua e Barbuda","Arabia Saudita","Argentina","Armenia","Australia","Austria","Azerbaigian","Bahamas","Bahrein","Bangladesh","Barbados","Belgio","Belize","Benin","Bhutan","Bielorussia","Bolivia","Bosnia ed Erzegovina","Botswana","Brasile","Brunei","Bulgaria","Burkina Faso","Burundi","Cambogia","Camerun","Canada","Capo Verde","Cechia","Ciad","Cile","Cina","Cipro","Città del Vaticano","Colombia","Comore","Congo - Kinshasa","Congo-Brazzaville","Corea del Nord","Corea del Sud","Costa d’Avorio","Costa Rica","Croazia","Cuba","Danimarca","Dominica","Ecuador","Egitto","El Salvador","Emirati Arabi Uniti","Eritrea","Estonia","Eswatini","Etiopia","Figi","Filippine","Finlandia","Francia","Gabon","Gambia","Georgia","Germania","Ghana","Giamaica","Giappone","Gibuti","Giordania","Grecia","Grenada","Guatemala","Guinea","Guinea Equatoriale","Guinea-Bissau","Guyana","Haiti","Honduras","India","Indonesia","Iran","Iraq","Irlanda","Islanda","Isole Marshall","Isole Salomone","Israele","Italia","Kazakistan","Kenya","Kirghizistan","Kiribati","Kuwait","Laos","Lesotho","Lettonia","Libano","Liberia","Libia","Liechtenstein","Lituania","Lussemburgo","Macedonia del Nord","Madagascar","Malawi","Malaysia","Maldive","Mali","Malta","Marocco","Mauritania","Mauritius","Messico","Micronesia","Moldavia","Monaco","Mongolia","Montenegro","Mozambico","Myanmar (Birmania)","Namibia","Nauru","Nepal","Nicaragua","Niger","Nigeria","Norvegia","Nuova Zelanda","Oman","Paesi Bassi","Pakistan","Palau","Panama","Papua Nuova Guinea","Paraguay","Perù","Polonia","Portogallo","Qatar","Regno Unito","Repubblica Centrafricana","Repubblica Dominicana","Romania","Ruanda","Russia","Saint Kitts e Nevis","Saint Lucia","Saint Vincent e Grenadine","Samoa","San Marino","São Tomé e Príncipe","Senegal","Serbia","Seychelles","Sierra Leone","Singapore","Siria","Slovacchia","Slovenia","Somalia","Spagna","Sri Lanka","Stati Uniti","Sud Sudan","Sudafrica","Sudan","Suriname","Svezia","Svizzera","Tagikistan","Tanzania","Territori Palestinesi","Thailandia","Timor Est","Togo","Tonga","Trinidad e Tobago","Tunisia","Turchia","Turkmenistan","Tuvalu","Ucraina","Uganda","Ungheria","Uruguay","Uzbekistan","Vanuatu","Venezuela","Vietnam","Yemen","Zambia","Zimbabwe"],["Afghanistan","Arabia Saudita","Armenia","Azerbaigian","Bahrein","Bangladesh","Bhutan","Brunei","Cambogia","Cina","Cipro","Corea del Nord","Corea del Sud","Emirati Arabi Uniti","Filippine","Georgia","Giappone","Giordania","India","Indonesia","Iran","Iraq","Israele","Kazakistan","Kirghizistan","Kuwait","Laos","Libano","Malaysia","Maldive","Mongolia","Myanmar (Birmania)","Nepal","Oman","Pakistan","Qatar","Singapore","Siria","Sri Lanka","Tagikistan","Territori Palestinesi","Thailandia","Timor Est","Turchia","Turkmenistan","Uzbekistan","Vietnam","Yemen"],["Albania","Andorra","Austria","Belgio","Bielorussia","Bosnia ed Erzegovina","Bulgaria","Cechia","Città del Vaticano","Croazia","Danimarca","Estonia","Finlandia","Francia","Germania","Grecia","Irlanda","Islanda","Italia","Lettonia","Liechtenstein","Lituania","Lussemburgo","Macedonia del Nord","Malta","Moldavia","Monaco","Montenegro","Norvegia","Paesi Bassi","Polonia","Portogallo","Regno Unito","Romania","Russia","San Marino","Serbia","Slovacchia","Slovenia","Spagna","Svezia","Svizzera","Ucraina","Ungheria"],["Algeria","Angola","Benin","Botswana","Burkina Faso","Burundi","Camerun","Capo Verde","Ciad","Comore","Congo - Kinshasa","Congo-Brazzaville","Costa d’Avorio","Egitto","Eritrea","Eswatini","Etiopia","Gabon","Gambia","Ghana","Gibuti","Guinea","Guinea Equatoriale","Guinea-Bissau","Kenya","Lesotho","Liberia","Libia","Madagascar","Malawi","Mali","Marocco","Mauritania","Mauritius","Mozambico","Namibia","Niger","Nigeria","Repubblica Centrafricana","Ruanda","São Tomé e Príncipe","Senegal","Seychelles","Sierra Leone","Somalia","Sud Sudan","Sudafrica","Sudan","Tanzania","Togo","Tunisia","Uganda","Zambia","Zimbabwe"],["Antigua e Barbuda","Bahamas","Barbados","Belize","Canada","Costa Rica","Cuba","Dominica","El Salvador","Giamaica","Grenada","Guatemala","Haiti","Honduras","Messico","Nicaragua","Panama","Repubblica Dominicana","Saint Kitts e Nevis","Saint Lucia","Saint Vincent e Grenadine","Stati Uniti","Trinidad e Tobago"],["Argentina","Bolivia","Brasile","Cile","Colombia","Ecuador","Guyana","Paraguay","Perù","Suriname","Uruguay","Venezuela"],["Australia","Figi","Isole Marshall","Isole Salomone","Kiribati","Micronesia","Nauru","Nuova Zelanda","Palau","Papua Nuova Guinea","Samoa","Tonga","Tuvalu","Vanuatu"]],"exclude":false},"lang":"it","embed":"/assets/wheels/it.html?v=713829d1fb#country-wheel"}</script><script src="/assets/js/wheel-library.js?v=c2c95a42ac"></script><!--/wheels--><script src="/assets/js/pick-wheel.js?v=9517d7243e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Incolla da Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Colonna da importare</label><select id="rp-sheet-primary" data-all="Tutte le celle"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Aggiungi una colonna prima di ogni voce</label><select id="rp-sheet-prefix" data-none="Nessuna"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">La prima riga è un’intestazione</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Sostituisci l’elenco attuale</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Anteprima</span><span id="rp-sheet-duplicates" role="status" data-label="Voci ripetute · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>I nomi vengono elaborati solo in questo browser.</p>
+<!--wa-sheet--><button type="button" id="rp-sheet-weighted" hidden><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Apri la ruota con questi pesi</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button><p role="status" id="rp-sheet-weighted-error" hidden></p><!--/wa-sheet--><div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Chiudi</button>
+<button type="button" id="rp-sheet-apply" data-label="Applica">Applica</button></div>
+</dialog><!--/sheet-choice--></body>
+</html>

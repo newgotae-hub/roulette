@@ -220,7 +220,7 @@
     "failed": "แสดงคิวอาร์โค้ดไม่ได้ โปรดคัดลอกที่อยู่ด้านล่าง"
   }
 }/* /share-copy */;
-  const versions=/* qr-versions */{"ko":"2f5a1766f4","en":"3ca1667990","ja":"f1388dcb27","zh-cn":"76ae573f13","zh-tw":"ee39e3b061","es":"283873343c","fr":"f58930eda9","de":"6c49c8a39d","pt-br":"d8b096b89f","hi":"678c7a9f2f","ar":"38a839ac77","ru":"7ca0d65ad7","id":"74df11395d","tr":"477f0adac9","it":"72902e893d","vi":"14f886b41c","th":"a469ea026f","nl":"79c6d155eb"}/* /qr-versions */;
+  const versions=/* qr-versions */{"ko":"48d331370d","en":"801d024b89","ja":"14790a3ea6","zh-cn":"1df6b62138","zh-tw":"4a89656090","es":"4832ee1c92","fr":"c8ecd8a34d","de":"d22db0be50","pt-br":"b74c98e56c","hi":"618267322d","ar":"33b28705aa","ru":"d7d53721ee","id":"d19ee21667","tr":"1a77eda314","it":"dcdb95a97e","vi":"6f093762f4","th":"9d89ebcea8","nl":"8f5e61fb51"}/* /qr-versions */;
   const node=(tag,s='')=>{const el=document.createElement(tag);el.textContent=s;return el};
   const button=(text,kind)=>{
     const b=node('button',text);b.type='button';b.className=kind;return b;
@@ -278,6 +278,7 @@
     row.className='rpl-row';save.disabled=true;row.append(copy,save);
     if(typeof navigator.share==='function')row.append(share);
     dialog.append(heading,text,enlarge,field,row,answer);
+    if(!example)window.RPWheelLibrary?.appendEmbed(dialog,t);
     const message=value=>answer.textContent=value;
     let width=0;
     const fitAddress=()=>{

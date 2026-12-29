@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="id" data-third-party="ads">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-1010168647313500">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js?v=5576d778d9"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://flagcdn.com">
+    <title>Roda pilihan makanan | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://randomly-pick.com/id/food-wheel/"><!--rp-search--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/id/"},{"@type":"ListItem","position":2,"name":"Roda pilihan makanan","item":"https://randomly-pick.com/id/food-wheel/"}]}</script><!--/rp-search-->
+    <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/food-wheel/">
+    <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/food-wheel/">
+    <link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/food-wheel/">
+    <link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/food-wheel/">
+    <link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/food-wheel/">
+    <link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/food-wheel/">
+    <link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/food-wheel/">
+    <link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/food-wheel/">
+    <link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/food-wheel/">
+    <link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/food-wheel/">
+    <link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/food-wheel/">
+    <link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/food-wheel/">
+    <link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/food-wheel/">
+    <link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/food-wheel/">
+    <link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/food-wheel/">
+    <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/food-wheel/">
+    <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/food-wheel/">
+    <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/food-wheel/">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/food-wheel/">
+    <meta id="meta-og-title" property="og:title" content="Roda pilihan makanan | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://randomly-pick.com/id/food-wheel/">
+    <meta property="og:site_name" content="Randomly Pick">
+    <meta property="og:image" content="https://randomly-pick.com/og/og-id.svg">
+    <meta property="og:image:alt" content="Randomly Pick roulette preview image">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="meta-twitter-title" name="twitter:title" content="Roda pilihan makanan | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.">
+    <meta name="twitter:image" content="https://randomly-pick.com/og/og-id.svg">
+    <style>
+      html.i18n-pending body { visibility: hidden; }
+    </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Roda pilihan makanan",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.",
+  "inLanguage": "id",
+  "url": "https://randomly-pick.com/id/food-wheel/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+  <link rel="stylesheet" href="/assets/css/pick-base.css">
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --line: #e2e8f0;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --accent: #0f172a;
+            --wheel-a: #f8fafc;
+            --wheel-b: #e2e8f0;
+            --winner: #16a34a;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 20%, #ffffff 0%, var(--bg) 45%, #eef2f7 100%);
+        }
+
+        #wheel {
+            transition: transform 4800ms cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        #wheel-shadow {
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        #confetti-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 45;
+        }
+
+        .powder-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            animation: powderBurst 900ms cubic-bezier(0.18, 0.84, 0.3, 1) forwards;
+            animation-delay: var(--delay, 0ms);
+            background: var(--color, #cbd5e1);
+        }
+
+        @keyframes powderBurst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            18% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(
+                    calc(-50% + var(--tx, 0px)),
+                    calc(-50% + var(--ty, 0px))
+                ) scale(1.15) rotate(360deg);
+            }
+        }
+
+        .fullscreen-hint-pop {
+            animation: hintPopIn 260ms ease-out, hintBob 1.9s ease-in-out 260ms infinite;
+        }
+
+        @keyframes hintPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(6px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes hintBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+    </style>
+
+    <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=110dc8be57">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/id.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"><!--wheels--><link rel="stylesheet" href="/assets/css/wheel-library.css?v=876d26b711"><!--/wheels--></head>
+<body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
+
+
+    <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 min-w-8 min-h-8 aspect-square shrink-0 bg-slate-900 text-white rounded-lg flex items-center justify-center font-semibold text-lg tracking-tighter">
+                        <span>R</span><span style="display:inline-block;font-size:1.18em;line-height:1;transform:translateX(1.4px) translateY(-0.2px);">.</span>
+                    </div>
+                    <span class="text-base font-semibold tracking-tight text-slate-900">Randomly Pick</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a id="nav-spin" href="/id/" class="text-sm font-medium text-slate-900">Roda</a>
+                    <a id="nav-lotto" href="/id/luckydraw/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Undian</a>
+                    <a id="nav-history" href="/id/ladder/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Tangga</a>
+                    <a id="nav-team" href="/id/team-generator/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Bagi Tim</a>
+                    <a id="nav-coin" href="/id/coinflip/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Koin</a>
+                    <a id="nav-dice" href="/id/dice/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Dadu</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+                            <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+                            <span id="fullscreen-label">Layar penuh</span>
+                        </button>
+                        <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
+                            <span id="fullscreen-hint-text">Tekan layar penuh untuk mode fokus.</span>
+                            <span class="absolute -top-1.5 right-4 w-3 h-3 bg-slate-900 rotate-45"></span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Ganti bahasa">
+                            <span id="lang-button-label">Bahasa</span>
+                            <img id="lang-current-flag" src="https://flagcdn.com/w20/id.png" alt="Bahasa Indonesia" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
+                            <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Cari bahasa">
+                            <div id="lang-list" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section data-rp-old-nav class="md:hidden relative border-b border-slate-200/70 bg-white/90 backdrop-blur">
+        <div class="px-4 py-2 overflow-x-auto hide-scrollbar">
+            <nav class="flex items-center gap-2 min-w-max">
+                <a href="/id/" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">Roda</a>
+                <a href="/id/luckydraw/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Lotto</a>
+                <a href="/id/ladder/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Tangga</a>
+                <a id="mnav-team" href="/id/team-generator/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Tim</a>
+                <a href="/id/coinflip/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Koin</a>
+                <a href="/id/dice/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Dadu</a>
+                <button id="lang-trigger-mobile" type="button" aria-label="Ganti bahasa" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600">
+                    <img id="lang-current-flag-mobile" src="https://flagcdn.com/w20/id.png" alt="Bahasa Indonesia" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                </button>
+
+            </nav>
+        </div>
+
+        <div id="lang-menu-mobile" class="hidden fixed right-4 top-14 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2" style="z-index:2147483647">
+                <input id="lang-search-mobile" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Cari bahasa">
+                <div id="lang-list-mobile" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+            </div>
+    </section>
+
+    <main class="flex-grow flex flex-col">
+        <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Roda pilihan makanan</h1>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.</p>
+        </section>
+
+        <!--wheels--><div id="wc-tools" class="wc-purpose"><details id="wc-menu"><summary>Roda lain<svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-down"/></svg></summary><nav aria-label="Roda lain"><a href="/id/" title="Roda putar untuk acak nama">Nama</a><a href="/id/yes-no-wheel/" title="Roda ya atau tidak">Ya atau tidak</a><a href="/id/number-wheel/" title="Roda angka acak">Angka</a><a href="/id/food-wheel/" title="Roda pilihan makanan" aria-current="page">Makan siang</a><a href="/id/student-picker/" title="Roda acak siswa">Siswa</a><a href="/id/color-wheel/" title="Roda warna acak">Warna</a><a href="/id/country-wheel/" title="Roda negara acak">Negara</a><a href="/id/challenge-wheel/" title="Roda tantangan">Tantangan</a></nav></details><select id="wc-variant" aria-label="Roda pilihan makanan"><option value="0">Awal</option><option value="1">Menu lain</option><option value="2">Semua</option></select><button id="wc-library" type="button" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Roda saya</span></button></div><!--/wheels--><section id="roulette" class="rp-wheel-layout"></section>
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Gunakan daftar ini di alat lain"><a href="/id/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Roda berbobot</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/id/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Urutan presentasi</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section class="wc-examples" data-adsense-content="wheel"><h2>Roda pilihan makanan</h2><p>Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.</p><details><summary>Awal <bdi>(6)</bdi></summary><div class="wc-set">Nasi goreng · Soto · Mi ayam · Gado-gado · Bakso · Sate</div></details><details><summary>Menu lain <bdi>(6)</bdi></summary><div class="wc-set">Nasi padang · Ayam geprek · Pecel · Rawon · Sop buntut · Rendang</div></details><p>Tautan dan kode membuka roda awal tanpa perubahan atau hasil Anda.</p></section><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Cara memakai roda undian</h2>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">Masukkan nama</h3>
+                        <p id="guide-step1-body" class="mt-2 text-sm text-slate-600">Tempel daftar dari Excel atau pilih “Tambah nomor” saat daftar kosong. Untuk rentang 1–30, masukkan 4, 8-10 di kolom pengecualian agar tersisa 26 nomor.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">Pilih satu atau beberapa pemenang</h3>
+                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">Untuk memilih satu pemenang, putar roda sekali. Untuk satu hadiah pertama dan tiga hadiah kedua, aktifkan “Undi per hadiah” di “Putaran beruntun”, lalu masukkan 1 dan 3 secara berurutan. Setiap nama hanya bisa menang sekali dalam satu rangkaian.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">Salin atau simpan hasil</h3>
+                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">Pilih “Salin nama” di hasil rangkaian untuk menyalin pemenang rangkaian ini saja sesuai urutan undian. Untuk menyertakan undian sebelumnya, salin nama atau unduh file Excel dari riwayat.</p>
+                    </article>
+                </div><!--wheel-file-help--><section class="rpf-help"><h3>Gunakan kembali daftar atau lanjutkan undian</h3><p>Sebelum putaran pertama, pilih Simpan atau buka untuk menyimpan daftar saja. Saat jeda, simpan juga pemenang. Nama yang sudah dikeluarkan tetap di luar daftar. Pengaturan duplikat, penghapusan otomatis, durasi putaran dan warna dipulihkan. Pengaturan suara tetap sama.</p></section><!--/wheel-file-help-->
+                <div class="mt-8">
+                    <h3 id="faq-title" class="text-base font-semibold text-slate-900">FAQ</h3>
+                    <details class="mt-3 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Format input apa yang didukung?</summary>
+                        <p id="faq1-a" class="mt-2 text-sm text-slate-600">Ketik satu nama per baris atau tempel satu sel Excel per orang. Untuk “Ayu Putri, Budi Jaya”, pilih “Pisahkan nama” lalu “Koma atau titik koma”. Pastikan pratinjau menampilkan dua orang. Tambahkan nomor untuk membedakan nama yang sama.</p>
+                    </details>
+
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">Bisakah menyimpan hasil?</summary>
+                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">Lihat urutan dan waktu undian di riwayat. Simpan dalam format Excel agar angka nol di depan nomor seperti 007 tetap ada. CSV juga tersedia.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">Apa yang terjadi jika saya berhenti lebih awal?</summary>
+                        <p id="faq4-a" class="mt-2 text-sm text-slate-600">Setelah putaran ini selesai, nama pemenang muncul sesuai urutan. Pilih “Lanjutkan undian” di hasil untuk memulai putaran berikutnya tanpa nama yang sudah menang.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq5-q" class="cursor-pointer text-sm font-medium text-slate-900">Bagaimana cara memakai daftar yang sama lagi?</summary>
+                        <p id="faq5-a" class="mt-2 text-sm text-slate-600">Setelah mengeluarkan pemenang, pilih “Pulihkan daftar” di atas nama atau di hasil putaran beruntun. Riwayat tetap ada. Pulihkan daftar sebelum mengeditnya.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq6-q" class="cursor-pointer text-sm font-medium text-slate-900">Apa pengaruh nama ganda terhadap peluang menang?</summary>
+                        <p id="faq6-a" class="mt-2 text-sm text-slate-600">Jika pengulangan diizinkan, semua entri dengan nama yang sama menempati satu bagian. Dua dari empat entri berarti setengah roda dan peluang 50% pada putaran pertama. Hapus otomatis mengurangi satu entri pada putaran tunggal. Dalam rangkaian putaran, semua entri atas nama pemenang dihapus. Setelah satu putaran, Anda juga bisa menghapus semua entri atas nama pemenang di layar hasil.</p>
+                    </details>
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq8-q" class="cursor-pointer text-sm font-medium text-slate-900">Bagaimana data saya diproses?</summary>
+                        <p id="faq8-a" class="mt-2 text-sm text-slate-600">Data diproses lokal di browser dan tidak dikirim ke server eksternal.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- adsense-content-start -->
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Mengapa nama yang berulang mendapat bagian lebih besar?</h2>
+          <p>Masukkan Rani, Rani dan Budi. Jika nama ganda diizinkan, peluang Rani pada putaran pertama adalah 2 dari 3. Tanpa nama ganda, peluangnya 1 dari 2. Jika ada dua orang bernama Rani, sertakan kelas atau nomor peserta dalam sel Excel yang sama.</p>
+        </div>
+        <nav class="rp-reading-links" aria-label="Panduan terkait">
+          <h2><a href="/id/guides/">Panduan terkait<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/id/guides/which-random-tool-to-use/">Alat acak mana yang sebaiknya dipakai</a></li><li><a href="/id/guides/fair-random-draw/">Cara menjalankan undian acak yang adil</a></li><li><a href="/id/guides/classroom-random-picker/">Cara memakai pemilih acak di kelas</a></li></ul>
+        </nav>
+      </div>
+    </section>
+    <!-- adsense-content-end -->
+  <!--draw-links--><details class="rp-related"><summary>Alat dan permainan lainnya</summary><nav class="draw-links" aria-label="Permainan undian"><a href="/id/party/">Permainan undian</a><a href="/id/pinball-picker/">Undian kelereng</a><a href="/id/random-group-game/">Acak kelompok</a><a href="/id/duck-race/">Balap bebek</a><a href="/id/random-order/">Acak urutan</a><a href="/id/circle-escape/">Balap bendera</a><a href="/id/marble-race/">Balap kelereng dengan nama</a><a href="/id/seating-chart/">Pengacak tempat duduk kelas</a><a href="/id/bracket-maker/">Buat bagan turnamen sistem gugur</a><a href="/id/round-robin/">Liga</a><a href="/id/bingo-card-generator/">Bingo</a><a href="/id/presentation-order/">Urutan presentasi</a><a href="/id/weighted-wheel/">Roda berbobot</a><a href="/id/classroom-jobs/">Piket kelas</a><a href="/id/group-stage/">Fase grup</a><a href="/id/raffle-tickets/">Buat kupon undian</a><a href="/id/team-scoreboard/">Papan skor</a><a data-reading-tool href="/id/luckydraw/">Pengacak angka</a><a data-reading-tool href="/id/ladder/">Undian tangga</a><a data-reading-tool href="/id/team-generator/">Pembagi tim acak</a><a data-reading-tool href="/id/coinflip/">Lempar koin</a><a data-reading-tool href="/id/dice/">Lempar dadu online</a></nav></details><!--/draw-links--></main>
+
+    <footer class="border-t border-slate-200/60 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Hak cipta dilindungi.</span>
+                    <a href="/id/about/" class="text-xs text-slate-500">Dibuat oleh Juntae Ko</a>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <a id="footer-terms" href="/id/terms/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Ketentuan penggunaan</a>
+                <a id="footer-privacy" href="/id/privacy/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Kebijakan privasi</a>
+        <a id="footer-about" href="/id/about/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Tentang</a>
+                <a id="footer-contact" href="/id/contact/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Kontak</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Buat pintasan</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Buat pintasan</h2></div>
+<p>Aplikasi terbuka di halaman roda. Pada perangkat yang mendukungnya, tekan lama ikon untuk membuka alat lain.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Koneksi internet diperlukan untuk membuka alat. Pintasan tidak memuat daftar atau hasil undian.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Tutup</button><button id="rp-install-now" type="button" hidden>Instal aplikasi</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Tekan {key} untuk menandai alat ini sebagai favorit.","ios":"Di Safari, ketuk Bagikan lalu Tambahkan ke Layar Utama.","mobile":"Cari Tambahkan ke layar utama atau Instal aplikasi di menu browser."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
+
+    <script src="/assets/js/random.js"></script>
+    <script type="application/json" id="rp-copy">{"title":"Roda pilihan makanan","metaDescription":"Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.","metaOgTitle":"Roda pilihan makanan","metaOgDescription":"Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.","metaTwitterTitle":"Roda pilihan makanan","metaTwitterDescription":"Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.","navSpin":"Roda","navLotto":"Undian","navHistory":"Tangga","navCoin":"Koin","navDice":"Dadu","navGuide":"Panduan","languageButton":"Bahasa","languageSearchPh":"Cari bahasa","spinButtonLabel":"Mulai","heroTitle":"Roda pilihan makanan","heroSubtitle":"Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.","rosterTitle":"Pilihan","resetLabel":"Atur ulang","applyLabel":"Terapkan","autoExcludeLabel":"Hapus setelah dipilih","allowDuplicatesLabel":"Izinkan duplikat","soundLabel":"Efek suara","durationLabel":"Durasi putar","historyTitle":"Hasil","exportLabel":"Ekspor CSV","guideTitle":"Cara memakai roda undian","guideStep1Title":"Masukkan nama","guideStep1Body":"Tempel daftar dari Excel atau pilih “Tambah nomor” saat daftar kosong. Untuk rentang 1–30, masukkan 4, 8-10 di kolom pengecualian agar tersisa 26 nomor.","guideStep2Title":"Pilih satu atau beberapa pemenang","guideStep2Body":"Untuk memilih satu pemenang, putar roda sekali. Untuk satu hadiah pertama dan tiga hadiah kedua, aktifkan “Undi per hadiah” di “Putaran beruntun”, lalu masukkan 1 dan 3 secara berurutan. Setiap nama hanya bisa menang sekali dalam satu rangkaian.","guideStep3Title":"Salin atau simpan hasil","guideStep3Body":"Pilih “Salin nama” di hasil rangkaian untuk menyalin pemenang rangkaian ini saja sesuai urutan undian. Untuk menyertakan undian sebelumnya, salin nama atau unduh file Excel dari riwayat.","faqTitle":"FAQ","faq1Q":"Format input apa yang didukung?","faq1A":"Ketik satu nama per baris atau tempel satu sel Excel per orang. Untuk “Ayu Putri, Budi Jaya”, pilih “Pisahkan nama” lalu “Koma atau titik koma”. Pastikan pratinjau menampilkan dua orang. Tambahkan nomor untuk membedakan nama yang sama.","faq4Q":"Apa yang terjadi jika saya berhenti lebih awal?","faq4A":"Setelah putaran ini selesai, nama pemenang muncul sesuai urutan. Pilih “Lanjutkan undian” di hasil untuk memulai putaran berikutnya tanpa nama yang sudah menang.","faq5Q":"Bagaimana cara memakai daftar yang sama lagi?","faq5A":"Setelah mengeluarkan pemenang, pilih “Pulihkan daftar” di atas nama atau di hasil putaran beruntun. Riwayat tetap ada. Pulihkan daftar sebelum mengeditnya.","faq6Q":"Apa pengaruh nama ganda terhadap peluang menang?","faq6A":"Jika pengulangan diizinkan, semua entri dengan nama yang sama menempati satu bagian. Dua dari empat entri berarti setengah roda dan peluang 50% pada putaran pertama. Hapus otomatis mengurangi satu entri pada putaran tunggal. Dalam rangkaian putaran, semua entri atas nama pemenang dihapus. Setelah satu putaran, Anda juga bisa menghapus semua entri atas nama pemenang di layar hasil.","faq8Q":"Bagaimana data saya diproses?","faq8A":"Data diproses lokal di browser dan tidak dikirim ke server eksternal.","footerTerms":"Ketentuan penggunaan","footerPrivacy":"Kebijakan privasi","footerContact":"Kontak","textareaPlaceholder":"Tempel dari Excel atau ketik satu nama per baris.","bannerReady":"Terapkan daftar lalu tekan SPIN untuk mulai.","count":"Pilihan · {count}","seconds":"{value}d","wheelEmptyTitle":"Masukkan peserta","wheelEmptySub":"Ketik atau tempel nama di sisi kiri","historyEmpty":"Belum ada hasil.","historyDeleteAria":"Hapus item riwayat","resetDone":"Daftar telah direset.","needAtLeastOne":"Masukkan minimal satu peserta.","applied":"{count} entri diterapkan. Tekan SPIN untuk mulai.","noParticipants":"Masukkan nama atau tempel daftar.","spinning":"Sedang berputar...","winner":"{name}","noExport":"Tidak ada riwayat untuk diekspor.","fullscreenHint":"Tekan layar penuh untuk mode fokus.","fullscreen":"Layar penuh","fullscreenExit":"Keluar layar penuh","fullscreenUnsupported":"Layar penuh tidak didukung di browser ini.","fullscreenFailed":"Gagal beralih ke layar penuh.","undoRecord":"Urungkan","duplicateManual":"Jika satu dihapus, nama ini masih punya {same} entri.","duplicateAuto":"Dari {count} entri tersisa, {same} memakai nama ini.","onlySame":"Semua {count} entri tersisa memakai nama ini.","series":{"title":"Putaran beruntun","count":"Jumlah pemenang","rule":"Setiap putaran memilih satu pemenang. Semua bidang dengan nama pemenang dihapus sebelum putaran berikutnya.","stop":"Berhenti","stopping":"Berhenti setelah putaran ini","restore":"Pulihkan daftar","excel":"Simpan hasil ini ke Excel","pause":"Jeda setelah setiap pemenang","next":"Undi pemenang berikutnya","finish":"Selesai di sini","resume":"Lanjutkan undian","review":"Hasil undian beruntun terakhir","restoreSeries":"Pulihkan daftar sebelum rangkaian ini"},"faq3Q":"Bisakah menyimpan hasil?","faq3A":"Lihat urutan dan waktu undian di riwayat. Simpan dalam format Excel agar angka nol di depan nomor seperti 007 tetap ada. CSV juga tersedia.","odds":["Peluang pada putaran berikutnya","Cari nama","Pilihan","Tiket","Peluang","Nama tidak ditemukan.","Tampilkan lagi","Ketuk segmen untuk melihat nama","Hanya nama berulang","{n} kali dalam daftar"],"clearLog":["Hapus riwayat","Hapus semua hasil ({n})? Daftar saat ini tidak berubah."],"historyScope":"Semua pemenang disertakan saat menyalin atau menyimpan.","previousSlice":"Sebelumnya","nextSlice":"Berikutnya","undoPaste":"Urungkan tempel","matchesOnly":"Hanya salin dan simpan hasil pencarian","excludeName":"Hapus semua entri dengan nama ini ({n})","locate":"Cari di daftar","enlarge":"Perbesar roda saja","exactMatch":"Cocok persis","revealSpin":"Lihat hasil","trial":["Coba","Putar dengan contoh nama","Hasil uji coba ini tidak masuk ke riwayat pemenang.","Masukkan daftar saya","Tempel daftar dari Excel atau pilih “Coba” untuk mencoba roda.","Salin tautan roda angka {range}"]}</script>
+<nav aria-label="Alat terkait" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
+    <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Alat terkait</strong>
+    <a href="/id/" style="margin-right:12px">Roda</a>
+    <a href="/id/luckydraw/" style="margin-right:12px">Undian</a>
+    <a href="/id/ladder/" style="margin-right:12px">Tangga</a>
+    <a href="/id/coinflip/" style="margin-right:12px">Koin</a>
+    <a href="/id/dice/">Dadu</a>
+  </nav>
+  <script src="/assets/js/pick-paste.js?v=08c35c83b3"></script>
+  <script type="application/json" id="rp-directory">{"labels":{"search":"Cari alat","empty":"Tidak ada alat yang cocok. Coba kata lain.","events":"Acara dan kelas","find":"Pilih alat","odds":"Peluang menang","schedule":"Jadwal undian","records":"Penyerahan hadiah","pairs":"Ganti pasangan","time":"Durasi turnamen","balance":"Keseimbangan tim","qr":"Poster kode QR"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Roda putar untuk acak nama","luckydraw":"Pengacak angka","ladder":"Undian tangga","team-generator":"Pembagi tim acak","coinflip":"Lempar koin","dice":"Lempar dadu online","seating-chart":"Pengacak tempat duduk kelas","bracket-maker":"Buat bagan turnamen sistem gugur","round-robin":"Pembuat jadwal liga dan klasemen","bingo-card-generator":"Pembuat kartu bingo dan pengundi","presentation-order":"Undi urutan presentasi dengan pengatur waktu","weighted-wheel":"Roda acak dengan peluang yang bisa diatur","classroom-jobs":"Pembuat jadwal piket kelas","group-stage":"Undian grup dan jadwal pertandingan fase grup","raffle-tickets":"Buat kupon undian bernomor dengan potongan untuk dicetak","team-scoreboard":"Papan skor tim dengan pengatur waktu kuis","find":"Alat undian mana yang cocok untuk kelompok Anda?","odds":"Kalkulator peluang menang dan aturan undian yang adil","schedule":"Jadwal undian dan daftar periksa acara","records":"Daftar pemenang dan penyerahan hadiah","pairs":"Pembuat pasangan acak bergilir untuk kelas","time":"Berapa lama turnamen sistem gugur atau setengah kompetisi?","balance":"Cek keseimbangan tim dan tukar pemain","qr":"Panduan kelas dan acara serta poster kode QR","party":"Undian kelereng Acak kelompok Balap bebek Acak urutan Balap bendera Balap kelereng dengan nama"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
+  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Kelola pemenang" data-href="/id/guides/winner-records/#records" data-blocked="Izinkan penyimpanan situs untuk memindahkan hasil." data-limit="Periksa kolom dan kode. Batas 20.000 catatan."></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
+<button type="button" id="rpf-toggle" aria-haspopup="dialog" aria-controls="rpf-dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Simpan atau buka</span></button>
+<dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="Mengganti bahasa dapat menghapus daftar dan riwayat. Lanjutkan?">
+<div class="rp-dialog-top"><h2 id="rpf-title">Simpan atau buka</h2><button type="button" class="rp-close" id="rpf-close" aria-label="Batal"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="rpf-controls">
+<dl class="rpf-counts"><div><dt>Peserta</dt><dd id="rpf-count"></dd></div><div><dt>Riwayat pemenang</dt><dd id="rpf-wins"></dd></div></dl>
+<button type="button" id="rpf-roster" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Simpan daftar saat ini saja</span></button>
+<button type="button" id="rpf-all" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Simpan daftar dan pemenang</span></button>
+<p>Berkas JSON di perangkat Anda memuat nama. Isinya dapat diubah dan bukan bukti hasil undian.</p>
+<button type="button" id="rpf-browse" class="rp-primary"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Buka berkas roda</span></button>
+<input id="rpf-file" type="file" hidden accept=".json,application/json">
+</div>
+<div id="rpf-preview" hidden>
+<dl class="rpf-counts"><div><dt>Peserta</dt><dd id="rpf-next-count"></dd></div><div><dt>Riwayat pemenang</dt><dd id="rpf-next-wins"></dd></div></dl>
+<div id="rpf-sample" data-clarity-mask="true"></div>
+<p id="rpf-warning">Daftar dan riwayat saat ini akan diganti. Berkas yang hanya berisi daftar akan menghapus riwayat.</p>
+<button type="button" id="rpf-apply" class="rp-primary" aria-describedby="rpf-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Lanjutkan dengan berkas ini</span></button>
+<button type="button" id="rpf-cancel" ><span>Batal</span></button>
+</div>
+<p id="rpf-error" role="alert" hidden data-invalid="Pilih berkas JSON yang disimpan dari roda ini. Daftar dan riwayat Anda tidak berubah." data-limit="Maksimum 4 MB, 10.000 entri dan 10.000 hasil. Persingkat entri yang terlalu panjang."></p>
+</dialog>
+</template><script src="/assets/js/wheel-file.js?v=6cc49bdfbc"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"id","tiers":{"skip":"Baris pertama berisi judul","open":"Undi per hadiah","invalid":"Isi 1–40 baris. Masukkan nama dan bilangan bulat lebih dari nol di setiap baris.","short":"Sisa kupon tidak cukup. Kurangi jumlah pemenang.","first":"Hadiah pertama","second":"Hadiah kedua","prize":"Hadiah","count":"Jumlah","del":"Hapus","sheet":"Tempel dua kolom dari Excel yang berisi nama hadiah dan jumlah pemenang.","add":"Tambah hadiah","total":"Pemenang / sisa kupon"},"range":{"open":"Tambah nomor","use":"Gunakan nomor","first":"Nomor awal","last":"Nomor akhir","prefix":"Awalan","skip":"Nomor yang dilewati","previous":"Lewati juga nomor yang sama persis dengan riwayat pemenang di tab ini","omitted":"Dilewati","ready":"Ikut undian","bounds":"Masukkan bilangan bulat dari 0 hingga 12 digit, terkecil dahulu.","limit":"Buat hingga 10.000 tiket sekaligus.","prefixError":"Mulai dengan huruf. Maksimal 12 huruf, angka, titik, tanda hubung atau garis bawah.","invalid":"Tiket tidak valid atau di luar rentang","empty":"Tidak ada tiket tersisa. Periksa pengecualian."},"split":["Pisahkan nama","Baris baru","Koma atau titik koma","Spasi dan tanda baca","Terapkan"],"copyNames":"Salin hasil","copied":"Tersalin","copyOrder":"Salin hasil","copyPrompt":"Salin nama yang dipilih.","winner":"Pemenang atau kupon","columns":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"pending":"Menunggu","replaceFirst":"Pilih opsi untuk mengganti daftar jika ingin memakai hanya baris dan bobot yang baru ditempel.","openWithout":"Buka alat ini tanpa membawa daftar?","csv":"Ekspor CSV","excel":"Simpan semua ke Excel","error":"Periksa kolom dan kode. Batas 20.000 catatan.","weightLimit":"Masukkan bobot dari 0 sampai 10000 dengan maksimal dua angka desimal.","nameLimit":"Gunakan 1 sampai 80 karakter per pilihan.","weighted-wheel":"Masukkan 1 hingga 200 pilihan.","presentation-order":"Masukkan 1 hingga 200 pembicara atau tim, satu per baris."}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
+<script src="/assets/js/draw-prizes.js?v=7e9e73547f"></script>
+<script src="/assets/js/wheel-prizes.js?v=b104e27cde"></script>
+<script src="/assets/js/wheel-actions.js?v=4788ddb646"></script><!--/wa-js--><!--wheels--><script type="application/json" id="wc-data">{"ui":["Roda lain","Roda saya","Simpan","Nama roda","Buka","Hapus","Hapus roda yang disimpan ini?","Ganti daftar dan hapus hasil saat ini?","Daftar dan pengaturan yang Anda simpan tetap di peramban ini. Hapus dari Roda saya. Jangan simpan di perangkat bersama.","Sematkan di situs","Tautan dan kode membuka roda awal tanpa perubahan atau hasil Anda.","Gambar hasil","Tampilkan hasil","Tersimpan.","Tema","Nama"],"modes":["Awal","Menu lain","Semua","Asia","Eropa","Afrika","Amerika Utara","Amerika Selatan","Oseania","Gerakan","Kata","Salin kode warna","Ganti roda","Timpa roda dengan nama yang sama?"],"terms":["Pilihan","Hasil","Hapus pilihan ini","Hapus setelah dipilih","Belum ada hasil.","Salin hasil","Salin kode sematan","Belum ada roda tersimpan. Tambahkan pilihan lalu kembali untuk menyimpan.","Tambahkan pilihan"],"wheel":{"short":"Makan siang","name":"Roda pilihan makanan","tip":"Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.","slug":"food-wheel","titles":["Awal","Menu lain","Semua"],"sets":[["Nasi goreng","Soto","Mi ayam","Gado-gado","Bakso","Sate"],["Nasi padang","Ayam geprek","Pecel","Rawon","Sop buntut","Rendang"],["Nasi goreng","Soto","Mi ayam","Gado-gado","Bakso","Sate","Nasi padang","Ayam geprek","Pecel","Rawon","Sop buntut","Rendang"]],"exclude":false},"lang":"id","embed":"/assets/wheels/id.html?v=ce62f12171#food-wheel"}</script><script src="/assets/js/wheel-library.js?v=c2c95a42ac"></script><!--/wheels--><script src="/assets/js/pick-wheel.js?v=9517d7243e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Tempel dari Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Kolom yang diimpor</label><select id="rp-sheet-primary" data-all="Semua sel"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Tambahkan kolom di depan setiap entri</label><select id="rp-sheet-prefix" data-none="Tidak ada"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">Baris pertama berisi judul</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Ganti daftar saat ini</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Pratinjau</span><span id="rp-sheet-duplicates" role="status" data-label="Entri berulang · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Nama hanya diproses di peramban ini.</p>
+<!--wa-sheet--><button type="button" id="rp-sheet-weighted" hidden><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Buka roda dengan bobot ini</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button><p role="status" id="rp-sheet-weighted-error" hidden></p><!--/wa-sheet--><div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Batal</button>
+<button type="button" id="rp-sheet-apply" data-label="Terapkan">Terapkan</button></div>
+</dialog><!--/sheet-choice--></body>
+</html>

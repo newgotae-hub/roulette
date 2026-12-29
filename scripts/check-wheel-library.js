@@ -1,0 +1,69 @@
+'use strict';
+// node scripts/check-wheel-library.js — check the shipped pages, not just the source dictionaries.
+const fs=require('node:fs'),A=require('node:assert/strict');
+const {ALL_LOCALES}=require('./legal-shared');
+const {asset,prefix}=require('./event-page');
+const routes=require('./wheel-routes.json');
+const words=require('./wheel-catalog.json');
+const read=file=>fs.readFileSync(file,'utf8');
+const origin='https://randomly-pick.com';
+function data(html,id){
+  const marker='id="'+id+'">';
+  A.equal(html.split(marker).length,2,id);
+  return JSON.parse(html.split(marker)[1].split('</script>')[0]);
+}
+let count=0,sets=0;
+const widgetJS=read('assets/js/wheel-embed.js');
+A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(widgetJS));
+A.ok(!/\b(?:fetch|XMLHttpRequest|sendBeacon|postMessage|gtag|dataLayer)\b/.test(read('assets/js/wheel-library.js')));
+const share=read('assets/js/pick-share.js'),router=read('assets/js/pick-language.js');
+const stamps=JSON.parse(share.split('/* qr-versions */')[1].split('/* /qr-versions */')[0]);
+A.ok(router.includes(asset('/assets/js/pick-share.js')));
+for(const lang of ALL_LOCALES){
+  const base=prefix(lang),seen=new Set(),descriptions=new Set();
+  const qrFile='/assets/public-qr/'+lang+'.json',codes=JSON.parse(read('.'+qrFile));
+  A.equal(asset(qrFile),qrFile+'?v='+stamps[lang]);
+  const frame='/assets/wheels/'+lang+'.html';
+  const widget=read('.'+frame),publicWheels=data(widget,'public-wheels');
+  A.equal(publicWheels.base,base);
+  A.ok(widget.includes('content="noindex"'));
+  A.ok(!/(analytics|adsbygoogle|third-party-loader|pick-language|<input|<textarea)/i.test(widget));
+  A.equal(Object.keys(publicWheels.items).length,8);
+  A.equal(publicWheels.items.names.list.length,8);
+  for(const suffix of ['',...routes]){
+    const route=base+(suffix?suffix+'/':''),html=read('.'+route+'index.html');
+    const config=data(html,'wc-data'),copy=data(html,'rp-copy'),publicWheel=publicWheels.items[suffix||'names'];
+    A.ok(html.includes('rel="canonical" href="'+origin+route+'"'),route);
+    A.ok(html.includes('data-clarity-mask="true"'),route);
+    A.equal(config.embed,asset(frame)+'#'+(suffix||'names'));
+    A.deepEqual(config.terms,words[lang].terms);
+    A.equal(config.lang,lang);A.ok(codes['/'+(suffix?suffix+'/':'')]);
+    for(const name of ['wheel-library','pick-wheel','wheel-file']){
+      A.ok(html.includes(asset('/assets/js/'+name+'.js')),route+' '+name);
+    }
+    if(lang!=='en')A.notEqual(copy.allowDuplicatesLabel,'Allow duplicates');
+    if(!suffix){
+      for(const slug of routes)A.ok(html.includes('href="'+base+slug+'/"'),slug);
+      A.ok(!config.wheel);continue;
+    }
+    const w=config.wheel;
+    A.equal(w.slug,suffix);A.equal(publicWheel.name,w.name);A.deepEqual(publicWheel.list,w.sets[0]);
+    A.deepEqual(publicWheel.colors,w.colors);A.equal(w.exclude,suffix==='student-picker');
+    A.equal(copy.winner,'{name}');A.equal(copy.historyTitle,config.terms[1]);
+    A.equal(copy.heroTitle,w.name);A.ok(!seen.has(w.name));seen.add(w.name);
+    A.ok(!descriptions.has(w.tip));descriptions.add(w.tip);
+    A.ok(w.sets.length>=2);A.equal(w.titles.length,w.sets.length);
+    for(const pool of w.sets){
+      A.equal(new Set(pool).size,pool.length,route);
+      A.ok(pool.every(n=>n&&n.trim()===n&&!/[\r\n]/.test(n)));
+      sets++;
+    }
+    if(w.colors)A.ok(Object.values(w.colors).every(hex=>/^#[A-F0-9]{6}$/.test(hex)));
+    if(suffix==='country-wheel'){
+      A.equal(w.sets[0].length,195);A.deepEqual(w.sets.slice(1).flat().sort(),w.sets[0].slice().sort());
+    }
+    count++;
+  }
+}
+A.equal(count,126);
+console.log({languages:ALL_LOCALES.length,wheels:count,sets,widgets:ALL_LOCALES.length});

@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ja" data-third-party="ads">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-1010168647313500">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js?v=5576d778d9"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://flagcdn.com">
+    <title>世界の国ルーレット | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://randomly-pick.com/ja/country-wheel/"><!--rp-search--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/ja/"},{"@type":"ListItem","position":2,"name":"世界の国ルーレット","item":"https://randomly-pick.com/ja/country-wheel/"}]}</script><!--/rp-search-->
+    <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/country-wheel/">
+    <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/country-wheel/">
+    <link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/country-wheel/">
+    <link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/country-wheel/">
+    <link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/country-wheel/">
+    <link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/country-wheel/">
+    <link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/country-wheel/">
+    <link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/country-wheel/">
+    <link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/country-wheel/">
+    <link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/country-wheel/">
+    <link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/country-wheel/">
+    <link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/country-wheel/">
+    <link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/country-wheel/">
+    <link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/country-wheel/">
+    <link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/country-wheel/">
+    <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/country-wheel/">
+    <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/country-wheel/">
+    <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/country-wheel/">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/country-wheel/">
+    <meta id="meta-og-title" property="og:title" content="世界の国ルーレット | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://randomly-pick.com/ja/country-wheel/">
+    <meta property="og:site_name" content="Randomly Pick">
+    <meta property="og:image" content="https://randomly-pick.com/og/og-ja.svg">
+    <meta property="og:image:alt" content="Randomly Pick roulette preview image">
+    <meta property="og:locale" content="ja_JP">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="meta-twitter-title" name="twitter:title" content="世界の国ルーレット | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。">
+    <meta name="twitter:image" content="https://randomly-pick.com/og/og-ja.svg">
+    <style>
+      html.i18n-pending body { visibility: hidden; }
+    </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "世界の国ルーレット",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。",
+  "inLanguage": "ja",
+  "url": "https://randomly-pick.com/ja/country-wheel/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+  <link rel="stylesheet" href="/assets/css/pick-base.css">
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --line: #e2e8f0;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --accent: #0f172a;
+            --wheel-a: #f8fafc;
+            --wheel-b: #e2e8f0;
+            --winner: #16a34a;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 20%, #ffffff 0%, var(--bg) 45%, #eef2f7 100%);
+        }
+
+        #wheel {
+            transition: transform 4800ms cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        #wheel-shadow {
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        #confetti-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 45;
+        }
+
+        .powder-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            animation: powderBurst 900ms cubic-bezier(0.18, 0.84, 0.3, 1) forwards;
+            animation-delay: var(--delay, 0ms);
+            background: var(--color, #cbd5e1);
+        }
+
+        @keyframes powderBurst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            18% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(
+                    calc(-50% + var(--tx, 0px)),
+                    calc(-50% + var(--ty, 0px))
+                ) scale(1.15) rotate(360deg);
+            }
+        }
+
+        .fullscreen-hint-pop {
+            animation: hintPopIn 260ms ease-out, hintBob 1.9s ease-in-out 260ms infinite;
+        }
+
+        @keyframes hintPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(6px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes hintBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+    </style>
+
+    <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=110dc8be57">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ja.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"><!--wheels--><link rel="stylesheet" href="/assets/css/wheel-library.css?v=876d26b711"><!--/wheels--></head>
+<body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
+
+
+    <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 min-w-8 min-h-8 aspect-square shrink-0 bg-slate-900 text-white rounded-lg flex items-center justify-center font-semibold text-lg tracking-tighter">
+                        <span>R</span><span style="display:inline-block;font-size:1.18em;line-height:1;transform:translateX(1.4px) translateY(-0.2px);">.</span>
+                    </div>
+                    <span class="text-base font-semibold tracking-tight text-slate-900">Randomly Pick</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a id="nav-spin" href="/ja/" class="text-sm font-medium text-slate-900">ルーレット</a>
+                    <a id="nav-lotto" href="/ja/luckydraw/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">ラッキードロー</a>
+                    <a id="nav-history" href="/ja/ladder/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">あみだくじ</a>
+                    <a id="nav-team" href="/ja/team-generator/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">チーム分け</a>
+                    <a id="nav-coin" href="/ja/coinflip/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">コイントス</a>
+                    <a id="nav-dice" href="/ja/dice/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">サイコロ</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+                            <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+                            <span id="fullscreen-label">全画面</span>
+                        </button>
+                        <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
+                            <span id="fullscreen-hint-text">集中モードは全画面を押してください。</span>
+                            <span class="absolute -top-1.5 right-4 w-3 h-3 bg-slate-900 rotate-45"></span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="言語を変更">
+                            <span id="lang-button-label">言語</span>
+                            <img id="lang-current-flag" src="https://flagcdn.com/w20/jp.png" alt="日本語" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
+                            <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="言語を検索">
+                            <div id="lang-list" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section data-rp-old-nav class="md:hidden relative border-b border-slate-200/70 bg-white/90 backdrop-blur">
+        <div class="px-4 py-2 overflow-x-auto hide-scrollbar">
+            <nav class="flex items-center gap-2 min-w-max">
+                <a href="/ja/" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">ルーレット</a>
+                <a href="/ja/luckydraw/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">ロト</a>
+                <a href="/ja/ladder/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">あみだ</a>
+                <a id="mnav-team" href="/ja/team-generator/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">チーム</a>
+                <a href="/ja/coinflip/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">コイン</a>
+                <a href="/ja/dice/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">サイコロ</a>
+                <button id="lang-trigger-mobile" type="button" aria-label="言語を変更" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600">
+                    <img id="lang-current-flag-mobile" src="https://flagcdn.com/w20/jp.png" alt="日本語" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                </button>
+
+            </nav>
+        </div>
+
+        <div id="lang-menu-mobile" class="hidden fixed right-4 top-14 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2" style="z-index:2147483647">
+                <input id="lang-search-mobile" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="言語を検索">
+                <div id="lang-list-mobile" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+            </div>
+    </section>
+
+    <main class="flex-grow flex flex-col">
+        <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">世界の国ルーレット</h1>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。</p>
+        </section>
+
+        <!--wheels--><div id="wc-tools" class="wc-purpose"><details id="wc-menu"><summary>ほかのルーレット<svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-down"/></svg></summary><nav aria-label="ほかのルーレット"><a href="/ja/" title="ルーレット抽選・二択ルーレット">名前</a><a href="/ja/yes-no-wheel/" title="はい・いいえルーレット">はい・いいえ</a><a href="/ja/number-wheel/" title="数字ルーレット">数字</a><a href="/ja/food-wheel/" title="お昼ごはんルーレット">ランチ</a><a href="/ja/student-picker/" title="指名ルーレット">生徒</a><a href="/ja/color-wheel/" title="ランダム色ルーレット">色</a><a href="/ja/country-wheel/" title="世界の国ルーレット" aria-current="page">国</a><a href="/ja/challenge-wheel/" title="お題ルーレット">お題</a></nav></details><select id="wc-variant" aria-label="世界の国ルーレット"><option value="0">すべて</option><option value="1">アジア</option><option value="2">ヨーロッパ</option><option value="3">アフリカ</option><option value="4">北アメリカ</option><option value="5">南アメリカ</option><option value="6">オセアニア</option></select><button id="wc-library" type="button" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>マイルーレット</span></button></div><!--/wheels--><section id="roulette" class="rp-wheel-layout"></section>
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="同じリストを別のツールで使う"><a href="/ja/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>確率ルーレット</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/ja/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>発表順</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section class="wc-examples" data-adsense-content="wheel"><h2>世界の国ルーレット</h2><p>世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。</p><details><summary>アジア <bdi>(48)</bdi></summary><div class="wc-set">アゼルバイジャン · アフガニスタン · アラブ首長国連邦 · アルメニア · イエメン · イスラエル · イラク · イラン · インド · インドネシア · ウズベキスタン · オマーン · カザフスタン · カタール · カンボジア · キプロス · キルギス · クウェート · サウジアラビア · ジョージア · シリア · シンガポール · スリランカ · タイ · タジキスタン · トルクメニスタン · トルコ · ネパール · バーレーン · パキスタン · パレスチナ自治区 · バングラデシュ · フィリピン · ブータン · ブルネイ · ベトナム · マレーシア · ミャンマー (ビルマ) · モルディブ · モンゴル · ヨルダン · ラオス · レバノン · 韓国 · 中国 · 東ティモール · 日本 · 北朝鮮</div></details><details><summary>ヨーロッパ <bdi>(44)</bdi></summary><div class="wc-set">アイスランド · アイルランド · アルバニア · アンドラ · イギリス · イタリア · ウクライナ · エストニア · オーストリア · オランダ · ギリシャ · クロアチア · サンマリノ · スイス · スウェーデン · スペイン · スロバキア · スロベニア · セルビア · チェコ · デンマーク · ドイツ · ノルウェー · バチカン市国 · ハンガリー · フィンランド · フランス · ブルガリア · ベラルーシ · ベルギー · ポーランド · ボスニア・ヘルツェゴビナ · ポルトガル · マルタ · モナコ · モルドバ · モンテネグロ · ラトビア · リトアニア · リヒテンシュタイン · ルーマニア · ルクセンブルク · ロシア · 北マケドニア</div></details><details><summary>アフリカ <bdi>(54)</bdi></summary><div class="wc-set">アルジェリア · アンゴラ · ウガンダ · エジプト · エスワティニ · エチオピア · エリトリア · ガーナ · カーボベルデ · ガボン · カメルーン · ガンビア · ギニア · ギニアビサウ · ケニア · コートジボワール · コモロ · コンゴ共和国(ブラザビル) · コンゴ民主共和国(キンシャサ) · サントメ・プリンシペ · ザンビア · シエラレオネ · ジブチ · ジンバブエ · スーダン · セーシェル · セネガル · ソマリア · タンザニア · チャド · チュニジア · トーゴ · ナイジェリア · ナミビア · ニジェール · ブルキナファソ · ブルンジ · ベナン · ボツワナ · マダガスカル · マラウイ · マリ · モーリシャス · モーリタニア · モザンビーク · モロッコ · リビア · リベリア · ルワンダ · レソト · 赤道ギニア · 中央アフリカ共和国 · 南アフリカ · 南スーダン</div></details><details><summary>北アメリカ <bdi>(23)</bdi></summary><div class="wc-set">アメリカ合衆国 · アンティグア・バーブーダ · エルサルバドル · カナダ · キューバ · グアテマラ · グレナダ · コスタリカ · ジャマイカ · セントクリストファー・ネーヴィス · セントビンセント及びグレナディーン諸島 · セントルシア · ドミニカ共和国 · ドミニカ国 · トリニダード・トバゴ · ニカラグア · ハイチ · パナマ · バハマ · バルバドス · ベリーズ · ホンジュラス · メキシコ</div></details><details><summary>南アメリカ <bdi>(12)</bdi></summary><div class="wc-set">アルゼンチン · ウルグアイ · エクアドル · ガイアナ · コロンビア · スリナム · チリ · パラグアイ · ブラジル · ベネズエラ · ペルー · ボリビア</div></details><details><summary>オセアニア <bdi>(14)</bdi></summary><div class="wc-set">オーストラリア · キリバス · サモア · ソロモン諸島 · ツバル · トンガ · ナウル · ニュージーランド · バヌアツ · パプアニューギニア · パラオ · フィジー · マーシャル諸島 · ミクロネシア連邦</div></details><p>リンクと埋め込みでは初期状態が開きます。編集内容や結果は含まれません。</p></section><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">ルーレットの使い方</h2>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">名簿の入力</h3>
+                        <p id="guide-step1-body" class="mt-2 text-sm text-slate-600">Excelから名簿を貼り付けるか、空の名簿で「番号を入れる」を押します。1〜30番のうち「4, 8-10」を除外すると、26人が残ります。</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">当選人数の指定</h3>
+                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">1人だけなら中央のボタンを押します。1等1人、2等3人なら「連続抽選」で「賞品別に抽選」を選び、順に1、3と入力します。同じ名前は一度しか当たりません。</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">結果のコピーと保存</h3>
+                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">連続抽選の結果画面で「名前をコピー」を押すと、今回の当選者だけを当選順にコピーできます。過去の分も含めるには、履歴から名前をコピーするか、Excelに保存してください。</p>
+                    </article>
+                </div><!--wheel-file-help--><section class="rpf-help"><h3>同じリストを使う・抽選を再開する</h3><p>最初に回す前に「保存・開く」からリストだけを保存します。休憩の際には当選履歴も一緒に保存すると、除外した人は戻りません。重複参加、自動除外、回転時間と配色も復元されます。効果音は今の端末の設定を保ちます。</p></section><!--/wheel-file-help-->
+                <div class="mt-8">
+                    <h3 id="faq-title" class="text-base font-semibold text-slate-900">常见问题</h3>
+                    <details class="mt-3 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">どの入力形式に対応していますか？</summary>
+                        <p id="faq1-a" class="mt-2 text-sm text-slate-600">1行に1人ずつ入力するか、Excelで1セルに1人ずつ入力して貼り付けます。「佐藤 花, 鈴木 春」を2人に分けるには「名前の区切り」で「カンマ・セミコロン」を選び、プレビューを確認します。同姓同名なら番号を添えます。</p>
+                    </details>
+
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">結果をExcelで開けますか？</summary>
+                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">途中で止めるとどうなりますか？</summary>
+                        <p id="faq4-a" class="mt-2 text-sm text-slate-600">今の回転が終わると、当選者が順に表示されます。結果画面で「抽選を再開」を押すと、当選済みの名前を除いて次の回から再開します。</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq5-q" class="cursor-pointer text-sm font-medium text-slate-900">同じ名簿でもう一度抽選するには？</summary>
+                        <p id="faq5-a" class="mt-2 text-sm text-slate-600">当選者を除外したら、名簿の上か連続抽選の結果画面で「名簿を戻す」を押します。当選履歴は残ります。名簿を編集する前に戻してください。</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq6-q" class="cursor-pointer text-sm font-medium text-slate-900">同じ名前を2回入れると当選確率はどうなりますか？</summary>
+                        <p id="faq6-a" class="mt-2 text-sm text-slate-600">重複を許可すると、同じ名前は一つの区画にまとまります。4口のうち2口が同じ名前なら円の半分を占め、初回の当選確率は50%です。単発の自動除外では1口だけ、連続抽選では当選した名前の全口を除外します。単発でも、結果画面で当選した名前の全口をまとめて除外できます。</p>
+                    </details>
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq8-q" class="cursor-pointer text-sm font-medium text-slate-900">入力データは安全ですか？</summary>
+                        <p id="faq8-a" class="mt-2 text-sm text-slate-600">データはブラウザ内で処理され、外部サーバーへ送信されません。</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- adsense-content-start -->
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>同じ名前の範囲が広くなる理由</h2>
+          <p>「葵、葵、蓮」と入力して重複を許可すると、1回目に葵が当たる確率は3分の2です。重複を除くと、それぞれ2分の1になります。同名の別人なら、Excelで名前とクラスを同じセルに入れて区別しましょう。</p>
+        </div>
+        <nav class="rp-reading-links" aria-label="関連ガイド">
+          <h2><a href="/ja/guides/">関連ガイド<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/ja/guides/which-random-tool-to-use/">どのランダム抽選ツールを使うべきか</a></li><li><a href="/ja/guides/fair-random-draw/">公平なランダム抽選を進める方法</a></li><li><a href="/ja/guides/classroom-random-picker/">授業でランダム抽選ツールを使うコツ</a></li></ul>
+        </nav>
+      </div>
+    </section>
+    <!-- adsense-content-end -->
+  <!--draw-links--><details class="rp-related"><summary>ほかの抽選ツールとゲーム</summary><nav class="draw-links" aria-label="抽選ゲーム"><a href="/ja/party/">抽選ゲーム</a><a href="/ja/pinball-picker/">ピンボール抽選</a><a href="/ja/random-group-game/">ランダムグループ分け</a><a href="/ja/duck-race/">アヒルレース</a><a href="/ja/random-order/">発表順決め</a><a href="/ja/circle-escape/">国旗の脱出レース</a><a href="/ja/marble-race/">ビー玉レースで順番決め</a><a href="/ja/seating-chart/">教室の席替え・座席表作成</a><a href="/ja/bracket-maker/">トーナメント表作成</a><a href="/ja/round-robin/">リーグ戦</a><a href="/ja/bingo-card-generator/">ビンゴ</a><a href="/ja/presentation-order/">発表順</a><a href="/ja/weighted-wheel/">確率ルーレット</a><a href="/ja/classroom-jobs/">当番表</a><a href="/ja/group-stage/">予選リーグ</a><a href="/ja/raffle-tickets/">抽選券作成</a><a href="/ja/team-scoreboard/">チーム得点板</a><a data-reading-tool href="/ja/luckydraw/">乱数生成・番号抽選</a><a data-reading-tool href="/ja/ladder/">あみだくじ</a><a data-reading-tool href="/ja/team-generator/">ランダムチーム分け</a><a data-reading-tool href="/ja/coinflip/">コイントス</a><a data-reading-tool href="/ja/dice/">サイコロを振る</a></nav></details><!--/draw-links--></main>
+
+    <footer class="border-t border-slate-200/60 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. すべての権利を保有します。</span>
+                    <a href="/ja/about/" class="text-xs text-slate-500">制作: Juntae Ko</a>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <a id="footer-terms" href="/ja/terms/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">利用規約</a>
+                <a id="footer-privacy" href="/ja/privacy/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">プライバシーポリシー</a>
+        <a id="footer-about" href="/ja/about/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">サイト紹介</a>
+                <a id="footer-contact" href="/ja/contact/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">お問い合わせ</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>ショートカットを作成</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">ショートカットを作成</h2></div>
+<p>アプリはルーレットから開きます。対応端末ではアイコンを長押しするとほかのツールも選べます。</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">ツールを開くにはインターネット接続が必要です。ショートカットに名簿や抽選結果は含まれません。</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>閉じる</button><button id="rp-install-now" type="button" hidden>アプリをインストール</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"今開いているツールをブックマークするには {key} を押してください。","ios":"Safariの共有ボタンをタップして「ホーム画面に追加」を選びます。","mobile":"ブラウザのメニューで「ホーム画面に追加」または「アプリをインストール」を探してください。"}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
+
+    <script src="/assets/js/random.js"></script>
+    <script type="application/json" id="rp-copy">{"title":"世界の国ルーレット","metaDescription":"世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。","metaOgTitle":"世界の国ルーレット","metaOgDescription":"世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。","metaTwitterTitle":"世界の国ルーレット","metaTwitterDescription":"世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。","navSpin":"ルーレット","navLotto":"ラッキードロー","navHistory":"あみだくじ","navCoin":"コイントス","navDice":"サイコロ","navGuide":"ガイド","languageButton":"言語","languageSearchPh":"言語を検索","spinButtonLabel":"SPIN","heroTitle":"世界の国ルーレット","heroSubtitle":"世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。","rosterTitle":"項目","resetLabel":"リセット","applyLabel":"適用","autoExcludeLabel":"抽選後に自動で外す","allowDuplicatesLabel":"重複参加","soundLabel":"効果音","durationLabel":"抽選時間","historyTitle":"抽選結果","exportLabel":"CSV出力","guideTitle":"ルーレットの使い方","guideStep1Title":"名簿の入力","guideStep1Body":"Excelから名簿を貼り付けるか、空の名簿で「番号を入れる」を押します。1〜30番のうち「4, 8-10」を除外すると、26人が残ります。","guideStep2Title":"当選人数の指定","guideStep2Body":"1人だけなら中央のボタンを押します。1等1人、2等3人なら「連続抽選」で「賞品別に抽選」を選び、順に1、3と入力します。同じ名前は一度しか当たりません。","guideStep3Title":"結果のコピーと保存","guideStep3Body":"連続抽選の結果画面で「名前をコピー」を押すと、今回の当選者だけを当選順にコピーできます。過去の分も含めるには、履歴から名前をコピーするか、Excelに保存してください。","faqTitle":"常见问题","faq1Q":"どの入力形式に対応していますか？","faq1A":"1行に1人ずつ入力するか、Excelで1セルに1人ずつ入力して貼り付けます。「佐藤 花, 鈴木 春」を2人に分けるには「名前の区切り」で「カンマ・セミコロン」を選び、プレビューを確認します。同姓同名なら番号を添えます。","faq4Q":"途中で止めるとどうなりますか？","faq4A":"今の回転が終わると、当選者が順に表示されます。結果画面で「抽選を再開」を押すと、当選済みの名前を除いて次の回から再開します。","faq5Q":"同じ名簿でもう一度抽選するには？","faq5A":"当選者を除外したら、名簿の上か連続抽選の結果画面で「名簿を戻す」を押します。当選履歴は残ります。名簿を編集する前に戻してください。","faq6Q":"同じ名前を2回入れると当選確率はどうなりますか？","faq6A":"重複を許可すると、同じ名前は一つの区画にまとまります。4口のうち2口が同じ名前なら円の半分を占め、初回の当選確率は50%です。単発の自動除外では1口だけ、連続抽選では当選した名前の全口を除外します。単発でも、結果画面で当選した名前の全口をまとめて除外できます。","faq8Q":"入力データは安全ですか？","faq8A":"データはブラウザ内で処理され、外部サーバーへ送信されません。","footerTerms":"利用規約","footerPrivacy":"プライバシーポリシー","footerContact":"お問い合わせ","textareaPlaceholder":"Excelから貼り付けるか、1行に1人ずつ入力します。","bannerReady":"リストを適用してSPINを押してください。","count":"項目 · {count}","seconds":"{value}秒","wheelEmptyTitle":"参加者を入力してください","wheelEmptySub":"左側に名前を入力または貼り付け","historyEmpty":"まだ結果はありません。","historyDeleteAria":"履歴を削除","resetDone":"リストをリセットしました。","needAtLeastOne":"参加者を1名以上入力してください。","applied":"{count}件を適用しました。SPINで開始してください。","noParticipants":"名前を入力するか、名簿を貼り付けてください。","spinning":"抽選中...","winner":"{name}","noExport":"出力できる履歴がありません。","fullscreenHint":"集中モードは全画面を押してください。","fullscreen":"全画面","fullscreenExit":"全画面を終了","fullscreenUnsupported":"このブラウザでは全画面表示に対応していません。","fullscreenFailed":"全画面への切り替えに失敗しました。","undoRecord":"元に戻す","duplicateManual":"1口除外してもこの名前は{same}口残ります。","duplicateAuto":"残り{count}口のうち、この名前は{same}口です。","onlySame":"残り{count}口はすべてこの名前です。","series":{"title":"連続抽選","count":"当選人数","rule":"1回につき1人を選びます。当選した名前のマスはすべて次の抽選から外れます。","stop":"停止","stopping":"今回で停止","restore":"名簿を戻す","excel":"今回の結果をExcelに保存","pause":"当選者を一人ずつ確認して進む","next":"次の抽選へ","finish":"ここで終了","resume":"抽選を再開","review":"直近の連続抽選の結果","restoreSeries":"今回の連続抽選前の名簿に戻す"},"faq3Q":"結果をExcelで開けますか？","faq3A":"履歴で当選順と時刻を確認できます。007のような先頭の0を残すにはExcelで保存してください。CSVも選べます。","odds":["次の抽選の当選確率","名前を検索","項目","口数","当選確率","一致する名前がありません。","もっと見る","マスを押して名前を確認","重複した名前のみ","名簿に {n} 回"],"clearLog":["履歴を消去","当選履歴を全{n}件消去しますか？現在の名簿はそのまま残ります。"],"historyScope":"コピーと保存の対象は当選履歴全体です。","previousSlice":"前へ","nextSlice":"次へ","undoPaste":"貼り付けを取り消す","matchesOnly":"検索結果だけをコピー・保存","excludeName":"この名前をすべて除外（{n}口）","locate":"名簿で探す","enlarge":"ルーレットだけを拡大","exactMatch":"完全一致","revealSpin":"結果を見る","trial":["お試し","サンプル名で回す","お試しの結果は当選履歴に残りません。","自分の名簿を入力","Excelの名簿を貼り付けるか、「お試し」で回してみましょう。","{range} の番号ルーレットのリンクをコピー"]}</script>
+<nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
+    <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
+    <a href="/ja/" style="margin-right:12px">ルーレット</a>
+    <a href="/ja/luckydraw/" style="margin-right:12px">ラッキードロー</a>
+    <a href="/ja/ladder/" style="margin-right:12px">あみだくじ</a>
+    <a href="/ja/coinflip/" style="margin-right:12px">コイントス</a>
+    <a href="/ja/dice/">サイコロ</a>
+  </nav>
+  <script src="/assets/js/pick-paste.js?v=08c35c83b3"></script>
+  <script type="application/json" id="rp-directory">{"labels":{"search":"ツールを検索","empty":"該当するツールがありません。別の言葉で検索してください。","events":"イベントと授業","find":"人数で選ぶ","odds":"当選確率の計算","schedule":"抽選の進行表","records":"賞品受け取り表","pairs":"ペア替え","time":"試合時間の計算","balance":"チームの実力差","qr":"QR案内の作成"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"ルーレット抽選・二択ルーレット","luckydraw":"乱数生成・番号抽選","ladder":"あみだくじ","team-generator":"ランダムチーム分け","coinflip":"コイントス","dice":"サイコロを振る","seating-chart":"教室の席替え・座席表作成","bracket-maker":"トーナメント表作成","round-robin":"総当たり戦の対戦表・順位表作成","bingo-card-generator":"ビンゴカード作成と抽選","presentation-order":"発表順決めと発表タイマー","weighted-wheel":"確率ルーレット・重み付き抽選","classroom-jobs":"学校の当番表を作成","group-stage":"組み分け抽選と予選リーグ表の作成","raffle-tickets":"抽選券の作成・半券付き連番チケットをPDFで印刷","team-scoreboard":"チーム対抗クイズの得点板とタイマー","find":"人数に合った抽選ツールの選び方","odds":"抽選の当選確率計算と公平なくじ引きの進め方","schedule":"景品抽選の進行表と当日チェックリスト","records":"当選者名簿と景品の受取管理表","pairs":"ランダムペア作成と授業のペア交代表","time":"トーナメントと総当たり戦の所要時間は？","balance":"チームの戦力差チェックとメンバー交換","qr":"授業・イベントの進め方とQRポスター作成","party":"ピンボール抽選 ランダムグループ分け アヒルレース 発表順決め 国旗の脱出レース ビー玉レースで順番決め"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
+  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="当選記録を管理" data-href="/ja/guides/winner-records/#records" data-blocked="結果を移すにはサイトのデータ保存を許可してください。" data-limit="列とコードを確認してください。最大20,000件までです。"></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
+<button type="button" id="rpf-toggle" aria-haspopup="dialog" aria-controls="rpf-dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>保存・開く</span></button>
+<dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="言語を変えるとリストと履歴が失われる場合があります。続けますか？">
+<div class="rp-dialog-top"><h2 id="rpf-title">保存・開く</h2><button type="button" class="rp-close" id="rpf-close" aria-label="キャンセル"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="rpf-controls">
+<dl class="rpf-counts"><div><dt>参加者リスト</dt><dd id="rpf-count"></dd></div><div><dt>当選履歴</dt><dd id="rpf-wins"></dd></div></dl>
+<button type="button" id="rpf-roster" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>現在のリストだけを保存</span></button>
+<button type="button" id="rpf-all" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>リストと当選履歴を保存</span></button>
+<p>名前を含むJSONファイルが端末に保存されます。編集できるため、当選の証明には使えません。</p>
+<button type="button" id="rpf-browse" class="rp-primary"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>ルーレットのファイルを開く</span></button>
+<input id="rpf-file" type="file" hidden accept=".json,application/json">
+</div>
+<div id="rpf-preview" hidden>
+<dl class="rpf-counts"><div><dt>参加者リスト</dt><dd id="rpf-next-count"></dd></div><div><dt>当選履歴</dt><dd id="rpf-next-wins"></dd></div></dl>
+<div id="rpf-sample" data-clarity-mask="true"></div>
+<p id="rpf-warning">現在のリストと履歴を置き換えます。リストのみのファイルでは当選履歴が空になります。</p>
+<button type="button" id="rpf-apply" class="rp-primary" aria-describedby="rpf-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>このファイルで続ける</span></button>
+<button type="button" id="rpf-cancel" ><span>キャンセル</span></button>
+</div>
+<p id="rpf-error" role="alert" hidden data-invalid="このルーレットで保存したJSONファイルを選んでください。現在のリストと履歴はそのままです。" data-limit="4MBまで、リストと履歴は各10,000件までです。長すぎる項目は短くしてください。"></p>
+</dialog>
+</template><script src="/assets/js/wheel-file.js?v=6cc49bdfbc"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"ja","tiers":{"skip":"先頭行は見出し","open":"賞品別に抽選","invalid":"1～40行で、各行に賞品名と1以上の整数を入力してください。","short":"残りの応募数を超えています。当選人数を減らしてください。","first":"1等","second":"2等","prize":"景品","count":"人数","del":"削除","sheet":"Excelから賞品名と当選人数の2列をコピーして貼り付けます。","add":"賞品を追加","total":"当選人数 / 残りの応募数"},"range":{"open":"番号を入れる","use":"番号を使う","first":"開始番号","last":"終了番号","prefix":"接頭辞","skip":"除外する番号","previous":"このタブの当選履歴と一致する番号も除外","omitted":"除外","ready":"抽選対象","bounds":"0以上の12桁以内の整数を小さい順に入力してください。","limit":"一度に作成できるのは10,000枚までです。","prefixError":"文字で始め、文字、数字、ピリオド、ハイフン、下線を12文字以内で入力してください。","invalid":"範囲外または無効な番号","empty":"対象が残っていません。除外番号を確認してください。"},"split":["名前の区切り","改行","カンマ・セミコロン","空白と区切り記号","適用"],"copyNames":"結果をコピー","copied":"コピー済み","copyOrder":"結果をコピー","copyPrompt":"選択した名前をコピーしてください。","winner":"当選者または番号","columns":["回","参加コード","抽選時刻","景品","受取状況"],"pending":"保留","replaceFirst":"貼り付けた表の項目と重みだけを使うには、リストの置き換えを選択してください。","openWithout":"リストを引き継がずにツールを開きますか？","csv":"CSV出力","excel":"全件をExcelで保存","error":"列とコードを確認してください。最大20,000件までです。","weightLimit":"重みは0から10000まで、小数第2位までで入力してください。","nameLimit":"項目は1〜80文字で入力してください。","weighted-wheel":"1〜200項目を入力してください。","presentation-order":"1行に1人または1チームずつ、200組まで入力してください。"}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
+<script src="/assets/js/draw-prizes.js?v=7e9e73547f"></script>
+<script src="/assets/js/wheel-prizes.js?v=b104e27cde"></script>
+<script src="/assets/js/wheel-actions.js?v=4788ddb646"></script><!--/wa-js--><!--wheels--><script type="application/json" id="wc-data">{"ui":["ほかのルーレット","マイルーレット","保存","ルーレット名","開く","削除","この保存データを削除しますか？","今のリストと抽選履歴を消して切り替えますか？","保存したリストと設定はこのブラウザに残ります。マイルーレットから削除できます。共用端末では保存をお控えください。","サイトに埋め込む","リンクと埋め込みでは初期状態が開きます。編集内容や結果は含まれません。","結果の画像","結果を表示","保存しました。","テーマ","名前"],"modes":["標準","別のメニュー","すべて","アジア","ヨーロッパ","アフリカ","北アメリカ","南アメリカ","オセアニア","動き","言葉","カラーコードをコピー","ルーレットを変更","同名のデータを上書きしますか？"],"terms":["項目","抽選結果","この項目を外す","抽選後に自動で外す","まだ結果はありません。","結果をコピー","埋め込みコードをコピー","保存したルーレットはありません。項目を入力してからここで保存できます。","項目を入力"],"wheel":{"short":"国","name":"世界の国ルーレット","tip":"世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。","slug":"country-wheel","titles":["すべて","アジア","ヨーロッパ","アフリカ","北アメリカ","南アメリカ","オセアニア"],"sets":[["アイスランド","アイルランド","アゼルバイジャン","アフガニスタン","アメリカ合衆国","アラブ首長国連邦","アルジェリア","アルゼンチン","アルバニア","アルメニア","アンゴラ","アンティグア・バーブーダ","アンドラ","イエメン","イギリス","イスラエル","イタリア","イラク","イラン","インド","インドネシア","ウガンダ","ウクライナ","ウズベキスタン","ウルグアイ","エクアドル","エジプト","エストニア","エスワティニ","エチオピア","エリトリア","エルサルバドル","オーストラリア","オーストリア","オマーン","オランダ","ガーナ","カーボベルデ","ガイアナ","カザフスタン","カタール","カナダ","ガボン","カメルーン","ガンビア","カンボジア","ギニア","ギニアビサウ","キプロス","キューバ","ギリシャ","キリバス","キルギス","グアテマラ","クウェート","グレナダ","クロアチア","ケニア","コートジボワール","コスタリカ","コモロ","コロンビア","コンゴ共和国(ブラザビル)","コンゴ民主共和国(キンシャサ)","サウジアラビア","サモア","サントメ・プリンシペ","ザンビア","サンマリノ","シエラレオネ","ジブチ","ジャマイカ","ジョージア","シリア","シンガポール","ジンバブエ","スイス","スウェーデン","スーダン","スペイン","スリナム","スリランカ","スロバキア","スロベニア","セーシェル","セネガル","セルビア","セントクリストファー・ネーヴィス","セントビンセント及びグレナディーン諸島","セントルシア","ソマリア","ソロモン諸島","タイ","タジキスタン","タンザニア","チェコ","チャド","チュニジア","チリ","ツバル","デンマーク","ドイツ","トーゴ","ドミニカ共和国","ドミニカ国","トリニダード・トバゴ","トルクメニスタン","トルコ","トンガ","ナイジェリア","ナウル","ナミビア","ニカラグア","ニジェール","ニュージーランド","ネパール","ノルウェー","バーレーン","ハイチ","パキスタン","バチカン市国","パナマ","バヌアツ","バハマ","パプアニューギニア","パラオ","パラグアイ","バルバドス","パレスチナ自治区","ハンガリー","バングラデシュ","フィジー","フィリピン","フィンランド","ブータン","ブラジル","フランス","ブルガリア","ブルキナファソ","ブルネイ","ブルンジ","ベトナム","ベナン","ベネズエラ","ベラルーシ","ベリーズ","ペルー","ベルギー","ポーランド","ボスニア・ヘルツェゴビナ","ボツワナ","ボリビア","ポルトガル","ホンジュラス","マーシャル諸島","マダガスカル","マラウイ","マリ","マルタ","マレーシア","ミクロネシア連邦","ミャンマー (ビルマ)","メキシコ","モーリシャス","モーリタニア","モザンビーク","モナコ","モルディブ","モルドバ","モロッコ","モンゴル","モンテネグロ","ヨルダン","ラオス","ラトビア","リトアニア","リビア","リヒテンシュタイン","リベリア","ルーマニア","ルクセンブルク","ルワンダ","レソト","レバノン","ロシア","韓国","赤道ギニア","中央アフリカ共和国","中国","東ティモール","南アフリカ","南スーダン","日本","北マケドニア","北朝鮮"],["アゼルバイジャン","アフガニスタン","アラブ首長国連邦","アルメニア","イエメン","イスラエル","イラク","イラン","インド","インドネシア","ウズベキスタン","オマーン","カザフスタン","カタール","カンボジア","キプロス","キルギス","クウェート","サウジアラビア","ジョージア","シリア","シンガポール","スリランカ","タイ","タジキスタン","トルクメニスタン","トルコ","ネパール","バーレーン","パキスタン","パレスチナ自治区","バングラデシュ","フィリピン","ブータン","ブルネイ","ベトナム","マレーシア","ミャンマー (ビルマ)","モルディブ","モンゴル","ヨルダン","ラオス","レバノン","韓国","中国","東ティモール","日本","北朝鮮"],["アイスランド","アイルランド","アルバニア","アンドラ","イギリス","イタリア","ウクライナ","エストニア","オーストリア","オランダ","ギリシャ","クロアチア","サンマリノ","スイス","スウェーデン","スペイン","スロバキア","スロベニア","セルビア","チェコ","デンマーク","ドイツ","ノルウェー","バチカン市国","ハンガリー","フィンランド","フランス","ブルガリア","ベラルーシ","ベルギー","ポーランド","ボスニア・ヘルツェゴビナ","ポルトガル","マルタ","モナコ","モルドバ","モンテネグロ","ラトビア","リトアニア","リヒテンシュタイン","ルーマニア","ルクセンブルク","ロシア","北マケドニア"],["アルジェリア","アンゴラ","ウガンダ","エジプト","エスワティニ","エチオピア","エリトリア","ガーナ","カーボベルデ","ガボン","カメルーン","ガンビア","ギニア","ギニアビサウ","ケニア","コートジボワール","コモロ","コンゴ共和国(ブラザビル)","コンゴ民主共和国(キンシャサ)","サントメ・プリンシペ","ザンビア","シエラレオネ","ジブチ","ジンバブエ","スーダン","セーシェル","セネガル","ソマリア","タンザニア","チャド","チュニジア","トーゴ","ナイジェリア","ナミビア","ニジェール","ブルキナファソ","ブルンジ","ベナン","ボツワナ","マダガスカル","マラウイ","マリ","モーリシャス","モーリタニア","モザンビーク","モロッコ","リビア","リベリア","ルワンダ","レソト","赤道ギニア","中央アフリカ共和国","南アフリカ","南スーダン"],["アメリカ合衆国","アンティグア・バーブーダ","エルサルバドル","カナダ","キューバ","グアテマラ","グレナダ","コスタリカ","ジャマイカ","セントクリストファー・ネーヴィス","セントビンセント及びグレナディーン諸島","セントルシア","ドミニカ共和国","ドミニカ国","トリニダード・トバゴ","ニカラグア","ハイチ","パナマ","バハマ","バルバドス","ベリーズ","ホンジュラス","メキシコ"],["アルゼンチン","ウルグアイ","エクアドル","ガイアナ","コロンビア","スリナム","チリ","パラグアイ","ブラジル","ベネズエラ","ペルー","ボリビア"],["オーストラリア","キリバス","サモア","ソロモン諸島","ツバル","トンガ","ナウル","ニュージーランド","バヌアツ","パプアニューギニア","パラオ","フィジー","マーシャル諸島","ミクロネシア連邦"]],"exclude":false},"lang":"ja","embed":"/assets/wheels/ja.html?v=dcb5b114d4#country-wheel"}</script><script src="/assets/js/wheel-library.js?v=c2c95a42ac"></script><!--/wheels--><script src="/assets/js/pick-wheel.js?v=9517d7243e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Excelから貼り付け</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">取り込む列</label><select id="rp-sheet-primary" data-all="すべてのセル"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">先頭に付ける列</label><select id="rp-sheet-prefix" data-none="なし"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">先頭行は見出し</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">今のリストを置き換える</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>プレビュー</span><span id="rp-sheet-duplicates" role="status" data-label="重複 {n} 件" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>名簿はこのブラウザ内で処理します。</p>
+<!--wa-sheet--><button type="button" id="rp-sheet-weighted" hidden><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>重み付きでルーレットに移す</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button><p role="status" id="rp-sheet-weighted-error" hidden></p><!--/wa-sheet--><div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">キャンセル</button>
+<button type="button" id="rp-sheet-apply" data-label="適用">適用</button></div>
+</dialog><!--/sheet-choice--></body>
+</html>

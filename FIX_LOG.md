@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Seven purpose wheels with private reuse and sharing
+
+- Add yes/no, numbers, meals, students, colors, countries and challenges to each of the 18 wheel homes. Build 126 canonical pages with 432 selectable pools, reciprocal locale links, public QR codes, guide handouts and isolated tool counts. The main wheel still resolves the final pointer and accepts Excel input.
+- Add named, opt-in browser saves of entries and settings, recent order, deletion, palette previews, masked result image previews and public-only sandboxed embeds. Disclose local saves in each privacy page. Keep private lists, titles and results out of links and measurement events.
+- Run `node scripts/build-search-pages.js`, `node scripts/check-wheel-library.js`, the wheel, language, analytics, QR, search and ad-readiness checks. Browser checks covered 144 pages (3,834 assertions), 18 embedded color wheels and a separate close/reopen flow. Short phones reserve space for the locale hint and the full spin button.
+
 ### First spin and shareable number wheels
 
 - Show a localized eight-name practice wheel on first use. Keep its result outside the roster, history, exclusions, file exports and real draw events. Restore the normal action and instructions on entry.

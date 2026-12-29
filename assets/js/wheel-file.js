@@ -108,7 +108,7 @@
       return data.names||typeof data.sound==='boolean'?data:null;
     }catch{return null}
   }
-  function mount({read,apply,locked,lang,closeLabel}){
+  function mount({read,apply,locked,lang,closeLabel,isPreset}){
     const template=document.getElementById('wheel-file-ui');
     if(!template)return;
     const $=id=>document.getElementById('rpf-'+id);
@@ -185,6 +185,8 @@
       if(!a||a.origin!==location.origin||e.defaultPrevented||e.metaKey||e.ctrlKey||
          e.altKey||e.shiftKey||e.button!==0||a.target&&a.target!=='_self')return;
       if(!active()){e.preventDefault();e.stopPropagation();return}
+      // An untouched preset is public. Let the destination render its own translated pool.
+      if(isPreset?.()){try{sessionStorage.removeItem(KEY)}catch{}return}
       const snap=read(),hasList=!!(snap.names.length||snap.history.length);
       try{
         const json=hasList?pack(snap,true):null;

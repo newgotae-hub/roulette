@@ -9,7 +9,7 @@
   const lang = document.documentElement.lang;
   const prefix = lang === 'ko' ? '/' : '/' + lang + '/';
   const route = location.pathname.slice(prefix.length).replace(/index\.html$/, '');
-  const match = /^(luckydraw|ladder|coinflip|dice|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
+  const match = /^(luckydraw|ladder|coinflip|dice|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|games(?:\/[a-z0-9-]+)?)\/$/.exec(route);
   if ((!match && route !== '') || !location.pathname.startsWith(prefix)) return;
   const page = match?.[1] || 'wheel';
   const query = new URL(location.href).searchParams;
@@ -43,7 +43,7 @@
   // These signals carry no data. Even the legacy result events are never read.
   const allowed = () => !(navigator.globalPrivacyControl || window['ga-disable-' + id] ||
     window.__TEAM_GENERATOR_LOCAL_QA__ || document.documentElement.getAttribute('data-team-generator-qa') === 'true');
-  if (/^(wheel|luckydraw|ladder|team-generator|coinflip|dice|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard)$/.test(page)) {
+  if (/^(wheel|luckydraw|ladder|team-generator|coinflip|dice|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard)$/.test(page)) {
     const seen = document.currentScript?.rpSeen;
     function count(signal, eventName) {
       let counted = false;

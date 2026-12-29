@@ -1,0 +1,1586 @@
+{
+  "ko": {
+    "ui": [
+      "다른 룰렛",
+      "내 룰렛",
+      "저장",
+      "룰렛 이름",
+      "열기",
+      "삭제",
+      "이 저장본을 삭제할까요?",
+      "현재 명단과 추첨 내역을 지우고 새로 시작할까요?",
+      "저장한 명단과 설정은 이 브라우저에 남습니다. ‘내 룰렛’에서 삭제할 수 있습니다. 공용 기기에서는 저장하지 마세요.",
+      "웹사이트에 넣기",
+      "링크와 삽입 코드는 기본 룰렛만 엽니다. 수정한 항목과 추첨 내역은 포함되지 않습니다.",
+      "결과 이미지",
+      "결과 표시",
+      "저장했습니다.",
+      "테마",
+      "이름"
+    ],
+    "modes": [
+      "기본",
+      "다른 메뉴",
+      "전체",
+      "아시아",
+      "유럽",
+      "아프리카",
+      "북아메리카",
+      "남아메리카",
+      "오세아니아",
+      "몸으로 하기",
+      "말로 하기",
+      "색상 코드 복사",
+      "룰렛 바꾸기",
+      "이 이름으로 덮어쓸까요?"
+    ],
+    "items": [
+      [
+        "예·아니오",
+        "예·아니오 룰렛",
+        "예와 아니오가 나올 확률은 각각 50%입니다. ‘보류’를 더하면 세 칸이 같은 크기가 됩니다.",
+        "예,아니오,보류"
+      ],
+      [
+        "숫자",
+        "숫자 룰렛",
+        "1~10, 1~30, 1~100 중에서 고르세요. ‘번호 넣기’를 선택하면 007~035처럼 범위를 직접 지정할 수 있습니다."
+      ],
+      [
+        "점심",
+        "점심 메뉴 룰렛",
+        "근처에서 먹기 힘든 메뉴는 빼고, 자주 가는 식당은 한 줄씩 추가하세요. 마음에 드는 게 없으면 ‘다른 메뉴’를 눌러 보세요.",
+        "비빔밥,쌀국수,돈가스,김치찌개,초밥,샌드위치,제육볶음,칼국수,카레,냉면,김밥,파스타"
+      ],
+      [
+        "학생",
+        "학생 뽑기 룰렛",
+        "출석번호로 뽑거나 번호를 지우고 엑셀에서 학생 이름 한 열을 붙여넣으세요. 한 번 뽑힌 학생은 다음 차례에서 빠집니다."
+      ],
+      [
+        "색상",
+        "랜덤 색상 룰렛",
+        "그림에 쓸 색을 뽑고 결과창에서 HEX 코드를 복사하세요. 세 가지 색으로 팔레트를 만들려면 자동 제외를 켜고 세 번 돌리세요.",
+        "빨강,주황,노랑,초록,청록,파랑,보라,분홍,갈색,회색,남색,연두"
+      ],
+      [
+        "나라",
+        "랜덤 나라 뽑기",
+        "전 세계 또는 대륙별로 나라를 뽑아 수도를 맞혀 보세요. 대륙을 고르면 그 안에 있는 나라끼리만 같은 확률로 뽑습니다."
+      ],
+      [
+        "미션",
+        "랜덤 미션 룰렛",
+        "몸짓이나 말로 할 수 있는 짧은 미션을 뽑아 보세요. 자리에 앉아서 진행한다면 말로 하는 미션만 고르세요.",
+        "로봇 걷기,동물 흉내,하트 만들기,거울 놀이,무음 박수,얼음 자세,세 글자 삼행시,친구 칭찬,동물 셋 말하기,과일 다섯 개,뉴스 진행,끝말잇기"
+      ]
+    ],
+    "terms": [
+      "항목",
+      "추첨 결과",
+      "이번 항목 빼기",
+      "뽑은 항목 자동 제외",
+      "아직 뽑은 항목이 없습니다.",
+      "결과 복사",
+      "삽입 코드 복사",
+      "저장한 룰렛이 없습니다. 명단을 입력한 뒤 여기서 저장하세요.",
+      "명단 입력하기"
+    ]
+  },
+  "en": {
+    "ui": [
+      "More wheels",
+      "My wheels",
+      "Save",
+      "Wheel name",
+      "Open",
+      "Delete",
+      "Delete this saved wheel?",
+      "Replace the list and clear the current results?",
+      "Lists and settings you save stay in this browser. Delete them in My wheels. Avoid saving on a shared device.",
+      "Embed on a site",
+      "Links and embeds open the default wheel. Your edits and results stay out of them.",
+      "Result image",
+      "Show result",
+      "Saved.",
+      "Theme",
+      "Names"
+    ],
+    "modes": [
+      "Default",
+      "More meals",
+      "All",
+      "Asia",
+      "Europe",
+      "Africa",
+      "North America",
+      "South America",
+      "Oceania",
+      "Actions",
+      "Words",
+      "Copy color code",
+      "Switch wheel",
+      "Overwrite the saved wheel with this name?"
+    ],
+    "items": [
+      [
+        "Yes or no",
+        "Yes or No Wheel",
+        "Ask one question and spin for a 50/50 answer. Add Maybe for a third equal slice if the decision can wait.",
+        "Yes,No,Maybe"
+      ],
+      [
+        "Numbers",
+        "Random Number Wheel",
+        "Spin from 1 to 10, 30 or 100. Choose the number tool in the range menu to set your own endpoints, including leading zeros like 007."
+      ],
+      [
+        "Lunch",
+        "What to Eat Wheel",
+        "Pick a lunch spot or a dish. Remove anything you can’t get nearby and type a local favorite on its own line. Switch menus for more ideas.",
+        "Tacos,Ramen,Pizza,Salad,Curry,Sandwich,Sushi,Burrito,Pasta,Soup,Dumplings,Burger"
+      ],
+      [
+        "Students",
+        "Random Student Picker",
+        "Use class numbers or clear the list and paste one column of names from Excel. Each pick removes one entry so everyone gets a turn."
+      ],
+      [
+        "Colors",
+        "Random Color Wheel",
+        "Spin for a color and copy its HEX code from the result. To build a three-color palette, turn on automatic removal and spin three times.",
+        "Red,Orange,Yellow,Green,Teal,Blue,Purple,Pink,Brown,Gray,Indigo,Lime"
+      ],
+      [
+        "Countries",
+        "Random Country Generator",
+        "Pick a country worldwide or within a continent and name its capital. A smaller pool gives each country a higher chance of coming up."
+      ],
+      [
+        "Challenges",
+        "Random Challenge Wheel",
+        "Choose an action or a word challenge for the next player. Switch to words for a round everyone can play from their seat.",
+        "Walk like a robot,Mime an animal,Make a heart,Mirror a friend,Silent clap,Freeze,Make a rhyme,Give a compliment,Name 3 animals,Name 5 fruits,Read the news,Word chain"
+      ]
+    ],
+    "terms": [
+      "Choices",
+      "Results",
+      "Remove this choice",
+      "Remove after each spin",
+      "No results yet.",
+      "Copy results",
+      "Copy embed code",
+      "No wheels saved. Add entries, then come back here to save them.",
+      "Add entries"
+    ]
+  },
+  "ja": {
+    "ui": [
+      "ほかのルーレット",
+      "マイルーレット",
+      "保存",
+      "ルーレット名",
+      "開く",
+      "削除",
+      "この保存データを削除しますか？",
+      "今のリストと抽選履歴を消して切り替えますか？",
+      "保存したリストと設定はこのブラウザに残ります。マイルーレットから削除できます。共用端末では保存をお控えください。",
+      "サイトに埋め込む",
+      "リンクと埋め込みでは初期状態が開きます。編集内容や結果は含まれません。",
+      "結果の画像",
+      "結果を表示",
+      "保存しました。",
+      "テーマ",
+      "名前"
+    ],
+    "modes": [
+      "標準",
+      "別のメニュー",
+      "すべて",
+      "アジア",
+      "ヨーロッパ",
+      "アフリカ",
+      "北アメリカ",
+      "南アメリカ",
+      "オセアニア",
+      "動き",
+      "言葉",
+      "カラーコードをコピー",
+      "ルーレットを変更",
+      "同名のデータを上書きしますか？"
+    ],
+    "items": [
+      [
+        "はい・いいえ",
+        "はい・いいえルーレット",
+        "質問を一つ決めて回しましょう。はいといいえは半々です。迷ったときは「保留」を加えて3等分できます。",
+        "はい,いいえ,保留"
+      ],
+      [
+        "数字",
+        "数字ルーレット",
+        "1から10、30、100までの範囲で抽選できます。007から035のように桁をそろえるには、リストを空にして開始と終了の番号を指定します。"
+      ],
+      [
+        "ランチ",
+        "お昼ごはんルーレット",
+        "今日のランチを決めましょう。近くにない料理を消して、行きつけの店を1行ずつ追加できます。別のメニューも試せます。",
+        "カレー,ラーメン,寿司,そば,親子丼,サンドイッチ,うどん,餃子,とんかつ,パスタ,牛丼,おにぎり"
+      ],
+      [
+        "生徒",
+        "指名ルーレット",
+        "出席番号で指名するか、番号を消してExcelから名前を1列貼り付けます。指名された人は次の抽選から外れます。"
+      ],
+      [
+        "色",
+        "ランダム色ルーレット",
+        "回して色を決め、結果からHEXコードをコピーできます。自動除外をオンにして3回回せば、3色のパレットになります。",
+        "赤,オレンジ,黄,緑,青緑,青,紫,ピンク,茶,グレー,藍,黄緑"
+      ],
+      [
+        "国",
+        "世界の国ルーレット",
+        "世界全体または大陸別に国を選び、首都を当ててみましょう。候補が少ないほど一つの国が出る確率は高くなります。"
+      ],
+      [
+        "お題",
+        "お題ルーレット",
+        "次の人のお題を動きと言葉から選べます。座ったまま遊ぶときは言葉のお題に切り替えましょう。",
+        "ロボット歩き,動物のまね,ハートを作る,鏡のまね,無音の拍手,静止ポーズ,韻を踏む,友達を褒める,動物を3つ,果物を5つ,ニュースを読む,しりとり"
+      ]
+    ],
+    "terms": [
+      "項目",
+      "抽選結果",
+      "この項目を外す",
+      "抽選後に自動で外す",
+      "まだ結果はありません。",
+      "結果をコピー",
+      "埋め込みコードをコピー",
+      "保存したルーレットはありません。項目を入力してからここで保存できます。",
+      "項目を入力"
+    ]
+  },
+  "zh-cn": {
+    "ui": [
+      "更多转盘",
+      "我的转盘",
+      "保存",
+      "转盘名称",
+      "打开",
+      "删除",
+      "删除此存档？",
+      "替换当前列表并清空抽取记录？",
+      "仅将你主动保存的列表和设置保留在此浏览器中，可从“我的转盘”删除。请勿在公用设备上保存。",
+      "嵌入网站",
+      "链接和嵌入代码仅打开默认转盘，不含修改内容或抽取结果。",
+      "结果图片",
+      "显示结果",
+      "已保存。",
+      "主题",
+      "姓名"
+    ],
+    "modes": [
+      "默认",
+      "换份菜单",
+      "全部",
+      "亚洲",
+      "欧洲",
+      "非洲",
+      "北美洲",
+      "南美洲",
+      "大洋洲",
+      "动作",
+      "语言",
+      "复制色号",
+      "切换转盘",
+      "覆盖同名存档？"
+    ],
+    "items": [
+      [
+        "是否",
+        "是或否转盘",
+        "先想一个问题，是和否各占一半。可以晚点决定的话，加入“待定”就有三个等大的选项。",
+        "是,否,待定"
+      ],
+      [
+        "数字",
+        "随机数字转盘",
+        "从1到10、30或100中抽取。要使用007到035这样的编号，请先清空列表，再设置起止号码。"
+      ],
+      [
+        "午餐",
+        "今天吃什么转盘",
+        "转一转选午餐。删掉附近买不到的菜，把常去的店名分行填入，也可以换一份菜单。",
+        "牛肉面,炒饭,饺子,麻辣烫,盖浇饭,三明治,米线,馄饨,烤鸭,披萨,炒面,寿司"
+      ],
+      [
+        "学生",
+        "课堂随机点名转盘",
+        "用学号点名，或清空数字后从Excel粘贴一列姓名。每次抽中的学生会从下一轮移除。"
+      ],
+      [
+        "颜色",
+        "随机颜色转盘",
+        "抽取绘画用色后，从结果中复制HEX色号。开启自动移除并转三次，就能得到三种不同的颜色。",
+        "红色,橙色,黄色,绿色,青色,蓝色,紫色,粉色,棕色,灰色,靛蓝,黄绿"
+      ],
+      [
+        "国家",
+        "随机国家转盘",
+        "在全球或指定大洲抽一个国家，猜猜它的首都。候选国家越少，每个国家被抽中的概率越高。"
+      ],
+      [
+        "挑战",
+        "随机挑战转盘",
+        "为下一位玩家抽一个动作或语言挑战。想坐着玩就只选语言类。",
+        "机器人走路,模仿动物,双手比心,模仿搭档,无声鼓掌,定格造型,说句押韵的话,夸夸朋友,说三种动物,说五种水果,播报新闻,成语接龙"
+      ]
+    ],
+    "terms": [
+      "选项",
+      "抽取结果",
+      "移除此项",
+      "抽中后自动移除",
+      "暂无结果。",
+      "复制结果",
+      "复制嵌入代码",
+      "还没有保存的转盘。请先输入选项，再回到这里保存。",
+      "输入选项"
+    ]
+  },
+  "zh-tw": {
+    "ui": [
+      "更多轉盤",
+      "我的轉盤",
+      "儲存",
+      "轉盤名稱",
+      "開啟",
+      "刪除",
+      "要刪除這個存檔嗎？",
+      "要取代目前的清單並清除抽選紀錄嗎？",
+      "這個瀏覽器只會保留你主動儲存的清單和設定，可從「我的轉盤」刪除。請勿在共用裝置上儲存。",
+      "嵌入網站",
+      "連結和嵌入碼只會開啟預設轉盤，不包含編輯內容或抽選結果。",
+      "結果圖片",
+      "顯示結果",
+      "已儲存。",
+      "主題",
+      "姓名"
+    ],
+    "modes": [
+      "預設",
+      "換份菜單",
+      "全部",
+      "亞洲",
+      "歐洲",
+      "非洲",
+      "北美洲",
+      "南美洲",
+      "大洋洲",
+      "動作",
+      "口說",
+      "複製色碼",
+      "切換轉盤",
+      "覆寫同名存檔嗎？"
+    ],
+    "items": [
+      [
+        "是或否",
+        "是非轉盤",
+        "先想好一個問題，是和否各占一半。若可以晚點決定，加入「再想想」就有三個均等的選項。",
+        "是,否,再想想"
+      ],
+      [
+        "數字",
+        "隨機數字轉盤",
+        "從1到10、30或100抽一個數字。若要用007到035這類編號，請清空清單後輸入起訖號碼。"
+      ],
+      [
+        "午餐",
+        "午餐吃什麼轉盤",
+        "轉一下選午餐。刪除附近買不到的餐點，每行填入一家常去的店，也能換份菜單試試。",
+        "牛肉麵,滷肉飯,水餃,雞腿便當,鍋貼,三明治,粥,乾麵,炒飯,壽司,義大利麵,咖哩飯"
+      ],
+      [
+        "學生",
+        "課堂隨機點名轉盤",
+        "用座號抽籤，或清空數字後從Excel貼上一欄姓名。抽到的同學下一輪就不會再被抽到。"
+      ],
+      [
+        "顏色",
+        "隨機顏色轉盤",
+        "選出繪畫用色後，可在結果複製HEX色碼。開啟自動移除後轉三次，就能搭配三種不同的顏色。",
+        "紅色,橘色,黃色,綠色,藍綠,藍色,紫色,粉紅,棕色,灰色,靛藍,黃綠"
+      ],
+      [
+        "國家",
+        "隨機國家轉盤",
+        "從全球或指定洲別抽一個國家，猜猜它的首都。候選國家越少，每個國家被抽到的機率越高。"
+      ],
+      [
+        "挑戰",
+        "隨機挑戰轉盤",
+        "為下一位玩家抽一個動作或口說挑戰。想坐著玩時，只選口說題目就好。",
+        "機器人走路,模仿動物,雙手比心,模仿夥伴,無聲拍手,定格擺拍,說句押韻的話,稱讚朋友,說三種動物,說五種水果,播報新聞,詞語接龍"
+      ]
+    ],
+    "terms": [
+      "選項",
+      "抽選結果",
+      "移除此項",
+      "抽中後自動移除",
+      "尚無結果。",
+      "複製結果",
+      "複製嵌入碼",
+      "還沒有儲存的轉盤。請先輸入選項，再回到這裡儲存。",
+      "輸入選項"
+    ]
+  },
+  "es": {
+    "ui": [
+      "Más ruletas",
+      "Mis ruletas",
+      "Guardar",
+      "Nombre de la ruleta",
+      "Abrir",
+      "Eliminar",
+      "¿Eliminar esta ruleta guardada?",
+      "¿Sustituir la lista y borrar los resultados actuales?",
+      "Solo se conservan en este navegador las listas y los ajustes que guardes. Puedes borrarlos en Mis ruletas. Evita guardar en equipos compartidos.",
+      "Insertar en una web",
+      "El enlace y el código abren la ruleta original sin tus cambios ni resultados.",
+      "Imagen del resultado",
+      "Mostrar resultado",
+      "Guardado.",
+      "Tema",
+      "Nombres"
+    ],
+    "modes": [
+      "Inicial",
+      "Otro menú",
+      "Todos",
+      "Asia",
+      "Europa",
+      "África",
+      "América del Norte",
+      "América del Sur",
+      "Oceanía",
+      "Gestos",
+      "Palabras",
+      "Copiar código de color",
+      "Cambiar de ruleta",
+      "¿Sobrescribir la ruleta con este nombre?"
+    ],
+    "items": [
+      [
+        "Sí o no",
+        "Ruleta de sí o no",
+        "Haz una pregunta. Sí y no tienen la misma probabilidad. Si puedes esperar, añade «Tal vez» para dividir la ruleta en tres partes iguales.",
+        "Sí,No,Tal vez"
+      ],
+      [
+        "Números",
+        "Ruleta de números aleatorios",
+        "Elige del 1 al 10, al 30 o al 100. Para usar números como 007 a 035, vacía la lista e indica el primero y el último."
+      ],
+      [
+        "Comida",
+        "Ruleta de comida",
+        "Gira para elegir qué comer hoy. Quita lo que no haya cerca y escribe un restaurante por línea. Cambia de menú para ver más ideas.",
+        "Tacos,Pasta,Ensalada,Arroz con pollo,Sopa,Bocadillo,Pizza,Empanadas,Tortilla,Sushi,Lentejas,Hamburguesa"
+      ],
+      [
+        "Alumnos",
+        "Ruleta de alumnos",
+        "Usa números de lista o bórralos y pega una columna de nombres de Excel. Cada alumno elegido sale de la lista para que todos participen."
+      ],
+      [
+        "Colores",
+        "Ruleta de colores",
+        "Gira y copia el código HEX del color elegido. Activa la eliminación automática y gira tres veces para crear una paleta de tres colores.",
+        "Rojo,Naranja,Amarillo,Verde,Verde azulado,Azul,Violeta,Rosa,Marrón,Gris,Índigo,Lima"
+      ],
+      [
+        "Países",
+        "Ruleta de países",
+        "Elige un país del mundo o de un continente y adivina su capital. Cuantos menos países haya, más opciones tiene cada uno de salir."
+      ],
+      [
+        "Retos",
+        "Ruleta de retos",
+        "Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.",
+        "Anda como un robot,Imita un animal,Forma un corazón,Haz de espejo,Aplaude sin ruido,Quédate inmóvil,Inventa una rima,Di un cumplido,Nombra 3 animales,Di 5 frutas,Da las noticias,Encadena palabras"
+      ]
+    ],
+    "terms": [
+      "Opciones",
+      "Resultados",
+      "Quitar esta opción",
+      "Quitar al salir",
+      "Aún no hay resultados.",
+      "Copiar resultados",
+      "Copiar código de inserción",
+      "No hay ruletas guardadas. Añade opciones y vuelve para guardarlas.",
+      "Añadir opciones"
+    ]
+  },
+  "fr": {
+    "ui": [
+      "Autres roues",
+      "Mes roues",
+      "Enregistrer",
+      "Nom de la roue",
+      "Ouvrir",
+      "Supprimer",
+      "Supprimer cette roue enregistrée ?",
+      "Remplacer la liste et effacer les résultats actuels ?",
+      "Seuls les listes et réglages enregistrés ici restent dans ce navigateur. Supprimez-les dans Mes roues. Évitez tout enregistrement sur un appareil partagé.",
+      "Intégrer à un site",
+      "Le lien et le code ouvrent la roue initiale, sans vos modifications ni vos résultats.",
+      "Image du résultat",
+      "Afficher le résultat",
+      "Enregistré.",
+      "Thème",
+      "Prénoms"
+    ],
+    "modes": [
+      "Par défaut",
+      "Autre menu",
+      "Tous",
+      "Asie",
+      "Europe",
+      "Afrique",
+      "Amérique du Nord",
+      "Amérique du Sud",
+      "Océanie",
+      "Gestes",
+      "Mots",
+      "Copier le code couleur",
+      "Changer de roue",
+      "Écraser la roue du même nom ?"
+    ],
+    "items": [
+      [
+        "Oui ou non",
+        "Roue oui ou non",
+        "Posez une question. Oui et non ont chacun une chance sur deux. Ajoutez « Peut-être » pour avoir trois parts égales si la décision peut attendre.",
+        "Oui,Non,Peut-être"
+      ],
+      [
+        "Nombres",
+        "Roue de nombres aléatoires",
+        "Tirez un nombre de 1 à 10, 30 ou 100. Pour aller de 007 à 035, videz la liste puis saisissez les deux bornes."
+      ],
+      [
+        "Repas",
+        "Roue du repas",
+        "Que manger ce midi ? Retirez les plats introuvables près de chez vous et ajoutez un restaurant par ligne. Changez de menu pour varier.",
+        "Quiche,Pâtes,Salade,Couscous,Sandwich,Curry,Pizza,Sushis,Soupe,Galette,Burger,Riz sauté"
+      ],
+      [
+        "Élèves",
+        "Roue de tirage des élèves",
+        "Utilisez les numéros de la classe ou effacez-les et collez une colonne de prénoms Excel. Chaque élève tiré sort de la liste pour laisser son tour aux autres."
+      ],
+      [
+        "Couleurs",
+        "Roue des couleurs aléatoires",
+        "Tournez la roue et copiez le code HEX de la couleur obtenue. Activez le retrait automatique et lancez trois tirages pour composer une palette.",
+        "Rouge,Orange,Jaune,Vert,Sarcelle,Bleu,Violet,Rose,Brun,Gris,Indigo,Vert citron"
+      ],
+      [
+        "Pays",
+        "Roue des pays",
+        "Tirez un pays du monde ou d’un continent et trouvez sa capitale. Moins il reste de pays, plus chacun a de chances de sortir."
+      ],
+      [
+        "Défis",
+        "Roue des défis",
+        "Tirez un geste ou un défi verbal pour la personne suivante. Choisissez les mots si tout le monde veut rester assis.",
+        "Marche en robot,Imite un animal,Forme un cœur,Fais le miroir,Applaudis sans bruit,Prends la pose,Trouve une rime,Fais un compliment,Cite 3 animaux,Cite 5 fruits,Présente le journal,Enchaîne les mots"
+      ]
+    ],
+    "terms": [
+      "Choix",
+      "Résultats",
+      "Retirer ce choix",
+      "Retirer après le tirage",
+      "Aucun résultat pour le moment.",
+      "Copier les résultats",
+      "Copier le code d’intégration",
+      "Aucune roue enregistrée. Ajoutez des choix puis revenez ici pour les enregistrer.",
+      "Ajouter des choix"
+    ]
+  },
+  "de": {
+    "ui": [
+      "Weitere Räder",
+      "Meine Räder",
+      "Speichern",
+      "Name des Rads",
+      "Öffnen",
+      "Löschen",
+      "Dieses gespeicherte Rad löschen?",
+      "Liste ersetzen und bisherige Ergebnisse löschen?",
+      "Gespeicherte Listen und Einstellungen bleiben in diesem Browser. Unter „Meine Räder“ kannst du sie löschen. Speichere nichts auf gemeinsam genutzten Geräten.",
+      "In Website einbetten",
+      "Link und Einbettung öffnen das ursprüngliche Rad ohne deine Änderungen und Ergebnisse.",
+      "Ergebnisbild",
+      "Ergebnis zeigen",
+      "Gespeichert.",
+      "Farbstil",
+      "Namen"
+    ],
+    "modes": [
+      "Standard",
+      "Andere Gerichte",
+      "Alle",
+      "Asien",
+      "Europa",
+      "Afrika",
+      "Nordamerika",
+      "Südamerika",
+      "Ozeanien",
+      "Bewegung",
+      "Wörter",
+      "Farbcode kopieren",
+      "Rad wechseln",
+      "Gleichnamiges Rad überschreiben?"
+    ],
+    "items": [
+      [
+        "Ja oder Nein",
+        "Ja-Nein-Glücksrad",
+        "Stell eine Frage. Ja und Nein sind gleich wahrscheinlich. Wenn die Entscheidung warten kann, füge „Vielleicht“ als drittes gleich großes Feld hinzu.",
+        "Ja,Nein,Vielleicht"
+      ],
+      [
+        "Zahlen",
+        "Zahlen-Glücksrad",
+        "Ziehe eine Zahl von 1 bis 10, 30 oder 100. Für Nummern wie 007 bis 035 leere die Liste und gib die erste und letzte Nummer ein."
+      ],
+      [
+        "Essen",
+        "Was essen wir heute?",
+        "Dreh das Rad fürs Mittagessen. Streiche, was es in der Nähe nicht gibt, und ergänze pro Zeile ein Lieblingslokal. Wechsle das Menü für weitere Ideen.",
+        "Döner,Pasta,Salat,Curry,Suppe,Pizza,Sushi,Burger,Flammkuchen,Wraps,Ramen,Bratkartoffeln"
+      ],
+      [
+        "Klasse",
+        "Zufällige Schülerauswahl",
+        "Nutze die Nummern der Klassenliste oder lösche sie und füge eine Namensspalte aus Excel ein. Wer dran war, scheidet für die nächste Runde aus."
+      ],
+      [
+        "Farben",
+        "Zufallsfarbenrad",
+        "Drehe das Rad und kopiere den HEX-Code der Farbe. Entferne gezogene Farben automatisch und drehe dreimal für eine Palette aus drei Farben.",
+        "Rot,Orange,Gelb,Grün,Petrol,Blau,Violett,Rosa,Braun,Grau,Indigo,Limette"
+      ],
+      [
+        "Länder",
+        "Zufälliges Land ziehen",
+        "Ziehe ein Land weltweit oder aus einem Kontinent und errate die Hauptstadt. Bei weniger Ländern steigt die Chance für jedes einzelne."
+      ],
+      [
+        "Aufgaben",
+        "Aufgaben-Glücksrad",
+        "Ziehe eine Bewegung oder ein Wortspiel für die nächste Person. Für eine Runde im Sitzen kannst du nur Wortspiele wählen.",
+        "Roboter imitieren,Tier nachmachen,Herz formen,Spiegel spielen,Lautlos klatschen,Stillstehen,Reim finden,Kompliment machen,3 Tiere nennen,5 Früchte nennen,Nachrichten lesen,Wortkette"
+      ]
+    ],
+    "terms": [
+      "Auswahl",
+      "Ergebnisse",
+      "Eintrag entfernen",
+      "Nach Ziehung entfernen",
+      "Noch keine Ergebnisse.",
+      "Ergebnisse kopieren",
+      "Einbettungscode kopieren",
+      "Noch kein Rad gespeichert. Gib Einträge ein und speichere sie dann hier.",
+      "Einträge eingeben"
+    ]
+  },
+  "pt-br": {
+    "ui": [
+      "Outras roletas",
+      "Minhas roletas",
+      "Salvar",
+      "Nome da roleta",
+      "Abrir",
+      "Excluir",
+      "Excluir esta roleta salva?",
+      "Substituir a lista e limpar os resultados atuais?",
+      "Só ficam neste navegador as listas e configurações que você salvar. Apague em Minhas roletas. Evite salvar em aparelhos compartilhados.",
+      "Incorporar ao site",
+      "O link e o código abrem a roleta original, sem suas alterações ou resultados.",
+      "Imagem do resultado",
+      "Mostrar resultado",
+      "Salvo.",
+      "Tema",
+      "Nomes"
+    ],
+    "modes": [
+      "Padrão",
+      "Outro cardápio",
+      "Todos",
+      "Ásia",
+      "Europa",
+      "África",
+      "América do Norte",
+      "América do Sul",
+      "Oceania",
+      "Gestos",
+      "Palavras",
+      "Copiar código da cor",
+      "Trocar roleta",
+      "Substituir a roleta com este nome?"
+    ],
+    "items": [
+      [
+        "Sim ou não",
+        "Roleta sim ou não",
+        "Faça uma pergunta. Sim e não têm a mesma chance. Se puder esperar, inclua “Talvez” para ter três partes iguais.",
+        "Sim,Não,Talvez"
+      ],
+      [
+        "Números",
+        "Roleta de números aleatórios",
+        "Sorteie de 1 a 10, 30 ou 100. Para usar números de 007 a 035, limpe a lista e informe o primeiro e o último."
+      ],
+      [
+        "Almoço",
+        "Roleta do almoço",
+        "O que comer hoje? Tire os pratos que não encontrar por perto e escreva um restaurante por linha. Troque o cardápio para ver outras opções.",
+        "Feijoada,Macarrão,Salada,Frango grelhado,Pastel,Sanduíche,Pizza,Estrogonofe,Sushi,Tapioca,Lasanha,Hambúrguer"
+      ],
+      [
+        "Alunos",
+        "Roleta de alunos",
+        "Use os números da chamada ou apague a lista e cole uma coluna de nomes do Excel. Quem já saiu fica de fora para todos terem a vez."
+      ],
+      [
+        "Cores",
+        "Roleta de cores",
+        "Gire e copie o código HEX da cor sorteada. Ative a remoção automática e gire três vezes para montar uma paleta de três cores.",
+        "Vermelho,Laranja,Amarelo,Verde,Verde-azulado,Azul,Roxo,Rosa,Marrom,Cinza,Índigo,Lima"
+      ],
+      [
+        "Países",
+        "Roleta de países",
+        "Sorteie um país do mundo ou de um continente e tente acertar a capital. Quanto menor a lista, maior a chance de cada país."
+      ],
+      [
+        "Desafios",
+        "Roleta de desafios",
+        "Sorteie um gesto ou um desafio com palavras para o próximo jogador. Para brincar sem sair da cadeira, escolha palavras.",
+        "Ande como robô,Imite um animal,Faça um coração,Imite um amigo,Aplauda sem som,Vire estátua,Invente uma rima,Faça um elogio,Diga 3 animais,Diga 5 frutas,Dê uma notícia,Ligue palavras"
+      ]
+    ],
+    "terms": [
+      "Opções",
+      "Resultados",
+      "Remover esta opção",
+      "Remover após o sorteio",
+      "Nenhum resultado ainda.",
+      "Copiar resultados",
+      "Copiar código de incorporação",
+      "Nenhuma roleta salva. Adicione opções e volte aqui para salvar.",
+      "Adicionar opções"
+    ]
+  },
+  "it": {
+    "ui": [
+      "Altre ruote",
+      "Le mie ruote",
+      "Salva",
+      "Nome della ruota",
+      "Apri",
+      "Elimina",
+      "Eliminare questa ruota salvata?",
+      "Sostituire la lista e cancellare i risultati attuali?",
+      "Le liste e le impostazioni che salvi restano in questo browser. Eliminale da Le mie ruote. Evita di salvare su dispositivi condivisi.",
+      "Incorpora nel sito",
+      "Link e codice aprono la ruota iniziale senza le tue modifiche o i risultati.",
+      "Immagine del risultato",
+      "Mostra risultato",
+      "Salvato.",
+      "Tema",
+      "Nomi"
+    ],
+    "modes": [
+      "Predefinito",
+      "Altro menù",
+      "Tutti",
+      "Asia",
+      "Europa",
+      "Africa",
+      "America del Nord",
+      "America del Sud",
+      "Oceania",
+      "Gesti",
+      "Parole",
+      "Copia codice colore",
+      "Cambia ruota",
+      "Sovrascrivere la ruota con questo nome?"
+    ],
+    "items": [
+      [
+        "Sì o no",
+        "Ruota del sì o no",
+        "Fai una domanda. Sì e no hanno le stesse probabilità. Se puoi aspettare, aggiungi «Forse» per dividere la ruota in tre parti uguali.",
+        "Sì,No,Forse"
+      ],
+      [
+        "Numeri",
+        "Ruota dei numeri casuali",
+        "Estrai da 1 a 10, 30 o 100. Per numeri come 007 e 035, svuota la lista e inserisci il primo e l’ultimo numero."
+      ],
+      [
+        "Pranzo",
+        "Ruota del pranzo",
+        "Cosa mangiare oggi? Togli i piatti che non trovi in zona e scrivi un ristorante per riga. Cambia menù per altre idee.",
+        "Pasta,Pizza,Insalata,Risotto,Panino,Zuppa,Piadina,Sushi,Lasagne,Gnocchi,Focaccia,Hamburger"
+      ],
+      [
+        "Alunni",
+        "Ruota degli alunni",
+        "Usa i numeri del registro oppure cancellali e incolla una colonna di nomi da Excel. Chi è già uscito lascia il turno agli altri."
+      ],
+      [
+        "Colori",
+        "Ruota dei colori casuali",
+        "Gira e copia il codice HEX del colore estratto. Attiva la rimozione automatica e gira tre volte per creare una tavolozza di tre colori.",
+        "Rosso,Arancione,Giallo,Verde,Verde acqua,Blu,Viola,Rosa,Marrone,Grigio,Indaco,Lime"
+      ],
+      [
+        "Paesi",
+        "Ruota dei paesi",
+        "Estrai un paese del mondo o di un continente e indovina la capitale. Con meno paesi in lista aumenta la probabilità di ciascuno."
+      ],
+      [
+        "Sfide",
+        "Ruota delle sfide",
+        "Estrai un gesto o un gioco di parole per chi è di turno. Scegli le parole per giocare da seduti.",
+        "Cammina da robot,Imita un animale,Forma un cuore,Fai da specchio,Applaudi in silenzio,Fai la statua,Inventa una rima,Fai un complimento,Nomina 3 animali,Di’ 5 frutti,Leggi le notizie,Catena di parole"
+      ]
+    ],
+    "terms": [
+      "Opzioni",
+      "Risultati",
+      "Rimuovi la voce",
+      "Rimuovi dopo il giro",
+      "Nessun risultato per ora.",
+      "Copia risultati",
+      "Copia codice da incorporare",
+      "Nessuna ruota salvata. Aggiungi le opzioni e torna qui per salvarle.",
+      "Aggiungi opzioni"
+    ]
+  },
+  "nl": {
+    "ui": [
+      "Meer wielen",
+      "Mijn wielen",
+      "Opslaan",
+      "Naam van het wiel",
+      "Openen",
+      "Verwijderen",
+      "Dit opgeslagen wiel verwijderen?",
+      "De lijst vervangen en de resultaten wissen?",
+      "Lijsten en instellingen die je opslaat, blijven in deze browser. Verwijder ze via Mijn wielen. Sla niets op een gedeeld apparaat op.",
+      "Op een site insluiten",
+      "De link en insluitcode openen het standaardwiel zonder je wijzigingen of resultaten.",
+      "Afbeelding van uitslag",
+      "Uitslag tonen",
+      "Opgeslagen.",
+      "Thema",
+      "Namen"
+    ],
+    "modes": [
+      "Standaard",
+      "Ander menu",
+      "Alle",
+      "Azië",
+      "Europa",
+      "Afrika",
+      "Noord-Amerika",
+      "Zuid-Amerika",
+      "Oceanië",
+      "Beweging",
+      "Woorden",
+      "Kleurcode kopiëren",
+      "Wiel wisselen",
+      "Wiel met deze naam overschrijven?"
+    ],
+    "items": [
+      [
+        "Ja of nee",
+        "Ja-nee-rad",
+        "Stel een vraag. Ja en nee maken evenveel kans. Kan het besluit wachten? Voeg ‘Misschien’ toe voor drie gelijke vakken.",
+        "Ja,Nee,Misschien"
+      ],
+      [
+        "Getallen",
+        "Rad met willekeurige getallen",
+        "Kies een getal van 1 tot 10, 30 of 100. Wis voor een reeks zoals 007 tot 035 de lijst en vul het eerste en laatste nummer in."
+      ],
+      [
+        "Lunch",
+        "Wat eten we vandaag?",
+        "Draai voor de lunch. Schrap wat in de buurt niet te krijgen is en zet elk eettentje op een eigen regel. Wissel van menu voor meer ideeën.",
+        "Broodje kaas,Soep,Salade,Tosti,Wrap,Pasta,Pizza,Sushi,Pannenkoek,Burger,Curry,Noedels"
+      ],
+      [
+        "Leerlingen",
+        "Willekeurige leerling kiezen",
+        "Gebruik klasnummers of wis ze en plak een kolom met namen uit Excel. Wie aan de beurt is geweest, valt af voor de volgende ronde."
+      ],
+      [
+        "Kleuren",
+        "Willekeurige kleuren draaien",
+        "Draai en kopieer de HEX-code van de gekozen kleur. Zet automatisch verwijderen aan en draai drie keer voor een palet van drie kleuren.",
+        "Rood,Oranje,Geel,Groen,Blauwgroen,Blauw,Paars,Roze,Bruin,Grijs,Indigo,Limoen"
+      ],
+      [
+        "Landen",
+        "Willekeurig land kiezen",
+        "Kies een land uit de hele wereld of één werelddeel en raad de hoofdstad. Bij minder landen maakt elk land meer kans."
+      ],
+      [
+        "Opdrachten",
+        "Opdrachtenrad",
+        "Draai voor een beweging of een woordspel voor de volgende speler. Kies woorden voor een ronde waarbij iedereen kan blijven zitten.",
+        "Loop als robot,Doe een dier na,Maak een hart,Speel spiegel,Klap zonder geluid,Sta stil,Verzin een rijm,Geef een compliment,Noem 3 dieren,Noem 5 vruchten,Lees het nieuws,Woordketting"
+      ]
+    ],
+    "terms": [
+      "Keuzes",
+      "Uitslagen",
+      "Keuze verwijderen",
+      "Na het draaien verwijderen",
+      "Nog geen uitslag.",
+      "Uitslagen kopiëren",
+      "Insluitcode kopiëren",
+      "Geen opgeslagen wielen. Voeg keuzes toe en sla ze hier op.",
+      "Keuzes toevoegen"
+    ]
+  },
+  "ru": {
+    "ui": [
+      "Другие колёса",
+      "Мои колёса",
+      "Сохранить",
+      "Название колеса",
+      "Открыть",
+      "Удалить",
+      "Удалить сохранённое колесо?",
+      "Заменить список и очистить результаты?",
+      "Списки и настройки сохраняются в этом браузере по вашему выбору. Удалить их можно в разделе «Мои колёса». Не сохраняйте их на общем устройстве.",
+      "Встроить на сайт",
+      "Ссылка и код открывают исходное колесо без ваших правок и результатов.",
+      "Картинка с итогом",
+      "Показать результат",
+      "Сохранено.",
+      "Тема",
+      "Имена"
+    ],
+    "modes": [
+      "По умолчанию",
+      "Другое меню",
+      "Все",
+      "Азия",
+      "Европа",
+      "Африка",
+      "Северная Америка",
+      "Южная Америка",
+      "Океания",
+      "Действия",
+      "Слова",
+      "Копировать код цвета",
+      "Выбрать колесо",
+      "Заменить колесо с таким названием?"
+    ],
+    "items": [
+      [
+        "Да или нет",
+        "Колесо «Да или нет»",
+        "Задайте вопрос. Шансы на «Да» и «Нет» равны. Если решение можно отложить, добавьте «Может быть» и получите три равных сектора.",
+        "Да,Нет,Может быть"
+      ],
+      [
+        "Числа",
+        "Колесо случайных чисел",
+        "Выберите число от 1 до 10, 30 или 100. Для диапазона от 007 до 035 очистите список и введите первый и последний номера."
+      ],
+      [
+        "Обед",
+        "Что съесть на обед?",
+        "Уберите блюда, которых нет поблизости, и впишите любимые кафе по одному в строке. Смените меню, чтобы попробовать другие варианты.",
+        "Борщ,Пельмени,Салат,Плов,Сэндвич,Паста,Пицца,Суши,Шаурма,Блины,Лапша,Бургер"
+      ],
+      [
+        "Ученики",
+        "Случайный выбор ученика",
+        "Используйте номера по журналу или удалите их и вставьте столбец имён из Excel. Выбранный ученик выбывает, чтобы очередь дошла до всех."
+      ],
+      [
+        "Цвета",
+        "Колесо случайных цветов",
+        "Выберите цвет и скопируйте его HEX-код. Включите автоматическое исключение и крутите три раза, чтобы собрать палитру.",
+        "Красный,Оранжевый,Жёлтый,Зелёный,Бирюзовый,Синий,Фиолетовый,Розовый,Коричневый,Серый,Индиго,Салатовый"
+      ],
+      [
+        "Страны",
+        "Генератор случайных стран",
+        "Выберите страну мира или одного континента и назовите столицу. Чем меньше стран в списке, тем выше шанс каждой из них."
+      ],
+      [
+        "Задания",
+        "Колесо заданий",
+        "Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.",
+        "Иди как робот,Изобрази зверя,Сложи сердце,Будь зеркалом,Беззвучный хлопок,Замри,Подбери рифму,Сделай комплимент,Назови 3 зверей,Назови 5 фруктов,Прочти новости,Цепочка слов"
+      ]
+    ],
+    "terms": [
+      "Варианты",
+      "Результаты",
+      "Убрать вариант",
+      "Убирать после выбора",
+      "Пока нет результатов.",
+      "Копировать результаты",
+      "Копировать код вставки",
+      "Сохранённых колёс нет. Добавьте варианты и вернитесь сюда для сохранения.",
+      "Добавить варианты"
+    ]
+  },
+  "tr": {
+    "ui": [
+      "Diğer çarklar",
+      "Çarklarım",
+      "Kaydet",
+      "Çark adı",
+      "Aç",
+      "Sil",
+      "Kayıtlı çark silinsin mi?",
+      "Liste değiştirilsin ve sonuçlar silinsin mi?",
+      "Kaydettiğiniz liste ve ayarlar bu tarayıcıda kalır. Çarklarım bölümünden silebilirsiniz. Ortak cihazlarda kaydetmeyin.",
+      "Siteye ekle",
+      "Bağlantı ve kod ilk çarkı açar. Değişiklikleriniz ve sonuçlarınız paylaşılmaz.",
+      "Sonuç görseli",
+      "Sonucu göster",
+      "Kaydedildi.",
+      "Tema",
+      "İsimler"
+    ],
+    "modes": [
+      "Varsayılan",
+      "Başka menü",
+      "Tümü",
+      "Asya",
+      "Avrupa",
+      "Afrika",
+      "Kuzey Amerika",
+      "Güney Amerika",
+      "Okyanusya",
+      "Hareket",
+      "Sözcük",
+      "Renk kodunu kopyala",
+      "Çarkı değiştir",
+      "Aynı adlı çarkın üzerine yazılsın mı?"
+    ],
+    "items": [
+      [
+        "Evet hayır",
+        "Evet hayır çarkı",
+        "Bir soru sorun. Evet ve hayır eşit şansa sahip. Karar bekleyebilirse üç eşit dilim için “Belki” seçeneğini ekleyin.",
+        "Evet,Hayır,Belki"
+      ],
+      [
+        "Sayılar",
+        "Rastgele sayı çarkı",
+        "1 ile 10, 30 veya 100 arasında sayı çekin. 007 ile 035 gibi bir aralık için listeyi temizleyip ilk ve son numarayı girin."
+      ],
+      [
+        "Yemek",
+        "Ne yesem çarkı",
+        "Öğle yemeği için çevirin. Yakında bulamayacağınız yemekleri silip her satıra bir lokanta yazın. Başka menüleri de deneyebilirsiniz.",
+        "Döner,Mantı,Pide,Çorba,Pilav,Salata,Köfte,Lahmacun,Makarna,Tost,Izgara tavuk,Pizza"
+      ],
+      [
+        "Öğrenci",
+        "Rastgele öğrenci seçme çarkı",
+        "Sınıf numaralarını kullanın veya silip Excel’den bir sütun ad yapıştırın. Seçilen öğrenci listeden çıkar ve sıra diğerlerine geçer."
+      ],
+      [
+        "Renkler",
+        "Rastgele renk çarkı",
+        "Çıkan rengin HEX kodunu kopyalayın. Üç renkli bir palet için otomatik çıkarmayı açıp çarkı üç kez çevirin.",
+        "Kırmızı,Turuncu,Sarı,Yeşil,Turkuaz,Mavi,Mor,Pembe,Kahverengi,Gri,Çivit,Limon yeşili"
+      ],
+      [
+        "Ülkeler",
+        "Rastgele ülke çarkı",
+        "Dünyadan veya bir kıtadan ülke seçip başkentini tahmin edin. Listede daha az ülke varsa her birinin seçilme şansı artar."
+      ],
+      [
+        "Görevler",
+        "Görev çarkı",
+        "Sıradaki oyuncu için hareket veya sözcük görevi çekin. Oturarak oynamak için sözcükleri seçin.",
+        "Robot gibi yürü,Hayvan taklidi yap,Kalp yap,Ayna ol,Sessiz alkış,Donup kal,Kafiye bul,İltifat et,3 hayvan say,5 meyve say,Haber sun,Kelime zinciri"
+      ]
+    ],
+    "terms": [
+      "Seçenekler",
+      "Sonuçlar",
+      "Seçeneği çıkar",
+      "Çekilişten sonra çıkar",
+      "Henüz sonuç yok.",
+      "Sonuçları kopyala",
+      "Yerleştirme kodunu kopyala",
+      "Kayıtlı çark yok. Seçenekleri ekleyip kaydetmek için buraya dönün.",
+      "Seçenek ekle"
+    ]
+  },
+  "id": {
+    "ui": [
+      "Roda lain",
+      "Roda saya",
+      "Simpan",
+      "Nama roda",
+      "Buka",
+      "Hapus",
+      "Hapus roda yang disimpan ini?",
+      "Ganti daftar dan hapus hasil saat ini?",
+      "Daftar dan pengaturan yang Anda simpan tetap di peramban ini. Hapus dari Roda saya. Jangan simpan di perangkat bersama.",
+      "Sematkan di situs",
+      "Tautan dan kode membuka roda awal tanpa perubahan atau hasil Anda.",
+      "Gambar hasil",
+      "Tampilkan hasil",
+      "Tersimpan.",
+      "Tema",
+      "Nama"
+    ],
+    "modes": [
+      "Awal",
+      "Menu lain",
+      "Semua",
+      "Asia",
+      "Eropa",
+      "Afrika",
+      "Amerika Utara",
+      "Amerika Selatan",
+      "Oseania",
+      "Gerakan",
+      "Kata",
+      "Salin kode warna",
+      "Ganti roda",
+      "Timpa roda dengan nama yang sama?"
+    ],
+    "items": [
+      [
+        "Ya atau tidak",
+        "Roda ya atau tidak",
+        "Ajukan satu pertanyaan. Peluang ya dan tidak sama. Tambahkan “Mungkin” untuk tiga bagian yang sama jika keputusan bisa ditunda.",
+        "Ya,Tidak,Mungkin"
+      ],
+      [
+        "Angka",
+        "Roda angka acak",
+        "Undi angka dari 1 sampai 10, 30, atau 100. Untuk rentang seperti 007 sampai 035, kosongkan daftar lalu masukkan nomor awal dan akhir."
+      ],
+      [
+        "Makan siang",
+        "Roda pilihan makanan",
+        "Mau makan apa hari ini? Hapus hidangan yang sulit didapat dan ketik satu tempat makan per baris. Ganti menu untuk pilihan lain.",
+        "Nasi goreng,Soto,Mi ayam,Gado-gado,Bakso,Sate,Nasi padang,Ayam geprek,Pecel,Rawon,Sop buntut,Rendang"
+      ],
+      [
+        "Siswa",
+        "Roda acak siswa",
+        "Pakai nomor absen atau hapus nomor dan tempel satu kolom nama dari Excel. Siswa yang terpilih keluar dari daftar agar semua mendapat giliran."
+      ],
+      [
+        "Warna",
+        "Roda warna acak",
+        "Putar dan salin kode HEX warna yang terpilih. Aktifkan penghapusan otomatis dan putar tiga kali untuk membuat palet tiga warna.",
+        "Merah,Jingga,Kuning,Hijau,Toska,Biru,Ungu,Merah muda,Cokelat,Abu-abu,Nila,Hijau limau"
+      ],
+      [
+        "Negara",
+        "Roda negara acak",
+        "Pilih negara dari seluruh dunia atau satu benua lalu tebak ibu kotanya. Makin sedikit negara dalam daftar, makin besar peluang tiap negara."
+      ],
+      [
+        "Tantangan",
+        "Roda tantangan",
+        "Undi gerakan atau permainan kata untuk pemain berikutnya. Pilih kata jika ingin bermain sambil duduk.",
+        "Jalan bak robot,Tirukan hewan,Buat bentuk hati,Jadi cermin,Tepuk tanpa suara,Diam seperti patung,Buat rima,Puji teman,Sebut 3 hewan,Sebut 5 buah,Baca berita,Sambung kata"
+      ]
+    ],
+    "terms": [
+      "Pilihan",
+      "Hasil",
+      "Hapus pilihan ini",
+      "Hapus setelah dipilih",
+      "Belum ada hasil.",
+      "Salin hasil",
+      "Salin kode sematan",
+      "Belum ada roda tersimpan. Tambahkan pilihan lalu kembali untuk menyimpan.",
+      "Tambahkan pilihan"
+    ]
+  },
+  "vi": {
+    "ui": [
+      "Vòng quay khác",
+      "Vòng quay của tôi",
+      "Lưu",
+      "Tên vòng quay",
+      "Mở",
+      "Xóa",
+      "Xóa vòng quay đã lưu này?",
+      "Thay danh sách và xóa kết quả hiện tại?",
+      "Danh sách và cài đặt bạn lưu nằm trong trình duyệt này. Bạn có thể xóa ở Vòng quay của tôi. Đừng lưu trên thiết bị dùng chung.",
+      "Nhúng vào trang web",
+      "Liên kết và mã nhúng mở vòng quay gốc, không kèm chỉnh sửa hay kết quả của bạn.",
+      "Ảnh kết quả",
+      "Hiện kết quả",
+      "Đã lưu.",
+      "Chủ đề",
+      "Tên"
+    ],
+    "modes": [
+      "Mặc định",
+      "Thực đơn khác",
+      "Tất cả",
+      "Châu Á",
+      "Châu Âu",
+      "Châu Phi",
+      "Bắc Mỹ",
+      "Nam Mỹ",
+      "Châu Đại Dương",
+      "Động tác",
+      "Từ ngữ",
+      "Sao chép mã màu",
+      "Đổi vòng quay",
+      "Ghi đè vòng quay cùng tên?"
+    ],
+    "items": [
+      [
+        "Có hay không",
+        "Vòng quay có hay không",
+        "Đặt một câu hỏi. Có và Không có cơ hội ngang nhau. Nếu chưa cần quyết định, hãy thêm “Có thể” để chia thành ba phần bằng nhau.",
+        "Có,Không,Có thể"
+      ],
+      [
+        "Số",
+        "Vòng quay số ngẫu nhiên",
+        "Quay từ 1 đến 10, 30 hoặc 100. Để dùng dãy từ 007 đến 035, xóa danh sách rồi nhập số đầu và số cuối."
+      ],
+      [
+        "Bữa trưa",
+        "Vòng quay hôm nay ăn gì",
+        "Chọn món trưa bằng vòng quay. Bỏ các món khó tìm và thêm mỗi quán quen vào một dòng. Đổi thực đơn để có thêm lựa chọn.",
+        "Phở,Cơm tấm,Bún chả,Bánh mì,Bún bò,Gỏi cuốn,Cơm gà,Mì Quảng,Bún riêu,Bánh xèo,Hủ tiếu,Cháo"
+      ],
+      [
+        "Học sinh",
+        "Vòng quay gọi tên học sinh",
+        "Dùng số thứ tự hoặc xóa các số rồi dán một cột tên từ Excel. Bạn đã được gọi sẽ ra khỏi danh sách để nhường lượt cho các bạn khác."
+      ],
+      [
+        "Màu",
+        "Vòng quay màu ngẫu nhiên",
+        "Quay rồi sao chép mã HEX của màu đã chọn. Bật tự động loại kết quả và quay ba lần để có bảng ba màu.",
+        "Đỏ,Cam,Vàng,Xanh lá,Xanh ngọc,Xanh dương,Tím,Hồng,Nâu,Xám,Chàm,Xanh chanh"
+      ],
+      [
+        "Quốc gia",
+        "Vòng quay quốc gia ngẫu nhiên",
+        "Chọn một nước trên thế giới hoặc trong một châu lục rồi đoán thủ đô. Danh sách càng ngắn, cơ hội của mỗi nước càng cao."
+      ],
+      [
+        "Thử thách",
+        "Vòng quay thử thách",
+        "Chọn một động tác hoặc trò chơi chữ cho người tiếp theo. Chọn từ ngữ để mọi người có thể chơi ngay tại chỗ.",
+        "Đi như rô-bốt,Bắt chước con vật,Tạo hình tim,Làm gương,Vỗ tay im lặng,Đứng im,Đặt câu có vần,Khen một người,Kể 3 con vật,Kể 5 loại quả,Đọc bản tin,Nối từ"
+      ]
+    ],
+    "terms": [
+      "Lựa chọn",
+      "Kết quả",
+      "Loại mục này",
+      "Tự loại mục đã chọn",
+      "Chưa có kết quả.",
+      "Sao chép kết quả",
+      "Sao chép mã nhúng",
+      "Chưa lưu vòng quay nào. Thêm lựa chọn rồi quay lại đây để lưu.",
+      "Thêm lựa chọn"
+    ]
+  },
+  "ar": {
+    "ui": [
+      "عجلات أخرى",
+      "عجلاتي",
+      "حفظ",
+      "اسم العجلة",
+      "فتح",
+      "حذف",
+      "هل تريد حذف العجلة المحفوظة؟",
+      "هل تريد استبدال القائمة ومسح النتائج الحالية؟",
+      "تبقى القوائم والإعدادات التي تحفظها في هذا المتصفح. يمكنك حذفها من «عجلاتي». تجنب الحفظ على جهاز مشترك.",
+      "تضمين في موقع",
+      "يفتح الرابط ورمز التضمين العجلة الأصلية من دون تعديلاتك أو نتائجك.",
+      "صورة النتيجة",
+      "إظهار النتيجة",
+      "تم الحفظ.",
+      "المظهر",
+      "الأسماء"
+    ],
+    "modes": [
+      "الافتراضي",
+      "قائمة أخرى",
+      "الكل",
+      "آسيا",
+      "أوروبا",
+      "أفريقيا",
+      "أمريكا الشمالية",
+      "أمريكا الجنوبية",
+      "أوقيانوسيا",
+      "حركات",
+      "كلمات",
+      "نسخ رمز اللون",
+      "تغيير العجلة",
+      "هل تريد استبدال العجلة التي تحمل هذا الاسم؟"
+    ],
+    "items": [
+      [
+        "نعم أم لا",
+        "عجلة نعم أو لا",
+        "اطرح سؤالًا. احتمال نعم يساوي احتمال لا. إذا كان القرار يحتمل التأجيل، أضف «ربما» لتقسيم العجلة إلى ثلاثة أجزاء متساوية.",
+        "نعم,لا,ربما"
+      ],
+      [
+        "أرقام",
+        "عجلة الأرقام العشوائية",
+        "اختر رقمًا من 1 إلى 10 أو 30 أو 100. لاستخدام أرقام من 007 إلى 035، أفرغ القائمة وأدخل أول رقم وآخر رقم."
+      ],
+      [
+        "الغداء",
+        "عجلة اختيار الغداء",
+        "ماذا نأكل اليوم؟ احذف الأطباق غير المتاحة وأضف مطعمًا في كل سطر. جرّب قائمة أخرى لمزيد من الأفكار.",
+        "شاورما,كبسة,فلافل,فتوش,مكرونة,كفتة,بيتزا,مندي,شوربة,دجاج مشوي,سمك,برغر"
+      ],
+      [
+        "طلاب",
+        "عجلة اختيار الطلاب",
+        "استخدم أرقام الطلاب أو احذفها والصق عمود أسماء من Excel. يُستبعد كل طالب يقع عليه الاختيار حتى يأتي دور الجميع."
+      ],
+      [
+        "ألوان",
+        "عجلة الألوان العشوائية",
+        "أدر العجلة وانسخ رمز HEX للون المختار. لتكوين لوحة من ثلاثة ألوان، فعّل الاستبعاد التلقائي وأدر العجلة ثلاث مرات.",
+        "أحمر,برتقالي,أصفر,أخضر,فيروزي,أزرق,بنفسجي,وردي,بني,رمادي,نيلي,ليموني"
+      ],
+      [
+        "دول",
+        "عجلة اختيار دولة عشوائية",
+        "اختر دولة من العالم أو من قارة محددة وحاول تخمين عاصمتها. كلما قلّ عدد الدول زاد احتمال اختيار كل واحدة منها."
+      ],
+      [
+        "تحديات",
+        "عجلة التحديات",
+        "اختر حركة أو تحديًا بالكلمات للاعب التالي. اختَر الكلمات فقط إذا أردتم اللعب جلوسًا.",
+        "امشِ مثل الروبوت,قلّد حيوانًا,شكّل قلبًا,قلّد صديقًا,صفّق بصمت,اثبت مكانك,ابحث عن قافية,امدح صديقًا,سمّ 3 حيوانات,سمّ 5 فواكه,اقرأ الأخبار,سلسلة كلمات"
+      ]
+    ],
+    "terms": [
+      "الخيارات",
+      "النتائج",
+      "إزالة هذا الخيار",
+      "إزالة بعد السحب",
+      "لا توجد نتائج بعد.",
+      "نسخ النتائج",
+      "نسخ رمز التضمين",
+      "لا توجد عجلات محفوظة. أضف خيارات ثم ارجع إلى هنا لحفظها.",
+      "إضافة خيارات"
+    ]
+  },
+  "hi": {
+    "ui": [
+      "और चक्र",
+      "मेरे चक्र",
+      "सहेजें",
+      "चक्र का नाम",
+      "खोलें",
+      "हटाएँ",
+      "यह सहेजा हुआ चक्र हटाएँ?",
+      "सूची बदलकर अभी के नतीजे मिटाएँ?",
+      "आपकी सहेजी सूचियाँ और सेटिंग इसी ब्राउज़र में रहती हैं। इन्हें मेरे चक्र से हटा सकते हैं। साझा डिवाइस पर न सहेजें।",
+      "साइट में जोड़ें",
+      "लिंक और कोड से शुरुआती चक्र खुलेगा। आपके बदलाव या नतीजे शामिल नहीं होंगे।",
+      "नतीजे की तस्वीर",
+      "नतीजा दिखाएँ",
+      "सहेजा गया।",
+      "थीम",
+      "नाम"
+    ],
+    "modes": [
+      "मूल",
+      "दूसरा मेन्यू",
+      "सभी",
+      "एशिया",
+      "यूरोप",
+      "अफ़्रीका",
+      "उत्तरी अमेरिका",
+      "दक्षिणी अमेरिका",
+      "ओशिआनिया",
+      "अभिनय",
+      "शब्द",
+      "रंग का कोड कॉपी करें",
+      "चक्र बदलें",
+      "इसी नाम के सहेजे चक्र को बदलें?"
+    ],
+    "items": [
+      [
+        "हाँ या नहीं",
+        "हाँ या नहीं का चक्र",
+        "एक सवाल सोचें। हाँ और नहीं की संभावना बराबर है। फ़ैसला टाल सकते हैं तो ‘शायद’ जोड़कर तीन बराबर हिस्से बनाएँ।",
+        "हाँ,नहीं,शायद"
+      ],
+      [
+        "नंबर",
+        "रैंडम नंबर व्हील",
+        "1 से 10, 30 या 100 तक कोई नंबर चुनें। 007 से 035 जैसी सीमा के लिए सूची साफ़ करके पहला और आखिरी नंबर भरें।"
+      ],
+      [
+        "खाना",
+        "आज क्या खाएँ?",
+        "दोपहर का खाना चुनें। जो आस-पास न मिले उसे हटाएँ और हर लाइन में एक पसंदीदा रेस्तराँ लिखें। दूसरे मेन्यू में और विकल्प मिलेंगे।",
+        "दाल चावल,डोसा,राजमा,बिरयानी,पराठा,सैंडविच,पाव भाजी,इडली,पुलाव,पनीर,छोले भटूरे,खिचड़ी"
+      ],
+      [
+        "विद्यार्थी",
+        "कक्षा में नाम चुनें",
+        "रोल नंबर इस्तेमाल करें या उन्हें हटाकर Excel से नामों का एक कॉलम पेस्ट करें। जिसका नाम निकलेगा वह अगली बारी में शामिल नहीं होगा।"
+      ],
+      [
+        "रंग",
+        "रैंडम रंग चुनें",
+        "चक्र घुमाकर चुने गए रंग का HEX कोड कॉपी करें। तीन अलग रंग पाने के लिए अपने आप हटाने का विकल्प चालू करके तीन बार घुमाएँ।",
+        "लाल,नारंगी,पीला,हरा,फ़िरोज़ी,नीला,बैंगनी,गुलाबी,भूरा,स्लेटी,जामुनी,नींबू हरा"
+      ],
+      [
+        "देश",
+        "कोई देश चुनें",
+        "दुनिया या किसी महाद्वीप से एक देश चुनकर उसकी राजधानी बताएँ। सूची छोटी होने पर हर देश के चुने जाने की संभावना बढ़ती है।"
+      ],
+      [
+        "चुनौती",
+        "चुनौतियों का चक्र",
+        "अगले खिलाड़ी के लिए अभिनय या शब्दों का खेल चुनें। बैठकर खेलने के लिए सिर्फ़ शब्दों वाली चुनौतियाँ रखें।",
+        "रोबोट की चाल,जानवर की नकल,दिल बनाएँ,आईना बनें,बिना आवाज़ ताली,मूर्ति बनें,तुक मिलाएँ,तारीफ़ करें,3 जानवर बताएँ,5 फल बताएँ,खबर पढ़ें,शब्दों की कड़ी"
+      ]
+    ],
+    "terms": [
+      "विकल्प",
+      "नतीजे",
+      "यह विकल्प हटाएँ",
+      "चुनने पर स्वतः हटाएँ",
+      "अभी कोई नतीजा नहीं है।",
+      "नतीजे कॉपी करें",
+      "एम्बेड कोड कॉपी करें",
+      "कोई चक्र सहेजा नहीं है। विकल्प जोड़कर उन्हें यहाँ सहेजें।",
+      "विकल्प जोड़ें"
+    ]
+  },
+  "th": {
+    "ui": [
+      "วงล้ออื่น",
+      "วงล้อของฉัน",
+      "บันทึก",
+      "ชื่อวงล้อ",
+      "เปิด",
+      "ลบ",
+      "ลบวงล้อที่บันทึกไว้นี้หรือไม่",
+      "เปลี่ยนรายการและล้างผลเดิมหรือไม่",
+      "รายการและการตั้งค่าที่คุณบันทึกจะอยู่ในเบราว์เซอร์นี้ ลบได้ที่วงล้อของฉัน ไม่ควรบันทึกบนอุปกรณ์ที่ใช้ร่วมกัน",
+      "ฝังในเว็บไซต์",
+      "ลิงก์และโค้ดจะเปิดวงล้อเริ่มต้นโดยไม่มีรายการที่แก้ไขหรือผลของคุณ",
+      "รูปผลการสุ่ม",
+      "แสดงผล",
+      "บันทึกแล้ว",
+      "ธีม",
+      "ชื่อ"
+    ],
+    "modes": [
+      "ค่าเริ่มต้น",
+      "เมนูอื่น",
+      "ทั้งหมด",
+      "เอเชีย",
+      "ยุโรป",
+      "แอฟริกา",
+      "อเมริกาเหนือ",
+      "อเมริกาใต้",
+      "โอเชียเนีย",
+      "ท่าทาง",
+      "คำพูด",
+      "คัดลอกรหัสสี",
+      "เปลี่ยนวงล้อ",
+      "เขียนทับวงล้อชื่อนี้หรือไม่"
+    ],
+    "items": [
+      [
+        "ใช่หรือไม่",
+        "วงล้อใช่หรือไม่",
+        "ตั้งคำถามแล้วหมุน โอกาสออกใช่และไม่เท่ากัน หากยังไม่ต้องตัดสินใจ ให้เพิ่ม “อาจจะ” เพื่อแบ่งเป็นสามส่วนเท่า ๆ กัน",
+        "ใช่,ไม่,อาจจะ"
+      ],
+      [
+        "ตัวเลข",
+        "วงล้อสุ่มตัวเลข",
+        "สุ่มตั้งแต่ 1 ถึง 10, 30 หรือ 100 ถ้าต้องการเลข 007 ถึง 035 ให้ล้างรายการแล้วกรอกเลขเริ่มต้นและเลขสุดท้าย"
+      ],
+      [
+        "มื้อเที่ยง",
+        "วงล้อสุ่มอาหาร",
+        "เที่ยงนี้กินอะไรดี ลบเมนูที่หาซื้อยากแล้วใส่ชื่อร้านที่ชอบบรรทัดละร้าน ลองสลับเมนูเพื่อดูตัวเลือกอื่น",
+        "ข้าวมันไก่,ผัดไทย,ข้าวผัด,ก๋วยเตี๋ยว,ส้มตำ,กะเพรา,ข้าวหมูแดง,ราดหน้า,สุกี้,ข้าวซอย,แกงเขียวหวาน,ข้าวไข่เจียว"
+      ],
+      [
+        "นักเรียน",
+        "วงล้อสุ่มชื่อนักเรียน",
+        "ใช้เลขที่หรือลบตัวเลขแล้ววางรายชื่อหนึ่งคอลัมน์จาก Excel คนที่ถูกเลือกจะออกจากรายการเพื่อให้ทุกคนได้มีโอกาส"
+      ],
+      [
+        "สี",
+        "วงล้อสุ่มสี",
+        "หมุนแล้วคัดลอกรหัส HEX ของสีที่ได้ เปิดการนำผลออกอัตโนมัติแล้วหมุนสามครั้งเพื่อสร้างชุดสีสามสี",
+        "แดง,ส้ม,เหลือง,เขียว,เขียวอมฟ้า,น้ำเงิน,ม่วง,ชมพู,น้ำตาล,เทา,คราม,เขียวมะนาว"
+      ],
+      [
+        "ประเทศ",
+        "วงล้อสุ่มประเทศ",
+        "สุ่มประเทศจากทั่วโลกหรือเลือกทวีปแล้วทายเมืองหลวง ยิ่งมีประเทศในรายการน้อย โอกาสออกแต่ละประเทศก็ยิ่งสูง"
+      ],
+      [
+        "ภารกิจ",
+        "วงล้อสุ่มภารกิจ",
+        "สุ่มท่าทางหรือเกมคำสำหรับผู้เล่นคนถัดไป ถ้าอยากนั่งเล่นให้เลือกเฉพาะคำพูด",
+        "เดินแบบหุ่นยนต์,เลียนแบบสัตว์,ทำมือรูปหัวใจ,ทำท่าตามเพื่อน,ปรบมือไร้เสียง,ยืนนิ่ง,หาคำคล้องจอง,ชมเพื่อน,บอกชื่อสัตว์ 3 ตัว,บอกผลไม้ 5 ชนิด,อ่านข่าว,ต่อคำ"
+      ]
+    ],
+    "terms": [
+      "ตัวเลือก",
+      "ผลการสุ่ม",
+      "นำตัวเลือกนี้ออก",
+      "นำออกหลังสุ่ม",
+      "ยังไม่มีผลการสุ่ม",
+      "คัดลอกผล",
+      "คัดลอกโค้ดฝัง",
+      "ยังไม่มีวงล้อที่บันทึกไว้ เพิ่มตัวเลือกแล้วกลับมาบันทึกที่นี่",
+      "เพิ่มตัวเลือก"
+    ]
+  }
+}

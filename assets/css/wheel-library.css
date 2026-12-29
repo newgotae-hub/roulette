@@ -1,0 +1,111 @@
+/* The switching row belongs to the wheel, not the global tool navigation. */
+body[data-rp-page=roulette] main:has(#wc-tools)>[data-rp-heading]{padding:22px 0 5px}
+body[data-rp-page=roulette] main:has(.wc-purpose)>[data-rp-heading] #hero-subtitle{max-width:72ch;font-size:15px}
+#wc-tools,.wc-modal,.wc-examples,#wc-embed{color:#1b2839;overflow-wrap:anywhere}
+#wc-tools{position:relative;display:flex;align-items:center;justify-content:center;gap:22px;align-self:center;width:var(--rp-width);margin:4px auto 15px;font-size:14px;font-weight:580;line-height:1.35}
+#wc-tools :is(a,button,summary),.wc-modal button,#wc-embed summary,#wc-embed button,#wc-hex,#wc-image{display:flex;align-items:center;justify-content:center;gap:6px;min-height:40px;cursor:pointer;font:inherit;color:inherit;text-decoration:none}
+#wc-tools :is(button,summary){padding:0;background:transparent}
+#wc-tools summary{list-style:none}
+#wc-tools summary::-webkit-details-marker{display:none}
+#wc-tools :is(button,summary) svg{flex:none}
+#wc-tools :is(a,button,summary):hover,#wc-embed summary:hover,#wc-image:hover,.wc-modal button:hover{color:#0c1728;text-decoration:underline;text-underline-offset:4px}
+#wc-tools :focus-visible,.wc-modal :focus-visible,.wc-examples summary:focus-visible,#wc-image:focus-visible,#wc-hex:focus-visible{outline:3px solid #476aa1;outline-offset:2px;border-radius:5px}
+#wc-tools #wc-library{color:#263f61;position:relative}
+#wc-tools:not(.wc-purpose) #wc-library{padding-inline-start:18px}
+#wc-tools:not(.wc-purpose) #wc-library:before{content:"";position:absolute;inset-inline-start:0;width:1px;height:16px;background:#ced7e1}
+#wc-tools .wc-fast{display:flex;flex-wrap:wrap;column-gap:22px;color:#475a72}
+#wc-menu{position:relative;display:none}
+.wc-purpose #wc-menu{display:block}
+#wc-menu nav{display:grid;grid-template-columns:1fr 1fr;padding:8px;position:absolute;z-index:24;inset-block-start:calc(100% + 3px);inset-inline-start:0;background:#fff;box-shadow:0 10px 30px #15203b1a;border:1px solid #d9e1eb;border-radius:14px;width:min(320px,90vw)}
+#wc-menu nav a{padding:10px 12px;min-height:44px;justify-content:start;border-radius:8px}
+#wc-menu a:is(:hover,[aria-current]){background:#eff3f8}
+#wc-variant{font:inherit;color:#1b2c40;max-width:240px;min-width:0;min-height:40px;background-color:#fff;border:1px solid #cbd6e4;border-radius:9px;padding:5px 10px;cursor:pointer}
+.wc-modal{box-sizing:border-box;position:fixed;inset:0;background:white;border:1px solid #d6dfe9;border-radius:20px;width:min(470px,calc(100% - 24px));max-height:calc(100dvh - 28px);padding:22px;margin:auto;overscroll-behavior:contain;color:#1c2939;box-shadow:0 24px 80px #17233920;font-size:15px;text-align:start}
+.wc-modal::backdrop{background:#12203660}
+.wc-modal header,.wc-modal header h2,.wc-modal form,#wc-card>div,#wc-saved>div{display:flex;align-items:center;gap:10px;justify-content:space-between}
+.wc-modal h2{font-size:22px;font-weight:720;line-height:1.35;letter-spacing:-.025em;margin:0}
+.wc-modal .wc-close{font-size:24px;width:40px;flex:none;background:#f4f6fa;border-radius:50%}
+.wc-modal p,#wc-embed p{font-size:14px;line-height:1.55;color:#52647a;margin:10px 0 16px;word-break:keep-all}
+.wc-modal [hidden],#wc-hex[hidden]{display:none!important}
+.wc-modal label,.wc-modal legend{font-size:14px;font-weight:620}
+.wc-modal form{margin-top:6px}
+.wc-modal input:not([type=checkbox]){min-width:0;flex:1;border:1px solid #bdcad9;font:inherit;font-size:16px;background:white;color:#1b2839;padding:10px;border-radius:9px;min-height:44px}
+.wc-modal :is(#wc-save,#wc-download),#wc-embed button{padding:9px 14px;font-size:14px;min-height:44px;background:#172335;color:white;border-radius:9px;font-weight:630;max-width:51%}
+#wc-message:empty{display:none}
+#wc-shelf #wc-add{padding:9px 15px;background:#172335;color:white;font-weight:600;border-radius:8px}
+#wc-shelf #wc-add[hidden]{display:none}
+#wc-tools.wc-purpose #wc-library span{max-width:16ch}
+body[data-rp-page=roulette] #rp-award:has(#wc-image){overflow-x:hidden}
+#rp-award #wc-hex,#rp-award #wc-image{overflow-wrap:anywhere;max-width:100%}
+body[data-rp-page=roulette] main:has(.wc-purpose) #hero-subtitle{text-wrap:pretty;word-break:keep-all}
+#rp-award #rp-round{font-variant-numeric:tabular-nums}
+#wc-saved{margin-block:16px 0;max-height:min(34dvh,275px);overflow:auto;padding:3px}
+#wc-saved>div{border-top:1px solid #e1e7ef;gap:4px}
+#wc-saved button{gap:9px;font-size:14px;padding:10px 3px;min-height:44px;color:#405979}
+#wc-saved button:first-child{flex:1;text-align:start;justify-content:space-between;min-width:0}
+#wc-saved button:last-child{margin-inline-start:8px;color:#9a3543}
+#wc-saved bdi{font-weight:630;color:#172335;font-size:16px}
+#wc-saved small{display:block;font-size:12px;color:#53647b;margin-top:2px}
+#wc-shelf fieldset{border:0;padding:0;margin:6px 0 0;display:flex;gap:4px;flex-wrap:wrap}
+#wc-shelf fieldset button{border:2px solid transparent;border-radius:10px;padding:6px;gap:1px}
+#wc-shelf fieldset button[aria-pressed=true]{border-color:#273b52}
+#wc-shelf fieldset span{width:12px;height:22px;border-radius:3px;box-shadow:inset 0 0 0 1px #1520300b}
+#wc-image,#wc-hex{margin:8px auto 0;color:#3b5774;font-size:14px;font-weight:580}
+#wc-hex:before{content:"";width:18px;height:18px;border-radius:4px;background:var(--wc-color)}
+#rp-award:has(#wc-image){max-height:calc(100dvh - 22px);overflow:auto;overscroll-behavior:contain}
+#wc-card canvas{display:block;width:100%;height:auto;border-radius:12px;margin:16px 0}
+#wc-card label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
+#wc-show{width:19px;height:19px;accent-color:#172335;flex:none}
+#wc-embed{border-block-start:1px solid #dce1e8;padding-top:6px;margin-top:8px}
+#wc-embed summary{font-size:14px;font-weight:600;min-height:40px}
+#wc-embed summary:before{content:"</>";font:600 14px monospace}
+#wc-embed textarea{width:100%;height:96px;resize:vertical;font:13px/1.5 monospace;text-align:start;border:1px solid #d7e1ed;border-radius:9px;padding:8px}
+#wc-embed button{margin:8px auto;max-width:100%}
+.wc-examples{width:min(var(--rp-width),840px);margin:28px auto 0;border-top:1px solid #d7e1ed;padding-block:24px 4px}
+.wc-examples h2{font-size:21px;font-weight:710}
+.wc-examples p,.wc-examples details{font-size:15px;color:#40536d;line-height:1.6;margin:12px 0;word-break:keep-all}
+.wc-examples summary{cursor:pointer;color:#20354c;min-height:40px;padding:7px 0;font-weight:620}
+.wc-examples details{border-block-end:1px solid #e2e8ef;margin:0}
+.wc-examples details>div{padding:4px 0 16px}
+.wc-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.wc-colors span{display:flex;align-items:center;gap:7px}
+.wc-colors i{flex:none;width:1em;height:1em;border-radius:4px}
+.wc-colors bdi{font-size:13px;letter-spacing:.01em}
+@media(max-width:1150px){
+ #wc-tools{gap:14px;margin-bottom:10px}
+ #wc-tools .wc-fast{column-gap:14px}
+ #wc-tools:not(.wc-purpose) #wc-library{padding-inline-start:12px}
+}
+@media(max-width:950px){
+ #wc-tools{justify-content:space-between;width:min(var(--rp-width),690px);gap:10px}
+ #wc-menu{display:block}
+ #wc-tools .wc-fast a:nth-child(n+4),#wc-tools:not(.wc-purpose) #wc-library:before{display:none}
+ #wc-tools:not(.wc-purpose) #wc-library{padding:0}
+ body[data-rp-page=roulette] main:has(#wc-tools)>[data-rp-heading]{padding:12px 0 0}
+}
+@media(max-width:630px){
+ #wc-tools{margin:0 auto 6px;font-size:13px;gap:8px}
+ #wc-tools .wc-fast{display:none}
+ #wc-menu{position:static;min-width:0}
+ #wc-menu nav{width:100%;font-size:15px}
+ #wc-variant{max-width:40%;min-height:36px;padding-inline:6px}
+ #wc-tools.wc-purpose #wc-library span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ #wc-tools.wc-purpose #wc-library{width:42px;flex:none}
+ #wc-tools.wc-purpose #wc-library svg{width:21px;height:21px}
+ body[data-rp-page=roulette] main:has(#wc-tools)>[data-rp-heading]{padding:7px 0 0}
+ .wc-modal{padding:16px}
+ #wc-shelf fieldset button{padding:4px}
+}
+@media(max-width:365px){#wc-shelf fieldset span{width:9px}}
+
+/* Keep the full spin target on short phones even with the locale suggestion
+   and a two-line heading. Keep two text lines and a stable tap target on blur. */
+@media (max-width:630px) and (max-height:610px) and (orientation:portrait){
+  body[data-rp-page=roulette] main:has(#wc-tools)>[data-rp-heading]{padding-top:4px}
+  body[data-rp-page=roulette] [data-rp-heading] #hero-title{font-size:20px;line-height:1.15}
+  #wc-tools{margin:0 auto 3px}
+  #roulette #roulette-controls .rp-card-head h2{font-size:14px}
+  #roulette #roulette-controls #participant-list{min-height:56px;height:56px;padding-block:3px}
+  #roulette #roulette-controls #roster-card{min-height:0;padding-bottom:8px}
+  #roulette.rp-wheel-layout{row-gap:9px}
+}

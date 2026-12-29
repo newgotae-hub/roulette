@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="es" data-third-party="ads">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-1010168647313500">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js?v=5576d778d9"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://flagcdn.com">
+    <title>Ruleta de retos | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://randomly-pick.com/es/challenge-wheel/"><!--rp-search--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/es/"},{"@type":"ListItem","position":2,"name":"Ruleta de retos","item":"https://randomly-pick.com/es/challenge-wheel/"}]}</script><!--/rp-search-->
+    <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/challenge-wheel/">
+    <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/challenge-wheel/">
+    <link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/challenge-wheel/">
+    <link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/challenge-wheel/">
+    <link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/challenge-wheel/">
+    <link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/challenge-wheel/">
+    <link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/challenge-wheel/">
+    <link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/challenge-wheel/">
+    <link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/challenge-wheel/">
+    <link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/challenge-wheel/">
+    <link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/challenge-wheel/">
+    <link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/challenge-wheel/">
+    <link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/challenge-wheel/">
+    <link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/challenge-wheel/">
+    <link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/challenge-wheel/">
+    <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/challenge-wheel/">
+    <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/challenge-wheel/">
+    <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/challenge-wheel/">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/challenge-wheel/">
+    <meta id="meta-og-title" property="og:title" content="Ruleta de retos | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://randomly-pick.com/es/challenge-wheel/">
+    <meta property="og:site_name" content="Randomly Pick">
+    <meta property="og:image" content="https://randomly-pick.com/og/og-es.svg">
+    <meta property="og:image:alt" content="Randomly Pick roulette preview image">
+    <meta property="og:locale" content="es_ES">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="meta-twitter-title" name="twitter:title" content="Ruleta de retos | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.">
+    <meta name="twitter:image" content="https://randomly-pick.com/og/og-es.svg">
+    <style>
+      html.i18n-pending body { visibility: hidden; }
+    </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Ruleta de retos",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.",
+  "inLanguage": "es",
+  "url": "https://randomly-pick.com/es/challenge-wheel/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+  <link rel="stylesheet" href="/assets/css/pick-base.css">
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --line: #e2e8f0;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --accent: #0f172a;
+            --wheel-a: #f8fafc;
+            --wheel-b: #e2e8f0;
+            --winner: #16a34a;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 20%, #ffffff 0%, var(--bg) 45%, #eef2f7 100%);
+        }
+
+        #wheel {
+            transition: transform 4800ms cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        #wheel-shadow {
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        #confetti-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 45;
+        }
+
+        .powder-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            animation: powderBurst 900ms cubic-bezier(0.18, 0.84, 0.3, 1) forwards;
+            animation-delay: var(--delay, 0ms);
+            background: var(--color, #cbd5e1);
+        }
+
+        @keyframes powderBurst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            18% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(
+                    calc(-50% + var(--tx, 0px)),
+                    calc(-50% + var(--ty, 0px))
+                ) scale(1.15) rotate(360deg);
+            }
+        }
+
+        .fullscreen-hint-pop {
+            animation: hintPopIn 260ms ease-out, hintBob 1.9s ease-in-out 260ms infinite;
+        }
+
+        @keyframes hintPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(6px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes hintBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+    </style>
+
+    <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=110dc8be57">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/es.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"><!--wheels--><link rel="stylesheet" href="/assets/css/wheel-library.css?v=876d26b711"><!--/wheels--></head>
+<body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
+
+
+    <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 min-w-8 min-h-8 aspect-square shrink-0 bg-slate-900 text-white rounded-lg flex items-center justify-center font-semibold text-lg tracking-tighter">
+                        <span>R</span><span style="display:inline-block;font-size:1.18em;line-height:1;transform:translateX(1.4px) translateY(-0.2px);">.</span>
+                    </div>
+                    <span class="text-base font-semibold tracking-tight text-slate-900">Randomly Pick</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a id="nav-spin" href="/es/" class="text-sm font-medium text-slate-900">Ruleta</a>
+                    <a id="nav-lotto" href="/es/luckydraw/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Sorteo</a>
+                    <a id="nav-history" href="/es/ladder/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Escalera</a>
+                    <a id="nav-team" href="/es/team-generator/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Equipos</a>
+                    <a id="nav-coin" href="/es/coinflip/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Moneda</a>
+                    <a id="nav-dice" href="/es/dice/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Dados</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+                            <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+                            <span id="fullscreen-label">Pantalla completa</span>
+                        </button>
+                        <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
+                            <span id="fullscreen-hint-text">Pulsa pantalla completa para modo enfoque.</span>
+                            <span class="absolute -top-1.5 right-4 w-3 h-3 bg-slate-900 rotate-45"></span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Cambiar idioma">
+                            <span id="lang-button-label">Idioma</span>
+                            <img id="lang-current-flag" src="https://flagcdn.com/w20/es.png" alt="Español" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
+                            <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Buscar idioma">
+                            <div id="lang-list" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section data-rp-old-nav class="md:hidden relative border-b border-slate-200/70 bg-white/90 backdrop-blur">
+        <div class="px-4 py-2 overflow-x-auto hide-scrollbar">
+            <nav class="flex items-center gap-2 min-w-max">
+                <a href="/es/" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">Ruleta</a>
+                <a href="/es/luckydraw/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Lotto</a>
+                <a href="/es/ladder/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Escalera</a>
+                <a id="mnav-team" href="/es/team-generator/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Equipos</a>
+                <a href="/es/coinflip/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Moneda</a>
+                <a href="/es/dice/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Dados</a>
+                <button id="lang-trigger-mobile" type="button" aria-label="Cambiar idioma" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600">
+                    <img id="lang-current-flag-mobile" src="https://flagcdn.com/w20/es.png" alt="Español" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                </button>
+
+            </nav>
+        </div>
+
+        <div id="lang-menu-mobile" class="hidden fixed right-4 top-14 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2" style="z-index:2147483647">
+                <input id="lang-search-mobile" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Buscar idioma">
+                <div id="lang-list-mobile" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+            </div>
+    </section>
+
+    <main class="flex-grow flex flex-col">
+        <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Ruleta de retos</h1>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.</p>
+        </section>
+
+        <!--wheels--><div id="wc-tools" class="wc-purpose"><details id="wc-menu"><summary>Más ruletas<svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-down"/></svg></summary><nav aria-label="Más ruletas"><a href="/es/" title="Ruleta aleatoria de nombres">Nombres</a><a href="/es/yes-no-wheel/" title="Ruleta de sí o no">Sí o no</a><a href="/es/number-wheel/" title="Ruleta de números aleatorios">Números</a><a href="/es/food-wheel/" title="Ruleta de comida">Comida</a><a href="/es/student-picker/" title="Ruleta de alumnos">Alumnos</a><a href="/es/color-wheel/" title="Ruleta de colores">Colores</a><a href="/es/country-wheel/" title="Ruleta de países">Países</a><a href="/es/challenge-wheel/" title="Ruleta de retos" aria-current="page">Retos</a></nav></details><select id="wc-variant" aria-label="Ruleta de retos"><option value="0">Todos</option><option value="1">Gestos</option><option value="2">Palabras</option></select><button id="wc-library" type="button" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Mis ruletas</span></button></div><!--/wheels--><section id="roulette" class="rp-wheel-layout"></section>
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Usar esta lista en otra herramienta"><a href="/es/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Ruleta con pesos</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/es/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Exposiciones</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section class="wc-examples" data-adsense-content="wheel"><h2>Ruleta de retos</h2><p>Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.</p><details><summary>Gestos <bdi>(6)</bdi></summary><div class="wc-set">Anda como un robot · Imita un animal · Forma un corazón · Haz de espejo · Aplaude sin ruido · Quédate inmóvil</div></details><details><summary>Palabras <bdi>(6)</bdi></summary><div class="wc-set">Inventa una rima · Di un cumplido · Nombra 3 animales · Di 5 frutas · Da las noticias · Encadena palabras</div></details><p>El enlace y el código abren la ruleta original sin tus cambios ni resultados.</p></section><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Cómo usar la ruleta</h2>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">Añadir nombres</h3>
+                        <p id="guide-step1-body" class="mt-2 text-sm text-slate-600">Pega una lista de Excel o pulsa «Añadir números» con la lista vacía. Si eliges del 1 al 30 y excluyes 4, 8-10, quedan 26 números.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">Elegir uno o varios ganadores</h3>
+                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">Para elegir a una persona, gira la ruleta una vez. Para dar un primer premio y tres segundos premios, activa «Sorteo por premios» en «Varios giros» y escribe 1 y 3, en ese orden. Cada nombre solo puede ganar una vez por serie.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">Copiar o guardar los resultados</h3>
+                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">En los resultados de la serie, «Copiar nombres» copia solo los ganadores de esa serie en el orden en que salieron. Para incluir sorteos anteriores, copia los nombres o descarga el archivo de Excel desde el historial.</p>
+                    </article>
+                </div><!--wheel-file-help--><section class="rpf-help"><h3>Reutilizar una lista o retomar un sorteo</h3><p>Antes del primer giro, usa Guardar o abrir para guardar solo la lista. Durante una pausa, incluye los ganadores para que los excluidos no vuelvan a participar. Se recuperan los duplicados, la exclusión automática, la duración y los colores. Se mantiene el sonido del dispositivo.</p></section><!--/wheel-file-help-->
+                <div class="mt-8">
+                    <h3 id="faq-title" class="text-base font-semibold text-slate-900">Preguntas frecuentes</h3>
+                    <details class="mt-3 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">¿Qué formatos de entrada están soportados?</summary>
+                        <p id="faq1-a" class="mt-2 text-sm text-slate-600">Escribe un nombre por línea o pega una celda de Excel por persona. Para «Ana Ruiz, Leo Paz», abre «Separar nombres» y elige «Comas o punto y coma». Comprueba que aparezcan dos personas. Si dos nombres son idénticos, añade un número.</p>
+                    </details>
+
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">¿Puedo guardar resultados?</summary>
+                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">Consulta el orden y la hora en el historial. Guarda en Excel para conservar los ceros iniciales de números como 007. También puedes descargar un CSV.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">¿Qué pasa si paro antes de tiempo?</summary>
+                        <p id="faq4-a" class="mt-2 text-sm text-slate-600">Al terminar el giro actual, verás los nombres en orden. Pulsa «Continuar el sorteo» en los resultados para pasar al siguiente giro sin incluir a quienes ya ganaron.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq5-q" class="cursor-pointer text-sm font-medium text-slate-900">¿Cómo vuelvo a usar la lista?</summary>
+                        <p id="faq5-a" class="mt-2 text-sm text-slate-600">Tras excluir a un ganador, pulsa «Restaurar lista» encima de los nombres o en los resultados de la serie. El historial se conserva. Hazlo antes de editar la lista.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq6-q" class="cursor-pointer text-sm font-medium text-slate-900">¿Cómo afectan los nombres repetidos a la probabilidad de ganar?</summary>
+                        <p id="faq6-a" class="mt-2 text-sm text-slate-600">Si permites repeticiones, las participaciones de un mismo nombre se agrupan en un sector. Con 2 de 4 ocupa media ruleta y tiene un 50 % de probabilidad en el primer giro. En un giro se elimina automáticamente una sola participación si activas esa opción. En los giros consecutivos se eliminan todas las del ganador. Tras un solo giro también puedes quitar todas las participaciones del ganador desde la ventana de resultados.</p>
+                    </details>
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq8-q" class="cursor-pointer text-sm font-medium text-slate-900">¿Cómo se manejan mis datos?</summary>
+                        <p id="faq8-a" class="mt-2 text-sm text-slate-600">Los datos se procesan en tu navegador y no se envían a servidores externos.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- adsense-content-start -->
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Por qué un nombre repetido ocupa más espacio</h2>
+          <p>Introduce Ana, Ana y Leo. Si permites repeticiones, la probabilidad de que salga Ana en el primer giro es de 2 de 3. Sin repeticiones, pasa a 1 de 2. Si son dos personas distintas, añade el apellido de cada una en la misma celda de Excel.</p>
+        </div>
+        <nav class="rp-reading-links" aria-label="Guías relacionadas">
+          <h2><a href="/es/guides/">Guías relacionadas<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/es/guides/which-random-tool-to-use/">Qué herramienta aleatoria conviene usar</a></li><li><a href="/es/guides/fair-random-draw/">Cómo ejecutar un sorteo aleatorio justo</a></li><li><a href="/es/guides/classroom-random-picker/">Cómo usar selectores aleatorios en clase</a></li></ul>
+        </nav>
+      </div>
+    </section>
+    <!-- adsense-content-end -->
+  <!--draw-links--><details class="rp-related"><summary>Más herramientas y juegos</summary><nav class="draw-links" aria-label="Juegos de sorteo"><a href="/es/party/">Juegos de sorteo</a><a href="/es/pinball-picker/">Sorteo de canicas</a><a href="/es/random-group-game/">Grupos aleatorios</a><a href="/es/duck-race/">Carrera de patos</a><a href="/es/random-order/">Orden aleatorio</a><a href="/es/circle-escape/">Escape de banderas</a><a href="/es/marble-race/">Carrera de canicas con nombres</a><a href="/es/seating-chart/">Plano de asientos del aula</a><a href="/es/bracket-maker/">Generador de cuadros de torneo</a><a href="/es/round-robin/">Liga</a><a href="/es/bingo-card-generator/">Bingo</a><a href="/es/presentation-order/">Exposiciones</a><a href="/es/weighted-wheel/">Ruleta con pesos</a><a href="/es/classroom-jobs/">Tareas de clase</a><a href="/es/group-stage/">Fase de grupos</a><a href="/es/raffle-tickets/">Boletos de rifa</a><a href="/es/team-scoreboard/">Marcador</a><a data-reading-tool href="/es/luckydraw/">Generador de números aleatorios</a><a data-reading-tool href="/es/ladder/">Sorteo de escaleras</a><a data-reading-tool href="/es/team-generator/">Generador de equipos aleatorios</a><a data-reading-tool href="/es/coinflip/">Cara o cruz</a><a data-reading-tool href="/es/dice/">Dados virtuales</a></nav></details><!--/draw-links--></main>
+
+    <footer class="border-t border-slate-200/60 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Todos los derechos reservados.</span>
+                    <a href="/es/about/" class="text-xs text-slate-500">Creado por Juntae Ko</a>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <a id="footer-terms" href="/es/terms/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Términos del servicio</a>
+                <a id="footer-privacy" href="/es/privacy/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Política de privacidad</a>
+        <a id="footer-about" href="/es/about/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Acerca de</a>
+                <a id="footer-contact" href="/es/contact/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Contacto</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Crear acceso directo</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Crear acceso directo</h2></div>
+<p>La aplicación se abre en la ruleta. En dispositivos compatibles, mantén pulsado el icono para abrir otras herramientas.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Para abrir las herramientas necesitas conexión a internet. El acceso directo no incluye listas ni resultados.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Cerrar</button><button id="rp-install-now" type="button" hidden>Instalar aplicación</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Pulsa {key} para guardar esta herramienta en tus marcadores.","ios":"En Safari, pulsa Compartir y luego Añadir a pantalla de inicio.","mobile":"Busca Añadir a pantalla de inicio o Instalar aplicación en el menú del navegador."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
+
+    <script src="/assets/js/random.js"></script>
+    <script type="application/json" id="rp-copy">{"title":"Ruleta de retos","metaDescription":"Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.","metaOgTitle":"Ruleta de retos","metaOgDescription":"Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.","metaTwitterTitle":"Ruleta de retos","metaTwitterDescription":"Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.","navSpin":"Ruleta","navLotto":"Sorteo","navHistory":"Escalera","navCoin":"Moneda","navDice":"Dados","navGuide":"Guia","languageButton":"Idioma","languageSearchPh":"Buscar idioma","spinButtonLabel":"Iniciar","heroTitle":"Ruleta de retos","heroSubtitle":"Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.","rosterTitle":"Opciones","resetLabel":"Reiniciar","applyLabel":"Aplicar","autoExcludeLabel":"Quitar al salir","allowDuplicatesLabel":"Permitir duplicados","soundLabel":"Sonido","durationLabel":"Duración del giro","historyTitle":"Resultados","exportLabel":"Exportar CSV","guideTitle":"Cómo usar la ruleta","guideStep1Title":"Añadir nombres","guideStep1Body":"Pega una lista de Excel o pulsa «Añadir números» con la lista vacía. Si eliges del 1 al 30 y excluyes 4, 8-10, quedan 26 números.","guideStep2Title":"Elegir uno o varios ganadores","guideStep2Body":"Para elegir a una persona, gira la ruleta una vez. Para dar un primer premio y tres segundos premios, activa «Sorteo por premios» en «Varios giros» y escribe 1 y 3, en ese orden. Cada nombre solo puede ganar una vez por serie.","guideStep3Title":"Copiar o guardar los resultados","guideStep3Body":"En los resultados de la serie, «Copiar nombres» copia solo los ganadores de esa serie en el orden en que salieron. Para incluir sorteos anteriores, copia los nombres o descarga el archivo de Excel desde el historial.","faqTitle":"Preguntas frecuentes","faq1Q":"¿Qué formatos de entrada están soportados?","faq1A":"Escribe un nombre por línea o pega una celda de Excel por persona. Para «Ana Ruiz, Leo Paz», abre «Separar nombres» y elige «Comas o punto y coma». Comprueba que aparezcan dos personas. Si dos nombres son idénticos, añade un número.","faq4Q":"¿Qué pasa si paro antes de tiempo?","faq4A":"Al terminar el giro actual, verás los nombres en orden. Pulsa «Continuar el sorteo» en los resultados para pasar al siguiente giro sin incluir a quienes ya ganaron.","faq5Q":"¿Cómo vuelvo a usar la lista?","faq5A":"Tras excluir a un ganador, pulsa «Restaurar lista» encima de los nombres o en los resultados de la serie. El historial se conserva. Hazlo antes de editar la lista.","faq6Q":"¿Cómo afectan los nombres repetidos a la probabilidad de ganar?","faq6A":"Si permites repeticiones, las participaciones de un mismo nombre se agrupan en un sector. Con 2 de 4 ocupa media ruleta y tiene un 50 % de probabilidad en el primer giro. En un giro se elimina automáticamente una sola participación si activas esa opción. En los giros consecutivos se eliminan todas las del ganador. Tras un solo giro también puedes quitar todas las participaciones del ganador desde la ventana de resultados.","faq8Q":"¿Cómo se manejan mis datos?","faq8A":"Los datos se procesan en tu navegador y no se envían a servidores externos.","footerTerms":"Términos del servicio","footerPrivacy":"Política de privacidad","footerContact":"Contacto","textareaPlaceholder":"Pega la lista de Excel o escribe un nombre por línea.","bannerReady":"Aplica la lista y pulsa SPIN para comenzar.","count":"Opciones · {count}","seconds":"{value} s","wheelEmptyTitle":"Ingresa participantes","wheelEmptySub":"Escribe o pega nombres a la izquierda","historyEmpty":"Aún no hay resultados.","historyDeleteAria":"Eliminar elemento del historial","resetDone":"La lista se restableció.","needAtLeastOne":"Ingresa al menos un participante.","applied":"Se aplicaron {count} entradas. Pulsa SPIN para iniciar.","noParticipants":"Escribe un nombre o pega una lista.","spinning":"Girando...","winner":"{name}","noExport":"No hay historial para exportar.","fullscreenHint":"Pulsa pantalla completa para modo enfoque.","fullscreen":"Pantalla completa","fullscreenExit":"Salir de pantalla completa","fullscreenUnsupported":"La pantalla completa no está disponible en este navegador.","fullscreenFailed":"No se pudo cambiar a pantalla completa.","undoRecord":"Deshacer","duplicateManual":"Si quitas una, a este nombre le quedan {same}.","duplicateAuto":"Este nombre conserva {same} de las {count} participaciones restantes.","onlySame":"Las {count} restantes son de este nombre.","series":{"title":"Varios giros","count":"Número de ganadores","rule":"Cada giro elige a una persona. Antes del siguiente se quitan todas las casillas con el nombre ganador.","stop":"Parar","stopping":"Se detendrá tras este giro","restore":"Restaurar lista","excel":"Guardar este sorteo en Excel","pause":"Pausar después de cada ganador","next":"Sortear el siguiente","finish":"Terminar aquí","resume":"Continuar el sorteo","review":"Última serie de sorteos","restoreSeries":"Restaurar la lista anterior a esta serie"},"faq3Q":"¿Puedo guardar resultados?","faq3A":"Consulta el orden y la hora en el historial. Guarda en Excel para conservar los ceros iniciales de números como 007. También puedes descargar un CSV.","odds":["Probabilidad en el próximo giro","Buscar por nombre","Opciones","Boletos","Probabilidad","No hay nombres que coincidan.","Ver más","Toca un sector para ver el nombre","Solo nombres repetidos","En la lista {n} veces"],"clearLog":["Borrar historial","¿Borrar los {n} resultados? La lista actual se conservará."],"historyScope":"Al copiar o guardar se incluye todo el historial.","previousSlice":"Anterior","nextSlice":"Siguiente","undoPaste":"Deshacer pegado","matchesOnly":"Copiar y guardar solo los resultados","excludeName":"Quitar todas las participaciones de este nombre ({n})","locate":"Buscar en la lista","enlarge":"Ampliar solo la ruleta","exactMatch":"Coincidencia exacta","revealSpin":"Ver resultado","trial":["Probar","Girar con nombres de ejemplo","Este giro de prueba no se guarda en el historial.","Usar mi lista","Pega tu lista de Excel o pulsa «Probar» para dar un giro de prueba.","Copiar enlace a la ruleta del {range}"]}</script>
+<nav aria-label="Herramientas relacionadas" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
+    <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Herramientas relacionadas</strong>
+    <a href="/es/" style="margin-right:12px">Ruleta</a>
+    <a href="/es/luckydraw/" style="margin-right:12px">Sorteo</a>
+    <a href="/es/ladder/" style="margin-right:12px">Escalera</a>
+    <a href="/es/coinflip/" style="margin-right:12px">Moneda</a>
+    <a href="/es/dice/">Dados</a>
+  </nav>
+  <script src="/assets/js/pick-paste.js?v=08c35c83b3"></script>
+  <script type="application/json" id="rp-directory">{"labels":{"search":"Buscar herramientas","empty":"No hay coincidencias. Prueba con otra palabra.","events":"Eventos y clases","find":"Elegir herramienta","odds":"Probabilidad de ganar","schedule":"Programa del sorteo","records":"Entrega de premios","pairs":"Rotar parejas","time":"Duración del torneo","balance":"Equilibrar equipos","qr":"Cartel con QR"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Ruleta aleatoria de nombres","luckydraw":"Generador de números aleatorios","ladder":"Sorteo de escaleras","team-generator":"Generador de equipos aleatorios","coinflip":"Cara o cruz","dice":"Dados virtuales","seating-chart":"Plano de asientos del aula","bracket-maker":"Generador de cuadros de torneo","round-robin":"Generador de ligas todos contra todos","bingo-card-generator":"Generador de cartones de bingo y sorteo","presentation-order":"Sorteo de turnos de exposición con temporizador","weighted-wheel":"Ruleta de probabilidades con pesos personalizados","classroom-jobs":"Generador de turnos para el aula","group-stage":"Sorteo de grupos y calendario de la fase de grupos","raffle-tickets":"Crear boletos de rifa numerados con talón para imprimir","team-scoreboard":"Marcador de equipos con temporizador para concursos","find":"¿Qué herramienta de sorteo le conviene a tu grupo?","odds":"Calculadora de probabilidades para rifas y sorteos justos","schedule":"Cronograma del sorteo y lista de control","records":"Lista de ganadores y entrega de premios","pairs":"Generador de parejas aleatorias para clase","time":"¿Cuánto dura un torneo por eliminación o una liga?","balance":"Equilibrar equipos con un intercambio de jugadores","qr":"Guías para clases y eventos y carteles con códigos QR","party":"Sorteo de canicas Grupos aleatorios Carrera de patos Orden aleatorio Escape de banderas Carrera de canicas con nombres"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
+  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gestionar ganadores" data-href="/es/guides/winner-records/#records" data-blocked="Permite el almacenamiento del sitio para transferir los resultados." data-limit="Revisa los códigos y columnas. Máximo 20.000 registros."></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
+<button type="button" id="rpf-toggle" aria-haspopup="dialog" aria-controls="rpf-dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Guardar o abrir</span></button>
+<dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="Al cambiar de idioma podrías perder la lista y el historial. ¿Continuar?">
+<div class="rp-dialog-top"><h2 id="rpf-title">Guardar o abrir</h2><button type="button" class="rp-close" id="rpf-close" aria-label="Cancelar"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="rpf-controls">
+<dl class="rpf-counts"><div><dt>Participantes</dt><dd id="rpf-count"></dd></div><div><dt>Historial de ganadores</dt><dd id="rpf-wins"></dd></div></dl>
+<button type="button" id="rpf-roster" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Guardar solo la lista actual</span></button>
+<button type="button" id="rpf-all" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Guardar lista y ganadores</span></button>
+<p>El archivo JSON se guarda en tu dispositivo y contiene nombres. Se puede editar y no sirve como prueba del sorteo.</p>
+<button type="button" id="rpf-browse" class="rp-primary"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Abrir archivo de ruleta</span></button>
+<input id="rpf-file" type="file" hidden accept=".json,application/json">
+</div>
+<div id="rpf-preview" hidden>
+<dl class="rpf-counts"><div><dt>Participantes</dt><dd id="rpf-next-count"></dd></div><div><dt>Historial de ganadores</dt><dd id="rpf-next-wins"></dd></div></dl>
+<div id="rpf-sample" data-clarity-mask="true"></div>
+<p id="rpf-warning">Se sustituirán la lista y el historial actuales. Si el archivo solo contiene la lista, se borrarán los resultados.</p>
+<button type="button" id="rpf-apply" class="rp-primary" aria-describedby="rpf-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Continuar con este archivo</span></button>
+<button type="button" id="rpf-cancel" ><span>Cancelar</span></button>
+</div>
+<p id="rpf-error" role="alert" hidden data-invalid="Elige un archivo JSON guardado con esta ruleta. Tu lista e historial siguen intactos." data-limit="Máximo 4 MB, 10.000 entradas y 10.000 resultados. Acorta las entradas muy largas."></p>
+</dialog>
+</template><script src="/assets/js/wheel-file.js?v=6cc49bdfbc"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"es","tiers":{"skip":"La primera fila es un encabezado","open":"Sorteo por premios","invalid":"Usa entre 1 y 40 filas. Escribe un nombre y un número entero mayor que cero en cada fila.","short":"Faltan boletos. Reduce el número de ganadores.","first":"Primer premio","second":"Segundo premio","prize":"Premio","count":"Personas","del":"Eliminar","sheet":"Pega dos columnas de Excel con el nombre del premio y el número de ganadores.","add":"Añadir premio","total":"Ganadores / boletos restantes"},"range":{"open":"Añadir números","use":"Usar números","first":"Primer número","last":"Último número","prefix":"Prefijo","skip":"Números excluidos","previous":"Excluir también coincidencias exactas con el historial de esta pestaña","omitted":"Excluidos","ready":"En el sorteo","bounds":"Introduce enteros desde 0 con un máximo de 12 cifras, de menor a mayor.","limit":"Puedes crear hasta 10.000 boletos a la vez.","prefixError":"Empieza por una letra. Usa hasta 12 letras, cifras, puntos, guiones o guiones bajos.","invalid":"Boleto no válido o fuera de rango","empty":"No quedan boletos. Revisa las exclusiones."},"split":["Separar nombres","Saltos de línea","Comas o punto y coma","Espacios y signos de puntuación","Aplicar"],"copyNames":"Copiar resultados","copied":"Copiado","copyOrder":"Copiar resultados","copyPrompt":"Copia los nombres seleccionados.","winner":"Ganador o boleto","columns":["Ronda","Código","Hora","Premio","Entrega"],"pending":"Pendiente","replaceFirst":"Elige reemplazar la lista para usar solo las filas y los pesos que acabas de pegar.","openWithout":"¿Quieres abrir la herramienta sin transferir la lista?","csv":"Exportar CSV","excel":"Guardar todo en Excel","error":"Revisa los códigos y columnas. Máximo 20.000 registros.","weightLimit":"Introduce un peso de 0 a 10000 con dos decimales como máximo.","nameLimit":"Usa de 1 a 80 caracteres por opción.","weighted-wheel":"Introduce entre 1 y 200 opciones.","presentation-order":"Escribe de 1 a 200 personas o equipos, uno por línea."}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
+<script src="/assets/js/draw-prizes.js?v=7e9e73547f"></script>
+<script src="/assets/js/wheel-prizes.js?v=b104e27cde"></script>
+<script src="/assets/js/wheel-actions.js?v=4788ddb646"></script><!--/wa-js--><!--wheels--><script type="application/json" id="wc-data">{"ui":["Más ruletas","Mis ruletas","Guardar","Nombre de la ruleta","Abrir","Eliminar","¿Eliminar esta ruleta guardada?","¿Sustituir la lista y borrar los resultados actuales?","Solo se conservan en este navegador las listas y los ajustes que guardes. Puedes borrarlos en Mis ruletas. Evita guardar en equipos compartidos.","Insertar en una web","El enlace y el código abren la ruleta original sin tus cambios ni resultados.","Imagen del resultado","Mostrar resultado","Guardado.","Tema","Nombres"],"modes":["Inicial","Otro menú","Todos","Asia","Europa","África","América del Norte","América del Sur","Oceanía","Gestos","Palabras","Copiar código de color","Cambiar de ruleta","¿Sobrescribir la ruleta con este nombre?"],"terms":["Opciones","Resultados","Quitar esta opción","Quitar al salir","Aún no hay resultados.","Copiar resultados","Copiar código de inserción","No hay ruletas guardadas. Añade opciones y vuelve para guardarlas.","Añadir opciones"],"wheel":{"short":"Retos","name":"Ruleta de retos","tip":"Sortea un gesto o un reto de palabras para el siguiente turno. Elige palabras si prefieres jugar sin levantarte.","slug":"challenge-wheel","titles":["Todos","Gestos","Palabras"],"sets":[["Anda como un robot","Imita un animal","Forma un corazón","Haz de espejo","Aplaude sin ruido","Quédate inmóvil","Inventa una rima","Di un cumplido","Nombra 3 animales","Di 5 frutas","Da las noticias","Encadena palabras"],["Anda como un robot","Imita un animal","Forma un corazón","Haz de espejo","Aplaude sin ruido","Quédate inmóvil"],["Inventa una rima","Di un cumplido","Nombra 3 animales","Di 5 frutas","Da las noticias","Encadena palabras"]],"exclude":false},"lang":"es","embed":"/assets/wheels/es.html?v=b08aa1edeb#challenge-wheel"}</script><script src="/assets/js/wheel-library.js?v=c2c95a42ac"></script><!--/wheels--><script src="/assets/js/pick-wheel.js?v=9517d7243e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Pegar desde Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Columna para importar</label><select id="rp-sheet-primary" data-all="Todas las celdas"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Añadir una columna delante</label><select id="rp-sheet-prefix" data-none="Ninguna"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">La primera fila es un encabezado</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Reemplazar la lista actual</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Vista previa</span><span id="rp-sheet-duplicates" role="status" data-label="Repeticiones · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Los nombres se procesan solo en este navegador.</p>
+<!--wa-sheet--><button type="button" id="rp-sheet-weighted" hidden><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Llevar las opciones y sus pesos a la ruleta</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button><p role="status" id="rp-sheet-weighted-error" hidden></p><!--/wa-sheet--><div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Cancelar</button>
+<button type="button" id="rp-sheet-apply" data-label="Aplicar">Aplicar</button></div>
+</dialog><!--/sheet-choice--></body>
+</html>

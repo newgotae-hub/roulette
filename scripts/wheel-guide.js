@@ -12,6 +12,10 @@ function refine(html,lang){
   let page=html.replace(/<script type="application\/json" id="rp-copy">([^<]+)<\/script>/,(_,raw)=>{
     const {prev:previousSlice,next:nextSlice}=require('./record-copy.json')[lang];
     const copy=Object.assign(JSON.parse(raw),guide,{exactMatch:require("./exact-match.json")[lang],series,previousSlice,nextSlice,enlarge:require('./wheel-enlarge.json')[lang],locate:require('./wheel-locate.json')[lang],undoPaste:require('./wheel-undo-paste.json')[lang],excludeName:require('./wheel-exclude-name.json')[lang],matchesOnly:require('./wheel-matches-copy.json')[lang],historyScope:require('./wheel-history-copy.json')[lang],clearLog:require('./wheel-clear-copy.json')[lang],odds:require('./wheel-odds-copy.json')[lang]});
+    const duplicates={it:'Consenti duplicati',vi:'Cho phép trùng lặp',th:'อนุญาตรายการซ้ำ',nl:'Dubbele invoer toestaan'};
+    if(duplicates[lang])copy.allowDuplicatesLabel=duplicates[lang];
+    if(lang==='es'){copy.durationLabel='Duración del giro';copy.autoExcludeLabel='Excluir ganadores automáticamente'}
+    if(lang==='fr')copy.durationLabel='Durée du tirage';
     delete copy.guideSubtitle;
     for(const i of obsolete){
       delete copy['faq'+i+'Q'];

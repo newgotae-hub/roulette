@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru" data-third-party="ads">
+<head>
+    <meta name="google-adsense-account" content="ca-pub-1010168647313500">
+    <meta charset="UTF-8"><script src="/assets/js/pick-language.js?v=5576d778d9"></script>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link rel="icon" href="/assets/rp-mark.svg" type="image/svg+xml">
+
+    <link rel="preconnect" href="https://flagcdn.com" crossorigin>
+    <link rel="dns-prefetch" href="https://flagcdn.com">
+    <title>Колесо заданий | Randomly Pick</title>
+    <meta id="meta-description" name="description" content="Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.">
+
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+    <link rel="canonical" href="https://randomly-pick.com/ru/challenge-wheel/"><!--rp-search--><script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/ru/"},{"@type":"ListItem","position":2,"name":"Колесо заданий","item":"https://randomly-pick.com/ru/challenge-wheel/"}]}</script><!--/rp-search-->
+    <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/challenge-wheel/">
+    <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/challenge-wheel/">
+    <link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/challenge-wheel/">
+    <link rel="alternate" hreflang="zh-cn" href="https://randomly-pick.com/zh-cn/challenge-wheel/">
+    <link rel="alternate" hreflang="zh-tw" href="https://randomly-pick.com/zh-tw/challenge-wheel/">
+    <link rel="alternate" hreflang="es" href="https://randomly-pick.com/es/challenge-wheel/">
+    <link rel="alternate" hreflang="fr" href="https://randomly-pick.com/fr/challenge-wheel/">
+    <link rel="alternate" hreflang="de" href="https://randomly-pick.com/de/challenge-wheel/">
+    <link rel="alternate" hreflang="pt-br" href="https://randomly-pick.com/pt-br/challenge-wheel/">
+    <link rel="alternate" hreflang="hi" href="https://randomly-pick.com/hi/challenge-wheel/">
+    <link rel="alternate" hreflang="ar" href="https://randomly-pick.com/ar/challenge-wheel/">
+    <link rel="alternate" hreflang="ru" href="https://randomly-pick.com/ru/challenge-wheel/">
+    <link rel="alternate" hreflang="id" href="https://randomly-pick.com/id/challenge-wheel/">
+    <link rel="alternate" hreflang="tr" href="https://randomly-pick.com/tr/challenge-wheel/">
+    <link rel="alternate" hreflang="it" href="https://randomly-pick.com/it/challenge-wheel/">
+    <link rel="alternate" hreflang="vi" href="https://randomly-pick.com/vi/challenge-wheel/">
+    <link rel="alternate" hreflang="th" href="https://randomly-pick.com/th/challenge-wheel/">
+    <link rel="alternate" hreflang="nl" href="https://randomly-pick.com/nl/challenge-wheel/">
+    <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/challenge-wheel/">
+    <meta id="meta-og-title" property="og:title" content="Колесо заданий | Randomly Pick">
+    <meta id="meta-og-description" property="og:description" content="Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://randomly-pick.com/ru/challenge-wheel/">
+    <meta property="og:site_name" content="Randomly Pick">
+    <meta property="og:image" content="https://randomly-pick.com/og/og-ru.svg">
+    <meta property="og:image:alt" content="Randomly Pick roulette preview image">
+    <meta property="og:locale" content="ru_RU">
+    <meta property="og:locale:alternate" content="en_US">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta id="meta-twitter-title" name="twitter:title" content="Колесо заданий | Randomly Pick">
+    <meta id="meta-twitter-description" name="twitter:description" content="Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.">
+    <meta name="twitter:image" content="https://randomly-pick.com/og/og-ru.svg">
+    <style>
+      html.i18n-pending body { visibility: hidden; }
+    </style>
+
+  <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Колесо заданий",
+  "applicationCategory": "GameApplication",
+  "operatingSystem": "Web",
+  "description": "Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.",
+  "inLanguage": "ru",
+  "url": "https://randomly-pick.com/ru/challenge-wheel/",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}
+</script>
+
+  <link rel="stylesheet" href="/assets/css/pick-base.css">
+
+    <style>
+        :root {
+            --bg: #f8fafc;
+            --panel: #ffffff;
+            --line: #e2e8f0;
+            --ink: #0f172a;
+            --muted: #64748b;
+            --accent: #0f172a;
+            --wheel-a: #f8fafc;
+            --wheel-b: #e2e8f0;
+            --winner: #16a34a;
+        }
+
+        body {
+            background: radial-gradient(circle at 15% 20%, #ffffff 0%, var(--bg) 45%, #eef2f7 100%);
+        }
+
+        #wheel {
+            transition: transform 4800ms cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: transform;
+        }
+
+        #wheel-shadow {
+            box-shadow: 0 18px 60px rgba(15, 23, 42, 0.15), inset 0 0 0 1px rgba(255, 255, 255, 0.5);
+        }
+
+        .hide-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .hide-scrollbar::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 9999px;
+        }
+
+        #confetti-layer {
+            position: absolute;
+            inset: 0;
+            pointer-events: none;
+            overflow: visible;
+            z-index: 45;
+        }
+
+        .powder-dot {
+            position: absolute;
+            left: 50%;
+            top: 50%;
+            width: 9px;
+            height: 9px;
+            border-radius: 9999px;
+            opacity: 0;
+            transform: translate(-50%, -50%);
+            animation: powderBurst 900ms cubic-bezier(0.18, 0.84, 0.3, 1) forwards;
+            animation-delay: var(--delay, 0ms);
+            background: var(--color, #cbd5e1);
+        }
+
+        @keyframes powderBurst {
+            0% {
+                opacity: 0;
+                transform: translate(-50%, -50%) scale(0.4) rotate(0deg);
+            }
+            18% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translate(
+                    calc(-50% + var(--tx, 0px)),
+                    calc(-50% + var(--ty, 0px))
+                ) scale(1.15) rotate(360deg);
+            }
+        }
+
+        .fullscreen-hint-pop {
+            animation: hintPopIn 260ms ease-out, hintBob 1.9s ease-in-out 260ms infinite;
+        }
+
+        @keyframes hintPopIn {
+            0% {
+                opacity: 0;
+                transform: translateY(6px) scale(0.97);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        @keyframes hintBob {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+    </style>
+
+    <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
+  <link rel="stylesheet" href="/assets/css/pick-font.css">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=4c1fa3b47a">
+  <link rel="stylesheet" href="/assets/css/pick-wheel.css?v=110dc8be57">
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--rp-app-head--><link rel="manifest" href="/assets/app/ru.webmanifest"><link rel="apple-touch-icon" sizes="180x180" href="/assets/app/touch.png"><meta name="theme-color" content="#f7f9fb"><link rel="stylesheet" href="/assets/css/shortcut.css?v=e2e645067a"><!--/rp-app-head--><link rel="stylesheet" href="/assets/css/pick-reading.css?v=07aaa2d3d8"><!--wheels--><link rel="stylesheet" href="/assets/css/wheel-library.css?v=876d26b711"><!--/wheels--></head>
+<body data-clarity-mask="true" data-rp-page="roulette" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
+
+
+    <header class="hidden md:block sticky top-0 z-50 bg-slate-50/85 backdrop-blur-md border-b border-slate-200/70">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 min-w-8 min-h-8 aspect-square shrink-0 bg-slate-900 text-white rounded-lg flex items-center justify-center font-semibold text-lg tracking-tighter">
+                        <span>R</span><span style="display:inline-block;font-size:1.18em;line-height:1;transform:translateX(1.4px) translateY(-0.2px);">.</span>
+                    </div>
+                    <span class="text-base font-semibold tracking-tight text-slate-900">Randomly Pick</span>
+                </div>
+                <nav class="hidden md:flex items-center gap-8">
+                    <a id="nav-spin" href="/ru/" class="text-sm font-medium text-slate-900">Колесо</a>
+                    <a id="nav-lotto" href="/ru/luckydraw/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Розыгрыш</a>
+                    <a id="nav-history" href="/ru/ladder/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Лестница</a>
+                    <a id="nav-team" href="/ru/team-generator/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Команды</a>
+                    <a id="nav-coin" href="/ru/coinflip/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Монета</a>
+                    <a id="nav-dice" href="/ru/dice/" class="text-sm text-slate-500 hover:text-slate-900 transition-colors">Кости</a>
+                </nav>
+                <div class="flex items-center gap-2">
+                    <div class="relative">
+                        <button id="fullscreen-toggle" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1.5 text-xs font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors flex items-center gap-1.5">
+                            <iconify-icon id="fullscreen-icon" icon="solar:maximize-linear" stroke-width="1.5"></iconify-icon>
+                            <span id="fullscreen-label">Полный экран</span>
+                        </button>
+                        <div id="fullscreen-hint" class="hidden md:block fullscreen-hint-pop absolute right-0 top-full mt-2 z-50 bg-slate-900 text-white text-[11px] px-2.5 py-1.5 rounded-lg shadow-lg whitespace-nowrap pointer-events-none">
+                            <span id="fullscreen-hint-text">Нажмите полноэкранный режим для фокуса.</span>
+                            <span class="absolute -top-1.5 right-4 w-3 h-3 bg-slate-900 rotate-45"></span>
+                        </div>
+                    </div>
+                    <div class="relative">
+                        <button id="lang-trigger" class="bg-white border border-slate-200 shadow-sm rounded-full px-3 py-1 text-[11px] font-semibold text-slate-600 hover:text-slate-900 hover:bg-slate-50 transition-colors inline-flex items-center gap-1.5" aria-label="Сменить язык">
+                            <span id="lang-button-label">Язык</span>
+                            <img id="lang-current-flag" src="https://flagcdn.com/w20/ru.png" alt="Русский" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                        </button>
+                        <div id="lang-menu" class="hidden absolute right-0 top-full mt-2 z-50 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2">
+                            <input id="lang-search" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Поиск языка">
+                            <div id="lang-list" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section data-rp-old-nav class="md:hidden relative border-b border-slate-200/70 bg-white/90 backdrop-blur">
+        <div class="px-4 py-2 overflow-x-auto hide-scrollbar">
+            <nav class="flex items-center gap-2 min-w-max">
+                <a href="/ru/" class="px-3 py-1.5 rounded-full text-xs font-semibold bg-slate-900 text-white">Колесо</a>
+                <a href="/ru/luckydraw/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Лото</a>
+                <a href="/ru/ladder/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Лестница</a>
+                <a id="mnav-team" href="/ru/team-generator/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Команды</a>
+                <a href="/ru/coinflip/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Монета</a>
+                <a href="/ru/dice/" class="px-3 py-1.5 rounded-full text-xs font-medium border border-slate-200 bg-slate-50 text-slate-600">Кубики</a>
+                <button id="lang-trigger-mobile" type="button" aria-label="Сменить язык" class="px-2.5 py-1.5 rounded-full border border-slate-200 bg-white text-slate-600">
+                    <img id="lang-current-flag-mobile" src="https://flagcdn.com/w20/ru.png" alt="Русский" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+                </button>
+
+            </nav>
+        </div>
+
+        <div id="lang-menu-mobile" class="hidden fixed right-4 top-14 w-56 rounded-xl border border-slate-200 bg-white shadow-xl p-2" style="z-index:2147483647">
+                <input id="lang-search-mobile" type="text" class="w-full mb-2 px-2.5 py-1.5 text-xs border border-slate-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-slate-900/20" placeholder="Поиск языка">
+                <div id="lang-list-mobile" class="max-h-56 overflow-y-auto hide-scrollbar space-y-1"></div>
+            </div>
+    </section>
+
+    <main class="flex-grow flex flex-col">
+        <section data-rp-heading id="hero-section" class="pt-3 pb-2 md:pt-10 md:pb-8 px-4 sm:px-6 lg:px-8 text-center max-w-3xl mx-auto">
+            <h1 id="hero-title" class="text-3xl md:text-5xl font-semibold tracking-tight text-slate-900 mb-4">Колесо заданий</h1>
+            <p id="hero-subtitle" class="hidden md:block text-base md:text-lg text-slate-500 font-normal">Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.</p>
+        </section>
+
+        <!--wheels--><div id="wc-tools" class="wc-purpose"><details id="wc-menu"><summary>Другие колёса<svg class="rp-icon" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#chevron-down"/></svg></summary><nav aria-label="Другие колёса"><a href="/ru/" title="Колесо фортуны с именами">Имена</a><a href="/ru/yes-no-wheel/" title="Колесо «Да или нет»">Да или нет</a><a href="/ru/number-wheel/" title="Колесо случайных чисел">Числа</a><a href="/ru/food-wheel/" title="Что съесть на обед?">Обед</a><a href="/ru/student-picker/" title="Случайный выбор ученика">Ученики</a><a href="/ru/color-wheel/" title="Колесо случайных цветов">Цвета</a><a href="/ru/country-wheel/" title="Генератор случайных стран">Страны</a><a href="/ru/challenge-wheel/" title="Колесо заданий" aria-current="page">Задания</a></nav></details><select id="wc-variant" aria-label="Колесо заданий"><option value="0">Все</option><option value="1">Действия</option><option value="2">Слова</option></select><button id="wc-library" type="button" aria-haspopup="dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Мои колёса</span></button></div><!--/wheels--><section id="roulette" class="rp-wheel-layout"></section>
+        <!--wa-nav--><nav id="rp-next-tools" aria-label="Использовать список в другом инструменте"><a href="/ru/weighted-wheel/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Колесо с весами</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a><a href="/ru/presentation-order/"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#timer"/></svg><span>Выступления</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></a></nav><!--/wa-nav--><section class="wc-examples" data-adsense-content="wheel"><h2>Колесо заданий</h2><p>Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.</p><details><summary>Действия <bdi>(6)</bdi></summary><div class="wc-set">Иди как робот · Изобрази зверя · Сложи сердце · Будь зеркалом · Беззвучный хлопок · Замри</div></details><details><summary>Слова <bdi>(6)</bdi></summary><div class="wc-set">Подбери рифму · Сделай комплимент · Назови 3 зверей · Назови 5 фруктов · Прочти новости · Цепочка слов</div></details><p>Ссылка и код открывают исходное колесо без ваших правок и результатов.</p></section><section id="guide" data-adsense-content="guide" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full pb-16">
+            <div class="bg-white border border-slate-200 rounded-2xl p-6 md:p-8 shadow-sm">
+                <h2 id="guide-title" class="text-xl md:text-2xl font-semibold tracking-tight text-slate-900">Как пользоваться колесом</h2>
+
+                <div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step1-title" class="text-sm font-semibold text-slate-900">Ввод имён</h3>
+                        <p id="guide-step1-body" class="mt-2 text-sm text-slate-600">Вставьте список из Excel или нажмите «Добавить номера», пока список пуст. Для диапазона от 1 до 30 укажите в исключениях 4, 8-10. Останется 26 номеров.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step2-title" class="text-sm font-semibold text-slate-900">Один или несколько победителей</h3>
+                        <p id="guide-step2-body" class="mt-2 text-sm text-slate-600">Для одного победителя прокрутите колесо один раз. Чтобы вручить один первый приз и три вторых, включите «Розыгрыш по призам» в разделе «Серия розыгрышей» и введите сначала 1, затем 3. Каждое имя может выиграть лишь раз за серию.</p>
+                    </article>
+                    <article class="rounded-xl border border-slate-200 bg-slate-50/60 p-4">
+                        <h3 id="guide-step3-title" class="text-sm font-semibold text-slate-900">Копирование и сохранение результатов</h3>
+                        <p id="guide-step3-body" class="mt-2 text-sm text-slate-600">В окне результатов кнопка «Копировать имена» копирует только победителей этой серии в порядке выпадения. Чтобы учесть прошлые розыгрыши, скопируйте имена или скачайте файл Excel из истории.</p>
+                    </article>
+                </div><!--wheel-file-help--><section class="rpf-help"><h3>Повторное использование списка и продолжение розыгрыша</h3><p>До первого вращения нажмите «Сохранить или открыть» и сохраните только список. На время перерыва сохраните и победителей. Исключённые имена не вернутся. Восстановятся настройки повторов, автоисключения, времени и цвета. Настройка звука останется прежней.</p></section><!--/wheel-file-help-->
+                <div class="mt-8">
+                    <h3 id="faq-title" class="text-base font-semibold text-slate-900">FAQ</h3>
+                    <details class="mt-3 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq1-q" class="cursor-pointer text-sm font-medium text-slate-900">Какие форматы ввода поддерживаются?</summary>
+                        <p id="faq1-a" class="mt-2 text-sm text-slate-600">Введите по одному имени в строке или скопируйте из Excel по одной ячейке на человека. Для «Анна Орлова, Иван Волков» выберите «Разделить имена», затем «Запятая или точка с запятой». Проверьте, что в списке два человека. К одинаковым именам добавьте номера.</p>
+                    </details>
+
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq3-q" class="cursor-pointer text-sm font-medium text-slate-900">Можно ли сохранить результаты?</summary>
+                        <p id="faq3-a" class="mt-2 text-sm text-slate-600">Порядок и время розыгрыша видны в истории. Сохраните в Excel, чтобы не потерять нули в начале номера 007. Можно также скачать CSV.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq4-q" class="cursor-pointer text-sm font-medium text-slate-900">Что будет, если остановить серию?</summary>
+                        <p id="faq4-a" class="mt-2 text-sm text-slate-600">После текущего вращения вы увидите победителей по порядку. Нажмите «Продолжить розыгрыш» в окне результатов, чтобы начать следующий тур без тех, кто уже выиграл.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq5-q" class="cursor-pointer text-sm font-medium text-slate-900">Как снова использовать тот же список?</summary>
+                        <p id="faq5-a" class="mt-2 text-sm text-slate-600">После исключения победителя нажмите «Вернуть список» над именами или в результатах серии. История сохранится. Восстановите список до его редактирования.</p>
+                    </details>
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq6-q" class="cursor-pointer text-sm font-medium text-slate-900">Как повторы имени влияют на шанс победы?</summary>
+                        <p id="faq6-a" class="mt-2 text-sm text-slate-600">Если повторы разрешены, все билеты с одним именем занимают общий сектор. Два билета из четырёх дают половину круга и шанс 50 % при первом вращении. При одиночном розыгрыше автоудаление убирает один билет, а в серии выбывают все билеты с именем победителя. После одного розыгрыша в окне результата также можно убрать все билеты с именем победителя.</p>
+                    </details>
+
+                    <details class="mt-2 rounded-lg border border-slate-200 p-3">
+                        <summary id="faq8-q" class="cursor-pointer text-sm font-medium text-slate-900">Как обрабатываются мои данные?</summary>
+                        <p id="faq8-a" class="mt-2 text-sm text-slate-600">Данные обрабатываются локально в браузере и не отправляются на внешние серверы.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+        <!-- adsense-content-start -->
+    <section class="rp-reading" data-adsense-content="v2">
+      <div>
+        <div data-tool-editorial="1" data-editorial-tool="roulette">
+          <h2>Почему у повторяющегося имени сектор больше</h2>
+          <p>Введите имена Анна, Анна и Иван. Если повторы разрешены, при первом вращении у Анны два шанса из трёх. Без повторов шансы равны. Если участвуют две разные Анны, добавьте фамилию каждой в ту же ячейку Excel, что и имя.</p>
+        </div>
+        <nav class="rp-reading-links" aria-label="Связанные руководства">
+          <h2><a href="/ru/guides/">Связанные руководства<span aria-hidden="true">→</span></a></h2>
+          <ul><li><a href="/ru/guides/which-random-tool-to-use/">Какой случайный инструмент выбрать</a></li><li><a href="/ru/guides/fair-random-draw/">Как провести честный случайный розыгрыш</a></li><li><a href="/ru/guides/classroom-random-picker/">Как использовать случайные выборы в классе</a></li></ul>
+        </nav>
+      </div>
+    </section>
+    <!-- adsense-content-end -->
+  <!--draw-links--><details class="rp-related"><summary>Другие инструменты и игры</summary><nav class="draw-links" aria-label="Игры для жеребьёвки"><a href="/ru/party/">Игры для жеребьёвки</a><a href="/ru/pinball-picker/">Розыгрыш с шариками</a><a href="/ru/random-group-game/">Случайные группы</a><a href="/ru/duck-race/">Утиные гонки</a><a href="/ru/random-order/">Порядок выступлений</a><a href="/ru/circle-escape/">Гонка флагов</a><a href="/ru/marble-race/">Гонка шариков с именами</a><a href="/ru/seating-chart/">Рассадка учеников в классе</a><a href="/ru/bracket-maker/">Создать турнирную сетку</a><a href="/ru/round-robin/">Лига</a><a href="/ru/bingo-card-generator/">Бинго</a><a href="/ru/presentation-order/">Выступления</a><a href="/ru/weighted-wheel/">Колесо с весами</a><a href="/ru/classroom-jobs/">Дежурства</a><a href="/ru/group-stage/">Групповой этап</a><a href="/ru/raffle-tickets/">Билеты для розыгрыша</a><a href="/ru/team-scoreboard/">Табло</a><a data-reading-tool href="/ru/luckydraw/">Генератор случайных чисел</a><a data-reading-tool href="/ru/ladder/">Жеребьёвка по лестнице</a><a data-reading-tool href="/ru/team-generator/">Разделить на команды</a><a data-reading-tool href="/ru/coinflip/">Подбросить монету</a><a data-reading-tool href="/ru/dice/">Бросить кубики</a></nav></details><!--/draw-links--></main>
+
+    <footer class="border-t border-slate-200/60 bg-white mt-auto">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 flex flex-col md:flex-row items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <div class="w-6 h-6 bg-slate-200 text-slate-600 rounded flex items-center justify-center font-semibold text-xs tracking-tighter">R.</div>
+                <div class="flex flex-col leading-tight">
+                    <span class="text-xs text-slate-500">© 2026 Randomly Pick. Все права защищены.</span>
+                    <a href="/ru/about/" class="text-xs text-slate-500">Создано Juntae Ko</a>
+                </div>
+            </div>
+            <div class="flex gap-6">
+                <a id="footer-terms" href="/ru/terms/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Условия использования</a>
+                <a id="footer-privacy" href="/ru/privacy/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Политика конфиденциальности</a>
+        <a id="footer-about" href="/ru/about/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">О сервисе</a>
+                <a id="footer-contact" href="/ru/contact/" class="text-xs text-slate-400 hover:text-slate-900 transition-colors">Контакты</a>
+            </div>
+        </div>
+    </footer>
+
+    <!--rp-app-ui--><button type="button" id="add-shortcut-btn" aria-haspopup="dialog" aria-controls="rp-install-dialog" hidden>
+<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="4"/><path d="M8 12h8m-4-4v8"/></svg>
+<span>Создать ярлык</span></button>
+<dialog id="rp-install-dialog" aria-labelledby="rp-install-title" dir="ltr">
+<div class="rp-install-heading"><img src="/assets/rp-mark.svg" width="32" height="32" alt=""><h2 id="rp-install-title">Создать ярлык</h2></div>
+<p>Приложение открывается на странице колеса. Если устройство поддерживает быстрые команды, удерживайте значок, чтобы открыть другие инструменты.</p>
+<p id="rp-install-manual" hidden></p>
+<p class="rp-install-note">Для открытия инструментов нужен интернет. Списки и результаты в ярлыке не сохраняются.</p>
+<div class="rp-install-actions"><button id="rp-install-close" type="button" autofocus>Закрыть</button><button id="rp-install-now" type="button" hidden>Установить приложение</button></div>
+</dialog>
+<script type="application/json" id="rp-install-copy">{"desktop":"Нажмите {key}, чтобы добавить этот инструмент в закладки.","ios":"В Safari нажмите «Поделиться», затем выберите «На экран Домой».","mobile":"В меню браузера найдите «Добавить на главный экран» или «Установить приложение»."}</script>
+<script src="/assets/js/shortcut.js?v=bf40f88f54"></script><!--/rp-app-ui-->
+
+    <script src="/assets/js/random.js"></script>
+    <script type="application/json" id="rp-copy">{"title":"Колесо заданий","metaDescription":"Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.","metaOgTitle":"Колесо заданий","metaOgDescription":"Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.","metaTwitterTitle":"Колесо заданий","metaTwitterDescription":"Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.","navSpin":"Колесо","navLotto":"Розыгрыш","navHistory":"Лестница","navCoin":"Монета","navDice":"Кости","navGuide":"Гид","languageButton":"Язык","languageSearchPh":"Поиск языка","spinButtonLabel":"Старт","heroTitle":"Колесо заданий","heroSubtitle":"Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.","rosterTitle":"Варианты","resetLabel":"Сброс","applyLabel":"Применить","autoExcludeLabel":"Убирать после выбора","allowDuplicatesLabel":"Разрешить дубликаты","soundLabel":"Звуковые эффекты","durationLabel":"Длительность вращения","historyTitle":"Результаты","exportLabel":"Экспорт CSV","guideTitle":"Как пользоваться колесом","guideStep1Title":"Ввод имён","guideStep1Body":"Вставьте список из Excel или нажмите «Добавить номера», пока список пуст. Для диапазона от 1 до 30 укажите в исключениях 4, 8-10. Останется 26 номеров.","guideStep2Title":"Один или несколько победителей","guideStep2Body":"Для одного победителя прокрутите колесо один раз. Чтобы вручить один первый приз и три вторых, включите «Розыгрыш по призам» в разделе «Серия розыгрышей» и введите сначала 1, затем 3. Каждое имя может выиграть лишь раз за серию.","guideStep3Title":"Копирование и сохранение результатов","guideStep3Body":"В окне результатов кнопка «Копировать имена» копирует только победителей этой серии в порядке выпадения. Чтобы учесть прошлые розыгрыши, скопируйте имена или скачайте файл Excel из истории.","faqTitle":"FAQ","faq1Q":"Какие форматы ввода поддерживаются?","faq1A":"Введите по одному имени в строке или скопируйте из Excel по одной ячейке на человека. Для «Анна Орлова, Иван Волков» выберите «Разделить имена», затем «Запятая или точка с запятой». Проверьте, что в списке два человека. К одинаковым именам добавьте номера.","faq4Q":"Что будет, если остановить серию?","faq4A":"После текущего вращения вы увидите победителей по порядку. Нажмите «Продолжить розыгрыш» в окне результатов, чтобы начать следующий тур без тех, кто уже выиграл.","faq5Q":"Как снова использовать тот же список?","faq5A":"После исключения победителя нажмите «Вернуть список» над именами или в результатах серии. История сохранится. Восстановите список до его редактирования.","faq6Q":"Как повторы имени влияют на шанс победы?","faq6A":"Если повторы разрешены, все билеты с одним именем занимают общий сектор. Два билета из четырёх дают половину круга и шанс 50 % при первом вращении. При одиночном розыгрыше автоудаление убирает один билет, а в серии выбывают все билеты с именем победителя. После одного розыгрыша в окне результата также можно убрать все билеты с именем победителя.","faq8Q":"Как обрабатываются мои данные?","faq8A":"Данные обрабатываются локально в браузере и не отправляются на внешние серверы.","footerTerms":"Условия использования","footerPrivacy":"Политика конфиденциальности","footerContact":"Контакты","textareaPlaceholder":"Вставьте список из Excel или введите по имени в строке.","bannerReady":"Примените список и нажмите SPIN для старта.","count":"Варианты · {count}","seconds":"{value}с","wheelEmptyTitle":"Введите участников","wheelEmptySub":"Введите или вставьте имена слева","historyEmpty":"Пока нет результатов.","historyDeleteAria":"Удалить запись истории","resetDone":"Список сброшен.","needAtLeastOne":"Введите минимум одного участника.","applied":"Применено {count} записей. Нажмите SPIN для старта.","noParticipants":"Введите имя или вставьте список.","spinning":"Вращение...","winner":"{name}","noExport":"Нет истории для экспорта.","fullscreenHint":"Нажмите полноэкранный режим для фокуса.","fullscreen":"Полный экран","fullscreenExit":"Выйти из полного экрана","fullscreenUnsupported":"Полноэкранный режим не поддерживается в этом браузере.","fullscreenFailed":"Не удалось переключить полноэкранный режим.","undoRecord":"Отменить","duplicateManual":"Если убрать один билет, у этого имени останется ещё {same}.","duplicateAuto":"Билетов с этим именем осталось {same} из {count}.","onlySame":"На всех оставшихся билетах одно имя. Всего билетов — {count}.","series":{"title":"Серия розыгрышей","count":"Число победителей","rule":"За один оборот выбирается один победитель. Перед следующим запуском все сектора с этим именем удаляются.","stop":"Стоп","stopping":"Остановка после вращения","restore":"Вернуть список","excel":"Сохранить серию в Excel","pause":"Пауза после каждого победителя","next":"Следующий розыгрыш","finish":"Завершить","resume":"Продолжить розыгрыш","review":"Последняя серия розыгрышей","restoreSeries":"Вернуть список до этой серии"},"faq3Q":"Можно ли сохранить результаты?","faq3A":"Порядок и время розыгрыша видны в истории. Сохраните в Excel, чтобы не потерять нули в начале номера 007. Можно также скачать CSV.","odds":["Шансы при следующем вращении","Поиск по имени","Варианты","Билеты","Шанс","Имена не найдены.","Показать ещё","Нажмите на сектор, чтобы увидеть имя","Только повторы","В списке — {n}"],"clearLog":["Очистить историю","Удалить все результаты ({n})? Текущий список останется без изменений."],"historyScope":"Копируется и сохраняется вся история розыгрышей.","previousSlice":"Назад","nextSlice":"Далее","undoPaste":"Отменить вставку","matchesOnly":"Копировать и сохранять только найденное","excludeName":"Убрать все билеты с этим именем ({n})","locate":"Найти в списке","enlarge":"Увеличить только колесо","exactMatch":"Точное совпадение","revealSpin":"Показать итог","trial":["Проба","Крутить с именами из примера","Пробный результат не попадёт в историю розыгрышей.","Ввести свой список","Вставьте список из Excel или нажмите «Проба», чтобы попробовать колесо.","Скопировать ссылку на колесо {range}"]}</script>
+<nav aria-label="Похожие инструменты" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
+    <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">Похожие инструменты</strong>
+    <a href="/ru/" style="margin-right:12px">Колесо</a>
+    <a href="/ru/luckydraw/" style="margin-right:12px">Розыгрыш</a>
+    <a href="/ru/ladder/" style="margin-right:12px">Лестница</a>
+    <a href="/ru/coinflip/" style="margin-right:12px">Монета</a>
+    <a href="/ru/dice/">Кости</a>
+  </nav>
+  <script src="/assets/js/pick-paste.js?v=08c35c83b3"></script>
+  <script type="application/json" id="rp-directory">{"labels":{"search":"Поиск инструментов","empty":"Ничего не найдено. Попробуйте другое слово.","events":"Мероприятия и уроки","find":"Выбор инструмента","odds":"Шансы на выигрыш","schedule":"План розыгрыша","records":"Выдача призов","pairs":"Смена пар","time":"Длительность турнира","balance":"Баланс команд","qr":"Плакат с QR-кодом"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Колесо фортуны с именами","luckydraw":"Генератор случайных чисел","ladder":"Жеребьёвка по лестнице","team-generator":"Разделить на команды","coinflip":"Подбросить монету","dice":"Бросить кубики","seating-chart":"Рассадка учеников в классе","bracket-maker":"Создать турнирную сетку","round-robin":"Календарь кругового турнира и таблица","bingo-card-generator":"Генератор карточек бинго с розыгрышем","presentation-order":"Жеребьёвка порядка выступлений и таймер","weighted-wheel":"Колесо выбора с настройкой вероятностей","classroom-jobs":"Составить график дежурств в классе","group-stage":"Жеребьёвка групп и расписание группового этапа","raffle-tickets":"Пронумерованные билеты для розыгрыша с отрывным корешком","team-scoreboard":"Табло для команд с таймером викторины","find":"Какой инструмент для жеребьёвки подойдёт вашей группе?","odds":"Калькулятор шансов на выигрыш и правила честного розыгрыша","schedule":"План розыгрыша призов и список дел","records":"Список победителей и выдача призов","pairs":"Случайные пары в классе без повторов","time":"Сколько времени займёт турнир на выбывание или круговой турнир?","balance":"Баланс команд и обмен игроками","qr":"Инструкции и плакаты с QR-кодами для занятий и мероприятий","party":"Розыгрыш с шариками Случайные группы Утиные гонки Порядок выступлений Гонка флагов Гонка шариков с именами"}}</script><script src="/assets/js/pick-core.js?v=4203ba8dd4"></script>
+  <!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Учёт победителей" data-href="/ru/guides/winner-records/#records" data-blocked="Разрешите сайту сохранять данные для передачи результатов." data-limit="Проверьте столбцы и коды. Не более 20 000 записей."></script><!--/record-entry--><!--wheel-file-panel--><template id="wheel-file-ui">
+<button type="button" id="rpf-toggle" aria-haspopup="dialog" aria-controls="rpf-dialog"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Сохранить или открыть</span></button>
+<dialog id="rpf-dialog" data-clarity-mask="true" aria-labelledby="rpf-title" data-loss="При смене языка список и история могут пропасть. Продолжить?">
+<div class="rp-dialog-top"><h2 id="rpf-title">Сохранить или открыть</h2><button type="button" class="rp-close" id="rpf-close" aria-label="Отмена"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#x"/></svg></button></div>
+<div id="rpf-controls">
+<dl class="rpf-counts"><div><dt>Участники</dt><dd id="rpf-count"></dd></div><div><dt>История победителей</dt><dd id="rpf-wins"></dd></div></dl>
+<button type="button" id="rpf-roster" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Сохранить только текущий список</span></button>
+<button type="button" id="rpf-all" ><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#download"/></svg><span>Сохранить список и победителей</span></button>
+<p>Файл JSON на устройстве содержит имена. Его можно изменить, поэтому он не служит подтверждением результата.</p>
+<button type="button" id="rpf-browse" class="rp-primary"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Открыть файл колеса</span></button>
+<input id="rpf-file" type="file" hidden accept=".json,application/json">
+</div>
+<div id="rpf-preview" hidden>
+<dl class="rpf-counts"><div><dt>Участники</dt><dd id="rpf-next-count"></dd></div><div><dt>История победителей</dt><dd id="rpf-next-wins"></dd></div></dl>
+<div id="rpf-sample" data-clarity-mask="true"></div>
+<p id="rpf-warning">Текущий список и история будут заменены. Если в файле только список, история очистится.</p>
+<button type="button" id="rpf-apply" class="rp-primary" aria-describedby="rpf-warning"><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><path d="M3 19V5h7l2 3h9v3M3 19l3-8h16l-3 8H3z"/></svg><span>Продолжить с этим файлом</span></button>
+<button type="button" id="rpf-cancel" ><span>Отмена</span></button>
+</div>
+<p id="rpf-error" role="alert" hidden data-invalid="Выберите файл JSON, сохранённый в этом колесе. Список и история не изменились." data-limit="До 4 МБ, 10 000 записей и 10 000 результатов. Сократите слишком длинные записи."></p>
+</dialog>
+</template><script src="/assets/js/wheel-file.js?v=6cc49bdfbc"></script><!--/wheel-file-panel--><!--wa-js--><script type="application/json" id="wheel-actions-copy">{"lang":"ru","tiers":{"skip":"Первая строка — заголовок","open":"Розыгрыш по призам","invalid":"Заполните от 1 до 40 строк. В каждой укажите название и целое число больше нуля.","short":"Осталось слишком мало билетов. Уменьшите число победителей.","first":"1-й приз","second":"2-й приз","prize":"Приз","count":"Мест","del":"Удалить","sheet":"Вставьте из Excel два столбца с названием приза и числом победителей.","add":"Добавить приз","total":"Победители / осталось билетов"},"range":{"open":"Добавить номера","use":"Использовать номера","first":"Первый номер","last":"Последний номер","prefix":"Префикс","skip":"Исключить номера","previous":"Исключить точные совпадения с выигрышами в этой вкладке","omitted":"Исключено","ready":"В розыгрыше","bounds":"Введите целые числа от нуля по возрастанию, не более 12 цифр.","limit":"За раз можно создать до 10 000 билетов.","prefixError":"Начните с буквы. До 12 букв, цифр, точек, дефисов или знаков подчёркивания.","invalid":"Неверный номер или вне диапазона","empty":"Билетов не осталось. Проверьте исключения."},"split":["Разделить имена","Перенос строки","Запятая или точка с запятой","Пробелы и знаки препинания","Применить"],"copyNames":"Копировать результаты","copied":"Скопировано","copyOrder":"Копировать результаты","copyPrompt":"Скопируйте выделенные имена.","winner":"Победитель или билет","columns":["Раунд","Код участника","Время","Приз","Выдача"],"pending":"Ожидает","replaceFirst":"Выберите замену списка, чтобы использовать только что вставленные строки и их веса.","openWithout":"Открыть инструмент без переноса списка?","csv":"Экспорт CSV","excel":"Сохранить всё в Excel","error":"Проверьте столбцы и коды. Не более 20 000 записей.","weightLimit":"Введите вес от 0 до 10000 с точностью до двух знаков после запятой.","nameLimit":"Длина варианта от 1 до 80 символов.","weighted-wheel":"Введите от 1 до 200 вариантов.","presentation-order":"Введите от 1 до 200 человек или команд по одному в строке."}</script>
+<script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
+<script src="/assets/js/ticket-range.js?v=c996409f81"></script>
+<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
+<script src="/assets/js/draw-prizes.js?v=7e9e73547f"></script>
+<script src="/assets/js/wheel-prizes.js?v=b104e27cde"></script>
+<script src="/assets/js/wheel-actions.js?v=4788ddb646"></script><!--/wa-js--><!--wheels--><script type="application/json" id="wc-data">{"ui":["Другие колёса","Мои колёса","Сохранить","Название колеса","Открыть","Удалить","Удалить сохранённое колесо?","Заменить список и очистить результаты?","Списки и настройки сохраняются в этом браузере по вашему выбору. Удалить их можно в разделе «Мои колёса». Не сохраняйте их на общем устройстве.","Встроить на сайт","Ссылка и код открывают исходное колесо без ваших правок и результатов.","Картинка с итогом","Показать результат","Сохранено.","Тема","Имена"],"modes":["По умолчанию","Другое меню","Все","Азия","Европа","Африка","Северная Америка","Южная Америка","Океания","Действия","Слова","Копировать код цвета","Выбрать колесо","Заменить колесо с таким названием?"],"terms":["Варианты","Результаты","Убрать вариант","Убирать после выбора","Пока нет результатов.","Копировать результаты","Копировать код вставки","Сохранённых колёс нет. Добавьте варианты и вернитесь сюда для сохранения.","Добавить варианты"],"wheel":{"short":"Задания","name":"Колесо заданий","tip":"Выберите действие или игру со словами для следующего игрока. Чтобы играть сидя, оставьте только слова.","slug":"challenge-wheel","titles":["Все","Действия","Слова"],"sets":[["Иди как робот","Изобрази зверя","Сложи сердце","Будь зеркалом","Беззвучный хлопок","Замри","Подбери рифму","Сделай комплимент","Назови 3 зверей","Назови 5 фруктов","Прочти новости","Цепочка слов"],["Иди как робот","Изобрази зверя","Сложи сердце","Будь зеркалом","Беззвучный хлопок","Замри"],["Подбери рифму","Сделай комплимент","Назови 3 зверей","Назови 5 фруктов","Прочти новости","Цепочка слов"]],"exclude":false},"lang":"ru","embed":"/assets/wheels/ru.html?v=0f7d2549e5#challenge-wheel"}</script><script src="/assets/js/wheel-library.js?v=c2c95a42ac"></script><!--/wheels--><script src="/assets/js/pick-wheel.js?v=9517d7243e"></script>
+<!--sheet-choice--><dialog id="rp-sheet-dialog" aria-labelledby="rp-sheet-title" data-clarity-mask="true" dir="ltr">
+<h2 id="rp-sheet-title">Вставить из Excel</h2>
+<div id="rp-sheet-primary-row"><label for="rp-sheet-primary">Столбец для импорта</label><select id="rp-sheet-primary" data-all="Все ячейки"></select></div>
+<div id="rp-sheet-extra"><label for="rp-sheet-prefix">Добавить столбец перед каждой записью</label><select id="rp-sheet-prefix" data-none="Нет"></select></div>
+<label class="rp-sheet-check"><input id="rp-sheet-skip" type="checkbox">Первая строка — заголовок</label>
+<label class="rp-sheet-check"><input id="rp-sheet-replace" type="checkbox">Заменить текущий список</label>
+<div id="rp-sheet-preview"><div class="rp-sheet-label"><span>Предпросмотр</span><span id="rp-sheet-duplicates" role="status" data-label="Повторов · {n}" hidden></span></div>
+<div id="rp-sheet-values"></div></div>
+<p>Имена обрабатываются только в этом браузере.</p>
+<!--wa-sheet--><button type="button" id="rp-sheet-weighted" hidden><svg class="rp-icon" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#loader-pinwheel"/></svg><span>Открыть колесо с этими весами</span><svg class="rp-icon" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-right"/></svg></button><p role="status" id="rp-sheet-weighted-error" hidden></p><!--/wa-sheet--><div class="rp-sheet-actions">
+<button type="button" id="rp-sheet-cancel">Отмена</button>
+<button type="button" id="rp-sheet-apply" data-label="Применить">Применить</button></div>
+</dialog><!--/sheet-choice--></body>
+</html>

@@ -32,7 +32,7 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event12')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event13')) {
     const poison=new Proxy({},{get(){throw Error('Read a private early event')}});
     for (const key of opts.early || []) {
       listeners[key](poison);
@@ -47,7 +47,8 @@ function visit(url, lang, opts = {}) {
   }
   return {context, scripts, queue: context.dataLayer || [], listeners, redirected: context.redirected};
 }
-let starts=0,handoffs=0;
+const wheels=require('./wheel-routes.json'), additions=wheels.length*18;
+let purpose=0,starts=0,handoffs=0;
 let milestones = 0, games = 0, teams = 0, seating = 0, brackets = 0, leagues = 0, bingo = 0, talks = 0, weighted = 0, jobs = 0, pools = 0, raffles = 0, boards = 0, legacy = 0, other = 0;
 const xml = read('sitemap-main.xml') + read('sitemap-locales.xml');
 for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -57,7 +58,8 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
   const page = file.replace(/index\.html$/, '').slice(lang === 'ko' ? 0 : lang.length + 1);
   const {scripts, queue, listeners} = visit(url + '?name=PRIVATE#PRIVATE', lang);
   const old = /^(?:(?:luckydraw|ladder|coinflip|dice)\/)?$/.test(page);
-  if (!old && !/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(page)) {
+  const purposeWheel=wheels.some(s=>page===s+'/');
+  if (!old && !purposeWheel && !/^(games|party|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(page)) {
     assert.equal(scripts.length, 0, file);
     assert(!html.includes(id),file);
     other++;
@@ -105,7 +107,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     assert.equal(visit(url+'?qa=1',lang).scripts.length,0);
     assert.equal(visit(url+'?qa_headless=1',lang).scripts.length,0);
     assert.equal(visit(url.replace('https://randomly-pick.com','http://127.0.0.1:48871'),lang).scripts.length,0);
-    const tool=page||'wheel/';
+    const tool=purposeWheel?'wheel/':page||'wheel/';
     if(page==='dice/'){
       assert.ok(html.includes('/assets/js/dice-roll.js?v='),file);
       assert.equal(read('assets/js/dice-roll.js').split("CustomEvent('"+signal+"'").length,2,file);
@@ -134,7 +136,7 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
       'seating-chart':'pick-seating','bracket-maker':'pick-bracket','round-robin':'pick-league','group-stage':'pick-pools',
       'presentation-order':'pick-presentation','bingo-card-generator':'pick-bingo','weighted-wheel':'pick-weighted',
       'classroom-jobs':'pick-jobs','raffle-tickets':'pick-raffle','team-scoreboard':'pick-scoreboard'
-    })[group]+'.js');
+    })[purposeWheel?'wheel':group]+'.js');
     for(const [key,name] of keys){
       assert.ok(source.includes("new Event('"+key+"')"),file+' no action '+key);
       assert.equal(typeof listeners[key],'function',key+' '+file);
@@ -175,7 +177,8 @@ for (const [,url] of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
     }
     assert.equal(visit(url,lang,{globalPrivacyControl:true}).scripts.length,0);
   }
-  if(old)legacy++;
+  if(purposeWheel)purpose++;
+  else if(old)legacy++;
   else if (page === 'team-generator/') teams++; else if (page === 'seating-chart/') seating++; else if (page === 'bracket-maker/') brackets++; else if (page === 'round-robin/') leagues++; else if (page === 'bingo-card-generator/') bingo++; else if (page === 'presentation-order/') talks++; else if (page === 'weighted-wheel/') weighted++; else if (page === 'classroom-jobs/') jobs++; else if (page === 'group-stage/') pools++; else if (page === 'raffle-tickets/') raffles++; else if (page === 'team-scoreboard/') boards++; else games++;
 }
 assert.deepEqual([games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,boards,legacy,other],[396,18,18,18,18,18,18,18,18,18,18,18,90,216]);
@@ -184,9 +187,10 @@ assert.equal(visit(prod, 'ko', {globalPrivacyControl:true}).queue.length,0);
 assert.equal(visit('http://localhost:8080/party/', 'ko').queue.length,0);
 const redirect = visit(prod + '?lang=en','ko');
 assert(redirect.redirected && !redirect.queue.length);
-assert.equal(milestones,288);
-assert.equal(starts,288);
-assert.equal(handoffs,216);
+assert.equal(purpose,additions);
+assert.equal(milestones,288+additions);
+assert.equal(starts,288+additions);
+assert.equal(handoffs,216+additions);
 console.log({starts,handoffs});
 console.log({milestones,games,teams,seating,brackets,leagues,bingo,talks,weighted,jobs,pools,raffles,boards,legacy,other});
 

@@ -574,7 +574,7 @@ function layout(locale, slug, pageTitle, description, bodyContent) {
   return `<!doctype html>
 <html lang="${locale}"${dirAttr}>
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=776d1f3cf9"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=5576d778d9"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(description)}" />
@@ -648,6 +648,7 @@ function renderPrivacy(locale) {
     if (section.content === 'storage') {
       return `      <h2 id="storage">${esc(section.title)}</h2>
       <p>${esc(text.storage)}</p>
+      <p>${esc(require('./wheel-catalog.json')[locale].ui[1])} · ${esc(require('./wheel-catalog.json')[locale].ui[8])}</p>
       <p>${esc(text.transfer)}</p>
       <p>${esc(text.erase)}</p>`;
     }

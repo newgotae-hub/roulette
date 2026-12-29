@@ -26,6 +26,8 @@
   };
   const [timeLabel,storageError]={"ko":["시각","저장 공간이 차단되어 있어요. 명단을 복사해 주세요."],"en":["Time","Storage unavailable. Please copy the list."],"ja":["時刻","保存できません。名簿をコピーしてください。"],"zh-cn":["时间","无法保存，请复制名单。"],"zh-tw":["時間","無法儲存，請複製名單。"],"es":["Hora","No se pudo guardar. Copia la lista."],"fr":["Heure","Stockage indisponible. Copiez la liste."],"de":["Uhrzeit","Speichern nicht möglich. Liste kopieren."],"pt-br":["Hora","Não foi possível salvar. Copie a lista."],"hi":["समय","सहेज नहीं सके। सूची कॉपी करें।"],"ar":["الوقت","تعذّر الحفظ. انسخ القائمة."],"ru":["Время","Сохранение недоступно. Скопируйте список."],"id":["Waktu","Gagal menyimpan. Salin daftar."],"tr":["Saat","Kaydedilemedi. Listeyi kopyalayın."],"it":["Ora","Salvataggio non disponibile. Copia la lista."],"vi":["Thời gian","Không lưu được. Hãy sao chép danh sách."],"th":["เวลา","บันทึกไม่ได้ โปรดคัดลอกรายชื่อ"],"nl":["Tijd","Opslaan mislukt. Kopieer de lijst."]}[lang];
   const L=labels[lang].split('|');
+  const purpose=window.RPWheelLibrary?.terms;
+  if(purpose)L[11]=purpose[2];
   const [completeLabel,remainingLabel,repeatLabel,historyLabel]=L.slice(19);
   // Index zero is the unpainted, high-contrast wheel. Keep color themes opt-in.
   const palettes=[
@@ -49,7 +51,7 @@
     '<button id="spin-button" class="rp-spin" type="button"><span>'+(ko?'시작':lang==='ja'?'回す':lang==='en'?'Spin':copy.spinButtonLabel)+'</span></button><div id="confetti-layer" aria-hidden="true"></div></div>'+
     '<div class="rp-stage-bar"><bdi id="rp-active-prize"></bdi>'+tool('rp-palette','palette',L[6])+'<button type="button" id="rp-series-open" aria-haspopup="dialog" aria-label="'+copy.series.title+'" title="'+copy.series.title+'">'+say('list',17)+'<span>'+copy.series.title+'</span></button><bdi id="rp-pointer-name" data-clarity-mask="true" aria-hidden="true"></bdi><p id="winner-banner" dir="auto" tabindex="-1" role="status" aria-live="polite"></p>'+tool('rp-shuffle','shuffle',L[4])+'<button id="rp-stop" type="button">'+copy.series.stop+'</button></div></div>'+
     '<section class="rp-editor" data-clarity-mask="true" id="roulette-controls" aria-labelledby="rp-list-title">'+
-    '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
+    '<div class="rp-card-head"><h2><span id="rp-list-title">'+say('users-round')+(ko&&!purpose?'명단 입력':copy.rosterTitle)+'</span><button id="rp-inspect" type="button" aria-haspopup="dialog" title="'+oddsTitle+'" disabled><b id="participant-count" aria-live="polite"></b>'+say('chevron-down',14)+'</button></h2><button id="reset-list" type="button">'+say('trash-2',15)+(ko?'초기화':L[7])+'</button></div>'+
     '<div id="roster-card"><div id="rp-import"><span role="status"><button type="button" id="rp-repeats" aria-haspopup="dialog" hidden></button></span><button type="button" hidden id="rp-restore-list">'+say('rotate-ccw',15)+copy.series.restore+'</button><button type="button" id="rp-sample">'+(ko?'예시 넣기':L[16])+'</button></div><textarea id="participant-list" spellcheck="false" autocomplete="off" aria-labelledby="rp-list-title" data-clarity-mask="true"></textarea><p id="rp-list-error" hidden></p><span id="rp-slice-hint" hidden>'+tapHint+'</span></div>'+
     '<div id="rp-settings">'+opt('allow-duplicates',ko?'중복 참여':copy.allowDuplicatesLabel,true)+opt('auto-exclude',copy.autoExcludeLabel,false)+opt('sound-toggle',ko?'효과음 재생':copy.soundLabel,true)+
     '<label class="rp-option" for="spin-duration">'+copy.durationLabel+'<b id="spin-duration-label"></b></label><input id="spin-duration" type="range" min="2" max="10" value="4"></div></section>'+
@@ -146,7 +148,8 @@
   const state={raw:[],entries:[],history:[],palette:0,busy:false,rotation:0,example:false};
   if(lang==='ar')award.dir='rtl';
   let pendingAward=null,drawnRing;
-  let filePanel;
+  let filePanel,library;
+  const collection=window.RPWheelLibrary;
   const sample=L[0].split(' ');
   // This drawing layer never becomes the roster, even for a fraction of a spin.
   const trialSlices=sample.map((name,start)=>({name,label:name,start,count:1}));
@@ -336,7 +339,7 @@
     const reserved=showNames?new Set(face.flatMap(s=>[s.name,s.label])):null;
     // Keep short mobile labels near 12 CSS pixels, without enlarging
     // the disc or changing the desktop face. The arc still limits width.
-    const cap=innerWidth<=830?Math.min(68,Math.max(48,Math.round(15360/(canvas.clientWidth||300)))):43;
+    const cap=purpose&&pieces<5?60:innerWidth<=830?Math.min(68,Math.max(48,Math.round(15360/(canvas.clientWidth||300)))):43;
     const ring=showNames?ringLayout(a,face):n?{radius:493,marks:dialMarks(sectors,a)}:{radius:639};
     // On small screens a visible outer label can still be too small to read.
     const labelPixels=pieces?1.42*(ring.radius+20)*Math.tan(Math.PI/Math.max(4,pieces))*canvas.clientWidth/1280:0;
@@ -358,7 +361,8 @@
       const span=(face[i]?.count??1)*a;
       if(dense&&span*radius<1)continue;
       ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,radius,start,start+span);ctx.closePath();
-      ctx.fillStyle=color(i);ctx.fill();
+      const swatch=collection?.colors,label=face[i]?.name;
+      ctx.fillStyle=swatch&&Object.hasOwn(swatch,label)?swatch[label]:color(i);ctx.fill();
       if(pieces<=140&&pieces!==1){ctx.lineWidth=pieces<25?4:1.7;ctx.strokeStyle='#fff';ctx.stroke()}
     }
     if(ring.marks)drawScale(ring);
@@ -1102,7 +1106,7 @@
     if(updateText)paste.replace(text,state.raw,example);
     lastInput={value:text.value,sheet:text.dataset.sheet==='1',names:state.raw,example,before:beforeExclusions};
     const count=state.entries.length;tally.textContent=count;
-    trial=!count&&!text.value&&!beforeExclusions&&!lastDraw&&!state.history.length;
+    trial=!collection?.hasDefault&&!count&&!text.value&&!beforeExclusions&&!lastDraw&&!state.history.length;
     if(subtitle)subtitle.textContent=trial?tryLead:regularLead;
     $('spin-button').classList.toggle('rp-trial',trial);
     if(!state.busy){
@@ -1127,6 +1131,7 @@
     $('rp-sample').hidden=!!beforeExclusions||!!count&&!example;$('rp-sample').disabled=state.busy||example;
     shownRecord=null;
     state.rotation=0;canvas.style.transition='none';canvas.style.transform='rotate(0deg)';
+    library?.sync(state.raw);
     draw();sayStatus(example?L[9]:count?renderString(copy.count,'count',count):'');
   }
   // The empty roster can be filled without writing over a pasted sheet.
@@ -1137,6 +1142,7 @@
   rangeOpen.textContent=rangeCopy.open;
   $('reset-list').before(rangeOpen);
   let rangeDialog;
+  const rangeBlocked=()=>!!beforeExclusions||!!text.value&&!library?.canReplaceRange();
   function createRange(){
     const t=rangeCopy;
     const modal=document.createElement('dialog');
@@ -1217,7 +1223,7 @@
     form.oninput=refresh;
     form.onsubmit=e=>{
       e.preventDefault();
-      if(!modal.open||state.busy||text.value||beforeExclusions)return;
+      if(!modal.open||state.busy||rangeBlocked())return;
       const result=refresh();
       if(result.error)return;
       modal.close();setList(result.names);
@@ -1230,7 +1236,7 @@
     };
   }
   rangeOpen.onclick=()=>{
-    if(state.busy||award.open||pendingAward||text.value||beforeExclusions)return;
+    if(state.busy||award.open||pendingAward||rangeBlocked())return;
     rangeDialog??=createRange();
     rangeDialog();
   };
@@ -1250,15 +1256,18 @@
     }
   };
   dup.onchange=()=>setList(state.raw,state.example,false,true);
-  $('reset-list').onclick=()=>{if(!state.example&&state.entries.length>1&&!window.confirm(L[14]))return;setList([]);delete text.dataset.sheet;text.focus()};
+  $('reset-list').onclick=()=>{if(!state.example&&!library?.pristine()&&state.entries.length>1&&!window.confirm(L[14]))return;setList([]);delete text.dataset.sheet;text.focus()};
   $('rp-sample').onclick=()=>{setList(sample,true);text.focus();text.select()};
-  // Keep only the palette choice. Names and results never enter persistent storage.
+  // Only the palette is remembered automatically. Named saves are opt-in.
   try{
     const pref=Number(localStorage.getItem('rp:wheel-palette'));
     if(Number.isInteger(pref)&&palettes[pref])state.palette=pref;
   }catch{}
   $('rp-palette').onclick=()=>{
-    state.palette=(state.palette+1)%palettes.length;draw();
+    drawTheme((state.palette+1)%palettes.length);
+  };
+  function drawTheme(i){
+    state.palette=i;draw();
     try{localStorage.setItem('rp:wheel-palette',String(state.palette))}catch{}
   };
   $('rp-shuffle').onclick=()=>setList(RLTRandom.shuffle(state.raw),state.example,true,true);
@@ -1328,7 +1337,7 @@
     enlarge.hidden=busy||!state.entries.length;
     inspect.disabled=busy||!state.entries.length;
     for(const btn of log.querySelectorAll('button'))btn.disabled=busy;
-    filePanel?.lock(busy);
+    filePanel?.lock(busy);library?.lock(busy);
     updateExports();
     spinLabel.textContent=busy?'…':trial?tryLabel:readyLabel;
     for(const id of ['participant-list','reset-list','rp-shuffle','spin-button','rp-to-teams','rp-to-party','rp-palette','allow-duplicates','auto-exclude','rp-sample','spin-duration'])$(id).disabled=busy;
@@ -1700,6 +1709,7 @@
       lock(false);showSingleWinner(entry,false);
       const last=auto&&n===1;
       $('rp-result').textContent=result;
+      library?.result(entry);
       // Check eligible slices only. A repeated row in a deduplicated roster cannot win again.
       const others=dup.checked && n>1 ? state.entries.reduce((total,entry)=>total+(entry===name),-1) : 0;
       let note=last?completeLabel:auto?remainingLabel:repeatLabel;
@@ -1708,6 +1718,10 @@
         if(auto && others===n-1 && copy.onlySame)note=copy.onlySame;
       }
       $('rp-round').textContent=renderString(renderString(note,'count',(n-1).toLocaleString(lang)),'same',others.toLocaleString(lang));
+      if(purpose&&!auto&&!others){
+        const chance=new Intl.NumberFormat(lang,{style:'percent',maximumSignificantDigits:3}).format(1/n);
+        $('rp-round').textContent=oddsTitle+' · '+chance;
+      }
       $('rp-remove').hidden=auto;
       const same=$('rp-remove-same');
       same.hidden=!others;
@@ -1761,7 +1775,9 @@
     const key=el.id.replace(/-([a-z])/g,(_,s)=>s.toUpperCase());if(copy[key])el.textContent=copy[key];
   }
   history();setList([]);delete text.dataset.sheet;
-  filePanel=window.RPWheelFile?.mount({
+  let restored=false;
+  const wheelIO={
+    isPreset:()=>library?.pristine(),
     lang,closeLabel:L[8],
     locked:()=>state.busy||award.open,
     read:()=>({batch:batchRange(),
@@ -1776,6 +1792,7 @@
     apply:({settings,names,before,angle,batch,run,history:past,lastDraw:serial,sound:soundOn,example=false})=>{
       if(state.busy||award.open)return;
       if(typeof soundOn==='boolean')sound.checked=soundOn;
+      restored=true;
       if(!names)return;
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
@@ -1790,7 +1807,8 @@
       history();
       restoreTurn(angle);
     }
-  });
+  };
+  filePanel=window.RPWheelFile?.mount(wheelIO);
   const planned=paste.fromChooser?.('wheel');
   if(planned){
     continuation=null;lastBatch=null;removals.length=0;state.history=[];lastDraw=0;
@@ -1802,6 +1820,10 @@
     const result=PickTickets.build({start:preset[1],end:preset[2]});
     if(!result.error&&result.names.length>1)setList(result.names);
   }
+  const actionsCopy=JSON.parse($('wheel-actions-copy').textContent);
+  library=collection?.mount({...wheelIO,storageError,palettes,drawTheme,restored:restored||!!planned,
+    defaultList:copy.textareaPlaceholder,screenTitle:$('hero-title').textContent,
+    copyText:actionsCopy.copyPrompt,copyOK:actionsCopy.copied,limit:$('rpf-dialog')?.dataset.limit||storageError});
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});
 })();
