@@ -58,3 +58,39 @@ const imported=W.importRows([header,['2','A'],['',''],header,['3','']],1,0,true,
 assert.deepEqual(lines,[2,5]);
 assert.deepEqual(W.compile(imported).errors,[{key:'invalidName',i:1}]);
 assert.equal(W.importRows([header,header],1,0,false).length,2);
+
+// Direct Excel pastes must never turn a roster ID into better odds.
+{
+  const src=require('fs').readFileSync(require('path').join(__dirname,'../assets/js/pick-weighted.js'),'utf8');
+  const suggest=require('vm').runInNewContext(src.slice(src.indexOf('  function suggestColumns('),src.indexOf('  function mapSheet('))+';suggestColumns',{W});
+  const headings={
+    ko:['번호','이름','응모 수'],en:['ID','Name','Number of entries'],ja:['番号','名前','応募口数'],
+    'zh-cn':['编号','姓名','抽奖次数'],'zh-tw':['編號','姓名','抽獎次數'],es:['Número','Nombre','Número de boletos'],
+    fr:['Numéro','Nom','Nombre de tickets'],de:['Nummer','Name','Anzahl der Lose'],'pt-br':['Número','Nome','Número de bilhetes'],
+    it:['Numero','Nome','Numero di biglietti'],nl:['Nummer','Naam','Aantal loten'],ru:['Номер','Имя','Количество билетов'],
+    ar:['رقم','الاسم','عدد التذاكر'],hi:['संख्या','नाम','टिकटों की संख्या'],id:['Nomor','Nama','Jumlah tiket'],
+    tr:['Numara','Ad','Bilet sayısı'],vi:['Số','Tên','Số lượng vé'],th:['หมายเลข','ชื่อ','จำนวนบัตร']
+  };
+  for(const [lang,t] of Object.entries(require('./weighted-copy.json'))){
+    const [id,name,count]=headings[lang];
+    for(const title of [null,count,t.weight]){
+      for(const order of title?[[0,1,2],[2,0,1],[1,2,0]]:[[0,1],[1,0]]){
+        const table=[[id,name,title],['1','A','3'],['9','B','2']].map(row=>order.map(i=>row[i]));
+        const {names,weights,skipFirst}=suggest(table,order.length,t);
+        assert.equal(skipFirst,true,lang);
+        assert.equal(names,order.indexOf(1),lang);
+        assert.equal(weights,order.indexOf(2),lang+' '+title);
+        assert.deepEqual(W.importRows(table,names,weights,skipFirst).map(x=>x.weight),title?['3','2']:['1','1']);
+      }
+    }
+  }
+  for(const heading of ['학번','응모번호','참가 번호','티켓 번호','Ticket','Ticket ID','Student number','No.']){
+    assert.equal(suggest([[heading,'Name'],['1','A'],['9','B']],2,require('./weighted-copy.json').en).weights,-1,heading);
+  }
+  for(const order of [[0,1],[1,0]]){
+    const sheet=[['A','3'],['B','2']].map(row=>order.map(i=>row[i]));
+    const result=suggest(sheet,2,require('./weighted-copy.json').en);
+    assert.equal(result.weights,order.indexOf(1));assert.equal(result.skipFirst,false);
+  }
+  console.log('Excel ID and weight recognition across 18 languages OK');
+}

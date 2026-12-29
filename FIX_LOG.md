@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-29
 
+### Keep roster IDs out of the weighted wheel’s automatic selection
+
+- A two-column sheet headed Number and Name could give 1 and 9 ten and ninety percent. Honor localized identifier and entry-count headings, still allow manual overrides and preserve the two-column format without headings.
+- Checked 54 browser imports across 18 languages (432 assertions). Replayed the original defect with equal odds for IDs and 60%/40% for 3/2 entries. Weighted, header, paste, transfer, build, SEO and ad readiness checks passed.
+
 ### Preview and repair Excel weights before choosing a wheel
 
 - An invalid weight previously left only an unlabeled ordinary apply action. Show editable weights and per-row odds, focus the preview on the first invalid item, and distinguish the unweighted action. Retain explicit replacement and confirm before leaving a draw history. Restore the prior wheel on supported Back navigation.

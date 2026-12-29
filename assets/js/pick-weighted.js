@@ -353,21 +353,29 @@
     help.textContent=error||(next?t.item+' · '+next.length:'');
     help.classList.toggle('ww-invalid',!!error);
   }
-  function mapSheet(){
-    data=RPickPaste.rows(bulk.value).map((row,i)=>Object.assign(row,{line:i+1})).filter(row=>row.some(Boolean));
-    const top=data[0]||[],width=data.reduce((n,row)=>Math.max(n,row.length),1);
-    const fields=top.map(value=>value.trim().toLocaleLowerCase());
-    const common=/^(?:항목|이름|선택지|이벤트|항목명|참가자|name|choice|entry|label|item|option|名前|項目|选项|選項|姓名|ชื่อ|nombre|nom)$/iu;
-    const weight=/^(?:가중치|무게|비율|확률|개수|weight|weights|ratio|probability|tickets?|重み|比率|权重|權重|peso|poids|gewicht|вес|الوزن)$/iu;
+  // An identifier can look just like a weight. Give explicit counts priority,
+  // and leave IDs out of automatic weighting even when all of them are numbers.
+  function suggestColumns(data,width,t){
+    const fields=(data[0]||[]).map(value=>value.trim().replace(/\s+/g,' ').replace(/^AĞIRLIK$/u,'Ağırlık').toLocaleLowerCase());
+    const common=/^(?:항목|이름|성명|팀명|학생명|선택지|이벤트|항목명|참가자|name|full name|student name|participant|player|team|choice|entry|label|item|option|名前|氏名|項目|选项|選項|姓名|名字|ชื่อ|ชื่อ-นามสกุล|nombre|nom|nome|naam|имя|الاسم|اسم|नाम|nama|ad|ad soyad|tên|họ và tên)$/iu;
+    const weight=/^(?:가중치|무게|비율|확률|개수|응모(?:권)?\s*수|응모\s*횟수|티켓\s*수|weights?|ratio|probability|tickets|ticket count|entries|number of (?:entries|tickets)|重み|比率|応募口数|权重|權重|抽奖次数|抽獎次數|peso|poids|gewicht|вес|الوزن|भार|bobot|ağırlık|trọng số|น้ำหนัก|número de boletos|nombre de tickets|anzahl der lose|número de bilhetes|numero di biglietti|aantal loten|количество билетов|عدد التذاكر|टिकटों की संख्या|jumlah tiket|bilet sayısı|số lượng vé|จำนวนบัตร)$/iu;
+    const identifier=/^(번호|(?:응모권?|추첨|티켓|출석|참가|수험|접수|학생)\s*번호|학번|응모권|티켓|number|id|student id|roll no\.?|roll number|no\.?|(?:ticket|entry|student) (?:id|number|no\.?|#)|ticket|番号|抽選番号|编号|編號|抽奖编号|抽獎編號|número(?: de boleto| de entrada| do bilhete)?|numéro(?: du billet)?|nummer|losnummer|lotnummer|numero(?: del biglietto)?|номер(?: билета)?|رقم(?: التذكرة)?|संख्या|टिकट नंबर|nomor(?: tiket)?|numara|bilet numarası|số(?: vé)?|หมายเลข(?:บัตร)?)$/iu;
     const a=fields.findIndex(v=>v===t.item.toLocaleLowerCase()||common.test(v));
     const b=fields.findIndex(v=>v===t.weight.toLocaleLowerCase()||weight.test(v));
-    const skipFirst=(a!==-1||b!==-1)&&data.length>1;
+    const id=fields.findIndex(v=>identifier.test(v));
+    const skipFirst=(a!==-1||b!==-1||id!==-1)&&data.length>1;
     const sample=data.slice(skipFirst?1:0,12);
     const col=Array.from({length:width},(_,i)=>i);
     const numeric=i=>sample.some(row=>row[i])&&sample.every(row=>!row[i]||W.ticks(row[i])!==null);
-    const mostlyText=col.find(i=>i!==b&&!numeric(i)&&sample.some(row=>row[i]));
-    const names=a!==-1?a:mostlyText??col.find(i=>i!==b)??0;
-    const weights=b!==-1&&b!==names?b:width===2?1-names:-1;
+    const candidates=col.filter(i=>i!==b&&i!==id);
+    const names=a!==-1?a:candidates.find(i=>!numeric(i)&&sample.some(row=>row[i]))??candidates[0]??col.find(i=>i!==b)??0;
+    const weights=b!==-1&&b!==names?b:width===2&&id===-1?1-names:-1;
+    return {names,weights,skipFirst,col};
+  }
+  function mapSheet(){
+    data=RPickPaste.rows(bulk.value).map((row,i)=>Object.assign(row,{line:i+1})).filter(row=>row.some(Boolean));
+    const width=data.reduce((n,row)=>Math.max(n,row.length),1);
+    const {names,weights,skipFirst,col}=suggestColumns(data,width,t);
     function options(){
       return col.map(i=>new Option((i+1)+' — '+data.slice(0,4).map(row=>row[i]).filter(Boolean).join(' · ').slice(0,90),String(i)));
     }
