@@ -282,7 +282,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #roulette :is(#rp-sample,#rp-restore-list)[hidden],#roulette #rp-undo-record[hidden]{display:none}
 #roulette #rp-import{align-items:center;gap:4px 8px}
 #roulette #rp-import>*{min-width:0;overflow-wrap:anywhere}
-#roulette #rp-import .rp-paste{color:#20394b;border-color:#cfdae1;background:#f6f9fb}
+#roulette #rp-import .rp-paste{min-height:44px;color:#20394b;border-color:#cfdae1;background:#f6f9fb}
 #roulette #rp-import .rp-paste:hover:enabled{background:#e8f0f5}
 #roulette #rp-import svg{flex:none}
 #roulette #rp-undo-record{display:flex;align-items:center;gap:7px;justify-content:center;flex:none;
@@ -322,7 +322,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
   #roulette-controls .rp-card-head h2{font-size:16px}
   #roulette #roster-card{padding:0 12px 11px}
   #roulette #rp-import{margin-bottom:7px}
-  #roulette #rp-import :is(.rp-paste,#rp-sample,#rp-restore-list){min-height:40px;font-size:13px}
+  #roulette #rp-import :is(.rp-paste,#rp-sample,#rp-restore-list){min-height:44px;font-size:13px}
   #roulette #roster-card textarea{height:clamp(75px,11svh,116px);min-height:0;flex:none;padding:9px 11px;border-radius:10px}
   #roulette #roster-card textarea::placeholder{font-size:14px;line-height:1.42}
   #roulette-center{padding-block:12px 50px}
@@ -418,6 +418,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #roulette #history-card .rp-exports button{min-height:44px;min-width:0;justify-content:center;padding-inline:8px}
 #roulette #history-card .rp-exports button:disabled{background:#fafbfd;border:1px solid #e8ebf1;color:#617083}
 #history-card #rp-copy-winners span{overflow-wrap:anywhere;white-space:normal;text-align:center}
+#history-card #rp-copy-winners[data-rows]::after{content:attr(data-rows);font-variant-numeric:tabular-nums;margin-inline-start:.36em}
 #roulette .rp-manual-winners{display:block;box-sizing:border-box;width:calc(100% - 28px);margin:8px 14px;min-height:84px;font:inherit;font-size:16px;color:inherit;background:white;border:1px solid #8192aa;border-radius:8px;padding:8px}
 #roulette .rp-manual-winners[hidden]{display:none}
 
@@ -566,6 +567,42 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #rp-locate span{font-size:14px;font-variant-numeric:tabular-nums;min-width:5ch;text-align:center}
 #rp-locate button:focus-visible,#rp-odds .rp-find-entry:focus-visible{outline:2px solid #406695;outline-offset:-2px}
 #roster-card:has(#rp-locate:not([hidden])){scroll-margin-block:12px}
+
+/* Keep the roster and the live wheel in view together on tablets. */
+@media(min-width:631px) and (max-width:960px){
+  body[data-rp-page=roulette] main>[data-rp-heading],
+  body[data-rp-page=roulette] #wc-tools,
+  #roulette.rp-wheel-layout{width:min(var(--rp-width),860px)}
+  #roulette.rp-wheel-layout{grid-template-columns:minmax(260px,43fr) minmax(0,57fr)}
+  #roulette-controls{grid-area:1/1}
+  #roulette>#roulette-center{grid-area:1/2;padding:28px 0 61px}
+  #roulette>#roulette-center .rp-disc{width:min(94%,426px)}
+  #roulette #history-card{
+    grid-area:2/1/3/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(246px,39%);
+    align-content:start
+  }
+  #roulette #history-card>:not(.rp-card-head,.rp-exports){grid-column:1/-1;min-width:0}
+  #roulette #history-card .rp-exports{padding-block:5px;padding-inline:8px 13px;border-bottom:1px solid #e9ecf3}
+  #roulette #history-card .rp-card-head{justify-content:start;column-gap:22px}
+  #roulette #history-card #rp-clear-history{margin-inline-start:0}
+  #roulette #history-card .rp-empty{min-height:56px}
+  #roulette #rp-settings{padding:6px 14px 12px}
+  #roulette #rp-settings label{min-height:43px;overflow-wrap:anywhere}
+  #roulette #roster-card{padding:6px 13px 14px}
+  #roulette #roster-card textarea{min-height:115px;flex:1 1 0;padding:11px}
+  #roulette #rp-import{gap:2px 6px}
+  #roulette #rp-import :is(#rp-sample,#rp-restore-list,#rp-repeats),
+  #roulette .rp-card-head button{min-height:44px}
+  #roulette #rp-import :is(.rp-paste,#rp-sample){font-size:13px}
+  #roulette .rp-card-head{padding:5px 13px}
+}
+@media(max-width:960px){
+  body[data-rp-page=roulette] .rp-head-actions #rp-full,
+  #roulette .rp-stage-bar :is(button.rp-plain,#rp-series-open,#rp-stop){
+    min-width:44px;min-height:44px
+  }
+  #roulette .rp-stage-bar .rp-plain{padding-inline:10px}
+}
 
 /* Optional wheel-only view. All dialogs keep native top-layer focus handling. */
 #roulette :is(#rp-zoom,#rp-zoom-exit){position:absolute;inset-block-start:3px;inset-inline-end:0;display:grid;place-items:center;z-index:4;width:44px;height:44px;border-radius:12px;color:#53627a;background:#fff}

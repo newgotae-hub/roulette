@@ -143,9 +143,11 @@
   const enlarge=document.createElement('button'),leave=document.createElement('button');
   projector.id='rp-wheel-view';
   projector.setAttribute('aria-label',copy.enlarge);
-  for(const [button,id,label,icon] of [[enlarge,'rp-zoom',copy.enlarge,'maximize'],[leave,'rp-zoom-exit',L[8],'x']]){
+  const zoomIcon='<svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round">'+
+    '<circle cx="10" cy="10" r="7.2"/><path d="m15.2 15.2 6 6M10 6.8v6.4M6.8 10h6.4"/></svg>';
+  for(const [button,id,label,icon] of [[enlarge,'rp-zoom',copy.enlarge,zoomIcon],[leave,'rp-zoom-exit',L[8],say('x',20)]]){
     button.type='button';button.id=id;button.title=label;
-    button.setAttribute('aria-label',label);button.innerHTML=say(icon,20);
+    button.setAttribute('aria-label',label);button.innerHTML=icon;
   }
   enlarge.setAttribute('aria-haspopup','dialog');
   enlarge.setAttribute('aria-controls',projector.id);
@@ -631,7 +633,9 @@
     page=Math.max(0,Math.min(page,pages-1));
     found.hidden=!term;found.textContent=term?String(size):'';
     matched=indices;
-    if(!term)limitExport.checked=false;
+    // The first search narrows output as well as the list. Respect an
+    // explicit switch to all records until the search is cleared.
+    if(!term||unfiltered)limitExport.checked=!!term;
     if(term&&scope.firstChild!==onlyMatches)scope.replaceChildren(onlyMatches,exactLabel);
     if(!term&&scope.firstChild===onlyMatches)scope.textContent=copy.historyScope;
     scope.hidden=!term&&pages<=1;

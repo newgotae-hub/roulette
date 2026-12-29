@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-29
 
+### Start tablet draws with roster and wheel in view, narrow exports while searching
+
+- Show the editor and wheel side by side at 631–960 CSS px with a full-width winners list beneath. Use a magnifier for wheel-only view, separate the clear and export controls and give Excel paste a 44px target. Preserve desktop and phone reading order.
+- A new winner search now defaults to copying, exporting and managing just its matches. The copy action shows the selected row count. Users can explicitly include all rows, and clearing the query restores the full list. Previously a search with zero hits could still copy everyone by default.
+- Verified all 18 locales in Chrome including tablet positions, switching widths and 11 draws with ten full rows, empty and cleared searches. Checked copy, CSV, XLSX and claims with matches from 221 records. Wheel, localization, shared asset, SEO, analytics and ad-readiness checks passed.
+
 ### Review ambiguous pasted lists before changing the wheel
 
 - For whole-list pastes of a single comma or semicolon list with compound names, preview the proposed entries first. The clipboard button can also keep a single literal cell. Keep real spreadsheet tables, partial insertions, manual typing, per-ticket weighting, cancellation and undo intact. Localize the one-entry option and counts for 18 locales. The shared paste helper changes only its asset version on 450 pages outside the eight wheel routes.

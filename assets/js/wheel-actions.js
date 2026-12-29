@@ -131,9 +131,13 @@
     };
     const allExcel=excel.getAttribute('aria-label'),allCsv=csv.getAttribute('aria-label');
     function update(){
-      const subset=$('rp-matches-only')?.checked;
+      const filtering=!!$('rp-matches-only');
+      const size=filtering?exportCount().toLocaleString(t.lang):'';
+      if(filtering)copy.dataset.rows=size;
+      else delete copy.dataset.rows;
+      copy.setAttribute('aria-label',filtering?t.copyNames+' · '+size:t.copyNames);
       for(const [button,original,title] of [[excel,allExcel,t.excel],[csv,allCsv,t.csv]]){
-        const label=subset?button.textContent+' · '+exportCount().toLocaleString(t.lang):null;
+        const label=filtering?button.textContent+' · '+size:null;
         button.title=label||title;
         button.setAttribute('aria-label',label||original);
       }
