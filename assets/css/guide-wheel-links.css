@@ -1,0 +1,53 @@
+/* The classroom plan and task index sit inside an existing article. */
+.guide-lab:is([data-lab="classroom-random-picker"],[data-lab="which-random-tool-to-use"]){
+  background:transparent;border:0;border-top:1px solid #d6dde6;border-radius:0;
+  padding:24px 0 0;margin:32px 0 24px;color:#18243a
+}
+.guide-lab[data-lab="classroom-random-picker"] :is(.lab-fields,.lab-output){
+  grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:end
+}
+.guide-lab[data-lab="classroom-random-picker"] :is(label,.lab-output>div){
+  color:#485970;font-size:.94rem;background:transparent;padding:0
+}
+.guide-lab[data-lab="classroom-random-picker"] .lab-output{
+  border-top:1px solid #e4e9ef;margin-top:18px;padding:16px 0
+}
+.guide-lab[data-lab="classroom-random-picker"] strong{
+  font-size:1.45rem;color:#18243a;line-height:1.25;font-variant-numeric:tabular-nums
+}
+.guide-lab a[data-class-plan]{
+  display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+  gap:3px 12px;padding:12px 15px;border-radius:10px;color:white;
+  background:#1c2a42;text-decoration:none;line-height:1.45
+}
+.guide-lab a[data-class-plan] [data-class-preview]{font-weight:500;color:#e5ebf5;font-size:.95rem}
+.guide-lab a[data-class-plan] [aria-hidden]{grid-area:1/2/3/3;font-size:1.24rem}
+.guide-lab a[data-class-plan][aria-disabled=true]{background:#526078;cursor:default}
+.guide-lab[data-lab="which-random-tool-to-use"] .lab-grid{
+  grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:0 28px
+}
+.guide-lab .lab-grid a{
+  display:flex;justify-content:space-between;align-items:center;gap:14px;
+  color:#213b64;text-decoration:none;min-height:44px;box-sizing:border-box;
+  border-radius:0;border-bottom:1px solid #e1e6ee;padding:10px 0;background:transparent
+}
+.guide-lab .lab-grid span{color:#516680}
+html[lang="ko"] .guide-lab :is(a,label,.lab-output){word-break:keep-all;overflow-wrap:anywhere}
+/* Related reading and site links stay secondary to the exercise. */
+body[data-rp-page=guides] main .guide-lab~.links{
+  margin-top:20px;gap:0 20px;align-items:center;line-height:1.45
+}
+body[data-rp-page=guides] main .guide-lab~.links .btn{
+  box-sizing:border-box;min-height:44px;max-width:100%;padding:8px 0;
+  font-weight:500;font-size:.94rem;justify-content:start;text-align:start;
+  color:#40516a;background:transparent;border:0;border-radius:0;
+  text-decoration:underline;text-underline-offset:4px;text-decoration-color:#aab7c8
+}
+body[data-rp-page=guides] main .guide-lab~.links .btn:focus-visible{
+  outline:3px solid #3754bc;outline-offset:3px
+}
+body[data-rp-page=guides] main .guide-lab~.links .btn:hover{text-decoration-color:currentColor}
+@media(hover:hover){
+  .guide-lab a[data-class-plan][href]:hover{background:#314666}
+  .guide-lab .lab-grid a:hover{text-decoration:underline}
+}

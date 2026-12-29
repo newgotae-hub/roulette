@@ -81,6 +81,10 @@ for(const lang of ALL_LOCALES){
   for(const file of files)assert.ok(s.includes(asset('/assets/'+file)),lang+' '+file);
   assert.ok(s.includes('<title>'+esc(t.title)+' | Randomly Pick</title>')&&s.includes(esc(t.lesson)));
   assert.ok(s.includes('data-lab="classroom-random-picker"'));
+  const drawCount=require('./wheel-count-copy.json')[lang].people.drawCount;
+  const student=require('./guide-wheel-links.json')[lang][0];
+  assert.ok(s.includes('data-class-plan="'+esc(drawCount)+'" href="'+base+'student-picker/"><span>'+esc(student)+'</span>'),lang);
+  assert.ok(s.includes(asset('/assets/js/guide-examples.js'))&&s.includes(asset('/assets/css/guide-wheel-links.css')),lang);
   for(const k of ['rp-sheet-dialog','pr-count','pr-odd','pr-names','pr-next','pairs','pr-private','pr-clock','pr-xlsx','pr-cancel'])
     assert.equal(s.split('id="'+k+'"').length,2,lang+' '+k);
   const text=JSON.parse(s.match(/id="pr-copy">(.+?)<\/script>/)[1]);

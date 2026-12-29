@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Carry classroom counts to a student draw and link suitable wheels by task
+
+- The classroom calculator can open student draw setup with bounded class size and first-lesson count. No pupil names, automatic draw or new storage. Reject malformed input, honor existing transfers and restore, and consume the counts once.
+- Add number and yes/no wheel links to the task list, keeping all existing destinations and reducing repeated buttons. Update both localized exercises and keep the original article URLs and metadata.
+- 36 localized guide paths, 891 browser assertions plus 341 boundary, accessibility and navigation checks. All 504 prior page-destination pairs retained with 54 new localized links. Student, roster, draw, analytics, ad and SEO checks passed.
+
 ### Keep the multi-spin setup until the roster or draw changes
 
 - Show distinct entries alongside weighted tickets and clarify whole-name elimination. The primary action confirms the valid total, including tiers pasted from Excel. Closing setup preserves inputs in this page only. Eligibility changes and draws discard the draft.

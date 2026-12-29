@@ -29,7 +29,8 @@ function enhance(html,lang,topic){
   const title=esc(copy[lang].title),description=esc(copy[lang].intro);
   const clean=html.replace(/<!--practice-(\w+)-->[\s\S]*?<!--\/practice-\1-->/g,'');
   const section='<!--practice-panel-->'+guide(lang)+'<!--/practice-panel-->';
-  const styles='<!--practice-style-->'+['guide-practice',style].filter(Boolean)
+  const wheelLinks=topic==='classroom-random-picker'||topic==='which-random-tool-to-use';
+  const styles='<!--practice-style-->'+['guide-practice',style,wheelLinks&&'guide-wheel-links'].filter(Boolean)
     .map(name=>'<link rel="stylesheet" href="'+asset('/assets/css/'+name+'.css')+'">').join('')+'<!--/practice-style-->';
   const page=clean.replace(/<title>[^<]*<\/title>/,()=>'<title>'+title+' | Randomly Pick</title>')
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g,(_,lead)=>lead+description+'"')

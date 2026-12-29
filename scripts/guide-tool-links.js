@@ -13,6 +13,23 @@ const routes={pools:'group-stage',jobs:'classroom-jobs',format:'guides/tournamen
 function enhance(html,lang,slug){
   if(slug==='tournament-format')return html;
   const base=prefix(lang),t=format[lang];
+  // Keep the localized exercises in the original articles and generated versions in sync.
+  if(slug==='classroom-random-picker'||slug==='which-random-tool-to-use'){
+    const example=require('./guide-examples').example(lang,slug);
+    const slot=/<section class="guide-lab" data-lab="[^"]+">[\s\S]*?<\/section>/;
+    if(!slot.test(html))throw Error('missing exercise '+lang+' '+slug);
+    html=html.replace(slot,()=>example);
+    if(slug==='which-random-tool-to-use'){
+      // Do not repeat tool links directly under the task list.
+      const tasks=new Set([...example.matchAll(/<a href="([^"]+)"/g)].map(m=>m[1]));
+      html=html.replace(/<div class="links">[\s\S]*?<\/div>/,links=>
+        links.replace(/\n[ \t]*<a class="btn" href="([^"]+)">[^<]*<\/a>/g,(a,href)=>tasks.has(href)?'':a));
+    }
+    if(slug==='classroom-random-picker'){
+      const file=require('./event-page').asset('/assets/js/guide-examples.js');
+      html=html.replace(/src="\/assets\/js\/guide-examples\.js[^"]*"/,()=>'src="'+file+'"');
+    }
+  }
   const strip=html.replace(/<!--guide-next-->[\s\S]*?<!--\/guide-next-->/g,'');
   const marker=s=>'<!--guide-next-->'+s+'<!--/guide-next-->';
   if(!slug){

@@ -1580,13 +1580,14 @@
   $('rp-series-minus').onclick=()=>changeAmount(-1);
   $('rp-series-plus').onclick=()=>changeAmount(1);
   amount.oninput=updateAmount;
-  launch.onclick=()=>{
-    if(state.busy||pendingAward||award.open||report.open)return;
+  launch.onclick=()=>openSeriesSetup(3);
+  function openSeriesSetup(suggested){
+    if(state.busy||pendingAward||award.open||report.open||setup.open)return;
     const n=new Set(state.entries).size;
     if(!n){dismissView();setListError(true);return}
     if(!hasSeriesDraft){
       tiers.reset(n);
-      amount.value=String(Math.min(3,n));
+      amount.value=String(Math.min(suggested,n));
       hasSeriesDraft=true;
     }
     amount.max=String(n);
@@ -1604,7 +1605,7 @@
     if(!amount.disabled&&matchMedia('(min-width:961px) and (pointer:fine)').matches){
       amount.focus({preventScroll:true});amount.select();
     }
-  };
+  }
   $('rp-series-form').onsubmit=e=>{
     e.preventDefault();
     if(!setup.open||state.busy||(!amount.disabled&&!amount.validity.valid))return;
@@ -2011,10 +2012,22 @@
     const result=PickTickets.build({start:preset[1],end:preset[2]});
     if(!result.error&&result.names.length>1)setList(result.names);
   }
+  const lesson=!planned&&!restored&&attendance?.lesson?.(location.hash);
+  if(lesson){
+    // A one-time setup request, not a shareable list. Reload must not reopen it.
+    try{window.history.replaceState(window.history.state,'',location.pathname+location.search)}catch{}
+    exclude.checked=true;
+    setList(lesson.names);
+  }
   const actionsCopy=JSON.parse($('wheel-actions-copy').textContent);
-  library=collection?.mount({...wheelIO,readRecord:()=>detail.open?openedRecord:null,storageError,palettes,drawTheme,restored:restored||!!planned,
+  library=collection?.mount({...wheelIO,readRecord:()=>detail.open?openedRecord:null,storageError,palettes,drawTheme,restored:restored||!!planned||!!lesson,
     absentCount:()=>attendance?.snapshot()?.away.size||0,defaultList:copy.textareaPlaceholder,screenTitle:$('hero-title').textContent,
     copyText:actionsCopy.copyPrompt,copyOK:actionsCopy.copied,limit:$('rpf-dialog')?.dataset.limit||storageError});
+  if(lesson){
+    library?.rememberRange({first:'1',last:lesson.end});
+    launch.focus({preventScroll:true});
+    openSeriesSetup(lesson.count);
+  }
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});
 })();

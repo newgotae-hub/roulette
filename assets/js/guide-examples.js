@@ -6,6 +6,25 @@
   const output = lab.querySelector('output');
   const answers = lab.querySelectorAll('strong');
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style:'percent',maximumFractionDigits:3});
+  const picker = lab.querySelector('a[data-class-plan]');
+  const studentPath = picker?.getAttribute('href');
+  function planLesson(n, k) {
+    const preview = picker.querySelector('[data-class-preview]');
+    const valid = Number.isSafeInteger(n) && Number.isSafeInteger(k) && n > 0 && n <= 10000 && k > 0 && k <= 10000;
+    preview.hidden = !valid;
+    if (!valid) {
+      picker.removeAttribute('href');
+      picker.setAttribute('aria-disabled','true');
+      return;
+    }
+    // Only two bounded counts leave the calculator. The pair list above is independent.
+    const first = Math.min(n,k);
+    picker.removeAttribute('aria-disabled');
+    picker.setAttribute('href',studentPath+'#class-'+n+'-'+first);
+    const fmt = v => v.toLocaleString(document.documentElement.lang);
+    preview.firstElementChild.textContent = '1–'+n;
+    preview.lastElementChild.textContent = picker.dataset.classPlan.replace('{n}',fmt(first));
+  }
   function update() {
     if (output) {
       output.textContent = fields.filter(field => field.checked).length + ' / ' + fields.length;
@@ -13,7 +32,9 @@
     }
     const [n, k] = fields.map(field => field.valueAsNumber);
     if (lab.dataset.lab === 'balanced-team-generator') fields[1].max = Math.min(n || 100,100);
-    if (fields.some(field => !field.validity.valid)) {
+    const invalid = fields.some(field => !field.validity.valid);
+    if (picker) planLesson(invalid ? 0 : n, k);
+    if (invalid) {
       answers.forEach(answer => answer.textContent = '—');
       return;
     }

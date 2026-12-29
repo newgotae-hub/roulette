@@ -135,8 +135,16 @@
       refresh(); render(); d.showModal(); d.scrollTop=0;
     };
     by('wc-roll-close').onclick = () => d.close();
+    // Only the classroom calculator's two integer counts can open setup.
+    // Do not read a roster, restore a result or trigger a spin from the address.
+    function lesson(hash) {
+      const plan=/^#class-([1-9]\d{0,4})-([1-9]\d{0,4})$/.exec(hash);
+      if (!plan || Number(plan[1])>10000 || Number(plan[2])>Number(plan[1])) return;
+      const roster=PickTickets.build({start:'1',end:plan[1]});
+      if (!roster.error) return {names:roster.names,end:plan[1],count:Number(plan[2])};
+    }
     return {
-      sync, snapshot:()=>held,
+      lesson, sync, snapshot:()=>held,
       replace(value) { held=value||null; if(d.open)d.close(); },
       lock(busy) { if (busy) open.disabled=true; else sync(); }
     };

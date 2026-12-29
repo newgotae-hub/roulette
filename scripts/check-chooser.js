@@ -135,6 +135,13 @@ for(const lang of all){
   A.equal(state.base,prefix(lang));
   A.equal(state.labels.gapExtra,require('./presentation-copy.json')[lang].gapExtra);
   A.ok(page.includes('id="ch-gapExtra"'));
+  const tasks=page.split('<div class="lab-grid">')[1].split('</div>')[0];
+  const next=[...tasks.matchAll(/<a href="([^"]+)">/g)].map(m=>m[1]);
+  A.deepEqual(next,['','luckydraw/','number-wheel/','yes-no-wheel/','ladder/','team-generator/','coinflip/','dice/'].map(path=>prefix(lang)+path),lang);
+  A.ok(page.includes(asset('/assets/css/guide-wheel-links.css')),lang);
+  const labels=require('./guide-wheel-links.json')[lang];
+  A.ok(labels.length===3&&labels.every(label=>label.trim()===label&&label&&!/[�<>]/.test(label)),lang);
+  for(const label of labels.slice(1))A.ok(tasks.includes(esc(label)),lang);
   for(const k of [...P.goals,'wheel','league'])A.ok(state.destinations[k]);
   for(const f of ['css/chooser.css','js/pick-chooser.js','js/chooser-plan.js','js/pick-paste.js','js/pick-columns.js','js/partner-plan.js']){
     A.ok(page.includes(asset('/assets/'+f)),lang+' '+f);
