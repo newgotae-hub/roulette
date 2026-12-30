@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Clarify wheel controls without changing draw behavior
+
+- Applied the visual hierarchy in the [Toss reference](https://www.getdesign.kr/services/toss/llms.txt) (Dec 29 via [use-design-md](https://github.com/CaesiumY/ko-design-md)). Reused Randomly Pick's focus blue for spin and retry, a lighter fill for Excel and quieter export controls. The field edge now contrasts 3.10 to 1 against the field, up from 1.26 to 1.
+- Kept the existing logo, Pretendard, wheel palettes and responsive grid. A fixed finance-style footer would cover the wheel. The reference's brighter blue reduced white text contrast. No outside font, artwork or text was copied.
+- Compared 24 Chrome layouts before and after and checked 7 extra cases for long trial labels. Both empty and populated states passed. Verified Excel duplicates, saved lists, keyboard draws, forced colors, reduced motion and four multi-spin layouts. Refreshed only wheel CSS references in 126 documents across 18 languages. Left the separate country-wheel files untouched.
+
 ### Share the existing ladder and number draw link resolver
 
 - Use one locale-aware resolver in RLTUtils. Preserve explicit language links, unrelated routes, fragments and other query keys. Stamp both scripts and verify their order on the 36 pages. Keep checking the shared function for accidental language query parameters.
