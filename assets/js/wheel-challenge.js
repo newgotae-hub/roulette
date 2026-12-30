@@ -80,4 +80,72 @@
     position.after(row);
     host.addEventListener('close',()=>{if(owner===host&&!host.open&&screen.open)screen.close()});
   }
+
+  // These are editable word lists, not public share presets. Enter through
+  // the same list editor as a manual change. Do not reset past draws, send
+  // data to the clipboard or report a fictitious Excel paste.
+  const rounds=by('wc-rounds'),openRounds=by('wc-round-open');
+  const roster=by('participant-list'),variant=by('wc-variant'),spin=by('spin-button');
+  if(!rounds||!openRounds||!variant||!roster||!spin||!window.RPickPaste?.replace)return;
+  const buttons=Array.from(rounds.querySelectorAll('button[data-round]'));
+  const busy=()=>variant.disabled||roster.disabled||roster.readOnly||!!document.querySelector('dialog[open]');
+  const sync=()=>{for(const button of buttons)button.disabled=variant.disabled};
+  new MutationObserver(sync).observe(variant,{attributes:true,attributeFilter:['disabled']});
+  openRounds.hidden=false;
+  openRounds.onclick=()=>{
+    const heading=by('letters');
+    heading.focus({preventScroll:true});
+    heading.scrollIntoView({block:'start'});
+  };
+  let lastRound=null;
+  roster.addEventListener('input',()=>{lastRound=null});
+  variant.addEventListener('change',()=>{lastRound=null});
+  for(const button of buttons){
+    button.hidden=false;
+    button.onclick=()=>{
+      if(busy())return;
+      const names=Array.from(button.parentElement.querySelectorAll('.wc-set bdi'),el=>el.textContent);
+      if(!names.length)return;
+      const next=names.join('\n');
+      // Even a custom list matching a built-in one stays private.
+      const custom=variant.value===''&&roster.value.trim()&&roster.value!==lastRound;
+      const exclusions=by('rp-restore-list')?.hidden===false;
+      if((custom||exclusions)&&!window.confirm(rounds.dataset.replace))return;
+      if(busy())return;
+      window.RPickPaste.replace(roster,names);
+      roster.dispatchEvent(new Event('input',{bubbles:true}));
+      lastRound=next;
+      roster.setSelectionRange(0,0);
+      roster.scrollTop=0;
+      spin.focus({preventScroll:true});
+      spin.scrollIntoView({block:'center'});
+    };
+  }
+  sync();
+  // Only the generated, localized URL is copied. Never serialize the open
+  // document URL, roster or history. Keyboard users can copy manually, too.
+  for(const copy of rounds.querySelectorAll('[data-copy-round]')){
+    const section=copy.closest('.wc-round');
+    const address=section.querySelector('input[readonly]');
+    const notice=section.querySelector('[role="status"]');
+    let clear;
+    copy.hidden=false;
+    copy.onclick=async()=>{
+      if(copy.disabled)return;
+      clearTimeout(clear);
+      copy.disabled=true;
+      try{
+        await navigator.clipboard.writeText(address.value);
+        address.hidden=true;
+        notice.textContent=notice.dataset.copied;
+        clear=setTimeout(()=>{notice.textContent=''},3000);
+        document.dispatchEvent(new Event('rp:wheel-copy-link'));
+      }catch{
+        address.hidden=false;
+        notice.textContent=notice.dataset.manual;
+        address.focus();
+        address.select();
+      }finally{copy.disabled=false}
+    };
+  }
 })();

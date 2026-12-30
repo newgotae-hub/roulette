@@ -162,7 +162,15 @@ function build(lang,{titles,copy}) {
     if(i===4||i===5)page=require('./chance-panel').add(page,lang,i===4);
     if(i===1||i===3)page=require('./activity-guide').enhance(page,lang,i===1?'draw':'quiz');
     if(i<=2)page=require('./tool-reading').refine(page,lang,i);
-    if(i===0)page=require('./wheel-catalog').build(page,lang,write,meta);
+    if(i===0){
+      const rounds=require('./word-rounds');
+      const writeWheel=(route,html)=>{
+        if(route===base+'challenge-wheel/')html=rounds.addRounds(html,lang,meta);
+        if(route===base+'student-picker/')html=rounds.related(html,lang);
+        write(route,html);
+      };
+      page=rounds.related(require('./wheel-catalog').build(page,lang,writeWheel,meta),lang);
+    }
     write(dir,page);
   });
   for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){

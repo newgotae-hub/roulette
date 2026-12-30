@@ -1,0 +1,668 @@
+{
+  "ko": {
+    "menu": "제시어",
+    "replace": "지금 목록을 제시어로 바꿀까요? 추첨 내역은 남습니다.",
+    "letters": "랜덤 초성 뽑기와 알파벳 룰렛",
+    "play": "초성 두 글자를 뽑고 30초 동안 돌아가며 단어를 말해 보세요. ㅂㅅ이라면 버스, 보석, 빙수처럼 여러 답이 나와요. 한 번 나온 단어는 다시 쓸 수 없습니다.",
+    "starts": [
+      [
+        "초성 한 글자",
+        "ㄱ|ㄴ|ㄷ|ㄹ|ㅁ|ㅂ|ㅅ|ㅇ|ㅈ|ㅊ|ㅋ|ㅌ|ㅍ|ㅎ"
+      ],
+      [
+        "초성 두 글자",
+        "ㄱㅂ|ㄱㅅ|ㄴㅁ|ㄷㅈ|ㅁㅈ|ㅂㅅ|ㅅㄱ|ㅅㅈ|ㅇㅅ|ㅈㄱ|ㅊㅅ|ㅎㅅ"
+      ],
+      [
+        "영어 알파벳 A–Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "몸으로 말해요 제시어와 그림 퀴즈",
+    "rules": "출제자만 룰렛을 보고 결과창에서 30초나 60초를 누르세요. 동물과 직업은 소리 없이 연기하고, 물건은 글자 없이 그려 보세요. 시간이 끝나기 전에 맞히면 1점입니다.",
+    "topics": [
+      [
+        "동물",
+        "펭귄|기린|캥거루|문어|악어|토끼|코끼리|게|고릴라|거북이|홍학|다람쥐"
+      ],
+      [
+        "직업",
+        "미용사|소방관|지휘자|목수|사진작가|치과의사|요리사|야구 심판|발레 무용수|마술사|우주비행사|택배 기사"
+      ],
+      [
+        "물건",
+        "손전등|알람시계|선풍기|우산|칫솔|주전자|안경|열쇠|가위|헤드폰|망원경|롤러스케이트"
+      ]
+    ],
+    "description": "벌칙 룰렛에서 초성 한 글자나 두 글자를 뽑고, 동물·직업·물건 제시어 36개로 몸으로 말해요와 그림 퀴즈를 즐겨 보세요. 30초·60초 타이머로 정답을 가릴 수 있어요."
+  },
+  "en": {
+    "menu": "Words",
+    "replace": "Replace the current list with these prompts? Previous results will stay in your history.",
+    "letters": "Random letter generator for word games",
+    "play": "Pick a category before you spin. If the letter is B and the category is food, take turns naming things like bread, beans and bananas. Allow 30 seconds and no repeats.",
+    "starts": [
+      [
+        "Alphabet A–Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Easy starting letters",
+        "A|B|C|D|E|F|G|H|L|M|N|P|R|S|T|W"
+      ],
+      [
+        "Vowels",
+        "A|E|I|O|U"
+      ]
+    ],
+    "prompts": "Charades ideas and drawing prompts",
+    "rules": "Only the performer looks at the wheel. Tap 30 or 60 seconds on the result to hide the clue. Act out animals and jobs without speaking, or draw an object without writing letters. A correct guess before time runs out earns one point.",
+    "topics": [
+      [
+        "Animals",
+        "Penguin|Giraffe|Kangaroo|Octopus|Crocodile|Rabbit|Elephant|Crab|Gorilla|Turtle|Flamingo|Squirrel"
+      ],
+      [
+        "Jobs",
+        "Hairdresser|Firefighter|Orchestra conductor|Carpenter|Photographer|Dentist|Chef|Baseball umpire|Ballet dancer|Magician|Astronaut|Delivery driver"
+      ],
+      [
+        "Objects",
+        "Flashlight|Alarm clock|Fan|Umbrella|Toothbrush|Teapot|Glasses|Key|Scissors|Headphones|Telescope|Roller skates"
+      ]
+    ],
+    "description": "Spin for a dare or a random letter. Try 36 animal, job and object prompts for charades or drawing games. Hide the word for 30 or 60 seconds with the timer."
+  },
+  "ja": {
+    "menu": "お題",
+    "replace": "今のリストをお題に入れ替えますか？ 抽選履歴は残ります。",
+    "letters": "ひらがなルーレットで頭文字ゲーム",
+    "play": "先に「食べ物」などのお題を決めます。「か」が出たら、かぼちゃ、かき、カレーのように、30秒間で一人ずつ答えましょう。同じ言葉は一度だけです。",
+    "starts": [
+      [
+        "ひらがな（を・んを除く）",
+        "あ|い|う|え|お|か|き|く|け|こ|さ|し|す|せ|そ|た|ち|つ|て|と|な|に|ぬ|ね|の|は|ひ|ふ|へ|ほ|ま|み|む|め|も|や|ゆ|よ|ら|り|る|れ|ろ|わ"
+      ],
+      [
+        "あ行・か行・さ行",
+        "あ|い|う|え|お|か|き|く|け|こ|さ|し|す|せ|そ"
+      ],
+      [
+        "アルファベット",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "ジェスチャーゲームとお絵描きクイズのお題",
+    "rules": "出題者だけが結果を見て、30秒か60秒を選ぶとお題が隠れます。動物や職業は声を出さずに演じ、道具は文字を使わずに描きます。時間内に当てたら1点です。",
+    "topics": [
+      [
+        "動物",
+        "ペンギン|キリン|カンガルー|タコ|ワニ|ウサギ|ゾウ|カニ|ゴリラ|カメ|フラミンゴ|リス"
+      ],
+      [
+        "職業",
+        "美容師|消防士|指揮者|大工|カメラマン|歯医者|料理人|野球の審判|バレエダンサー|マジシャン|宇宙飛行士|配達員"
+      ],
+      [
+        "身の回りの物",
+        "懐中電灯|目覚まし時計|扇風機|傘|歯ブラシ|急須|メガネ|鍵|はさみ|ヘッドホン|望遠鏡|ローラースケート"
+      ]
+    ],
+    "description": "罰ゲームのルーレットでひらがなや英字を引いて頭文字ゲーム。動物・職業・身の回りの物のお題36個で、ジェスチャーやお絵描きクイズも遊べます。30秒と60秒のタイマー付き。"
+  },
+  "zh-cn": {
+    "menu": "题库",
+    "replace": "用这组题目替换当前列表吗？之前的抽取记录会保留。",
+    "letters": "随机抽汉字和英文字母玩组词游戏",
+    "play": "抽到“水”，大家轮流说以“水”开头的词，比如水杯、水果、水池。限时30秒，说过的词不能重复。",
+    "starts": [
+      [
+        "常用汉字",
+        "水|山|火|天|气|大|小|花|手|木|金|白"
+      ],
+      [
+        "颜色和数字",
+        "红|黄|蓝|绿|黑|白|一|二|三|四|五|六"
+      ],
+      [
+        "英文字母 A–Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "你来比划我来猜和你画我猜题库",
+    "rules": "只有出题人看转盘。点击结果中的30秒或60秒，题目就会隐藏。动物和职业只做动作，物品只能画，不能写字。时间到之前猜对得1分。",
+    "topics": [
+      [
+        "动物",
+        "企鹅|长颈鹿|袋鼠|章鱼|鳄鱼|兔子|大象|螃蟹|大猩猩|乌龟|火烈鸟|松鼠"
+      ],
+      [
+        "职业",
+        "理发师|消防员|乐队指挥|木匠|摄影师|牙医|厨师|足球裁判|芭蕾舞演员|魔术师|航天员|快递员"
+      ],
+      [
+        "日常物品",
+        "手电筒|闹钟|电风扇|雨伞|牙刷|茶壶|眼镜|钥匙|剪刀|耳机|望远镜|溜冰鞋"
+      ]
+    ],
+    "description": "转动惩罚转盘抽取汉字或英文字母，轮流组词。用动物、职业和日常物品共36道题玩你来比划我来猜或你画我猜，选择30秒或60秒即可隐藏答案并开始计时。"
+  },
+  "zh-tw": {
+    "menu": "題庫",
+    "replace": "要用這組題目取代目前的清單嗎？先前的抽選紀錄會保留。",
+    "letters": "注音抽籤轉盤與造詞遊戲",
+    "play": "抽到「ㄇ」，輪流說出第一個注音是ㄇ的詞，像是貓咪、帽子、麵包。限時30秒，說過的詞不能重複。",
+    "starts": [
+      [
+        "注音聲母",
+        "ㄅ|ㄆ|ㄇ|ㄈ|ㄉ|ㄊ|ㄋ|ㄌ|ㄍ|ㄎ|ㄏ|ㄐ|ㄑ|ㄒ|ㄓ|ㄔ|ㄕ|ㄖ|ㄗ|ㄘ|ㄙ"
+      ],
+      [
+        "常用國字",
+        "水|山|火|天|氣|大|小|花|手|木|金|白"
+      ],
+      [
+        "英文字母 A–Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "比手畫腳和你畫我猜題庫",
+    "rules": "只有出題的人可以看轉盤。按下結果中的30秒或60秒就會隱藏題目。動物和職業用動作表演，不出聲。物品只能畫，不能寫字。時間內猜對得1分。",
+    "topics": [
+      [
+        "動物",
+        "企鵝|長頸鹿|袋鼠|章魚|鱷魚|兔子|大象|螃蟹|大猩猩|烏龜|紅鶴|松鼠"
+      ],
+      [
+        "職業",
+        "美髮師|消防員|樂團指揮|木匠|攝影師|牙醫|廚師|棒球裁判|芭蕾舞者|魔術師|太空人|外送員"
+      ],
+      [
+        "生活用品",
+        "手電筒|鬧鐘|電風扇|雨傘|牙刷|茶壺|眼鏡|鑰匙|剪刀|耳機|望遠鏡|直排輪鞋"
+      ]
+    ],
+    "description": "轉動懲罰轉盤，抽注音或國字玩造詞遊戲。從動物、職業和生活用品共36題中抽題比手畫腳或畫圖猜答案。選擇30秒或60秒就能隱藏題目並開始計時。"
+  },
+  "es": {
+    "menu": "Palabras",
+    "replace": "¿Quieres sustituir la lista por estas palabras? Se conservarán los resultados anteriores.",
+    "letters": "Ruleta de letras para jugar al Stop o al Tutti Frutti",
+    "play": "Elijan una categoría antes de girar. Si sale la M y el tema es comida, pueden decir mango, miel o manzana. Tienen 30 segundos para responder por turnos sin repetir palabras.",
+    "starts": [
+      [
+        "Abecedario con Ñ",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|Ñ|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Iniciales fáciles",
+        "A|B|C|D|E|F|G|L|M|N|P|R|S|T|V"
+      ],
+      [
+        "Vocales",
+        "A|E|I|O|U"
+      ]
+    ],
+    "prompts": "Palabras para mímica y para dibujar",
+    "rules": "Solo quien da la pista puede mirar la ruleta. Al elegir 30 o 60 segundos se oculta la palabra. Representen animales y profesiones sin hablar o dibujen objetos sin escribir. Cada acierto a tiempo vale un punto.",
+    "topics": [
+      [
+        "Animales",
+        "Pingüino|Jirafa|Canguro|Pulpo|Cocodrilo|Conejo|Elefante|Cangrejo|Gorila|Tortuga|Flamenco|Ardilla"
+      ],
+      [
+        "Profesiones",
+        "Peluquero|Bombera|Director de orquesta|Carpintera|Fotógrafo|Dentista|Chef|Árbitro de fútbol|Bailarina de ballet|Mago|Astronauta|Repartidor"
+      ],
+      [
+        "Objetos",
+        "Linterna|Despertador|Ventilador|Paraguas|Cepillo de dientes|Tetera|Gafas|Llave|Tijeras|Auriculares|Telescopio|Patines"
+      ]
+    ],
+    "description": "Gira la ruleta de retos o saca una letra para jugar al Stop. Tienes 36 palabras para mímica y dibujo, con un temporizador de 30 o 60 segundos que oculta la pista."
+  },
+  "fr": {
+    "menu": "Mots",
+    "replace": "Remplacer la liste par ces mots ? Les résultats précédents resteront dans l’historique.",
+    "letters": "Lettre au hasard pour le petit bac",
+    "play": "Choisissez un thème avant de tourner la roue. Pour les aliments en P, on peut proposer pain, poire ou pâtes. Chacun son tour pendant 30 secondes, sans répéter de mot.",
+    "starts": [
+      [
+        "Alphabet de A à Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Initiales faciles",
+        "A|B|C|D|F|G|L|M|P|R|S|T|V"
+      ],
+      [
+        "Voyelles",
+        "A|E|I|O|U|Y"
+      ]
+    ],
+    "prompts": "Idées de mimes et de dessins à deviner",
+    "rules": "Seule la personne qui fait deviner regarde la roue. Elle choisit 30 ou 60 secondes pour cacher le mot. Mimez un animal ou un métier sans parler, ou dessinez un objet sans écrire. Un mot trouvé à temps vaut un point.",
+    "topics": [
+      [
+        "Animaux",
+        "Manchot|Girafe|Kangourou|Pieuvre|Crocodile|Lapin|Éléphant|Crabe|Gorille|Tortue|Flamant rose|Écureuil"
+      ],
+      [
+        "Métiers",
+        "Coiffeur|Pompier|Cheffe d’orchestre|Menuisier|Photographe|Dentiste|Cuisinière|Arbitre de foot|Danseur de ballet|Magicienne|Astronaute|Livreur"
+      ],
+      [
+        "Objets",
+        "Lampe de poche|Réveil|Ventilateur|Parapluie|Brosse à dents|Théière|Lunettes|Clé|Ciseaux|Casque audio|Télescope|Patins à roulettes"
+      ]
+    ],
+    "description": "Tirez un gage ou une lettre pour le petit bac. Découvrez 36 mots à mimer ou à dessiner. Le minuteur de 30 ou 60 secondes cache le mot à deviner."
+  },
+  "de": {
+    "menu": "Wörter",
+    "replace": "Die aktuelle Liste durch diese Wörter ersetzen? Bisherige Ergebnisse bleiben erhalten.",
+    "letters": "Zufallsbuchstaben für Stadt, Land, Fluss",
+    "play": "Legt vor dem Drehen eine Kategorie fest. Bei „Essen mit B“ passen etwa Brot, Birne oder Butter. Nennt 30 Sekunden lang reihum Begriffe. Jedes Wort zählt nur einmal.",
+    "starts": [
+      [
+        "Alphabet A–Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Leichte Anfangsbuchstaben",
+        "A|B|D|E|F|G|H|K|L|M|N|P|R|S|T|W"
+      ],
+      [
+        "Umlaute und Vokale",
+        "A|E|I|O|U|Ä|Ö|Ü"
+      ]
+    ],
+    "prompts": "Begriffe für Pantomime und Montagsmaler",
+    "rules": "Nur wer den Begriff vorführt, schaut auf das Rad. Mit 30 oder 60 Sekunden startet die Uhr und der Begriff verschwindet. Spielt Tiere und Berufe ohne Worte vor oder zeichnet Gegenstände ohne Buchstaben. Wer rechtzeitig richtig rät, bekommt einen Punkt.",
+    "topics": [
+      [
+        "Tiere",
+        "Pinguin|Giraffe|Känguru|Krake|Krokodil|Kaninchen|Elefant|Krabbe|Gorilla|Schildkröte|Flamingo|Eichhörnchen"
+      ],
+      [
+        "Berufe",
+        "Friseurin|Feuerwehrmann|Dirigent|Tischlerin|Fotograf|Zahnärztin|Koch|Schiedsrichter|Balletttänzerin|Zauberer|Astronautin|Paketbote"
+      ],
+      [
+        "Gegenstände",
+        "Taschenlampe|Wecker|Ventilator|Regenschirm|Zahnbürste|Teekanne|Brille|Schlüssel|Schere|Kopfhörer|Fernrohr|Rollschuhe"
+      ]
+    ],
+    "description": "Ziehe eine Aufgabe oder einen Buchstaben für Stadt, Land, Fluss. 36 Begriffe zum Malen und für Pantomime stehen bereit. Der Timer läuft 30 oder 60 Sekunden."
+  },
+  "pt-br": {
+    "menu": "Palavras",
+    "replace": "Trocar a lista atual por estas palavras? Os resultados anteriores continuam no histórico.",
+    "letters": "Sorteador de letras para Stop ou Adedonha",
+    "play": "Escolham uma categoria antes de girar. Se sair C e o tema for comida, valem caju, cenoura e cuscuz. Cada pessoa fala uma palavra por vez durante 30 segundos, sem repetir.",
+    "starts": [
+      [
+        "Alfabeto de A a Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Iniciais fáceis",
+        "A|B|C|D|E|F|G|J|L|M|N|P|R|S|T|V"
+      ],
+      [
+        "Vogais",
+        "A|E|I|O|U"
+      ]
+    ],
+    "prompts": "Palavras para mímica e desenho",
+    "rules": "Só quem vai dar a pista olha a roleta. Toque em 30 ou 60 segundos para esconder a palavra. Imite um animal ou uma profissão sem falar, ou desenhe um objeto sem usar letras. Quem acertar a tempo ganha um ponto.",
+    "topics": [
+      [
+        "Animais",
+        "Pinguim|Girafa|Canguru|Polvo|Jacaré|Coelho|Elefante|Caranguejo|Gorila|Tartaruga|Flamingo|Esquilo"
+      ],
+      [
+        "Profissões",
+        "Cabeleireira|Bombeiro|Maestro|Marceneira|Fotógrafo|Dentista|Cozinheira|Juiz de futebol|Bailarina|Mágico|Astronauta|Entregador"
+      ],
+      [
+        "Objetos",
+        "Lanterna|Despertador|Ventilador|Guarda-chuva|Escova de dentes|Bule|Óculos|Chave|Tesoura|Fone de ouvido|Telescópio|Patins"
+      ]
+    ],
+    "description": "Gire a roleta de desafios ou sorteie uma letra para Stop. São 36 palavras para mímica e desenho. O cronômetro de 30 ou 60 segundos esconde a resposta."
+  },
+  "hi": {
+    "menu": "शब्द",
+    "replace": "क्या इन शब्दों से मौजूदा सूची बदलें? पुराने नतीजे बने रहेंगे।",
+    "letters": "शब्दों के खेल के लिए अक्षर चुनें",
+    "play": "पहले एक विषय चुनें। खाने की चीज़ों के लिए क निकले तो कचौरी, केला या ककड़ी कह सकते हैं। 30 सेकंड तक बारी-बारी से बोलें और शब्द न दोहराएँ।",
+    "starts": [
+      [
+        "हिंदी व्यंजन",
+        "क|ख|ग|घ|ङ|च|छ|ज|झ|ञ|ट|ठ|ड|ढ|ण|त|थ|द|ध|न|प|फ|ब|भ|म|य|र|ल|व|श|ष|स|ह"
+      ],
+      [
+        "आसान शुरुआती अक्षर",
+        "क|ग|च|ज|त|द|न|प|ब|म|र|ल|स"
+      ],
+      [
+        "अंग्रेज़ी के अक्षर",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "डम्ब शराड्स और चित्र पहेली के लिए शब्द",
+    "rules": "सिर्फ़ इशारा करने वाला खिलाड़ी पहिया देखे। शब्द छिपाने के लिए 30 या 60 सेकंड चुनें। जानवर या पेशा बिना बोले समझाएँ। किसी चीज़ का चित्र बनाएँ तो अक्षर न लिखें। समय के अंदर सही जवाब पर एक अंक मिलेगा।",
+    "topics": [
+      [
+        "जानवर",
+        "पेंगुइन|जिराफ़|कंगारू|ऑक्टोपस|मगरमच्छ|खरगोश|हाथी|केकड़ा|गोरिल्ला|कछुआ|मोर|गिलहरी"
+      ],
+      [
+        "पेशे",
+        "नाई|दमकलकर्मी|संगीत निर्देशक|बढ़ई|फ़ोटोग्राफ़र|दाँतों का डॉक्टर|रसोइया|क्रिकेट अंपायर|नर्तकी|जादूगर|अंतरिक्ष यात्री|डाकिया"
+      ],
+      [
+        "चीज़ें",
+        "टॉर्च|अलार्म घड़ी|पंखा|छाता|टूथब्रश|केतली|चश्मा|चाबी|कैंची|हेडफ़ोन|दूरबीन|रोलर स्केट्स"
+      ]
+    ],
+    "description": "पहिया घुमाकर चुनौती या हिंदी अक्षर चुनें। डम्ब शराड्स और चित्र पहेली के लिए जानवरों, पेशों और चीज़ों के 36 नाम हैं। 30 या 60 सेकंड का टाइमर शब्द छिपा देता है।"
+  },
+  "ar": {
+    "menu": "كلمات",
+    "replace": "هل تريد استبدال القائمة الحالية بهذه الكلمات؟ ستبقى النتائج السابقة في السجل.",
+    "letters": "عجلة الحروف للعبة اسم حيوان نبات جماد",
+    "play": "اختاروا فئة قبل تدوير العجلة. إذا ظهر حرف الميم وكانت الفئة طعامًا، يمكنكم قول موز أو مشمش أو معكرونة. تناوبوا على الإجابة لمدة 30 ثانية من دون تكرار أي كلمة.",
+    "starts": [
+      [
+        "الحروف العربية",
+        "ا|ب|ت|ث|ج|ح|خ|د|ذ|ر|ز|س|ش|ص|ض|ط|ظ|ع|غ|ف|ق|ك|ل|م|ن|ه|و|ي"
+      ],
+      [
+        "حروف سهلة",
+        "ا|ب|ت|ج|ح|ر|س|ع|ف|ك|ل|م|و|ن"
+      ],
+      [
+        "الحروف الإنجليزية",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "كلمات للتمثيل الصامت ولعبة الرسم والتخمين",
+    "rules": "ينظر إلى العجلة من سيقدّم التلميح فقط. اختر 30 أو 60 ثانية لإخفاء الكلمة. مثّل الحيوان أو المهنة من دون كلام، أو ارسم الشيء من دون كتابة حروف. لكل إجابة صحيحة قبل انتهاء الوقت نقطة واحدة.",
+    "topics": [
+      [
+        "حيوانات",
+        "بطريق|زرافة|كنغر|أخطبوط|تمساح|أرنب|فيل|سلطعون|غوريلا|سلحفاة|طاووس|سنجاب"
+      ],
+      [
+        "مهن",
+        "حلّاق|رجل إطفاء|قائد أوركسترا|نجّار|مصوّر|طبيب أسنان|طاهٍ|حكم كرة قدم|راقص باليه|ساحر|رائد فضاء|ساعي بريد"
+      ],
+      [
+        "أشياء",
+        "مصباح يدوي|منبّه|مروحة|مظلّة|فرشاة أسنان|إبريق شاي|نظّارة|مفتاح|مقصّ|سمّاعات رأس|تلسكوب|حذاء تزلج"
+      ]
+    ],
+    "description": "أدر عجلة التحديات لاختيار حرف عربي أو كلمة للتمثيل والرسم. جرّب 36 كلمة عن الحيوانات والمهن والأشياء، وأخفِ الإجابة بمؤقت 30 أو 60 ثانية."
+  },
+  "ru": {
+    "menu": "Слова",
+    "replace": "Заменить текущий список этими словами? Прошлые результаты останутся в истории.",
+    "letters": "Генератор случайных букв для игры в слова",
+    "play": "Для первого раунда выберите простые буквы. Если выпала К, а тема — еда, подойдут каша, киви и капуста. Называйте слова по очереди 30 секунд, без повторов. Для Ъ, Ы и Ь ищите слова с этой буквой внутри.",
+    "starts": [
+      [
+        "Русский алфавит",
+        "А|Б|В|Г|Д|Е|Ё|Ж|З|И|Й|К|Л|М|Н|О|П|Р|С|Т|У|Ф|Х|Ц|Ч|Ш|Щ|Ъ|Ы|Ь|Э|Ю|Я"
+      ],
+      [
+        "Простые начальные буквы",
+        "А|Б|В|Г|Д|Ж|З|К|Л|М|Н|О|П|Р|С|Т"
+      ],
+      [
+        "Латинские буквы",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "Слова для «Крокодила» и игры в рисунки",
+    "rules": "На колесо смотрит только ведущий. Нажмите «30 секунд» или «60 секунд», чтобы скрыть слово. Животных и профессии показывайте жестами, предметы рисуйте без букв. За верную догадку до сигнала даётся одно очко.",
+    "topics": [
+      [
+        "Животные",
+        "Пингвин|Жираф|Кенгуру|Осьминог|Крокодил|Кролик|Слон|Краб|Горилла|Черепаха|Фламинго|Белка"
+      ],
+      [
+        "Профессии",
+        "Парикмахер|Пожарный|Дирижёр|Плотник|Фотограф|Стоматолог|Повар|Футбольный судья|Балерина|Фокусник|Космонавт|Курьер"
+      ],
+      [
+        "Предметы",
+        "Фонарик|Будильник|Вентилятор|Зонт|Зубная щётка|Чайник|Очки|Ключ|Ножницы|Наушники|Телескоп|Роликовые коньки"
+      ]
+    ],
+    "description": "Крутите колесо заданий или выберите случайную букву. Попробуйте 36 слов для «Крокодила» и рисунков. Таймер скроет слово на 30 или 60 секунд."
+  },
+  "id": {
+    "menu": "Kata",
+    "replace": "Ganti daftar saat ini dengan kata-kata ini? Hasil sebelumnya tetap ada di riwayat.",
+    "letters": "Acak huruf untuk permainan ABC lima dasar",
+    "play": "Tentukan kategori sebelum memutar roda. Jika hurufnya S dan kategorinya makanan, jawabannya bisa sate, soto, atau serabi. Bergiliranlah selama 30 detik tanpa mengulang kata.",
+    "starts": [
+      [
+        "Abjad A–Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Huruf awal yang mudah",
+        "A|B|C|D|G|J|K|L|M|N|P|R|S|T"
+      ],
+      [
+        "Huruf vokal",
+        "A|I|U|E|O"
+      ]
+    ],
+    "prompts": "Ide kata untuk tebak gaya dan tebak gambar",
+    "rules": "Hanya pemain yang memberi petunjuk yang boleh melihat roda. Pilih 30 atau 60 detik untuk menyembunyikan kata. Peragakan hewan atau profesi tanpa bicara, atau gambar benda tanpa menulis huruf. Tebakan yang benar sebelum waktu habis mendapat satu poin.",
+    "topics": [
+      [
+        "Hewan",
+        "Penguin|Jerapah|Kanguru|Gurita|Buaya|Kelinci|Gajah|Kepiting|Gorila|Kura-kura|Flamingo|Tupai"
+      ],
+      [
+        "Profesi",
+        "Penata rambut|Pemadam kebakaran|Dirigen|Tukang kayu|Fotografer|Dokter gigi|Koki|Wasit sepak bola|Penari balet|Pesulap|Astronaut|Kurir"
+      ],
+      [
+        "Benda",
+        "Senter|Jam beker|Kipas angin|Payung|Sikat gigi|Teko|Kacamata|Kunci|Gunting|Headphone|Teleskop|Sepatu roda"
+      ]
+    ],
+    "description": "Putar roda tantangan atau acak huruf untuk ABC lima dasar. Ada 36 kata untuk tebak gaya dan gambar. Timer 30 atau 60 detik menyembunyikan jawabannya."
+  },
+  "tr": {
+    "menu": "Kelime",
+    "replace": "Mevcut liste bu kelimelerle değiştirilsin mi? Önceki sonuçlar geçmişte kalır.",
+    "letters": "İsim şehir oyunu için rastgele harf seçme",
+    "play": "Önce bir kategori seçin. M harfi ve yiyecek kategorisi için muz, mantı veya mercimek diyebilirsiniz. 30 saniye boyunca sırayla söyleyin. Ğ çıkarsa içinde ğ olan bir kelime bulun.",
+    "starts": [
+      [
+        "Türk alfabesi",
+        "A|B|C|Ç|D|E|F|G|Ğ|H|I|İ|J|K|L|M|N|O|Ö|P|R|S|Ş|T|U|Ü|V|Y|Z"
+      ],
+      [
+        "Kolay başlangıç harfleri",
+        "A|B|D|E|K|L|M|N|P|R|S|T|Y"
+      ],
+      [
+        "Ünlü harfler",
+        "A|E|I|İ|O|Ö|U|Ü"
+      ]
+    ],
+    "prompts": "Sessiz anlatım ve çizim oyunu için kelimeler",
+    "rules": "Çarka sadece anlatan kişi baksın. Kelimeyi gizlemek için 30 veya 60 saniyeyi seçin. Hayvanları ve meslekleri konuşmadan canlandırın. Eşyaları harf kullanmadan çizin. Süre bitmeden doğru tahmin eden bir puan alır.",
+    "topics": [
+      [
+        "Hayvanlar",
+        "Penguen|Zürafa|Kanguru|Ahtapot|Timsah|Tavşan|Fil|Yengeç|Goril|Kaplumbağa|Flamingo|Sincap"
+      ],
+      [
+        "Meslekler",
+        "Kuaför|İtfaiyeci|Orkestra şefi|Marangoz|Fotoğrafçı|Diş hekimi|Aşçı|Futbol hakemi|Balerin|Sihirbaz|Astronot|Kurye"
+      ],
+      [
+        "Eşyalar",
+        "El feneri|Çalar saat|Vantilatör|Şemsiye|Diş fırçası|Çaydanlık|Gözlük|Anahtar|Makas|Kulaklık|Teleskop|Paten"
+      ]
+    ],
+    "description": "Çarkı çevirip görev veya isim şehir için bir harf seçin. Sessiz anlatım ve çizim için 36 kelime var. 30 ya da 60 saniyelik sayaçla kelimeyi gizleyin."
+  },
+  "it": {
+    "menu": "Parole",
+    "replace": "Sostituire la lista con queste parole? I risultati precedenti resteranno nella cronologia.",
+    "letters": "Lettera casuale per Nomi, cose, città",
+    "play": "Scegliete una categoria prima di girare la ruota. Se esce la P e il tema è il cibo, potete dire pane, pizza o pera. Avete 30 secondi per rispondere a turno senza ripetere le parole.",
+    "starts": [
+      [
+        "Alfabeto italiano",
+        "A|B|C|D|E|F|G|H|I|L|M|N|O|P|Q|R|S|T|U|V|Z"
+      ],
+      [
+        "Alfabeto di 26 lettere",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Vocali",
+        "A|E|I|O|U"
+      ]
+    ],
+    "prompts": "Parole da mimare e da disegnare",
+    "rules": "Solo chi dà gli indizi guarda la ruota. Scegliete 30 o 60 secondi per nascondere la parola. Mimate animali e mestieri senza parlare o disegnate oggetti senza scrivere lettere. Chi indovina in tempo guadagna un punto.",
+    "topics": [
+      [
+        "Animali",
+        "Pinguino|Giraffa|Canguro|Polpo|Coccodrillo|Coniglio|Elefante|Granchio|Gorilla|Tartaruga|Fenicottero|Scoiattolo"
+      ],
+      [
+        "Mestieri",
+        "Parrucchiera|Vigile del fuoco|Direttore d’orchestra|Falegname|Fotografo|Dentista|Cuoca|Arbitro di calcio|Ballerina|Mago|Astronauta|Corriere"
+      ],
+      [
+        "Oggetti",
+        "Torcia|Sveglia|Ventilatore|Ombrello|Spazzolino|Teiera|Occhiali|Chiave|Forbici|Cuffie|Telescopio|Pattini a rotelle"
+      ]
+    ],
+    "description": "Gira la ruota delle penitenze o estrai una lettera per Nomi, cose, città. Prova 36 parole da mimare o disegnare. Il timer nasconde la parola per 30 o 60 secondi."
+  },
+  "vi": {
+    "menu": "Từ gợi ý",
+    "replace": "Thay danh sách hiện tại bằng các từ này? Kết quả trước đó vẫn còn trong lịch sử.",
+    "letters": "Vòng quay chữ cái ngẫu nhiên cho trò chơi tìm từ",
+    "play": "Chọn chủ đề trước khi quay. Nếu được chữ B và chủ đề là món ăn, bạn có thể nói bánh mì, bún bò hoặc bánh cuốn. Lần lượt trả lời trong 30 giây, không lặp từ.",
+    "starts": [
+      [
+        "Bảng chữ cái tiếng Việt",
+        "A|Ă|Â|B|C|D|Đ|E|Ê|G|H|I|K|L|M|N|O|Ô|Ơ|P|Q|R|S|T|U|Ư|V|X|Y"
+      ],
+      [
+        "Chữ đầu dễ chơi",
+        "B|C|Đ|G|H|K|L|M|N|P|T|V"
+      ],
+      [
+        "Nguyên âm",
+        "A|Ă|Â|E|Ê|I|O|Ô|Ơ|U|Ư|Y"
+      ]
+    ],
+    "prompts": "Từ khóa cho trò chơi diễn tả và vẽ hình đoán chữ",
+    "rules": "Chỉ người ra gợi ý được nhìn vòng quay. Chọn 30 hoặc 60 giây để ẩn từ khóa. Dùng động tác để diễn tả con vật hoặc nghề nghiệp mà không nói. Với đồ vật, hãy vẽ và không viết chữ. Đoán đúng trước khi hết giờ được một điểm.",
+    "topics": [
+      [
+        "Con vật",
+        "Chim cánh cụt|Hươu cao cổ|Chuột túi|Bạch tuộc|Cá sấu|Thỏ|Voi|Cua|Khỉ đột|Rùa|Hồng hạc|Sóc"
+      ],
+      [
+        "Nghề nghiệp",
+        "Thợ cắt tóc|Lính cứu hỏa|Nhạc trưởng|Thợ mộc|Nhiếp ảnh gia|Nha sĩ|Đầu bếp|Trọng tài bóng đá|Vũ công ba lê|Ảo thuật gia|Phi hành gia|Nhân viên giao hàng"
+      ],
+      [
+        "Đồ vật",
+        "Đèn pin|Đồng hồ báo thức|Quạt điện|Ô|Bàn chải đánh răng|Ấm trà|Kính mắt|Chìa khóa|Kéo|Tai nghe|Kính thiên văn|Giày trượt patin"
+      ]
+    ],
+    "description": "Quay vòng thử thách hoặc chọn một chữ cái ngẫu nhiên. Có 36 từ về con vật, nghề nghiệp và đồ vật để diễn tả hoặc vẽ. Hẹn giờ 30 hoặc 60 giây để ẩn từ khóa."
+  },
+  "th": {
+    "menu": "คำใบ้",
+    "replace": "เปลี่ยนรายการปัจจุบันเป็นคำชุดนี้ไหม ผลการสุ่มครั้งก่อนจะยังอยู่ในประวัติ",
+    "letters": "วงล้อสุ่มพยัญชนะไทยสำหรับเกมคำศัพท์",
+    "play": "เลือกหมวดก่อนหมุนวงล้อ ถ้าได้ ก ในหมวดอาหาร ให้ผลัดกันตอบ เช่น ก๋วยเตี๋ยว กล้วย หรือกุ้งเผา ให้เวลา 30 วินาที ห้ามตอบซ้ำ",
+    "starts": [
+      [
+        "พยัญชนะไทย 44 ตัว",
+        "ก|ข|ฃ|ค|ฅ|ฆ|ง|จ|ฉ|ช|ซ|ฌ|ญ|ฎ|ฏ|ฐ|ฑ|ฒ|ณ|ด|ต|ถ|ท|ธ|น|บ|ป|ผ|ฝ|พ|ฟ|ภ|ม|ย|ร|ล|ว|ศ|ษ|ส|ห|ฬ|อ|ฮ"
+      ],
+      [
+        "พยัญชนะเริ่มคำที่ใช้บ่อย",
+        "ก|ข|ค|จ|ช|ด|ต|ท|น|บ|ป|ม|ร|ล|ส|ห"
+      ],
+      [
+        "ตัวอักษรภาษาอังกฤษ",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ]
+    ],
+    "prompts": "คำใบ้สำหรับเกมทายท่าและวาดรูปทายคำ",
+    "rules": "ให้คนใบ้ดูวงล้อคนเดียว เลือก 30 หรือ 60 วินาทีเพื่อซ่อนคำ ให้ใบ้สัตว์หรืออาชีพด้วยท่าทางโดยไม่พูด ถ้าเป็นสิ่งของให้วาดรูปโดยไม่เขียนตัวอักษร ทายถูกก่อนหมดเวลาได้หนึ่งคะแนน",
+    "topics": [
+      [
+        "สัตว์",
+        "เพนกวิน|ยีราฟ|จิงโจ้|ปลาหมึก|จระเข้|กระต่าย|ช้าง|ปู|กอริลลา|เต่า|นกฟลามิงโก|กระรอก"
+      ],
+      [
+        "อาชีพ",
+        "ช่างตัดผม|นักดับเพลิง|วาทยกร|ช่างไม้|ช่างภาพ|ทันตแพทย์|พ่อครัว|กรรมการฟุตบอล|นักเต้นบัลเลต์|นักมายากล|นักบินอวกาศ|พนักงานส่งของ"
+      ],
+      [
+        "สิ่งของ",
+        "ไฟฉาย|นาฬิกาปลุก|พัดลม|ร่ม|แปรงสีฟัน|กาน้ำชา|แว่นตา|กุญแจ|กรรไกร|หูฟัง|กล้องโทรทรรศน์|รองเท้าสเก็ต"
+      ]
+    ],
+    "description": "หมุนวงล้อสุ่มภารกิจหรือพยัญชนะไทย เล่นทายท่าและวาดรูปทายคำด้วยคำใบ้ 36 คำในหมวดสัตว์ อาชีพ และสิ่งของ เลือกจับเวลา 30 หรือ 60 วินาทีเพื่อซ่อนคำตอบ"
+  },
+  "nl": {
+    "menu": "Woorden",
+    "replace": "De huidige lijst vervangen door deze woorden? Eerdere uitslagen blijven in de geschiedenis staan.",
+    "letters": "Willekeurige letter voor een woordspel",
+    "play": "Kies een categorie voordat je draait. Bij de letter B en de categorie eten kun je brood, banaan of boter noemen. Noem om de beurt een woord. Je hebt 30 seconden en elk woord mag maar één keer.",
+    "starts": [
+      [
+        "Alfabet van A tot Z",
+        "A|B|C|D|E|F|G|H|I|J|K|L|M|N|O|P|Q|R|S|T|U|V|W|X|Y|Z"
+      ],
+      [
+        "Makkelijke beginletters",
+        "A|B|D|E|F|G|H|K|L|M|N|P|R|S|T|W"
+      ],
+      [
+        "Klinkers",
+        "A|E|I|O|U"
+      ]
+    ],
+    "prompts": "Woorden om uit te beelden of te tekenen",
+    "rules": "Alleen de speler die aan de beurt is, kijkt naar het rad. Kies 30 of 60 seconden om het woord te verbergen. Beeld dieren en beroepen uit zonder te praten, of teken een voorwerp zonder letters. Op tijd goed geraden? Dat is één punt.",
+    "topics": [
+      [
+        "Dieren",
+        "Pinguïn|Giraffe|Kangoeroe|Octopus|Krokodil|Konijn|Olifant|Krab|Gorilla|Schildpad|Flamingo|Eekhoorn"
+      ],
+      [
+        "Beroepen",
+        "Kapper|Brandweerman|Dirigent|Timmerman|Fotograaf|Tandarts|Kok|Voetbalscheidsrechter|Balletdanser|Goochelaar|Astronaut|Bezorger"
+      ],
+      [
+        "Voorwerpen",
+        "Zaklamp|Wekker|Ventilator|Paraplu|Tandenborstel|Theepot|Bril|Sleutel|Schaar|Koptelefoon|Telescoop|Rolschaatsen"
+      ]
+    ],
+    "description": "Draai voor een opdracht of een willekeurige letter. Kies uit 36 dieren, beroepen en voorwerpen om uit te beelden of te tekenen. De timer verbergt het woord 30 of 60 seconden."
+  }
+}

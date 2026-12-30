@@ -36,3 +36,30 @@
 .wc-clue>button:disabled{opacity:.5;cursor:default}
 .wc-clue>details{min-width:0}
 :lang(ko) :is(#wc-countdown,.wc-clock-choice,.wc-clue){word-break:keep-all}
+
+#wc-tools #wc-round-open{
+  display:inline-flex;align-items:center;justify-content:center;color:#23476a;
+  min-width:44px;min-height:44px;line-height:1.35;overflow-wrap:anywhere;font-weight:600
+}
+#wc-tools #wc-round-open[hidden]{display:none}
+body[data-rp-page] main>.wc-examples:has(#wc-rounds){
+  width:min(var(--rp-width),840px);padding-top:24px
+}
+.wc-round{margin-top:24px;padding-top:20px;border-top:1px solid #d7e1ed}
+.wc-round-heading{display:flex;align-items:center;flex-wrap:wrap;gap:0 18px}
+#wc-rounds .wc-round-heading h2{flex:1 1 12em;scroll-margin-block-start:20px;line-height:1.35;margin:0}
+.wc-round-heading button{min-height:44px;color:#23476a;font-size:14px;font-weight:610;text-decoration:underline;text-underline-offset:4px}
+.wc-round-heading button:focus-visible{outline:2px solid #435d78;outline-offset:2px}
+.wc-round input[readonly]{width:100%;min-height:44px;font-size:16px;border:1px solid #8490a0;border-radius:9px;padding:8px}
+.wc-round [role=status]{font-size:14px;color:#40536d;line-height:1.55}
+.wc-round h2:focus-visible{outline:2px solid #435d78;outline-offset:4px}
+.wc-round .wc-set{line-height:1.85}
+.wc-round .wc-set bdi{display:inline-block;max-width:100%}
+#wc-rounds .wc-round .wc-clue>details{padding:0;border-bottom:0}
+#wc-rounds .wc-clue summary{padding-block:9px;min-height:44px}
+.wc-round .wc-clue{grid-template-columns:minmax(0,1fr) fit-content(40%);border-bottom:1px solid #e2e8ef}
+.wc-round .wc-clue:last-child{border-bottom:0}
+@media(max-width:630px){
+  #wc-tools:has(#wc-round-open) #wc-variant{flex:1 1 0;min-width:72px}
+  #wc-tools #wc-round-open{max-width:26%;font-size:13px}
+}

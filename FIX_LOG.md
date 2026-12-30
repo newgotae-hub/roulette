@@ -10,6 +10,12 @@ How to use it:
 
 ## 2026-12-30
 
+### Add localized word games to the existing challenge wheel
+
+- Added three language-specific word starters and 36 prompts for drawing or acting in each of 18 languages. Home and student pages link to the two sections. The challenge URL, default sets, timer, existing share links and drawing engine stay in place.
+- The new copy buttons share only a localized, public section link. The list editor asks before replacing custom entries, keeps the result history and does not report an Excel paste.
+- Run `node scripts/check-word-rounds.js` to check the published lists, previews and links. Compared 54 pages with a fresh build. An existing country-wheel stylesheet stamp difference on 18 protected pages is unchanged. Tested all six choices on 21 Chrome viewports plus keyboard draws and timed answers in four languages.
+
 ### Restore the original neutral wheel controls
 
 - Restored the pre-cb3239bc0 wheel stylesheet and its 126 version references at the owner’s request. Keep the restrained navy buttons, fine borders, white space and existing typography as the baseline. No script, country page or drawing behavior changed.
