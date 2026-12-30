@@ -10,6 +10,10 @@ How to use it:
 
 ## 2026-12-30
 
+### Restore the original neutral wheel controls
+
+- Restored the pre-cb3239bc0 wheel stylesheet and its 126 version references at the owner’s request. Keep the restrained navy buttons, fine borders, white space and existing typography as the baseline. No script, country page or drawing behavior changed.
+
 ### Clarify wheel controls without changing draw behavior
 
 - Applied the visual hierarchy in the [Toss reference](https://www.getdesign.kr/services/toss/llms.txt) (Dec 29 via [use-design-md](https://github.com/CaesiumY/ko-design-md)). Reused Randomly Pick's focus blue for spin and retry, a lighter fill for Excel and quieter export controls. The field edge now contrasts 3.10 to 1 against the field, up from 1.26 to 1.
