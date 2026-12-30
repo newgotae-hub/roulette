@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Keep the prize and intermediate winner visible together
+
+- Restrict the hidden status to non-result text while a prize is present. Keep the same live region, timing, draws, layout and stop control. Remove three overridden declarations. Refresh only the CSS query on 126 pages, leaving the 18 country pages with a pending separate edit untouched.
+- Chrome revealed 0/6 intermediate winners before, 6/6 on the same desktop, phone and tablet after. Across 18 languages, 20 runs with synthetic entries produced 60 records and all 40 intermediate results were visible. Initial control, dial and history geometry stayed the same on the three comparison screens.
+
 ### Fail closed on metadata errors and gate Pages on wheel regressions
 
 - Replace the missing ripgrep pipeline with Node checks for every published route, including Korean. Share head parsing and route discovery with the local SEO validator. Use the same seven wheel checks before push and before Pages upload.

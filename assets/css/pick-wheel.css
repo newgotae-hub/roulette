@@ -24,7 +24,6 @@ body[data-rp-page] .rp-stage .rp-plain:hover:not(:disabled){background:#f4f6f9;c
 .rp-row small{font-size:13px;display:inline-grid;place-items:center;color:var(--rp-ink);background:#eef1f5;width:26px;height:26px;border-radius:50%;font-weight:730}
 .rp-winner{box-sizing:border-box;height:var(--win-row)}.rp-winner strong{align-self:center}.rp-winner time{font-size:12px;font-weight:500;color:#58647c}
 .rp-empty{width:100%;height:100%;display:flex;flex-direction:column;gap:14px;align-items:center;justify-content:center;color:#63708a;font-size:15px}
-.rp-empty svg{color:#28364b}
 .rp-primary,#rp-remove{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:12px 20px;background:var(--rp-ink);color:white;border-radius:14px;font-size:18px;line-height:1.2;font-weight:730;transition:background .15s,transform .15s;box-shadow:0 5px 11px #1a26391c;flex-shrink:0}
 .rp-primary svg{fill:currentColor}
 .rp-primary:hover:not(:disabled){background:#151a26;transform:translateY(-1px)}
@@ -147,11 +146,9 @@ body[data-rp-page=roulette] [data-rp-heading] #hero-subtitle{display:none}
 }
 @media(max-width:630px){
 .rp-wheel-layout{grid-template-columns:1fr}
-#roulette-controls{min-height:405px}
 #history-card{grid-area:3/1;min-height:204px}
 #roster-card textarea{height:134px;min-height:134px}
 #rp-settings{padding:8px 16px 13px}
-#rp-settings label{min-height:33px}
 .rp-stage-bar button span{display:none}
 #rp-result{font-size:25px}
 #rp-bridge button{font-size:13px}
@@ -372,6 +369,7 @@ html[lang=ko] :is(#rpf-dialog,#guide .rpf-help){word-break:keep-all}
 #roulette #rp-stop,#rp-pointer-name:empty,#roulette.is-spinning #rp-series-open,
 #roulette.rp-running :is(#rp-palette,#rp-shuffle){display:none}
 #roulette:not(.is-spinning) #winner-banner:not([data-tone=winner],[data-tone=error]),
+#rp-active-prize:not(:empty)~#winner-banner:not([data-tone=winner],[data-tone=error]),
 #rp-pointer-name:not(:empty)~#winner-banner{
   position:absolute;inline-size:1px;block-size:1px;overflow:hidden;
   clip-path:inset(50%);white-space:nowrap;padding:0
@@ -662,7 +660,6 @@ html:has(#rp-wheel-view[open]){overflow:hidden}
 #rp-tier-rows button{font-size:21px}
 #rp-tier-panel :focus-visible{outline:2px solid #35598a;outline-offset:-2px}
 #rp-active-prize{font-size:clamp(14px,1.5vw,21px);font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:40%;min-width:0}
-#rp-active-prize:not(:empty)~#winner-banner{position:absolute;clip-path:inset(50%);height:1px;width:1px;overflow:hidden}
 #rp-active-prize:not(:empty)~#rp-pointer-name{max-width:32%}
 #rp-step-position,#rp-record-detail time{overflow-wrap:anywhere;white-space:normal}
 #rp-series-list .rp-series-prize{display:block;font-size:14px;font-weight:530;color:#52627b}
