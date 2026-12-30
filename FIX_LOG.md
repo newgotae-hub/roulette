@@ -10,6 +10,13 @@ How to use it:
 
 ## 2026-12-31
 
+### Make it easier to return to a saved wheel and split groups by size
+
+- Added an optional maximum-size calculator to team setup in all 18 languages. Preview the sizes and explicitly apply the suggested team count within the existing 2–12 team limit. No change to the shuffle, score balancing or saved roster format.
+- Updated team and number draw search copy, English wheel heading and description, quick links to numbered wheels, and instructions for repeat 6/45 draws. Kept the existing routes, English title, and QR destinations.
+- The home wheel distinguishes saving from opening a saved list. Keyboard focus moves to the most recent entry only after the visitor opens the library with an empty list. No new data is stored or sent.
+- Check generated pages with node scripts/check-draw-start.js. Use an Excel list of 23 players with a limit of four and check for five teams of four and one of three. Save a duplicate name, reload and confirm no private name is visible before opening the library.
+
 ### Keep original numbers when excluding tickets in the draw planner
 
 - Updated the existing tool guide, guide index and draw shortcuts in all 18 languages. The mobile planner places the draw actions above the explanation. The search menu retains the original group-size keywords for the other planning modes.

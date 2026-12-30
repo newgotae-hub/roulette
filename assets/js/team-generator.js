@@ -1138,6 +1138,40 @@
     updateActionState();
   }
 
+  // A team size is an upper bound, not a reason to drop leftover players.
+  // Only an explicit Apply action changes the count, through the normal edit path.
+  const capacity=document.getElementById("team-cap");
+  function previewCapacity(){
+    if(!capacity)return;
+    const size=document.getElementById("cap-size"),apply=document.getElementById("cap-apply");
+    const players=state.parsed.players.length;
+    const minimum=Math.max(1,Math.ceil(players/MAX_TEAM_COUNT));
+    size.min=String(minimum);
+    const valid=Number.isSafeInteger(size.valueAsNumber)&&size.valueAsNumber>=minimum;
+    const count=valid&&players>=2?Math.max(2,Math.ceil(players/size.valueAsNumber)):0;
+    const plan=document.getElementById("cap-plan");
+    size.setAttribute("aria-invalid",String(players>=2&&!valid));
+    if(!apply.dataset.label)apply.dataset.label=apply.textContent;
+    apply.textContent=apply.dataset.label+(count?" · "+formatTeamCount(count):"");
+    apply.disabled=!count||Number(ui.teamCount.value)===count;
+    plan.textContent=players<2?ui.teamCountHint.textContent:!valid?
+      capacity.dataset.min.replace("{min}",minimum.toLocaleString(document.documentElement.lang)):
+      t("teamCountHintSized",{teamCount:count,sizes:computeCapacities(players,count).map(formatMemberCount).join(" / ")});
+    return count;
+  }
+  if(capacity){
+    const size=document.getElementById("cap-size");
+    size.addEventListener("input",previewCapacity);
+    document.getElementById("cap-apply").addEventListener("click",()=>{
+      const count=previewCapacity();
+      if(!count||Number(ui.teamCount.value)===count)return;
+      ui.teamCount.value=String(count);
+      changeTeamSettings();
+      capacity.open=false;
+      capacity.querySelector("summary").focus({preventScroll:true});
+    });
+  }
+
   function refreshPreview() {
     lastRoster = rosterSnapshot();
     state.parsed = parseRoster(ui.rosterInput.value);
@@ -1163,6 +1197,7 @@
       ui.teamCountHint.textContent = t("teamCountHintDefault");
     }
 
+    previewCapacity();
     setQuickTeamButtonsActive(Math.min(effectiveTeamCount, MAX_TEAM_COUNT));
     updateActionState();
     saveState();

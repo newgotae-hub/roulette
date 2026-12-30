@@ -1,0 +1,20 @@
+/* Keep the action below the draw area; the roster and results stay put. */
+.rp-reading .draw-start{border-block-end:1px solid #dde3eb;padding-block:20px;overflow-wrap:anywhere}
+.rp-reading .draw-start h2{font-weight:650;font-size:17px;letter-spacing:-.02em;line-height:1.45}
+.rp-reading .draw-start p{max-width:74ch;margin-block:7px;color:#475569;line-height:1.65}
+.draw-start>div{display:flex;align-items:center;flex-wrap:wrap;gap:0 22px;margin-top:5px}
+.draw-start a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;color:#1e426c;text-decoration:underline;text-underline-offset:4px;text-decoration-color:#a8b9cb}
+.draw-start a:hover{text-decoration-color:currentColor}
+#team-cap{margin-block-start:5px;font-size:14px;line-height:1.45;color:#344359}
+#team-cap summary{padding-block:10px;cursor:pointer;font-weight:600}
+#team-cap>div{display:flex;flex-wrap:wrap;gap:8px}
+#team-cap :is(input,button){min-height:44px;border:1px solid #c9d4e3;border-radius:10px;padding:6px 12px;background:white;color:#172237}
+#team-cap input{width:76px;font-size:16px;font-variant-numeric:tabular-nums}
+#team-cap button{font-weight:600;flex:1}
+#team-cap button:enabled:hover{background:#edf2f7}
+#team-cap button:disabled{background:#f8fafc;color:#64748b;cursor:default}
+#cap-plan{display:block;margin-top:8px;overflow-wrap:anywhere}
+#cap-size[aria-invalid=true]{border-color:#ae341a}
+#team-cap:has([aria-invalid=true]) output{color:#9d3021}
+#team-cap :focus-visible,.draw-start a:focus-visible{outline:3px solid #3063a1;outline-offset:3px}
+@media print{#team-cap,.draw-start{display:none}}

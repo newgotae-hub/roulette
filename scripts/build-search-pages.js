@@ -124,7 +124,7 @@ function build(lang,{titles,copy}) {
     if(suffix==='games/')return write(dir,gallery(read(dir),lang));
     const name=titles[i];
     const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
-    let page=version(links(read(dir),lang));
+    let page=version(links(require('./draw-start').strip(read(dir)),lang));
     if(i<6)page=require('./analytics-shell').guard(page);
     if(i===1||i===2)page=require('./initial-tool-labels').apply(page,lang,suffix);
     if(suffix==='team-generator/')page=teamLinks(page,lang);
@@ -178,6 +178,7 @@ function build(lang,{titles,copy}) {
       const shortcut='<a style="text-decoration:underline;text-underline-offset:3px" href="'+base+'guides/which-random-tool-to-use/#choose">'+label+'</a>';
       page=page.replace(/(<div data-tool-editorial="1"[^>]*>[\s\S]*?<p>[^<]*)(<\/p>)/,(_,p,end)=>p+' '+shortcut+end);
     }
+    if(i===0||i===1||i===3)page=require('./draw-start').add(page,lang,i,meta);
     write(dir,page);
   });
   for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){
