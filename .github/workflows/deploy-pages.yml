@@ -27,6 +27,13 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+
+      - name: Check SEO and wheel regressions
+        run: bash scripts/check-wheel-release.sh
+
       - name: Predeploy smoke check (coinflip/dice)
         shell: bash
         run: |

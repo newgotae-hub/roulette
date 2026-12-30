@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Fail closed on metadata errors and gate Pages on wheel regressions
+
+- Replace the missing ripgrep pipeline with Node checks for every published route, including Korean. Share head parsing and route discovery with the local SEO validator. Use the same seven wheel checks before push and before Pages upload.
+- In an isolated 18-language fixture the previous strict command returned 0 with two missing tags. The replacement stopped with 1 and identified both paths. With Node absent it stopped with 127. All 1,026 published pages, 18 localized wheel sets, baseline Excel, weight, dial, session, sharing and ad checks passed on the clean release snapshot.
+
 ### Carry an unchanged public list of numbers across a language switch after a draw
 
 - Keep the next draw number when the last row is deleted individually. Carry explicit public range provenance only in the tab language packet. Rebuild the canonical range and require the correct home route, every ticket in order and no exclusions before offering it for sharing. Saved lists and manual entries of the same digits stay private.

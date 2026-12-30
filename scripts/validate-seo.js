@@ -1,5 +1,6 @@
 #!/usr/bin/env node
 const fs = require('fs');
+const {walk, pagePathFromFile, metadata} = require('./seo-report');
 const path = require('path');
 const {
   ALL_LOCALES,
@@ -58,32 +59,6 @@ const ALIAS_REDIRECTS = {
 
 function escapeRegExp(value) {
   return value.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-}
-
-function walk(dir, out = []) {
-  for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (entry.name === 'node_modules' || entry.name === '.git') continue;
-    const fullPath = path.join(dir, entry.name);
-    if (entry.isDirectory()) {
-      walk(fullPath, out);
-    } else if (entry.isFile() && (entry.name === 'index.html' || entry.name === '404.html')) {
-      out.push(fullPath);
-    }
-  }
-  return out;
-}
-
-function pagePathFromFile(file) {
-  const rel = path.relative(ROOT, file).replace(/\\/g, '/');
-  if (rel === 'index.html') return '/';
-  if (rel === '404.html') return '/404.html';
-  if (rel.endsWith('/index.html')) return `/${rel.slice(0, -'index.html'.length)}`;
-  return `/${rel}`;
-}
-
-function extractCanonical(html) {
-  const match = html.match(/<link rel="canonical" href="https:\/\/randomly-pick\.com([^"#?]+)"/i);
-  return match ? match[1] : null;
 }
 
 function extractTeamGeneratorDataMap(source) {
@@ -552,12 +527,13 @@ const pages = new Map();
 
 for (const file of files) {
   const html = fs.readFileSync(file, 'utf8');
-  const pagePath = pagePathFromFile(file);
+  const pagePath = pagePathFromFile(file, ROOT);
+  const {canonical, image} = metadata(html);
   pages.set(pagePath, {
     file,
     pagePath,
     html,
-    canonical: extractCanonical(html),
+    canonical, image,
     noindex: isNoindex(html),
     refresh: hasRefresh(html),
     hrefs: extractLocalHrefs(html)
@@ -574,6 +550,7 @@ for (const page of pages.values()) {
 
   if (page.refresh) findings.push(`${page.pagePath}: meta refresh redirect page should not be deployed.`);
   if (page.noindex) findings.push(`${page.pagePath}: noindex page should not be deployed.`);
+  if (!page.image) findings.push(page.pagePath + ': missing og:image.');
   if (page.canonical !== page.pagePath) findings.push(`${page.pagePath}: canonical mismatch (${page.canonical || 'missing'}).`);
   if (hasUnsafeSyncLangLinks(page.html)) findings.push(`${page.pagePath}: syncLangLinks adds ?lang= to non-tool links.`);
 

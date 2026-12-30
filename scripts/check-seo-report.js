@@ -1,0 +1,14 @@
+'use strict';
+const assert = require('node:assert/strict');
+const {metadata} = require('./seo-report');
+const link = '<link rel="canonical" href="https://randomly-pick.com/en/">';
+const image = '<meta property="og:image" content="https://randomly-pick.com/preview.png">';
+const head = tags => metadata('<html><head>' + tags + '</head><body>' + link + image + '</body></html>');
+assert.deepEqual(head(link + image), {canonical:'/en/', image:true});
+assert.equal(head(image).canonical, null);
+assert.equal(head(link).image, false);
+assert.equal(head(link + link).canonical, null);
+assert.equal(head(link.replace('.com/', '.com.invalid/')).canonical, null);
+assert.equal(head('<meta property="og:image" content="  ">').image, false);
+assert.deepEqual(head('<!--' + link + '--><script>' + image + '</script>'), {canonical:null, image:false});
+console.log('SEO head checks passed: valid, missing, duplicate, wrong origin, blank and inert tags.');
