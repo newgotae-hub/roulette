@@ -28,11 +28,15 @@ function enhance(html,lang,topic){
   if(prepare)html=prepare(html,lang);
   const title=esc(copy[lang].title),description=esc(copy[lang].intro);
   const clean=html.replace(/<!--practice-(\w+)-->[\s\S]*?<!--\/practice-\1-->/g,'');
-  const section='<!--practice-panel-->'+guide(lang)+'<!--/practice-panel-->';
+  const ops=require('./guide-operations').operations(lang,topic);
+  const panel=guide(lang);
+  const content=ops?panel.replace('</p>',()=>'</p>'+ops.jump)+ops.guide:panel;
+  const section='<!--practice-panel-->'+content+'<!--/practice-panel-->';
   const wheelLinks=topic==='classroom-random-picker'||topic==='which-random-tool-to-use';
-  const styles='<!--practice-style-->'+['guide-practice',style,wheelLinks&&'guide-wheel-links'].filter(Boolean)
+  const styles='<!--practice-style-->'+['guide-practice',style,wheelLinks&&'guide-wheel-links',ops&&'guide-operations'].filter(Boolean)
     .map(name=>'<link rel="stylesheet" href="'+asset('/assets/css/'+name+'.css')+'">').join('')+'<!--/practice-style-->';
-  const page=clean.replace(/<title>[^<]*<\/title>/,()=>'<title>'+title+' | Randomly Pick</title>')
+  const article=ops?clean.replace(/(<p class="meta">.*?)(2026-12-27)(.*?<\/p>)/,(_,a,date,b)=>a+'2026-12-31'+b):clean;
+  const page=article.replace(/<title>[^<]*<\/title>/,()=>'<title>'+title+' | Randomly Pick</title>')
     .replace(/(<meta (?:name="description"|property="og:description") content=")[^"]*"/g,(_,lead)=>lead+description+'"')
     .replace(/(<meta property="og:title" content=")[^"]*"/g,(_,lead)=>lead+title+' | Randomly Pick"')
     .replace('<link rel="stylesheet" href="/assets/css/pick-core.css">','<link rel="stylesheet" href="'+asset('/assets/css/pick-core.css')+'">')

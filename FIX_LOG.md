@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-31
 
+### Event pickup and classroom rotation guides
+
+- Added 18 localized checklists for 60 guests and 23 students, linked to printable tickets and seating charts. Updated the outdated ticket-range script stamp on all 18 ticket pages.
+- Verified all 36 guides without affiliate links or shopping prompts. Run node scripts/check-guide-operations.js to check the guide links and controls.
+
 ### Make it easier to return to a saved wheel and split groups by size
 
 - Added an optional maximum-size calculator to team setup in all 18 languages. Preview the sizes and explicitly apply the suggested team count within the existing 2–12 team limit. No change to the shuffle, score balancing or saved roster format.

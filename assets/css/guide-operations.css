@@ -1,0 +1,9 @@
+.ops-jump{display:inline-block;margin-block:0 4px;text-underline-offset:.2em}
+.ops-plan{scroll-margin-top:84px;margin-block:30px;border-block:1px solid #dce3ea;padding-block:22px;overflow-wrap:anywhere}
+.ops-plan h2{margin:0;line-height:1.4}
+.ops-plan ul{list-style:none;padding:0;margin:10px 0}
+.ops-plan label{display:flex;gap:12px;cursor:pointer;line-height:1.7;padding-block:9px}
+.ops-plan input{flex:none;width:19px;height:19px;margin:4px 0;accent-color:#18243a}
+.ops-plan input:checked+span{color:#526078}
+.ops-plan a{text-underline-offset:.2em}
+@media print{.ops-jump{display:none!important}.ops-plan{break-inside:avoid}}
