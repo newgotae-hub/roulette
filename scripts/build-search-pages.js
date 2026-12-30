@@ -171,6 +171,13 @@ function build(lang,{titles,copy}) {
       };
       page=rounds.related(require('./wheel-catalog').build(page,lang,writeWheel,meta),lang);
     }
+    // The home wheel is also the template for the specialty wheels.
+    // Add the planning shortcut only to the two draw tools, after templating.
+    if(i<2){
+      const label=esc(require('./chooser-copy.json')[lang].link);
+      const shortcut='<a style="text-decoration:underline;text-underline-offset:3px" href="'+base+'guides/which-random-tool-to-use/#choose">'+label+'</a>';
+      page=page.replace(/(<div data-tool-editorial="1"[^>]*>[\s\S]*?<p>[^<]*)(<\/p>)/,(_,p,end)=>p+' '+shortcut+end);
+    }
     write(dir,page);
   });
   for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){

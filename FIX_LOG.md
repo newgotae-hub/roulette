@@ -8,6 +8,14 @@ How to use it:
 - Keep each entry short.
 - If deeper notes exist, link the detailed document.
 
+## 2026-12-31
+
+### Keep original numbers when excluding tickets in the draw planner
+
+- Updated the existing tool guide, guide index and draw shortcuts in all 18 languages. The mobile planner places the draw actions above the explanation. The search menu retains the original group-size keywords for the other planning modes.
+- The planner now uses the shared ticket parser for omitted numbers and ranges. The remaining tickets determine the odds, winner limit and list sent to the wheel or number picker. A pasted roster takes precedence over numeric exclusions. No names or skipped numbers enter links.
+- Expanded check-chooser with overlapping ranges, localized digits, invalid counts, one-time handoffs and localized shortcut checks. No new routes or changes to draw randomness, ad settings or analytics.
+
 ## 2026-12-30
 
 ### Add localized word games to the existing challenge wheel

@@ -118,6 +118,26 @@ for(const p of [{gap:30,gapExtra:1},{gapExtra:-1},{gapExtra:0.5},{gapExtra:60},{
   A.equal(P.inspect({...demo,...p}).error,'gapExtra');
   A.equal(P.prepare({...demo,...p},[],'talk',now),null);
 }
+// Preview and both destinations must use the exact same remaining numbers.
+const original=config('draw',30);
+for(const skip of ['4, 8-10','４、８〜１０','٤، ٨-١٠','4\r\n8\t9-10,10','4,4,8-9,9-10']){
+  const {params,list,excluded}=P.pool(original,[],skip);
+  A.equal(original.n,30);
+  A.equal(excluded,4);
+  A.equal(P.inspect(params).chance,1/26);
+  A.deepEqual(list,range(30).map(i=>i+1).filter(n=>![4,8,9,10].includes(n)).map(String));
+  for(const target of ['wheel','draw']){
+    const hand=P.prepare(params,list,target,now);
+    store.set(hand.key,JSON.stringify(hand.data));
+    A.deepEqual([...w.RPickPaste.fromChooser(target).names],list);
+  }
+}
+for(const skip of ['0','31','1-31','5-2','oops'])A.equal(P.pool(original,[],skip).error,'invalid');
+A.equal(P.pool(original,[],'1-30').error,'empty');
+A.equal(P.inspect(P.pool(config('draw',30,{winners:3}),[],'1-28').params).error,'winners');
+A.deepEqual(P.pool(config('draw',2),['00','01'],'1').list,['00','01']);
+A.equal(P.pool(config('team',31),[],'4').params.n,31);
+A.deepEqual(P.inspect(P.pool(config('draw',61),[],'1').params).options,['draw','wheel']);
 const all=require('./legal-shared').ALL_LOCALES;
 for(const lang of all){
   const c=copy[lang],dir='.'+prefix(lang)+'guides/',page=fs.readFileSync(dir+'which-random-tool-to-use/index.html','utf8');
@@ -133,6 +153,11 @@ for(const lang of all){
   A.ok(page.includes('id="rp-sheet-dialog"'));
   const state=JSON.parse(page.match(/id="ch-copy">([^<]*)</)[1]);
   A.equal(state.base,prefix(lang));
+  A.ok(page.includes('id="ch-skip"')&&page.includes('<title>'+esc(c.title)+' | Randomly Pick</title>'),lang);
+  for(const source of ['', 'luckydraw/']){
+    const html=fs.readFileSync('.'+prefix(lang)+source+'index.html','utf8');
+    A.ok(html.includes('href="'+prefix(lang)+'guides/which-random-tool-to-use/#choose">'+esc(c.link)+'</a>'),lang+source);
+  }
   A.equal(state.labels.gapExtra,require('./presentation-copy.json')[lang].gapExtra);
   A.ok(page.includes('id="ch-gapExtra"'));
   const tasks=page.split('<div class="lab-grid">')[1].split('</div>')[0];
@@ -143,7 +168,7 @@ for(const lang of all){
   A.ok(labels.length===3&&labels.every(label=>label.trim()===label&&label&&!/[�<>]/.test(label)),lang);
   for(const label of labels.slice(1))A.ok(tasks.includes(esc(label)),lang);
   for(const k of [...P.goals,'wheel','league'])A.ok(state.destinations[k]);
-  for(const f of ['css/chooser.css','js/pick-chooser.js','js/chooser-plan.js','js/pick-paste.js','js/pick-columns.js','js/partner-plan.js']){
+  for(const f of ['css/chooser.css','js/pick-chooser.js','js/chooser-plan.js','js/ticket-range.js','js/pick-paste.js','js/pick-columns.js','js/partner-plan.js']){
     A.ok(page.includes(asset('/assets/'+f)),lang+' '+f);
   }
 }

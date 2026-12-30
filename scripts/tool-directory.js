@@ -22,7 +22,10 @@ function data(lang) {
     'bingo-card-generator':'bingo','presentation-order':'presentation','weighted-wheel':'weighted',
     'classroom-jobs':'jobs','group-stage':'pools','raffle-tickets':'raffle','team-scoreboard':'scoreboard',
     find:'chooser',odds:'fair',schedule:'runplan',records:'record',pairs:'partner',time:'format',balance:'balance',qr:'kit'
-  })) terms[slug]=require('./'+file+'-copy.json')[lang].title;
+  })) {
+    const entry=require('./'+file+'-copy.json')[lang];
+    terms[slug]=entry.finder||entry.title;
+  }
   terms.party=titles.slice(7,13).join(' ');
   if(lang==='ko') {
     const aliases={roulette:'룰렛돌리기 제비뽑기 이름뽑기',luckydraw:'로또 번호뽑기 숫자뽑기 행운권',

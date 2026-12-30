@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>เลือกเครื่องมือสุ่มให้เหมาะกับจำนวนคน | Randomly Pick</title>
-  <meta name="description" content="ใส่จำนวนคนหรือวางรายชื่อจาก Excel เพื่อคำนวณจำนวนสมาชิกแต่ละทีม ที่นั่งว่าง เวลานำเสนอ หรือจำนวนแมตช์ก่อนเริ่ม" />
+  <title>สุ่มหมายเลขและคำนวณโอกาสถูกรางวัล | Randomly Pick</title>
+  <meta name="description" content="ตัดหมายเลขที่ไม่ได้แจกออกหรือวางรายชื่อจาก Excel ดูโอกาสถูกรางวัลของแต่ละคน แล้วใช้รายชื่อเดิมจับรางวัลได้เลย" />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/th/guides/which-random-tool-to-use/" /><!--rp-search--><meta property="og:site_name" content="Randomly Pick">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/th/"},{"@type":"ListItem","position":2,"name":"คู่มือจัดกิจกรรมในชั้นเรียนและงานต่าง ๆ พร้อมโปสเตอร์ QR","item":"https://randomly-pick.com/th/guides/"},{"@type":"ListItem","position":3,"name":"เลือกเครื่องมือสุ่มให้เหมาะกับจำนวนคน","item":"https://randomly-pick.com/th/guides/which-random-tool-to-use/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"เลือกเครื่องมือสุ่มให้เหมาะกับจำนวนคน","url":"https://randomly-pick.com/th/guides/which-random-tool-to-use/","inLanguage":"th","description":"ใส่จำนวนคนหรือวางรายชื่อจาก Excel เพื่อคำนวณจำนวนสมาชิกแต่ละทีม ที่นั่งว่าง เวลานำเสนอ หรือจำนวนแมตช์ก่อนเริ่ม"}</script><!--/rp-search-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/th/"},{"@type":"ListItem","position":2,"name":"คู่มือจัดกิจกรรมในชั้นเรียนและงานต่าง ๆ พร้อมโปสเตอร์ QR","item":"https://randomly-pick.com/th/guides/"},{"@type":"ListItem","position":3,"name":"สุ่มหมายเลขและคำนวณโอกาสถูกรางวัล","item":"https://randomly-pick.com/th/guides/which-random-tool-to-use/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"สุ่มหมายเลขและคำนวณโอกาสถูกรางวัล","url":"https://randomly-pick.com/th/guides/which-random-tool-to-use/","inLanguage":"th","description":"ตัดหมายเลขที่ไม่ได้แจกออกหรือวางรายชื่อจาก Excel ดูโอกาสถูกรางวัลของแต่ละคน แล้วใช้รายชื่อเดิมจับรางวัลได้เลย"}</script><!--/rp-search-->
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/which-random-tool-to-use/" />
@@ -48,15 +48,15 @@
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="เลือกเครื่องมือสุ่มให้เหมาะกับจำนวนคน | Randomly Pick">
-<meta property="og:description" content="ใส่จำนวนคนหรือวางรายชื่อจาก Excel เพื่อคำนวณจำนวนสมาชิกแต่ละทีม ที่นั่งว่าง เวลานำเสนอ หรือจำนวนแมตช์ก่อนเริ่ม">
+<meta property="og:title" content="สุ่มหมายเลขและคำนวณโอกาสถูกรางวัล | Randomly Pick">
+<meta property="og:description" content="ตัดหมายเลขที่ไม่ได้แจกออกหรือวางรายชื่อจาก Excel ดูโอกาสถูกรางวัลของแต่ละคน แล้วใช้รายชื่อเดิมจับรางวัลได้เลย">
 <meta property="og:url" content="https://randomly-pick.com/th/guides/which-random-tool-to-use/">
-<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=7737c87280"><!--/practice-style--></head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=3a0f54fe50"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=7737c87280"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/th/guides/">คู่มือที่เกี่ยวข้อง</a></p>
-      <h1>เลือกเครื่องมือสุ่มให้เหมาะกับจำนวนคน</h1><!--practice-panel--><p class="gp-lead">ใส่จำนวนคนหรือวางรายชื่อจาก Excel เพื่อคำนวณจำนวนสมาชิกแต่ละทีม ที่นั่งว่าง เวลานำเสนอ หรือจำนวนแมตช์ก่อนเริ่ม</p>
+      <h1>สุ่มหมายเลขและคำนวณโอกาสถูกรางวัล</h1><!--practice-panel--><p class="gp-lead">ตัดหมายเลขที่ไม่ได้แจกออกหรือวางรายชื่อจาก Excel ดูโอกาสถูกรางวัลของแต่ละคน แล้วใช้รายชื่อเดิมจับรางวัลได้เลย</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
 <fieldset><legend id="ch-legend">อยากจัดกิจกรรมอะไร</legend><div class="ch-goals"><label class="ch-choice">
@@ -116,26 +116,32 @@
 </div>
 <label id="ch-odd-label" for="ch-odd" hidden>เมื่อจำนวนคนเป็นเลขคี่
 <select id="ch-odd"><option value="observer">ผู้สังเกตการณ์หนึ่งคน</option><option value="trio">กลุ่มสามคนหนึ่งกลุ่ม</option></select></label>
+<div class="ch-sources">
+<details id="ch-omit"><summary id="ch-omit-label">เลขที่ต้องการข้าม <b id="ch-skipped" dir="ltr"></b></summary>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 24</bdi></label>
+<textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>วางจาก Excel <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="รายชื่อนักเรียน" placeholder="01&#10;02&#10;03"></textarea>
 <div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">ล้าง</button></div>
-<p>ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น</p></details>
+<p>ประมวลผลรายชื่อในเบราว์เซอร์นี้เท่านั้น</p></details></div>
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl><div class="ch-major"><dt>โอกาสชนะของแต่ละคน</dt><dd dir="ltr">4.167%</dd></div>
+<dl class="ch-draw"><div class="ch-major"><dt>โอกาสชนะของแต่ละคน</dt><dd dir="ltr">4.167%</dd></div>
 <div><dt>ผู้ชนะ</dt><dd dir="ltr">1 / 24</dd></div></dl>
-<p>แต่ละคนมีหนึ่งสิทธิ์และจะออกจากการจับรางวัลเมื่อชนะ ถ้าเลือกผู้ชนะคนเดียว คุณสามารถใช้วงล้อให้ทุกคนเห็นการสุ่มได้ด้วย</p><p class="ch-summary">ใช้หมายเลข 1 ถึง 24</p></div>
+<p class="ch-summary">ใช้หมายเลข 1 ถึง 24</p></div>
 <div id="ch-buttons" role="group" aria-label="เริ่มด้วยการตั้งค่านี้"><button type="button" class="gp-primary" disabled><span>สุ่มตัวเลข</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>วงล้อสุ่มชื่อ</span><span aria-hidden="true">→</span></button></div>
+<p id="ch-tip">แต่ละคนมีหนึ่งสิทธิ์และจะออกจากการจับรางวัลเมื่อชนะ ถ้าเลือกผู้ชนะคนเดียว คุณสามารถใช้วงล้อให้ทุกคนเห็นการสุ่มได้ด้วย</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"อยากจัดกิจกรรมอะไร","people":"จำนวนผู้เข้าร่วม","draw":"จับรางวัล","cup":"จัดการแข่งขัน","num":"ใช้หมายเลข 1 ถึง {n}","roster":"ใช้รายชื่อที่กรอก","sizes":"จำนวนคนในแต่ละทีม","chance":"โอกาสชนะของแต่ละคน","pairCap":"จำนวนรอบสูงสุดโดยไม่จับคู่ซ้ำ","talkTime":"เวลาต่อคน","clock":"ต้องใช้เวลาอย่างน้อย {n} นาที ลองเพิ่มเวลารวมหรือลดเวลาเปลี่ยนคน","bad":"ตรวจสอบช่วงค่าที่กำหนด","dup":"ระบบจับรางวัลจะรวมชื่อที่เหมือนกันเป็นรายการเดียว เมื่อวางจาก Excel ให้เพิ่มคอลัมน์รหัสหน้าชื่อเพื่อแยกแต่ละคน","launch":"เริ่มด้วยการตั้งค่านี้","trouble":"ส่งรายชื่อต่อในแท็บนี้ไม่ได้ โปรดตรวจสอบการตั้งค่าข้อมูลเว็บไซต์ในเบราว์เซอร์","single":"ถ้าเลือกผู้ชนะคนเดียว คุณสามารถใช้วงล้อให้ทุกคนเห็นการสุ่มได้ด้วย","noRepeat":"แต่ละคนมีหนึ่งสิทธิ์และจะออกจากการจับรางวัลเมื่อชนะ","group":"จำนวนคนแต่ละทีมต่างกันไม่เกินหนึ่งคน หลังแบ่งทีมแล้วคุณสลับสมาชิกสองคนได้","pairTip":"ถ้ามีคนเป็นจำนวนคี่ ให้ผลัดกันเป็นผู้สังเกตการณ์หรือจัดกลุ่มสามคนหนึ่งกลุ่ม","chairs":"เลือกจำนวนคนต่อแถว หน้าถัดไปคุณสามารถเว้นทางเดินและล็อกที่นั่งได้","talkTip":"ไม่นับเวลาเปลี่ยนคนหลังผู้พูดคนสุดท้าย แต่ละคนใช้เวลาได้สูงสุด 90 นาที","cupTip":"จำนวนแมตช์แบบแพ้คัดออกไม่รวมการชิงอันดับสาม การแข่งแบบพบกันหมดหนึ่งรอบรองรับได้สูงสุด 32 ทีม","labels":{"n":"จำนวนผู้เข้าร่วม","winners":"ผู้ชนะ","teams":"จำนวนทีม","rounds":"จำนวนรอบ","cols":"คอลัมน์","budget":"เวลารวม (นาที)","gap":"เปลี่ยนทีม (นาที)","gapExtra":"เปลี่ยนคน (วินาที)"},"destinations":{"draw":"สุ่มตัวเลข","wheel":"วงล้อสุ่มชื่อ","team":"สุ่มแบ่งทีม","seat":"สุ่มที่นั่งและจัดผังห้องเรียน","talk":"สุ่มลำดับการนำเสนอพร้อมนาฬิกาจับเวลา","cup":"สร้างสายแข่ง","league":"สร้างลีก","pair":"สร้างตารางจับคู่"},"base":"/th/","rows":"แถว","empty":"ว่าง","unique":"คู่ที่ไม่ซ้ำ","bye":"ผ่านอัตโนมัติ","bracket":"แพ้คัดออก","league":"พบกันหมด","matches":"การแข่งขัน","left":"เหลือ {n}"}</script>
+<script type="application/json" id="ch-copy">{"goal":"อยากจัดกิจกรรมอะไร","people":"จำนวนผู้เข้าร่วม","draw":"จับรางวัล","cup":"จัดการแข่งขัน","num":"ใช้หมายเลข 1 ถึง {n}","roster":"ใช้รายชื่อที่กรอก","sizes":"จำนวนคนในแต่ละทีม","chance":"โอกาสชนะของแต่ละคน","pairCap":"จำนวนรอบสูงสุดโดยไม่จับคู่ซ้ำ","talkTime":"เวลาต่อคน","clock":"ต้องใช้เวลาอย่างน้อย {n} นาที ลองเพิ่มเวลารวมหรือลดเวลาเปลี่ยนคน","bad":"ตรวจสอบช่วงค่าที่กำหนด","dup":"ระบบจับรางวัลจะรวมชื่อที่เหมือนกันเป็นรายการเดียว เมื่อวางจาก Excel ให้เพิ่มคอลัมน์รหัสหน้าชื่อเพื่อแยกแต่ละคน","launch":"เริ่มด้วยการตั้งค่านี้","trouble":"ส่งรายชื่อต่อในแท็บนี้ไม่ได้ โปรดตรวจสอบการตั้งค่าข้อมูลเว็บไซต์ในเบราว์เซอร์","single":"ถ้าเลือกผู้ชนะคนเดียว คุณสามารถใช้วงล้อให้ทุกคนเห็นการสุ่มได้ด้วย","noRepeat":"แต่ละคนมีหนึ่งสิทธิ์และจะออกจากการจับรางวัลเมื่อชนะ","group":"จำนวนคนแต่ละทีมต่างกันไม่เกินหนึ่งคน หลังแบ่งทีมแล้วคุณสลับสมาชิกสองคนได้","pairTip":"ถ้ามีคนเป็นจำนวนคี่ ให้ผลัดกันเป็นผู้สังเกตการณ์หรือจัดกลุ่มสามคนหนึ่งกลุ่ม","chairs":"เลือกจำนวนคนต่อแถว หน้าถัดไปคุณสามารถเว้นทางเดินและล็อกที่นั่งได้","talkTip":"ไม่นับเวลาเปลี่ยนคนหลังผู้พูดคนสุดท้าย แต่ละคนใช้เวลาได้สูงสุด 90 นาที","cupTip":"จำนวนแมตช์แบบแพ้คัดออกไม่รวมการชิงอันดับสาม การแข่งแบบพบกันหมดหนึ่งรอบรองรับได้สูงสุด 32 ทีม","omitted":"ข้าม","ready":"เข้าร่วม","invalid":"เลขบัตรไม่ถูกต้องหรืออยู่นอกช่วง","allSkipped":"ไม่มีบัตรเหลือ โปรดตรวจเลขที่ข้าม","labels":{"n":"จำนวนผู้เข้าร่วม","winners":"ผู้ชนะ","teams":"จำนวนทีม","rounds":"จำนวนรอบ","cols":"คอลัมน์","budget":"เวลารวม (นาที)","gap":"เปลี่ยนทีม (นาที)","gapExtra":"เปลี่ยนคน (วินาที)"},"destinations":{"draw":"สุ่มตัวเลข","wheel":"วงล้อสุ่มชื่อ","team":"สุ่มแบ่งทีม","seat":"สุ่มที่นั่งและจัดผังห้องเรียน","talk":"สุ่มลำดับการนำเสนอพร้อมนาฬิกาจับเวลา","cup":"สร้างสายแข่ง","league":"สร้างลีก","pair":"สร้างตารางจับคู่"},"base":"/th/","rows":"แถว","empty":"ว่าง","unique":"คู่ที่ไม่ซ้ำ","bye":"ผ่านอัตโนมัติ","bracket":"แพ้คัดออก","league":"พบกันหมด","matches":"การแข่งขัน","left":"เหลือ {n}"}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
-<script defer src="/assets/js/chooser-plan.js?v=11dd0ce61a"></script>
-<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
+<script defer src="/assets/js/ticket-range.js?v=b373307932"></script>
+<script defer src="/assets/js/chooser-plan.js?v=24e324820d"></script>
+<script defer src="/assets/js/pick-chooser.js?v=7d44dcd5ce"></script><!--/practice-panel-->
       <p>วงล้อ ตัวสุ่มเลข ladder draw ตัวแบ่งทีม เหรียญ และลูกเต๋า ควรถูกเลือกจากวิธีที่คุณต้องอธิบายผลลัพธ์หลังจบการสุ่ม ไม่ใช่แค่ดูจากรายการฟังก์ชันเท่านั้น</p>
 
       <h2>ประเด็นสำคัญ</h2>

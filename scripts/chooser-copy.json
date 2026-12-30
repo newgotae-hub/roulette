@@ -1,7 +1,7 @@
 {
   "ko": {
-    "title": "인원수에 맞는 랜덤 추첨 도구 찾기",
-    "intro": "수업이나 행사에 몇 명이 참여하나요? 인원수만 입력하거나 엑셀 명단을 붙여넣으면 팀별 인원, 빈자리, 발표 시간, 경기 수를 미리 계산해 드려요.",
+    "title": "랜덤 번호 추첨과 당첨 확률 계산",
+    "intro": "결석한 학생의 번호를 빼거나 엑셀 명단을 붙여넣으세요. 당첨 확률을 확인한 뒤 같은 명단으로 추첨할 수 있어요.",
     "goal": "무엇을 할까요?",
     "people": "인원수",
     "draw": "경품 추첨",
@@ -23,11 +23,13 @@
     "pairTip": "홀수일 때는 한 명씩 돌아가며 관찰하거나 한 모둠을 세 명으로 꾸릴 수 있어요.",
     "chairs": "한 줄에 앉을 인원을 정하세요. 다음 화면에서 통로로 비워 둘 자리와 고정석도 고를 수 있어요.",
     "talkTip": "마지막 발표 뒤에는 교대 시간을 넣지 않아요. 한 번에 최대 90분까지 배정해요.",
-    "cupTip": "3·4위전은 뺀 경기 수예요. 모든 팀이 한 번씩 만나는 리그전은 32팀까지 가능해요."
+    "cupTip": "3·4위전은 뺀 경기 수예요. 모든 팀이 한 번씩 만나는 리그전은 32팀까지 가능해요.",
+    "link": "번호를 제외하고 당첨 확률 계산하기",
+    "finder": "인원수에 맞는 랜덤 추첨 도구 찾기"
   },
   "en": {
-    "title": "Which random picker fits your group?",
-    "intro": "Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool.",
+    "title": "Random number picker and raffle odds calculator",
+    "intro": "Skip missing numbers or paste a list from Excel. Check each person’s chance of winning, then use the same list for the draw.",
     "goal": "What are you planning?",
     "people": "Participants",
     "draw": "Prize draw",
@@ -49,11 +51,13 @@
     "pairTip": "With an odd number, rotate an observer or have one group of three.",
     "chairs": "Choose how many people sit in each row. Mark aisles and fixed seats on the next screen.",
     "talkTip": "There is no changeover after the last speaker. Each turn can last up to 90 minutes.",
-    "cupTip": "The knockout count excludes a third-place match. Up to 32 teams can play each other once in a league."
+    "cupTip": "The knockout count excludes a third-place match. Up to 32 teams can play each other once in a league.",
+    "link": "Skip numbers and check raffle odds",
+    "finder": "Which random picker fits your group?"
   },
   "ja": {
-    "title": "人数に合った抽選ツールの選び方",
-    "intro": "人数を入力するか、Excelの名簿を貼り付けてください。チームの人数、空席、発表時間、試合数を事前に計算できます。",
+    "title": "番号抽選と当選確率の計算",
+    "intro": "欠番を除くか、Excelから名簿を貼り付けてください。1人あたりの当選確率を確認し、そのまま抽選に進めます。",
     "goal": "何をしますか？",
     "people": "参加人数",
     "draw": "景品抽選",
@@ -75,11 +79,13 @@
     "pairTip": "奇数の場合は交代で1人が見学するか、3人組を1組作れます。",
     "chairs": "横1列の人数を指定します。次の画面で通路用の空席や固定席も選べます。",
     "talkTip": "最後の発表後に交代時間は含めません。1人あたりの上限は90分です。",
-    "cupTip": "3位決定戦は含みません。1回総当たり戦は32チームまで対応しています。"
+    "cupTip": "3位決定戦は含みません。1回総当たり戦は32チームまで対応しています。",
+    "link": "欠番を除いて当選確率を計算",
+    "finder": "人数に合った抽選ツールの選び方"
   },
   "zh-cn": {
-    "title": "按人数选择合适的随机抽取工具",
-    "intro": "输入人数或粘贴 Excel 名单，提前算出各组人数、空位、每人发言时间或比赛场次。",
+    "title": "随机抽号与中奖概率计算",
+    "intro": "跳过缺号，或从 Excel 粘贴名单。查看每个人的中奖概率后，可直接用这份名单抽奖。",
     "goal": "准备做什么？",
     "people": "参加人数",
     "draw": "抽奖",
@@ -101,11 +107,13 @@
     "pairTip": "人数为奇数时，可以轮流担任观察员，或安排一个三人组。",
     "chairs": "选择每排人数。下一步可以为过道留出空位，也可以固定座位。",
     "talkTip": "最后一人结束后不再预留换人时间。每人最长 90 分钟。",
-    "cupTip": "淘汰赛场次不含季军赛。单循环赛最多支持 32 支队伍。"
+    "cupTip": "淘汰赛场次不含季军赛。单循环赛最多支持 32 支队伍。",
+    "link": "排除缺号并计算中奖概率",
+    "finder": "按人数选择合适的随机抽取工具"
   },
   "zh-tw": {
-    "title": "依人數選擇適合的隨機抽籤工具",
-    "intro": "輸入人數或貼上 Excel 名單，先算出各組人數、空位、每人發表時間或比賽場次。",
+    "title": "隨機抽號與中獎機率計算",
+    "intro": "略過缺號，或從 Excel 貼上名單。確認每個人的中獎機率後，就能用同一份名單抽獎。",
     "goal": "要進行什麼活動？",
     "people": "參加人數",
     "draw": "抽獎",
@@ -127,11 +135,13 @@
     "pairTip": "人數為奇數時，可輪流擔任觀察員，或安排一個三人小組。",
     "chairs": "選擇每排人數。下一步可以預留走道或固定座位。",
     "talkTip": "最後一人發表完畢後不再預留換場時間。每人上限 90 分鐘。",
-    "cupTip": "淘汰賽場次不含季軍戰。單循環賽最多支援 32 支隊伍。"
+    "cupTip": "淘汰賽場次不含季軍戰。單循環賽最多支援 32 支隊伍。",
+    "link": "排除缺號並計算中獎機率",
+    "finder": "依人數選擇適合的隨機抽籤工具"
   },
   "es": {
-    "title": "¿Qué herramienta de sorteo le conviene a tu grupo?",
-    "intro": "Indica cuántas personas hay o pega una lista de Excel. Calcula el tamaño de los equipos, las plazas libres, el tiempo por persona o el número de partidos.",
+    "title": "Sorteo de números y cálculo de probabilidades",
+    "intro": "Excluye los números que faltan o pega una lista de Excel. Comprueba la probabilidad de ganar de cada participante y usa la misma lista para el sorteo.",
     "goal": "¿Qué vas a organizar?",
     "people": "Participantes",
     "draw": "Sorteo de premios",
@@ -153,11 +163,13 @@
     "pairTip": "Si el grupo es impar, una persona puede observar por turnos o se puede formar un trío.",
     "chairs": "Elige cuántas personas se sientan en cada fila. Después podrás reservar pasillos y fijar asientos.",
     "talkTip": "No hay cambio tras la última intervención. Cada turno dura como máximo 90 minutos.",
-    "cupTip": "El total de eliminatorias excluye el partido por el tercer puesto. Hasta 32 equipos pueden enfrentarse todos contra todos a una vuelta."
+    "cupTip": "El total de eliminatorias excluye el partido por el tercer puesto. Hasta 32 equipos pueden enfrentarse todos contra todos a una vuelta.",
+    "link": "Excluir números y calcular la probabilidad de ganar",
+    "finder": "¿Qué herramienta de sorteo le conviene a tu grupo?"
   },
   "fr": {
-    "title": "Quel outil de tirage choisir pour votre groupe ?",
-    "intro": "Indiquez un effectif ou collez une liste Excel pour calculer la taille des équipes, les places libres, le temps de parole ou le nombre de matchs.",
+    "title": "Tirage de numéros et calcul des chances de gagner",
+    "intro": "Écartez les numéros manquants ou collez une liste depuis Excel. Vérifiez les chances de chacun, puis lancez le tirage avec la même liste.",
     "goal": "Que préparez-vous ?",
     "people": "Participants",
     "draw": "Tirage au sort",
@@ -179,11 +191,13 @@
     "pairTip": "Si l’effectif est impair, alternez le rôle d’observateur ou formez un trio.",
     "chairs": "Choisissez le nombre de personnes par rangée. À l’étape suivante, vous pourrez prévoir des allées et fixer des places.",
     "talkTip": "Aucune transition après la dernière intervention. Chaque tour de parole dure 90 minutes au maximum.",
-    "cupTip": "Les éliminations directes ne comptent pas la petite finale. Jusqu’à 32 équipes peuvent se rencontrer une fois chacune en championnat."
+    "cupTip": "Les éliminations directes ne comptent pas la petite finale. Jusqu’à 32 équipes peuvent se rencontrer une fois chacune en championnat.",
+    "link": "Exclure des numéros et calculer les chances de gagner",
+    "finder": "Quel outil de tirage choisir pour votre groupe ?"
   },
   "de": {
-    "title": "Welcher Zufallsgenerator passt zu Ihrer Gruppe?",
-    "intro": "Geben Sie die Anzahl ein oder fügen Sie eine Excel-Liste ein. Prüfen Sie Teamgrößen, freie Plätze, Redezeit oder die Anzahl der Spiele vorab.",
+    "title": "Zahlen auslosen und Gewinnchancen berechnen",
+    "intro": "Lass fehlende Nummern aus oder füge eine Liste aus Excel ein. Prüfe die Gewinnchance pro Person und nutze dieselbe Liste für die Ziehung.",
     "goal": "Was planen Sie?",
     "people": "Teilnehmende",
     "draw": "Verlosung",
@@ -205,11 +219,13 @@
     "pairTip": "Bei ungerader Zahl kann abwechselnd eine Person beobachten oder es gibt eine Dreiergruppe.",
     "chairs": "Legen Sie fest, wie viele Personen in einer Reihe sitzen. Im nächsten Schritt können Sie Gänge und feste Plätze markieren.",
     "talkTip": "Nach dem letzten Beitrag entfällt die Wechselzeit. Pro Person sind höchstens 90 Minuten möglich.",
-    "cupTip": "Das Spiel um Platz drei ist im K.-o.-System nicht mitgezählt. Bei bis zu 32 Teams kann jedes Team einmal gegen jedes andere spielen."
+    "cupTip": "Das Spiel um Platz drei ist im K.-o.-System nicht mitgezählt. Bei bis zu 32 Teams kann jedes Team einmal gegen jedes andere spielen.",
+    "link": "Nummern ausschließen und Gewinnchancen berechnen",
+    "finder": "Welcher Zufallsgenerator passt zu Ihrer Gruppe?"
   },
   "pt-br": {
-    "title": "Qual ferramenta de sorteio usar com a sua turma?",
-    "intro": "Informe a quantidade de pessoas ou cole uma lista do Excel. Confira o tamanho dos times, os lugares livres, o tempo de fala ou a quantidade de partidas.",
+    "title": "Sorteio de números e cálculo das chances de ganhar",
+    "intro": "Exclua os números que faltam ou cole uma lista do Excel. Confira a chance de cada pessoa ganhar e use a mesma lista no sorteio.",
     "goal": "O que você vai organizar?",
     "people": "Participantes",
     "draw": "Sorteio de prêmios",
@@ -231,11 +247,13 @@
     "pairTip": "Com um número ímpar de pessoas, reveze o papel de observador ou forme um trio.",
     "chairs": "Escolha quantas pessoas ficam em cada fileira. Na tela seguinte, reserve corredores e fixe lugares.",
     "talkTip": "Não há troca após a última fala. Cada apresentação pode durar até 90 minutos.",
-    "cupTip": "A conta do mata-mata não inclui a disputa de terceiro lugar. Até 32 times podem se enfrentar em turno único."
+    "cupTip": "A conta do mata-mata não inclui a disputa de terceiro lugar. Até 32 times podem se enfrentar em turno único.",
+    "link": "Excluir números e calcular as chances de ganhar",
+    "finder": "Qual ferramenta de sorteio usar com a sua turma?"
   },
   "it": {
-    "title": "Quale strumento di estrazione usare per il tuo gruppo?",
-    "intro": "Indica il numero di persone o incolla un elenco da Excel. Calcola la dimensione delle squadre, i posti liberi, il tempo a disposizione o il numero di partite.",
+    "title": "Estrazione di numeri e calcolo delle probabilità di vincita",
+    "intro": "Escludi i numeri mancanti o incolla un elenco da Excel. Verifica le probabilità di vincita di ogni partecipante e usa lo stesso elenco per il sorteggio.",
     "goal": "Cosa vuoi organizzare?",
     "people": "Partecipanti",
     "draw": "Estrazione premi",
@@ -257,11 +275,13 @@
     "pairTip": "Se il numero è dispari, fate a turno come osservatori oppure formate un gruppo da tre.",
     "chairs": "Scegli quante persone siedono per fila. Nella schermata successiva puoi lasciare corridoi e assegnare posti fissi.",
     "talkTip": "Dopo l’ultimo intervento non si conta il cambio. Ogni intervento può durare fino a 90 minuti.",
-    "cupTip": "Il totale a eliminazione diretta esclude la finale per il terzo posto. Fino a 32 squadre possono affrontarsi una volta ciascuna in un girone."
+    "cupTip": "Il totale a eliminazione diretta esclude la finale per il terzo posto. Fino a 32 squadre possono affrontarsi una volta ciascuna in un girone.",
+    "link": "Escludi numeri e calcola le probabilità di vincita",
+    "finder": "Quale strumento di estrazione usare per il tuo gruppo?"
   },
   "nl": {
-    "title": "Welke loting past bij je groep?",
-    "intro": "Vul het aantal deelnemers in of plak een lijst uit Excel. Bereken vooraf de teamgrootte, vrije plekken, spreektijd of het aantal wedstrijden.",
+    "title": "Nummers trekken en winkansen berekenen",
+    "intro": "Sla ontbrekende nummers over of plak een lijst uit Excel. Bekijk de winkans per deelnemer en gebruik dezelfde lijst voor de trekking.",
     "goal": "Wat ga je organiseren?",
     "people": "Deelnemers",
     "draw": "Verloting",
@@ -283,11 +303,13 @@
     "pairTip": "Bij een oneven aantal kan er steeds iemand anders observeren of kun je één drietal maken.",
     "chairs": "Kies hoeveel mensen er op een rij zitten. In het volgende scherm kun je gangpaden en vaste plekken aangeven.",
     "talkTip": "Na de laatste spreker is er geen wisseltijd. Elke beurt duurt maximaal 90 minuten.",
-    "cupTip": "De knock-outtelling is zonder wedstrijd om de derde plaats. Tot en met 32 teams kan elk team één keer tegen elk ander team spelen."
+    "cupTip": "De knock-outtelling is zonder wedstrijd om de derde plaats. Tot en met 32 teams kan elk team één keer tegen elk ander team spelen.",
+    "link": "Nummers overslaan en winkansen berekenen",
+    "finder": "Welke loting past bij je groep?"
   },
   "ru": {
-    "title": "Какой инструмент для жеребьёвки подойдёт вашей группе?",
-    "intro": "Укажите число участников или вставьте список из Excel. Узнайте размеры команд, число свободных мест, время на выступление или количество матчей.",
+    "title": "Розыгрыш по номерам и расчёт шансов на выигрыш",
+    "intro": "Исключите пропущенные номера или вставьте список из Excel. Проверьте шансы каждого участника и проведите розыгрыш по тому же списку.",
     "goal": "Что вы планируете?",
     "people": "Участники",
     "draw": "Розыгрыш призов",
@@ -309,11 +331,13 @@
     "pairTip": "При нечётном числе участников можно по очереди быть наблюдателем или собрать одну тройку.",
     "chairs": "Укажите число мест в ряду. На следующем экране можно оставить проходы и закрепить места.",
     "talkTip": "После последнего выступления пауза не нужна. На одно выступление можно выделить до 90 минут.",
-    "cupTip": "В турнире на выбывание не учтён матч за третье место. В один круг могут сыграть до 32 команд."
+    "cupTip": "В турнире на выбывание не учтён матч за третье место. В один круг могут сыграть до 32 команд.",
+    "link": "Исключить номера и рассчитать шансы",
+    "finder": "Какой инструмент для жеребьёвки подойдёт вашей группе?"
   },
   "hi": {
-    "title": "अपने समूह के लिए कौन सा ड्रॉ चुनें?",
-    "intro": "लोगों की संख्या भरें या Excel की सूची पेस्ट करें। हर टीम का आकार, खाली सीटें, बोलने का समय या मैचों की संख्या पहले से जानें।",
+    "title": "नंबरों से लकी ड्रॉ और जीत की संभावना",
+    "intro": "जो नंबर नहीं बाँटे गए हैं उन्हें हटा दें या Excel से सूची पेस्ट करें। हर व्यक्ति के जीतने की संभावना देखें और उसी सूची से ड्रॉ करें।",
     "goal": "आप क्या करना चाहते हैं?",
     "people": "प्रतिभागियों की संख्या",
     "draw": "इनाम का ड्रॉ",
@@ -335,11 +359,13 @@
     "pairTip": "संख्या विषम हो तो बारी-बारी से एक व्यक्ति पर्यवेक्षक बन सकता है या तीन लोगों का एक समूह बना सकते हैं।",
     "chairs": "एक पंक्ति में कितने लोग बैठेंगे, यह चुनें। अगली स्क्रीन पर रास्ते के लिए सीटें खाली छोड़ सकते हैं और सीटें तय कर सकते हैं।",
     "talkTip": "अंतिम वक्ता के बाद बदलाव का समय नहीं जुड़ता। हर वक्ता को अधिकतम 90 मिनट मिल सकते हैं।",
-    "cupTip": "नॉकआउट में तीसरे स्थान का मैच शामिल नहीं है। लीग में 32 तक टीमें एक-दूसरे से एक-एक बार खेल सकती हैं।"
+    "cupTip": "नॉकआउट में तीसरे स्थान का मैच शामिल नहीं है। लीग में 32 तक टीमें एक-दूसरे से एक-एक बार खेल सकती हैं।",
+    "link": "नंबर हटाकर जीत की संभावना देखें",
+    "finder": "अपने समूह के लिए कौन सा ड्रॉ चुनें?"
   },
   "ar": {
-    "title": "ما أداة القرعة المناسبة لمجموعتك؟",
-    "intro": "أدخل عدد المشاركين أو الصق قائمة من Excel. احسب عدد أفراد كل فريق والمقاعد الشاغرة ووقت كل متحدث أو عدد المباريات مسبقًا.",
+    "title": "سحب أرقام عشوائية وحساب فرص الفوز",
+    "intro": "استبعد الأرقام غير الموزعة أو الصق قائمة من Excel. تحقّق من فرصة كل مشارك في الفوز ثم استخدم القائمة نفسها للسحب.",
     "goal": "ما النشاط الذي تخطط له؟",
     "people": "عدد المشاركين",
     "draw": "سحب الجوائز",
@@ -361,11 +387,13 @@
     "pairTip": "إذا كان العدد فرديًا، يمكن للمشاركين التناوب على دور المراقب أو تشكيل مجموعة واحدة من ثلاثة أشخاص.",
     "chairs": "اختر عدد الأشخاص في كل صف. يمكنك تخصيص ممرات وتثبيت المقاعد في الشاشة التالية.",
     "talkTip": "لا يُضاف وقت للانتقال بعد المتحدث الأخير. الحد الأقصى لكل متحدث 90 دقيقة.",
-    "cupTip": "لا يشمل عدد مباريات خروج المغلوب مباراة المركز الثالث. يمكن لما يصل إلى 32 فريقًا اللعب بنظام الدوري من دور واحد."
+    "cupTip": "لا يشمل عدد مباريات خروج المغلوب مباراة المركز الثالث. يمكن لما يصل إلى 32 فريقًا اللعب بنظام الدوري من دور واحد.",
+    "link": "استبعاد أرقام وحساب فرص الفوز",
+    "finder": "ما أداة القرعة المناسبة لمجموعتك؟"
   },
   "id": {
-    "title": "Alat undian mana yang cocok untuk kelompok Anda?",
-    "intro": "Masukkan jumlah peserta atau tempel daftar dari Excel. Hitung ukuran tim, kursi kosong, waktu bicara, atau jumlah pertandingan sebelum mulai.",
+    "title": "Undian nomor dan kalkulator peluang menang",
+    "intro": "Lewati nomor yang tidak dibagikan atau tempel daftar dari Excel. Periksa peluang menang tiap peserta, lalu gunakan daftar yang sama untuk mengundi.",
     "goal": "Apa rencana Anda?",
     "people": "Jumlah peserta",
     "draw": "Undian hadiah",
@@ -387,11 +415,13 @@
     "pairTip": "Jika jumlahnya ganjil, satu orang bisa bergiliran jadi pengamat atau buat satu kelompok berisi tiga orang.",
     "chairs": "Pilih jumlah orang per baris. Di layar berikutnya Anda bisa menyediakan lorong dan menetapkan kursi tertentu.",
     "talkTip": "Tidak ada waktu pergantian setelah pembicara terakhir. Tiap giliran paling lama 90 menit.",
-    "cupTip": "Jumlah laga sistem gugur tidak termasuk perebutan tempat ketiga. Maksimal 32 tim bisa saling bertemu satu kali dalam liga."
+    "cupTip": "Jumlah laga sistem gugur tidak termasuk perebutan tempat ketiga. Maksimal 32 tim bisa saling bertemu satu kali dalam liga.",
+    "link": "Lewati nomor dan hitung peluang menang",
+    "finder": "Alat undian mana yang cocok untuk kelompok Anda?"
   },
   "tr": {
-    "title": "Grubunuza hangi kura aracı uygun?",
-    "intro": "Katılımcı sayısını girin veya Excel listesini yapıştırın. Takım büyüklüklerini, boş koltukları, konuşma süresini ya da maç sayısını önceden hesaplayın.",
+    "title": "Numara çekilişi ve kazanma olasılığı hesabı",
+    "intro": "Dağıtılmayan numaraları çıkarın veya Excel’den bir liste yapıştırın. Her katılımcının kazanma olasılığını kontrol edip aynı listeyle çekilişe geçin.",
     "goal": "Ne planlıyorsunuz?",
     "people": "Katılımcı sayısı",
     "draw": "Ödül çekilişi",
@@ -413,11 +443,13 @@
     "pairTip": "Sayı tekse bir kişi sırayla gözlemci olabilir veya üç kişilik bir grup oluşturabilirsiniz.",
     "chairs": "Her sırada kaç kişinin oturacağını seçin. Sonraki ekranda koridor bırakabilir ve yerleri sabitleyebilirsiniz.",
     "talkTip": "Son konuşmadan sonra geçiş süresi eklenmez. Kişi başına en fazla 90 dakika ayrılabilir.",
-    "cupTip": "Eleme maçlarına üçüncülük maçı dahil değildir. Tek devreli ligde en fazla 32 takım birbiriyle birer kez oynayabilir."
+    "cupTip": "Eleme maçlarına üçüncülük maçı dahil değildir. Tek devreli ligde en fazla 32 takım birbiriyle birer kez oynayabilir.",
+    "link": "Numaraları çıkarıp kazanma olasılığını hesapla",
+    "finder": "Grubunuza hangi kura aracı uygun?"
   },
   "vi": {
-    "title": "Công cụ bốc thăm nào phù hợp với nhóm của bạn?",
-    "intro": "Nhập số người hoặc dán danh sách từ Excel. Bạn có thể tính trước số người mỗi đội, số ghế trống, thời gian trình bày hoặc số trận đấu.",
+    "title": "Bốc thăm theo số và tính xác suất trúng thưởng",
+    "intro": "Loại các số chưa phát hoặc dán danh sách từ Excel. Xem xác suất trúng của mỗi người rồi dùng chính danh sách đó để bốc thăm.",
     "goal": "Bạn định tổ chức hoạt động gì?",
     "people": "Số người tham gia",
     "draw": "Bốc thăm trúng thưởng",
@@ -439,11 +471,13 @@
     "pairTip": "Nếu số người là lẻ, hãy luân phiên làm người quan sát hoặc lập một nhóm ba người.",
     "chairs": "Chọn số người ngồi mỗi hàng. Ở màn hình tiếp theo, bạn có thể chừa lối đi và cố định chỗ ngồi.",
     "talkTip": "Không tính thời gian chuyển lượt sau người cuối cùng. Mỗi người có tối đa 90 phút.",
-    "cupTip": "Số trận loại trực tiếp không tính trận tranh hạng ba. Tối đa 32 đội có thể thi đấu vòng tròn một lượt."
+    "cupTip": "Số trận loại trực tiếp không tính trận tranh hạng ba. Tối đa 32 đội có thể thi đấu vòng tròn một lượt.",
+    "link": "Loại số và tính xác suất trúng thưởng",
+    "finder": "Công cụ bốc thăm nào phù hợp với nhóm của bạn?"
   },
   "th": {
-    "title": "เลือกเครื่องมือสุ่มให้เหมาะกับจำนวนคน",
-    "intro": "ใส่จำนวนคนหรือวางรายชื่อจาก Excel เพื่อคำนวณจำนวนสมาชิกแต่ละทีม ที่นั่งว่าง เวลานำเสนอ หรือจำนวนแมตช์ก่อนเริ่ม",
+    "title": "สุ่มหมายเลขและคำนวณโอกาสถูกรางวัล",
+    "intro": "ตัดหมายเลขที่ไม่ได้แจกออกหรือวางรายชื่อจาก Excel ดูโอกาสถูกรางวัลของแต่ละคน แล้วใช้รายชื่อเดิมจับรางวัลได้เลย",
     "goal": "อยากจัดกิจกรรมอะไร",
     "people": "จำนวนผู้เข้าร่วม",
     "draw": "จับรางวัล",
@@ -465,6 +499,8 @@
     "pairTip": "ถ้ามีคนเป็นจำนวนคี่ ให้ผลัดกันเป็นผู้สังเกตการณ์หรือจัดกลุ่มสามคนหนึ่งกลุ่ม",
     "chairs": "เลือกจำนวนคนต่อแถว หน้าถัดไปคุณสามารถเว้นทางเดินและล็อกที่นั่งได้",
     "talkTip": "ไม่นับเวลาเปลี่ยนคนหลังผู้พูดคนสุดท้าย แต่ละคนใช้เวลาได้สูงสุด 90 นาที",
-    "cupTip": "จำนวนแมตช์แบบแพ้คัดออกไม่รวมการชิงอันดับสาม การแข่งแบบพบกันหมดหนึ่งรอบรองรับได้สูงสุด 32 ทีม"
+    "cupTip": "จำนวนแมตช์แบบแพ้คัดออกไม่รวมการชิงอันดับสาม การแข่งแบบพบกันหมดหนึ่งรอบรองรับได้สูงสุด 32 ทีม",
+    "link": "ตัดหมายเลขและคำนวณโอกาสถูกรางวัล",
+    "finder": "เลือกเครื่องมือสุ่มให้เหมาะกับจำนวนคน"
   }
 }

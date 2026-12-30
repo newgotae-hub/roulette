@@ -10,6 +10,7 @@
   const withN=(label,n)=>label.replace('{n}',n);
   const fields=Object.keys(t.labels);
   const list=$('list'),count=$('n'),edit=$('edit'),results=$('results'),buttons=$('buttons');
+  const skip=$('skip'),omit=$('omit'),tip=$('tip');
   let manual=count.value,oldCount=null;
   const changed=new Set();
   const goal=()=>section.querySelector('input[name="ch-goal"]:checked').value;
@@ -26,7 +27,9 @@
     el.hidden=!text;el.textContent=text;
   }
   function handoff(choice){
-    const plan=P.prepare(args(),names(),choice,Date.now());
+    const pool=P.pool(args(),names(),skip.value);
+    if(pool.error){render();return}
+    const plan=P.prepare(pool.params,pool.list,choice,Date.now());
     if(!plan){issue(t.bad);return}
     try{
       sessionStorage.setItem(plan.key,JSON.stringify(plan.data));
@@ -49,7 +52,13 @@
     count.readOnly=!!size;oldCount=size;
     $('total').textContent=size?fmt(size):'';
     $('clear').disabled=!list.value;
-    const p=args(),{n,goal:g}=p;
+    const raw=args(),pool=P.pool(raw,roster,skip.value);
+    const p=pool.params||raw,{n,goal:g}=p;
+    omit.hidden=g!=='draw'||!!size;
+    skip.removeAttribute('aria-invalid');
+    $('skipped').textContent=pool.excluded?'('+fmt(pool.excluded)+')':'';
+    $('range').textContent=Number.isInteger(raw.n)&&raw.n>0?'1 – '+fmt(raw.n):'';
+    tip.hidden=true;
     const bounds=P.allowed(p);
     for(const item of section.querySelectorAll('[data-mode]'))item.hidden=item.dataset.mode!==g;
     $('n-label').textContent=g==='cup'?t.labels.teams:t.people;
@@ -69,6 +78,12 @@
     const r=P.inspect(p);
     issue('');buttons.replaceChildren();
     const out=document.createDocumentFragment();
+    if(pool.error){
+      skip.setAttribute('aria-invalid','true');
+      omit.open=true;
+      results.replaceChildren(node('p',pool.error==='empty'?t.allSkipped:t.invalid+' · '+pool.token,'ch-problem'));
+      return;
+    }
     if(r.error){
       if(r.error==='time'){
         out.append(node('p',withN(t.clock,fmt(r.min)),'ch-problem'));
@@ -90,6 +105,7 @@
       wrap.append(node('dt',label),val);meter.append(wrap);
     }
     if(g==='draw'){
+      meter.className='ch-draw';
       stat(t.chance,percent.format(r.chance),true);
       stat(t.labels.winners,fmt(r.winners)+' / '+fmt(n));
     }else if(g==='team'){
@@ -108,20 +124,25 @@
     }
     out.append(meter);
     const tips={draw:'noRepeat',team:'group',pair:'pairTip',seat:'chairs',talk:'talkTip',cup:'cupTip'};
-    out.append(node('p',t[tips[g]]+(r.options.includes('wheel')?' '+t.single:'')));
-    out.append(node('p',size?t.roster+' · '+fmt(size):withN(t.num,fmt(n)),'ch-summary'));
+    tip.textContent=t[tips[g]]+(r.options.includes('wheel')?' '+t.single:'');
+    tip.hidden=false;
+    const summary=pool.excluded?t.omitted+' '+fmt(pool.excluded)+' · '+t.ready+' '+fmt(n)
+      :size?t.roster+' · '+fmt(size):withN(t.num,fmt(n));
+    out.append(node('p',summary,'ch-summary'));
     results.replaceChildren(out);
     r.options.forEach((key,i)=>go(key,i===0));
   }
   const forward=clip.bind(list,$('paste'),'lines');
   section.addEventListener('paste',e=>{
-    if(e.defaultPrevented||e.target===list||list.value.trim()||!e.clipboardData)return;
+    if(e.defaultPrevented||e.target===list||e.target===skip||list.value.trim()||!e.clipboardData)return;
     const raw=e.clipboardData.getData('text/plain');
     if(!raw.trim()||!(/[\n\t\r]/.test(raw.trim())||e.target===count&&/\p{L}/u.test(raw.trim())&&!Number.isFinite(Number(raw))))return;
     edit.open=true;
     list.focus({preventScroll:true});
     forward(e);
   });
+  // A column of skipped numbers is not a replacement roster.
+  skip.addEventListener('input',render);
   list.addEventListener('input',render);
   $('clear').onclick=()=>{list.value='';delete list.dataset.sheet;render();list.focus()};
   section.querySelectorAll('input[name="ch-goal"]').forEach(el=>el.onchange=render);
@@ -135,7 +156,7 @@
     if(e.defaultPrevented||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey)return;
     const link=e.target.closest?.('#rp-languages a[hreflang]');
     if(!link||link.origin!==location.origin||link.target&&link.target!=='_self')return;
-    const snapshot={time:Date.now(),path:link.pathname,p:args(),list:list.value,manual,open:edit.open,fields:[...changed]};
+    const snapshot={time:Date.now(),path:link.pathname,p:args(),list:list.value,manual,open:edit.open,skip:skip.value,omit:omit.open,fields:[...changed]};
     try{
       sessionStorage.setItem(localeKey,JSON.stringify(snapshot));link.hash='choose';
     }catch{if(list.value){e.preventDefault();issue(t.trouble)}}
@@ -150,6 +171,8 @@
         for(const k of fields)if(Number.isSafeInteger(state.p[k]))$(k).value=state.p[k];
         for(const k of state.fields)if(fields.includes(k))changed.add(k);
         $('odd').value=state.p.trio?'trio':'observer';manual=state.manual;
+        skip.value=typeof state.skip==='string'?state.skip:'';
+        omit.open=!!state.omit;
         list.value=state.list;edit.open=!!state.open;
       }
     }

@@ -21,9 +21,13 @@
 #choose small{display:block;font-size:12px;font-weight:470;letter-spacing:.01em}
 #choose[dir=rtl] small{text-align:right}
 #ch-odd-label{margin-top:14px}
-#ch-edit{margin-top:17px;border-top:1px solid var(--gp-line);padding-top:7px}
-#ch-edit summary{font-weight:680;font-size:14px;color:var(--ch-accent);padding-block:10px}
-#ch-edit summary b{float:inline-end;margin-inline-start:8px}
+.ch-sources{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:14px;border-top:1px solid var(--gp-line);padding-top:5px}
+.ch-sources details[open]{flex:1 0 100%}
+#ch-omit label{font-variant-numeric:tabular-nums}
+#ch-skip{font-size:16px;min-height:44px;margin-top:5px}
+#ch-skip[aria-invalid=true]{border-color:#a23c29}
+.ch-sources summary{font-weight:680;font-size:14px;color:var(--ch-accent);padding-block:10px}
+.ch-sources summary b{margin-inline-start:8px}
 #ch-edit textarea{font-size:16px;margin-block:4px 10px}
 #choose .ch-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
 #ch-paste .rp-paste{display:inline-flex;align-items:center;gap:6px}
@@ -40,15 +44,16 @@
 #choose[dir=rtl] .ch-major dd{text-align:right}
 #choose :is(.ch-problem,#ch-warning){color:#9c3622;font-weight:620;margin:0}
 #choose #ch-warning{margin-top:12px}
-#choose .ch-summary{margin-top:14px;padding-top:11px;border-top:1px solid #e1e8ef;font-size:13px;font-weight:600}
+#choose .ch-summary{margin-top:5px;font-size:13px;font-weight:600}
 #ch-buttons{display:grid;gap:8px}
 #ch-buttons:not(:empty){margin-top:9px}
 #ch-buttons button{display:flex;align-items:center;justify-content:space-between;gap:10px;text-align:start;min-height:44px}
 #ch-buttons button span:last-child{font-size:18px;line-height:1}
 @media(max-width:740px){
   main:has(#choose){padding:12px 10px 40px}
-  article:has(#choose){padding:20px 14px;border-radius:18px}
-  #choose{padding:14px;margin-top:14px}
+  article:has(#choose){padding:12px 14px;border-radius:18px}
+  p.gp-lead{margin-bottom:12px}
+  #choose{padding:14px;margin-top:12px}
   #choose .ch-choice{padding:9px;gap:7px}
   .ch-split{gap:14px;margin-top:16px;padding-top:14px}
   .ch-output{padding:13px}
@@ -59,10 +64,14 @@
   #choose legend{font-size:16px;margin-bottom:10px}
   #choose .ch-choice{min-height:44px;font-size:13px}
   #choose .ch-field input{min-height:42px;font-size:18px}
-  #ch-edit{margin-top:10px;padding-top:1px}
+  .ch-sources{margin-top:10px;padding-top:1px}
   #ch-edit[open]{padding-bottom:10px}
   #ch-results .ch-major dd{font-size:24px}
   #ch-results dl{gap:5px}
+  #ch-results dl.ch-draw{grid-template-columns:repeat(2,minmax(0,1fr));align-items:end}
+  #ch-results dl.ch-draw>div{display:grid;gap:3px}
+  #ch-results dl.ch-draw dd{font-size:21px}
+  #ch-results dt{font-size:13px}
   #choose p{margin-top:7px}
   #choose select{font-size:16px}
 }

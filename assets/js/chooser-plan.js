@@ -1,9 +1,9 @@
 /* One list, six decisions. Only the chosen tool gets its validated inputs.
    No outcomes, seeds or URL parameters are generated here. */
 (function(factory){
-  if(typeof module==='object'&&module.exports)module.exports=factory(require('./partner-plan'));
-  else window.RPChooser=factory(window.PartnerPlan);
-})(function(partners){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./partner-plan'),require('./ticket-range'));
+  else window.RPChooser=factory(window.PartnerPlan,window.PickTickets);
+})(function(partners,tickets){
   'use strict';
   const goals=['draw','team','pair','seat','talk','cup'];
   const limits={draw:[1,10000],team:[2,10000],pair:[2,200],seat:[1,120],talk:[1,200],cup:[2,128]};
@@ -74,5 +74,12 @@
     if(option==='talk')Object.assign(data,{budget:params.budget*60,duration:result.duration,gap:result.transition});
     return {path:paths[option],key:keys[option],data};
   }
-  return {defaults,goals,limits,allowed,inspect,prepare};
+  // Keep the last issued number in the form. Only eligible tickets enter the draw.
+  function pool(params,list,skip){
+    if(params.goal!=='draw'||list.length||!skip.trim()||!valid(params.n,...limits.draw))return {params,list};
+    const r=tickets.build({start:1,end:params.n,skip});
+    if(r.error)return {error:r.error,token:r.token};
+    return {params:{...params,n:r.names.length},list:r.names,excluded:r.excluded};
+  }
+  return {defaults,goals,limits,allowed,inspect,prepare,pool};
 });

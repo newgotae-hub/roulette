@@ -11,18 +11,19 @@ const strokes={
   talk:'M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2',
   cup:'M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6'
 };
-const prepare=(html,lang)=>columnPrompt(html,lang).replace(/(<p class="meta">[^<]*)2026-03-18/,(_,s)=>s+'2026-12-27');
+const prepare=(html,lang)=>columnPrompt(html,lang).replace(/(<p class="meta">(?:<a [^>]+>[^<]*<\/a>)?[^<]*)2026-(?:03-18|12-27|12-30)/,(_,s)=>s+'2026-12-31');
 function guide(lang){
   const c=copy[lang],s=require('./seating-copy.json')[lang],v=require('./presentation-copy.json')[lang];
   const b=require('./bracket-copy.json')[lang],p=require('./partner-copy.json')[lang];
   const l=require('./league-copy.json')[lang],f=require('./format-copy.json')[lang],r=require('./runplan-copy.json')[lang];
+  const {skip,omitted,ready,invalid,empty:allSkipped}=require('./ticket-copy.json')[lang];
   const names={draw:c.draw,team:b.teamLink,pair:p.nav,seat:s.nav,talk:v.nav,cup:c.cup};
   const labels={n:c.people,winners:r.win,teams:f.teams,rounds:p.rounds,cols:s.cols,budget:v.budget,gap:v.gap,gapExtra:v.gapExtra};
   const titles=require('./search-copy.json')[lang].titles;
   const destinations={draw:titles[1],wheel:titles[0],team:titles[3],seat:s.title,talk:v.title,cup:b.send,league:l.send,pair:p.build};
-  const settings={...c,labels,destinations,base:prefix(lang),rows:s.rows,empty:s.empty,
+  const settings={...c,omitted,ready,invalid,allSkipped,labels,destinations,base:prefix(lang),rows:s.rows,empty:s.empty,
     unique:p.unique,bye:b.bye,bracket:f.bracket,league:f.league,matches:b.matches,left:v.left};
-  delete settings.intro;delete settings.title;
+  delete settings.intro;delete settings.title;delete settings.link;delete settings.finder;
   const field=(k,min,max,goal='')=>`<label class="ch-field" for="ch-${k}"${goal?' data-mode="'+goal+'"'+(goal==='draw'?'':' hidden'):''}>
 <span id="ch-${k}-label">${esc(labels[k])}</span>
 <input type="number" inputmode="numeric" id="ch-${k}" min="${min}" max="${max}" step="1" value="${defaults[k]}" required aria-labelledby="ch-${k}-label" aria-describedby="ch-${k}-limits">
@@ -31,7 +32,7 @@ function guide(lang){
 <input type="radio" name="ch-goal" value="${k}"${k===defaults.goal?' checked':''}>
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="${strokes[k]}"/></svg>
 <span>${esc(names[k])}</span></label>`;
-  const scripts=['pick-paste','partner-plan','chooser-plan','pick-chooser'];
+  const scripts=['pick-paste','partner-plan','ticket-range','chooser-plan','pick-chooser'];
   const initial=require('../assets/js/chooser-plan').inspect(defaults);
   const odds=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:3}).format(initial.chance);
   const start=initial.options.map((key,i)=>'<button type="button"'+(i?'':' class="gp-primary"')+' disabled><span>'+esc(destinations[key])+'</span><span aria-hidden="true">'+(lang==='ar'?'←':'→')+'</span></button>').join('');
@@ -48,17 +49,22 @@ ${field('cols',1,10,'seat')}${field('budget',1,1440,'talk')}${field('gap',0,30,'
 </div>
 <label id="ch-odd-label" for="ch-odd" hidden>${esc(p.odd)}
 <select id="ch-odd"><option value="observer">${esc(p.observer)}</option><option value="trio">${esc(p.trio)}</option></select></label>
+<div class="ch-sources">
+<details id="ch-omit"><summary id="ch-omit-label">${esc(skip)} <b id="ch-skipped" dir="ltr"></b></summary>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – ${defaults.n}</bdi></label>
+<textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>${esc(s.paste)} <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="${esc(s.roster)}" placeholder="01&#10;02&#10;03"></textarea>
 <div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">${esc(s.clear)}</button></div>
-<p>${esc(s.privacy)}</p></details>
+<p>${esc(s.privacy)}</p></details></div>
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl><div class="ch-major"><dt>${esc(c.chance)}</dt><dd dir="ltr">${esc(odds)}</dd></div>
+<dl class="ch-draw"><div class="ch-major"><dt>${esc(c.chance)}</dt><dd dir="ltr">${esc(odds)}</dd></div>
 <div><dt>${esc(r.win)}</dt><dd dir="ltr">${defaults.winners} / ${defaults.n}</dd></div></dl>
-<p>${esc(c.noRepeat+' '+c.single)}</p><p class="ch-summary">${esc(c.num.replace('{n}',defaults.n))}</p></div>
+<p class="ch-summary">${esc(c.num.replace('{n}',defaults.n))}</p></div>
 <div id="ch-buttons" role="group" aria-label="${esc(c.launch)}">${start}</div>
+<p id="ch-tip">${esc(c.noRepeat+' '+c.single)}</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>

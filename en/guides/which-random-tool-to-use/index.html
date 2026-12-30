@@ -3,12 +3,12 @@
 <head>
   <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Which random picker fits your group? | Randomly Pick</title>
-  <meta name="description" content="Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool." />
+  <title>Random number picker and raffle odds calculator | Randomly Pick</title>
+  <meta name="description" content="Skip missing numbers or paste a list from Excel. Check each person’s chance of winning, then use the same list for the draw." />
   <meta name="robots" content="index,follow" />
   <link rel="canonical" href="https://randomly-pick.com/en/guides/which-random-tool-to-use/" /><!--rp-search--><meta property="og:site_name" content="Randomly Pick">
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/en/"},{"@type":"ListItem","position":2,"name":"Classroom and event guides with a printable QR poster","item":"https://randomly-pick.com/en/guides/"},{"@type":"ListItem","position":3,"name":"Which random picker fits your group?","item":"https://randomly-pick.com/en/guides/which-random-tool-to-use/"}]}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Which random picker fits your group?","url":"https://randomly-pick.com/en/guides/which-random-tool-to-use/","inLanguage":"en","description":"Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool."}</script><!--/rp-search-->
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Randomly Pick","item":"https://randomly-pick.com/en/"},{"@type":"ListItem","position":2,"name":"Classroom and event guides with a printable QR poster","item":"https://randomly-pick.com/en/guides/"},{"@type":"ListItem","position":3,"name":"Random number picker and raffle odds calculator","item":"https://randomly-pick.com/en/guides/which-random-tool-to-use/"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Random number picker and raffle odds calculator","url":"https://randomly-pick.com/en/guides/which-random-tool-to-use/","inLanguage":"en","description":"Skip missing numbers or paste a list from Excel. Check each person’s chance of winning, then use the same list for the draw."}</script><!--/rp-search-->
   <link rel="alternate" hreflang="ko" href="https://randomly-pick.com/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="en" href="https://randomly-pick.com/en/guides/which-random-tool-to-use/" />
   <link rel="alternate" hreflang="ja" href="https://randomly-pick.com/ja/guides/which-random-tool-to-use/" />
@@ -46,15 +46,15 @@
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
-<meta property="og:title" content="Which random picker fits your group? | Randomly Pick">
-<meta property="og:description" content="Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool.">
+<meta property="og:title" content="Random number picker and raffle odds calculator | Randomly Pick">
+<meta property="og:description" content="Skip missing numbers or paste a list from Excel. Check each person’s chance of winning, then use the same list for the draw.">
 <meta property="og:url" content="https://randomly-pick.com/en/guides/which-random-tool-to-use/">
-<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=215d6c82b1"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=7737c87280"><!--/practice-style--></head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=f3c6b52b25"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/chooser.css?v=3a0f54fe50"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=7737c87280"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
-      <p class="meta"><a href="/en/guides/">Related guides</a> · Updated 2026-12-27</p>
-      <h1>Which random picker fits your group?</h1><!--practice-panel--><p class="gp-lead">Enter a headcount or paste a list from Excel. Check team sizes, empty seats, speaking time or match counts before you open a tool.</p>
+      <p class="meta"><a href="/en/guides/">Related guides</a> · Updated 2026-12-31</p>
+      <h1>Random number picker and raffle odds calculator</h1><!--practice-panel--><p class="gp-lead">Skip missing numbers or paste a list from Excel. Check each person’s chance of winning, then use the same list for the draw.</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
 <fieldset><legend id="ch-legend">What are you planning?</legend><div class="ch-goals"><label class="ch-choice">
@@ -114,26 +114,32 @@
 </div>
 <label id="ch-odd-label" for="ch-odd" hidden>Odd class size
 <select id="ch-odd"><option value="observer">One observer</option><option value="trio">One group of three</option></select></label>
+<div class="ch-sources">
+<details id="ch-omit"><summary id="ch-omit-label">Numbers to skip <b id="ch-skipped" dir="ltr"></b></summary>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 24</bdi></label>
+<textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>Paste from Excel <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="Class list" placeholder="01&#10;02&#10;03"></textarea>
 <div class="ch-tools"><span id="ch-paste"></span><button type="button" id="ch-clear">Clear</button></div>
-<p>Names are processed in this browser only.</p></details>
+<p>Names are processed in this browser only.</p></details></div>
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl><div class="ch-major"><dt>Chance per person</dt><dd dir="ltr">4.167%</dd></div>
+<dl class="ch-draw"><div class="ch-major"><dt>Chance per person</dt><dd dir="ltr">4.167%</dd></div>
 <div><dt>Winners</dt><dd dir="ltr">1 / 24</dd></div></dl>
-<p>Everyone has one entry and each winner is removed from the draw. For one winner, you can also show the draw on a wheel.</p><p class="ch-summary">Use numbers 1 to 24</p></div>
+<p class="ch-summary">Use numbers 1 to 24</p></div>
 <div id="ch-buttons" role="group" aria-label="Start with these settings"><button type="button" class="gp-primary" disabled><span>Random Number Generator</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>Wheel of Names – Random Name Picker</span><span aria-hidden="true">→</span></button></div>
+<p id="ch-tip">Everyone has one entry and each winner is removed from the draw. For one winner, you can also show the draw on a wheel.</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"What are you planning?","people":"Participants","draw":"Prize draw","cup":"Tournament","num":"Use numbers 1 to {n}","roster":"Use the names on your list","sizes":"People per team","chance":"Chance per person","pairCap":"Maximum rounds without a repeat partner","talkTime":"Time per speaker","clock":"Allow at least {n} minutes. Add time or shorten the transitions.","bad":"Check the allowed range.","dup":"The draw combines identical names. Add a column of IDs before the names when pasting from Excel.","launch":"Start with these settings","trouble":"This tab could not pass on the list. Check your browser’s site data settings.","single":"For one winner, you can also show the draw on a wheel.","noRepeat":"Everyone has one entry and each winner is removed from the draw.","group":"Teams differ by at most one person. You can swap two people after making the teams.","pairTip":"With an odd number, rotate an observer or have one group of three.","chairs":"Choose how many people sit in each row. Mark aisles and fixed seats on the next screen.","talkTip":"There is no changeover after the last speaker. Each turn can last up to 90 minutes.","cupTip":"The knockout count excludes a third-place match. Up to 32 teams can play each other once in a league.","labels":{"n":"Participants","winners":"Winners","teams":"Teams","rounds":"Number of rounds","cols":"Columns","budget":"Total time (min)","gap":"Changeover (min)","gapExtra":"Changeover (sec)"},"destinations":{"draw":"Random Number Generator","wheel":"Wheel of Names – Random Name Picker","team":"Random Team Generator","seat":"Classroom Seating Chart Maker","talk":"Random Presentation Order Generator & Timer","cup":"Create bracket","league":"Create league","pair":"Create partner schedule"},"base":"/en/","rows":"Rows","empty":"Empty","unique":"Distinct pairs","bye":"Bye","bracket":"Single elimination","league":"Round robin","matches":"Matches","left":"{n} spare"}</script>
+<script type="application/json" id="ch-copy">{"goal":"What are you planning?","people":"Participants","draw":"Prize draw","cup":"Tournament","num":"Use numbers 1 to {n}","roster":"Use the names on your list","sizes":"People per team","chance":"Chance per person","pairCap":"Maximum rounds without a repeat partner","talkTime":"Time per speaker","clock":"Allow at least {n} minutes. Add time or shorten the transitions.","bad":"Check the allowed range.","dup":"The draw combines identical names. Add a column of IDs before the names when pasting from Excel.","launch":"Start with these settings","trouble":"This tab could not pass on the list. Check your browser’s site data settings.","single":"For one winner, you can also show the draw on a wheel.","noRepeat":"Everyone has one entry and each winner is removed from the draw.","group":"Teams differ by at most one person. You can swap two people after making the teams.","pairTip":"With an odd number, rotate an observer or have one group of three.","chairs":"Choose how many people sit in each row. Mark aisles and fixed seats on the next screen.","talkTip":"There is no changeover after the last speaker. Each turn can last up to 90 minutes.","cupTip":"The knockout count excludes a third-place match. Up to 32 teams can play each other once in a league.","omitted":"Skipped","ready":"Eligible","invalid":"Invalid or out-of-range ticket","allSkipped":"No tickets left. Check the exclusions.","labels":{"n":"Participants","winners":"Winners","teams":"Teams","rounds":"Number of rounds","cols":"Columns","budget":"Total time (min)","gap":"Changeover (min)","gapExtra":"Changeover (sec)"},"destinations":{"draw":"Random Number Generator","wheel":"Wheel of Names – Random Name Picker","team":"Random Team Generator","seat":"Classroom Seating Chart Maker","talk":"Random Presentation Order Generator & Timer","cup":"Create bracket","league":"Create league","pair":"Create partner schedule"},"base":"/en/","rows":"Rows","empty":"Empty","unique":"Distinct pairs","bye":"Bye","bracket":"Single elimination","league":"Round robin","matches":"Matches","left":"{n} spare"}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
-<script defer src="/assets/js/chooser-plan.js?v=11dd0ce61a"></script>
-<script defer src="/assets/js/pick-chooser.js?v=06863b994c"></script><!--/practice-panel-->
+<script defer src="/assets/js/ticket-range.js?v=b373307932"></script>
+<script defer src="/assets/js/chooser-plan.js?v=24e324820d"></script>
+<script defer src="/assets/js/pick-chooser.js?v=7d44dcd5ce"></script><!--/practice-panel-->
       <p>Most random tools solve the same surface problem, but they do not solve the same presentation problem. In practice, the best tool depends on what users need to see, what kind of result you need to explain afterward, and whether you are picking a person, a number, a side, or a full team assignment. This guide compares the main Randomly Pick tools by real-world use case instead of by feature checklist.</p>
 
       <h2>1. Use the wheel when people need to see the list itself</h2>
