@@ -1853,26 +1853,6 @@
     closeAllLangMenus();
   }
 
-  function syncLangLinks() {
-    const toolPathRegex = /^\/(?:(ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)\/)?(roulette|luckydraw|ladder|coinflip|dice)\/?$/i;
-    document.querySelectorAll("a[href]:not([hreflang])").forEach((a) => {
-      const href = a.getAttribute("href");
-      if (!href || href.startsWith("#") || href.startsWith("mailto:") || href.startsWith("tel:") || href.startsWith("javascript:")) return;
-      const url = new URL(href, window.location.origin);
-      if (url.origin !== window.location.origin || !url.pathname.startsWith("/")) return;
-      const m = url.pathname.match(toolPathRegex);
-      if (m) {
-        const tool = m[2].toLowerCase();
-        url.pathname = state.locale === "ko" ? `/${tool}/` : `/${state.locale}/${tool}/`;
-        url.searchParams.delete("lang");
-        a.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
-        return;
-      }
-      url.searchParams.delete("lang");
-      a.setAttribute("href", `${url.pathname}${url.search}${url.hash}`);
-    });
-  }
-
   function setText(id, key) {
     const el = document.getElementById(id);
     if (el) el.textContent = t(key);
@@ -1940,7 +1920,7 @@
     }
     renderLanguageList(ui.langSearch.value, ui.langList);
     if (ui.langListMobile) renderLanguageList(ui.langSearchMobile ? ui.langSearchMobile.value : '', ui.langListMobile);
-    syncLangLinks();
+    window.RLTUtils.syncLangLinks(state.locale);
 
     updateSpeedLabel();
     renderHistory();

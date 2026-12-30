@@ -4,6 +4,9 @@ const fs = require('node:fs');
 const path = require('node:path');
 const read = file => fs.readFileSync(path.resolve(__dirname,'..',file),'utf8');
 const {ALL_LOCALES} = require('./legal-shared');
+const {asset} = require('./event-page');
+const sharedUtils = asset('/assets/js/utils.js');
+const originalTools = new Map([['luckydraw/', asset('/assets/js/lotto.js')], ['ladder/', asset('/assets/js/ladder.js')]]);
 const base = 'https://randomly-pick.com/';
 const top = read('sitemap-main.xml');
 const translations = read('sitemap-locales.xml');
@@ -19,9 +22,15 @@ for (const suffix of routes) {
   const directory = code => (code === 'ko' ? '' : code + '/') + suffix;
   for (const lang of ALL_LOCALES) {
     const file = directory(lang) + 'index.html';
-    const head = read(file).split('</head>')[0];
+    const html = read(file);
+    const head = html.split('</head>')[0];
     const xml = blocks.get(base + directory(lang)) || '';
     const fail = reason => errors.push(file+' '+reason);
+    if (originalTools.has(suffix)) {
+      const shared = html.indexOf('src="' + sharedUtils + '"');
+      const tool = html.indexOf('src="' + originalTools.get(suffix) + '"');
+      if (shared < 0 || tool <= shared) fail('missing, stale or late shared tool script');
+    }
     if (!head.includes('<html lang="'+lang+'"')) fail('document language');
     if (!/<title\b[^>]*>[^<]+<\/title>/.test(head) || !/name="description" content="[^"]+"/.test(head)) fail('title or description');
     if ((head.match(/src="\/assets\/js\/pick-language\.js(?:\?v=[\w-]+)?"/g)||[]).length!==1) fail('language script');

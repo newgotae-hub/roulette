@@ -32,7 +32,9 @@ jobs:
           node-version: '24'
 
       - name: Check SEO and wheel regressions
-        run: bash scripts/check-wheel-release.sh
+        run: |
+          node scripts/check-language-pages.js
+          bash scripts/check-wheel-release.sh
 
       - name: Predeploy smoke check (coinflip/dice)
         shell: bash

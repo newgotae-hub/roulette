@@ -10,6 +10,11 @@ How to use it:
 
 ## 2026-12-30
 
+### Share the existing ladder and number draw link resolver
+
+- Use one locale-aware resolver in RLTUtils. Preserve explicit language links, unrelated routes, fragments and other query keys. Stamp both scripts and verify their order on the 36 pages. Keep checking the shared function for accidental language query parameters.
+- Matched all 3,888 old and new URL cases across 18 languages. Six isolated Chrome runs reached a result in Korean, English and Arabic. Ladder, draw state, preset, ticket, record and team paste checks passed.
+
 ### Keep the prize and intermediate winner visible together
 
 - Restrict the hidden status to non-result text while a prize is present. Keep the same live region, timing, draws, layout and stop control. Remove three overridden declarations. Refresh only the CSS query on 126 pages, leaving the 18 country pages with a pending separate edit untouched.

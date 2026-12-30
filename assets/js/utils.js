@@ -135,7 +135,23 @@
     });
   }
 
+  // Only the five original tool paths follow the active locale. Keep explicit language links intact.
+  const toolPath = new RegExp("^/(?:(?:" + SUPPORTED_LOCALES.join("|") + ")/)?(roulette|luckydraw|ladder|coinflip|dice)/?$", "i");
+  function syncLangLinks(locale) {
+    document.querySelectorAll("a[href]:not([hreflang])").forEach((a) => {
+      const href = a.getAttribute("href");
+      if (!href || /^(?:#|mailto:|tel:|javascript:)/i.test(href)) return;
+      const url = new URL(href, window.location.origin);
+      if (url.origin !== window.location.origin || !url.pathname.startsWith("/")) return;
+      const match = url.pathname.match(toolPath);
+      if (match) url.pathname = (locale === "ko" ? "/" : "/" + locale + "/") + match[1].toLowerCase() + "/";
+      url.searchParams.delete("lang");
+      a.setAttribute("href", url.pathname + url.search + url.hash);
+    });
+  }
+
   window.RLTUtils = {
+    syncLangLinks,
     parseEntries,
     detectLocale,
     downloadText,

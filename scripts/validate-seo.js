@@ -112,8 +112,8 @@ function hasRefresh(html) {
 }
 
 function hasUnsafeSyncLangLinks(source) {
-  const match = source.match(/function syncLangLinks\(\)\s*\{[\s\S]*?\n\s*\}/);
-  return !!(match && /searchParams\.set\((['"])lang\1,\s*state\.locale\)/.test(match[0]));
+  const match = source.match(/function syncLangLinks\([^)]*\)\s*\{[\s\S]*?\n\s*\}/);
+  return !!(match && /searchParams\.set\(\s*(['"])lang\1\s*,/.test(match[0]));
 }
 
 function hasEmptySoftwareApplicationDescription(html) {
@@ -603,7 +603,7 @@ for (const locale of TEAM_GENERATOR_LOCALES) {
   if (!TEAM_GENERATOR_DATA_MAP[locale]) findings.push(`assets/js/team-generator-i18n.js: missing locale block ${locale}.`);
 }
 
-for (const rel of ['assets/js/lotto.js', 'assets/js/ladder.js', 'assets/js/games-snake.js', 'assets/js/games-number-merge.js', 'assets/js/games-brick-breaker.js', 'scripts/sync-roulette-entrypoints.js', 'scripts/seo-hosting-patch.js']) {
+for (const rel of ['assets/js/utils.js', 'assets/js/lotto.js', 'assets/js/ladder.js', 'assets/js/games-snake.js', 'assets/js/games-number-merge.js', 'assets/js/games-brick-breaker.js', 'scripts/sync-roulette-entrypoints.js', 'scripts/seo-hosting-patch.js']) {
   const source = fs.readFileSync(path.join(ROOT, rel), 'utf8');
   if (hasUnsafeSyncLangLinks(source)) findings.push(`${rel}: source still appends ?lang= to non-tool links.`);
 }
