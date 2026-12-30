@@ -301,6 +301,7 @@
     row.className='rpl-row';save.disabled=true;row.append(copy,save);
     if(typeof navigator.share==='function')row.append(share);
     dialog.append(heading,text,enlarge,field,row,answer);
+    if(window.RPWheelDesign)text.after(window.RPWheelDesign.launcher(dialog));
     if(!example)window.RPWheelLibrary?.appendEmbed(dialog,t,index,range);
     const message=value=>answer.textContent=value;
     let width=0;
@@ -320,7 +321,6 @@
     enlarge.onclick=()=>{
       const large=dialog.classList.toggle('rpl-wide');
       enlarge.setAttribute('aria-pressed',String(large));
-      enlarge.setAttribute('aria-label',large?t.heading:t.large);
       enlarge.title=large?t.heading:t.large;dialog.scrollTop=0;
     };
     const manual=()=>{

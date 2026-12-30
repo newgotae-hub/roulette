@@ -34,11 +34,11 @@ function chanceGuide(old, lang, tool) {
     questions[0] = faq(stats, counts);
     questions[1] = faq(dice, notation);
   }
-  return `<section class="rp-notes" data-adsense-content="v2"><div class="rp-notes-inner">
+  return `<section class="rp-notes" data-adsense-content="v2" data-ad-after><div class="rp-notes-inner">
 <article><h2>${headings[0]}</h2><ol>${list}</ol></article>
 <article data-tool-editorial="1" data-editorial-tool="${tool}"><h2>${esc(copy[lang][n])}</h2><p>${esc(copy[lang][n+1])}</p></article>
 <article><h2>${headings[2]}</h2><div>${questions.join('')}</div></article>
-${guideLinks(old,lang)}</div></section>`;
+${guideLinks(old,lang,false,tool==='dice'?['pairs','schedule','records','find']:['pairs','odds','find'])}</div></section>`;
 }
 
 // Run after each template has placed its controls and before structured metadata.

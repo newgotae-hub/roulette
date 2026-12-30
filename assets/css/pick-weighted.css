@@ -59,9 +59,17 @@
 .ww-data td{white-space:nowrap}
 .ww-data td:first-child{white-space:normal}
 .ww-data td:nth-child(4){color:var(--ev-win);font-weight:650}
-#ww-bulk{resize:vertical;min-height:108px;margin-bottom:12px}
+#ww-bulk{font-size:16px;resize:vertical;min-height:108px;margin-bottom:12px}
 #ww-choose label{font-weight:630;font-size:14px;line-height:1.55}
 #ww-choose select{margin-top:5px}
+#ww-choose .ww-review-line{display:flex;align-items:center;justify-content:space-between;gap:0 12px;flex-wrap:wrap}
+#ww-review{min-height:44px;padding:4px 0;background:transparent;border:0;display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:#253f62;font:inherit;font-size:14px;font-weight:650;max-width:100%;text-align:start}
+#ww-review[hidden],#ww-probabilities[hidden]{display:none}
+#ww-review::after{content:"";width:7px;height:7px;margin:0 4px 4px;flex:none;transform:rotate(45deg);border-right:2px solid;border-bottom:2px solid}
+#ww-review[aria-expanded=true]::after{transform:rotate(-135deg);margin-block:4px 0}
+#ww-review:focus-visible,#ww-probabilities .wd-table:focus-visible{outline:2px solid #4068a0;outline-offset:2px}
+#ww-choose .ev-actions{margin-top:10px}
+#ww-choose .ev-actions button{min-height:44px}
 #ww-help{margin:8px 0;color:var(--ev-sub);font-size:14px}
 @media(max-width:1200px){
   .ev-app{gap:16px;grid-template-columns:315px minmax(0,1fr) 226px}

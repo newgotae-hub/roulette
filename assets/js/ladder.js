@@ -197,12 +197,6 @@
     return text;
   }
 
-  function getLocaleFlagUrl(locale) {
-    const row = localeNames[locale];
-    const code = row && row.flag ? row.flag : "us";
-    return `https://flagcdn.com/w20/${code}.png`;
-  }
-
   function getLocaleLabel(locale) {
     const row = localeNames[locale];
     if (!row) return locale;
@@ -249,7 +243,7 @@
       return `
         <button type="button" data-lang="${code}" class="w-full text-left px-2.5 py-2 rounded-lg text-xs transition-colors ${active ? "bg-slate-900 text-white" : "hover:bg-slate-100 text-slate-700"}">
           <span class="inline-flex items-center gap-2">
-            <img src="${getLocaleFlagUrl(code)}" alt="${row.en}" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200">
+
             <span>${getLocaleLabel(code)}</span>
           </span>
         </button>
@@ -473,18 +467,15 @@
     if (ui.langSearchMobile) ui.langSearchMobile.placeholder = langSearchPlaceholder;
     if (ui.langTrigger) ui.langTrigger.setAttribute("aria-label", localeUi.aria);
     if (ui.langTriggerMobile) ui.langTriggerMobile.setAttribute("aria-label", localeUi.aria);
-    ui.langCurrentFlag.src = getLocaleFlagUrl(state.locale);
     ui.langCurrentFlag.alt = (localeNames[state.locale] && localeNames[state.locale].native) || state.locale;
     if (ui.langCurrentFlagMobile) {
-      ui.langCurrentFlagMobile.src = getLocaleFlagUrl(state.locale);
       ui.langCurrentFlagMobile.alt = (localeNames[state.locale] && localeNames[state.locale].native) || state.locale;
     }
 
     updateCounts();
     setProgress(false);
     updateFullscreenButton();
-    renderLanguageList(ui.langSearch.value, ui.langList);
-    if (ui.langListMobile) renderLanguageList(ui.langSearchMobile ? ui.langSearchMobile.value : "", ui.langListMobile);
+    // The legacy language list is populated only if its menu opens.
     window.RLTUtils.syncLangLinks(state.locale);
     document.documentElement.classList.remove("i18n-pending");
   }

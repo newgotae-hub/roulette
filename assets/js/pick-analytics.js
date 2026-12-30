@@ -116,12 +116,20 @@
       // Marks are fixed by the emitting feature. No event object or user input is read.
       count('rp:wheel-copy-link', 'wheel_link_copied');
       count('rp:wheel-send-link', 'wheel_share_handoff');
+      count('rp:invite-share', 'wheel_invite_shared');
+      count('rp:invite-preview', 'wheel_invite_preview');
+      count('rp:invite-apply', 'wheel_invite_applied');
+      count('rp:invite-result', 'wheel_result_after_invite');
+      count('rp:wheel-paste', 'wheel_list_pasted');
       if (page !== 'weighted-wheel') {
-        count('rp:wheel-paste', 'wheel_list_pasted');
         count('rp:wheel-save', 'wheel_list_saved');
         count('rp:wheel-open', 'wheel_list_opened');
       }
       if (page === 'wheel') count('rp:wheel-try', 'wheel_demo_complete');
+      if (page === 'challenge-wheel') {
+        count('rp:words-draw', 'wheel_words_drawn');
+        count('rp:words-apply', 'wheel_words_applied');
+      }
       if (page === 'food-wheel') {
         count('rp:wheel-menu', 'wheel_menu_created');
         count('rp:wheel-copy-menu', 'wheel_menu_copied');
@@ -149,7 +157,8 @@
     window.dataLayer.push({'gtm.start': Date.now(), event:'gtm.js'});
     document.head.appendChild(manager);
   }
-  if (/^(wheel|luckydraw|team-generator|ladder|coinflip|dice)$/.test(page)) {
+  // The wheel may have already removed its temporary marker before DOMContentLoaded.
+  if (!document.currentScript?.rpInvitation && /^(wheel|luckydraw|team-generator|ladder|coinflip|dice)$/.test(page)) {
     if (document.readyState==='loading') document.addEventListener('DOMContentLoaded',loadManager,{once:true});
     else loadManager();
   }

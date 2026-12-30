@@ -29,9 +29,15 @@ function visit(url, lang, opts = {}) {
     if(!handlers?.size){bindings.delete(name);delete listeners[name]}
   }
   let loader, gaTag, pageshow;
+  const attributes = new Map();
   const document = {
     visibilityState:opts.hidden?'hidden':'visible',
-    prerendering: !!opts.prerendering, documentElement: {lang, getAttribute: () => null},
+    prerendering: !!opts.prerendering,
+    documentElement: {lang,
+      getAttribute: key => attributes.get(key) ?? null,
+      setAttribute: (key,value) => attributes.set(key,String(value)),
+      removeAttribute: key => attributes.delete(key)
+    },
     body: {getAttribute: key => key==='data-clarity-mask'&&!opts.unmasked?'true':null},
     head: {appendChild: element => {
       scripts.push(element.src);
@@ -54,12 +60,13 @@ function visit(url, lang, opts = {}) {
   context.window = context;
   context.location.replace = next => {context.redirected = next;};
   route.runInContext(context);
-  if (scripts.includes('/assets/js/pick-analytics.js?v=event16')) {
+  if (scripts.includes('/assets/js/pick-analytics.js?v=event18')) {
     const poison=new Proxy({},{get(){throw Error('Read a private early event')}});
     for (const key of opts.early || []) {
       listeners[key](poison);
       listeners[key]?.(poison); // A once-only early listener may already have been removed.
     }
+    if(opts.clearMarker)context.location.hash='';
     document.currentScript=loader;
     analytics.runInContext(context);
     loader.onload?.();
@@ -225,13 +232,22 @@ const home='https://randomly-pick.com/';
 for(const languages of [['en-US'],['ja-JP'],['de'],['ko'],[]]){
   const fresh=visit(home,'ko',{languages,direct:true});
   assert(!fresh.redirected,'Browser language must not redirect the Korean home');
+  const root=fresh.context.document.documentElement;
+  const pending=()=>root.getAttribute('data-rp-hint-pending');
+  assert.equal(pending(),languages[0]==='ko'?null:'','Reserve a row only for a language offer');
   if(languages[0]!=='ko')assert(fresh.listeners.DOMContentLoaded,'Offer language choice');
+  fresh.listeners.DOMContentLoaded?.();
+  assert.equal(pending(),null,'Release reserved space even without an available menu');
 }
 assert.equal(visit(home,'ko',{direct:true,saved:'en'}).redirected,home+'en/');
 assert(!visit(home,'ko',{saved:'en'}).redirected);
 assert(!visit(home+'ja/','ja',{direct:true,saved:'en'}).redirected);
 assert.equal(visit(home+'?lang=fr','ko',{direct:true,saved:'en'}).redirected,home+'fr/');
 
+const sharedHome=visit(home+'#rp-open','ko',{direct:true,saved:'en',clearMarker:true});
+assert(!sharedHome.redirected,'Keep the shared language');
+assert(!sharedHome.scripts.some(url=>url.includes('/gtm.js?')),'Do not initialize replay on invite landings');
+assert(!JSON.stringify(sharedHome.queue).includes('rp-open'),'Strip invite markers');
 // Use a synthetic clock and a GA loader stub. No requests, cookies or real lists.
 const minute=60000, day=1440*minute;
 let now=1800000000000;
@@ -358,9 +374,15 @@ console.log({wheelActivityPaths:activityCases.length});
 // Model both orders (feature before/after the analytics loader) on every
 // localized wheel. A denied or failed operation does not add a queued event.
 const features=[
+  ["rp:invite-share","wheel_invite_shared","all","wheel-design"],
+  ["rp:invite-preview","wheel_invite_preview","all","wheel-design"],
+  ["rp:invite-apply","wheel_invite_applied","all","wheel-design"],
+  ["rp:invite-result","wheel_result_after_invite","all","wheel-design"],
+  ["rp:words-draw","wheel_words_drawn","challenge-wheel","word-picker"],
+  ["rp:words-apply","wheel_words_applied","challenge-wheel","word-picker"],
   ["rp:wheel-copy-link","wheel_link_copied","all","pick-share"],
   ["rp:wheel-send-link","wheel_share_handoff","all","pick-share"],
-  ["rp:wheel-paste","wheel_list_pasted","normal","pick-wheel"],
+  ["rp:wheel-paste","wheel_list_pasted","all","pick-wheel"],
   ["rp:wheel-save","wheel_list_saved","normal","wheel-library"],
   ["rp:wheel-open","wheel_list_opened","normal","wheel-library"],
   ["rp:wheel-try","wheel_demo_complete","wheel","pick-wheel"],
@@ -370,6 +392,7 @@ const features=[
   ["rp:wheel-copy-color","wheel_color_copied","color-wheel","wheel-spectrum"],
   ["rp:wheel-country","wheel_countries_applied","country-wheel","wheel-countries"]
 ];
+assert.ok(read("assets/js/pick-weighted.js").includes("if(pasted)document.dispatchEvent(new Event('rp:wheel-paste'))"));
 const stopRead=new Proxy({}, {get(){throw Error('Do not inspect the event')}});
 let featureChecks=0;
 for(const [signal,name,group,source] of features){

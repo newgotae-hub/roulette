@@ -33,14 +33,18 @@
       previous=row.draw;
     }
     const result={type:TYPE,version:VERSION,names:names.slice(),history:history.map(({name,time,draw,prize})=>({name,time,...(numbered?{draw}:{}),...(prize?{prize}:{})})),settings:clean};
+    const v=data.visual;
+    if(Number.isInteger(v?.background)&&v.background>=0&&v.background<=2&&typeof v.confetti==='boolean'){
+      result.visual={background:v.background,confetti:v.confetti};
+    }
     if(data.lastDraw!==undefined){
       if(!Number.isSafeInteger(data.lastDraw)||data.lastDraw<(numbered?previous:history.length)||data.lastDraw>999999999)return null;
       result.lastDraw=data.lastDraw;
     }
     return result;
   }
-  function pack(snapshot,withHistory){
-    const data=validate({type:TYPE,version:VERSION,names:snapshot.names,settings:snapshot.settings,
+  function pack(snapshot,withHistory,visual=snapshot.visual){
+    const data=validate({type:TYPE,version:VERSION,names:snapshot.names,settings:snapshot.settings,visual,
       history:withHistory?snapshot.history:[],lastDraw:withHistory?snapshot.lastDraw:undefined});
     if(!data)return null;
     const raw=JSON.stringify(data);
@@ -79,22 +83,27 @@
     }else if(data.history.slice(start).some(row=>row.prize))return;
     return {before,manual:run.manual,example:run.example===true,tiers:tiers.length?tiers:undefined};
   }
-  function languageCopy(storage,locale,now,destination,readRange){
+  function languageCopy(storage,locale,now,destination,readRange,readStyle){
     const raw=storage.getItem(KEY);if(!raw)return null;
     storage.removeItem(KEY);
     if(!destination)return null;
-    return parseSnapshot(raw,locale,now,destination,readRange);
+    return parseSnapshot(raw,locale,now,destination,readRange,readStyle);
   }
-  function parseSnapshot(raw,locale,now,destination,readRange){
+  function parseSnapshot(raw,locale,now,destination,readRange,readStyle){
     try{
       const obj=JSON.parse(raw);
       if(!obj||obj.locale!==locale||!Number.isSafeInteger(obj.saved)||obj.saved>now||now-obj.saved>TTL)return null;
+      const withStyle=data=>{
+        const presentation=destination&&readStyle?.(obj.presentation);
+        if(presentation)data.presentation=presentation;
+        return data;
+      };
       if(obj.preset!==undefined){
-        // Public options are translated at the destination. Do not import
-        // entries, history or anything else in a settings-only handoff.
+        // Public options are translated at the destination. Only settings
+        // and the current display style travel, never entries or history.
         const settings=settingsOnly(obj.settings);
         if(!destination||obj.preset!==destination||!settings||typeof obj.sound!=='boolean')return null;
-        return {preset:true,settings,sound:obj.sound};
+        return withStyle({preset:true,settings,sound:obj.sound});
       }
       // Language switches can be interrupted. Only the requested wheel
       // and its exact public fragment may consume a private handoff. The
@@ -131,7 +140,7 @@
           data.numbers={hash,linked};
         }
       }
-      return data.names||typeof data.sound==='boolean'?data:null;
+      return data.names||typeof data.sound==='boolean'?withStyle(data):null;
     }catch{return null}
   }
   // Count eligible tickets, keeping the source rows intact for a future
@@ -188,7 +197,7 @@
     }
     function save(include){
       if(!dlg.open||locked())return;
-      const raw=pack(read(),include);
+      const raw=pack(read(),include,window.RPWheelDesign?.fileVisual?.());
       if(!raw){showError('limit');return}
       const link=document.createElement('a');
       link.href=URL.createObjectURL(new Blob([raw],{type:'application/json'}));
@@ -223,6 +232,7 @@
     $('apply').onclick=()=>{
       if(!dlg.open||locked()||!staged)return;
       apply(staged);
+      window.RPWheelDesign?.applyVisual?.(staged.visual);
       dlg.close();
     };
     dlg.addEventListener('close',reset);
@@ -233,11 +243,12 @@
       if(!a||a.origin!==location.origin||e.defaultPrevented||e.metaKey||e.ctrlKey||
          e.altKey||e.shiftKey||e.button!==0||a.target&&a.target!=='_self')return;
       if(!active()){e.preventDefault();e.stopPropagation();return}
+      const presentation=window.RPWheelDesign?.forLanguage?.();
       if(isPreset?.()){
         const {settings,sound}=read();
         try{
           sessionStorage.removeItem(KEY);
-          sessionStorage.setItem(KEY,JSON.stringify({locale:a.hreflang,saved:Date.now(),preset:a.pathname+a.hash,settings,sound}));
+          sessionStorage.setItem(KEY,JSON.stringify({locale:a.hreflang,saved:Date.now(),preset:a.pathname+a.hash,settings,sound,presentation}));
         }catch{} // A public preset can still load without tab storage.
         return;
       }
@@ -246,7 +257,7 @@
         sessionStorage.removeItem(KEY);
         const json=hasList?pack(snap,true):null;
         if(hasList&&!json)throw Error('limits');
-        const packet={locale:a.hreflang,destination:a.pathname+a.hash,saved:Date.now(),json,batch:snap.batch,angle:snap.angle,sound:snap.sound,example:snap.example,
+        const packet={locale:a.hreflang,destination:a.pathname+a.hash,presentation,saved:Date.now(),json,batch:snap.batch,angle:snap.angle,sound:snap.sound,example:snap.example,
           numbers:numbersForLanguage?.(),settings:hasList?undefined:snap.settings};
         // Prefer the active list if the extra restore point exceeds tab storage.
         if(snap.run){
@@ -261,9 +272,9 @@
       }
     },true);
     let data;
-    try{data=languageCopy(sessionStorage,lang,Date.now(),location.pathname+location.hash,window.PickTickets?.readRange)}catch{}
+    try{data=languageCopy(sessionStorage,lang,Date.now(),location.pathname+location.hash,window.PickTickets?.readRange,window.RPInvite?.readStyle)}catch{}
     if(data)apply(data);
-    return {lock(busy){toggle.disabled=busy}};
+    return {presentation:data?.presentation,lock(busy){toggle.disabled=busy}};
   }
   return {validate,pack,unpack,languageCopy,parseSnapshot,rosterSummary,mount,KEY,TTL,MAX_BYTES};
 });

@@ -2,7 +2,63 @@
 <html lang="nl" data-third-party="ads"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-<script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
+<script>(function guardInvitation(){
+  const match=()=>location.hash.startsWith('#rp1-');
+  const value=()=>location.hash.length<=1500?location.hash:'';
+  const clear=hash=>history.replaceState(history.state,'',location.pathname+location.search+hash);
+  let code=match()?value():null;
+  if(code!==null){
+    clear('#rp-open');
+    // Only the language router runs here, before any third-party code.
+    // Pass the destination in the event, never the invitation.
+    document.addEventListener('rp:invite-redirect',event=>{
+      if(code===null||location.hash!=='#rp-open')return;
+      const to=new URL(event.detail);
+      const canonical=location.origin==='https://www.randomly-pick.com'&&to.origin==='https://randomly-pick.com';
+      if((to.origin!==location.origin&&!canonical)||to.username||to.password||to.hash!=='#rp-open')return;
+      const route=path=>path.replace(/\/index\.html$/,'/').replace(/^\/[a-z]{2}(?:-[a-z]{2})?\//,'/');
+      if(route(to.pathname)!==route(location.pathname))return;
+      event.preventDefault();
+      to.hash=code||'#rp1-invalid';
+      code=null;
+      location.replace(to.href);
+    },{once:true});
+  }
+  // Keep failure handling independent of the two optional sharing scripts.
+  function unavailable(){
+    if(document.getElementById('wd-invalid'))return;
+    const t=JSON.parse(document.getElementById('wd-data').textContent);
+    const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');
+    d.id='wd-invalid';
+    p.id='wd-error-text';p.textContent=t.unavailable;
+    d.setAttribute('aria-labelledby',p.id);
+    b.textContent=t.skip;b.type='button';b.onclick=()=>d.close();
+    d.onclose=()=>d.remove();
+    d.append(p,b);document.body.append(d);d.showModal();
+  }
+  function start(){
+    const pending=code;code=null;
+    if(pending===null||location.hash!=='#rp-open')return;
+    clear('');
+    if(window.RPWheelDesign)window.RPWheelDesign.receive(pending);
+    else unavailable();
+  }
+  document.addEventListener('rp:invite-ready',start,{once:true});
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(code===null)return;
+    code=null;
+    if(location.hash==='#rp-open'){clear('');unavailable()}
+  },{once:true});
+  // Keep the original public preset, never another private fragment.
+  window.addEventListener('hashchange',event=>{
+    if(!match())return;
+    const pending=value(),previous=new URL(event.oldURL).hash;
+    clear(/^#(?:wheel-\d{1,4}-\d{1,4}|set-\d+)$/.test(previous)?previous:'');
+    event.stopImmediatePropagation();
+    if(window.RPWheelDesign)window.RPWheelDesign.offer(pending);
+    else unavailable();
+  },true);
+})()</script><script src="/assets/js/pick-language.js?v=7195c925f4"></script>
 <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
 <title>Gewogen rad met instelbare kansen | Randomly Pick</title><meta name="description" content="Geef elke keuze een gewicht of plak twee kolommen uit Excel. Het rad laat per keuze de grootte van het vak en de kans zien.">
 <link rel="canonical" href="https://randomly-pick.com/nl/weighted-wheel/"><!--rp-search--><meta property="og:site_name" content="Randomly Pick">
@@ -28,14 +84,24 @@
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/weighted-wheel/">
 <meta property="og:title" content="Gewogen rad met instelbare kansen | Randomly Pick"><meta property="og:description" content="Geef elke keuze een gewicht of plak twee kolommen uit Excel. Het rad laat per keuze de grootte van het vak en de kans zien.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/nl/weighted-wheel/">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/nl/weighted-wheel.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Gewogen rad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/nl/weighted-wheel.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Gewogen rad">
 <link rel="icon" href="/assets/rp-mark.svg">
 <link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
 <link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
-<link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=e8261488b0">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=a72df3c89c">
+<link rel="stylesheet" href="/assets/css/wheel-design.css?v=b3ab71f343">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Gewogen rad met instelbare kansen","inLanguage":"nl","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Geef elke keuze een gewicht of plak twee kolommen uit Excel. Het rad laat per keuze de grootte van het vak en de kans zien.","url":"https://randomly-pick.com/nl/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">Gewogen rad met instelbare kansen</a>
@@ -91,32 +157,38 @@ Trekkingen <small id="ww-draws"></small></h2>
 <dl><dt>Gewicht</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>Kans</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
 </div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-prev"><span>Vorige</span></button><button type="button" class="ev-button " id="ww-next"><span>Volgende</span></button></div></dialog>
-<dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Plakken uit Excel</h2>
+<dialog class="ev-dialog" id="ww-choose" data-clarity-mask="true" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Plakken uit Excel</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="Plakken uit Excel" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>Kolom met keuzes<select id="ww-name-col"></select></label><label>Kolom met gewichten<select id="ww-weight-col"></select></label>
 <label class="ev-check"><input type="checkbox" id="ww-skip">De eerste rij is een koptekst</label>
 <label class="ev-check" hidden><input type="checkbox" id="ww-append">Toevoegen aan de huidige lijst</label>
-<p id="ww-help" role="status"></p>
+<div class="ww-review-line"><p id="ww-help" role="status"></p>
+<button id="ww-review" type="button" hidden aria-controls="ww-probabilities" aria-expanded="false">Kansen bekijken</button></div>
+<div id="ww-probabilities" data-clarity-mask="true" hidden></div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-cancel"><span>Annuleren</span></button><button type="button" class="ev-button ev-main" id="ww-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Toepassen</span></button></div></dialog>
 <dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
 <h2 id="ev-confirm-text">De geschiedenis van de trekkingen wissen?</h2>
 <form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Annuleren</button><button class="ev-button ev-main" value="yes">Toepassen</button></form>
 </dialog>
+<script type="application/json" id="wd-data">{"edit":"Aanpassen en delen","heading":"Rad aanpassen","bg":"Achtergrond","paper":"Wit","cool":"Lichtblauw","warm":"Crème","tone":"Geluid","basic":"Standaard","bell":"Bel","silent":"Uit","confetti":"Confetti bij winst","publish":"Opnemen in de link en QR-code","safe":"Je deelt alleen de instellingen. De link bevat geen titel, opties of resultaten.","warn":"Iedereen met de link of QR-code kan je selectie lezen en doorsturen. Laat persoonsgegevens weg. De uitslagen blijven privé.","long":"Er passen maximaal 200 opties in de link, minder bij lange teksten. Kort de lijst in of vink de opties uit en probeer het opnieuw.","receive":"Gedeeld rad","invalid":"Deze link werkt niet. Vraag de afzender om de volledige link.","settingsOnly":"Gedeelde instellingen","apply":"Dit rad gebruiken","link":"Link maken","change":"Opnieuw bewerken","empty":"Vul eerst een titel in of voeg een optie toe.","off":"Uit","on":"Aan","skip":"Sluiten","note":"Als je later iets wijzigt, blijft de inhoud van deze link hetzelfde.","qr":"QR-code","stay":"Je werk is ongewijzigd. Open de link in een nieuw tabblad.","share":"Link delen","copy":"Link kopiëren","copied":"Link gekopieerd.","manual":"Houd het geselecteerde adres ingedrukt of gebruik Ctrl+C om het te kopiëren.","save":"QR-code opslaan","failed":"De QR-code kan niet worden weergegeven. De link werkt nog steeds.","themes":"Klassiek|Regenboog|Oceaan|Zonsondergang|Lavendel","compact":"Aanpassen","unavailable":"Het gedeelde rad kon niet worden geladen. Het rad op deze pagina is niet veranderd. Open de oorspronkelijke link opnieuw.","openTab":"Openen in een nieuw tabblad","titleLabel":"Titel","items":"Opties","characters":"Een teken wordt niet ondersteund. Typ de tekst opnieuw.","size":"De link is te lang. Kort de namen in of vink ‘Opties’ uit.","savedShare":"Opgeslagen rad delen","large":"QR-code vergroten","ui":{"3":"Naam van het wiel","14":"Thema"}}</script>
 </div>
 <section class="ev-guide" data-adsense-content="weighted-wheel" data-ad-after>
 <div><h2>Gewicht</h2><p>Geef de quiz 5 delen, lezen 3 en tekenen 2. Van de 10 delen neemt de quiz precies de helft in. De kans per draai is dus 50%. De gewichten hoeven samen geen 100 te zijn. Met gewicht nul sla je een keuze tijdelijk over.</p></div>
 <div><h2>Plakken uit Excel</h2><p>Kopieer de kolommen met keuzes en gewichten uit Excel. Sla de bovenste rij over als er koppen in staan. Heb je alleen keuzes, geef ze dan allemaal gewicht 1. Bij gelijke namen staat het rijnummer. Als het rad stilstaat, wijst de pijl bovenaan het winnende vak aan. De geschiedenis bewaart de kans van die draai.</p></div>
 <div><h2>Kans om minstens één keer te vallen</h2><p>Bij gelijke instellingen is de kans om de quiz drie keer achter elkaar te missen 0,5 × 0,5 × 0,5, ofwel 12,5%. De kans op minstens één quiz in die drie draaien is dus 87,5%. De simulatie telt 1.000 nieuwe draaien en houdt je eigen trekkingen apart.</p></div>
+<div id="wd-guide"><h2>Deel het rad via een link of QR-code</h2><p>De gewichten blijven behouden. Bij twee opties met gewichten 2 en 1 blijven de kansen ook voor de ontvanger ⅔ en ⅓. Open <span id="wd-how-label">Aanpassen en delen</span>, vink ‘Titel’, ‘Opties’ of beide aan en kies ‘Link maken’. De link bevat geen eerdere uitslagen.</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/nl/">Rad van fortuin met namen</a><a href="/nl/luckydraw/">Willekeurige getallen</a><a href="/nl/bingo-card-generator/">Bingo</a></nav>
 </main>
 <footer class="ev-footer"><a id="footer-about" href="/nl/about/">Over ons</a><a id="footer-guides" href="/nl/guides/">Uitleg</a><a id="footer-privacy" href="/nl/privacy/">Privacybeleid</a><a id="footer-terms" href="/nl/terms/">Gebruiksvoorwaarden</a><a id="footer-contact" href="/nl/contact/">Contact</a></footer>
-<script type="application/json" id="ev-copy">{"paste":"Plakken uit Excel","example":"Voorbeeld","clear":"Wissen","hint":"Eén naam per regel","undo":"Ongedaan maken","print":"Afdrukken","column":"Kies de kolom met namen","skip":"De eerste rij is een koptekst","all":"Alle cellen","apply":"Toepassen","cancel":"Annuleren","privacy":"De namen worden alleen in deze browser verwerkt.","totalWeight":"Totaal gewicht","nav":"Gewogen rad","title":"Gewogen rad met instelbare kansen","intro":"Geef elke keuze een gewicht of plak twee kolommen uit Excel. Het rad laat per keuze de grootte van het vak en de kans zien.","item":"Keuze","weight":"Gewicht","chance":"Kans","add":"Keuze toevoegen","duration":"Duur (sec.)","spin":"Draai","spinning":"Draait","history":"Trekkingen","clearHistory":"Geschiedenis wissen","invalid":"Vul een gewicht van 0 tot 10000 in met maximaal twee decimalen.","invalidName":"Gebruik 1 tot 80 tekens per keuze.","zero":"Minstens één gewicht moet groter zijn dan nul.","range":"Vul 1 tot 200 keuzes in.","nameCol":"Kolom met keuzes","weightCol":"Kolom met gewichten","same":"Alles op 1 zetten","trials":"Aantal draaien","atLeast":"Kans om minstens één keer te vallen","experiment":"Simuleer 1.000 draaien","observed":"Aantal treffers","winner":"Uitslag","save":"Rad opslaan","load":"Rad openen","badFile":"Kies een bestand met een gewogen rad dat je hier hebt opgeslagen.","confirm":"De geschiedenis van de trekkingen wissen?","labels":["Quiz","Lezen","Tekenen"],"setup":"Geef de quiz 5 delen, lezen 3 en tekenen 2. Van de 10 delen neemt de quiz precies de helft in. De kans per draai is dus 50%. De gewichten hoeven samen geen 100 te zijn. Met gewicht nul sla je een keuze tijdelijk over.","fair":"Kopieer de kolommen met keuzes en gewichten uit Excel. Sla de bovenste rij over als er koppen in staan. Heb je alleen keuzes, geef ze dan allemaal gewicht 1. Bij gelijke namen staat het rijnummer. Als het rad stilstaat, wijst de pijl bovenaan het winnende vak aan. De geschiedenis bewaart de kans van die draai.","learn":"Bij gelijke instellingen is de kans om de quiz drie keer achter elkaar te missen 0,5 × 0,5 × 0,5, ofwel 12,5%. De kans op minstens één quiz in die drie draaien is dus 87,5%. De simulatie telt 1.000 nieuwe draaien en houdt je eigen trekkingen apart.","append":"Toevoegen aan de huidige lijst","sheetRow":"Rij {n}","sameColumn":"Kies verschillende kolommen voor namen en gewichten.","excludeWin":"Deze winnaar uitsluiten","excluded":"Uitgesloten van volgende rondes"}</script>
+<script type="application/json" id="ev-copy">{"paste":"Plakken uit Excel","example":"Voorbeeld","clear":"Wissen","hint":"Eén naam per regel","undo":"Ongedaan maken","print":"Afdrukken","column":"Kies de kolom met namen","skip":"De eerste rij is een koptekst","all":"Alle cellen","apply":"Toepassen","cancel":"Annuleren","privacy":"De namen worden alleen in deze browser verwerkt.","totalWeight":"Totaal gewicht","nav":"Gewogen rad","title":"Gewogen rad met instelbare kansen","intro":"Geef elke keuze een gewicht of plak twee kolommen uit Excel. Het rad laat per keuze de grootte van het vak en de kans zien.","item":"Keuze","weight":"Gewicht","chance":"Kans","add":"Keuze toevoegen","duration":"Duur (sec.)","spin":"Draai","spinning":"Draait","history":"Trekkingen","clearHistory":"Geschiedenis wissen","invalid":"Vul een gewicht van 0 tot 10000 in met maximaal twee decimalen.","invalidName":"Gebruik 1 tot 80 tekens per keuze.","zero":"Minstens één gewicht moet groter zijn dan nul.","range":"Vul 1 tot 200 keuzes in.","nameCol":"Kolom met keuzes","weightCol":"Kolom met gewichten","same":"Alles op 1 zetten","trials":"Aantal draaien","atLeast":"Kans om minstens één keer te vallen","experiment":"Simuleer 1.000 draaien","observed":"Aantal treffers","winner":"Uitslag","save":"Rad opslaan","load":"Rad openen","badFile":"Kies een bestand met een gewogen rad dat je hier hebt opgeslagen.","confirm":"De geschiedenis van de trekkingen wissen?","labels":["Quiz","Lezen","Tekenen"],"setup":"Geef de quiz 5 delen, lezen 3 en tekenen 2. Van de 10 delen neemt de quiz precies de helft in. De kans per draai is dus 50%. De gewichten hoeven samen geen 100 te zijn. Met gewicht nul sla je een keuze tijdelijk over.","fair":"Kopieer de kolommen met keuzes en gewichten uit Excel. Sla de bovenste rij over als er koppen in staan. Heb je alleen keuzes, geef ze dan allemaal gewicht 1. Bij gelijke namen staat het rijnummer. Als het rad stilstaat, wijst de pijl bovenaan het winnende vak aan. De geschiedenis bewaart de kans van die draai.","learn":"Bij gelijke instellingen is de kans om de quiz drie keer achter elkaar te missen 0,5 × 0,5 × 0,5, ofwel 12,5%. De kans op minstens één quiz in die drie draaien is dus 87,5%. De simulatie telt 1.000 nieuwe draaien en houdt je eigen trekkingen apart.","append":"Toevoegen aan de huidige lijst","sheetRow":"Rij {n}","sameColumn":"Kies verschillende kolommen voor namen en gewichten.","excludeWin":"Deze winnaar uitsluiten","excluded":"Uitgesloten van volgende rondes","review":"Kansen bekijken"}</script>
 <script src="/assets/js/random.js?v=f5b04def19"></script>
 <script src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script type="application/json" id="rp-directory">{"labels":{"search":"Zoek een hulpmiddel","empty":"Geen resultaten. Probeer een ander woord.","events":"Evenementen en lessen","find":"Keuzehulp","odds":"Winkans berekenen","schedule":"Draaiboek loting","records":"Prijsuitreiking","pairs":"Wisselende duo’s","time":"Toernooiduur","balance":"Teambalans","qr":"QR-poster maken"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Rad van fortuin met namen","luckydraw":"Willekeurige getallen","ladder":"Ladderloting","team-generator":"Teams maken","coinflip":"Kop of munt","dice":"Online dobbelsteen gooien","seating-chart":"Plattegrond voor de klas maken","bracket-maker":"Toernooischema maken","round-robin":"Competitieschema en ranglijst maken","bingo-card-generator":"Bingokaarten maken en nummers trekken","presentation-order":"Presentatievolgorde loten met timer","weighted-wheel":"Gewogen rad met instelbare kansen","classroom-jobs":"Maak een rooster voor klassendienst","group-stage":"Poules loten en een wedstrijdschema maken","raffle-tickets":"Genummerde lootjes met afscheurstrook maken en afdrukken","team-scoreboard":"Online scorebord voor teams met quiztimer","find":"Welke loting past bij je groep?","odds":"Winkans bij een loting berekenen en eerlijke spelregels afspreken","schedule":"Tijdschema en checklist voor een loterij","records":"Winnaarslijst en prijsuitreiking","pairs":"Willekeurige duo’s maken in de klas","time":"Hoelang duurt een knock-outtoernooi of competitie?","balance":"Teambalans controleren en spelers ruilen","qr":"Handleidingen en QR-posters voor lessen en evenementen","party":"Knikkerloting Groepen loten Eendenrace Volgorde loten Vlaggenrace Knikkerbaan met namen","yes-no-wheel":"Ja-nee-rad met gelijke kansen en de optie Misschien Ja of nee","number-wheel":"Getallenrad van 1 tot 100 met eigen bereik Getallen","food-wheel":"Wat eten we vandaag? Draai aan het rad Eten 5 dagen","student-picker":"Een leerling kiezen op naam of nummer Leerlingen Afwezig","color-wheel":"Kleurenrad met HEX- en RGB-codes Kleuren","country-wheel":"Landenrad met 195 landen per werelddeel Landen","challenge-wheel":"Opdrachtenrad · 36 opdrachten, gebaren en tekenraadsels Opdrachten"},"wheels":{"yes-no-wheel":"Ja-nee-rad","number-wheel":"Rad met willekeurige getallen","food-wheel":"Wat eten we vandaag?","student-picker":"Willekeurige leerling kiezen","color-wheel":"Kleurenrad","country-wheel":"Landenrad","challenge-wheel":"Opdrachtenrad"},"wheelGroup":"Meer wielen"}</script><script src="/assets/js/pick-core.js?v=95a9b6acbe"></script>
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
-<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=d063a79180"></script>
+<script src="/assets/js/weighted-engine.js?v=522bcebc82"></script>
+<script src="/assets/js/wheel-invite.js?v=8245004ab1"></script>
+<script src="/assets/js/wheel-design.js?v=c297a1ba9b"></script>
+<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Winnaars beheren" data-href="/nl/guides/winner-records/#records" data-blocked="Sta siteopslag toe om de uitslag over te zetten." data-limit="Controleer de codes en kolommen. Maximaal 20.000 regels."></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=948880035e"></script>
 </body></html>

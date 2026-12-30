@@ -438,7 +438,7 @@ const ladderUi = parseUiMap(ladderJs);
 const ladderApply = parseApplyMappings(extractFunctionBody(ladderJs, 'applyI18n'), ladderUi);
 
 const lottoJs = fs.readFileSync(path.join(ROOT, 'assets/js/lotto.js'), 'utf8');
-const lottoI18n = evalI18nFromSnippet(extractBetween(lottoJs, 'const i18n =', 'const localeNames ='));
+const lottoI18n = require('../assets/js/number-copy.json');
 const lottoUi = parseUiMap(lottoJs);
 const lottoApply = parseApplyMappings(extractFunctionBody(lottoJs, 'applyI18n'), lottoUi);
 

@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=7195c925f4"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>当選者名簿と景品の受取管理表 | Randomly Pick</title>
   <meta name="description" content="ルーレット、番号抽選、最終バスの結果を取り込むか、Excelから参加コードを貼り付けます。抽選回ごとに景品と受取状況を記録できます。" />
@@ -45,7 +45,7 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 <meta property="og:title" content="当選者名簿と景品の受取管理表 | Randomly Pick">
@@ -62,7 +62,7 @@
 <div class="gp-summary" aria-live="polite"><span>保留 <b id="rec-n0">0</b></span><span>受取済み <b id="rec-n1">0</b></span><span>返答なし <b id="rec-n2">0</b></span></div>
 <details id="rec-edit" open>
 <summary>記録を追加</summary>
-<p id="rec-info">1行にコードを1つ入力します。Excelからコードと景品の2列、またはここで保存した表の5列をまとめて貼り付けられます。</p>
+<p id="rec-info">1行にコードを1つ入力するか、Excelからコードと景品の2列を貼り付けます。ルーレットのCSVやここで保存したExcelファイルは、見出しを含めて全列をコピーしてください。</p>
 <textarea rows="3" id="rec-data" dir="auto" aria-label="記録を追加" aria-describedby="rec-info" spellcheck="false" autocomplete="off" placeholder="A007&#10;A012&#10;A004"></textarea>
 <div class="gp-actions"><label><input id="rec-skip" type="checkbox">先頭行は見出し</label><button type="button" id="rec-paste">Excelから貼り付け</button><button type="button" id="rec-example">例を試す</button><button type="button" id="rec-add" class="gp-primary">適用</button></div>
 </details>
@@ -81,23 +81,18 @@
 <div class="gp-actions" id="rec-footer"><button type="button" id="rec-clear">クリア</button><button type="button" id="rec-undo">元に戻す</button></div>
 <p class="gp-tip">返答がない場合は元の記録を残し、次の回に補欠当選者を追加します。ページを離れる前に保存してください。</p>
 </section>
-<script type="application/json" id="rec-copy">{"send":"当選記録を管理","title":"当選者名簿と景品の受取管理表","intro":"ルーレット、番号抽選、最終バスの結果を取り込むか、Excelから参加コードを貼り付けます。抽選回ごとに景品と受取状況を記録できます。","prize":"景品","claim":"受取状況","pending":"保留","paid":"受取済み","miss":"返答なし","add":"記録を追加","format":"1行にコードを1つ入力します。Excelからコードと景品の2列、またはここで保存した表の5列をまとめて貼り付けられます。","error":"列とコードを確認してください。最大20,000件までです。","search":"コードまたは景品を検索","all":"すべて","prev":"前へ","next":"次へ","del":"削除","dup":"重複コード","sample":"例を試す","empty":"表示する記録はありません。","export":"全件をExcelで保存","tip":"返答がない場合は元の記録を残し、次の回に補欠当選者を追加します。ページを離れる前に保存してください。","sign":"受取サイン","blocked":"記録を引き継げませんでした。言語を変更する前にExcelに保存してください。","filtered":"絞り込み結果をExcelで保存","line":"{n}行目を確認","print":"印刷","headers":["回","参加コード","抽選時刻","景品","受取状況"],"states":["保留","受取済み","返答なし"],"books":[{"headers":["회차","참가 코드","추첨 시각","경품","수령 상태"],"states":["대기","수령 완료","미응답"]},{"headers":["Round","Entry code","Draw time","Prize","Collection"],"states":["Pending","Collected","No reply"]},{"headers":["轮次","参与编号","抽奖时间","奖品","领取状态"],"states":["待领取","已领取","未回复"]},{"headers":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"states":["待領取","已領取","未回覆"]},{"headers":["Ronda","Código","Hora","Premio","Entrega"],"states":["Pendiente","Entregado","Sin respuesta"]},{"headers":["Rodada","Código","Horário","Prêmio","Entrega"],"states":["Pendente","Entregue","Sem resposta"]},{"headers":["Tour","Code de participation","Heure","Lot","Remise"],"states":["En attente","Remis","Sans réponse"]},{"headers":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"states":["Offen","Abgeholt","Keine Antwort"]},{"headers":["Turno","Codice","Ora","Premio","Consegna"],"states":["In attesa","Consegnato","Nessuna risposta"]},{"headers":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"states":["Open","Opgehaald","Geen reactie"]},{"headers":["الجولة","رمز المشاركة","الوقت","الجائزة","حالة التسليم"],"states":["قيد الانتظار","تم الاستلام","لا رد"]},{"headers":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"states":["बाकी","मिल गया","जवाब नहीं"]},{"headers":["Раунд","Код участника","Время","Приз","Выдача"],"states":["Ожидает","Получен","Нет ответа"]},{"headers":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"states":["Menunggu","Diterima","Tanpa balasan"]},{"headers":["Tur","Katılım kodu","Saat","Ödül","Teslim"],"states":["Bekliyor","Teslim edildi","Yanıt yok"]},{"headers":["Lượt","Mã tham gia","Giờ","Phần thưởng","Nhận quà"],"states":["Đang chờ","Đã nhận","Chưa phản hồi"]},{"headers":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"states":["รอรับ","รับแล้ว","ไม่ตอบกลับ"]}]}</script>
+<script type="application/json" id="rec-copy">{"send":"当選記録を管理","title":"当選者名簿と景品の受取管理表","intro":"ルーレット、番号抽選、最終バスの結果を取り込むか、Excelから参加コードを貼り付けます。抽選回ごとに景品と受取状況を記録できます。","prize":"景品","claim":"受取状況","pending":"保留","paid":"受取済み","miss":"返答なし","add":"記録を追加","format":"1行にコードを1つ入力するか、Excelからコードと景品の2列を貼り付けます。ルーレットのCSVやここで保存したExcelファイルは、見出しを含めて全列をコピーしてください。","error":"列とコードを確認してください。最大20,000件までです。","search":"コードまたは景品を検索","all":"すべて","prev":"前へ","next":"次へ","del":"削除","dup":"重複コード","sample":"例を試す","empty":"表示する記録はありません。","export":"全件をExcelで保存","tip":"返答がない場合は元の記録を残し、次の回に補欠当選者を追加します。ページを離れる前に保存してください。","sign":"受取サイン","blocked":"記録を引き継げませんでした。言語を変更する前にExcelに保存してください。","filtered":"絞り込み結果をExcelで保存","line":"{n}行目を確認","print":"印刷","headers":["回","参加コード","抽選時刻","景品","受取状況"],"states":["保留","受取済み","返答なし"],"wheelHeaders":[["순번",["참가자","항목","명단"],"시각","경품"],["#",["Entries","Choices","Class list"],"Time","Prize"],["#",["参加者リスト","項目","名簿"],"時刻","景品"],["#",["参与者名单","选项","学生名单"],"时间","奖品"],["#",["參與者名單","選項","學生名單"],"時間","獎品"],["#",["Participantes","Opciones","Lista de clase"],"Hora","Premio"],["#",["Participantes","Opções","Turma"],"Hora","Prêmio"],["#",["Participants","Choix","Élèves"],"Heure","Lot"],["#",["Teilnehmer","Auswahl","Klassenliste"],"Uhrzeit","Preis"],["#",["Partecipanti","Opzioni","Classe"],"Ora","Premio"],["#",["Deelnemers","Keuzes","Klaslijst"],"Tijd","Prijs"],["#",["المشاركون","الخيارات","قائمة الصف"],"الوقت","الجائزة"],["#",["प्रतिभागी सूची","विकल्प","कक्षा सूची"],"समय","पुरस्कार"],["#",["Участники","Варианты","Список класса"],"Время","Приз"],["#",["Peserta","Pilihan","Daftar siswa"],"Waktu","Hadiah"],["#",["Katılımcılar","Seçenekler","Sınıf listesi"],"Saat","Ödül"],["#",["Người tham gia","Lựa chọn","Danh sách lớp"],"Thời gian","Phần thưởng"],["#",["ผู้เข้าร่วม","ตัวเลือก","รายชื่อ"],"เวลา","รางวัล"]],"books":[{"headers":["회차","참가 코드","추첨 시각","경품","수령 상태"],"states":["대기","수령 완료","미응답"]},{"headers":["Round","Entry code","Draw time","Prize","Collection"],"states":["Pending","Collected","No reply"]},{"headers":["轮次","参与编号","抽奖时间","奖品","领取状态"],"states":["待领取","已领取","未回复"]},{"headers":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"states":["待領取","已領取","未回覆"]},{"headers":["Ronda","Código","Hora","Premio","Entrega"],"states":["Pendiente","Entregado","Sin respuesta"]},{"headers":["Rodada","Código","Horário","Prêmio","Entrega"],"states":["Pendente","Entregue","Sem resposta"]},{"headers":["Tour","Code de participation","Heure","Lot","Remise"],"states":["En attente","Remis","Sans réponse"]},{"headers":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"states":["Offen","Abgeholt","Keine Antwort"]},{"headers":["Turno","Codice","Ora","Premio","Consegna"],"states":["In attesa","Consegnato","Nessuna risposta"]},{"headers":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"states":["Open","Opgehaald","Geen reactie"]},{"headers":["الجولة","رمز المشاركة","الوقت","الجائزة","حالة التسليم"],"states":["قيد الانتظار","تم الاستلام","لا رد"]},{"headers":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"states":["बाकी","मिल गया","जवाब नहीं"]},{"headers":["Раунд","Код участника","Время","Приз","Выдача"],"states":["Ожидает","Получен","Нет ответа"]},{"headers":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"states":["Menunggu","Diterima","Tanpa balasan"]},{"headers":["Tur","Katılım kodu","Saat","Ödül","Teslim"],"states":["Bekliyor","Teslim edildi","Yanıt yok"]},{"headers":["Lượt","Mã tham gia","Giờ","Phần thưởng","Nhận quà"],"states":["Đang chờ","Đã nhận","Chưa phản hồi"]},{"headers":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"states":["รอรับ","รับแล้ว","ไม่ตอบกลับ"]}]}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script defer src="/assets/js/record-sheet.js?v=5fd69d0d4d"></script>
-<script defer src="/assets/js/pick-records.js?v=4d39f26852"></script><!--/practice-panel-->
-      <p>当選ログがあると、複数ラウンドの抽選後でも異議対応、引き継ぎ、後追い確認を落ち着いて処理できます。</p>
-
-      <h2>確認ポイント</h2>
-      <ul>
-        <li>誰がいつ当選したか、どのルールで進行したかを一緒に残します。</li>
-        <li>CSV やテキスト保存は記憶よりも後で検証しやすいです。</li>
-        <li>後続ラウンドで当選者を除外する運営ほど記録の価値が上がります。</li>
-      </ul>
-
-      <h2>Randomly Pick で使う時の見方</h2>
-      <p>抽選が終わるたびに結果をその場で保存しておくと、後で再構成する無駄を避けられます。</p>
-
+<script defer src="/assets/js/record-sheet.js?v=3b14f0bcbc"></script>
+<script defer src="/assets/js/pick-records.js?v=ef31421386"></script><!--/practice-panel-->
+      <h2>賞品<bdi>B</bdi>に2人分の記録があるのはなぜ？</h2>
+      <p>空の記録表で「<strong>例を試す</strong>」を押してください。<bdi>A007</bdi>は賞品<bdi>A</bdi>を受け取りました。賞品<bdi>B</bdi>の当選者<bdi>A012</bdi>から連絡がなかったため、「<strong>返答なし</strong>」のまま残し、次の回に繰り上げ当選者<bdi>A004</bdi>を追加した例です。</p>
+      <h2>受付に未受け取りの分だけ渡す</h2>
+      <p><bdi>B</bdi>を検索し、「<strong>保留</strong>」を選ぶと<bdi>A004</bdi>だけが残ります。「<strong>絞り込み結果をExcelで保存</strong>」でこの1件を保存し、受付に渡してください。賞品を渡したら<bdi>A004</bdi>を「<strong>受取済み</strong>」に変更します。絞り込みを解除すると、元の記録も確認できます。</p>
+      <h2>ルーレットのQRコードで当選者もわかりますか？</h2>
+      <p>QRコードを開くと新たにルーレットを回せます。当選履歴は含まれません。1件だけ発表する場合は、結果画像にイベント名と当選コードを載せるかどうかを別々に選べます。</p>
+      <p>下のCSVには抽選回、参加コード、時刻だけが入っています。見出しを含めて3列を空の表に貼り付けると、3件とも「<strong>保留</strong>」になります。</p>
       <section class="guide-lab" data-lab="winner-records"><h2>抽選記録の例</h2><p>公開用の記録には参加コードを使い、連絡先との対応表は別に保管します。</p><table><tr><th><bdi>回</bdi></th><th><bdi>参加コード</bdi></th><th><bdi>抽選時刻</bdi></th></tr><tr><td><bdi>1</bdi></td><td><bdi>A007</bdi></td><td><bdi>14:00:05</bdi></td></tr><tr><td><bdi>2</bdi></td><td><bdi>A012</bdi></td><td><bdi>14:00:22</bdi></td></tr><tr><td><bdi>3</bdi></td><td><bdi>A004</bdi></td><td><bdi>14:00:41</bdi></td></tr></table><a download="draw-example.csv" href="data:text/csv;charset=utf-8,%EF%BB%BF%E5%9B%9E%2C%E5%8F%82%E5%8A%A0%E3%82%B3%E3%83%BC%E3%83%89%2C%E6%8A%BD%E9%81%B8%E6%99%82%E5%88%BB%0D%0A1%2CA007%2C14%3A00%3A05%0D%0A2%2CA012%2C14%3A00%3A22%0D%0A3%2CA004%2C14%3A00%3A41%0D%0A">CSVの例を保存 ↓</a></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 

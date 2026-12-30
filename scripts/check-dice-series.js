@@ -120,6 +120,15 @@ async function verify(){
     assert.ok(S.csv(reroll).includes('2 / [5] / [5]'));
     assert.ok(Buffer.from(await write(reroll).arrayBuffer()).toString('utf8').includes('2 / [5] / [5]'));
     for(const key of ['quick','skip','sound','hold','release','reroll'])assert.ok(dict.play[key]?.trim(),lang+' '+key);
+    const plurals=new Intl.PluralRules(lang);
+    const counts=new Set();
+    for(let n=1;n<=12;n++){
+      const key=plurals.select(n);
+      const form=dict.play.count[key]||dict.play.count.other;
+      assert.equal(form.split('{n}').length,2,lang+' '+key);
+      counts.add(form.replace('{n}',String(n)));
+    }
+    assert.equal(counts.size,12,lang+' mobile count options');
     assert.ok(page.includes('2d6') && page.includes('3d6') && page.includes('[5]') && page.includes(dict.play.hold));
     const csv=S.csv(sh);
     assert.equal(csv.split('\r\n').length,4);

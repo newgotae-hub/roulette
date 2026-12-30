@@ -126,12 +126,14 @@ function choices(wheel,lang,source){
   const index=routes.indexOf(wheel.slug)-2;
   const guide=wheel.slug==='number-wheel'?numberGuide:wheel.slug==='yes-no-wheel'?binaryGuide:null;
   const example=guide?guide[1]:examples[index];
-  const copy=guide||wheel.clock?JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0]):null;
+  const presets=wheel.week||wheel.clock;
+  const copy=guide||presets?JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0]):null;
   const apply=copy?.applyLabel;
   return '<section class="wc-examples" data-adsense-content="wheel" data-ad-after><h2>'+esc(guide?guide[0]:searchTitles[index]||wheel.name)+'</h2>'+
     (wheel.colors?'<button type="button" hidden id="wc-color-from-list" aria-controls="wc-spectrum" aria-haspopup="dialog">'+esc(catalog[lang].spectrum[0])+'</button><output id="wc-list-status" aria-atomic="true" role="status"></output>':'')+
     (example?'<p>'+esc(example)+'</p>':'')+
     (wheel.week?'<p>'+esc(catalog[lang].weekExample)+'</p>':'')+
+    (presets?'<ul id="wc-presets" role="list">':'')+
     (guide?quickChoices(wheel,lang,copy):wheel.titles.map((title,i)=>{
       const list=wheel.sets[i], summary=wheel.exclude;
       const preview=summary?[list[0],list[1],list[2],'…',list.at(-1)]:list;
@@ -146,11 +148,10 @@ function choices(wheel,lang,source){
       if(wheel.slug==='country-wheel'&&!i||wheel.slug==='food-wheel'&&list.length>=12||wheel.clock&&!i)return '';
       const summaryTitle=wheel.week?title.replace(/ \(6\)$/,''):title;
       const info='<details'+(wheel.colors?' open':'')+'><summary>'+esc(summaryTitle)+' <bdi>('+list.length+')</bdi></summary><div class="'+(wheel.colors?'wc-colors':'wc-set')+'">'+preview.map(option).join(wheel.colors?'':' · ')+'</div></details>';
-      if(!wheel.clock&&!wheel.week)return info;
-      const apply=JSON.parse(source.split('id="rp-copy">')[1].split('</script>')[0]).applyLabel;
-      return '<div class="wc-clue">'+info+'<button type="button" hidden data-wc-apply="'+i+'" aria-label="'+
-        esc(apply+' · '+title)+'">'+esc(apply)+'</button></div>';
-    }).join(''))+'<p>'+esc(ui[10])+'</p></section>';
+      if(!presets)return info;
+      return '<li class="wc-clue">'+info+'<button type="button" hidden aria-controls="participant-list" data-wc-apply="'+i+'" aria-label="'+
+        esc(apply+' · '+title)+'">'+esc(apply)+'</button></li>';
+    }).join(''))+(presets?'</ul>':'')+'<p>'+esc(ui[10])+'</p></section>';
 }
 // Keep the full roster reference within reach without repeating it before
 // the actual tool examples. The ad anchor is outside the disclosure.
@@ -170,7 +171,7 @@ function build(page,lang,write,meta){
   // These pages share the home template. Set document direction so dialogs
   // appended to body and lists outside main follow the Arabic reading order.
   if(lang==='ar')page=page.replace(/<html lang="ar"(?![^>]*\bdir=)/,'<html lang="ar" dir="rtl"');
-  const clean=page.replace(/<!--wheels-->[\s\S]*?<!--\/wheels-->/g,'');
+  const clean=require('./wheel-custom').strip(page).replace(/<!--wheels-->[\s\S]*?<!--\/wheels-->/g,'');
   const home=clean.match(/<h1\b[^>]*>([^<]+)/)[1];
   function make(selected){
     const w=wheels[selected],slug=w?.slug;
@@ -233,13 +234,13 @@ function build(page,lang,write,meta){
       });
       assert(h.includes('rel="canonical" href="'+url+'"'),url);
     }
-    const data={ui,modes,terms,wheel:w,lang,saveImage:catalog[lang].saveImage,shelf:catalog[lang].shelf,presetPrivacy:w?catalog[lang].presetPrivacy:undefined,embed:asset('/assets/wheels/'+lang+'.html')+'#'+(slug||'names')};
+    const data={ui,modes,terms,wheel:w,lang,saveImage:catalog[lang].saveImage,picture:catalog[lang].picture,shelf:catalog[lang].shelf,presetPrivacy:w?catalog[lang].presetPrivacy:undefined,embed:asset('/assets/wheels/'+lang+'.html')+'#'+(slug||'names')};
     const controls=toolbar(lang,wheels,selected,home);
     h=h.replace('</head>',tag('<link rel="stylesheet" href="'+asset('/assets/css/wheel-library.css')+'">')+'</head>')
       .replace('<section id="roulette"',s=>tag(controls)+s)
       .replace('<script src="/assets/js/pick-wheel.js',s=>tag('<script type="application/json" id="wc-data">'+json(data)+'</script><script src="'+asset('/assets/js/wheel-library.js')+'"></script>')+s);
     assert(h.includes('id="wc-tools"')&&h.includes('id="wc-data"'));
-    return h;
+    return require('./wheel-custom').add(h,lang,slug);
   }
   widget(lang,wheels,clean);
   wheels.forEach((w,i)=>write(base+w.slug+'/',make(i)));

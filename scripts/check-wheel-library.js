@@ -20,6 +20,19 @@ function data(html,id){
     const a=lib.indexOf(start),b=lib.indexOf(end,a+1);
     A.ok(a>=0&&b>a,start);return lib.slice(a,b);
   };
+  // Both missing means a new name. All other comparisons must include
+  // style as well as payload, even for writes in the same millisecond.
+  const same=require('node:vm').runInNewContext(between('    const current=(a,b)=>', '    function changed(')+'\ncurrent');
+  const saved={title:'Class A',list:'A,B',updated:101,appearance:{background:1}};
+  A.equal(same(undefined,undefined),true);
+  A.equal(same(undefined,saved),false);
+  A.equal(same(saved,undefined),false);
+  A.equal(same(saved,JSON.parse(JSON.stringify(saved))),true);
+  A.equal(same({...saved,appearance:undefined},{...saved,appearance:undefined}),true);
+  for(const change of [{title:'Class B'},{list:'B,A'},{updated:102},{appearance:{background:2}}]){
+    A.equal(same(saved,{...saved,...change}),false);
+  }
+  A.equal(lib.match(/if\(!current\(/g)?.length,3,'open, delete and overwrite all check the version');
   const w={sets:[[1,2],[1,2,3],[4,5,6]].map(list=>list.map(String)),exclude:false};
   const roster={dataset:{}};
   let names=[];
@@ -41,6 +54,33 @@ function data(html,id){
     A.equal(flow.pristine(),false);A.equal(flow.shared(),0);A.equal(roster.dataset.example,undefined);
   }
 }
+// Build a share draft directly from a saved wheel, without the active editor,
+// then check that private labels and stored draw records cannot be inherited.
+{
+  const source=read('assets/js/wheel-design.js'),RPWheelFile=require('../assets/js/wheel-file');
+  const a=source.indexOf('  function shareSaved('),b=source.indexOf('  function edit(',a);
+  A.ok(a>0&&b>a);
+  const RPInvite=require('../assets/js/wheel-invite');
+  let draft=null;
+  const share=require('node:vm').runInNewContext(source.slice(a,b)+'\nshareSaved',{RPWheelFile,RPInvite,edit:v=>draft=v});
+  const names=['05','A B','05'],settings={seconds:5,palette:3,duplicates:true,exclude:false};
+  const list=RPWheelFile.pack({names,settings,history:[{name:'A B',time:'09:40'}]},true);
+  const style={heading:false,tone:2,background:1,confetti:false};
+  const hidden='Private filing label';
+  for(const appearance of [undefined,style,{...style,heading:1},{...style,heading:true,tone:9},{...style,heading:true}]){
+    const ok=()=>true,changed=()=>{};
+    share({title:hidden,list,appearance},ok,changed);
+    A.deepEqual(draft.names,names);A.deepEqual(draft.settings,settings);
+    A.equal(draft.stillCurrent,ok);A.equal(draft.onStale,changed);
+    A.ok(!('history' in draft)&&!JSON.stringify(draft).includes('09:40'));
+    const visible=appearance?.heading===true&&appearance.tone===2;
+    A.equal(draft.prefs.title,visible?hidden:'');
+    const payload={...draft.prefs,names:draft.names,settings:draft.settings};
+    A.equal(RPInvite.decode(RPInvite.encode(payload,true)).title,visible?hidden:'');
+    const privateDraft=RPInvite.decode(RPInvite.encode(payload,false));
+    A.equal(privateDraft.title,'');A.deepEqual(privateDraft.names,[]);
+  }
+}
 let count=0,sets=0;
 const widgetJS=read('assets/js/wheel-embed.js');
 A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer)\b/.test(widgetJS));
@@ -56,6 +96,12 @@ A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMess
 const planner=read('assets/js/wheel-week.js');
 new (require('node:vm').Script)(planner);
 A.ok(!/\b(?:fetch|XMLHttpRequest|localStorage|sessionStorage|sendBeacon|postMessage|gtag|dataLayer|Math\.random)\b/.test(planner));
+// A failed wheel request must not break independent tools or static guidance.
+for(const script of [challenge,planner]){
+  const absent=['participant-list','spin-button','rp-award','rp-round','rp-step','rp-step-winner'];
+  const missing={document:{getElementById:id=>absent.includes(id)?null:{}}};
+  new (require('node:vm').Script)(script).runInNewContext(missing);
+}
 const share=read('assets/js/pick-share.js'),router=read('assets/js/pick-language.js');
 const stamps=JSON.parse(share.split('/* qr-versions */')[1].split('/* /qr-versions */')[0]);
 A.ok(router.includes(asset('/assets/js/pick-share.js')));
@@ -85,7 +131,8 @@ for(const lang of ALL_LOCALES){
     A.equal(config.embed,asset(frame)+'#'+(suffix||'names'));
     A.deepEqual(config.terms,words[lang].terms);
     A.equal(config.saveImage,words[lang].saveImage);A.match(config.saveImage,/PNG/);
-    A.deepEqual(config.shelf,words[lang].shelf);A.ok(config.shelf.length===3&&config.shelf.every(s=>s.trim()));
+    A.deepEqual(config.picture,words[lang].picture);A.ok(config.picture.length===3&&config.picture.every(s=>s.trim()));
+    A.deepEqual(config.shelf,words[lang].shelf);A.ok(config.shelf.length===4&&config.shelf.every(s=>s.trim()));
     A.equal(config.lang,lang);A.ok(codes['/'+(suffix?suffix+'/':'')]);
     for(const name of ['wheel-library','pick-wheel','wheel-file']){
       A.ok(html.includes(asset('/assets/js/'+name+'.js')),route+' '+name);

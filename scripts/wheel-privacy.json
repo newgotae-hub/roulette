@@ -1,0 +1,362 @@
+{
+  "ko": {
+    "notice": "추첨은 브라우저에서 처리합니다. 제목과 항목은 직접 포함하기로 선택한 경우에만 공유 링크와 QR 코드에 담깁니다. 링크를 받은 사람은 내용을 보고 다시 공유할 수 있습니다. 개인정보는 넣지 마세요. 당첨 내역은 링크에 담기지 않습니다.",
+    "embed": "삽입 코드는 기본 룰렛만 표시합니다. 직접 입력한 항목과 당첨 내역은 포함하지 않습니다.",
+    "guide": [
+      "룰렛 링크와 QR 코드 만들기",
+      "{edit}에서 ‘{titleLabel}’과 ‘{items}’ 중 보낼 내용을 체크하고 ‘{link}’를 누르세요.",
+      "가중치도 그대로 전달됩니다. 두 항목의 가중치가 2와 1이면 첫 번째가 뽑힐 확률은 두 번째의 두 배입니다.",
+      "당첨 내역은 전송되지 않습니다."
+    ],
+    "tips": {
+      "home": "행사 제목만 보내면 받는 사람이 자기 명단을 넣을 수 있어요.",
+      "yes-no-wheel": "질문은 제목에 적으세요. 예와 아니오를 한 번씩 넣으면 반반입니다.",
+      "number-wheel": "4번을 빼고 뽑으려면 1~10에서 4를 지운 다음 남은 번호를 보내세요.",
+      "food-wheel": "점심 메뉴를 보낼 때는 오늘 주문할 수 있는 음식만 남기세요.",
+      "student-picker": "학생 이름 대신 출석번호를 넣고 결석한 번호는 빼세요.",
+      "color-wheel": "같은 색 목록을 받아도 각자 돌리면 다른 색이 나올 수 있어요.",
+      "country-wheel": "아시아 퀴즈라면 먼저 아시아를 고르고 해당 국가 목록을 보내세요.",
+      "challenge-wheel": "조마다 같은 제시어를 쓰려면 단어를 뽑아 룰렛에 넣은 뒤 공유하세요."
+    }
+  },
+  "en": {
+    "notice": "Draws run in your browser. The link and QR code include the title and entries only if you choose to share them. Anyone with the link can view and reshare its contents. Leave out personal details. The link never includes draw history.",
+    "embed": "The embed code shows only the default wheel. It leaves out your entries and draw history.",
+    "guide": [
+      "Share a wheel by link or QR code",
+      "Open {edit}, tick “{titleLabel}”, “{items}” or both, then select “{link}”.",
+      "Entries keep their weights. With just two entries weighted 2 and 1, the recipient gets the same odds of ⅔ and ⅓.",
+      "The link leaves out previous results."
+    ],
+    "tips": {
+      "home": "Share just the event title so each host can add their own names.",
+      "yes-no-wheel": "Put the question in the title. One Yes and one No give each answer a 50% chance.",
+      "number-wheel": "If ticket 4 is missing, start with 1–10, delete 4 and send the remaining numbers.",
+      "food-wheel": "When picking lunch, keep only dishes you can order today.",
+      "student-picker": "Use seat numbers instead of student names and remove absentees before sharing.",
+      "color-wheel": "Everyone gets the same palette, but each spin can land on a different color.",
+      "country-wheel": "For a quiz on Asia, select Asia first and share that list of countries.",
+      "challenge-wheel": "To give every team the same prompts, draw the words and put them on the wheel before sharing."
+    }
+  },
+  "ja": {
+    "notice": "抽選はブラウザ内で行います。タイトルと項目は、共有する設定を選んだ場合に限り、リンクとQRコードに含まれます。リンクを受け取った人は内容を確認し、再共有できます。個人情報は入力しないでください。当選履歴はリンクに含まれません。",
+    "embed": "埋め込みコードで表示されるのは初期設定のルーレットだけです。入力した項目と当選履歴は含まれません。",
+    "guide": [
+      "ルーレットのリンクとQRコードを作る",
+      "{edit}で「{titleLabel}」「{items}」のうち送りたいものにチェックを入れ、「{link}」を押します。",
+      "項目の重みも引き継がれます。2つの項目の重みが2と1なら、相手の画面でも当たる確率はそれぞれ3分の2と3分の1です。",
+      "抽選履歴は含まれません。"
+    ],
+    "tips": {
+      "home": "イベント名だけを送ると、受け取った人が自分の名簿を使えます。",
+      "yes-no-wheel": "質問をタイトルに入力します。「はい」と「いいえ」が1つずつなら確率は半々です。",
+      "number-wheel": "4番が欠番なら、1〜10から4を削除し、残りの番号を送ります。",
+      "food-wheel": "ランチを決めるときは、今日注文できるメニューだけを残します。",
+      "student-picker": "氏名の代わりに出席番号を使い、欠席者の番号を外してから送ります。",
+      "color-wheel": "同じ色の一覧を共有しても、回すたびに違う色が出ることがあります。",
+      "country-wheel": "アジアの国名クイズなら、先にアジアを選んでから国の一覧を送ります。",
+      "challenge-wheel": "全チームで同じお題を使うには、単語を引いてルーレットに入れてから共有します。"
+    }
+  },
+  "zh-cn": {
+    "notice": "抽奖在浏览器中进行。只有你主动选择分享标题和选项时，分享链接和二维码才会包含这些内容。收到链接的人可以查看并转发其中的内容。请勿填写个人信息。链接不包含中奖记录。",
+    "embed": "嵌入代码仅显示默认转盘，不包含你输入的选项和中奖记录。",
+    "guide": [
+      "生成转盘链接和二维码",
+      "打开{edit}，按需勾选“{titleLabel}”和“{items}”，再点“{link}”。",
+      "选项会保留权重。如果只有两项，权重分别为2和1，对方抽中的概率也分别是三分之二和三分之一。",
+      "链接不包含抽取记录。"
+    ],
+    "tips": {
+      "home": "只分享活动标题，收到链接的人就可以填入自己的名单。",
+      "yes-no-wheel": "把问题写在标题里。“是”和“否”各放一项，概率就各占一半。",
+      "number-wheel": "如果缺了4号，先选1到10，删掉4，再发送剩余号码。",
+      "food-wheel": "选午餐时，只保留今天能点到的菜。",
+      "student-picker": "用座号代替姓名，分享前先删掉缺席同学的号码。",
+      "color-wheel": "大家可以用同一组颜色，每次转出的颜色却可能不同。",
+      "country-wheel": "做亚洲国家知识问答时，先选亚洲，再分享国家列表。",
+      "challenge-wheel": "要让各队拿到相同的题目，先抽词并放进转盘，再分享。"
+    }
+  },
+  "zh-tw": {
+    "notice": "抽獎在瀏覽器中進行。只有你主動選擇分享標題和選項時，分享連結和 QR Code 才會包含這些內容。收到連結的人可以查看內容並再次分享。請勿填入個人資料。連結不包含中獎紀錄。",
+    "embed": "嵌入程式碼只會顯示預設轉盤，不包含你輸入的選項和中獎紀錄。",
+    "guide": [
+      "建立轉盤連結和 QR Code",
+      "開啟{edit}，勾選「{titleLabel}」和「{items}」中想分享的內容，再按「{link}」。",
+      "分享的選項會保留權重。如果只有兩項，權重分別為2和1，對方抽中的機率也分別是三分之二和三分之一。",
+      "連結不含抽選紀錄。"
+    ],
+    "tips": {
+      "home": "只分享活動標題，收到連結的人就能填入自己的名單。",
+      "yes-no-wheel": "把問題寫在標題裡。「是」和「否」各放一項，機率各半。",
+      "number-wheel": "如果缺了4號，先選1到10，刪除4，再傳送剩下的號碼。",
+      "food-wheel": "選午餐時，只留下今天點得到的餐點。",
+      "student-picker": "用座號代替姓名，分享前先移除缺席同學的座號。",
+      "color-wheel": "大家使用同一組顏色，每次轉出的顏色仍可能不同。",
+      "country-wheel": "要玩亞洲國家問答，先選亞洲，再分享國家清單。",
+      "challenge-wheel": "要讓各隊拿到相同的題目，先抽詞並放進轉盤，再分享。"
+    }
+  },
+  "es": {
+    "notice": "El sorteo se realiza en tu navegador. El enlace y el código QR solo incluyen el título y las opciones si eliges compartirlos. Quien tenga el enlace puede ver y volver a compartir su contenido. No incluyas datos personales. El enlace no incluye el historial de sorteos.",
+    "embed": "El código de inserción solo muestra la ruleta predeterminada. No incluye las opciones que has añadido ni el historial de sorteos.",
+    "guide": [
+      "Compartir la ruleta por enlace o código QR",
+      "En {edit}, marca lo que quieras enviar, «{titleLabel}», «{items}» o ambos, y pulsa «{link}».",
+      "Los pesos se conservan. Si solo hay dos opciones con pesos 2 y 1, quien reciba la ruleta tendrá las mismas probabilidades de ⅔ y ⅓.",
+      "El historial de resultados no se comparte."
+    ],
+    "tips": {
+      "home": "Envía solo el título del evento para que cada persona añada su propia lista.",
+      "yes-no-wheel": "Escribe la pregunta en el título. Con un sí y un no, cada respuesta tiene un 50 % de probabilidad.",
+      "number-wheel": "Si falta el boleto 4, elige del 1 al 10, borra el 4 y envía los números restantes.",
+      "food-wheel": "Para elegir el almuerzo, deja solo los platos que se puedan pedir hoy.",
+      "student-picker": "Usa números de lista en vez de nombres y quita los de quienes faltan hoy.",
+      "color-wheel": "Con la misma paleta, a cada persona le puede tocar un color distinto.",
+      "country-wheel": "Para un concurso sobre Asia, elige Asia y comparte la lista de países.",
+      "challenge-wheel": "Si todos los equipos van a usar las mismas palabras, sácalas y pásalas a la ruleta antes de compartirla."
+    }
+  },
+  "fr": {
+    "notice": "Le tirage se fait dans votre navigateur. Le lien et le code QR n’incluent le titre et les options que si vous choisissez de les partager. Toute personne ayant le lien peut en voir et en repartager le contenu. N’ajoutez aucune donnée personnelle. Le lien ne contient pas l’historique des tirages.",
+    "embed": "Le code d’intégration affiche uniquement la roue par défaut. Il exclut les options saisies et l’historique des tirages.",
+    "guide": [
+      "Partager la roue par lien ou QR code",
+      "Dans {edit}, cochez « {titleLabel} », « {items} » ou les deux, puis choisissez « {link} ».",
+      "Les poids sont conservés. Si les deux seules options ont des poids de 2 et 1, les probabilités restent de ⅔ et ⅓ pour le destinataire.",
+      "Le lien ne contient pas les résultats précédents."
+    ],
+    "tips": {
+      "home": "Envoyez uniquement le titre de l’événement pour que chacun puisse ajouter sa propre liste.",
+      "yes-no-wheel": "Inscrivez la question dans le titre. Avec un oui et un non, chaque réponse a une chance sur deux de sortir.",
+      "number-wheel": "Si le billet 4 manque, partez de la série de 1 à 10, retirez le 4 et envoyez les numéros restants.",
+      "food-wheel": "Pour choisir le déjeuner, ne gardez que les plats disponibles aujourd’hui.",
+      "student-picker": "Remplacez les noms par des numéros et retirez ceux des élèves absents.",
+      "color-wheel": "Avec la même palette, chacun peut tomber sur une couleur différente.",
+      "country-wheel": "Pour un quiz sur l’Asie, sélectionnez l’Asie avant de partager la liste des pays.",
+      "challenge-wheel": "Pour donner les mêmes mots à chaque équipe, tirez-les et placez-les sur la roue avant de la partager."
+    }
+  },
+  "de": {
+    "notice": "Die Ziehung läuft in deinem Browser. Link und QR-Code enthalten Titel und Einträge nur, wenn du sie ausdrücklich teilst. Wer den Link hat, kann den Inhalt sehen und weitergeben. Lass persönliche Daten weg. Der Link enthält keine früheren Ziehungsergebnisse.",
+    "embed": "Der Einbettungscode zeigt nur das Standardrad. Deine Einträge und bisherigen Ziehungsergebnisse sind nicht enthalten.",
+    "guide": [
+      "Glücksrad per Link oder QR-Code teilen",
+      "Öffne {edit}, markiere „{titleLabel}“, „{items}“ oder beides und wähle „{link}“.",
+      "Die Gewichte bleiben erhalten. Bei genau zwei Einträgen mit den Gewichten 2 und 1 liegen die Chancen auch nach dem Teilen bei ⅔ und ⅓.",
+      "Frühere Ergebnisse werden nicht mitgeschickt."
+    ],
+    "tips": {
+      "home": "Teile nur den Titel der Veranstaltung, damit alle ihre eigene Liste eintragen können.",
+      "yes-no-wheel": "Schreib die Frage in den Titel. Mit je einem Feld für Ja und Nein liegt die Chance für jede Antwort bei 50 %.",
+      "number-wheel": "Fehlt Los 4, wähle 1 bis 10, lösche die 4 und teile die übrigen Nummern.",
+      "food-wheel": "Lass für die Mittagspause nur Gerichte auf dem Rad, die heute bestellbar sind.",
+      "student-picker": "Verwende Platznummern statt Namen und entferne die Nummern der fehlenden Kinder.",
+      "color-wheel": "Bei derselben Farbauswahl kann jede Drehung eine andere Farbe ergeben.",
+      "country-wheel": "Für ein Asienquiz wählst du zuerst Asien aus und teilst dann die Länderliste.",
+      "challenge-wheel": "Für dieselben Begriffe in allen Teams ziehst du die Wörter und übernimmst sie vor dem Teilen ins Rad."
+    }
+  },
+  "pt-br": {
+    "notice": "O sorteio é feito no seu navegador. O link e o código QR só incluem o título e as opções se você escolher compartilhá-los. Quem receber o link poderá ver e compartilhar o conteúdo com outras pessoas. Não inclua dados pessoais. O histórico de sorteios fica fora do link.",
+    "embed": "O código de incorporação mostra apenas a roleta padrão. Ele não inclui as opções que você digitou nem o histórico de sorteios.",
+    "guide": [
+      "Compartilhar a roleta por link ou QR Code",
+      "Em {edit}, marque “{titleLabel}”, “{items}” ou as duas opções e toque em “{link}”.",
+      "Os pesos acompanham as opções. Com apenas duas opções de pesos 2 e 1, as chances continuam sendo ⅔ e ⅓ para quem recebe a roleta.",
+      "O link não inclui os resultados anteriores."
+    ],
+    "tips": {
+      "home": "Envie só o título do evento para cada pessoa montar a própria lista.",
+      "yes-no-wheel": "Escreva a pergunta no título. Com um sim e um não, cada resposta tem 50% de chance.",
+      "number-wheel": "Se faltar o bilhete 4, escolha de 1 a 10, apague o 4 e envie os números restantes.",
+      "food-wheel": "Para escolher o almoço, deixe só os pratos disponíveis hoje.",
+      "student-picker": "Use números da chamada em vez de nomes e retire os de quem faltou.",
+      "color-wheel": "Mesmo com a mesma paleta, cada pessoa pode sortear uma cor diferente.",
+      "country-wheel": "Para um quiz sobre a Ásia, selecione a Ásia e compartilhe a lista de países.",
+      "challenge-wheel": "Para todas as equipes usarem as mesmas palavras, sorteie as palavras e coloque-as na roleta antes de compartilhar."
+    }
+  },
+  "hi": {
+    "notice": "ड्रॉ आपके ब्राउज़र में होता है। शीर्षक और विकल्प लिंक और QR कोड में तभी जुड़ते हैं जब आप उन्हें साझा करना चुनते हैं। लिंक पाने वाला कोई भी व्यक्ति सामग्री देख सकता है और आगे साझा कर सकता है। निजी जानकारी न डालें। लिंक में ड्रॉ का इतिहास शामिल नहीं होता।",
+    "embed": "एम्बेड कोड सिर्फ़ डिफ़ॉल्ट पहिया दिखाता है। इसमें आपके दर्ज किए गए विकल्प या ड्रॉ का इतिहास शामिल नहीं होता।",
+    "guide": [
+      "पहिए का लिंक और QR कोड बनाएँ",
+      "{edit} खोलें। “{titleLabel}” और “{items}” में से जो भेजना है उसे चुनें और “{link}” दबाएँ।",
+      "विकल्पों के साथ उनके भार भी जाते हैं। अगर दो ही विकल्प हैं और उनके भार 2 और 1 हैं, तो पाने वाले के लिए भी उनकी संभावनाएँ ⅔ और ⅓ रहेंगी।",
+      "पुराने नतीजे लिंक में शामिल नहीं होते।"
+    ],
+    "tips": {
+      "home": "सिर्फ़ कार्यक्रम का शीर्षक भेजें ताकि हर कोई अपनी सूची डाल सके।",
+      "yes-no-wheel": "सवाल को शीर्षक में लिखें। हाँ और नहीं एक-एक बार रखें तो दोनों की संभावना बराबर होगी।",
+      "number-wheel": "अगर टिकट नंबर 4 नहीं है, तो 1 से 10 चुनें, 4 हटाएँ और बाकी नंबर भेजें।",
+      "food-wheel": "दोपहर के खाने के लिए वही व्यंजन रखें जो आज मँगाए जा सकते हैं।",
+      "student-picker": "नाम की जगह रोल नंबर डालें और जो छात्र आज नहीं आए हैं उनके नंबर हटा दें।",
+      "color-wheel": "रंगों की सूची एक होने पर भी हर बार अलग रंग निकल सकता है।",
+      "country-wheel": "एशिया पर क्विज़ के लिए पहले एशिया चुनें और फिर देशों की सूची भेजें।",
+      "challenge-wheel": "सभी टीमों को एक जैसे शब्द देने के लिए पहले शब्द निकालें, उन्हें पहिए पर डालें और फिर पहिया साझा करें।"
+    }
+  },
+  "ar": {
+    "notice": "يُجرى السحب في متصفحك. لا يُدرج العنوان والخيارات في رابط المشاركة ورمز QR إلا إذا اخترت مشاركتها. يمكن لأي شخص يتلقى الرابط الاطلاع على المحتوى وإعادة مشاركته. لا تُدخل بيانات شخصية. لا يتضمن الرابط سجلّ نتائج السحب.",
+    "embed": "يعرض رمز التضمين العجلة الافتراضية فقط. ولا يتضمن الخيارات التي أدخلتها أو سجلّ نتائج السحب.",
+    "guide": [
+      "مشاركة العجلة برابط أو رمز QR",
+      "افتح {edit} وحدّد ما تريد إرساله من «{titleLabel}» و«{items}»، ثم اضغط «{link}».",
+      "تنتقل الأوزان مع الخيارات. إذا كان هناك خياران فقط بوزنين ٢ و١، تبقى فرصة الأول ثلثين وفرصة الثاني ثلثًا عند من تصله العجلة.",
+      "لا يشمل الرابط نتائج السحوبات السابقة."
+    ],
+    "tips": {
+      "home": "أرسل عنوان الفعالية وحده ليضيف كل شخص قائمته الخاصة.",
+      "yes-no-wheel": "اكتب السؤال في العنوان. إذا أضفت «نعم» و«لا» مرة واحدة لكل منهما، تساوت فرصتا الإجابة.",
+      "number-wheel": "إذا كانت التذكرة ٤ مفقودة، فاختر الأرقام من ١ إلى ١٠ واحذف ٤ ثم أرسل الباقي.",
+      "food-wheel": "لاختيار الغداء، أبقِ فقط على الأطباق المتاحة اليوم.",
+      "student-picker": "استخدم أرقام الطلاب بدلًا من أسمائهم واحذف أرقام الغائبين.",
+      "color-wheel": "قد يظهر لكل شخص لون مختلف حتى لو استخدم الجميع قائمة الألوان نفسها.",
+      "country-wheel": "لمسابقة عن آسيا، اختر آسيا أولًا ثم شارك قائمة الدول.",
+      "challenge-wheel": "ليحصل كل فريق على الكلمات نفسها، اسحب الكلمات وأضفها إلى العجلة قبل مشاركتها."
+    }
+  },
+  "ru": {
+    "notice": "Розыгрыш проходит в браузере. Название и варианты попадут в ссылку и QR-код, только если вы решите ими поделиться. Любой, кто получит ссылку, сможет увидеть её содержимое и переслать его другим. Не добавляйте личные данные. История розыгрышей в ссылку не входит.",
+    "embed": "Код для вставки показывает только стандартное колесо без введённых вами вариантов и истории розыгрышей.",
+    "guide": [
+      "Ссылка и QR-код для колеса",
+      "Откройте {edit}, отметьте «{titleLabel}», «{items}» или оба пункта и нажмите «{link}».",
+      "Веса сохраняются. Если вариантов всего два, а их веса равны 2 и 1, у получателя шансы тоже составят ⅔ и ⅓.",
+      "Ссылка не содержит прошлых результатов."
+    ],
+    "tips": {
+      "home": "Отправьте только название мероприятия, чтобы каждый мог добавить свой список.",
+      "yes-no-wheel": "Впишите вопрос в заголовок. Если добавить «Да» и «Нет» по одному разу, шансы будут равны.",
+      "number-wheel": "Если нет билета № 4, выберите числа от 1 до 10, удалите 4 и отправьте остальные номера.",
+      "food-wheel": "Для выбора обеда оставьте только те блюда, которые можно заказать сегодня.",
+      "student-picker": "Вместо имён укажите номера по журналу и уберите номера отсутствующих учеников.",
+      "color-wheel": "Даже с одной и той же палитрой каждому может выпасть свой цвет.",
+      "country-wheel": "Для викторины об Азии сначала выберите Азию, затем отправьте список стран.",
+      "challenge-wheel": "Чтобы у команд были одинаковые задания, выберите случайные слова и перенесите их на колесо до отправки ссылки."
+    }
+  },
+  "id": {
+    "notice": "Pengundian dilakukan di browser Anda. Judul dan pilihan hanya disertakan dalam tautan dan kode QR jika Anda memilih untuk membagikannya. Siapa pun yang menerima tautan dapat melihat dan membagikan kembali isinya. Jangan masukkan data pribadi. Riwayat undian tidak disertakan dalam tautan.",
+    "embed": "Kode sematan hanya menampilkan roda bawaan, tanpa pilihan yang Anda masukkan atau riwayat undian.",
+    "guide": [
+      "Bagikan roda lewat tautan atau kode QR",
+      "Buka {edit}, centang “{titleLabel}”, “{items}”, atau keduanya, lalu pilih “{link}”.",
+      "Bobot setiap pilihan ikut terkirim. Jika hanya ada dua pilihan dengan bobot 2 dan 1, peluangnya tetap ⅔ dan ⅓ bagi penerima.",
+      "Tautan tidak memuat riwayat undian."
+    ],
+    "tips": {
+      "home": "Kirim judul acara saja agar tiap penerima bisa memasukkan daftar sendiri.",
+      "yes-no-wheel": "Tulis pertanyaan sebagai judul. Jika Ya dan Tidak masing-masing muncul sekali, peluangnya sama besar.",
+      "number-wheel": "Jika tiket nomor 4 tidak ada, pilih 1 hingga 10, hapus 4, lalu kirim nomor yang tersisa.",
+      "food-wheel": "Untuk memilih makan siang, sisakan menu yang bisa dipesan hari ini.",
+      "student-picker": "Gunakan nomor absen sebagai pengganti nama dan hapus nomor siswa yang tidak hadir.",
+      "color-wheel": "Meski paletnya sama, tiap putaran bisa menghasilkan warna yang berbeda.",
+      "country-wheel": "Untuk kuis tentang Asia, pilih Asia lalu bagikan daftar negaranya.",
+      "challenge-wheel": "Agar semua tim mendapat kata yang sama, undi kata lalu masukkan ke roda sebelum membagikannya."
+    }
+  },
+  "tr": {
+    "notice": "Çekiliş tarayıcınızda yapılır. Başlık ve seçenekler yalnızca bunları paylaşmayı seçerseniz bağlantıya ve QR koduna eklenir. Bağlantıyı alan herkes içeriği görebilir ve yeniden paylaşabilir. Kişisel bilgi eklemeyin. Çekiliş geçmişi bağlantıya dahil edilmez.",
+    "embed": "Yerleştirme kodu yalnızca varsayılan çarkı gösterir. Girdiğiniz seçenekler ve çekiliş geçmişi dahil edilmez.",
+    "guide": [
+      "Çarkı bağlantıyla veya QR koduyla paylaşma",
+      "{edit} bölümünde “{titleLabel}” ve “{items}” seçeneklerinden göndermek istediklerinizi işaretleyip “{link}” düğmesine basın.",
+      "Seçeneklerin ağırlıkları korunur. Yalnızca iki seçenek varsa ve ağırlıkları 2 ve 1 ise alıcı için de olasılıklar ⅔ ve ⅓ olur.",
+      "Önceki sonuçlar bağlantıda yer almaz."
+    ],
+    "tips": {
+      "home": "Yalnızca etkinlik başlığını gönderirseniz herkes kendi listesini ekleyebilir.",
+      "yes-no-wheel": "Soruyu başlığa yazın. Evet ve Hayır seçeneklerini birer kez eklerseniz şansları eşit olur.",
+      "number-wheel": "4 numaralı bilet yoksa 1 ile 10 arasını seçin, 4’ü silin ve kalan numaraları gönderin.",
+      "food-wheel": "Öğle yemeği için yalnızca bugün sipariş edebileceğiniz yemekleri bırakın.",
+      "student-picker": "İsim yerine öğrenci numaralarını kullanın ve gelmeyenlerin numaralarını çıkarın.",
+      "color-wheel": "Aynı renk listesiyle bile her çevirmede farklı bir renk çıkabilir.",
+      "country-wheel": "Asya konulu bir bilgi yarışması için önce Asya’yı seçin, sonra ülke listesini paylaşın.",
+      "challenge-wheel": "Her takıma aynı kelimeleri vermek için önce kelimeleri çekip çarka ekleyin, sonra çarkı paylaşın."
+    }
+  },
+  "it": {
+    "notice": "L’estrazione avviene nel browser. Il link e il codice QR includono il titolo e le voci solo se scegli di condividerli. Chiunque riceva il link può vederne il contenuto e condividerlo a sua volta. Non inserire dati personali. Il link non include la cronologia delle estrazioni.",
+    "embed": "Il codice di incorporamento mostra solo la ruota predefinita. Non include le voci inserite né la cronologia delle estrazioni.",
+    "guide": [
+      "Condividere la ruota con un link o un codice QR",
+      "Apri {edit}, seleziona «{titleLabel}», «{items}» o entrambi e premi «{link}».",
+      "Le voci mantengono i loro pesi. Con due sole voci di peso 2 e 1, le probabilità restano ⅔ e ⅓ anche per chi riceve la ruota.",
+      "Il link non contiene i risultati precedenti."
+    ],
+    "tips": {
+      "home": "Invia solo il titolo dell’evento per consentire a ciascuno di inserire il proprio elenco.",
+      "yes-no-wheel": "Scrivi la domanda nel titolo. Con un sì e un no, ogni risposta ha il 50% di probabilità di uscire.",
+      "number-wheel": "Se manca il biglietto 4, scegli da 1 a 10, elimina il 4 e invia i numeri rimasti.",
+      "food-wheel": "Per decidere cosa mangiare a pranzo, lascia solo i piatti disponibili oggi.",
+      "student-picker": "Usa i numeri del registro al posto dei nomi ed escludi quelli degli assenti.",
+      "color-wheel": "Anche con la stessa tavolozza ogni giro può dare un colore diverso.",
+      "country-wheel": "Per un quiz sull’Asia, seleziona prima l’Asia e poi condividi l’elenco dei paesi.",
+      "challenge-wheel": "Per dare a tutte le squadre le stesse parole, estraile e aggiungile alla ruota prima di condividerla."
+    }
+  },
+  "vi": {
+    "notice": "Việc quay số diễn ra trong trình duyệt. Liên kết và mã QR chỉ chứa tiêu đề và các mục khi bạn chọn chia sẻ chúng. Bất kỳ ai nhận được liên kết đều có thể xem và chia sẻ lại nội dung. Đừng nhập thông tin cá nhân. Liên kết không chứa lịch sử trúng thưởng.",
+    "embed": "Mã nhúng chỉ hiển thị vòng quay mặc định, không bao gồm các mục bạn đã nhập hay lịch sử trúng thưởng.",
+    "guide": [
+      "Chia sẻ vòng quay bằng liên kết hoặc mã QR",
+      "Mở {edit}, đánh dấu phần muốn gửi trong hai mục “{titleLabel}” và “{items}”, rồi nhấn “{link}”.",
+      "Các mục vẫn giữ nguyên trọng số. Nếu chỉ có hai mục với trọng số 2 và 1, xác suất của người nhận vẫn là ⅔ và ⅓.",
+      "Liên kết không chứa kết quả trước đó."
+    ],
+    "tips": {
+      "home": "Chỉ gửi tên sự kiện để người nhận tự nhập danh sách của mình.",
+      "yes-no-wheel": "Viết câu hỏi vào tiêu đề. Nếu Có và Không mỗi đáp án xuất hiện một lần thì cơ hội là như nhau.",
+      "number-wheel": "Nếu thiếu vé số 4, hãy chọn từ 1 đến 10, xóa số 4 rồi gửi các số còn lại.",
+      "food-wheel": "Khi chọn món ăn trưa, chỉ giữ lại những món có thể đặt hôm nay.",
+      "student-picker": "Dùng số thứ tự thay cho tên học sinh và bỏ số của những em vắng mặt.",
+      "color-wheel": "Dù dùng chung bảng màu, mỗi lượt quay vẫn có thể ra một màu khác nhau.",
+      "country-wheel": "Để đố vui về châu Á, hãy chọn châu Á rồi chia sẻ danh sách quốc gia.",
+      "challenge-wheel": "Để các đội nhận cùng một bộ từ, hãy bốc từ và đưa vào vòng quay trước khi chia sẻ."
+    }
+  },
+  "th": {
+    "notice": "การสุ่มทำในเบราว์เซอร์ของคุณ ลิงก์และคิวอาร์โค้ดจะมีชื่อวงล้อและรายการก็ต่อเมื่อคุณเลือกแชร์ข้อมูลเหล่านี้ ผู้ที่ได้รับลิงก์สามารถดูเนื้อหาและแชร์ต่อได้ อย่าใส่ข้อมูลส่วนบุคคล ลิงก์จะไม่มีประวัติผู้ชนะ",
+    "embed": "โค้ดฝังจะแสดงเฉพาะวงล้อเริ่มต้น โดยไม่มีรายการที่คุณกรอกหรือประวัติผู้ชนะ",
+    "guide": [
+      "แชร์วงล้อด้วยลิงก์หรือคิวอาร์โค้ด",
+      "เปิด {edit} แล้วติ๊ก “{titleLabel}” หรือ “{items}” หรือทั้งสองช่อง จากนั้นกด “{link}”",
+      "น้ำหนักของแต่ละตัวเลือกจะถูกส่งไปด้วย ถ้ามีเพียงสองตัวเลือกที่มีน้ำหนัก 2 และ 1 โอกาสที่ผู้รับจะสุ่มได้ยังคงเป็น ⅔ และ ⅓ ตามลำดับ",
+      "ลิงก์จะไม่รวมผลการสุ่มครั้งก่อน"
+    ],
+    "tips": {
+      "home": "ส่งเฉพาะชื่องานเพื่อให้ผู้รับใส่รายชื่อของตัวเองได้",
+      "yes-no-wheel": "ใส่คำถามเป็นชื่อวงล้อ ถ้ามีช่องใช่กับไม่ใช่อย่างละหนึ่งช่อง โอกาสจะเท่ากัน",
+      "number-wheel": "ถ้าไม่มีบัตรเลข 4 ให้เลือก 1 ถึง 10 ลบเลข 4 แล้วส่งเลขที่เหลือ",
+      "food-wheel": "ถ้าจะสุ่มมื้อกลางวัน ให้เหลือเฉพาะเมนูที่สั่งได้วันนี้",
+      "student-picker": "ใช้เลขที่แทนชื่อนักเรียน แล้วลบเลขที่ของคนที่ขาดเรียนออก",
+      "color-wheel": "แม้ใช้ชุดสีเดียวกัน แต่ละครั้งอาจหมุนได้คนละสี",
+      "country-wheel": "ถ้าจะทายชื่อประเทศในเอเชีย ให้เลือกเอเชียก่อนแล้วแชร์รายชื่อประเทศ",
+      "challenge-wheel": "ถ้าต้องการให้ทุกทีมได้คำชุดเดียวกัน ให้สุ่มคำแล้วใส่ในวงล้อก่อนแชร์"
+    }
+  },
+  "nl": {
+    "notice": "De trekking vindt plaats in je browser. De link en de QR-code bevatten de titel en opties alleen als je ervoor kiest die te delen. Iedereen met de link kan de inhoud bekijken en verder delen. Laat persoonsgegevens weg. De link bevat geen eerdere uitslagen.",
+    "embed": "De insluitcode toont alleen het standaardrad, zonder de opties die je hebt ingevoerd of eerdere uitslagen.",
+    "guide": [
+      "Deel het rad via een link of QR-code",
+      "Open {edit}, vink ‘{titleLabel}’, ‘{items}’ of beide aan en kies ‘{link}’.",
+      "De gewichten blijven behouden. Bij twee opties met gewichten 2 en 1 blijven de kansen ook voor de ontvanger ⅔ en ⅓.",
+      "De link bevat geen eerdere uitslagen."
+    ],
+    "tips": {
+      "home": "Deel alleen de titel van het evenement zodat iedereen een eigen lijst kan invullen.",
+      "yes-no-wheel": "Zet de vraag in de titel. Met één keer ja en één keer nee heeft elk antwoord 50% kans.",
+      "number-wheel": "Ontbreekt lot 4? Kies 1 tot en met 10, verwijder 4 en stuur de overige nummers.",
+      "food-wheel": "Laat voor de lunch alleen gerechten op het rad staan die je vandaag kunt bestellen.",
+      "student-picker": "Gebruik nummers in plaats van namen en verwijder de nummers van afwezige leerlingen.",
+      "color-wheel": "Iedereen krijgt hetzelfde kleurenpalet, maar elke draai kan een andere kleur opleveren.",
+      "country-wheel": "Kies voor een quiz over Azië eerst Azië en deel dan de landenlijst.",
+      "challenge-wheel": "Wil je dat alle teams dezelfde woorden krijgen? Trek de woorden en zet ze op het rad voordat je het deelt."
+    }
+  }
+}

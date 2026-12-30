@@ -5,8 +5,15 @@
   const rtl=wheel.closest('main')?.dir==='rtl'||document.documentElement.dir==='rtl';
   const ctx=wheel.getContext('2d'),duration=$('ww-duration'),times=$('ww-times');
   const colors=['#263c5c','#b6c9e0','#d7e7de','#9fa9c3','#e9d9bd','#536f8f','#a5cfc4','#e0e5ed'];
-  const color=(i,n)=>colors[i>0&&i===n-1&&i%colors.length===0?2:i%colors.length];
-  const ink=c=>[colors[0],colors[5]].includes(c)?'#fff':'#18283c';
+  const palettes=[colors,
+    ['#25495f','#91ddd5','#c6dee5','#78b9cd','#d2ebdf','#336864','#abd4e8','#b3e1ce'],
+    ['#333963','#a0b8f8','#dae1ff','#aeb1e0','#ede3fa','#51528a','#baa9e8','#d7cbfa'],
+    ['#6e392e','#f6b68b','#ffe0a2','#eca697','#f5cbaf','#814d47','#f7d6ad','#fac7b7'],
+    ['#4e3e6e','#efc0cc','#c6d5ff','#81d4c1','#f4d48b','#555691','#f0ad99','#b6dafa']
+  ];
+  let palette=0;
+  const color=(i,n,theme=palette)=>palettes[theme][i>0&&i===n-1&&i%8===0?2:i%8];
+  const ink=c=>[palettes[palette][0],palettes[palette][5]].includes(c)?'#fff':'#18283c';
   const sample=()=>t.labels.map((name,i)=>({name,weight:['5','3','2'][i]}));
   const fmt=new Intl.NumberFormat(document.documentElement.lang,{style:'percent',maximumFractionDigits:2});
   function pct(n){
@@ -20,7 +27,7 @@
   const inputs=()=>Array.from(rows.children,row=>({name:row.querySelector('.ww-label').value,weight:row.querySelector('.ww-weight').value}));
   const snapshot=()=>({rows:inputs(),duration:Number(duration.value),history:history.slice()});
   function checkpoint(){
-    checkpoints.push({...snapshot(),example,landed});
+    checkpoints.push({...snapshot(),example,landed,heading:window.RPWheelDesign?.title});
     if(checkpoints.length>25)checkpoints.shift();
   }
   const exclude=$('ww-exclude');
@@ -156,6 +163,7 @@
     document.querySelector('.ww-results').inert=on;
     spin.disabled=on||!model.total||history.length>=W.maxHistory;
     $('ww-small-spin').disabled=spin.disabled;
+    for(const control of document.querySelectorAll('#wd-open,#wd-how'))control.disabled=on;
     $('ww-undo').disabled=!checkpoints.length;
     $('ww-run').disabled=on||!model.total;
     $('ww-add').disabled=rows.children.length>=W.limit;
@@ -230,6 +238,7 @@
     return row;
   }
   function replace(values,isSample=false){
+    if(isSample||!values.length)window.RPWheelDesign?.clearTitle();
     example=isSample;
     rows.replaceChildren(...values.map(line));
     preview();
@@ -314,7 +323,12 @@
     requestAnimationFrame(frame);
   }
   spin.onclick=$('ww-small-spin').onclick=turn;
-  $('ww-undo').onclick=()=>{if(checkpoints.length)restore(checkpoints.pop())};
+  $('ww-undo').onclick=()=>{
+    if(!checkpoints.length)return;
+    const item=checkpoints.pop();restore(item);
+    if(item.visual)window.RPWheelDesign?.applyVisual?.(item.visual);
+    window.RPWheelDesign?.restoreTitle(item.heading);
+  };
   $('ww-clear').onclick=()=>{checkpoint();replace([])};
   $('ww-clear-draws').onclick=()=>E.confirmChange(history.length>0,()=>{
     checkpoint();history=[];landed=null;historyTable();announce();lock(false);
@@ -330,7 +344,7 @@
   $('ww-run').onclick=()=>{observed=W.experiment(model,1000,RLTRandom.index);renderStats()};
   const dialog=$('ww-choose'),nameCol=$('ww-name-col'),weightCol=$('ww-weight-col'),skip=$('ww-skip'),bulk=$('ww-bulk');
   const append=$('ww-append'),help=$('ww-help');
-  let data=[];
+  let data=[],pasted=false;
   function importPlan(){
     const a=Number(nameCol.value),b=Number(weightCol.value);
     if(!data.length)return {};
@@ -339,29 +353,54 @@
     const lines=[],values=W.importRows(data,a,b,skip.checked,lines);
     if(!values.length||current.length+values.length>W.limit)return {error:t.range};
     const next=current.concat(values);
-    const problem=W.compile(next).errors[0];
+    const compiled=W.compile(next),problem=compiled.errors[0];
     if(problem){
       const source=lines[problem.i-current.length];
       const label=source?t.sheetRow.replace('{n}',source)+' · ':problem.i!=null?t.item+' '+(problem.i+1)+' · ':'';
       return {error:label+t[problem.key]};
     }
-    return {next};
+    return {next,model:compiled};
   }
+  const review=$('ww-review'),reviewPanel=$('ww-probabilities');
+  function resetReview(){
+    review.hidden=reviewPanel.hidden=true;
+    review.setAttribute('aria-expanded','false');
+    reviewPanel.replaceChildren();
+  }
+  function renderReview(plan){
+    // Derive the preview from the exact rows that Apply will commit, including
+    // the old rows when appending. Do not clone unselected spreadsheet fields.
+    if(!plan.next||!window.RPWheelDesign?.weightedTable)return resetReview();
+    review.hidden=false;
+    if(reviewPanel.hidden)return;
+    reviewPanel.replaceChildren(window.RPWheelDesign.weightedTable(plan.next,plan.model));
+  }
+  review.onclick=()=>{
+    const open=reviewPanel.hidden;
+    reviewPanel.hidden=!open;
+    review.setAttribute('aria-expanded',String(open));
+    if(open){
+      renderReview(importPlan());
+      // Keep the review toggle, table and Apply button together on short screens.
+      dialog.scrollTop=Math.max(0,review.getBoundingClientRect().top-dialog.getBoundingClientRect().top+dialog.scrollTop-8);
+    }else reviewPanel.replaceChildren();
+  };
   function showImportSize(){
-    const {next,error}=importPlan();
+    const plan=importPlan(),{next,error}=plan;
     $('ww-apply').disabled=!next;
-    help.textContent=error||(next?t.item+' · '+next.length:'');
+    help.textContent=error||(next?t.item+' · '+next.length.toLocaleString(document.documentElement.lang):'');
     help.classList.toggle('ww-invalid',!!error);
+    renderReview(plan);
   }
   // An identifier can look just like a weight. Give explicit counts priority,
   // and leave IDs out of automatic weighting even when all of them are numbers.
   function suggestColumns(data,width,t){
     const fields=(data[0]||[]).map(value=>value.trim().replace(/\s+/g,' ').replace(/^AĞIRLIK$/u,'Ağırlık').toLocaleLowerCase());
     const common=/^(?:항목|이름|성명|팀명|학생명|선택지|이벤트|항목명|참가자|name|full name|student name|participant|player|team|choice|entry|label|item|option|名前|氏名|項目|选项|選項|姓名|名字|ชื่อ|ชื่อ-นามสกุล|nombre|nom|nome|naam|имя|الاسم|اسم|नाम|nama|ad|ad soyad|tên|họ và tên)$/iu;
-    const weight=/^(?:가중치|무게|비율|확률|개수|응모(?:권)?\s*수|응모\s*횟수|티켓\s*수|weights?|ratio|probability|tickets|ticket count|entries|number of (?:entries|tickets)|重み|比率|応募口数|权重|權重|抽奖次数|抽獎次數|peso|poids|gewicht|вес|الوزن|भार|bobot|ağırlık|trọng số|น้ำหนัก|número de boletos|nombre de tickets|anzahl der lose|número de bilhetes|numero di biglietti|aantal loten|количество билетов|عدد التذاكر|टिकटों की संख्या|jumlah tiket|bilet sayısı|số lượng vé|จำนวนบัตร)$/iu;
     const identifier=/^(번호|(?:응모권?|추첨|티켓|출석|참가|수험|접수|학생)\s*번호|학번|응모권|티켓|number|id|student id|roll no\.?|roll number|no\.?|(?:ticket|entry|student) (?:id|number|no\.?|#)|ticket|番号|抽選番号|编号|編號|抽奖编号|抽獎編號|número(?: de boleto| de entrada| do bilhete)?|numéro(?: du billet)?|nummer|losnummer|lotnummer|numero(?: del biglietto)?|номер(?: билета)?|رقم(?: التذكرة)?|संख्या|टिकट नंबर|nomor(?: tiket)?|numara|bilet numarası|số(?: vé)?|หมายเลข(?:บัตร)?)$/iu;
-    const a=fields.findIndex(v=>v===t.item.toLocaleLowerCase()||common.test(v));
-    const b=fields.findIndex(v=>v===t.weight.toLocaleLowerCase()||weight.test(v));
+    const person=W.personColumn(data[0]||[]);
+    const a=person>=0?person:fields.findIndex(v=>v===t.item.toLocaleLowerCase()||common.test(v));
+    const b=W.weightColumn(data[0]||[],v=>v.toLocaleLowerCase()===t.weight.toLocaleLowerCase()||/^(?:무게|개수|tickets|entries)$/iu.test(v));
     const id=fields.findIndex(v=>identifier.test(v));
     const skipFirst=(a!==-1||b!==-1||id!==-1)&&data.length>1;
     const sample=data.slice(skipFirst?1:0,12);
@@ -369,7 +408,9 @@
     const numeric=i=>sample.some(row=>row[i])&&sample.every(row=>!row[i]||W.ticks(row[i])!==null);
     const candidates=col.filter(i=>i!==b&&i!==id);
     const names=a!==-1?a:candidates.find(i=>!numeric(i)&&sample.some(row=>row[i]))??candidates[0]??col.find(i=>i!==b)??0;
-    const weights=b!==-1&&b!==names?b:width===2&&id===-1?1-names:-1;
+    // In a headed sheet the other column might be a grade, age or score.
+    // Keep the quick two-column mapping for raw label/number pairs only.
+    const weights=b!==-1&&b!==names?b:width===2&&!skipFirst&&id===-1?1-names:-1;
     return {names,weights,skipFirst,col};
   }
   function mapSheet(){
@@ -388,18 +429,30 @@
     if(busy||dialog.open)return;
     append.checked=false;
     append.parentElement.hidden=example||!rows.children.length;
-    bulk.value=text;mapSheet();dialog.showModal();
+    resetReview();
+    pasted=!!text.trim();
+    bulk.value=text;bulk.setSelectionRange(0,0);
+    nameCol.autofocus=!!text;
+    mapSheet();dialog.showModal();
     if(!text)bulk.focus();
+    bulk.scrollTop=dialog.scrollTop=0;
   }
-  bulk.oninput=mapSheet;
+  bulk.oninput=e=>{
+    if(!bulk.value.trim())pasted=false;
+    else if(e.inputType==='insertFromPaste')pasted=true;
+    mapSheet();
+  };
   nameCol.onchange=weightCol.onchange=skip.onchange=append.onchange=showImportSize;
   $('ww-cancel').onclick=()=>dialog.close();
   $('ww-apply').onclick=()=>{
     const {next}=importPlan();
     if(!next||busy||!dialog.open)return;
-    checkpoint();dialog.close();replace(next);rows.scrollTop=0;
+    checkpoint();dialog.close();
+    if(!$('ww-append').checked)window.RPWheelDesign?.clearTitle();
+    replace(next);rows.scrollTop=0;
+    if(pasted)document.dispatchEvent(new Event('rp:wheel-paste'));
   };
-  dialog.onclose=()=>{bulk.value='';data=[];nameCol.replaceChildren();weightCol.replaceChildren()};
+  dialog.onclose=()=>{if(dialog.open)return;resetReview();bulk.value='';data=[];nameCol.replaceChildren();weightCol.replaceChildren()};
   $('ww-paste').onclick=async()=>{
     let text='';
     try{text=await navigator.clipboard.readText()}catch{}
@@ -443,16 +496,27 @@
     history.forEach((r,i)=>rows.push([i+1,r.label,r.units/100,probability(r)]));
     return rows;
   }
-  E.files({snapshot,exportRows,open:raw=>{
+  function fileSnapshot(){
+    const data=snapshot();
+    data.rows=W.fileRows(data.rows);
+    data.visual=window.RPWheelDesign?.fileVisual?.();
+    return data;
+  }
+  E.files({snapshot:fileSnapshot,exportRows,open:raw=>{
     const next=W.read(raw);if(!next||busy)return false;
-    checkpoint();restore(next);return true;
+    checkpoint();
+    if(next.visual)checkpoints.at(-1).visual=window.RPWheelDesign?.fileVisual?.();
+    window.RPWheelDesign?.clearTitle();restore(next);
+    window.RPWheelDesign?.applyVisual?.(next.visual);
+    return true;
   }});
   // Do not navigate away mid-spin: a partially rendered turn has no result yet.
   document.addEventListener('click',e=>{
     if(!busy||e.ctrlKey||e.metaKey||e.altKey||e.shiftKey||!e.target.closest('#rp-languages a[hreflang]'))return;
     e.preventDefault();e.stopPropagation();
   },true);
-  E.keepOnLocaleChange(()=>busy?null:{...snapshot(),example,landed,times:times.value});
+  E.keepOnLocaleChange(()=>busy?null:{...snapshot(),example,landed,times:times.value,
+    presentation:window.RPWheelDesign?.forLanguage()});
   const transfer=E.handoff('wheel'),fromWheel=W.read(transfer?.data),draft=E.handoff('resume')?.data;
   // Hold the source in memory. Only a history traversal to that exact entry
   // can restore its original state. Never use the return data in this editor.
@@ -485,6 +549,22 @@
   }
   restore(fromWheel||resume||{rows:sample(),example:true,duration:5,history:[]});
   if(fromWheel)document.dispatchEvent(new Event('rp:tool-handoff'));
+
+  window.RPWheelDesign?.mount({
+    palettes,color,locked:()=>busy||detail.open,
+    presentation:resume?draft.presentation:undefined,
+    read:()=>({rows:inputs(),settings:{seconds:Number(duration.value),palette}}),
+    canImport:()=>!busy&&!history.length&&!observed&&!checkpoints.length&&(example||!rows.childElementCount),
+    percent:pct,
+    setStyle:settings=>{
+      palette=settings.palette;
+      duration.value=String(settings.seconds);
+      const byRow=new Map(model.items.map((r,i)=>[r.i,color(i,model.items.length)]));
+      for(const [i,row] of Array.from(rows.children).entries())row.style.setProperty('--swatch',byRow.get(i)||'#d8dde4');
+      styleWheel();
+    },
+    applyRows:values=>{if(values.length)replace(values)}
+  });
   if(typeof ResizeObserver==='function'){
     new ResizeObserver(()=>{if(!busy)styleWheel()}).observe(wheel);
   }

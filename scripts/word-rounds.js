@@ -2,8 +2,17 @@
 
 const {esc, prefix}=require('./event-page');
 const languages=require('./word-rounds.json');
-const shareSource=require('node:fs').readFileSync(require.resolve('../assets/js/pick-share.js'),'utf8');
-const share=JSON.parse(shareSource.split('/* share-copy */')[1].split('/* /share-copy */')[0]);
+const share=require('./share-copy');
+
+function heading(id,title,lang,anchor=id){
+  const {copy,manual,copied}=share[lang];
+  const link='https://randomly-pick.com'+prefix(lang)+'challenge-wheel/#'+anchor;
+  return '<div class="wc-round-heading">'+
+    '<h2 tabindex="-1" id="'+id+'">'+esc(title)+'</h2>'+
+    '<button type="button" hidden data-copy-round aria-label="'+esc(copy+' · '+title)+'">'+esc(copy)+'</button></div>'+
+    '<input type="text" readonly hidden dir="ltr" value="'+link+'" aria-label="'+esc(manual)+'">'+
+    '<div role="status" data-copied="'+esc(copied)+'" data-manual="'+esc(manual)+'"></div>';
+}
 
 // Render every list once. The buttons use the visible text, so a worksheet,
 // a search crawler and the actual wheel all get the same set of prompts.
@@ -15,13 +24,7 @@ function section(id,title,help,sets,apply,lang){
       '<div class="wc-set">'+items+'</div></details>'+
       '<button type="button" data-round hidden aria-controls="participant-list" aria-label="'+esc(apply+' · '+label)+'">'+esc(apply)+'</button></div>';
   });
-  const {copy,manual,copied}=share[lang];
-  const link='https://randomly-pick.com'+prefix(lang)+'challenge-wheel/#'+id;
-  return '<section class="wc-round" aria-labelledby="'+id+'"><div class="wc-round-heading">'+
-    '<h2 tabindex="-1" id="'+id+'">'+esc(title)+'</h2>'+
-    '<button type="button" hidden data-copy-round aria-label="'+esc(copy+' · '+title)+'">'+esc(copy)+'</button></div>'+
-    '<input type="text" readonly hidden dir="ltr" value="'+link+'" aria-label="'+esc(manual)+'">'+
-    '<div role="status" data-copied="'+esc(copied)+'" data-manual="'+esc(manual)+'"></div>'+
+  return '<section class="wc-round" aria-labelledby="'+id+'">'+heading(id,title,lang)+
     '<p>'+esc(help)+'</p>'+rows.join('')+'</section>';
 }
 
@@ -47,11 +50,11 @@ function addRounds(html,lang,meta){
 
 function related(html,lang){
   const t=languages[lang],path=prefix(lang)+'challenge-wheel/';
-  const links=[['letters',t.letters],['charades',t.prompts]].map(([hash,label])=>
+  const links=[['letters',t.letters],['random-words',require('./word-picker.json')[lang].title],['charades',t.prompts]].map(([hash,label])=>
     '<li><a href="'+path+'#'+hash+'">'+esc(label)+'</a></li>').join('');
   const nav=/<nav class="rp-reading-links"[^>]*>[\s\S]*?<ul>/;
   if(!nav.test(html)||html.includes('href="'+path+'#letters"'))throw Error('Word game links '+lang);
   return html.replace(nav,s=>s+links);
 }
 
-module.exports={addRounds,related};
+module.exports={addRounds,related,heading};

@@ -22,7 +22,10 @@ function checkPage(lang,html,origins){
     A.ok(html.includes('value="'+canonical+'#'+id+'"'),lang+' share destination');
     for(const page of origins)A.equal(page.split('href="'+route+'#'+id+'">'+esc(t[key])+'</a>').length,2,lang+' localized link');
   }
-  A.equal(html.split('data-copy-round ').length,3);
+  A.equal(html.split('data-copy-round ').length,4);
+  const words=require('./word-picker.json')[lang];
+  A.ok(html.includes('value="'+canonical+'#random-words"'),lang+' word draw share');
+  for(const page of origins)A.equal(page.split('href="'+route+'#random-words">'+esc(words.title)+'</a>').length,2,lang+' word generator link');
   A.equal(html.split('data-round ').length,7);
   const chunk=html.split('id="wc-rounds"')[1].split('<details class="wc-reference"')[0];
   const groups=Array.from(chunk.matchAll(/<div class="wc-set">(.*?)<\/div>/g),m=>m[1]);

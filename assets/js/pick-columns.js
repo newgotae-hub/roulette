@@ -11,8 +11,8 @@
     const rows=matrix.filter(row=>row.some(Boolean));
     if(rows.length<2)return null; // A horizontal strip is also a one-click roster.
     const width=rows.reduce((w,row)=>Math.max(w,row.length),1);
-    const weighted=sheetHeader?.(rows[0]);
-    if(weighted?.name>=0)return {width,rows,column:String(weighted.name),skip:true};
+    const hint=sheetHeader?.(rows[0]);
+    if(hint?.name>=0)return {width,rows,column:String(hint.name),skip:true};
     const find=pattern=>rows[0].findIndex(cell=>pattern.test(cell));
     const named=find(names),id=find(numbers),reward=find(rewards);
     if(width===1&&Math.max(named,id,reward)<0)return null;
@@ -71,7 +71,7 @@
     if(!dlg||typeof dlg.showModal!=='function')return false;
     if(dlg.open)return true;
     const kind=field.id==='custom-list'?'tickets':field.id==='input-results'?'results':'names';
-    const data=inspect(matrix,kind,field.id==='participant-list'?window.RPWheelActions?.sheetHeader:null);
+    const data=inspect(matrix,kind,field.id==='participant-list'?window.RPWheelActions?.rosterHeader:null);
     if(!data)return false;
     const primary=el('primary'),prefix=el('prefix'),skip=el('skip'),swap=el('replace');
     const preview=el('values'),apply=el('apply'),repeat=el('duplicates');

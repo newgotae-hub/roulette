@@ -247,9 +247,11 @@
       sectors.forEach((s,i)=>{s.label=labels[i]});
     }
   }
-  function color(i){
-    const pal=palettes[state.palette],last=i>0&&i===sectors.length-1;
-    if(!state.palette)return pal[last&&i%2===0?2:i%2];
+  function color(i,size,palette,name){
+    const swatch=collection?.colors;
+    if(swatch&&Object.hasOwn(swatch,name))return swatch[name];
+    const pal=palettes[palette],last=i>0&&i===size-1;
+    if(!palette)return pal[last&&i%2===0?2:i%2];
     return pal[last&&i%pal.length===0?3:i%pal.length];
   }
   function labelInk(hex){
@@ -388,11 +390,10 @@
     drawnRing=ring;
     // The rim is part of each sector. Label spacing never changes the paint radius.
     const {radial,radius}=ring,edge=639;
-    const swatch=collection?.colors;
     // No prompt layout for personal names, uneven wedges or shortened labels.
     const clues=collection?.prompts&&window.RPWheelPrompt&&showNames&&pieces===n&&pieces<=12&&
       face.every(s=>collection.prompts.has(s.name));
-    const fill=i=>swatch&&Object.hasOwn(swatch,face[i]?.name)?swatch[face[i].name]:color(i);
+    const fill=i=>color(i,sectors.length,state.palette,face[i]?.name);
     const rotation=-Math.PI/2-a/2;
     // Render a continuous base where several tickets share a canvas pixel.
     // Retain wider repeated-name wedges and exact ticket hit testing.
@@ -1095,8 +1096,9 @@
       if(!modal.open||state.busy||before!==lastInput||!proposed?.length||(!commit&&raw!==text.value))return;
       modal.close();
       if(commit){commit(proposed);return}
+      const heading=window.RPWheelDesign?.title;
       setList(proposed);
-      pasteCheckpoint=before;
+      pasteCheckpoint={...before,heading};
       undoPaste.lastChild.textContent=copy.undoRecord;
       undoPaste.hidden=false;splitOpen.hidden=true;
       text.focus({preventScroll:true});
@@ -1117,6 +1119,7 @@
     if(saved.sheet)text.dataset.sheet='1';else delete text.dataset.sheet;
     if(saved.example)text.dataset.example='1';else delete text.dataset.example;
     setList(saved.names,saved.example,false,true);
+    window.RPWheelDesign?.restoreTitle(saved.heading);
     text.focus({preventScroll:true});
     text.setSelectionRange(text.value.length,text.value.length);
   };
@@ -1183,6 +1186,8 @@
   function setList(list,example=false,updateText=true,keepExclusions=false,keepAttendance=keepExclusions){
     if(state.busy)return;
     forgetPaste();
+    // Reset a session heading when a new roster takes the place of the old one.
+    if(!keepExclusions&&state.raw.length&&(!list.length||((updateText||state.raw.length>1||list.length>1)&&!list.some(name=>listed.has(name)))))window.RPWheelDesign?.clearTitle();
     if(!keepExclusions)beforeExclusions=null;
     if(!keepAttendance)attendance?.replace(null);
     applyList(list,example,updateText);
@@ -1361,11 +1366,14 @@
   });
   text.oninput=e=>{
     const previous=e.inputType==='insertFromPaste'?lastInput:null;
-    setList(paste.entries(text),false,false);
+    const heading=previous&&window.RPWheelDesign?.title;
+    const names=paste.entries(text);
+    if(previous&&previous.names.length===1&&names.length===1&&previous.names[0]!==names[0])window.RPWheelDesign?.clearTitle();
+    setList(names,false,false);
     if(previous&&previous.value!==text.value&&state.entries.length)document.dispatchEvent(new Event('rp:wheel-paste'));
     if(previous&&!previous.example&&(previous.names.length||previous.before)&&
         (previous.value!==text.value||previous.sheet!==lastInput.sheet)){
-      pasteCheckpoint=previous;
+      pasteCheckpoint={...previous,heading};
       undoPaste.hidden=false;
     }
   };
@@ -1430,16 +1438,17 @@
     try{
       if(!audio)audio=new AudioContext();
       if(audio.state==='suspended')audio.resume().catch(()=>{});
-      notes.forEach((freq,i)=>{const at=audio.currentTime+i*.08,osc=audio.createOscillator(),g=audio.createGain();osc.frequency.value=freq;
+      notes.forEach((freq,i)=>{const at=audio.currentTime+i*.08,osc=audio.createOscillator(),g=audio.createGain();osc.frequency.value=window.RPWheelDesign?.tone===1?freq*1.5:freq;
         g.gain.setValueAtTime(.001,at);g.gain.exponentialRampToValueAtTime(.048,at+.012);g.gain.exponentialRampToValueAtTime(.0001,at+.26);
         osc.connect(g);g.connect(audio.destination);osc.start(at);osc.stop(at+.28)});
     }catch{}
   }
   function burst(){
-    if(!state.palette||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+    if(!(window.RPWheelDesign?.confetti??!!state.palette)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
     const wrap=award.open?$('rp-award-effects'):$('confetti-layer');
+    const colors=state.palette?palettes[state.palette]:['#455e81','#7891ad','#b2c2d8'];
     for(let i=0;i<44;i++){
-      const dot=document.createElement('i');dot.className='rp-spark';dot.style.backgroundColor=palettes[state.palette][i%8];
+      const dot=document.createElement('i');dot.className='rp-spark';dot.style.backgroundColor=colors[i%colors.length];
       const a=i*Math.PI/22,r=110+Math.random()*175;
       wrap.append(dot);
       const dx=Math.cos(a)*r,dy=Math.sin(a)*r;
@@ -1984,6 +1993,7 @@
       if(preset){presetSettings=settings;return}
       restored=true;
       if(!names)return;
+      window.RPWheelDesign?.clearTitle();
       dup.checked=settings.duplicates;exclude.checked=settings.exclude;
       $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
       removals.length=0;state.palette=settings.palette;state.history=past.map((entry,i)=>({...entry,draw:entry.draw??i+1}));
@@ -2059,6 +2069,15 @@
     launch.focus({preventScroll:true});
     openSeriesSetup(lesson.count);
   }
+  window.RPWheelDesign?.mount({...wheelIO,palettes,color,
+    presentation:planned||lesson||returnSnapshot?undefined:filePanel?.presentation,
+    setStyle:(palette,enabled)=>{state.palette=palette;sound.checked=enabled;draw()},
+    setRules:settings=>{
+      dup.checked=settings.duplicates;exclude.checked=settings.exclude;
+      $('spin-duration').value=settings.seconds;$('spin-duration').oninput();
+      if(state.raw.length)dup.onchange();
+    }
+  });
   if(document.fonts) document.fonts.ready.then(draw);
   window.addEventListener('resize',()=>{if(!state.busy)draw()});
 })();

@@ -15,6 +15,16 @@ for(const lang of locales){
   assert.equal(new Set(copy.states).size,3);
   assert(!Object.values(copy).includes('undefined'));
   assert.equal(page.split('id="records"').length,2);
+  const article=page.replace(/\r\n/g,'\n');
+  assert.equal(require('./record-guide').prepare(article,lang)===article,true,lang+' guide is stale');
+  const steps=article.split('<!--/practice-panel-->')[1].split('<section class="guide-lab"')[0];
+  assert.equal(steps.split('<h2>').length-1,3,lang);
+  assert.equal(steps.split('<p>').length-1,4,lang);
+  assert.equal(page.split('download="draw-example.csv"').length,2);
+  assert(!steps.match(/[{}]|undefined/));
+  for(const code of ['A007','A012','A004'])assert(steps.includes('<bdi>'+code+'</bdi>'),lang+code);
+  for(const label of [copy.sample,copy.filtered,...copy.states])
+    assert(steps.includes('<strong>'+require('./event-page').esc(label)+'</strong>'),lang+label);
   for(const js of ['pick-paste','pick-workbook','record-sheet','pick-records'])
     assert(page.includes(asset('/assets/js/'+js+'.js')));
   for(const slug of sources){
@@ -36,6 +46,73 @@ for(const source of Object.values(opts)){
     paths++;
   }
 }
+// The downloadable example is a three-column public log. Its exact
+// headings are required so ordinary contact or prize lists aren't guessed.
+let examples=0;
+for(const lang of locales){
+  const file='.'+prefix(lang)+'guides/winner-records/index.html';
+  const csv=decodeURIComponent(read(file).match(/download="draw-example.csv" href="data:text\/csv;charset=utf-8,([^"]+)"/)[1]);
+  const tsv=csv.replaceAll(',','\t');
+  for(const target of Object.values(opts)){
+    const publicRows=[[1,'A007','14:00:05','',0],[2,'A012','14:00:22','',0],[3,'A004','14:00:41','',0]];
+    for(const input of [csv,tsv]){
+      assert.deepEqual(R.parse(rows(input),target),publicRows,lang+' public log');
+      assert.deepEqual(R.parse(rows(input),{...target,skip:true}),publicRows);
+      assert.equal(R.parse(rows(input),{...target,capacity:2}),null);
+      assert.equal(R.parse(rows(input.replace('A012','')),target),null);
+    }
+    examples++;
+  }
+}
+assert.equal(examples,324);
+console.log('Public records: '+examples+' language pairs, CSV and spreadsheet');
+// An exported wheel log can be reopened in another language. Only the
+// exact exported fields qualify, with or without the additional prize.
+let wheels=0;
+for(const lang of locales){
+  for(const slug of ['',...require('./wheel-routes.json')]){
+    const page=read('.'+prefix(lang)+(slug?slug+'/':'')+'index.html');
+    const embedded=id=>JSON.parse(page.split('id="'+id+'">')[1].split('</script>')[0]);
+    const ui=embedded('rp-copy'),action=embedded('wheel-actions-copy');
+    {
+      const nav=page.split('class="rp-reading-links"')[1]?.split('</nav>')[0];
+      assert(nav,lang+' navigation '+slug);
+      const directory=require('./tool-directory').data(lang);
+      for(const key of ['odds','schedule','records','pairs','balance','find']){
+        const href=prefix(lang)+'guides/'+directory.links[key]+'/';
+        assert.equal(nav.split('href="'+href+'"').length,2,lang+' related '+href);
+        assert(nav.includes('href="'+href+'">'+require('./event-page').esc(directory.labels[key])+'</a>'),lang+' '+key);
+      }
+    }
+    for(const hasPrize of [false,true]){
+      const columns=[lang==='ko'?'순번':'#',ui.rosterTitle,ui.dial.time];
+      if(hasPrize)columns.push(action.tiers.prize);
+      const row1=['11','0007','14:01:02'],row2=['13','A, "B"','14:01:09'];
+      if(hasPrize){row1.push('');row2.push('Book, "gift"')}
+      const csvRow=r=>r.map(s=>'"'+s.replaceAll('"','""')+'"').join(',');
+      const excelRow=r=>r.map(s=>s.includes('"')?csvRow([s]):s).join('\t');
+      const csv='\ufeff'+[columns,row1,row2].map(csvRow).join('\r\n');
+      const excel=[columns,row1,row2].map(excelRow).join('\r\n');
+      const expected=[[11,row1[1],row1[2],'',0],[13,row2[1],row2[2],row2[3]||'',0]];
+      const table=rows(excel),quoted=rows(csv);
+      for(const target of Object.values(opts)){
+        assert.deepEqual(R.parse(quoted,target),expected,lang+' '+slug+' CSV');
+        assert.deepEqual(R.parse(table,{...target,skip:true}),expected,lang+' '+slug+' Excel');
+        wheels++;
+      }
+      const source=opts[lang];
+      assert.equal(R.parse(quoted,{...source,capacity:1}),null);
+      assert.equal(R.parse(rows(csv.slice(0,-1)),source),null);
+      assert.equal(R.parse(rows(csv.replace('"0007"','""')),source),null);
+      assert.equal(R.parse(rows(csv+'\n"14","unexpected"'),source),null);
+      assert.equal(R.parse(rows(csv.replace('"11"','"1.5"')),source),null);
+      assert.equal(R.parse(rows(excel.replace(columns[1],'Unrelated column')),source),null);
+      assert.deepEqual(R.parse(rows(csv.replace('"0007"','"\'=2+3"')),source)[0].slice(0,2),[11,"'=2+3"]);
+    }
+  }
+}
+assert.equal(wheels,5184);
+console.log('Wheel history: '+wheels+' routes, tier variants and language pairs for CSV and Excel');
 const c={...opts.ko,round:4};
 assert.deepEqual(R.parse(rows('001\t사탕\r\n\r\n루 루'),c),[[4,'001','','사탕',0],[4,'루 루','','',0]]);
 assert.deepEqual(R.parse(rows('CODE\tGift\n0001\t🎁'),{...c,skip:true}),[[4,'0001','','🎁',0]]);

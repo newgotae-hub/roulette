@@ -10,6 +10,25 @@ How to use it:
 
 ## 2026-12-31
 
+### Personal wheel links and private handoff
+
+- Preview a style, add a title and entries separately, or share a saved wheel without replacing the active draw. Exclude history and private shelf labels. Remove invitation fragments before loading third-party scripts, then validate the payload before preview. Keep drafts intact when a new invitation arrives.
+- Keep exact decimal weights, duplicate tickets, leading zeros and country labels. Preview the selected Excel columns and their chances before applying. Carry valid links across language changes and protect stale tabs.
+- Add larger QR views, local result images with explicit visibility choices, and static link images for 12 tools in all 18 languages. Track page-level invitation actions without participant values.
+- Add a shortcut from each of the nine wheel guides and keep keyboard focus visible after creating a link. Reserve space for the toolbar, language suggestion and wheel during startup. Restore missing ad anchors and keep controls clear when an ad slot is empty.
+- Keep manual copy instructions and successful clipboard confirmations available when a QR request fails.
+
+### Classroom and event tools
+
+- Offer 100 localized prompts per language, with topic, pin, copy and wheel transfer. Keep the existing challenge wheel URL.
+- Bring the number draw within reach on small screens, show remaining numbers, undo a number pool reset and load only the current locale on new pages. Preserve cached-page fallback and remove unused external icon requests.
+- Keep dice count and results visible on phones. Fix winner-sheet transfers from Excel, quoted CSV and live draws, including prize labels, filtered print and export.
+- Let the existing reading layout handle classroom and event instructions. Avoid a second card border and padding on every row.
+
+### Release checks
+
+- Run the invitation, preview, number preset and ad placement tests in the [existing release checks](DEPLOY_AUTOMATION_2026-12-31.md). No workflow or permission changes.
+
 ### Event pickup and classroom rotation guides
 
 - Added 18 localized checklists for 60 guests and 23 students, linked to printable tickets and seating charts. Updated the outdated ticket-range script stamp on all 18 ticket pages.

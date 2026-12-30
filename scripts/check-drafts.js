@@ -48,9 +48,14 @@ assert.deepEqual(draft.transferred(hand,90099),{roster:'A',fromWheel:true});
 for(const now of [99,90100,100000])assert.equal(draft.transferred(hand,now),null);
 for(const val of [null,'[]','{}','{',JSON.stringify({time:'0',value:{}})])assert.equal(draft.transferred(val,110),null);
 const read=f=>fs.readFileSync(f,'utf8');
-for(const file of ['team-generator-i18n','ladder','lotto']){
+// Two tools share the link rewriter in utils.js. Check both the active
+// call sites and the actual selector, including either quote style.
+for(const file of ['team-generator-i18n','utils','ladder','lotto']){
   const script=read('assets/js/'+file+'.js');
-  assert(script.includes('a[href]:not([hreflang])')&&!script.includes('querySelectorAll("a[href]")'));
+  assert.doesNotMatch(script,/querySelectorAll\(["']a\[href\]["']\)/,file);
+  assert.doesNotMatch(script,/flagcdn\.com/,file);
+  if(file==='ladder'||file==='lotto')assert(script.includes('window.RLTUtils.syncLangLinks(state.locale)'),file);
+  else assert.match(script,/querySelectorAll\(["']a\[href\]:not\(\[hreflang\]\)["']\)/,file);
 }
 const all=require('./legal-shared').ALL_LOCALES;
 for(const lang of all){
@@ -59,6 +64,7 @@ for(const lang of all){
   for(const route of ['about','privacy'])assert(read('.'+base+route+'/index.html').includes(esc(t.storage)),lang);
   for(const tool of ['team-generator','ladder','luckydraw','coinflip','dice']){
     const html=read('.'+base+tool+'/index.html');
+    assert.doesNotMatch(html,/flagcdn\.com|code\.iconify\.design/,lang+' '+tool);
     if(tool==='coinflip'||tool==='dice'){
       // The shared navigation owns locale changes. Neither game rewrites links.
       const controller='/assets/js/'+(tool==='coinflip'?'coin-flip':'dice-roll')+'.js';

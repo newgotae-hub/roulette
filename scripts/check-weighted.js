@@ -50,6 +50,20 @@ let seed=0;
 assert.deepEqual(Array.from(W.experiment(m,1000,()=>seed++).values()),[500,300,200]);
 const saved={rows:a,history:[{label:'A',units:500,total:1000}],duration:5};
 assert.deepEqual(W.read(saved),saved);
+for(const palette of [0,1,2,3,4])for(const background of [0,1,2]){
+  const visual={palette,background};
+  assert.deepEqual(W.read({...saved,visual:{...visual,title:'private',landed:.7,units:99}}),{...saved,visual});
+}
+for(const visual of [null,[],{palette:5,background:2},{palette:1,background:3},{palette:'0',background:0}])
+  assert.deepEqual(W.read({...saved,visual}),saved);
+for(const suffix of ['.01','0','10000','1,25','๕.๕','٠٫٠١']){
+  const rows=[...a,{name:' '.repeat(1100)+'Long',weight:'0'.repeat(80)+suffix}];
+  const clean=W.fileRows(rows);
+  assert.deepEqual(W.compile(rows),W.compile(clean));
+  assert.deepEqual(W.read({...saved,rows:clean}).rows,clean);
+}
+assert.equal(W.read({...saved,rows:W.fileRows([{name:'Bad',weight:'0'.repeat(80)+'-1'}])}),null);
+
 for(const bad of [{rows:[]},{rows:[{name:'',weight:'0'}]},{duration:19},{history:[{label:'x',units:9,total:7}]}])assert.equal(W.read({...saved,...bad}),null);
 console.log('Weighted wheel:',draws,'pointer checks, decimal parsing, 200 sectors, exact odds, independent experiments and file validation passed.');
 
@@ -92,5 +106,55 @@ assert.equal(W.importRows([header,header],1,0,false).length,2);
     const result=suggest(sheet,2,require('./weighted-copy.json').en);
     assert.equal(result.weights,order.indexOf(1));assert.equal(result.skipFirst,false);
   }
+  const sheets={"ko":["이름","학생 성명","팀명","점수"],
+    "en":["Name","Full name","Team","Score"],
+    "ja":["氏名","参加者名","チーム名","得点"],
+    "zh-cn":["姓名","学生姓名","队名","分数"],
+    "zh-tw":["姓名","學生姓名","隊名","分數"],
+    "es":["Nombre","Nombre completo","Equipo","Puntuación"],
+    "fr":["Nom","Nom complet","Équipe","Score"],
+    "de":["Name","Vollständiger Name","Mannschaft","Punkte"],
+    "pt-br":["Nome","Nome completo","Equipe","Pontuação"],
+    "hi":["नाम","पूरा नाम","टीम","अंक"],
+    "ar":["الاسم","الاسم الكامل","الفريق","النقاط"],
+    "ru":["Имя","ФИО","Команда","Баллы"],
+    "id":["Nama","Nama lengkap","Tim","Skor"],
+    "tr":["Ad","Ad Soyad","Takım","Puan"],
+    "it":["Nome","Nome e cognome","Squadra","Punteggio"],
+    "vi":["Tên","Họ và tên","Tên đội","Điểm"],
+    "th":["ชื่อ","ชื่อ-นามสกุล","ชื่อทีม","คะแนน"],
+    "nl":["Naam","Volledige naam","Team","Score"]};
+  const picker=require('../assets/js/pick-columns'),action=require('../assets/js/wheel-actions');
+  for(const [lang,fields] of Object.entries(sheets)){
+    const [name,full,group,score]=fields,t=require('./weighted-copy.json')[lang];
+    for(const first of [name,full]){
+      const data=[[group,first,'Email',score],['Green','A','a@example.invalid','9'],['Green','B','b@example.invalid','1']];
+      const choice=picker.inspect(data,'names',action.rosterHeader);
+      assert.equal(choice.column,'1',lang);
+      assert.equal(choice.skip,true);
+      assert.deepEqual(picker.select(choice,'1','',true),['A','B']);
+      assert.deepEqual(picker.select(choice,'0','',true),['Green','Green']);
+      for(const key of [score,'Email','Class','Age','Phone']){
+        const sheet=[[first,key],['A','9'],['B','1']];
+        const {names,weights,skipFirst}=suggest(sheet,2,t);
+        assert.equal(names,0,lang);
+        assert.equal(weights,-1,lang);
+        assert.equal(skipFirst,true,lang);
+        assert.deepEqual(W.importRows(sheet,names,weights,true).map(row=>row.weight),['1','1']);
+        assert.deepEqual(W.importRows(sheet,names,1,true).map(row=>row.weight),['9','1']);
+      }
+      for(const count of [headings[lang][2],t.weight]){
+        const layout=[group,first,count];
+        assert.deepEqual(action.sheetHeader(layout),{name:1,weight:2},lang+' '+count);
+        const plan=suggest([layout,['Green','A','1'],['Green','B','2']],3,t);
+        assert.equal(plan.names,1);assert.equal(plan.weights,2);
+      }
+    }
+  }
+  assert.equal(W.personColumn(['이메일','성명 (필수)','점수']),1);
+  assert.equal(W.personColumn(['E-mail','Full name *']),1);
+  assert.equal(W.personColumn(['Email','Contact name for invoices']),-1);
+  assert.equal(W.weightColumn(['Name','Weight','가중치']),-1);
+  assert.equal(suggest([['Name','Weight','가중치'],['A','9','1']],3,require('./weighted-copy.json').en).weights,-1);
   console.log('Excel ID and weight recognition across 18 languages OK');
 }

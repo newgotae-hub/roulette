@@ -5,7 +5,10 @@
     "sound": "효과음",
     "hold": "고정할 눈 선택",
     "release": "모두 해제",
-    "reroll": "나머지 굴리기"
+    "reroll": "나머지 굴리기",
+    "count": {
+      "other": "주사위 {n}개"
+    }
   },
   "en": {
     "quick": "Instant roll",
@@ -13,7 +16,11 @@
     "sound": "Sound effects",
     "hold": "Choose dice to keep",
     "release": "Release all",
-    "reroll": "Roll the rest"
+    "reroll": "Roll the rest",
+    "count": {
+      "other": "{n} dice",
+      "one": "{n} die"
+    }
   },
   "ja": {
     "quick": "すぐに振る",
@@ -21,7 +28,10 @@
     "sound": "効果音",
     "hold": "残す出目を選択",
     "release": "すべて解除",
-    "reroll": "残りを振る"
+    "reroll": "残りを振る",
+    "count": {
+      "other": "サイコロ{n}個"
+    }
   },
   "zh-cn": {
     "quick": "立即掷出",
@@ -29,7 +39,10 @@
     "sound": "音效",
     "hold": "选择要保留的骰子",
     "release": "全部取消",
-    "reroll": "掷其余骰子"
+    "reroll": "掷其余骰子",
+    "count": {
+      "other": "{n} 颗骰子"
+    }
   },
   "zh-tw": {
     "quick": "立即擲骰",
@@ -37,7 +50,10 @@
     "sound": "音效",
     "hold": "選擇要保留的骰子",
     "release": "全部取消",
-    "reroll": "擲其餘骰子"
+    "reroll": "擲其餘骰子",
+    "count": {
+      "other": "{n} 顆骰子"
+    }
   },
   "es": {
     "quick": "Tirada rápida",
@@ -45,7 +61,11 @@
     "sound": "Efectos de sonido",
     "hold": "Elige qué dados conservar",
     "release": "Soltar todos",
-    "reroll": "Tirar el resto"
+    "reroll": "Tirar el resto",
+    "count": {
+      "other": "{n} dados",
+      "one": "{n} dado"
+    }
   },
   "fr": {
     "quick": "Lancer express",
@@ -53,7 +73,11 @@
     "sound": "Effets sonores",
     "hold": "Dés à garder",
     "release": "Tout libérer",
-    "reroll": "Lancer les autres"
+    "reroll": "Lancer les autres",
+    "count": {
+      "other": "{n} dés",
+      "one": "{n} dé"
+    }
   },
   "de": {
     "quick": "Sofort würfeln",
@@ -61,7 +85,10 @@
     "sound": "Toneffekte",
     "hold": "Würfel behalten",
     "release": "Alle freigeben",
-    "reroll": "Rest würfeln"
+    "reroll": "Rest würfeln",
+    "count": {
+      "other": "{n} Würfel"
+    }
   },
   "pt-br": {
     "quick": "Jogada rápida",
@@ -69,7 +96,11 @@
     "sound": "Efeitos sonoros",
     "hold": "Escolha os dados que quer manter",
     "release": "Soltar todos",
-    "reroll": "Rolar os demais"
+    "reroll": "Rolar os demais",
+    "count": {
+      "other": "{n} dados",
+      "one": "{n} dado"
+    }
   },
   "hi": {
     "quick": "तुरंत फेंकें",
@@ -77,7 +108,11 @@
     "sound": "ध्वनि प्रभाव",
     "hold": "रखने के लिए पासे चुनें",
     "release": "सभी हटाएँ",
-    "reroll": "बाकी फेंकें"
+    "reroll": "बाकी फेंकें",
+    "count": {
+      "other": "{n} पासे",
+      "one": "{n} पासा"
+    }
   },
   "ar": {
     "quick": "رمية سريعة",
@@ -85,7 +120,10 @@
     "sound": "المؤثرات الصوتية",
     "hold": "اختر النرد الذي تريد تثبيته",
     "release": "إلغاء التثبيت",
-    "reroll": "ارمِ الباقي"
+    "reroll": "ارمِ الباقي",
+    "count": {
+      "other": "النرد × {n}"
+    }
   },
   "ru": {
     "quick": "Сразу бросить",
@@ -93,7 +131,12 @@
     "sound": "Звуковые эффекты",
     "hold": "Какие кубики оставить",
     "release": "Снять выбор",
-    "reroll": "Бросить остальные"
+    "reroll": "Бросить остальные",
+    "count": {
+      "other": "{n} кубиков",
+      "one": "{n} кубик",
+      "few": "{n} кубика"
+    }
   },
   "id": {
     "quick": "Lempar cepat",
@@ -101,7 +144,10 @@
     "sound": "Efek suara",
     "hold": "Pilih dadu yang ingin disimpan",
     "release": "Lepas semua",
-    "reroll": "Lempar sisanya"
+    "reroll": "Lempar sisanya",
+    "count": {
+      "other": "{n} dadu"
+    }
   },
   "tr": {
     "quick": "Hızlı at",
@@ -109,7 +155,10 @@
     "sound": "Ses efektleri",
     "hold": "Tutulacak zarları seç",
     "release": "Hepsini bırak",
-    "reroll": "Kalanları at"
+    "reroll": "Kalanları at",
+    "count": {
+      "other": "{n} zar"
+    }
   },
   "it": {
     "quick": "Lancio rapido",
@@ -117,7 +166,11 @@
     "sound": "Effetti sonori",
     "hold": "Scegli i dadi da tenere",
     "release": "Rilascia tutti",
-    "reroll": "Lancia gli altri"
+    "reroll": "Lancia gli altri",
+    "count": {
+      "other": "{n} dadi",
+      "one": "{n} dado"
+    }
   },
   "vi": {
     "quick": "Đổ nhanh",
@@ -125,7 +178,10 @@
     "sound": "Hiệu ứng âm thanh",
     "hold": "Chọn xúc xắc muốn giữ",
     "release": "Bỏ chọn tất cả",
-    "reroll": "Đổ phần còn lại"
+    "reroll": "Đổ phần còn lại",
+    "count": {
+      "other": "{n} viên"
+    }
   },
   "th": {
     "quick": "ทอยทันที",
@@ -133,7 +189,10 @@
     "sound": "เสียงเอฟเฟกต์",
     "hold": "เลือกลูกเต๋าที่จะเก็บไว้",
     "release": "ยกเลิกทั้งหมด",
-    "reroll": "ทอยลูกที่เหลือ"
+    "reroll": "ทอยลูกที่เหลือ",
+    "count": {
+      "other": "{n} ลูก"
+    }
   },
   "nl": {
     "quick": "Direct gooien",
@@ -141,6 +200,10 @@
     "sound": "Geluidseffecten",
     "hold": "Kies welke stenen je houdt",
     "release": "Alles loslaten",
-    "reroll": "Gooi de rest"
+    "reroll": "Gooi de rest",
+    "count": {
+      "other": "{n} stenen",
+      "one": "{n} steen"
+    }
   }
 }

@@ -1,0 +1,178 @@
+#roulette-center{background-color:var(--wd-bg,transparent);border-radius:20px}
+#hero-title.wd-custom{overflow-wrap:anywhere;white-space:normal;unicode-bidi:isolate}
+#wc-tools #wd-open{min-width:40px;flex:none;color:#263f61}
+#wc-tools #wd-open svg{flex:none}
+#wd-guide #wd-how{font:inherit;font-weight:630;background:transparent;border:0;color:#244b81;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:.2em;white-space:normal;overflow-wrap:anywhere}
+#wd-guide #wd-how:disabled{color:#526077;cursor:default;text-decoration:none}
+#rp-public-link .wd-launch{width:100%;margin:10px 0;color:#243f67}
+body:has(#wd-dialog[open]){overflow:hidden}
+#wd-dialog{position:fixed;inset:0;box-sizing:border-box;max-width:none;width:min(456px,calc(100% - 24px));max-height:calc(100dvh - 32px);overscroll-behavior:contain;overflow:auto;background:#fff;color:#172134;margin:auto;padding:0;border:1px solid #dce3ec;border-radius:21px;font:inherit;font-size:15px;line-height:1.48;text-align:start;overflow-wrap:anywhere;box-shadow:0 20px 70px #12213c2e}
+#wd-dialog[open]{display:flex;flex-direction:column}
+#wd-dialog::backdrop{background:rgba(18,30,48,.38)}
+/* Keep the private shelf and live draw out of QR screenshots. */
+#wd-dialog:is(.wd-saved,.wd-show-code)::backdrop{background:#eef1f6}
+#wd-dialog *{box-sizing:border-box;min-width:0}
+#wd-dialog header{flex:none;display:flex;align-items:center;justify-content:space-between;gap:16px;background:#fff;padding:16px 22px 10px}
+#wd-dialog h2{font:inherit;font-weight:720;font-size:21px;line-height:1.3;letter-spacing:-.02em;margin:0}
+#wd-dialog section{padding:6px 22px 20px;overflow:auto;overscroll-behavior:contain;scroll-padding-block:8px}
+@media(max-height:280px){#wd-dialog[open]{display:block}#wd-dialog section{overflow:visible}}
+#wd-dialog button,#wd-dialog select,#wd-dialog input[type=text],#wd-dialog textarea{font:inherit;line-height:1.35;color:inherit;background:#fff;min-height:44px;border:1px solid #ced7e2;border-radius:11px;padding:9px 12px;cursor:pointer}
+#wd-dialog :focus-visible{outline:3px solid #4068a0;outline-offset:2px}
+#wd-dialog button{font-weight:620}
+#wd-dialog button.wd-main{background:#172237;color:#fff;border-color:#172237}
+#wd-dialog section>.wd-main{width:100%;margin-top:12px}
+#wd-dialog button:hover{border-color:#172237}
+#wd-dialog .wd-close{border:0;flex:none;font-size:24px;width:40px;min-height:40px;padding:0;background:#f2f5f8;border-radius:50%}
+#wd-dialog header:has(#wd-language){gap:8px}
+#wd-dialog #wd-language{flex:none;margin-inline-start:auto;display:grid;place-items:center;width:40px;min-height:40px;padding:0;border-radius:50%;color:#304563}
+#wd-languages:not([hidden]){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#wd-languages button[aria-current]{color:#fff;background:#172237;border-color:#172237}
+#wd-dialog label,#wd-dialog legend{display:block;font-size:14px;font-weight:610;line-height:1.45}
+#wd-dialog select,#wd-dialog input[type=text],#wd-dialog textarea{display:block;width:100%;font-weight:420;font-size:16px;cursor:text;margin:5px 0 0}
+#wd-dialog select{cursor:pointer}
+#wd-dialog .wd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:7px;align-items:end}
+#wd-dialog .wd-check{display:flex;align-items:center;gap:10px;min-height:42px;padding:6px 0;cursor:pointer}
+#wd-dialog .wd-include{border:0;border-top:1px solid #e3e8ef;margin:7px 0 1px;padding:0;display:flex;flex-wrap:wrap;align-items:center;gap:0 24px}
+#wd-dialog .wd-include legend{float:inline-start;width:100%;margin:9px 0 0;font-size:13px;color:#48586e;font-weight:540}
+#wd-dialog .wd-include .wd-check{min-height:44px;max-width:100%}
+#wd-dialog .wd-check:has(input:disabled){color:#687485;cursor:default}
+#wd-dialog .wd-included{display:block;color:#172134;margin:3px 0 5px}
+#wd-dialog input[type=checkbox]{margin:0;width:19px;height:19px;flex:none;accent-color:#19293e}
+#wd-dialog p{font:inherit;font-size:14px;color:#526077;margin:6px 0 10px}
+#wd-dialog .wd-note{margin-block:0 8px}
+#wd-dialog .wd-feedback{color:#254669;font-weight:600}
+#wd-dialog .wd-feedback[role=alert]{color:#a5371e}
+#wd-dialog .wd-feedback:empty{margin:0}
+#wd-dialog .wd-kept[role=alert]{color:#344b69}
+#wd-pending{display:flex;align-items:center;justify-content:center;gap:4px;width:fit-content;max-width:calc(100% - 32px);margin:0 auto 10px;border-block:1px solid #dce3ec}
+#wd-pending button{background:transparent;border:0;cursor:pointer;min-height:44px;padding:6px 10px;font:inherit;font-size:15px;font-weight:600;color:#244b81;overflow-wrap:anywhere}
+#wd-pending button:focus-visible{outline:3px solid #4068a0}
+#wd-pending .wd-dismiss{min-width:44px;font-size:22px}
+#wd-dialog .wd-swatches{border:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:13px 0}
+#wd-dialog legend{margin-bottom:5px;padding:0}
+#wd-dialog .wd-swatches button{display:flex;align-items:center;justify-content:center;gap:1px;min-height:42px;padding:4px 3px}
+#wd-dialog .wd-swatches span{height:22px;width:24%;border-radius:3px;box-shadow:inset 0 0 0 1px #10203012}
+#wd-dialog .wd-swatches [aria-pressed=true]{border-color:#172237;box-shadow:inset 0 0 0 1px #172237}
+#wd-dialog .wd-preview{display:flex;align-items:center;gap:16px;padding:12px 14px;border:1px solid #e1e6ed;border-radius:14px;margin:0 0 14px;font-size:18px;font-weight:700;line-height:1.35}
+#wd-dialog .wd-face{display:grid;place-items:center;width:52px;height:52px;flex:none;border-radius:50%;border:2px solid white;box-shadow:0 1px 4px #24365129}
+#wd-dialog .wd-face:before{content:'';width:13px;height:13px;background:#192336;border:2px solid #fff;border-radius:50%}
+#wd-dialog .wd-actions{display:flex;gap:9px;margin:12px 0 0}
+#wd-dialog .wd-actions button{flex:1}
+/* Keep the disclosure and copy controls together on short screens. */
+@media(max-height:440px){
+  #wd-dialog:has(#wd-copy){width:min(610px,calc(100% - 32px));max-height:calc(100dvh - 16px)}
+  #wd-dialog:has(#wd-copy) header{padding:5px 16px}
+  #wd-dialog section:has(#wd-copy){padding:0 16px 16px}
+  #wd-dialog section:has(#wd-copy) .wd-preview{margin-bottom:6px;padding:6px 10px;gap:10px;font-size:16px}
+  #wd-dialog section:has(#wd-copy) .wd-face{width:34px;height:34px}
+  #wd-dialog .wd-actions:has(#wd-copy){margin-top:8px}
+}
+#wd-dialog .wd-list{flex-basis:100%;margin:8px 0;padding-block:5px;padding-inline:36px 12px;max-height:23dvh;overflow:auto;border-block:1px solid #e1e6ed;color:#1e2f48;font-size:15px;line-height:1.7;list-style:decimal}
+#wd-dialog .wd-rules{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px;color:#526077;margin-block:6px 10px}
+#wd-dialog .wd-rules details{width:100%}
+#wd-dialog .wd-rules summary{cursor:pointer;padding-block:8px;color:#244b81;font-weight:600}
+#wd-dialog .wd-rules strong{flex-basis:100%;color:#1e2f48;margin-top:5px}
+#wd-dialog .wd-code{display:grid;justify-items:center;grid-template-columns:minmax(0,1fr);margin-inline:-12px}
+#wd-dialog canvas{width:min(100%,310px);width:round(down,min(100%,310px),var(--wd-grid));height:auto;image-rendering:pixelated}
+#wd-dialog #wd-enlarge{display:flex;flex-direction:column;align-items:center;width:100%;padding:0 0 10px;background:white;color:#244b81;border:0;font-size:14px;cursor:zoom-in}
+#wd-dialog #wd-enlarge:hover span{text-decoration:underline}
+#wd-project{--edge:min(calc(100dvw - 8px),calc(100dvh - 56px));position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;background:white;color:#172134;border:0;margin:0;padding:0}
+#wd-project::backdrop{background:white}
+#wd-project button{display:grid;place-items:center;box-sizing:border-box;width:100%;height:100%;background:white;color:inherit;cursor:zoom-out;border:0;padding:48px 0 0}
+#wd-project canvas{width:var(--edge);width:round(down,var(--edge),var(--wd-grid));height:auto;image-rendering:pixelated}
+#wd-project span{position:absolute;inset-inline-end:4px;top:4px;width:44px;height:44px;font:26px/44px sans-serif;background:#f2f5f8;border-radius:50%}
+#wd-project button:focus-visible{outline:none}
+#wd-project button:focus-visible span{outline:3px solid #4068a0}
+@media(min-aspect-ratio:6/5){
+  #wd-project{--edge:min(calc(100dvw - 56px),calc(100dvh - 8px))}
+  #wd-project button{padding:0;padding-inline-end:48px}
+}
+#wd-dialog textarea{font-size:14px;margin-top:12px;resize:none;word-break:break-all}
+#wd-dialog button.wd-edit{width:100%}
+/* Keep the full accessible name. Fit the visible label beside all three
+   library states (empty, stored, editing), including before the dial mounts. */
+@media(max-width:511px),(min-width:631px) and (max-width:740px),(min-width:951px) and (max-width:1023px){
+  #wc-tools .wd-extra{display:none}
+}
+@media(min-width:951px) and (max-width:1023px){
+  #wc-tools .wc-fast{column-gap:10px}
+}
+@media(max-width:419px){
+  html[lang=ru] #wc-tools .wd-text{display:none}
+}
+@media(max-width:389px){
+  html:is([lang=fr],[lang=de],[lang=vi]) #wc-tools .wd-text{display:none}
+}
+@media(max-width:374px){
+  html:is([lang=es],[lang=pt-br],[lang=nl],[lang=ja]) #wc-tools .wd-text{display:none}
+}
+@media(max-width:349px){
+  html:is([lang=en],[lang=ar],[lang=tr],[lang=it]) #wc-tools .wd-text{display:none}
+}
+@media(min-width:360px) and (max-width:511px){
+  html:is([lang=ko],[lang^=zh],[lang=id],[lang=th]) #wc-tools .wd-extra{display:inline}
+}
+@media(min-width:390px) and (max-width:511px){
+  html:is([lang=hi],[lang=ar],[lang=en]) #wc-tools .wd-extra{display:inline}
+}
+@media(max-width:700px){#wc-tools:has(.wc-fast){justify-content:flex-start}#wc-tools:has(.wc-fast) #wc-library{margin-inline-start:auto}}
+@media(max-width:341px){#wd-dialog:has(.wd-code){width:calc(100% - 12px)}#wd-dialog .wd-code{margin-inline:-15px}}
+@media(max-width:380px){#wd-dialog header,#wd-dialog section{padding-inline:15px}#wd-dialog .wd-grid{gap:8px}#wd-dialog select{padding-inline:6px}}
+.ww-center{background-color:var(--wd-bg,transparent);border-radius:20px}
+.ww-input #wd-open{display:inline-flex;align-items:center;justify-content:center;min-width:36px;min-height:40px}
+.ww-input #wd-open span{display:none}
+:is(#wd-dialog,#ww-choose) .wd-table{width:100%;max-height:28dvh;overflow:auto;margin-block:6px;border-bottom:1px solid #dde3eb}
+:is(#wd-dialog,#ww-choose) .wd-table table{width:100%;table-layout:fixed;border-collapse:collapse;text-align:end;font-size:14px;font-variant-numeric:tabular-nums}
+:is(#wd-dialog,#ww-choose) .wd-table :is(th,td){padding:7px 3px;text-align:end;font-weight:480;border-top:1px solid #e0e6ed}
+:is(#wd-dialog,#ww-choose) .wd-table thead th{position:sticky;top:0;background:#f6f8fa;color:#384963;font-weight:650}
+:is(#wd-dialog,#ww-choose) .wd-table tr th:first-child{width:44%;text-align:start}
+:is(#wd-dialog,#ww-choose) .wd-table tbody th{color:#172237;font-weight:600}
+
+/* Keep the reading links below the tool while the shared header and dial load.
+   The short-lived attribute is cleared on DOMContentLoaded, even if a script fails. */
+/* On phones the hint fits in the existing toolbar. Elsewhere it needs one row. */
+@media(min-width:631px){
+  html[data-rp-starting][data-rp-hint-pending] body[data-rp-page=roulette]{padding-block-start:40px}
+}
+html[data-rp-starting] body[data-rp-page=roulette]:not(:has(>.rp-header))::before{content:"";flex:0 0 69px}
+/* On compact specialty wheels the preset and activity controls take
+   priority. Both existing Share and Library dialogs still offer the editor. */
+@media(max-width:630px){
+  #wc-tools.wc-purpose #wd-open,html[data-rp-starting] #wc-tools.wc-purpose:not(:has(#wd-open)) .wd-slot{display:none}
+}
+html[data-rp-starting] #roulette:has(>#wd-wait){min-height:calc(var(--rp-panel) + 58px)}
+@media(min-width:951px) and (max-height:795px){
+  html[data-rp-starting] body[data-rp-page=roulette]:not(:has(>.rp-header))::before{flex-basis:67px}
+}
+@media(max-width:950px){
+  html[data-rp-starting] body[data-rp-page=roulette]:not(:has(>.rp-header))::before{flex-basis:101px}
+}
+@media(min-width:961px){
+  html[data-rp-starting] body[data-rp-page=roulette] #hero-section:not(:has(.rp-head-copy)){flex-direction:column;gap:0}
+  html[data-rp-starting] #hero-section>#hero-title,html[data-rp-starting] #hero-section>#hero-subtitle{width:min(72%,760px)}
+}
+@media(max-width:960px){
+  html[data-rp-starting] body[data-rp-page=roulette] #hero-section:not(:has(.rp-head-copy))::after{content:"";height:44px;flex:0 0 44px}
+  html[data-rp-starting] #roulette:has(>#wd-wait){min-height:clamp(660px,calc(100svh - 320px),712px)}
+}
+@media(max-width:630px){
+  html[data-rp-starting] #roulette:has(>#wd-wait){min-height:calc(780px + min(90vw,430px))}
+}
+@media(max-width:630px) and (max-height:610px) and (orientation:portrait){
+  html[data-rp-starting] body[data-rp-page=roulette]:not(:has(>.rp-header))::before{flex-basis:94px}
+}
+html[data-rp-starting] .rp-header .rp-actions:not(:has(#rp-share))::before{content:"";width:39px;height:39px}
+@media(max-width:950px){
+  html[data-rp-starting] .rp-header .rp-actions:not(:has(#rp-share))::before{width:36px;height:36px}
+}
+.wd-slot,#wd-wait{display:none}
+html[data-rp-starting] #wc-tools:not(:has(#wd-open)) .wd-slot{display:block;visibility:hidden;min-width:40px;padding-inline-start:24px}
+#roulette:has(>#wd-wait){display:block}
+html[data-rp-starting] #wd-wait,#wd-wait.wd-error{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:min(44svh,420px);padding:20px;text-align:center;color:#415570;font-size:16px;line-height:1.55}
+html[data-rp-starting] #wd-wait::before{content:"";width:36px;height:36px;background:url(/assets/rp-mark.svg) center/contain no-repeat;filter:grayscale(1)}
+/* The local tool buttons become interactive only once their modules start. */
+html[data-rp-starting] body[data-rp-page=roulette] #wc-tools.wc-purpose>button[hidden]{display:flex!important;visibility:hidden}
+#wd-invalid{width:min(390px,calc(100vw - 28px));background:#fff;border:1px solid #dce3ec;border-radius:18px;padding:20px;color:#172237;font:inherit;margin:auto;overflow-wrap:anywhere}
+#wd-invalid::backdrop{background:rgba(18,30,48,.38)}
+#wd-invalid p{margin:0 0 16px;line-height:1.5}
+#wd-invalid button{background:#172237;color:#fff;padding:9px 12px;min-height:44px;border-radius:10px;width:100%;font:inherit}

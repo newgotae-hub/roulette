@@ -13,7 +13,7 @@
 #wc-countdown h2{font-size:clamp(18px,4vw,28px);font-weight:600;line-height:1.3;color:#465365;margin:0}
 #wc-countdown [role=timer]{font-size:clamp(56px,min(26vw,35dvh),224px);letter-spacing:-.035em;line-height:1.2;font-weight:690;font-variant-numeric:tabular-nums;white-space:nowrap}
 #wc-countdown>div>div:last-child{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;width:min(100%,440px)}
-#roulette #wc-countdown button,.wc-clue>button,#roulette .wc-clock-choice button{
+#roulette #wc-countdown button,#roulette .wc-clock-choice button{
   display:inline-flex;align-items:center;justify-content:center;
   background:white;border:1px solid #ced5df;border-radius:10px;color:#19273c;
   font:inherit;font-size:15px;font-weight:620;line-height:1.4;min-height:44px;
@@ -21,8 +21,8 @@
 }
 #roulette #wc-countdown button{flex:1 1 124px;min-height:52px;font-size:17px}
 #roulette #wc-countdown button:last-child{background:#161c2b;border-color:#161c2b;color:white}
-#roulette :is(#wc-countdown,.wc-clock-choice) button:focus-visible,.wc-clue>button:focus-visible{outline:3px solid #376195;outline-offset:3px}
-#roulette #wc-countdown button:active,#roulette .wc-clock-choice button:active,.wc-clue>button:active{opacity:.78}
+#roulette :is(#wc-countdown,.wc-clock-choice) button:focus-visible{outline:3px solid #376195;outline-offset:3px}
+#roulette #wc-countdown button:active,#roulette .wc-clock-choice button:active{opacity:.78}
 #roulette :is(#rp-award,#rp-step):has(.wc-clock-choice){max-height:calc(100dvh - 24px);overflow:auto;overscroll-behavior:contain}
 #roulette #rp-award:has(.wc-clock-choice) .rp-medal{display:none}
 #roulette #rp-award:has(.wc-clock-choice) #rp-result{margin:38px 0 6px;line-height:1.35;letter-spacing:-.015em}
@@ -31,10 +31,6 @@
 #roulette .wc-clock-choice{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-block:0 18px}
 #roulette .wc-clock-choice span{grid-column:1/-1;color:#45546a;font-size:14px;font-weight:560;line-height:1.4}
 #roulette .wc-clock-choice button{min-width:0;width:100%;background:#f5f7fa}
-.wc-clue{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:6px 0}
-.wc-clue>button[hidden]{display:none}
-.wc-clue>button:disabled{opacity:.5;cursor:default}
-.wc-clue>details{min-width:0}
 :lang(ko) :is(#wc-countdown,.wc-clock-choice,.wc-clue){word-break:keep-all}
 
 #wc-tools #wc-round-open{
@@ -55,10 +51,6 @@ body[data-rp-page] main>.wc-examples:has(#wc-rounds){
 .wc-round h2:focus-visible{outline:2px solid #435d78;outline-offset:4px}
 .wc-round .wc-set{line-height:1.85}
 .wc-round .wc-set bdi{display:inline-block;max-width:100%}
-#wc-rounds .wc-round .wc-clue>details{padding:0;border-bottom:0}
-#wc-rounds .wc-clue summary{padding-block:9px;min-height:44px}
-.wc-round .wc-clue{grid-template-columns:minmax(0,1fr) fit-content(40%);border-bottom:1px solid #e2e8ef}
-.wc-round .wc-clue:last-child{border-bottom:0}
 @media(max-width:630px){
   #wc-tools:has(#wc-round-open) #wc-variant{flex:1 1 0;min-width:72px}
   #wc-tools #wc-round-open{max-width:26%;font-size:13px}

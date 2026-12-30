@@ -13,7 +13,7 @@ function update(f,s){
 }
 const maps={},versions={},presetVersions={},labels={};
 const {datasets}=require('./wheel-catalog');
-const words=JSON.parse(read(dialog).split('/* share-copy */')[1].split('/* /share-copy */')[0]);
+const words=require('./share-copy');
 const urls=name=>Array.from(read(name).matchAll(/<loc>(https:\/\/randomly-pick\.com[^<]+)<\/loc>/g),m=>m[1]);
 const allUrls=new Set([...urls('sitemap-main.xml'),...urls('sitemap-locales.xml')]);
 const routes=urls('sitemap-main.xml').map(url=>new URL(url).pathname)

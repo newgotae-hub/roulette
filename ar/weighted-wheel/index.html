@@ -2,7 +2,63 @@
 <html lang="ar" data-third-party="ads"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-<script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
+<script>(function guardInvitation(){
+  const match=()=>location.hash.startsWith('#rp1-');
+  const value=()=>location.hash.length<=1500?location.hash:'';
+  const clear=hash=>history.replaceState(history.state,'',location.pathname+location.search+hash);
+  let code=match()?value():null;
+  if(code!==null){
+    clear('#rp-open');
+    // Only the language router runs here, before any third-party code.
+    // Pass the destination in the event, never the invitation.
+    document.addEventListener('rp:invite-redirect',event=>{
+      if(code===null||location.hash!=='#rp-open')return;
+      const to=new URL(event.detail);
+      const canonical=location.origin==='https://www.randomly-pick.com'&&to.origin==='https://randomly-pick.com';
+      if((to.origin!==location.origin&&!canonical)||to.username||to.password||to.hash!=='#rp-open')return;
+      const route=path=>path.replace(/\/index\.html$/,'/').replace(/^\/[a-z]{2}(?:-[a-z]{2})?\//,'/');
+      if(route(to.pathname)!==route(location.pathname))return;
+      event.preventDefault();
+      to.hash=code||'#rp1-invalid';
+      code=null;
+      location.replace(to.href);
+    },{once:true});
+  }
+  // Keep failure handling independent of the two optional sharing scripts.
+  function unavailable(){
+    if(document.getElementById('wd-invalid'))return;
+    const t=JSON.parse(document.getElementById('wd-data').textContent);
+    const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');
+    d.id='wd-invalid';
+    p.id='wd-error-text';p.textContent=t.unavailable;
+    d.setAttribute('aria-labelledby',p.id);
+    b.textContent=t.skip;b.type='button';b.onclick=()=>d.close();
+    d.onclose=()=>d.remove();
+    d.append(p,b);document.body.append(d);d.showModal();
+  }
+  function start(){
+    const pending=code;code=null;
+    if(pending===null||location.hash!=='#rp-open')return;
+    clear('');
+    if(window.RPWheelDesign)window.RPWheelDesign.receive(pending);
+    else unavailable();
+  }
+  document.addEventListener('rp:invite-ready',start,{once:true});
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(code===null)return;
+    code=null;
+    if(location.hash==='#rp-open'){clear('');unavailable()}
+  },{once:true});
+  // Keep the original public preset, never another private fragment.
+  window.addEventListener('hashchange',event=>{
+    if(!match())return;
+    const pending=value(),previous=new URL(event.oldURL).hash;
+    clear(/^#(?:wheel-\d{1,4}-\d{1,4}|set-\d+)$/.test(previous)?previous:'');
+    event.stopImmediatePropagation();
+    if(window.RPWheelDesign)window.RPWheelDesign.offer(pending);
+    else unavailable();
+  },true);
+})()</script><script src="/assets/js/pick-language.js?v=7195c925f4"></script>
 <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
 <title>عجلة احتمالات بأوزان تختارها لكل خيار | Randomly Pick</title><meta name="description" content="عيّن وزنًا لكل خيار أو الصق عمودين من Excel. تعرض العجلة حصة كل خيار واحتمال ظهوره.">
 <link rel="canonical" href="https://randomly-pick.com/ar/weighted-wheel/"><!--rp-search--><meta property="og:site_name" content="Randomly Pick">
@@ -28,14 +84,24 @@
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/weighted-wheel/">
 <meta property="og:title" content="عجلة احتمالات بأوزان تختارها لكل خيار | Randomly Pick"><meta property="og:description" content="عيّن وزنًا لكل خيار أو الصق عمودين من Excel. تعرض العجلة حصة كل خيار واحتمال ظهوره.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/ar/weighted-wheel/">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="ar_AE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/ar/weighted-wheel.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · عجلة مرجّحة">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/ar/weighted-wheel.png">
+<meta name="twitter:image:alt" content="Randomly Pick · عجلة مرجّحة">
 <link rel="icon" href="/assets/rp-mark.svg">
 <link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
 <link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
-<link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=e8261488b0">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=a72df3c89c">
+<link rel="stylesheet" href="/assets/css/wheel-design.css?v=b3ab71f343">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"عجلة احتمالات بأوزان تختارها لكل خيار","inLanguage":"ar","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"عيّن وزنًا لكل خيار أو الصق عمودين من Excel. تعرض العجلة حصة كل خيار واحتمال ظهوره.","url":"https://randomly-pick.com/ar/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">عجلة احتمالات بأوزان تختارها لكل خيار</a>
@@ -91,32 +157,38 @@
 <dl><dt>الوزن</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>الاحتمال</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
 </div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-prev"><span>السابق</span></button><button type="button" class="ev-button " id="ww-next"><span>التالي</span></button></div></dialog>
-<dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">لصق من Excel</h2>
+<dialog class="ev-dialog" id="ww-choose" data-clarity-mask="true" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">لصق من Excel</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="لصق من Excel" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>عمود الخيارات<select id="ww-name-col"></select></label><label>عمود الأوزان<select id="ww-weight-col"></select></label>
 <label class="ev-check"><input type="checkbox" id="ww-skip">الصف الأول للعناوين</label>
 <label class="ev-check" hidden><input type="checkbox" id="ww-append">إضافة إلى العناصر الحالية</label>
-<p id="ww-help" role="status"></p>
+<div class="ww-review-line"><p id="ww-help" role="status"></p>
+<button id="ww-review" type="button" hidden aria-controls="ww-probabilities" aria-expanded="false">عرض الاحتمالات</button></div>
+<div id="ww-probabilities" data-clarity-mask="true" hidden></div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-cancel"><span>إلغاء</span></button><button type="button" class="ev-button ev-main" id="ww-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>تطبيق</span></button></div></dialog>
 <dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
 <h2 id="ev-confirm-text">هل تريد مسح سجل السحب؟</h2>
 <form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>إلغاء</button><button class="ev-button ev-main" value="yes">تطبيق</button></form>
 </dialog>
+<script type="application/json" id="wd-data">{"edit":"تخصيص ومشاركة","heading":"خصّص عجلتك","bg":"الخلفية","paper":"أبيض","cool":"سماوي","warm":"كريمي","tone":"المؤثرات الصوتية","basic":"افتراضي","bell":"جرس","silent":"إيقاف","confetti":"نثر قصاصات ملوّنة عند الفوز","publish":"ما يشمله الرابط ورمز QR","safe":"تُشارك الإعدادات فقط. لا يتضمن الرابط العنوان أو الخيارات أو نتائج السحب.","warn":"يمكن لأي شخص لديه الرابط أو رمز QR قراءة ما تختاره ومشاركته مجددًا. تجنّب البيانات الشخصية. لن تُرسل نتائج السحب.","long":"يتّسع الرابط لما يصل إلى 200 خيار، وأقل إذا كانت النصوص طويلة. اختصر القائمة أو أزل علامة الاختيار عن الخيارات وحاول مجددًا.","receive":"عجلة تمت مشاركتها معك","invalid":"تعذّر فتح الرابط. اطلب من المرسل إرسال الرابط كاملًا من جديد.","settingsOnly":"إعدادات تمت مشاركتها معك","apply":"استخدام هذه العجلة","link":"إنشاء رابط للمشاركة","change":"العودة للتعديل","empty":"أدخل عنوانًا أو أضف خيارًا أولًا.","off":"إيقاف","on":"تشغيل","skip":"إغلاق","note":"لن تظهر التغييرات اللاحقة في هذا الرابط.","qr":"رمز QR","stay":"لم تتغيّر إعداداتك الحالية. افتح الرابط المُشارَك في علامة تبويب جديدة.","share":"مشاركة الرابط","copy":"نسخ الرابط","copied":"تم نسخ الرابط.","manual":"اضغط مطولًا على العنوان المحدد أو استخدم Ctrl+C لنسخه.","save":"حفظ رمز QR","failed":"تعذّر عرض رمز QR. لا يزال بإمكانك استخدام الرابط.","themes":"كلاسيكي|قوس قزح|المحيط|غروب الشمس|الخزامى","compact":"تخصيص","unavailable":"تعذّر تحميل العجلة التي تمت مشاركتها. العجلة الظاهرة هنا لم تتغيّر. افتح الرابط الأصلي مرة أخرى.","openTab":"فتح في علامة تبويب جديدة","titleLabel":"العنوان","items":"الخيارات","characters":"يوجد رمز غير مدعوم. أعد كتابة النص.","size":"الرابط طويل جدًا. اختصر الأسماء أو أزل علامة الاختيار عن «الخيارات».","savedShare":"مشاركة عجلة محفوظة","large":"تكبير رمز QR","ui":{"3":"اسم العجلة","14":"المظهر"}}</script>
 </div>
 <section class="ev-guide" data-adsense-content="weighted-wheel" data-ad-after>
 <div><h2>الوزن</h2><p>خصص 5 حصص للمسابقة و3 للقراءة وحصتين للرسم. المجموع 10 حصص فتشغل المسابقة نصف العجلة واحتمال ظهورها في كل دورة 50٪. لا يشترط أن يكون مجموع الأوزان 100. لاستبعاد خيار مؤقتًا اجعل وزنه صفرًا.</p></div>
 <div><h2>لصق من Excel</h2><p>انسخ عمودي الخيارات والأوزان من Excel. تخطَّ الصف الأول إذا كان يحتوي على عناوين. إذا كان لديك عمود خيارات فقط فاجعل كل الأوزان 1. يظهر رقم الصف بجانب الأسماء المتطابقة. عند توقف العجلة يحدد السهم العلوي القطاع الفائز ويحفظ السجل احتمال الفوز في تلك اللحظة.</p></div>
 <div><h2>احتمال الظهور مرة واحدة على الأقل</h2><p>مع ثبات الأوزان يكون احتمال عدم ظهور المسابقة في ثلاث دورات مستقلة 0.5 × 0.5 × 0.5 أي 12.5٪. لذلك فإن احتمال ظهورها مرة واحدة على الأقل هو 87.5٪. تعرض محاكاة 1,000 دورة إحصاءً جديدًا دون تعديل سجل السحب.</p></div>
+<div id="wd-guide"><h2>مشاركة العجلة برابط أو رمز QR</h2><p>تنتقل الأوزان مع الخيارات. إذا كان هناك خياران فقط بوزنين ٢ و١، تبقى فرصة الأول ثلثين وفرصة الثاني ثلثًا عند من تصله العجلة. افتح <span id="wd-how-label">تخصيص ومشاركة</span> وحدّد ما تريد إرساله من «العنوان» و«الخيارات»، ثم اضغط «إنشاء رابط للمشاركة». لا يشمل الرابط نتائج السحوبات السابقة.</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/ar/">عجلة الأسماء</a><a href="/ar/luckydraw/">مولد أرقام عشوائية</a><a href="/ar/bingo-card-generator/">بينغو</a></nav>
 </main>
 <footer class="ev-footer"><a id="footer-about" href="/ar/about/">حول الموقع</a><a id="footer-guides" href="/ar/guides/">أدلة</a><a id="footer-privacy" href="/ar/privacy/">سياسة الخصوصية</a><a id="footer-terms" href="/ar/terms/">شروط الاستخدام</a><a id="footer-contact" href="/ar/contact/">اتصل بنا</a></footer>
-<script type="application/json" id="ev-copy">{"paste":"لصق من Excel","example":"مثال","clear":"مسح","hint":"اسم واحد في كل سطر","undo":"تراجع","print":"طباعة","column":"اختر عمود الأسماء","skip":"الصف الأول للعناوين","all":"كل الخلايا","apply":"تطبيق","cancel":"إلغاء","privacy":"تتم معالجة الأسماء في هذا المتصفح فقط.","totalWeight":"إجمالي الوزن","nav":"عجلة مرجّحة","title":"عجلة احتمالات بأوزان تختارها لكل خيار","intro":"عيّن وزنًا لكل خيار أو الصق عمودين من Excel. تعرض العجلة حصة كل خيار واحتمال ظهوره.","item":"الخيار","weight":"الوزن","chance":"الاحتمال","add":"إضافة خيار","duration":"المدة بالثواني","spin":"تدوير","spinning":"تدور الآن","history":"سجل السحب","clearHistory":"مسح السجل","invalid":"أدخل وزنًا بين 0 و10000 بمنزلتين عشريتين على الأكثر.","invalidName":"استخدم من 1 إلى 80 حرفًا لكل خيار.","zero":"يجب أن يكون وزن خيار واحد على الأقل أكبر من صفر.","range":"أدخل ما بين 1 و200 خيار.","nameCol":"عمود الخيارات","weightCol":"عمود الأوزان","same":"ضبط الكل على 1","trials":"عدد الدورات","atLeast":"احتمال الظهور مرة واحدة على الأقل","experiment":"محاكاة 1,000 دورة","observed":"عدد مرات الظهور","winner":"النتيجة","save":"حفظ العجلة","load":"فتح عجلة محفوظة","badFile":"اختر ملف عجلة مرجّحة حفظته هنا.","confirm":"هل تريد مسح سجل السحب؟","labels":["مسابقة","قراءة","رسم"],"setup":"خصص 5 حصص للمسابقة و3 للقراءة وحصتين للرسم. المجموع 10 حصص فتشغل المسابقة نصف العجلة واحتمال ظهورها في كل دورة 50٪. لا يشترط أن يكون مجموع الأوزان 100. لاستبعاد خيار مؤقتًا اجعل وزنه صفرًا.","fair":"انسخ عمودي الخيارات والأوزان من Excel. تخطَّ الصف الأول إذا كان يحتوي على عناوين. إذا كان لديك عمود خيارات فقط فاجعل كل الأوزان 1. يظهر رقم الصف بجانب الأسماء المتطابقة. عند توقف العجلة يحدد السهم العلوي القطاع الفائز ويحفظ السجل احتمال الفوز في تلك اللحظة.","learn":"مع ثبات الأوزان يكون احتمال عدم ظهور المسابقة في ثلاث دورات مستقلة 0.5 × 0.5 × 0.5 أي 12.5٪. لذلك فإن احتمال ظهورها مرة واحدة على الأقل هو 87.5٪. تعرض محاكاة 1,000 دورة إحصاءً جديدًا دون تعديل سجل السحب.","append":"إضافة إلى العناصر الحالية","sheetRow":"الصف {n}","sameColumn":"اختر عمودين مختلفين للأسماء والأوزان.","excludeWin":"استبعاد الخيار الفائز","excluded":"مستبعد من السحوبات القادمة"}</script>
+<script type="application/json" id="ev-copy">{"paste":"لصق من Excel","example":"مثال","clear":"مسح","hint":"اسم واحد في كل سطر","undo":"تراجع","print":"طباعة","column":"اختر عمود الأسماء","skip":"الصف الأول للعناوين","all":"كل الخلايا","apply":"تطبيق","cancel":"إلغاء","privacy":"تتم معالجة الأسماء في هذا المتصفح فقط.","totalWeight":"إجمالي الوزن","nav":"عجلة مرجّحة","title":"عجلة احتمالات بأوزان تختارها لكل خيار","intro":"عيّن وزنًا لكل خيار أو الصق عمودين من Excel. تعرض العجلة حصة كل خيار واحتمال ظهوره.","item":"الخيار","weight":"الوزن","chance":"الاحتمال","add":"إضافة خيار","duration":"المدة بالثواني","spin":"تدوير","spinning":"تدور الآن","history":"سجل السحب","clearHistory":"مسح السجل","invalid":"أدخل وزنًا بين 0 و10000 بمنزلتين عشريتين على الأكثر.","invalidName":"استخدم من 1 إلى 80 حرفًا لكل خيار.","zero":"يجب أن يكون وزن خيار واحد على الأقل أكبر من صفر.","range":"أدخل ما بين 1 و200 خيار.","nameCol":"عمود الخيارات","weightCol":"عمود الأوزان","same":"ضبط الكل على 1","trials":"عدد الدورات","atLeast":"احتمال الظهور مرة واحدة على الأقل","experiment":"محاكاة 1,000 دورة","observed":"عدد مرات الظهور","winner":"النتيجة","save":"حفظ العجلة","load":"فتح عجلة محفوظة","badFile":"اختر ملف عجلة مرجّحة حفظته هنا.","confirm":"هل تريد مسح سجل السحب؟","labels":["مسابقة","قراءة","رسم"],"setup":"خصص 5 حصص للمسابقة و3 للقراءة وحصتين للرسم. المجموع 10 حصص فتشغل المسابقة نصف العجلة واحتمال ظهورها في كل دورة 50٪. لا يشترط أن يكون مجموع الأوزان 100. لاستبعاد خيار مؤقتًا اجعل وزنه صفرًا.","fair":"انسخ عمودي الخيارات والأوزان من Excel. تخطَّ الصف الأول إذا كان يحتوي على عناوين. إذا كان لديك عمود خيارات فقط فاجعل كل الأوزان 1. يظهر رقم الصف بجانب الأسماء المتطابقة. عند توقف العجلة يحدد السهم العلوي القطاع الفائز ويحفظ السجل احتمال الفوز في تلك اللحظة.","learn":"مع ثبات الأوزان يكون احتمال عدم ظهور المسابقة في ثلاث دورات مستقلة 0.5 × 0.5 × 0.5 أي 12.5٪. لذلك فإن احتمال ظهورها مرة واحدة على الأقل هو 87.5٪. تعرض محاكاة 1,000 دورة إحصاءً جديدًا دون تعديل سجل السحب.","append":"إضافة إلى العناصر الحالية","sheetRow":"الصف {n}","sameColumn":"اختر عمودين مختلفين للأسماء والأوزان.","excludeWin":"استبعاد الخيار الفائز","excluded":"مستبعد من السحوبات القادمة","review":"عرض الاحتمالات"}</script>
 <script src="/assets/js/random.js?v=f5b04def19"></script>
 <script src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script type="application/json" id="rp-directory">{"labels":{"search":"ابحث عن أداة","empty":"لا توجد أداة مطابقة. جرّب كلمة أخرى.","events":"الفعاليات والدروس","find":"اختيار أداة","odds":"احتمال الفوز","schedule":"جدول السحب","records":"تسليم الجوائز","pairs":"تبديل الثنائيات","time":"مدة البطولة","balance":"توازن الفرق","qr":"ملصق رمز QR"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"عجلة الأسماء","luckydraw":"مولد أرقام عشوائية","ladder":"قرعة السلم","team-generator":"تقسيم الفرق عشوائيًا","coinflip":"رمي عملة معدنية","dice":"رمي النرد","seating-chart":"توزيع مقاعد الطلاب في الصف","bracket-maker":"إنشاء جدول بطولة خروج المغلوب","round-robin":"إنشاء جدول الدوري وترتيب الفرق","bingo-card-generator":"إنشاء بطاقات بينغو وإجراء السحب","presentation-order":"قرعة ترتيب العروض مع مؤقت لكل متحدث","weighted-wheel":"عجلة احتمالات بأوزان تختارها لكل خيار","classroom-jobs":"إنشاء جدول المناوبات الصفية","group-stage":"قرعة المجموعات وجدول مباريات البطولة","raffle-tickets":"إنشاء تذاكر سحب مرقمة بجزء قابل للفصل وطباعتها بصيغة PDF","team-scoreboard":"لوحة نقاط للفرق مع مؤقت للمسابقات","find":"ما أداة القرعة المناسبة لمجموعتك؟","odds":"حاسبة فرص الفوز وقواعد السحب العادل","schedule":"جدول سحب الجوائز وقائمة التحقق","records":"قائمة الفائزين وتسليم الجوائز","pairs":"تكوين ثنائيات عشوائية في الصف دون تكرار","time":"كم يستغرق دوري أو بطولة خروج المغلوب؟","balance":"مقارنة توازن الفرق وتبديل اللاعبين","qr":"أدلة للدروس والفعاليات وملصقات برموز QR","party":"قرعة الكرات توزيع المجموعات سباق البط ترتيب الأسماء عشوائيًا سباق الأعلام سباق الكرات بالأسماء","yes-no-wheel":"عجلة نعم أو لا بفرص متساوية وخيار «ربما» نعم أم لا","number-wheel":"عجلة الأرقام العشوائية من 1 إلى 100 مع تحديد النطاق أرقام","food-wheel":"ماذا آكل اليوم؟ عجلة الطعام للغداء والعشاء الطعام ٥ أيام","student-picker":"اختيار طالب عشوائي بالاسم أو الرقم طلاب الغياب","color-wheel":"عجلة الألوان مع رموز HEX وRGB ألوان","country-wheel":"عجلة الدول لاختيار دولة من 195 حسب القارة دول","challenge-wheel":"عجلة التحديات · 36 تحديًا للتمثيل والرسم والكلمات تحديات"},"wheels":{"yes-no-wheel":"عجلة نعم أو لا","number-wheel":"عجلة الأرقام العشوائية","food-wheel":"عجلة الطعام","student-picker":"عجلة اختيار الطلاب","color-wheel":"عجلة الألوان العشوائية","country-wheel":"عجلة الدول","challenge-wheel":"عجلة التحديات"},"wheelGroup":"عجلات أخرى"}</script><script src="/assets/js/pick-core.js?v=95a9b6acbe"></script>
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
-<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="إدارة الفائزين" data-href="/ar/guides/winner-records/#records" data-blocked="اسمح للموقع بتخزين البيانات لنقل النتائج." data-limit="راجع الأعمدة والرموز. الحد الأقصى 20,000 سجل."></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=d063a79180"></script>
+<script src="/assets/js/weighted-engine.js?v=522bcebc82"></script>
+<script src="/assets/js/wheel-invite.js?v=8245004ab1"></script>
+<script src="/assets/js/wheel-design.js?v=c297a1ba9b"></script>
+<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="إدارة الفائزين" data-href="/ar/guides/winner-records/#records" data-blocked="اسمح للموقع بتخزين البيانات لنقل النتائج." data-limit="راجع الأعمدة والرموز. الحد الأقصى 20,000 سجل."></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=948880035e"></script>
 </body></html>

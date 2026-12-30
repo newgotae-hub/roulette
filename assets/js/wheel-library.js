@@ -1,9 +1,9 @@
-/* Only public presets travel by link. A user must explicitly save a named list.
+/* Standard links always use public presets. Custom snapshots require a separate action. A user must explicitly save a named list.
    Saved records use the same validation as file imports, without draw history. */
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id);
-  const {lang,ui:u,modes:m,terms,wheel:w,embed,presetPrivacy,shelf,saveImage}=JSON.parse($('wc-data').textContent);
+  const {lang,ui:u,modes:m,terms,wheel:w,embed,presetPrivacy,shelf,saveImage,picture}=JSON.parse($('wc-data').textContent);
   const make=(tag,text='')=>{const el=document.createElement(tag);el.textContent=text;return el};
   const btn=(label,id)=>{const el=make('button',label);el.type='button';if(id)el.id=id;return el};
   const storageKey='rp:my-wheels:v1';
@@ -28,7 +28,7 @@
     close.onclick=()=>d.close();
     return d;
   }
-  // A list edited, imported or restored on this device is never a link target.
+  // The default Share and embed paths never use personal lists.
   let sharedIndex=0;
   function publicPreset(route){
     if(!w||route!=='/'+w.slug+'/')return null;
@@ -188,6 +188,7 @@
     function lock(busy){
       for(const button of presets)button.disabled=busy;
       open.disabled=busy;
+      for(const control of document.querySelectorAll('#wd-open,#wd-how'))control.disabled=busy;
       if(variant)variant.disabled=busy;
       if(countries)countries.disabled=busy;
       if(meal)meal.disabled=busy;
@@ -289,11 +290,23 @@
       found.textContent=!needle?'':matches?shelf[2]+' · '+matches.toLocaleString(lang):noMatches;
     }
     search.oninput=filter;
+    // A second tab can change a wheel without changing its roster. Check
+    // again after the confirmation and merge against the latest library.
+    let shown=[];
+    const current=(a,b)=>a===b||!!a&&!!b&&a.title===b.title&&a.list===b.list&&
+      a.updated===b.updated&&JSON.stringify(a.appearance)===JSON.stringify(b.appearance);
+    function changed(){
+      message.textContent=shelf[3];
+      list();
+      message.tabIndex=-1;
+      message.focus();
+    }
     function list(){
       rows.replaceChildren();
       heading.hidden=search.hidden=rows.hidden=true;found.textContent='';
       try{
         const items=load();
+        shown=items;
         heading.hidden=rows.hidden=!items.length;
         search.hidden=items.length<4;
         if(search.hidden)search.value='';
@@ -304,15 +317,15 @@
           const repeat=summary.tickets>summary.distinct?' · '+rosterLabels.tickets+' '+summary.tickets.toLocaleString(lang):'';
           const time=make('small',new Date(item.updated).toLocaleDateString(lang)+' · '+size+repeat);
           const body=make('span');body.append(name,time);go.append(body,make('span',u[4]));
-          go.setAttribute('aria-label',u[4]+' '+item.title+' · '+time.textContent);
           del.setAttribute('aria-label',u[5]+' '+item.title);
           go.onclick=()=>{
             if(locked()||!confirmReplace())return;
             try{
               const entries=load(),match=entries.find(r=>r.title===item.title);
-              if(!match||match.list!==item.list){list();return}
+              if(!current(item,match))return changed();
               const {names,settings}=RPWheelFile.unpack(match.list);
               apply({names,settings,history:[]});
+              window.RPWheelDesign?.restore(match.appearance,match.title);
               document.dispatchEvent(new Event('rp:wheel-open'));
               d.close();
               try{store([{...match,updated:Date.now()},...entries.filter(r=>r!==match)])}catch{}
@@ -322,14 +335,38 @@
           del.onclick=()=>{
             if(!window.confirm(u[6]+'\n'+item.title))return;
             try{
-              store(load().filter(r=>r.title!==item.title||r.list!==item.list));
+              const entries=load(),match=entries.find(r=>r.title===item.title);
+              if(!current(item,match))return changed();
+              store(entries.filter(r=>r!==match));
               message.textContent='';list();
               if(!rows.childElementCount&&form.hidden&&!message.textContent)message.textContent=terms[7];
               const next=rows.querySelector(':scope > div:not([hidden]) > button');
               (next||(!search.hidden?search:form.hidden?add:input)).focus();
             }catch{message.textContent=storageError}
           };
-          row.append(go,del);rows.append(row);
+          row.append(go);
+          const design=window.RPWheelDesign;
+          if(design?.shareSaved){
+            const share=btn('');
+            share.className='wc-send';
+            share.title=design.savedShare;
+            share.setAttribute('aria-label',design.savedShare+' · '+item.title);
+            share.setAttribute('aria-haspopup','dialog');
+            share.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M7 8l5-5 5 5M6 12H3v8a1 1 0 0 0 1 1h16a1 1 0 0 0 1-1v-8h-3"/></svg>';
+            const stillCurrent=()=>{
+              try{return current(item,load().find(r=>r.title===item.title))}
+              catch{return false}
+            };
+            share.onclick=()=>{
+              if(locked())return;
+              if(!stillCurrent())return changed();
+              design.shareSaved(item,stillCurrent,changed);
+            };
+            row.append(share);
+            del.title=u[5];
+            del.innerHTML='<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><use href="/assets/rp-icons.svg#trash-2"/></svg>';
+          }
+          row.append(del);rows.append(row);
         }
         filter();
       }catch{message.textContent=storageError}
@@ -342,9 +379,12 @@
       const raw=RPWheelFile.pack(read(),false);
       if(!raw){message.textContent=limit;return}
       try{
+        const prior=shown.find(r=>r.title===name);
+        if(prior&&!window.confirm(m[13]))return;
         const entries=load();
-        if(entries.some(a=>a.title===name)&&!window.confirm(m[13]))return;
-        store([{title:name,list:raw,updated:Date.now()},...entries.filter(r=>r.title!==name)]);
+        if(!current(prior,entries.find(r=>r.title===name)))return changed();
+        const appearance=window.RPWheelDesign?.appearance(name);
+        store([{title:name,list:raw,appearance,updated:Date.now()},...entries.filter(r=>r.title!==name)]);
         document.dispatchEvent(new Event('rp:wheel-save'));
         search.value='';list();message.textContent=u[13];input.value='';
       }catch{message.textContent=storageError}
@@ -353,7 +393,9 @@
       if(locked())return;
       const empty=!read().names.length;
       label.hidden=form.hidden=empty;
-      message.textContent='';input.value=search.value='';themes();list();
+      message.textContent=search.value='';
+      input.value=empty?'':window.RPWheelDesign?.title||'';
+      themes();list();
       add.hidden=!empty;
       if(empty&&!rows.childElementCount&&!message.textContent)message.textContent=terms[7];
       d.showModal();d.scrollTop=0;
@@ -385,19 +427,30 @@
     const row=make('div'),show=make('input'),label=make('label',u[12]),save=btn(saveImage,'wc-download');
     show.type='checkbox';show.id='wc-show';label.prepend(show);
     canvas.width=1200;canvas.height=630;canvas.setAttribute('role','img');
-    row.append(label,save);d.append(canvas,row);
+    const titleCheck=make('input'),heading=make('label',picture[0]);
+    const privacy=make('span'),buttons=make('span'),share=btn(picture[1],'wc-share-image');
+    const note=make('p');note.id='wc-image-note';note.setAttribute('role','status');
+    titleCheck.type='checkbox';titleCheck.id='wc-include-title';heading.prepend(titleCheck);
+    privacy.append(label,heading);buttons.append(save,share);
+    share.hidden=true;
+    try{
+      const sample=new File([],'randomly-pick.png',{type:'image/png'});
+      share.hidden=!(navigator.share&&navigator.canShare?.({files:[sample]}));
+    }catch{}
+    row.append(privacy,buttons);d.append(canvas,row,note);
     const detail=$('rp-record-detail'),pastImage=btn(u[11],'wc-history-image');
     pastImage.setAttribute('aria-haspopup','dialog');detail.append(pastImage);
     let current,hex,rgbText,place,sharePublic,preview;
     // Balance unusually long names across lines without splitting combined characters.
+    const glyphsOf=text=>typeof Intl.Segmenter==='function'
+      ?Array.from(new Intl.Segmenter(lang).segment(text),s=>s.segment):Array.from(text);
     function paintName(text,extra){
       const area=extra?220:316,center=extra?258:303;
       ctx.font='bold 100px system-ui';
       const width=ctx.measureText(text).width;
       const lines=[];
       if(width>1500){
-        const glyphs=typeof Intl.Segmenter==='function'
-          ?Array.from(new Intl.Segmenter(lang).segment(text),s=>s.segment):Array.from(text);
+        const glyphs=glyphsOf(text);
         const rows=Math.min(glyphs.length,Math.max(2,Math.round(Math.sqrt(width*area/132000))));
         for(let i=0;i<rows;i++){
           const size=Math.ceil(glyphs.length/(rows-i));
@@ -416,13 +469,25 @@
     }
     function paint(){
       if(!preview)return;
-      const {entry,historical}=preview,rtl=lang==='ar',title=historical?historyTitle:screenTitle;
+      const {entry,historical,heading}=preview,rtl=lang==='ar';
+      const custom=titleCheck.checked&&heading;
+      const title=historical?historyTitle:custom||screenTitle;
+      note.textContent='';
       const number='#'+entry.draw.toLocaleString(lang),name=show.checked?entry.name:'••••';
       // An imported record may be unrelated to this page's public color or country set.
       const extra=show.checked&&!historical&&(hex||place);
       ctx.fillStyle='#f4f7fa';ctx.fillRect(0,0,1200,630);
       ctx.fillStyle='#334760';ctx.textAlign='start';ctx.direction=rtl?'rtl':'ltr';
-      ctx.font='600 42px system-ui';ctx.fillText(title,rtl?1126:74,96,744);
+      ctx.font='600 42px system-ui';
+      const x=rtl?1126:74;
+      if(custom&&ctx.measureText(title).width>744){
+        const parts=glyphsOf(title),half=Math.ceil(parts.length/2);
+        let end=half;
+        for(let k=half;k>=half*.72;k--)if(/\s/u.test(parts[k])){end=k;break}
+        ctx.font='600 34px system-ui';
+        ctx.fillText(parts.slice(0,end).join('').trim(),x,65,744);
+        ctx.fillText(parts.slice(end).join('').trim(),x,108,744);
+      }else ctx.fillText(title,x,96,744);
       ctx.direction='ltr';ctx.textAlign=rtl?'left':'right';
       ctx.font='bold 44px system-ui';ctx.fillText(number,rtl?74:1126,96,268);
       ctx.fillStyle='#162133';ctx.textAlign='left';ctx.font='bold 34px system-ui';ctx.fillText('Randomly Pick',74,560);
@@ -443,17 +508,35 @@
     }
     function openImage(entry,historical){
       if(!entry||d.open)return;
-      preview={entry,historical};
+      preview={entry,historical,heading:historical?'':window.RPWheelDesign?.title||''};
+      titleCheck.checked=false;heading.hidden=!preview.heading;
       show.checked=!historical&&sharePublic;
       paint();d.showModal();d.scrollTop=0;
     }
-    show.onchange=paint;
+    titleCheck.onchange=show.onchange=paint;
     action.onclick=()=>openImage(current,false);
     pastImage.onclick=()=>openImage(readRecord(),true);
+    const filename=()=>'randomly-pick-'+preview.entry.draw+'.png';
     save.onclick=()=>{
       if(!preview||!d.open)return;
-      const link=make('a');link.download='randomly-pick-'+preview.entry.draw+'.png';
+      const link=make('a');link.download=filename();
       link.href=canvas.toDataURL('image/png');link.click();
+    };
+    // Take the exact displayed pixels at the user's click. No cached file
+    // survives a change to either privacy switch, a later draw or a cancel.
+    share.onclick=async()=>{
+      if(!preview||!d.open||share.hidden||share.disabled)return;
+      const item=preview;
+      share.disabled=true;note.textContent='';
+      try{
+        const png=atob(canvas.toDataURL('image/png').split(',')[1]);
+        const bytes=Uint8Array.from(png,c=>c.charCodeAt(0));
+        const files=[new File([bytes],filename(),{type:'image/png'})];
+        if(!navigator.canShare({files}))throw Error('PNG');
+        await navigator.share({files});
+      }catch(error){
+        if(error.name!=='AbortError'&&item===preview&&d.open)note.textContent=picture[2];
+      }finally{share.disabled=false}
     };
     const copyValue=async(button,text)=>{
       const entry=current;
@@ -474,7 +557,7 @@
     });
     d.onclose=()=>{
       if(d.open)return;
-      preview=undefined;show.checked=false;ctx.clearRect(0,0,1200,630);canvas.removeAttribute('aria-label');
+      preview=undefined;show.checked=titleCheck.checked=false;note.textContent='';ctx.clearRect(0,0,1200,630);canvas.removeAttribute('aria-label');
     };
     return (entry,builtin)=>{
       sharePublic=builtin;current=entry;hex=w?.colors&&Object.hasOwn(w.colors,entry.name)?w.colors[entry.name]:null;

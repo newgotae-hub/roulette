@@ -26,7 +26,7 @@ function write(file,html){
   fs.mkdirSync(path.dirname(target),{recursive:true});
   fs.writeFileSync(target,html);
 }
-function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,records=false,category='SportsApplication'}){
+function generate({slug,copy,css=[],scripts=[],beforeLanguage="",view,guide,related,sheet=false,records=false,category='SportsApplication'}){
   for(const lang of ALL_LOCALES){
     const base=prefix(lang),dir=base+slug+'/',href='https://randomly-pick.com'+dir;
     const shared=['paste','example','clear','hint','undo','print','column','skip','all','apply','cancel','privacy'];
@@ -49,7 +49,7 @@ function generate({slug,copy,css=[],scripts=[],view,guide,related,sheet=false,re
 <html lang="${lang}" data-third-party="ads"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-<script src="${asset('/assets/js/pick-language.js')}"></script>
+${beforeLanguage}<script src="${asset('/assets/js/pick-language.js')}"></script>
 <script defer src="${asset('/assets/js/third-party-loader.js')}"></script>
 <title>${title}</title><meta name="description" content="${esc(t.intro)}">
 <link rel="canonical" href="${href}">
@@ -79,6 +79,7 @@ ${['random','pick-paste','pick-core','pick-events',...scripts].map(k=>`<script s
 `;
     let page=sheet?require('./column-dialog').columnPrompt(html,lang):html;
     if(records)page=require('./record-transfer').transfer(page,lang);
+    if(slug==='weighted-wheel')page=require('./tool-preview').attach(page,lang,slug);
     write(dir+'index.html',slug==='presentation-order'?require('./activity-guide').enhance(page,lang,'talk'):page);
   }
   console.log(slug,ALL_LOCALES.length,'languages');

@@ -75,6 +75,22 @@
     }
     return counts;
   }
+  // A roster often starts with a team, class or contact column. Prefer an
+  // explicit personal name to a group heading. Never inspect contact values.
+  const person=/^(?:이름|성명|(?:학생|선수|참가자|참여자)\s*(?:명|성명|이름)|full name|name|(?:student|player|participant) name|氏名|名前|参加者名|生徒氏名|姓名|名字|学生姓名|學生姓名|nombre(?: completo)?|nom(?: complet)?|vollständiger name|nome(?: completo| e cognome)?|(?:पूरा )?नाम|الاسم(?: الكامل)?|اسم|имя|фио|nama(?: lengkap)?|ad(?: soyad)?|họ và tên|tên|ชื่อ(?:-นามสกุล)?|(?:volledige )?naam)$/iu;
+  function personColumn(row){
+    return row.findIndex(value=>person.test(String(value??'').normalize('NFC').trim()
+      .replace(/\s+/gu,' ').replace(/\s*(?:\*|\((?:필수|한글|국문|required)\))$/iu,'')));
+  }
+  const weightTitle=/^(?:가중치|비율|확률|응모(?:권)?\s*수|응모\s*횟수|티켓\s*수|weights?|ratio|probability|ticket count|number of (?:entries|tickets)|重み|比率|応募口数|权重|權重|抽奖次数|抽獎次數|peso|poids|gewicht|вес|الوزن|भार|bobot|ağırlık|trọng số|น้ำหนัก|número de boletos|nombre de tickets|anzahl der lose|número de bilhetes|numero di biglietti|aantal loten|количество билетов|عدد التذاكر|टिकटों की संख्या|jumlah tiket|bilet sayısı|số lượng vé|จำนวนบัตร)$/iu;
+  function weightColumn(row,extra){
+    const matches=[];
+    row.forEach((value,i)=>{
+      const label=String(value??'').normalize('NFC').trim().replace(/\s+/gu,' ').replace(/^AĞIRLIK$/u,'Ağırlık');
+      if(weightTitle.test(label)||extra?.(label))matches.push(i);
+    });
+    return matches.length===1?matches[0]:-1;
+  }
   function importRows(data,nameCol,weightCol,skip,lines=[]){
     if(!Array.isArray(data)||nameCol===weightCol||nameCol<0)return [];
     const header=data[0],values=[];
@@ -89,6 +105,14 @@
     }
     return values;
   }
+  // Keep an accepted decimal readable after export even for a pasted cell
+  // padded with zeros. Keep the usual spelling, including a decimal comma.
+  function fileRows(rows){
+    return rows.map(({name,weight})=>{
+      const units=weight.length>64?ticks(weight):null;
+      return {name:name.length>1024?name.trim():name,weight:units===null?weight:String(units/100)};
+    });
+  }
   function read(raw){
     if(!raw||!Array.isArray(raw.rows)||raw.rows.length>limit||!raw.rows.every(r=>r&&typeof r.name==='string'&&typeof r.weight==='string'&&r.weight.length<=64))return null;
     const rows=raw.rows.map(({name,weight})=>({name,weight}));
@@ -98,7 +122,9 @@
       if(!r||typeof r.label!=='string'||!r.label||r.label.length>180||/[\t\n\r]/.test(r.label)||!integer(r.total,1,limit*maxWeight*100)||!integer(r.units,1,Math.min(maxWeight*100,r.total)))return null;
       history.push({label:r.label,units:r.units,total:r.total});
     }
-    return {rows,history,duration:raw.duration};
+    const file={rows,history,duration:raw.duration},v=raw.visual;
+    if(v&&integer(v.background,0,2)&&integer(v.palette,0,4))file.visual={background:v.background,palette:v.palette};
+    return file;
   }
-  return {limit,maxWeight,maxHistory,ticks,compile,hit,launch,position,readPointer,chance,experiment,importRows,read};
+  return {limit,maxWeight,maxHistory,ticks,compile,hit,launch,position,readPointer,chance,experiment,importRows,personColumn,weightColumn,fileRows,read};
 });

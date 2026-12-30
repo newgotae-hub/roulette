@@ -2,7 +2,8 @@
 body:has(#rp-public-link[open]){overflow:hidden}
 #rp-public-link,#rp-public-link *{box-sizing:border-box}
 #rp-public-link{position:fixed;inset:0;width:min(420px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 34px);padding:23px 24px 16px;margin:auto;border:1px solid #e2e7ed;border-radius:24px;background:#fff;color:#18253b;box-shadow:0 25px 80px #0e21383d;font:inherit;font-size:15px;text-align:start;line-height:1.45;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
-#rp-public-link::backdrop{background:#12213675;backdrop-filter:blur(4px)}
+/* Public QR projection must also cover the private list behind it. */
+#rp-public-link::backdrop{background:#eef1f6}
 #rp-public-link [hidden]{display:none!important}
 #rp-public-link :is(button,textarea){font:inherit;box-shadow:none;margin:0;min-width:0;max-width:100%;appearance:none;line-height:1.38;white-space:normal;overflow-wrap:anywhere}
 #rp-public-link .rpl-head,#rp-public-link .rpl-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
@@ -26,7 +27,7 @@ body:has(#rp-public-link[open]){overflow:hidden}
 #rp-public-link:lang(ko) :is(p,button){word-break:keep-all;overflow-wrap:anywhere}
 #rp-public-link.rpl-wide{width:min(96vw,96dvh,950px);padding:15px}
 #rp-public-link.rpl-wide button.rpl-code{cursor:zoom-out;width:min(100%,calc(100dvh - 192px));margin:8px auto 3px;padding-bottom:15px}
-#rp-public-link.rpl-wide :is(textarea,.rpl-row,p,.rpl-answer){display:none}
+#rp-public-link.rpl-wide>:not(.rpl-head,.rpl-code){display:none}
 #rp-public-link h2:has(bdi){text-wrap:balance}
 #rp-public-link h2 bdi{white-space:nowrap}
 @media(max-width:355px){
@@ -49,6 +50,7 @@ body:has(#rp-public-link[open]){overflow:hidden}
 }
 @media(max-height:500px){
  #rp-public-link.rpl-wide{width:min(calc(100vw - 15px),100dvh);max-height:calc(100dvh - 10px);padding:6px 8px}
+ #rp-public-link.rpl-wide h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  #rp-public-link.rpl-wide .rpl-code bdi{display:none}
  #rp-public-link.rpl-wide button.rpl-code{width:min(100%,calc(100dvh - 80px));margin:4px auto;padding:0}
 }

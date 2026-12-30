@@ -59,6 +59,7 @@
     // Keep the Korean choice explicit for a referrer-free redirect to '/'.
     if (next === 'ko') to.searchParams.set('lang','ko');
     if (to.hostname === 'www.randomly-pick.com') to.hostname = 'randomly-pick.com';
+    if (url.hash === '#rp-open' && !document.dispatchEvent(new CustomEvent('rp:invite-redirect', {detail:to.href,cancelable:true}))) return;
     location.replace(to.href);
     return;
   }
@@ -73,14 +74,21 @@
       (suffix==='' || /^(?:luckydraw|ladder|coinflip|dice|party|games|seating-chart|bracket-maker|round-robin|bingo-card-generator|presentation-order|weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel|classroom-jobs|group-stage|raffle-tickets|team-scoreboard|team-generator|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix))) {
     const analytics = document.createElement('script');
     analytics.async = true;
-    analytics.src = '/assets/js/pick-analytics.js?v=event16';
+    analytics.src = '/assets/js/pick-analytics.js?v=event18';
+    analytics.rpInvitation = url.hash === '#rp-open';
     // A receiving tool can finish its local import before this async module arrives.
     // Preserve only which fixed milestones happened. Never queue DOM events or data.
     if (!/^(?:party|games|pinball-picker|random-group-game|duck-race|random-order|circle-escape|marble-race)\//.test(suffix)) {
       const seen = analytics.rpSeen = new Set();
       const events = ['rp:tool-start','rp:tool-handoff','rp:tool-result','rp:coin-result','rp:dice-result'];
       if (suffix==='' || /^(?:weighted-wheel|yes-no-wheel|number-wheel|food-wheel|student-picker|color-wheel|country-wheel|challenge-wheel)\/$/.test(suffix)) {
-        events.push('rp:wheel-copy-link',
+        events.push('rp:invite-share',
+          'rp:invite-preview',
+          'rp:invite-apply',
+          'rp:invite-result',
+          'rp:words-draw',
+          'rp:words-apply',
+          'rp:wheel-copy-link',
           'rp:wheel-send-link',
           'rp:wheel-paste',
           'rp:wheel-save',
@@ -116,7 +124,9 @@
   }, true);
 
   if (dismissed || current === preferred || query) return;
+  html.setAttribute('data-rp-hint-pending','');
   document.addEventListener('DOMContentLoaded', () => {
+    html.removeAttribute('data-rp-hint-pending');
     const header = document.querySelector('.rp-header, .pg-head');
     const link = document.querySelector('#rp-languages a[hreflang="'+preferred+'"], .pg-language a[hreflang="'+preferred+'"]');
     if (!header || !link) return;
@@ -190,8 +200,8 @@
         document.head.append(tagEl);
       });
       try{
-        library=library||Promise.all([load('link','/assets/css/pick-share.css?v=40f9237ba2'),
-          load('script','/assets/js/pick-share.js?v=0de9626f65')]);
+        library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3d3fc458d6'),
+          load('script','/assets/js/pick-share.js?v=aaca837c19')]);
         await library;
         window.RPPublicLink.open({el,lang,route,url,example});
       }catch{

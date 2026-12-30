@@ -22,7 +22,9 @@
 #ds-new:disabled{opacity:.7;cursor:default}
 #ds-new:enabled:hover{border-color:#9aa9bc;background:#f6f8fb}
 @container(max-width:420px){
-  #ds-target{grid-template-columns:repeat(2,minmax(0,1fr))}
+  /* Short phones need both roll actions in the first viewport. */
+  @media(min-height:621px){#ds-target{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media(max-height:620px){#ds-target span{padding:4px 2px}}
   #ds-target:is(:lang(ko),:lang(ja),:lang(zh),:lang(ru)){grid-template-columns:1.3fr repeat(3,minmax(0,1fr))}
   #ds-target span{font-size:13px}
 }
@@ -110,9 +112,12 @@ body[data-rp-page=dice] .ds-actions #roll-button,#ds-quick{
 .ds-counter{display:none}
 #dice-history-panel .rp-dice-log:has(.rp-rolls:empty){display:none}
 @media(max-width:720px){
-  .ds-counter{display:flex;gap:4px}
-  .ds-counter output{min-width:24px;text-align:center;font-size:16px;line-height:1.25}
+  .ds-counter{display:flex;gap:4px;max-width:100%;margin-inline-start:auto}
+  #ds-count{min-height:44px;max-width:100%;padding-inline:8px 3px;color:var(--tool-ink);background-color:#fff;border:1px solid #cdd4df;border-radius:10px;cursor:pointer;font:inherit;font-size:16px;font-weight:610}
+  #ds-count:disabled{opacity:.55;cursor:default}
+  #ds-count:focus-visible{outline:3px solid #2a639e;outline-offset:2px}
   .ds-label{flex-wrap:wrap}
+  #ds-title{flex:1 1 56px;min-width:0;overflow-wrap:anywhere}
   #dice-stage-panel #ds-target span{font-size:13px}
   #dice-stage-panel #ds-faces{gap:4px}
   #dice-stage-panel .ds-actions button,#dice-stage-panel .ds-actions #roll-button{font-size:15px;padding-inline:5px}

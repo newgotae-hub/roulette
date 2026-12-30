@@ -23,7 +23,7 @@ const tsv=(matrix)=>matrix.map(row=>row.map(v=>/["\t\n]/.test(v)?'"'+v.replaceAl
 const ledgers=langs.map(l=>JSON.parse(read('.'+prefix(l)+'guides/winner-records/index.html').match(/id="rec-copy">(.+?)<\/script>/)[1]));
 const history=[{time:'09:01',prize:'=2+2',results:['004']},{time:'09:06',prize:'Tea "hot"',results:['<다온>','001','=1+1']},
   {time:'09:10',prize:'',results:['006']}];
-const lotto=read('assets/js/lotto.js'),i18n=vm.runInNewContext(lotto.slice(lotto.indexOf('const i18n ='),lotto.indexOf('const LANG_OPTIONS'))+'\ni18n');
+const i18n=require('../assets/js/number-copy.json');
 let cases=0,paths=0;
 for(const l of langs){
   const html=read('.'+prefix(l)+'luckydraw/index.html');

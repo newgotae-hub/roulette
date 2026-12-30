@@ -56,7 +56,9 @@ body[data-rp-page=roulette] main:has(.wc-purpose) #hero-subtitle{text-wrap:prett
 #wc-saved>div{border-top:1px solid #e1e7ef;gap:4px}
 #wc-saved button{gap:9px;font-size:14px;padding:10px 3px;min-height:44px;color:#405979}
 #wc-saved button:first-child{flex:1;text-align:start;justify-content:space-between;min-width:0}
-#wc-saved button:last-child{margin-inline-start:8px;color:#9a3543}
+#wc-saved button:last-child{color:#9a3543}
+#wc-saved .wc-send,#wc-saved .wc-send+button{width:44px;flex:none;border-radius:10px}
+#wc-saved .wc-send:hover,#wc-saved .wc-send+button:hover{background:#eff3f8}
 #wc-saved bdi{font-weight:630;color:#172335;font-size:16px}
 #wc-saved small{display:block;font-size:12px;color:#53647b;margin-top:2px}
 #wc-shelf fieldset{border:0;padding:0;margin:6px 0 0;display:flex;gap:4px;flex-wrap:wrap}
@@ -70,9 +72,14 @@ body[data-rp-page=roulette] main:has(.wc-purpose) #hero-subtitle{text-wrap:prett
 #wc-card label{display:flex;align-items:center;gap:9px;min-height:44px;cursor:pointer}
 #wc-card :is(label,h2,#wc-download){overflow-wrap:anywhere;min-width:0}
 #wc-card>div{flex-wrap:wrap}
-#wc-card #wc-download{max-width:100%;flex:1 0 auto}
-@media(max-width:365px){#wc-card #wc-download{width:100%}}
-#wc-show{width:19px;height:19px;accent-color:#172335;flex:none}
+#wc-card>div>span{display:flex;flex-wrap:wrap;align-items:center;gap:0 16px;min-width:0}
+#wc-card>div>span:last-child{flex:1 1 auto;gap:8px}
+#wc-card #wc-download,#wc-card #wc-share-image{max-width:100%;min-height:44px;min-width:0;flex:1 1 auto;overflow-wrap:anywhere}
+#wc-card #wc-share-image{border:1px solid #bdcad9;padding:9px 14px;border-radius:9px}
+#wc-card #wc-share-image:disabled{opacity:.65}
+#wc-image-note:empty{margin:0}
+#wc-card input[type=checkbox]{width:19px;height:19px;accent-color:#172335;flex:none}
+@media(max-width:365px){#wc-card>div>span:last-child{width:100%}}
 #wc-embed{border-block-start:1px solid #dce1e8;padding-top:6px;margin-top:8px}
 #wc-embed summary{font-size:14px;font-weight:600;min-height:40px}
 #wc-embed summary:before{content:"</>";font:600 14px monospace}
@@ -84,6 +91,17 @@ body[data-rp-page=roulette] main:has(.wc-purpose) #hero-subtitle{text-wrap:prett
 .wc-examples summary{cursor:pointer;color:#20354c;min-height:40px;padding:7px 0;font-weight:620}
 .wc-examples details{border-block-end:1px solid #e2e8ef;margin:0}
 .wc-examples details>div{padding:4px 0 16px}
+.wc-examples #wc-presets{margin:0;padding:0;list-style:none}
+.wc-clue{display:grid;grid-template-columns:minmax(0,1fr) fit-content(40%);gap:10px;align-items:start;padding:6px 0}
+.wc-clue+.wc-clue{border-block-start:1px solid #e2e8ef}
+.wc-examples :is(#wc-presets,#wc-rounds) .wc-clue>details{min-width:0;padding:0;border:0}
+.wc-clue summary{padding-block:9px;min-height:44px}
+.wc-clue>button{min-width:55px;min-height:44px;padding:7px 11px;border:1px solid #cdd7e3;border-radius:9px;background:white;color:#21466b;font:inherit;font-size:14px;line-height:1.4;font-weight:600;overflow-wrap:anywhere;cursor:pointer}
+.wc-clue>button[hidden]{display:none}
+.wc-clue>button:hover:enabled{background:#f2f6fa}
+.wc-clue>button:active{opacity:.78}
+.wc-clue>button:focus-visible{outline:3px solid #376195;outline-offset:3px}
+.wc-clue>button:disabled{opacity:.55;cursor:default}
 .wc-colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
 .wc-colors span{display:grid;grid-template-columns:1em 1fr;align-items:center;gap:2px 8px}
 .wc-colors span bdi{grid-column:2;font-variant-numeric:tabular-nums}

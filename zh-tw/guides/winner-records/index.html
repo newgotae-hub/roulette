@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="zh-tw">
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
+  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=7195c925f4"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>中獎名單與獎品領取確認表 | Randomly Pick</title>
   <meta name="description" content="匯入轉盤、號碼抽獎或末班車的結果，也可以從 Excel 貼上參加代碼，逐輪記錄獎品及領取狀態。" />
@@ -45,7 +45,7 @@
     .btn { display: inline-flex; align-items: center; justify-content: center; padding: 10px 14px; border: 1px solid #cbd5e1; border-radius: 999px; text-decoration: none; font-weight: 700; }
   </style>
   <link rel="stylesheet" href="/assets/css/pick-font.css">
-  <link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
+  <link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
 <meta property="og:image" content="https://randomly-pick.com/og/rp.png">
 <meta property="og:title" content="中獎名單與獎品領取確認表 | Randomly Pick">
@@ -62,7 +62,7 @@
 <div class="gp-summary" aria-live="polite"><span>待領取 <b id="rec-n0">0</b></span><span>已領取 <b id="rec-n1">0</b></span><span>未回覆 <b id="rec-n2">0</b></span></div>
 <details id="rec-edit" open>
 <summary>新增紀錄</summary>
-<p id="rec-info">每行輸入一個代碼。可從 Excel 貼上代碼和獎品兩欄，或貼上在此儲存的表格全部五欄。</p>
+<p id="rec-info">每行輸入一個代碼，或從 Excel 貼上代碼和獎品兩欄。使用轉盤匯出的 CSV 或在這裡儲存的 Excel 檔案時，請連同標題列複製所有欄位。</p>
 <textarea rows="3" id="rec-data" dir="auto" aria-label="新增紀錄" aria-describedby="rec-info" spellcheck="false" autocomplete="off" placeholder="A007&#10;A012&#10;A004"></textarea>
 <div class="gp-actions"><label><input id="rec-skip" type="checkbox">第一列是標題</label><button type="button" id="rec-paste">貼上 Excel 名單</button><button type="button" id="rec-example">載入範例</button><button type="button" id="rec-add" class="gp-primary">套用</button></div>
 </details>
@@ -81,23 +81,18 @@
 <div class="gp-actions" id="rec-footer"><button type="button" id="rec-clear">清空</button><button type="button" id="rec-undo">復原</button></div>
 <p class="gp-tip">中獎者未回覆時，保留原紀錄並在下一輪加入候補者。離開頁面前請先儲存。</p>
 </section>
-<script type="application/json" id="rec-copy">{"send":"管理中獎紀錄","title":"中獎名單與獎品領取確認表","intro":"匯入轉盤、號碼抽獎或末班車的結果，也可以從 Excel 貼上參加代碼，逐輪記錄獎品及領取狀態。","prize":"獎品","claim":"領取狀態","pending":"待領取","paid":"已領取","miss":"未回覆","add":"新增紀錄","format":"每行輸入一個代碼。可從 Excel 貼上代碼和獎品兩欄，或貼上在此儲存的表格全部五欄。","error":"請確認欄位與代碼。最多可管理20,000筆紀錄。","search":"搜尋代碼或獎品","all":"全部","prev":"上一頁","next":"下一頁","del":"刪除","dup":"重複代碼","sample":"載入範例","empty":"目前沒有符合的紀錄。","export":"全部儲存為 Excel","tip":"中獎者未回覆時，保留原紀錄並在下一輪加入候補者。離開頁面前請先儲存。","sign":"簽名","blocked":"無法轉移紀錄。請先儲存為 Excel 檔案，再切換語言。","filtered":"將篩選結果匯出為 Excel","line":"檢查第 {n} 行","print":"列印","headers":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"states":["待領取","已領取","未回覆"],"books":[{"headers":["회차","참가 코드","추첨 시각","경품","수령 상태"],"states":["대기","수령 완료","미응답"]},{"headers":["Round","Entry code","Draw time","Prize","Collection"],"states":["Pending","Collected","No reply"]},{"headers":["回","参加コード","抽選時刻","景品","受取状況"],"states":["保留","受取済み","返答なし"]},{"headers":["轮次","参与编号","抽奖时间","奖品","领取状态"],"states":["待领取","已领取","未回复"]},{"headers":["Ronda","Código","Hora","Premio","Entrega"],"states":["Pendiente","Entregado","Sin respuesta"]},{"headers":["Rodada","Código","Horário","Prêmio","Entrega"],"states":["Pendente","Entregue","Sem resposta"]},{"headers":["Tour","Code de participation","Heure","Lot","Remise"],"states":["En attente","Remis","Sans réponse"]},{"headers":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"states":["Offen","Abgeholt","Keine Antwort"]},{"headers":["Turno","Codice","Ora","Premio","Consegna"],"states":["In attesa","Consegnato","Nessuna risposta"]},{"headers":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"states":["Open","Opgehaald","Geen reactie"]},{"headers":["الجولة","رمز المشاركة","الوقت","الجائزة","حالة التسليم"],"states":["قيد الانتظار","تم الاستلام","لا رد"]},{"headers":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"states":["बाकी","मिल गया","जवाब नहीं"]},{"headers":["Раунд","Код участника","Время","Приз","Выдача"],"states":["Ожидает","Получен","Нет ответа"]},{"headers":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"states":["Menunggu","Diterima","Tanpa balasan"]},{"headers":["Tur","Katılım kodu","Saat","Ödül","Teslim"],"states":["Bekliyor","Teslim edildi","Yanıt yok"]},{"headers":["Lượt","Mã tham gia","Giờ","Phần thưởng","Nhận quà"],"states":["Đang chờ","Đã nhận","Chưa phản hồi"]},{"headers":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"states":["รอรับ","รับแล้ว","ไม่ตอบกลับ"]}]}</script>
+<script type="application/json" id="rec-copy">{"send":"管理中獎紀錄","title":"中獎名單與獎品領取確認表","intro":"匯入轉盤、號碼抽獎或末班車的結果，也可以從 Excel 貼上參加代碼，逐輪記錄獎品及領取狀態。","prize":"獎品","claim":"領取狀態","pending":"待領取","paid":"已領取","miss":"未回覆","add":"新增紀錄","format":"每行輸入一個代碼，或從 Excel 貼上代碼和獎品兩欄。使用轉盤匯出的 CSV 或在這裡儲存的 Excel 檔案時，請連同標題列複製所有欄位。","error":"請確認欄位與代碼。最多可管理20,000筆紀錄。","search":"搜尋代碼或獎品","all":"全部","prev":"上一頁","next":"下一頁","del":"刪除","dup":"重複代碼","sample":"載入範例","empty":"目前沒有符合的紀錄。","export":"全部儲存為 Excel","tip":"中獎者未回覆時，保留原紀錄並在下一輪加入候補者。離開頁面前請先儲存。","sign":"簽名","blocked":"無法轉移紀錄。請先儲存為 Excel 檔案，再切換語言。","filtered":"將篩選結果匯出為 Excel","line":"檢查第 {n} 行","print":"列印","headers":["輪次","參加編號","抽獎時間","獎品","領取狀態"],"states":["待領取","已領取","未回覆"],"wheelHeaders":[["순번",["참가자","항목","명단"],"시각","경품"],["#",["Entries","Choices","Class list"],"Time","Prize"],["#",["参加者リスト","項目","名簿"],"時刻","景品"],["#",["参与者名单","选项","学生名单"],"时间","奖品"],["#",["參與者名單","選項","學生名單"],"時間","獎品"],["#",["Participantes","Opciones","Lista de clase"],"Hora","Premio"],["#",["Participantes","Opções","Turma"],"Hora","Prêmio"],["#",["Participants","Choix","Élèves"],"Heure","Lot"],["#",["Teilnehmer","Auswahl","Klassenliste"],"Uhrzeit","Preis"],["#",["Partecipanti","Opzioni","Classe"],"Ora","Premio"],["#",["Deelnemers","Keuzes","Klaslijst"],"Tijd","Prijs"],["#",["المشاركون","الخيارات","قائمة الصف"],"الوقت","الجائزة"],["#",["प्रतिभागी सूची","विकल्प","कक्षा सूची"],"समय","पुरस्कार"],["#",["Участники","Варианты","Список класса"],"Время","Приз"],["#",["Peserta","Pilihan","Daftar siswa"],"Waktu","Hadiah"],["#",["Katılımcılar","Seçenekler","Sınıf listesi"],"Saat","Ödül"],["#",["Người tham gia","Lựa chọn","Danh sách lớp"],"Thời gian","Phần thưởng"],["#",["ผู้เข้าร่วม","ตัวเลือก","รายชื่อ"],"เวลา","รางวัล"]],"books":[{"headers":["회차","참가 코드","추첨 시각","경품","수령 상태"],"states":["대기","수령 완료","미응답"]},{"headers":["Round","Entry code","Draw time","Prize","Collection"],"states":["Pending","Collected","No reply"]},{"headers":["回","参加コード","抽選時刻","景品","受取状況"],"states":["保留","受取済み","返答なし"]},{"headers":["轮次","参与编号","抽奖时间","奖品","领取状态"],"states":["待领取","已领取","未回复"]},{"headers":["Ronda","Código","Hora","Premio","Entrega"],"states":["Pendiente","Entregado","Sin respuesta"]},{"headers":["Rodada","Código","Horário","Prêmio","Entrega"],"states":["Pendente","Entregue","Sem resposta"]},{"headers":["Tour","Code de participation","Heure","Lot","Remise"],"states":["En attente","Remis","Sans réponse"]},{"headers":["Runde","Loscode","Uhrzeit","Preis","Ausgabe"],"states":["Offen","Abgeholt","Keine Antwort"]},{"headers":["Turno","Codice","Ora","Premio","Consegna"],"states":["In attesa","Consegnato","Nessuna risposta"]},{"headers":["Ronde","Deelnamecode","Tijd","Prijs","Uitreiking"],"states":["Open","Opgehaald","Geen reactie"]},{"headers":["الجولة","رمز المشاركة","الوقت","الجائزة","حالة التسليم"],"states":["قيد الانتظار","تم الاستلام","لا رد"]},{"headers":["दौर","भागीदारी कोड","समय","पुरस्कार","प्राप्ति"],"states":["बाकी","मिल गया","जवाब नहीं"]},{"headers":["Раунд","Код участника","Время","Приз","Выдача"],"states":["Ожидает","Получен","Нет ответа"]},{"headers":["Putaran","Kode peserta","Waktu","Hadiah","Penyerahan"],"states":["Menunggu","Diterima","Tanpa balasan"]},{"headers":["Tur","Katılım kodu","Saat","Ödül","Teslim"],"states":["Bekliyor","Teslim edildi","Yanıt yok"]},{"headers":["Lượt","Mã tham gia","Giờ","Phần thưởng","Nhận quà"],"states":["Đang chờ","Đã nhận","Chưa phản hồi"]},{"headers":["รอบ","รหัสผู้เข้าร่วม","เวลา","รางวัล","สถานะการรับ"],"states":["รอรับ","รับแล้ว","ไม่ตอบกลับ"]}]}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script defer src="/assets/js/record-sheet.js?v=5fd69d0d4d"></script>
-<script defer src="/assets/js/pick-records.js?v=4d39f26852"></script><!--/practice-panel-->
-      <p>只要有中獎紀錄，多輪抽籤後的爭議處理、交接說明與後續查詢都會容易很多。</p>
-
-      <h2>檢查重點</h2>
-      <ul>
-        <li>把中獎者、時間與當時適用的規則一起記下來。</li>
-        <li>CSV 或文字匯出比事後憑記憶回想可靠得多。</li>
-        <li>如果後續輪次會排除中獎者，紀錄的重要性會更高。</li>
-      </ul>
-
-      <h2>在 Randomly Pick 中怎麼用</h2>
-      <p>每輪結束後立刻匯出結果，不要等活動結束後再回頭重建。</p>
-
+<script defer src="/assets/js/record-sheet.js?v=3b14f0bcbc"></script>
+<script defer src="/assets/js/pick-records.js?v=ef31421386"></script><!--/practice-panel-->
+      <h2>為什麼獎品 <bdi>B</bdi> 有兩筆紀錄？</h2>
+      <p>在空白表格中點選「<strong>載入範例</strong>」。<bdi>A007</bdi> 已領走獎品 <bdi>A</bdi>。獎品 <bdi>B</bdi> 的得獎者 <bdi>A012</bdi> 沒有回覆，主辦單位便保留「<strong>未回覆</strong>」的紀錄，並在下一輪加入遞補者 <bdi>A004</bdi>。</p>
+      <h2>只把待領取名單交給兌獎處</h2>
+      <p>搜尋 <bdi>B</bdi> 並選擇「<strong>待領取</strong>」，就只剩 <bdi>A004</bdi>。點選「<strong>將篩選結果匯出為 Excel</strong>」，把這一筆交給兌獎處。發獎後將 <bdi>A004</bdi> 改為「<strong>已領取</strong>」。清除篩選條件就能再次看到這筆紀錄。</p>
+      <h2>掃描轉盤的 QR Code 能看到得獎者嗎？</h2>
+      <p>掃描後可以重新轉動轉盤，QR Code 不含得獎紀錄。公布單次結果時，可分別選擇是否在結果圖片上顯示活動名稱和得獎代碼。</p>
+      <p>下方的 CSV 只有輪次、參加代碼和抽獎時間。將三欄連同標題列貼到空白表格，三筆紀錄的初始狀態都是「<strong>待領取</strong>」。</p>
       <section class="guide-lab" data-lab="winner-records"><h2>抽獎紀錄範例</h2><p>公開紀錄請使用參加編號，將編號與聯絡資訊對照表分開保管。</p><table><tr><th><bdi>輪次</bdi></th><th><bdi>參加編號</bdi></th><th><bdi>抽獎時間</bdi></th></tr><tr><td><bdi>1</bdi></td><td><bdi>A007</bdi></td><td><bdi>14:00:05</bdi></td></tr><tr><td><bdi>2</bdi></td><td><bdi>A012</bdi></td><td><bdi>14:00:22</bdi></td></tr><tr><td><bdi>3</bdi></td><td><bdi>A004</bdi></td><td><bdi>14:00:41</bdi></td></tr></table><a download="draw-example.csv" href="data:text/csv;charset=utf-8,%EF%BB%BF%E8%BC%AA%E6%AC%A1%2C%E5%8F%83%E5%8A%A0%E7%B7%A8%E8%99%9F%2C%E6%8A%BD%E7%8D%8E%E6%99%82%E9%96%93%0D%0A1%2CA007%2C14%3A00%3A05%0D%0A2%2CA012%2C14%3A00%3A22%0D%0A3%2CA004%2C14%3A00%3A41%0D%0A">下載 CSV 範例 ↓</a></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 

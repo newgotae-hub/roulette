@@ -3,6 +3,7 @@
 (()=>{
   'use strict';
   const by=id=>document.getElementById(id);
+  if(!by('rp-award')||!by('rp-round')||!by('rp-step')||!by('rp-step-winner'))return;
   const {lang,wheel}=JSON.parse(by('wc-data').textContent);
   const [hide,left,pause,resume,again,reveal,paused,finished]=wheel.clock;
   const seconds=new Intl.NumberFormat(lang,{style:'unit',unit:'second',unitDisplay:'long'});

@@ -10,13 +10,13 @@ const ladder=context.window.RLTI18N;
 const lottery=source('lotto').match(/const drawLabels = \{([\s\S]*?)\n  \};/)[1];
 const reset=Object.fromEntries(Array.from(lottery.matchAll(/^\s*'?([a-z-]+)'?:\s*\['([^']+)'/gm),m=>[m[1],m[2]]));
 // The draw page can render these controls before its JS downloads. Use the same copy for both.
-const lotterySource=source('lotto');
-const start=lotterySource.indexOf('const i18n =');
-const end=lotterySource.indexOf('const LANG_OPTIONS',start);
-if(start<0||end<start)throw Error('Draw translations not found');
-const draw=vm.runInNewContext(lotterySource.slice(start,end)+'\ni18n',{}, {timeout:2000,filename:'lotto-strings.js'});
+const draw=require('../assets/js/number-copy.json');
 function readyDraw(html,lang){
   const m=draw[lang];
+  const words=JSON.stringify(m).replaceAll('<','\\u003c');
+  const data='<script type="application/json" id="number-strings" data-lang="'+lang+'">'+words+'</script>';
+  html=html.replace(/<script type="application\/json" id="number-strings"[^>]*>[\s\S]*?<\/script>/g,'')
+    .replace('<div id="tab-basic"',()=>data+'<div id="tab-basic"');
   html=html.replace('<div id="draw-extras">','').replace('</div><!--/draw-extras-->','');
   const number=new Intl.NumberFormat(lang);
   const choices=[[45,6],[30,1],[100,1]].map(([n,k],i)=>{

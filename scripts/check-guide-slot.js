@@ -123,3 +123,21 @@ for(const top of [-720,-42,0,431,749]){
 }
 for(const options of [{width:0},{noIntro:true}])assert.equal(page(options).window.adsbygoogle,undefined);
 console.log('Guide ad checks passed: 400-unit boundary, QA, previews, no-fill, no script, optimized and filled states.');
+
+// Exercise the published guide markup too. The previous template moved
+// the first child from a div to an article, silently bypassing the slot.
+const {ALL_LOCALES}=require('./legal-shared');
+const {prefix}=require('./event-page');
+const routes=['luckydraw','dice','coinflip',...require('./wheel-routes.json')];
+let pages=0;
+for(const lang of ALL_LOCALES)for(const slug of routes){
+  const file='..'+prefix(lang)+slug+'/index.html';
+  const html=fs.readFileSync(require.resolve(file),'utf8');
+  const blocks=html.match(/<section\b[^>]*\bdata-ad-after\b[^>]*>/g)||[];
+  assert.equal(blocks.length,1,file+' must have one explicit guide position');
+  assert.ok(blocks[0].includes('data-adsense-content='),file+' must follow publisher content');
+  assert.ok(html.indexOf(blocks[0])>html.indexOf('<main'),file);
+  assert.ok(html.indexOf(blocks[0])<html.indexOf('</main>'),file);
+  pages++;
+}
+console.log('Published guide positions:',pages);

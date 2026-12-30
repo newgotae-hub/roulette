@@ -1,6 +1,7 @@
 #!/usr/bin/env node
 const fs = require('fs');
 const path = require('path');
+const localeLoader = require('./event-page').asset('/assets/js/pick-language.js');
 const trust = require('./trust-content');
 const {
   ALL_LOCALES,
@@ -574,7 +575,7 @@ function layout(locale, slug, pageTitle, description, bodyContent) {
   return `<!doctype html>
 <html lang="${locale}"${dirAttr}>
 <head>
-  <meta charset="utf-8" /><script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
+  <meta charset="utf-8" /><script src="${localeLoader}"></script>
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>${esc(pageTitle)}</title>
   <meta name="description" content="${esc(description)}" />
@@ -649,6 +650,7 @@ function renderPrivacy(locale) {
       return `      <h2 id="storage">${esc(section.title)}</h2>
       <p>${esc(text.storage)}</p>
       <p>${esc(require('./wheel-catalog.json')[locale].ui[1])} · ${esc(require('./wheel-catalog.json')[locale].ui[8])}</p>
+      <p>${esc(require('./wheel-privacy.json')[locale].notice)}</p>
       <p>${esc(text.transfer)}</p>
       <p>${esc(text.erase)}</p>`;
     }

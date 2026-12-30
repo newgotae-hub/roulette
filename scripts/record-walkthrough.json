@@ -1,0 +1,164 @@
+{
+  "ko": [
+    "경품 B 옆에 왜 두 명이 있나요?",
+    "빈 기록표에서 ‘{sample}’를 누르세요. A007은 경품 A를 받았습니다. 경품 B에 당첨된 A012가 응답하지 않아 ‘{miss}’으로 남기고, 다음 회차에 예비 당첨자 A004를 추가한 예시입니다.",
+    "수령대에는 대기자 명단만 넘기세요",
+    "B를 검색하고 ‘{pending}’를 고르면 A004만 남습니다. ‘{filtered}’을 눌러 이 한 건만 전달하세요. 경품을 건넨 뒤 A004를 ‘{paid}’로 바꾸면 대기 목록에서 빠집니다. 필터를 풀면 원래 기록을 다시 볼 수 있습니다.",
+    "당첨 결과도 룰렛 QR에 들어가나요?",
+    "룰렛 QR을 열면 새로 돌릴 수 있습니다. 당첨 내역은 포함되지 않습니다. 결과 한 건을 알릴 때는 결과 이미지에 행사명과 당첨 코드를 넣을지 각각 선택하세요.",
+    "아래 CSV에는 회차, 참가 코드, 추첨 시각만 있습니다. 열 제목부터 세 열을 복사해 빈 표에 붙여넣으면 세 건 모두 ‘{pending}’로 시작합니다."
+  ],
+  "en": [
+    "Why are there two entries for prize B?",
+    "Select {sample} on an empty sheet. A007 collected prize A. A012 never answered about prize B, so the organizer kept that row marked {miss} and added the alternate, A004, in the next draw.",
+    "Send the pickup desk just the outstanding claims",
+    "Search for B and choose {pending}. Only A004 remains. Select {filtered} to send that one row. When A004 picks up the prize, change the status to {paid}. Clear the filters to see the row again.",
+    "Does the wheel QR code show who won?",
+    "The QR code opens a wheel for a new spin. It leaves out the draw history. To announce one result, choose whether to include the event title and the winning code separately on the result image.",
+    "The CSV below contains just the draw number, entry code and time. Paste all three columns into an empty sheet, including the header row. All three entries start as {pending}."
+  ],
+  "ja": [
+    "賞品Bに2人分の記録があるのはなぜ？",
+    "空の記録表で「{sample}」を押してください。A007は賞品Aを受け取りました。賞品Bの当選者A012から連絡がなかったため、「{miss}」のまま残し、次の回に繰り上げ当選者A004を追加した例です。",
+    "受付に未受け取りの分だけ渡す",
+    "Bを検索し、「{pending}」を選ぶとA004だけが残ります。「{filtered}」でこの1件を保存し、受付に渡してください。賞品を渡したらA004を「{paid}」に変更します。絞り込みを解除すると、元の記録も確認できます。",
+    "ルーレットのQRコードで当選者もわかりますか？",
+    "QRコードを開くと新たにルーレットを回せます。当選履歴は含まれません。1件だけ発表する場合は、結果画像にイベント名と当選コードを載せるかどうかを別々に選べます。",
+    "下のCSVには抽選回、参加コード、時刻だけが入っています。見出しを含めて3列を空の表に貼り付けると、3件とも「{pending}」になります。"
+  ],
+  "zh-cn": [
+    "为什么奖品 B 有两条记录？",
+    "在空表中点「{sample}」。A007 已领走奖品 A。奖品 B 的中奖者 A012 没有回应，主办方把这条记录保留为「{miss}」，并在下一轮加上候补者 A004。",
+    "只把待领取名单交给兑奖处",
+    "搜索 B，选择「{pending}」，就只剩 A004。点「{filtered}」保存这一行，交给兑奖处。发奖后将 A004 改为「{paid}」。清除筛选条件就能再次看到这条记录。",
+    "扫转盘二维码能看到中奖者吗？",
+    "扫码后可以重新转动转盘，二维码不含中奖记录。公布单次结果时，可以分别选择是否在结果图片上显示活动名称和中奖代码。",
+    "下面的 CSV 只有轮次、参与代码和抽奖时间。将三列连同表头粘贴到空表中，三条记录的初始状态都是「{pending}」。"
+  ],
+  "zh-tw": [
+    "為什麼獎品 B 有兩筆紀錄？",
+    "在空白表格中點選「{sample}」。A007 已領走獎品 A。獎品 B 的得獎者 A012 沒有回覆，主辦單位便保留「{miss}」的紀錄，並在下一輪加入遞補者 A004。",
+    "只把待領取名單交給兌獎處",
+    "搜尋 B 並選擇「{pending}」，就只剩 A004。點選「{filtered}」，把這一筆交給兌獎處。發獎後將 A004 改為「{paid}」。清除篩選條件就能再次看到這筆紀錄。",
+    "掃描轉盤的 QR Code 能看到得獎者嗎？",
+    "掃描後可以重新轉動轉盤，QR Code 不含得獎紀錄。公布單次結果時，可分別選擇是否在結果圖片上顯示活動名稱和得獎代碼。",
+    "下方的 CSV 只有輪次、參加代碼和抽獎時間。將三欄連同標題列貼到空白表格，三筆紀錄的初始狀態都是「{pending}」。"
+  ],
+  "es": [
+    "¿Por qué hay dos filas para el premio B?",
+    "Con la tabla vacía, pulsa «{sample}». A007 recogió el premio A. Como A012 no respondió por el premio B, se conservó su fila con el estado «{miss}» y se añadió al suplente A004 en la ronda siguiente.",
+    "Envía al punto de entrega solo los premios pendientes",
+    "Busca B y elige «{pending}». Solo queda A004. Pulsa «{filtered}» y envía esa fila. Cuando A004 recoja el premio, cambia su estado a «{paid}». Quita los filtros para volver a ver la fila.",
+    "¿Se ve quién ganó al escanear el QR de la ruleta?",
+    "El QR abre la ruleta para un nuevo giro y no incluye el historial. Para anunciar un resultado, elige por separado si quieres mostrar el título del evento y el código ganador en la imagen.",
+    "El CSV de abajo solo contiene la ronda, el código y la hora. Pega las tres columnas con sus encabezados en una tabla vacía. Las tres filas empiezan con el estado «{pending}»."
+  ],
+  "pt-br": [
+    "Por que o prêmio B aparece em duas linhas?",
+    "Com a tabela vazia, clique em “{sample}”. A007 retirou o prêmio A. Como A012 não respondeu sobre o prêmio B, a organização manteve a linha como “{miss}” e incluiu o suplente A004 na rodada seguinte.",
+    "Envie ao balcão apenas as retiradas pendentes",
+    "Busque B e selecione “{pending}”. Só fica A004. Clique em “{filtered}” e envie essa linha. Quando A004 retirar o prêmio, mude o status para “{paid}”. Limpe os filtros para ver a linha de novo.",
+    "O QR Code da roleta mostra quem ganhou?",
+    "O QR Code abre a roleta para outro giro e não inclui o histórico. Para anunciar um resultado, escolha separadamente se quer exibir o título do evento e o código sorteado na imagem.",
+    "O CSV abaixo traz apenas a rodada, o código e o horário. Cole as três colunas com os cabeçalhos na tabela vazia. As três linhas começam com o status “{pending}”."
+  ],
+  "fr": [
+    "Pourquoi deux lignes pour le lot B ?",
+    "Dans le tableau vide, cliquez sur « {sample} ». A007 a retiré le lot A. Faute de réponse pour le lot B, l’équipe a conservé la ligne A012 avec la mention « {miss} » et ajouté la personne suppléante A004 au tirage suivant.",
+    "Transmettre uniquement les lots à retirer",
+    "Recherchez B et choisissez « {pending} ». Il ne reste que A004. Cliquez sur « {filtered} » pour transmettre cette seule ligne au comptoir. Après le retrait, passez A004 à « {paid} ». Effacez les filtres pour retrouver la ligne.",
+    "Le QR code de la roue indique-t-il qui a gagné ?",
+    "Le QR code ouvre la roue pour un nouveau tirage, sans l’historique. Pour annoncer un résultat, vous pouvez choisir séparément d’afficher le titre de l’événement et le code gagnant sur l’image.",
+    "Le CSV ci-dessous contient seulement le numéro du tirage, le code et l’heure. Collez les trois colonnes avec leurs en-têtes dans le tableau vide. Les trois lignes portent la mention « {pending} »."
+  ],
+  "de": [
+    "Warum steht Preis B zweimal in der Liste?",
+    "Klicke in der leeren Tabelle auf „{sample}“. A007 hat Preis A abgeholt. Für Preis B hat sich A012 nicht gemeldet. Die Zeile bleibt mit dem Status „{miss}“ erhalten. In der nächsten Runde ist A004 nachgerückt.",
+    "Nur offene Abholungen an die Ausgabe weitergeben",
+    "Suche nach B und wähle „{pending}“. Nur A004 bleibt übrig. Mit „{filtered}“ speicherst du genau diese Zeile für die Ausgabe. Sobald A004 den Preis abholt, wähle „{paid}“. Entferne die Filter, um die Zeile wieder zu sehen.",
+    "Zeigt der QR-Code des Glücksrads die Gewinner?",
+    "Der QR-Code öffnet das Rad für einen neuen Dreh. Bisherige Ergebnisse bleiben privat. Für ein einzelnes Ergebnis kannst du getrennt festlegen, ob der Veranstaltungstitel und der Gewinnercode auf dem Bild stehen.",
+    "Die CSV-Datei unten enthält nur Runde, Teilnahmecode und Uhrzeit. Füge alle drei Spalten samt Überschriften in die leere Tabelle ein. Alle drei Einträge starten mit „{pending}“."
+  ],
+  "it": [
+    "Perché ci sono due righe per il premio B?",
+    "Nella tabella vuota seleziona «{sample}». A007 ha ritirato il premio A. Per il premio B, A012 non ha risposto. Chi ha gestito il sorteggio ha lasciato la riga con lo stato «{miss}» e aggiunto la riserva A004 al turno successivo.",
+    "Invia al banco solo i premi da ritirare",
+    "Cerca B e scegli «{pending}». Resta solo A004. Seleziona «{filtered}» e invia questa sola riga. Quando A004 ritira il premio, cambia lo stato in «{paid}». Rimuovi i filtri per rivedere la riga.",
+    "Il QR della ruota mostra chi ha vinto?",
+    "Il QR apre la ruota per un nuovo giro, senza lo storico. Per annunciare un singolo risultato puoi scegliere separatamente se mostrare il titolo dell’evento e il codice vincente sull’immagine.",
+    "Il CSV qui sotto contiene solo turno, codice e ora. Incolla le tre colonne con le intestazioni nella tabella vuota. Tutte e tre le righe partono dallo stato «{pending}»."
+  ],
+  "nl": [
+    "Waarom staat prijs B twee keer in de lijst?",
+    "Kies in de lege tabel voor ‘{sample}’. A007 heeft prijs A opgehaald. A012 reageerde niet op het bericht over prijs B. De organisator liet die regel op ‘{miss}’ staan en voegde reservewinnaar A004 in de volgende ronde toe.",
+    "Stuur de balie alleen de openstaande afhalingen",
+    "Zoek op B en kies ‘{pending}’. Alleen A004 blijft over. Klik op ‘{filtered}’ en stuur die ene regel door. Zet de status op ‘{paid}’ zodra A004 de prijs ophaalt. Wis de filters om de regel terug te zien.",
+    "Zie je via de QR-code van het rad wie er won?",
+    "De QR-code opent het rad voor een nieuwe draai, zonder eerdere uitslagen. Voor één uitslag kun je apart kiezen of de naam van het evenement en de winnende code op de afbeelding komen.",
+    "Het CSV-bestand hieronder bevat alleen de ronde, de code en het tijdstip. Plak de drie kolommen inclusief kopteksten in de lege tabel. Alle drie de regels krijgen de status ‘{pending}’."
+  ],
+  "ar": [
+    "لماذا تظهر الجائزة B في صفّين؟",
+    "اختر «{sample}» عندما يكون الجدول فارغًا. استلم صاحب الرمز A007 الجائزة A. لم يردّ صاحب الرمز A012 بشأن الجائزة B، فأبقى المنظّم سجلّه بحالة «{miss}» وأضاف الفائز الاحتياطي A004 في الجولة التالية.",
+    "أرسل إلى مكتب التسليم قائمة المنتظرين فقط",
+    "ابحث عن B واختر «{pending}». سيبقى الرمز A004 وحده. اختر «{filtered}» وأرسل هذا الصف فقط. بعد تسليم الجائزة، غيّر حالة A004 إلى «{paid}». أزل عوامل التصفية ليظهر الصف من جديد.",
+    "هل يُظهر رمز QR للعجلة من فاز؟",
+    "يفتح الرمز العجلة لدورة جديدة ولا يتضمّن سجل السحوبات. عند نشر صورة نتيجة واحدة، يمكنك اختيار إظهار عنوان الفعالية ورمز الفائز كلًّا على حدة.",
+    "يحتوي ملف CSV أدناه على رقم الجولة ورمز المشارك ووقت السحب فقط. الصق الأعمدة الثلاثة مع عناوينها في الجدول الفارغ. ستكون حالة الصفوف الثلاثة «{pending}»."
+  ],
+  "hi": [
+    "इनाम B के लिए दो नाम क्यों हैं?",
+    "खाली तालिका में “{sample}” चुनें। A007 को इनाम A मिल गया। इनाम B के लिए A012 से जवाब नहीं आया। आयोजक ने उस पंक्ति में “{miss}” रहने दिया और अगले दौर में वैकल्पिक विजेता A004 को जोड़ा।",
+    "काउंटर पर सिर्फ़ उन लोगों की सूची भेजें जिन्हें इनाम लेना है",
+    "B खोजें और “{pending}” चुनें। अब सिर्फ़ A004 दिखेगा। “{filtered}” चुनकर यही एक पंक्ति भेजें। इनाम देने के बाद A004 की स्थिति “{paid}” कर दें। फ़िल्टर हटाने पर यह पंक्ति फिर दिखेगी।",
+    "क्या पहिए का QR कोड स्कैन करने पर विजेता दिखता है?",
+    "QR कोड से पहिया फिर से घुमाने के लिए खुलता है। इसमें पुराने नतीजे नहीं होते। एक नतीजा साझा करते समय आप अलग-अलग चुन सकते हैं कि तस्वीर पर कार्यक्रम का नाम और विजेता का कोड दिखाना है या नहीं।",
+    "नीचे की CSV फ़ाइल में सिर्फ़ दौर, प्रतिभागी का कोड और समय है। शीर्षकों के साथ तीनों कॉलम खाली तालिका में पेस्ट करें। तीनों पंक्तियों में शुरुआत में “{pending}” दिखेगा।"
+  ],
+  "ru": [
+    "Почему для приза B две записи?",
+    "В пустой таблице нажмите «{sample}». Участник A007 забрал приз A. Победитель A012 не ответил по поводу приза B. Организатор оставил статус «{miss}» и добавил запасного победителя A004 в следующем раунде.",
+    "Передайте на стойку выдачи только список ожидающих",
+    "Введите B в поиск и выберите «{pending}». Останется только A004. Нажмите «{filtered}» и отправьте одну эту строку. После выдачи приза измените статус A004 на «{paid}». Сбросьте фильтры, чтобы снова увидеть запись.",
+    "Видно ли победителя по QR-коду колеса?",
+    "QR-код открывает колесо для нового розыгрыша без истории результатов. Для отдельного результата можно независимо выбрать, показывать ли на изображении название мероприятия и код победителя.",
+    "В файле CSV ниже есть только номер раунда, код участника и время. Вставьте три столбца с заголовками в пустую таблицу. Все три записи получат статус «{pending}»."
+  ],
+  "id": [
+    "Mengapa hadiah B muncul di dua baris?",
+    "Pilih “{sample}” saat tabel kosong. A007 sudah mengambil hadiah A. A012 tidak menanggapi pemberitahuan tentang hadiah B. Panitia membiarkan statusnya “{miss}” dan menambahkan pemenang cadangan A004 pada putaran berikutnya.",
+    "Kirim hanya daftar yang belum mengambil hadiah ke loket",
+    "Cari B dan pilih “{pending}”. Hanya A004 yang tersisa. Pilih “{filtered}” dan kirim satu baris itu saja. Setelah A004 mengambil hadiah, ubah statusnya menjadi “{paid}”. Hapus filter untuk melihat kembali baris tersebut.",
+    "Apakah kode QR roda menampilkan pemenangnya?",
+    "Kode QR membuka roda untuk putaran baru tanpa riwayat undian. Saat mengumumkan satu hasil, Anda bisa memilih secara terpisah apakah judul acara dan kode pemenang ditampilkan pada gambar.",
+    "CSV di bawah hanya berisi putaran, kode peserta, dan waktu. Tempel ketiga kolom beserta judulnya ke tabel kosong. Ketiga baris akan berstatus “{pending}”."
+  ],
+  "tr": [
+    "B ödülü için neden iki kayıt var?",
+    "Tablo boşken “{sample}” seçeneğine dokunun. A007, A ödülünü aldı. B ödülünü kazanan A012 yanıt vermediği için düzenleyen kişi bu kaydı “{miss}” durumunda bıraktı ve sonraki turda yedek talihli A004’ü ekledi.",
+    "Teslim noktasına yalnızca bekleyenleri gönderin",
+    "B araması yapıp “{pending}” durumunu seçin. Yalnızca A004 kalır. “{filtered}” ile bu satırı kaydedip gönderin. A004 ödülünü alınca durumu “{paid}” olarak değiştirin. Satırı yeniden görmek için filtreleri kaldırın.",
+    "Çarkın QR kodu kazananı gösterir mi?",
+    "QR kodu çarkı yeni bir tur için açar. Önceki sonuçları içermez. Tek bir sonucu duyururken görselde etkinlik başlığının ve kazanan kodun görünüp görünmeyeceğini ayrı ayrı seçebilirsiniz.",
+    "Aşağıdaki CSV dosyasında yalnızca tur, katılımcı kodu ve saat bulunur. Üç sütunu başlıklarıyla birlikte boş tabloya yapıştırın. Üç satır da “{pending}” durumunda başlar."
+  ],
+  "vi": [
+    "Vì sao giải B có hai dòng?",
+    "Chọn “{sample}” khi bảng còn trống. A007 đã nhận giải A. Người trúng giải B với mã A012 không trả lời nên ban tổ chức giữ trạng thái “{miss}” và thêm mã dự phòng A004 ở lượt tiếp theo.",
+    "Chỉ gửi danh sách đang chờ cho quầy trao giải",
+    "Tìm B và chọn “{pending}”. Bảng chỉ còn A004. Chọn “{filtered}” rồi gửi riêng dòng đó. Khi A004 nhận giải, chuyển trạng thái thành “{paid}”. Xóa bộ lọc để xem lại dòng này.",
+    "Quét mã QR của vòng quay có thấy ai trúng không?",
+    "Mã QR mở vòng quay cho lượt mới, không kèm lịch sử. Khi công bố một kết quả, bạn có thể chọn riêng việc hiển thị tên sự kiện và mã trúng giải trên ảnh.",
+    "Tệp CSV bên dưới chỉ có lượt quay, mã tham gia và thời gian. Dán cả ba cột cùng hàng tiêu đề vào bảng trống. Cả ba dòng đều bắt đầu ở trạng thái “{pending}”."
+  ],
+  "th": [
+    "ทำไมรางวัล B ถึงมีสองแถว",
+    "เมื่อตารางว่าง ให้กด “{sample}” ในตัวอย่างนี้ A007 รับรางวัล A แล้ว ส่วน A012 ที่ได้รางวัล B ไม่ตอบกลับ ผู้จัดจึงคงสถานะ “{miss}” ไว้และเพิ่มผู้ได้รางวัลสำรอง A004 ในรอบถัดไป",
+    "ส่งเฉพาะรายชื่อที่รอรับรางวัลให้จุดรับรางวัล",
+    "ค้นหา B แล้วเลือก “{pending}” จะเหลือเพียง A004 กด “{filtered}” แล้วส่งเฉพาะแถวนี้ เมื่อ A004 รับรางวัลแล้ว ให้เปลี่ยนสถานะเป็น “{paid}” ล้างตัวกรองเพื่อดูแถวนี้อีกครั้ง",
+    "สแกน QR ของวงล้อแล้วเห็นว่าใครชนะไหม",
+    "QR จะเปิดวงล้อให้หมุนใหม่โดยไม่แสดงประวัติการจับรางวัล หากต้องการประกาศผลครั้งเดียว คุณเลือกแยกกันได้ว่าจะแสดงชื่องานและรหัสผู้ชนะบนภาพผลรางวัลหรือไม่",
+    "ไฟล์ CSV ด้านล่างมีเพียงรอบ รหัสผู้เข้าร่วม และเวลา คัดลอกทั้งสามคอลัมน์พร้อมหัวตารางไปวางในตารางว่าง ทั้งสามแถวจะเริ่มด้วยสถานะ “{pending}”"
+  ]
+}

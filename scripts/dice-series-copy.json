@@ -12,7 +12,7 @@
     "score": "점수",
     "champion": "최종 승자",
     "pair": "엑셀에서 이름 두 칸을 복사해 붙여넣으세요. 첫 칸은 홀수 팀, 둘째 칸은 짝수 팀이에요.",
-    "desc": "3D 주사위 1~12개를 굴려 합계와 평균을 확인하세요. 홀짝 게임은 2선승, 3선승, 5선승으로 진행하고 결과를 엑셀로 저장할 수 있어요.",
+    "desc": "3D 주사위 1~12개를 온라인으로 굴려 보세요. 주사위 두 개의 합계를 바로 확인하거나 다섯 개 중 원하는 눈을 고정하고 나머지만 다시 굴릴 수 있어요.",
     "lesson": "주사위 홀짝 게임에서 누가 이기나요?",
     "example": "주사위 두 개가 2와 5면 합이 7이라 홀수 팀이 1점을 얻어요. 다음에 3과 3이 나오면 합이 6이라 짝수 팀도 1점입니다. 2선승에서는 이때 다음 한 번으로 승자가 결정돼요. 새 경기를 시작해도 이전 기록은 표에 남아요."
   },
@@ -29,7 +29,7 @@
     "score": "Score",
     "champion": "Match winner",
     "pair": "Paste two cells from Excel. The first name plays odd and the second plays even.",
-    "desc": "Roll 1–12 3D dice and see the sum and average. Play odd or even to 2, 3 or 5 points and save the scores in Excel.",
+    "desc": "Roll 1–12 dice in 3D. See the total of two dice (2d6), or roll five, keep the dice you want and reroll the rest. Save results to Excel.",
     "lesson": "Who wins an odd or even dice game?",
     "example": "Roll a 2 and a 5 for a total of 7. Odd gets a point. Two 3s make 6, so Even ties the score. In a race to 2, the next roll wins the match. Starting a new match keeps earlier rolls in the history."
   },
@@ -46,7 +46,7 @@
     "score": "得点",
     "champion": "対戦の勝者",
     "pair": "Excelの2セルを貼り付けます。1人目が奇数、2人目が偶数です。",
-    "desc": "3Dサイコロを1〜12個振って合計と平均を確認できます。奇数・偶数ゲームは2点、3点、5点先取から選べます。結果はExcelに保存できます。",
+    "desc": "3Dサイコロを1〜12個振れます。2個の合計を確認したり、5個のうち好きな出目を残してほかを振り直したりできます。結果はExcelに保存できます。",
     "lesson": "奇数・偶数ゲームの勝ち方は？",
     "example": "2と5なら合計7で奇数に1点。次に3と3が出ると合計6で偶数にも1点が入り、同点です。2点先取なら次の1投で勝負が決まります。次の対戦を始めても履歴は残ります。"
   },
@@ -63,7 +63,7 @@
     "score": "得分",
     "champion": "本局胜方",
     "pair": "从 Excel 粘贴两个单元格。第一个名字代表单数，第二个代表双数。",
-    "desc": "同时投掷 1 到 12 个 3D 骰子，查看总和与平均值。单双游戏可选先得 2、3 或 5 分，比分可导出为 Excel。",
+    "desc": "在线掷 1 到 12 颗 3D 骰子。掷两颗看总点数，或掷五颗，保留想要的点数后重掷其余骰子。结果可导出为 Excel。",
     "lesson": "骰子单双游戏如何分胜负？",
     "example": "掷出 2 和 5，总和为 7，单数方得 1 分。接着掷出两个 3，总和为 6，双数方追平。若先得 2 分就获胜，下一掷便能决定胜负。开始新的一局后仍可查看之前的记录。"
   },
@@ -80,7 +80,7 @@
     "score": "得分",
     "champion": "本局贏家",
     "pair": "從 Excel 貼上兩個儲存格。第一個名字代表單數，第二個代表雙數。",
-    "desc": "一次擲出 1 到 12 顆 3D 骰子，查看總和與平均值。單雙遊戲可選先得 2、3 或 5 分，比分可匯出成 Excel。",
+    "desc": "線上擲 1 到 12 顆 3D 骰子。擲兩顆看總點數，或擲五顆，保留喜歡的點數再重擲其他骰子。結果可匯出為 Excel。",
     "lesson": "骰子單雙遊戲怎麼判定勝負？",
     "example": "擲出 2 和 5，總和是 7，單數方得 1 分。接著擲出兩個 3，總和是 6，雙數方追平。若先得 2 分就贏，下一擲便能分出勝負。開始新的一局後仍可查看先前的紀錄。"
   },
@@ -97,7 +97,7 @@
     "score": "Puntos",
     "champion": "Ganador de la partida",
     "pair": "Pega dos celdas de Excel. El primer nombre juega con los impares y el segundo con los pares.",
-    "desc": "Lanza de 1 a 12 dados en 3D y consulta la suma y la media. Juega a par o impar a 2, 3 o 5 puntos y guarda los resultados en Excel.",
+    "desc": "Tira de 1 a 12 dados en 3D. Consulta la suma de dos dados o lanza cinco, guarda los que quieras y vuelve a tirar el resto. Exporta a Excel.",
     "lesson": "¿Quién gana en el juego de par o impar?",
     "example": "Un 2 y un 5 suman 7, así que los impares ganan un punto. Dos 3 suman 6 y los pares empatan. En una partida a 2 puntos, la siguiente tirada decide quién gana. El historial se conserva al empezar otra partida."
   },
@@ -114,7 +114,7 @@
     "score": "Pontos",
     "champion": "Vencedor da partida",
     "pair": "Cole duas células do Excel. O primeiro nome fica com ímpar e o segundo com par.",
-    "desc": "Role de 1 a 12 dados em 3D e veja a soma e a média. Jogue par ou ímpar até 2, 3 ou 5 pontos e salve os resultados no Excel.",
+    "desc": "Jogue de 1 a 12 dados em 3D. Veja a soma de dois dados ou lance cinco, guarde os que quiser e jogue os demais de novo. Exporte para Excel.",
     "lesson": "Quem ganha no par ou ímpar com dados?",
     "example": "Um 2 e um 5 somam 7, e o time ímpar marca um ponto. Dois 3 somam 6 e o time par empata. Se a meta for 2 pontos, a próxima jogada decide a partida. O histórico continua disponível na partida seguinte."
   },
@@ -131,7 +131,7 @@
     "score": "Punkte",
     "champion": "Sieger der Partie",
     "pair": "Zwei Excel-Zellen einfügen. Der erste Name spielt für ungerade, der zweite für gerade.",
-    "desc": "Wirf 1 bis 12 Würfel in 3D und sieh Summe und Mittelwert. Spielt gerade gegen ungerade bis 2, 3 oder 5 Punkte und speichert die Ergebnisse in Excel.",
+    "desc": "Wirf 1 bis 12 Würfel in 3D. Sieh die Summe von zwei Würfeln oder behalte bei fünf Würfeln einzelne und würfle den Rest neu. Mit Excel-Export.",
     "lesson": "Wer gewinnt bei gerade oder ungerade?",
     "example": "Eine 2 und eine 5 ergeben 7. Das Team Ungerade bekommt einen Punkt. Zwei Dreien ergeben 6 und das Team Gerade gleicht aus. Bei einem Ziel von 2 Punkten entscheidet der nächste Wurf. Frühere Würfe bleiben auch nach einem Neustart der Partie im Verlauf."
   },
@@ -148,7 +148,7 @@
     "score": "Points",
     "champion": "Gagnant de la partie",
     "pair": "Collez deux cellules Excel. Le premier nom joue les impairs, le second les pairs.",
-    "desc": "Lancez de 1 à 12 dés en 3D et consultez la somme et la moyenne. Jouez à pair ou impair en 2, 3 ou 5 points et enregistrez les résultats dans Excel.",
+    "desc": "Lancez de 1 à 12 dés en 3D. Voyez la somme de deux dés ou lancez-en cinq, gardez ceux de votre choix et relancez les autres. Export vers Excel.",
     "lesson": "Qui gagne à pair ou impair avec des dés ?",
     "example": "Un 2 et un 5 font 7, soit un point pour les impairs. Deux 3 font 6 et les pairs égalisent. Dans une partie en 2 points, le lancer suivant décide de la victoire. L’historique reste disponible pour la partie suivante."
   },
@@ -165,7 +165,7 @@
     "score": "अंक",
     "champion": "मैच का विजेता",
     "pair": "Excel के दो सेल पेस्ट करें। पहला नाम विषम और दूसरा सम के लिए है।",
-    "desc": "एक साथ 1 से 12 तक 3D पासे फेंकें और योग व औसत देखें। सम या विषम में 2, 3 या 5 अंक का लक्ष्य चुनें और नतीजे Excel में सहेजें।",
+    "desc": "1 से 12 तक 3D पासे फेंकें। दो पासों का जोड़ देखें या पाँच में से मनचाहे पासे रखकर बाकी फिर से फेंकें। नतीजे Excel में सेव करें।",
     "lesson": "सम या विषम में कौन जीतता है?",
     "example": "2 और 5 का योग 7 है, इसलिए विषम को एक अंक मिलता है। फिर दो बार 3 आने पर योग 6 होता है और सम बराबरी कर लेता है। अगर लक्ष्य 2 अंक है तो अगला रोल विजेता तय करता है। नया मैच शुरू करने पर भी पिछले रोल दिखते रहते हैं।"
   },
@@ -182,7 +182,7 @@
     "score": "النقاط",
     "champion": "الفائز بالمباراة",
     "pair": "الصق خليتين من Excel. الاسم الأول للفردي والثاني للزوجي.",
-    "desc": "ارمِ من حجر نرد واحد إلى 12 حجرًا بتقنية ثلاثية الأبعاد وشاهد المجموع والمتوسط. اختر اللعب حتى نقطتين أو 3 أو 5 نقاط واحفظ النتائج في Excel.",
+    "desc": "ارمِ من 1 إلى 12 حجر نرد ثلاثي الأبعاد. احسب مجموع حجرين أو ارمِ خمسة واحتفظ بما تريد ثم أعد رمي البقية. احفظ النتائج في ملف Excel.",
     "lesson": "من يفوز في لعبة النرد الفردي والزوجي؟",
     "example": "إذا ظهر 2 و5 فالمجموع 7 ويحصل فريق الفردي على نقطة. إذا ظهر 3 على الحجرين فالمجموع 6 ويتعادل فريق الزوجي. إذا كان الهدف نقطتين تحسم الرمية التالية المباراة. تبقى الرميات السابقة في السجل عند بدء مباراة جديدة."
   },
@@ -199,7 +199,7 @@
     "score": "Очки",
     "champion": "Победитель игры",
     "pair": "Вставьте две ячейки из Excel. Первое имя играет за нечёт, второе — за чёт.",
-    "desc": "Бросьте от 1 до 12 кубиков в 3D и узнайте сумму и среднее. Сыграйте в чёт и нечёт до 2, 3 или 5 очков и сохраните результаты в Excel.",
+    "desc": "Бросьте от 1 до 12 кубиков в 3D. Посмотрите сумму двух кубиков или бросьте пять, оставьте нужные и перебросьте остальные. Сохраните результат в Excel.",
     "lesson": "Кто выигрывает в чёт и нечёт?",
     "example": "Если выпали 2 и 5, сумма равна 7, и очко получает нечёт. Две тройки дают 6, и чёт сравнивает счёт. В игре до 2 очков следующий бросок решит исход партии. История бросков сохранится при переходе к новой игре."
   },
@@ -216,7 +216,7 @@
     "score": "Poin",
     "champion": "Pemenang laga",
     "pair": "Tempel dua sel Excel. Nama pertama untuk ganjil, nama kedua untuk genap.",
-    "desc": "Lempar 1–12 dadu 3D dan lihat jumlah serta rata-ratanya. Mainkan ganjil genap hingga 2, 3, atau 5 poin dan simpan hasilnya di Excel.",
+    "desc": "Lempar 1–12 dadu 3D. Lihat jumlah dua dadu atau lempar lima dadu, pilih yang ingin disimpan lalu lempar ulang sisanya. Simpan hasil ke Excel.",
     "lesson": "Siapa yang menang dalam permainan dadu ganjil genap?",
     "example": "Angka 2 dan 5 berjumlah 7, jadi tim ganjil mendapat satu poin. Dua angka 3 berjumlah 6 dan tim genap menyamakan skor. Jika targetnya 2 poin, lemparan berikutnya menentukan pemenang. Riwayat lemparan tetap ada saat laga baru dimulai."
   },
@@ -233,7 +233,7 @@
     "score": "Puan",
     "champion": "Maçın galibi",
     "pair": "Excel’den iki hücre yapıştırın. İlk isim tek, ikinci isim çift için oynar.",
-    "desc": "1 ila 12 adet 3 boyutlu zar atıp toplamı ve ortalamayı görün. Tek çift oyununda 2, 3 veya 5 puana ulaşan kazanır. Sonuçları Excel’e kaydedin.",
+    "desc": "1 ila 12 adet üç boyutlu zar atın. İki zarın toplamını görün veya beş zar atıp istediklerinizi tutun ve kalanları tekrar atın.",
     "lesson": "Zarla tek çift oyununu kim kazanır?",
     "example": "2 ve 5 gelirse toplam 7 olur ve tek tarafı bir puan alır. İki tane 3 gelirse toplam 6 olur ve çift tarafı skoru eşitler. Hedef 2 puansa sonraki atış maçı belirler. Yeni maça başladığınızda önceki atışlar geçmişte kalır."
   },
@@ -250,7 +250,7 @@
     "score": "Punti",
     "champion": "Vincitore della partita",
     "pair": "Incolla due celle da Excel. Il primo nome gioca per i dispari, il secondo per i pari.",
-    "desc": "Lancia da 1 a 12 dadi 3D e controlla somma e media. Gioca a pari o dispari a 2, 3 o 5 punti e salva i risultati in Excel.",
+    "desc": "Lancia da 1 a 12 dadi in 3D. Guarda la somma di due dadi o lancia cinque dadi, tieni quelli che vuoi e rilancia gli altri. Esporta in Excel.",
     "lesson": "Chi vince a pari o dispari con i dadi?",
     "example": "Con un 2 e un 5 il totale è 7 e i dispari segnano un punto. Due 3 fanno 6 e i pari pareggiano. In una partita a 2 punti, il lancio successivo decide il vincitore. La cronologia resta disponibile quando inizi un’altra partita."
   },
@@ -267,7 +267,7 @@
     "score": "Điểm",
     "champion": "Bên thắng trận",
     "pair": "Dán hai ô từ Excel. Tên đầu tiên chơi bên lẻ, tên thứ hai chơi bên chẵn.",
-    "desc": "Gieo cùng lúc 1 đến 12 viên xúc xắc 3D để xem tổng và trung bình. Chơi chẵn lẻ đến 2, 3 hoặc 5 điểm rồi lưu kết quả vào Excel.",
+    "desc": "Gieo từ 1 đến 12 viên xúc xắc 3D. Xem tổng điểm của hai viên hoặc gieo năm viên, giữ lại những viên bạn muốn và gieo lại số còn lại.",
     "lesson": "Ai thắng trò chơi xúc xắc chẵn lẻ?",
     "example": "Gieo được 2 và 5 thì tổng là 7, bên lẻ được một điểm. Hai mặt 3 có tổng là 6 nên bên chẵn gỡ hòa. Nếu mục tiêu là 2 điểm, lượt gieo tiếp theo sẽ phân thắng bại. Lịch sử vẫn còn khi bắt đầu trận mới."
   },
@@ -284,7 +284,7 @@
     "score": "คะแนน",
     "champion": "ผู้ชนะเกม",
     "pair": "วางข้อมูลสองเซลล์จาก Excel ชื่อแรกอยู่ฝั่งคี่ ชื่อที่สองอยู่ฝั่งคู่",
-    "desc": "ทอยลูกเต๋า 3 มิติพร้อมกัน 1 ถึง 12 ลูก ดูผลรวมและค่าเฉลี่ย เล่นคี่คู่ถึง 2, 3 หรือ 5 แต้ม แล้วบันทึกผลลง Excel",
+    "desc": "ทอยลูกเต๋า 3 มิติได้ครั้งละ 1–12 ลูก ดูผลรวมของลูกเต๋า 2 ลูก หรือทอย 5 ลูกแล้วเก็บลูกที่ต้องการไว้และทอยลูกที่เหลือใหม่ บันทึกผลเป็นไฟล์ Excel ได้",
     "lesson": "ใครชนะเกมทอยลูกเต๋าคี่คู่",
     "example": "ถ้าทอยได้ 2 กับ 5 ผลรวมคือ 7 ฝั่งคี่ได้หนึ่งแต้ม หากได้ 3 ทั้งสองลูก ผลรวมคือ 6 ฝั่งคู่ตีเสมอ ถ้ากำหนดไว้ที่ 2 แต้ม การทอยครั้งต่อไปจะตัดสินผู้ชนะ เมื่อเริ่มเกมใหม่ยังดูประวัติเดิมได้"
   },
@@ -301,7 +301,7 @@
     "score": "Punten",
     "champion": "Winnaar van de partij",
     "pair": "Plak twee cellen uit Excel. De eerste naam speelt voor oneven, de tweede voor even.",
-    "desc": "Gooi 1 tot 12 3D-dobbelstenen en bekijk de som en het gemiddelde. Speel even of oneven tot 2, 3 of 5 punten en sla de resultaten op in Excel.",
+    "desc": "Gooi 1 tot 12 dobbelstenen in 3D. Bekijk de som van twee dobbelstenen of gooi er vijf, houd er een paar vast en gooi de rest opnieuw.",
     "lesson": "Wie wint er bij even of oneven?",
     "example": "Een 2 en een 5 maken samen 7, dus oneven krijgt een punt. Twee keer 3 maakt 6 en even komt op gelijke hoogte. Bij een doel van 2 punten beslist de volgende worp de partij. De worpen blijven zichtbaar als je een nieuwe partij start."
   }

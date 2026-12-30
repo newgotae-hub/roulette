@@ -2,6 +2,7 @@
 (()=>{
   'use strict';
   const $=id=>document.getElementById(id);
+  if(!$('participant-list')||!$('spin-button')||!$('rp-award'))return;
   const {lang,wheel:w}=JSON.parse($('wc-data').textContent);
   const {copied}=JSON.parse($('wheel-actions-copy').textContent);
   const [,,current,,swap,copy,short,full]=w.week;

@@ -1,0 +1,28 @@
+.wc-round-heading .wp-jump{display:inline-flex;align-items:center;gap:.4em;color:#23476a;font-size:14px;font-weight:610;line-height:1.4;text-decoration:underline;text-underline-offset:4px;min-height:44px}
+#random-words{scroll-margin-block-start:24px;overflow-wrap:anywhere}
+#random-words [hidden]{display:none!important}
+#random-words .wp-controls{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(110px,auto);gap:10px;align-items:end}
+#random-words .wp-controls label{display:grid;grid-template-columns:minmax(0,1fr);gap:4px;font-size:14px;line-height:1.4;color:#36465d}
+#wp-panel :is(button,select,textarea){box-sizing:border-box;min-width:0;max-width:100%;min-height:44px;border-radius:10px;line-height:1.4;background:#fff;font:inherit;border:1px solid #aab6c6;color:#19273c;padding:9px 12px}
+#random-words :is(select,textarea){font-size:16px;width:100%}
+#random-words select{appearance:auto;cursor:pointer}
+#random-words button{font-size:15px;font-weight:620;cursor:pointer}
+#random-words #wp-draw{background:#161c2b;border-color:#161c2b;color:white}
+#random-words :is(button,select):disabled{opacity:.55;cursor:default}
+#random-words button:enabled:active{opacity:.78}
+#random-words :focus-visible,.wc-round-heading .wp-jump:focus-visible{outline:3px solid #376195;outline-offset:2px}
+#wp-list{display:flex;flex-wrap:wrap;gap:8px}
+#wp-list label{display:flex;gap:9px;align-items:center;max-width:100%;min-height:44px;padding:8px 12px;box-sizing:border-box;background:#f5f7fa;border:1px solid transparent;border-radius:9px;font-size:17px;font-weight:600;color:#142036;line-height:1.4;cursor:pointer}
+#wp-list input{flex:none;width:18px;height:18px;margin:0;accent-color:#19273c}
+#wp-list label:has(:checked){border-color:#405776;background:#eaf0f7}
+#random-words .wp-actions{display:flex;gap:8px;flex-wrap:wrap;margin-block:16px 6px}
+#random-words #wp-unlock{padding-inline:2px;border-color:transparent;color:#23476a;text-decoration:underline;text-underline-offset:4px}
+#random-words .wp-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+@media(max-width:630px){
+  #random-words .wp-controls{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)}
+  #random-words #wp-draw{grid-column:1/-1}
+  #random-words .wp-actions button{flex:1 1 auto}
+}
+@media print{
+  #random-words :is(.wp-actions,.wp-controls,textarea,#wp-keep,#wp-status,#wp-list input),.wc-round-heading .wp-jump{display:none!important}
+}

@@ -4,6 +4,7 @@ const {pack,unpack,validate,rosterSummary,languageCopy,parseSnapshot,TTL,MAX_BYT
 const {readRange}=require('../assets/js/ticket-range');
 const {ALL_LOCALES:langs}=require('./legal-shared'),{prefix,asset,esc}=require('./event-page');
 const strings=require('./wheel-file-copy.json');
+const {readStyle}=require('../assets/js/wheel-invite');
 const names=['001','김 민준','A, B','A / B','B & C','01','001','Élise','أحمد','=SUM(1,2)','צ','🦉','<img src=x>'];
 const times=langs.map(lang=>new Date(1000000).toLocaleTimeString(lang,{hour:'2-digit',minute:'2-digit',second:'2-digit'}));
 const history=times.map((time,i)=>({time,name:names[i%names.length]}));
@@ -27,6 +28,23 @@ for(const seconds of [2,3,4,5,6,7,8,9,10])for(const duplicates of [true,false]){
 }
 const settings={seconds:4,duplicates:true,exclude:true,palette:2};
 const data={settings,names,history};
+// A local file may carry colors and the effect switch, but no device
+// preference, title, angle or instruction on whom to draw.
+for(const background of [0,1,2])for(const confetti of [true,false]){
+  const visual={background,confetti};
+  for(const full of [false,true]){
+    const raw=pack({...data,visual:{...visual,title:'private',sound:true,tone:1,angle:2,seed:7}},full);
+    assert.ok(!raw.includes('private'));
+    const valid=unpack(raw);
+    assert.deepEqual(valid.visual,visual);
+    assert.equal(pack(valid,full),raw);
+    assert.deepEqual(valid.history,full?history:[]);
+  }
+}
+for(const visual of [true,null,{background:1,confetti:1},{background:'1',confetti:true},{background:3,confetti:false}]){
+  assert.equal(pack({...data,visual},true),pack(data,true));
+}
+
 const awarded={...data,history:[{...history[0],prize:'=Gold'},history[1]]};
 assert.deepEqual(unpack(pack(awarded,true)).history,awarded.history);
 assert.ok(!pack(awarded,false).includes('=Gold'));
@@ -80,6 +98,30 @@ for(const lang of langs){
   storage.v=JSON.stringify(preset);
   assert.equal(languageCopy(storage,lang,101+TTL,route),null);
   const source={locale:lang,saved:100,json:raw};
+  // Presentation is a one-use companion to the selected destination. Saved
+  // wheel files, exports and history traversal cannot supply this heading.
+  const presentation={title:'Classroom 🏁',background:1,tone:2,confetti:false};
+  const packet={...source,presentation,destination:base};
+  for(const [transfer,destination] of [[packet,base],[{...preset,presentation},route]]){
+    storage.v=JSON.stringify({...transfer,presentation:{...presentation,names:['ignore'],history:[1]}});
+    const restored=languageCopy(storage,lang,101,destination,null,readStyle);
+    assert.deepEqual(restored.presentation,presentation);
+    assert.equal(languageCopy(storage,lang,101,destination,null,readStyle),null);
+    if(!restored.preset)assert.equal(pack(restored,true),raw);
+    else assert.equal(restored.names,undefined);
+    for(const patch of [{title:'x'.repeat(61)},{title:'A\nB'},{tone:3},{background:-1},{confetti:1}]){
+      storage.v=JSON.stringify({...transfer,presentation:{...presentation,...patch}});
+      const valid=languageCopy(storage,lang,101,destination,null,readStyle);
+      assert.equal(valid.presentation,undefined);
+      if(!valid.preset)assert.deepEqual(valid.names,unpack(raw).names);
+    }
+    for(const [dest,now] of [[destination+'?other',101],[destination,101+TTL]]){
+      storage.v=JSON.stringify(transfer);
+      assert.equal(languageCopy(storage,lang,now,dest,null,readStyle),null);
+    }
+  }
+  assert.equal(parseSnapshot(JSON.stringify({...source,presentation}),lang,101,undefined,null,readStyle).presentation,undefined);
+  assert.equal(unpack(JSON.stringify({...JSON.parse(raw),presentation})).presentation,undefined);
   for(const linked of [true,false]){
     const numbers={hash:'#wheel-001-003',linked},destination=base+(linked?numbers.hash:'');
     const numeric={names:['001','002','003'],history:[],lastDraw:1,settings};

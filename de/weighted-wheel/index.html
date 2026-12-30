@@ -2,7 +2,63 @@
 <html lang="de" data-third-party="ads"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-<script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
+<script>(function guardInvitation(){
+  const match=()=>location.hash.startsWith('#rp1-');
+  const value=()=>location.hash.length<=1500?location.hash:'';
+  const clear=hash=>history.replaceState(history.state,'',location.pathname+location.search+hash);
+  let code=match()?value():null;
+  if(code!==null){
+    clear('#rp-open');
+    // Only the language router runs here, before any third-party code.
+    // Pass the destination in the event, never the invitation.
+    document.addEventListener('rp:invite-redirect',event=>{
+      if(code===null||location.hash!=='#rp-open')return;
+      const to=new URL(event.detail);
+      const canonical=location.origin==='https://www.randomly-pick.com'&&to.origin==='https://randomly-pick.com';
+      if((to.origin!==location.origin&&!canonical)||to.username||to.password||to.hash!=='#rp-open')return;
+      const route=path=>path.replace(/\/index\.html$/,'/').replace(/^\/[a-z]{2}(?:-[a-z]{2})?\//,'/');
+      if(route(to.pathname)!==route(location.pathname))return;
+      event.preventDefault();
+      to.hash=code||'#rp1-invalid';
+      code=null;
+      location.replace(to.href);
+    },{once:true});
+  }
+  // Keep failure handling independent of the two optional sharing scripts.
+  function unavailable(){
+    if(document.getElementById('wd-invalid'))return;
+    const t=JSON.parse(document.getElementById('wd-data').textContent);
+    const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');
+    d.id='wd-invalid';
+    p.id='wd-error-text';p.textContent=t.unavailable;
+    d.setAttribute('aria-labelledby',p.id);
+    b.textContent=t.skip;b.type='button';b.onclick=()=>d.close();
+    d.onclose=()=>d.remove();
+    d.append(p,b);document.body.append(d);d.showModal();
+  }
+  function start(){
+    const pending=code;code=null;
+    if(pending===null||location.hash!=='#rp-open')return;
+    clear('');
+    if(window.RPWheelDesign)window.RPWheelDesign.receive(pending);
+    else unavailable();
+  }
+  document.addEventListener('rp:invite-ready',start,{once:true});
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(code===null)return;
+    code=null;
+    if(location.hash==='#rp-open'){clear('');unavailable()}
+  },{once:true});
+  // Keep the original public preset, never another private fragment.
+  window.addEventListener('hashchange',event=>{
+    if(!match())return;
+    const pending=value(),previous=new URL(event.oldURL).hash;
+    clear(/^#(?:wheel-\d{1,4}-\d{1,4}|set-\d+)$/.test(previous)?previous:'');
+    event.stopImmediatePropagation();
+    if(window.RPWheelDesign)window.RPWheelDesign.offer(pending);
+    else unavailable();
+  },true);
+})()</script><script src="/assets/js/pick-language.js?v=7195c925f4"></script>
 <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
 <title>Glücksrad mit eigenen Wahrscheinlichkeiten | Randomly Pick</title><meta name="description" content="Lege für jede Auswahl ein Gewicht fest oder füge zwei Excel-Spalten ein. Das Rad zeigt den Anteil und die Chance jedes Eintrags.">
 <link rel="canonical" href="https://randomly-pick.com/de/weighted-wheel/"><!--rp-search--><meta property="og:site_name" content="Randomly Pick">
@@ -28,14 +84,24 @@
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/weighted-wheel/">
 <meta property="og:title" content="Glücksrad mit eigenen Wahrscheinlichkeiten | Randomly Pick"><meta property="og:description" content="Lege für jede Auswahl ein Gewicht fest oder füge zwei Excel-Spalten ein. Das Rad zeigt den Anteil und die Chance jedes Eintrags.">
 <meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/de/weighted-wheel/">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/de/weighted-wheel.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Gewichtetes Rad">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/de/weighted-wheel.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Gewichtetes Rad">
 <link rel="icon" href="/assets/rp-mark.svg">
 <link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
 <link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
-<link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=e8261488b0">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=a72df3c89c">
+<link rel="stylesheet" href="/assets/css/wheel-design.css?v=b3ab71f343">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Glücksrad mit eigenen Wahrscheinlichkeiten","inLanguage":"de","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"Lege für jede Auswahl ein Gewicht fest oder füge zwei Excel-Spalten ein. Das Rad zeigt den Anteil und die Chance jedes Eintrags.","url":"https://randomly-pick.com/de/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">Glücksrad mit eigenen Wahrscheinlichkeiten</a>
@@ -91,32 +157,38 @@ Verlauf <small id="ww-draws"></small></h2>
 <dl><dt>Gewicht</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>Chance</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
 </div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-prev"><span>Zurück</span></button><button type="button" class="ev-button " id="ww-next"><span>Weiter</span></button></div></dialog>
-<dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Aus Excel einfügen</h2>
+<dialog class="ev-dialog" id="ww-choose" data-clarity-mask="true" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Aus Excel einfügen</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="Aus Excel einfügen" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>Spalte mit Einträgen<select id="ww-name-col"></select></label><label>Spalte mit Gewichten<select id="ww-weight-col"></select></label>
 <label class="ev-check"><input type="checkbox" id="ww-skip">Erste Zeile ist eine Überschrift</label>
 <label class="ev-check" hidden><input type="checkbox" id="ww-append">Zur vorhandenen Liste hinzufügen</label>
-<p id="ww-help" role="status"></p>
+<div class="ww-review-line"><p id="ww-help" role="status"></p>
+<button id="ww-review" type="button" hidden aria-controls="ww-probabilities" aria-expanded="false">Chancen prüfen</button></div>
+<div id="ww-probabilities" data-clarity-mask="true" hidden></div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-cancel"><span>Abbrechen</span></button><button type="button" class="ev-button ev-main" id="ww-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>Übernehmen</span></button></div></dialog>
 <dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
 <h2 id="ev-confirm-text">Den Verlauf löschen?</h2>
 <form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>Abbrechen</button><button class="ev-button ev-main" value="yes">Übernehmen</button></form>
 </dialog>
+<script type="application/json" id="wd-data">{"edit":"Anpassen und teilen","heading":"Glücksrad anpassen","bg":"Hintergrund","paper":"Weiß","cool":"Hellblau","warm":"Creme","tone":"Ton","basic":"Standard","bell":"Glocke","silent":"Aus","confetti":"Konfetti bei Gewinn","publish":"Im Link und QR-Code enthalten","safe":"Du teilst nur die Einstellungen. Titel, Einträge und Ergebnisse sind im Link nicht enthalten.","warn":"Wer den Link oder QR-Code hat, kann deine Auswahl lesen und weitergeben. Lass persönliche Daten weg. Ergebnisse bleiben privat.","long":"Bis zu 200 Einträge passen in den Link, bei langen Texten weniger. Kürze die Liste oder entferne das Häkchen bei den Einträgen.","receive":"Geteiltes Glücksrad","invalid":"Der Link lässt sich nicht öffnen. Bitte die Person, die ihn geschickt hat, um den vollständigen Link.","settingsOnly":"Geteilte Einstellungen","apply":"Dieses Rad verwenden","link":"Link erstellen","change":"Erneut bearbeiten","empty":"Gib zuerst einen Titel ein oder füge einen Eintrag hinzu.","off":"Aus","on":"An","skip":"Schließen","note":"Spätere Änderungen werden nicht in diesen Link übernommen.","qr":"QR-Code","stay":"Deine Arbeit bleibt unverändert. Öffne den Link in einem neuen Tab.","share":"Link teilen","copy":"Link kopieren","copied":"Link kopiert.","manual":"Halte die markierte Adresse gedrückt oder kopiere sie mit Strg+C.","save":"QR-Code speichern","failed":"Der QR-Code konnte nicht geladen werden. Der Link funktioniert weiterhin.","themes":"Klassisch|Regenbogen|Ozean|Abendrot|Lavendel","compact":"Anpassen","unavailable":"Das geteilte Glücksrad konnte nicht geladen werden. Das angezeigte Rad ist unverändert. Öffne den ursprünglichen Link erneut.","openTab":"In neuem Tab öffnen","titleLabel":"Titel","items":"Einträge","characters":"Ein Zeichen wird nicht unterstützt. Bitte gib den Text erneut ein.","size":"Der Link wird zu lang. Kürze die Namen oder entferne das Häkchen bei „Einträge“.","savedShare":"Gespeichertes Rad teilen","large":"QR-Code vergrößern","ui":{"3":"Name des Rads","14":"Farbstil"}}</script>
 </div>
 <section class="ev-guide" data-adsense-content="weighted-wheel" data-ad-after>
 <div><h2>Gewicht</h2><p>Gib dem Quiz 5 Anteile, dem Lesen 3 und dem Zeichnen 2. Zusammen sind das 10 Anteile. Das Quiz belegt die Hälfte des Rads und hat bei jeder Drehung eine Chance von 50 %. Die Summe muss nicht 100 sein. Mit Gewicht null lässt du einen Eintrag vorübergehend aus.</p></div>
 <div><h2>Aus Excel einfügen</h2><p>Kopiere die Spalten mit Einträgen und Gewichten aus Excel. Überspringe eine etwaige Kopfzeile. Bei nur einer Spalte setzt du alle Gewichte auf 1. Gleiche Namen erhalten ihre Zeilennummer. Wenn das Rad steht, zeigt der Pfeil oben auf den Treffer. Der Verlauf hält die damalige Chance fest.</p></div>
 <div><h2>Chance auf mindestens einen Treffer</h2><p>Bei gleichbleibenden Gewichten beträgt die Chance, das Quiz dreimal unabhängig zu verfehlen, 0,5 × 0,5 × 0,5 oder 12,5 %. Damit liegt die Chance auf mindestens einen Treffer bei 87,5 %. Die Simulation zählt 1.000 neue Drehungen und lässt den Verlauf unverändert.</p></div>
+<div id="wd-guide"><h2>Glücksrad per Link oder QR-Code teilen</h2><p>Die Gewichte bleiben erhalten. Bei genau zwei Einträgen mit den Gewichten 2 und 1 liegen die Chancen auch nach dem Teilen bei ⅔ und ⅓. Öffne <span id="wd-how-label">Anpassen und teilen</span>, markiere „Titel“, „Einträge“ oder beides und wähle „Link erstellen“. Frühere Ergebnisse werden nicht mitgeschickt.</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/de/">Glücksrad mit Namen</a><a href="/de/luckydraw/">Zufallszahlengenerator</a><a href="/de/bingo-card-generator/">Bingo</a></nav>
 </main>
 <footer class="ev-footer"><a id="footer-about" href="/de/about/">Über uns</a><a id="footer-guides" href="/de/guides/">Anleitungen</a><a id="footer-privacy" href="/de/privacy/">Datenschutzerklärung</a><a id="footer-terms" href="/de/terms/">Nutzungsbedingungen</a><a id="footer-contact" href="/de/contact/">Kontakt</a></footer>
-<script type="application/json" id="ev-copy">{"paste":"Aus Excel einfügen","example":"Beispiel","clear":"Leeren","hint":"Ein Name pro Zeile","undo":"Rückgängig","print":"Drucken","column":"Namensspalte auswählen","skip":"Erste Zeile ist eine Überschrift","all":"Alle Zellen","apply":"Übernehmen","cancel":"Abbrechen","privacy":"Namen werden nur in diesem Browser verarbeitet.","totalWeight":"Gesamtgewicht","nav":"Gewichtetes Rad","title":"Glücksrad mit eigenen Wahrscheinlichkeiten","intro":"Lege für jede Auswahl ein Gewicht fest oder füge zwei Excel-Spalten ein. Das Rad zeigt den Anteil und die Chance jedes Eintrags.","item":"Eintrag","weight":"Gewicht","chance":"Chance","add":"Eintrag hinzufügen","duration":"Dauer (Sek.)","spin":"Drehen","spinning":"Dreht sich","history":"Verlauf","clearHistory":"Verlauf löschen","invalid":"Gib ein Gewicht von 0 bis 10000 mit höchstens zwei Nachkommastellen ein.","invalidName":"Verwende je Eintrag 1 bis 80 Zeichen.","zero":"Mindestens ein Gewicht muss positiv sein.","range":"Gib 1 bis 200 Einträge ein.","nameCol":"Spalte mit Einträgen","weightCol":"Spalte mit Gewichten","same":"Alle auf 1 setzen","trials":"Anzahl der Drehungen","atLeast":"Chance auf mindestens einen Treffer","experiment":"1.000 Drehungen simulieren","observed":"Treffer","winner":"Ergebnis","save":"Rad speichern","load":"Rad öffnen","badFile":"Wähle eine hier gespeicherte Datei für ein gewichtetes Rad.","confirm":"Den Verlauf löschen?","labels":["Quiz","Lesen","Zeichnen"],"setup":"Gib dem Quiz 5 Anteile, dem Lesen 3 und dem Zeichnen 2. Zusammen sind das 10 Anteile. Das Quiz belegt die Hälfte des Rads und hat bei jeder Drehung eine Chance von 50 %. Die Summe muss nicht 100 sein. Mit Gewicht null lässt du einen Eintrag vorübergehend aus.","fair":"Kopiere die Spalten mit Einträgen und Gewichten aus Excel. Überspringe eine etwaige Kopfzeile. Bei nur einer Spalte setzt du alle Gewichte auf 1. Gleiche Namen erhalten ihre Zeilennummer. Wenn das Rad steht, zeigt der Pfeil oben auf den Treffer. Der Verlauf hält die damalige Chance fest.","learn":"Bei gleichbleibenden Gewichten beträgt die Chance, das Quiz dreimal unabhängig zu verfehlen, 0,5 × 0,5 × 0,5 oder 12,5 %. Damit liegt die Chance auf mindestens einen Treffer bei 87,5 %. Die Simulation zählt 1.000 neue Drehungen und lässt den Verlauf unverändert.","append":"Zur vorhandenen Liste hinzufügen","sheetRow":"Zeile {n}","sameColumn":"Wähle für Namen und Gewichte unterschiedliche Spalten.","excludeWin":"Diesen Eintrag ausschließen","excluded":"Ab der nächsten Drehung ausgeschlossen"}</script>
+<script type="application/json" id="ev-copy">{"paste":"Aus Excel einfügen","example":"Beispiel","clear":"Leeren","hint":"Ein Name pro Zeile","undo":"Rückgängig","print":"Drucken","column":"Namensspalte auswählen","skip":"Erste Zeile ist eine Überschrift","all":"Alle Zellen","apply":"Übernehmen","cancel":"Abbrechen","privacy":"Namen werden nur in diesem Browser verarbeitet.","totalWeight":"Gesamtgewicht","nav":"Gewichtetes Rad","title":"Glücksrad mit eigenen Wahrscheinlichkeiten","intro":"Lege für jede Auswahl ein Gewicht fest oder füge zwei Excel-Spalten ein. Das Rad zeigt den Anteil und die Chance jedes Eintrags.","item":"Eintrag","weight":"Gewicht","chance":"Chance","add":"Eintrag hinzufügen","duration":"Dauer (Sek.)","spin":"Drehen","spinning":"Dreht sich","history":"Verlauf","clearHistory":"Verlauf löschen","invalid":"Gib ein Gewicht von 0 bis 10000 mit höchstens zwei Nachkommastellen ein.","invalidName":"Verwende je Eintrag 1 bis 80 Zeichen.","zero":"Mindestens ein Gewicht muss positiv sein.","range":"Gib 1 bis 200 Einträge ein.","nameCol":"Spalte mit Einträgen","weightCol":"Spalte mit Gewichten","same":"Alle auf 1 setzen","trials":"Anzahl der Drehungen","atLeast":"Chance auf mindestens einen Treffer","experiment":"1.000 Drehungen simulieren","observed":"Treffer","winner":"Ergebnis","save":"Rad speichern","load":"Rad öffnen","badFile":"Wähle eine hier gespeicherte Datei für ein gewichtetes Rad.","confirm":"Den Verlauf löschen?","labels":["Quiz","Lesen","Zeichnen"],"setup":"Gib dem Quiz 5 Anteile, dem Lesen 3 und dem Zeichnen 2. Zusammen sind das 10 Anteile. Das Quiz belegt die Hälfte des Rads und hat bei jeder Drehung eine Chance von 50 %. Die Summe muss nicht 100 sein. Mit Gewicht null lässt du einen Eintrag vorübergehend aus.","fair":"Kopiere die Spalten mit Einträgen und Gewichten aus Excel. Überspringe eine etwaige Kopfzeile. Bei nur einer Spalte setzt du alle Gewichte auf 1. Gleiche Namen erhalten ihre Zeilennummer. Wenn das Rad steht, zeigt der Pfeil oben auf den Treffer. Der Verlauf hält die damalige Chance fest.","learn":"Bei gleichbleibenden Gewichten beträgt die Chance, das Quiz dreimal unabhängig zu verfehlen, 0,5 × 0,5 × 0,5 oder 12,5 %. Damit liegt die Chance auf mindestens einen Treffer bei 87,5 %. Die Simulation zählt 1.000 neue Drehungen und lässt den Verlauf unverändert.","append":"Zur vorhandenen Liste hinzufügen","sheetRow":"Zeile {n}","sameColumn":"Wähle für Namen und Gewichte unterschiedliche Spalten.","excludeWin":"Diesen Eintrag ausschließen","excluded":"Ab der nächsten Drehung ausgeschlossen","review":"Chancen prüfen"}</script>
 <script src="/assets/js/random.js?v=f5b04def19"></script>
 <script src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script type="application/json" id="rp-directory">{"labels":{"search":"Werkzeuge suchen","empty":"Kein Treffer. Versuche es mit einem anderen Begriff.","events":"Veranstaltungen und Unterricht","find":"Werkzeug finden","odds":"Gewinnchancen","schedule":"Ablauf der Verlosung","records":"Preisausgabe","pairs":"Partnerwechsel","time":"Turnierdauer","balance":"Teamstärke prüfen","qr":"QR-Aushang"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"Glücksrad mit Namen","luckydraw":"Zufallszahlengenerator","ladder":"Leiterspiel zur Auslosung","team-generator":"Zufällige Teams bilden","coinflip":"Münze werfen","dice":"Online würfeln","seating-chart":"Sitzplan für die Klasse erstellen","bracket-maker":"Turnierbaum erstellen","round-robin":"Ligaspielplan und Tabelle erstellen","bingo-card-generator":"Bingokarten erstellen und ziehen","presentation-order":"Vortragsreihenfolge auslosen mit Timer","weighted-wheel":"Glücksrad mit eigenen Wahrscheinlichkeiten","classroom-jobs":"Klassendienstplan erstellen","group-stage":"Gruppen auslosen und Turnierplan erstellen","raffle-tickets":"Nummerierte Tombolalose mit Abriss zum Ausdrucken","team-scoreboard":"Digitale Punktetafel für Teams mit Quiz-Timer","find":"Welcher Zufallsgenerator passt zu Ihrer Gruppe?","odds":"Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen","schedule":"Zeitplan und Checkliste für die Verlosung","records":"Gewinnerliste und Preisausgabe","pairs":"Zufällige Lernpaare ohne Wiederholung bilden","time":"Wie lange dauert ein Turnier im K.-o.- oder Ligamodus?","balance":"Teams vergleichen und Spieler tauschen","qr":"Anleitungen und QR-Plakate für Unterricht und Veranstaltungen","party":"Kugelverlosung Gruppen auslosen Entenrennen Reihenfolge auslosen Flaggen im Ring Murmelrennen mit Namen","yes-no-wheel":"Ja-Nein-Glücksrad mit gleichen Chancen und „Vielleicht“ Ja oder Nein","number-wheel":"Zahlen-Glücksrad von 1 bis 100 mit freiem Zahlenbereich Zahlen","food-wheel":"Was soll ich essen? Glücksrad für die Essenswahl Essen 5 Tage","student-picker":"Schüler nach Namen oder Nummer auslosen Klasse Fehlende","color-wheel":"Farben-Glücksrad mit HEX- und RGB-Werten Farben","country-wheel":"Länder-Glücksrad für 195 Länder nach Kontinent Länder","challenge-wheel":"Glücksrad mit 36 Aufgaben, Pantomimen und Zeichenideen Aufgaben"},"wheels":{"yes-no-wheel":"Ja-Nein-Glücksrad","number-wheel":"Zahlen-Glücksrad","food-wheel":"Was soll ich essen?","student-picker":"Zufällige Schülerauswahl","color-wheel":"Farben-Glücksrad","country-wheel":"Zufälliges Land ziehen","challenge-wheel":"Aufgaben-Glücksrad"},"wheelGroup":"Weitere Räder"}</script><script src="/assets/js/pick-core.js?v=95a9b6acbe"></script>
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
-<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gewinner verwalten" data-href="/de/guides/winner-records/#records" data-blocked="Erlaube das Speichern von Websitedaten, um die Ergebnisse zu übertragen." data-limit="Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=d063a79180"></script>
+<script src="/assets/js/weighted-engine.js?v=522bcebc82"></script>
+<script src="/assets/js/wheel-invite.js?v=8245004ab1"></script>
+<script src="/assets/js/wheel-design.js?v=c297a1ba9b"></script>
+<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="Gewinner verwalten" data-href="/de/guides/winner-records/#records" data-blocked="Erlaube das Speichern von Websitedaten, um die Ergebnisse zu übertragen." data-limit="Prüfe die Spalten und Codes. Bis zu 20.000 Einträge sind möglich."></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=948880035e"></script>
 </body></html>

@@ -6,15 +6,21 @@
 })(function(W){
   'use strict';
   const weighted='weighted-wheel',presentation='presentation-order';
-  const weightTitle=/^(?:가중치|비율|확률|응모(?:권)?\s*수|응모\s*횟수|티켓\s*수|weights?|ratio|probability|ticket count|number of (?:entries|tickets)|重み|比率|応募口数|权重|權重|抽奖次数|抽獎次數|peso|poids|gewicht|вес|الوزن|भार|bobot|ağırlık|trọng số|น้ำหนัก)$/iu;
   const labelTitle=/^(?:항목|항목명|선택지|이름|name|item|label|choice|option|entry|名前|項目|选项|選項|姓名|opción|opção|choix|eintrag|scelta|keuze|вариант|seçenek|الخيار|विकल्प|pilihan|lựa chọn|ตัวเลือก)$/iu;
   const heading=s=>String(s??'').trim().replace(/^AĞIRLIK$/u,'Ağırlık');
   function sheetHeader(row){
     if(!Array.isArray(row)||row.length<2)return null;
     const cols=row.map(heading);
-    const weights=cols.flatMap((h,i)=>weightTitle.test(h)?[i]:[]);
-    if(weights.length!==1)return null;
-    return {name:cols.findIndex(h=>labelTitle.test(h)),weight:weights[0]};
+    const weight=W.weightColumn(cols);
+    if(weight<0)return null;
+    const person=W.personColumn(cols);
+    return {name:person>=0?person:cols.findIndex(h=>labelTitle.test(h)),weight};
+  }
+  function rosterHeader(row){
+    const weighted=sheetHeader(row);
+    if(weighted)return weighted;
+    const name=W.personColumn(row);
+    return name>=0?{name}:null;
   }
   // The plain paste flow must still use the original cells if someone edits
   // a weight here, switches columns, or decides to use names only.
@@ -348,5 +354,5 @@
     };
     return api;
   }
-  return {packet,workbook,winnerColumn,attach,fromSheet,sheetHeader};
+  return {packet,workbook,winnerColumn,attach,fromSheet,sheetHeader,rosterHeader};
 });

@@ -202,15 +202,27 @@
     ui.rollDuration.after(sound);
     ui.sound.autocomplete = 'off';
 
-    const step = by => {
-      ui.diceCount.value = String(state.diceCount + by);
+    // Use the same count change as the settings slider, including its hold reset.
+    const setCount = count => {
+      if (state.rolling || !state.ready) return;
+      ui.diceCount.value = String(count);
       ui.diceCount.dispatchEvent(new Event('input',{bubbles:true}));
     };
     const counter = document.createElement('div');
     counter.className = 'ds-counter';
-    ui.minus = button('ds-minus','−',()=>step(-1));
-    ui.plus = button('ds-plus','+',()=>step(1));
-    ui.number = document.createElement('output');
+    ui.minus = button('ds-minus','−',()=>setCount(state.diceCount - 1));
+    ui.plus = button('ds-plus','+',()=>setCount(state.diceCount + 1));
+    ui.number = document.createElement('select');
+    ui.number.id = 'ds-count';
+    ui.number.autocomplete = 'off';
+    ui.number.setAttribute('aria-labelledby','count-label');
+    const numbers = new Intl.NumberFormat(state.locale);
+    const plurals = new Intl.PluralRules(state.locale);
+    for (let n = 1; n <= Number(ui.diceCount.max); n++) {
+      const label = play.count?.[plurals.select(n)] || play.count?.other || '{n}';
+      ui.number.add(new Option(label.replace('{n}',numbers.format(n)),String(n)));
+    }
+    ui.number.addEventListener('change',()=>setCount(ui.number.value));
     counter.append(ui.minus,ui.number,ui.plus);
     document.querySelector('.ds-label').append(counter);
     syncControls();
@@ -220,7 +232,8 @@
     if (!ui.quick) return;
     const count = state.diceCount;
     const busy = state.rolling;
-    if (ui.number.textContent !== String(count)) ui.number.textContent = count;
+    ui.number.value = String(count);
+    ui.number.disabled = busy;
     for (const [control,change] of [[ui.minus,-1],[ui.plus,1]]) {
       const next = Math.min(12,Math.max(1,count+change));
       control.disabled = busy || next === count;

@@ -16,7 +16,7 @@ const more = {
 
 // The old templates have a mix of linked headings, descriptions and repeated pills.
 // Retain each local guide destination once, without the surrounding card copy.
-function guideLinks(old, lang, addHub = false) {
+function guideLinks(old, lang, addHub = false, tasks = []) {
   const hub = prefix(lang) + 'guides/';
   const links = new Map();
   for (const [, url, body] of old.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
@@ -27,9 +27,20 @@ function guideLinks(old, lang, addHub = false) {
   }
   const title = EDITORIAL_AUX_COPY[lang].guides;
   if ((!links.delete(hub) && !addHub) || links.size < 3) throw Error('Missing guide links for ' + lang);
+  // Point to the working activities by the same names as the tool finder.
+  // Keep any local destinations outside this set in their existing order.
+  const preferred = new Map();
+  if (tasks.length) {
+    const directory = require('./tool-directory').data(lang);
+    for (const key of tasks) {
+      const href = hub + directory.links[key] + '/';
+      preferred.set(href, esc(directory.labels[key]));
+      links.delete(href);
+    }
+  }
   return `<nav class="rp-reading-links" aria-label="${esc(title)}">
           <h2><a href="${hub}">${esc(title)}<span aria-hidden="true">${lang === 'ar' ? '←' : '→'}</span></a></h2>
-          <ul>${[...links].map(([url, label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
+          <ul>${[...preferred, ...links].map(([url, label]) => `<li><a href="${url}">${label}</a></li>`).join('')}</ul>
         </nav>`;
 }
 
@@ -61,6 +72,11 @@ function refine(page, lang, i) {
   // The original how-to, worked examples, and FAQ are the publisher content.
   // Keep them disjoint from the input area, results and expandable tool menu.
   page = page.replace(/<section id="guide"(?! data-adsense-content)/, '<section id="guide" data-adsense-content="guide"');
+  if (tool === 'luckydraw') {
+    page = page.replace(/<section id="guide" data-adsense-content="guide"(?! data-ad-after)/, '$& data-ad-after');
+  }
+  const tasks = tool === 'roulette' ? ['odds','schedule','records','pairs','balance','find']
+    : tool === 'luckydraw' ? ['schedule','records','odds','find'] : [];
   const block = /<!-- adsense-content-start -->[\s\S]*?<!-- adsense-content-end -->/;
   if (!block.test(page) || !page.includes('id="guide" data-adsense-content')) throw Error('Missing guide for ' + tool);
   page = page.replace(block, old => `<!-- adsense-content-start -->
@@ -70,7 +86,7 @@ function refine(page, lang, i) {
           <h2>${esc(title)}</h2>
           <p>${esc(example)}</p>
         </div>
-        ${guideLinks(old, lang)}
+        ${guideLinks(old, lang, false, tasks)}
       </div>
     </section>
     <!-- adsense-content-end -->`);

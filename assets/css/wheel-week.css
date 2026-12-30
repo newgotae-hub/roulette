@@ -5,12 +5,6 @@
 #wc-meal-switch:focus-visible{outline:2px solid #406695;outline-offset:1px}
 #roulette #rp-import:has(#wc-meal-switch:not([hidden])){column-gap:5px}
 #roulette #rp-import:has(#wc-meal-switch:not([hidden])):has(#rp-undo-paste[hidden]):has(#rp-restore-list[hidden]){flex-wrap:nowrap}
-.wc-clue{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start;padding:6px 0}
-.wc-clue>details{min-width:0}
-.wc-clue>button{min-width:55px;min-height:44px;padding-inline:10px;border:1px solid #cdd7e3;border-radius:9px;color:#21466b;font-size:14px;font-weight:600;overflow-wrap:anywhere}
-.wc-clue>button:hover{background:#f2f6fa}
-.wc-clue>button:focus-visible{outline:3px solid #376195;outline-offset:3px}
-.wc-clue>button:disabled{opacity:.6;cursor:default}
 #roulette #rp-import:has(#wc-meal-switch:not([hidden])) .rp-paste{white-space:normal}
 #wc-tools:has(#wc-week-open) #wc-variant{min-height:44px}
 #wc-tools:has(#wc-week-open) summary{min-height:44px}

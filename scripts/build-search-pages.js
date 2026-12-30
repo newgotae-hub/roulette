@@ -5,6 +5,7 @@ const content = require('./search-copy.json');
 const routes = require('./draw-routes.json');
 const tools = ['', 'luckydraw/', 'ladder/', 'team-generator/', 'coinflip/', 'dice/', 'games/'];
 const root = path.join(__dirname,'..');
+const toolPreview=require('./tool-preview');
 const esc = s => s.replaceAll('&','&amp;').replaceAll('"','&quot;').replaceAll('<','&lt;');
 const directory = lang => lang==='ko' ? '/' : '/'+lang+'/';
 const file = dir => path.join(root,dir,'index.html');
@@ -54,6 +55,22 @@ function meta(page,title,h1,desc) {
 }
 // Change a URL only when that asset changes. Normalize Git line endings across platforms.
 const versions=new Map();
+// The active header already has local language names and icons. Retain
+// legacy image nodes as inert targets for cached scripts, with no remote URLs.
+function localHeader(page,i){
+  const icon=require('./event-page').icon;
+  if(i===3){
+    page=page.replace(/  <script>\s*\(function \(\) \{\s*if \(window\.__TEAM_GENERATOR_LOCAL_QA__\) return;\s*document\.write\('<script defer src="https:\/\/code\.iconify\.design\/[^\n]+\n(?:[ \t]*document\.write\([^\n]+flagcdn\.com[^\n]+\n){2}\s*\}\)\(\);\s*<\/script>\n/,'')
+      .replace(/  <script>\s*if \(!window\.__TEAM_GENERATOR_LOCAL_QA__\) \{\s*\}\s*<\/script>\n/,'')
+      .replaceAll('<iconify-icon icon="solar:sort-by-time-linear"></iconify-icon>',icon('shuffle',17))
+      .replace(/<iconify-icon icon="solar:users-group-rounded-linear" class="text-(sm|2xl)"><\/iconify-icon>/g,(_,size)=>icon('users-round',size==='sm'?14:24));
+  }
+  page=page.replace(/^[ \t]*<link rel="(?:preconnect|dns-prefetch)" href="https:\/\/flagcdn\.com"[^>]*>\n/gm,'')
+    .replace(/(<img id="lang-current-flag(?:-mobile)?" src=")https:\/\/flagcdn\.com\/w20\/[a-z]+\.png"/g,'$1data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="')
+    .replace(/^[ \t]*<script defer src="https:\/\/code\.iconify\.design\/iconify-icon\/1\.0\.7\/iconify-icon\.min\.js"><\/script>\n/gm,'');
+  if(/flagcdn\.com|code\.iconify\.design/.test(page))throw Error('Unresolved header dependency for tool '+i);
+  return page;
+}
 function version(page) {
   return page
     .replace(/(\/assets\/(?:js\/(?:pick-core|pick-tools|pick-language|third-party-loader|pick-party|party-report|party-i18n|party-example|party-bus|party-race|party-market|party-orbit|party-physics|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
@@ -125,6 +142,7 @@ function build(lang,{titles,copy}) {
     const name=titles[i];
     const title=(lang==='ko'?ko[i]:lang==='en'&&i===4?'Flip a Coin!':name)+' | Randomly Pick';
     let page=version(links(require('./draw-start').strip(read(dir)),lang));
+    if(i<4)page=localHeader(page,i);
     if(i<6)page=require('./analytics-shell').guard(page);
     if(i===1||i===2)page=require('./initial-tool-labels').apply(page,lang,suffix);
     if(suffix==='team-generator/')page=teamLinks(page,lang);
@@ -165,9 +183,9 @@ function build(lang,{titles,copy}) {
     if(i===0){
       const rounds=require('./word-rounds');
       const writeWheel=(route,html)=>{
-        if(route===base+'challenge-wheel/')html=rounds.addRounds(html,lang,meta);
+        if(route===base+'challenge-wheel/')html=require('./word-picker').enhance(rounds.addRounds(html,lang,meta),lang);
         if(route===base+'student-picker/')html=rounds.related(html,lang);
-        write(route,html);
+        write(route,toolPreview.attach(html,lang,route.slice(base.length,-1)));
       };
       page=rounds.related(require('./wheel-catalog').build(page,lang,writeWheel,meta),lang);
     }
@@ -179,7 +197,8 @@ function build(lang,{titles,copy}) {
       page=page.replace(/(<div data-tool-editorial="1"[^>]*>[\s\S]*?<p>[^<]*)(<\/p>)/,(_,p,end)=>p+' '+shortcut+end);
     }
     if(i===0||i===1||i===3)page=require('./draw-start').add(page,lang,i,meta);
-    write(dir,page);
+    const slug=suffix.replace(/\/$/,'');
+    write(dir,toolPreview.routes.includes(slug)?toolPreview.attach(page,lang,slug):page);
   });
   for(const dir of ['terms','privacy','about','contact','guides',...fs.readdirSync(path.join(root,base,'guides'),{withFileTypes:true}).filter(d=>d.isDirectory()).map(d=>'guides/'+d.name)]){
     const url=base+dir+'/';

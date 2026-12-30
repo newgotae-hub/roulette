@@ -8,12 +8,22 @@ const segment=(a,b)=>{
   assert(start>=0&&end>start,a);
   return source.slice(start,end);
 };
-const langMap=vm.runInNewContext(segment('const i18n =','const LANG_OPTIONS')+'\ni18n');
+const langMap=require('../assets/js/number-copy.json');
+assert.deepEqual(Object.keys(langMap).sort(),[...ALL_LOCALES].sort());
 const field=n=>({value:String(n),get valueAsNumber(){return Number(this.value)},validity:{valid:true}});
 let passed=0;
 for(const lang of ALL_LOCALES) {
   const html=fs.readFileSync('.'+prefix(lang)+'luckydraw/index.html','utf8');
   const m=langMap[lang];
+  const locale=Array.from(html.matchAll(/<script type="application\/json" id="number-strings" data-lang="([^"]+)">([^<]+)<\/script>/g));
+  assert.equal(locale.length,1,lang);
+  assert.equal(locale[0][1],lang);
+  assert.deepEqual(JSON.parse(locale[0][2]),m);
+  assert(html.indexOf(locale[0][0])<html.indexOf('src="/assets/js/lotto.js'));
+  assert.deepEqual(Object.keys(m).sort(),Object.keys(langMap.en).sort());
+  assert(Object.values(m).every(v=>typeof v==='string'&&v.trim().length>0));
+  assert(!source.includes(m.faq1A));
+  assert(!html.includes(lang==='ko'?langMap.en.faq1A:langMap.ko.faq1A));
   assert.equal(html.split('id="draw-presets"').length,2);
   assert.equal(html.split(asset('/assets/js/lotto.js')).length,2);
   assert(html.includes('>'+esc(m.tabCustom)+'</button>')&&m.tabCustom.includes(lang==='ko'?'엑셀':'Excel'),lang);
@@ -96,3 +106,39 @@ for(const pool of [['01','3'],['1','1'],['999999','1000000'],['001','02'],['A'],
   assert.equal(files.pack({mode:'basic',pool,used:new Set(),drawCount:1,speed:1,order:'order',last:[],prize:'',history:[],prizes:null}),null);
 }
 console.log('Range padding, localized digits, file round trips, limits and invalid ranges OK');
+
+// Check both next-draw controls against the actual exclusion set, including
+// pools restored from a saved session with no visible history.
+for(const locale of ALL_LOCALES){
+  const ui={inpFirst:field(1),inpTotal:field(45),inpDrawBasic:field(6),inpDrawCustom:field(1)};
+  const state={mode:'basic',locale,history:[{results:['1','2','3','4','5','6']}],
+    used:{basic:new Set(['1','2','3','4','5','6'])},pool:[],availableIds:[]};
+  const fields={};
+  const {preparePool,resetPool,syncDrawActions,poolActions,undoResetLabels}=vm.runInNewContext(
+    segment('const drawLabels =','const ballColors')+
+    segment('function eligibleIds()', 'function syncCustomPoolSmooth')+
+    segment('const poolActions=', 'function switchTab(')+
+    segment('function getDrawCount()', 'function matchesRange(')+
+    '\n({preparePool,resetPool,syncDrawActions,poolActions,undoResetLabels})',
+    {state,ui,window:{},document:{getElementById:id=>fields[id]??={}},
+      t:key=>langMap[locale][key],initEngine(){},renderSlots(){syncDrawActions()}});
+  const [pick,reset]=poolActions[locale],fmt=n=>n.toLocaleString(locale);
+  function check(n,button){
+    assert.equal(state.availableIds.length,n);
+    for(const suffix of ['','-mobile']){
+      assert.equal(fields['label-btn-draw'+suffix].textContent,pick.replace('{n}',fmt(n)).replace('{k}',fmt(6)));
+      assert.equal(fields['label-btn-reset'+suffix].textContent,button);
+    }
+  }
+  preparePool();
+  const restore=reset.replace('{n}',fmt(45));
+  check(39,restore);
+  resetPool();check(45,undoResetLabels[locale]);assert.equal(state.history.length,1);
+  resetPool();check(39,restore);assert.equal(state.used.basic.size,6);
+  state.history=[];syncDrawActions();check(39,restore);
+  ui.inpDrawBasic.value='40';syncDrawActions();
+  assert.equal(fields['label-btn-draw'].textContent,langMap[locale].btnDraw);
+  state.prizes=[{count:1}];syncDrawActions();
+  assert.equal(fields['label-btn-draw-mobile'].textContent,langMap[locale].btnDraw);
+}
+console.log('Next round labels, excluded numbers, undo reset and history independence:',ALL_LOCALES.length,'locales');

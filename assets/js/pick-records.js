@@ -81,8 +81,30 @@
   window.addEventListener('beforeprint',preparePaper);
   window.addEventListener('afterprint',clearPaper);
   $('print').onclick=()=>{if(matches().length)window.print()};
-  function refresh(){
-    editing=null;
+  // An edited prize can stop matching an exact search. Let the user finish
+  // the row before it moves. Never remove another control between down and up.
+  const outsideFilter=new Set();
+  let pressing=false;
+  function finishRow(){
+    if(!outsideFilter.size||pressing)return;
+    for(const li of outsideFilter)if(li.contains(document.activeElement))return;
+    refresh(true);
+  }
+  function release(){
+    if(!pressing)return;
+    pressing=false;
+    if(outsideFilter.size)requestAnimationFrame(finishRow);
+  }
+  document.addEventListener('pointerdown',()=>{if(outsideFilter.size)pressing=true},true);
+  document.addEventListener('pointerup',release,true);
+  document.addEventListener('pointercancel',release,true);
+  window.addEventListener('blur',release);
+  $('rows').addEventListener('focusout',()=>{
+    if(outsideFilter.size)requestAnimationFrame(finishRow);
+  });
+  function refresh(trim=false){
+    outsideFilter.clear();
+    if(!trim)editing=null;
     const {duplicates}=counters(),ids=matches(),total=ids.length;
     printCount(total);
     page=Math.max(0,Math.min(page,Math.ceil(total/pageSize)-1));
@@ -91,8 +113,17 @@
     $('prev').disabled=page===0;
     $('next').disabled=stop===total;
     $('none').hidden=!!total;
-    const list=document.createDocumentFragment();
-    for(const i of ids.slice(first,stop)){
+    const list=document.createDocumentFragment(),visible=ids.slice(first,stop);
+    // When one row drops out the others keep their order. Reusing the
+    // existing controls preserves focus, selection and the next click.
+    const retained=new Set();
+    if(trim)for(const li of Array.from($('rows').children)){
+      const i=Number(li.dataset.row);
+      if(visible.includes(i))retained.add(i);
+      else li.remove();
+    }
+    for(const i of visible){
+      if(retained.has(i))continue;
       const [draw,id,time,gift,status]=rows[i];
       const li=node('li'),group=node('div',undefined,'rec-draw');
       group.append(node('span',t.headers[0]+' '+fmt(draw)),node('small',time));
@@ -104,7 +135,12 @@
       prize.oninput=()=>{
         if(editing!==prize){checkpoint();editing=prize}
         rows[i]=[draw,id,time,prize.value,rows[i][4]];
-        if($('search').value.trim())printCount(matches().length);
+        if($('search').value.trim()){
+          const filtered=matches();
+          printCount(filtered.length);
+          if(filtered.includes(i))outsideFilter.delete(li);
+          else outsideFilter.add(li);
+        }
       };
       prize.onblur=()=>{editing=null};
       const choose=rowControl(node('select'),t.claim,id);
@@ -124,10 +160,12 @@
         if(!rows.length)$('edit').open=true;
         $('undo').focus({preventScroll:true});
       };
+      li.dataset.row=String(i);
       li.append(group,code,prize,choose,remove);
       list.append(li);
     }
-    $('rows').replaceChildren(list);
+    if(trim)$('rows').append(list);
+    else $('rows').replaceChildren(list);
   }
   function append(block){
     if(!R.ready(block)||rows.length+block.length>R.limit){warn(true);return}
@@ -139,7 +177,7 @@
   $('add').onclick=()=>{
     const cells=window.RPickPaste.rows($('data').value);
     let line=0;
-    const block=R.parse(cells,{capacity:R.limit-rows.length,onError:n=>{line=n},skip:$('skip').checked,headers:t.headers,states:t.states,books:t.books,round:R.count(rows).next});
+    const block=R.parse(cells,{capacity:R.limit-rows.length,onError:n=>{line=n},skip:$('skip').checked,headers:t.headers,states:t.states,books:t.books,wheelHeaders:t.wheelHeaders,round:R.count(rows).next});
     if(!block){warn(true,line);return}
     append(block);
   };

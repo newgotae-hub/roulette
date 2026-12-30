@@ -431,7 +431,6 @@
     return runtimeMessages[locale] || runtimeMessages.en;
   }
   const isLocalQaMode = window.__TEAM_GENERATOR_LOCAL_QA__ === true || document.documentElement.getAttribute('data-team-generator-qa') === 'true';
-  const blankFlagDataUri = 'data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA=';
   if (isLocalQaMode) document.documentElement.classList.remove('i18n-pending');
   const state = { locale: normalizeLang(window.__rltBootLang || document.documentElement.lang || 'en') };
   const data = dataMap[state.locale] || dataMap.en;
@@ -465,10 +464,6 @@
     const rows = (data.sampleBalanced || dataMap.en.sampleBalanced || []).slice(0, 4);
     return rows.map((row) => row.replace(/\t+/, ' / ')).join('\n');
   }
-  function getFlag(locale) {
-    if (isLocalQaMode) return blankFlagDataUri;
-    return 'https://flagcdn.com/w20/' + ((localeNames[locale] && localeNames[locale].flag) || 'us') + '.png';
-  }
   function updateLinks() {
     const regex = /^\/(?:(ko|en|ja|zh-cn|zh-tw|es|fr|de|pt-br|hi|ar|ru|id|tr|it|vi|th|nl)\/)?(roulette|luckydraw|ladder|team-generator|coinflip|dice)\/?$/i;
     document.querySelectorAll('a[href]:not([hreflang])').forEach((a) => {
@@ -500,7 +495,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'w-full flex items-center gap-2 rounded-lg px-2.5 py-2 text-left hover:bg-slate-50';
-      btn.innerHTML = '<img src="' + getFlag(locale) + '" alt="' + meta.en + '" class="w-4 h-3 rounded-[2px] object-cover border border-slate-200"><span class="text-xs font-medium text-slate-700">' + meta.native + '</span><span class="ml-auto text-[11px] text-slate-400">' + meta.en + '</span>';
+      btn.innerHTML = '<span class="text-xs font-medium text-slate-700">' + meta.native + '</span><span class="ml-auto text-[11px] text-slate-400">' + meta.en + '</span>';
       btn.addEventListener('click', function () { setLocale(locale); });
       list.appendChild(btn);
     });
@@ -547,12 +542,11 @@
     const searchM = document.getElementById('lang-search-mobile'); if (searchM) searchM.placeholder = data.langSearch || 'Search language';
     setAttr('lang-trigger', 'aria-label', t('langButtonAria') || t('langButton'));
     setAttr('lang-trigger-mobile', 'aria-label', t('langButtonAria') || t('langButton'));
-    const currentFlag = document.getElementById('lang-current-flag'); if (currentFlag) { currentFlag.src = getFlag(state.locale); currentFlag.alt = (localeNames[state.locale] && localeNames[state.locale].native) || state.locale; }
-    const currentFlagM = document.getElementById('lang-current-flag-mobile'); if (currentFlagM) { currentFlagM.src = getFlag(state.locale); currentFlagM.alt = (localeNames[state.locale] && localeNames[state.locale].native) || state.locale; }
+    const currentFlag = document.getElementById('lang-current-flag'); if (currentFlag) { currentFlag.alt = (localeNames[state.locale] && localeNames[state.locale].native) || state.locale; }
+    const currentFlagM = document.getElementById('lang-current-flag-mobile'); if (currentFlagM) { currentFlagM.alt = (localeNames[state.locale] && localeNames[state.locale].native) || state.locale; }
     const exampleTable = document.getElementById('example-code-table'); if (exampleTable) exampleTable.textContent = buildExampleTable();
     const exampleSlash = document.getElementById('example-code-slash'); if (exampleSlash) exampleSlash.textContent = buildExampleSlash();
     updateLinks();
-    renderLanguageList('', 'lang-list'); renderLanguageList('', 'lang-list-mobile');
     document.documentElement.classList.remove('i18n-pending');
   }
   document.addEventListener('DOMContentLoaded', function () {

@@ -1,9 +1,13 @@
 const {generate,esc,icon,button,confirmDialog,fileControls,guideSections}=require('./event-page');
 const copy=require('./weighted-copy.json');
 generate({
-  slug:'weighted-wheel',records:true,copy,category:'EducationalApplication',css:['pick-weighted'],scripts:['pick-workbook','weighted-engine','pick-weighted'],
+  slug:'weighted-wheel',records:true,copy,category:'EducationalApplication',
+  beforeLanguage:require('./wheel-custom').first,css:['pick-weighted','wheel-design'],
+  scripts:['pick-workbook','weighted-engine','wheel-invite','wheel-design','pick-weighted'],
   view({t,base,home,lang}){
     const {prev,next}=require('./record-copy.json')[lang];
+    const {ui}=require('./wheel-catalog.json')[lang];
+    const wd=JSON.stringify({...require('./wheel-design.json')[lang],large:require('./share-copy')[lang].large,ui:{3:ui[3],14:ui[14]}}).replaceAll('<','\\u003c');
     const {close}=require('./presentation-copy.json')[lang];
     return `<section class="ev-panel ww-input" aria-labelledby="ww-heading">
 <div class="ev-line"><h2 id="ww-heading">${esc(t.item)}<span id="ev-count"></span></h2>
@@ -52,15 +56,18 @@ ${button('ww-run',t.experiment,'shuffle')}</div></div>
 <dl><dt>${esc(t.weight)}</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>${esc(t.chance)}</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
 </div>
 <div class="ev-actions">${button('ww-prev',prev)}${button('ww-next',next)}</div></dialog>
-<dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">${esc(t.paste)}</h2>
+<dialog class="ev-dialog" id="ww-choose" data-clarity-mask="true" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">${esc(t.paste)}</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="${esc(t.paste)}" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>${esc(t.nameCol)}<select id="ww-name-col"></select></label><label>${esc(t.weightCol)}<select id="ww-weight-col"></select></label>
 <label class="ev-check"><input type="checkbox" id="ww-skip">${esc(t.skip)}</label>
 <label class="ev-check" hidden><input type="checkbox" id="ww-append">${esc(t.append)}</label>
-<p id="ww-help" role="status"></p>
+<div class="ww-review-line"><p id="ww-help" role="status"></p>
+<button id="ww-review" type="button" hidden aria-controls="ww-probabilities" aria-expanded="false">${esc(t.review)}</button></div>
+<div id="ww-probabilities" data-clarity-mask="true" hidden></div>
 <div class="ev-actions">${button('ww-cancel',t.cancel)}${button('ww-apply',t.apply,'check',false,'ev-main')}</div></dialog>
-${confirmDialog(t)}`;
+${confirmDialog(t)}
+<script type="application/json" id="wd-data">${wd}</script>`;
   },
-  guide:({t})=>guideSections([[t.weight,t.setup],[t.paste,t.fair],[t.atLeast,t.learn]]),
+  guide:({t,lang})=>guideSections([[t.weight,t.setup],[t.paste,t.fair],[t.atLeast,t.learn]])+'\n'+require('./wheel-custom').shareGuide(lang,'weighted-wheel'),
   related:({home,lang})=>[['',home],['luckydraw/',require('./search-copy.json')[lang].titles[1]],['bingo-card-generator/',require('./bingo-copy.json')[lang].nav]]
 });

@@ -12,7 +12,7 @@
       "현재 명단과 추첨 내역을 지우고 새로 시작할까요?",
       "저장한 명단과 설정은 이 브라우저에 남습니다. ‘내 룰렛’에서 삭제할 수 있습니다. 공용 기기에서는 저장하지 마세요.",
       "웹사이트에 넣기",
-      "링크나 삽입 코드로는 룰렛에 준비된 목록만 열 수 있습니다. 직접 입력한 내용과 추첨 결과는 포함되지 않습니다.",
+      "기본 공유 링크와 삽입 코드로는 준비된 목록만 열립니다. 직접 입력한 내용과 추첨 결과는 포함되지 않습니다.",
       "결과 이미지",
       "결과 표시",
       "저장했습니다.",
@@ -127,7 +127,8 @@
     "shelf": [
       "룰렛 파일 저장·열기",
       "저장한 룰렛 검색",
-      "이 브라우저에 저장한 룰렛"
+      "이 브라우저에 저장한 룰렛",
+      "저장한 룰렛이 바뀌었어요. 목록을 새로 불러왔으니 확인한 뒤 다시 선택하세요."
     ],
     "numberGuide": [
       "숫자 룰렛 · 1~100 번호 뽑기와 제외 번호 설정",
@@ -218,7 +219,12 @@
     "colorTable": {
       "label": "팔레트",
       "manual": "자동으로 복사하지 못했어요. 선택된 코드를 복사해 주세요."
-    }
+    },
+    "picture": [
+      "룰렛 제목 표시",
+      "이미지 공유",
+      "이미지를 공유하지 못했어요. PNG로 저장해 주세요."
+    ]
   },
   "en": {
     "saveImage": "Save as PNG",
@@ -233,7 +239,7 @@
       "Replace the list and clear the current results?",
       "Lists and settings you save stay in this browser. Delete them in My wheels. Avoid saving on a shared device.",
       "Embed on a site",
-      "Links and embeds open built-in lists only. They never include your edits or spin results.",
+      "Standard share links and embeds open only the built-in lists. They leave out your edits and spin results.",
       "Result image",
       "Show result",
       "Saved.",
@@ -348,7 +354,8 @@
     "shelf": [
       "Save or open a wheel file",
       "Search saved wheels",
-      "Saved in this browser"
+      "Saved in this browser",
+      "This saved wheel changed. Check the updated list and choose again."
     ],
     "numberGuide": [
       "Random Number Wheel – Spin 1 to 100 or Set a Range",
@@ -439,7 +446,12 @@
     "colorTable": {
       "label": "Palette",
       "manual": "Couldn’t copy automatically. Copy the selected code."
-    }
+    },
+    "picture": [
+      "Show wheel title",
+      "Share image",
+      "Couldn’t share the image. Save it as a PNG instead."
+    ]
   },
   "ja": {
     "saveImage": "PNGで保存",
@@ -454,7 +466,7 @@
       "今のリストと抽選履歴を消して切り替えますか？",
       "保存したリストと設定はこのブラウザに残ります。マイルーレットから削除できます。共用端末では保存をお控えください。",
       "サイトに埋め込む",
-      "リンクや埋め込みで開けるのは用意されたリストだけです。入力した内容や抽選結果は含まれません。",
+      "通常の共有リンクや埋め込みで開くのは、用意されたリストのみです。入力した内容や抽選結果は含まれません。",
       "結果の画像",
       "結果を表示",
       "保存しました。",
@@ -569,7 +581,8 @@
     "shelf": [
       "ファイルの保存・読み込み",
       "保存したルーレットを検索",
-      "このブラウザに保存したルーレット"
+      "このブラウザに保存したルーレット",
+      "保存したルーレットが変更されました。最新の一覧を確認し、もう一度選んでください。"
     ],
     "numberGuide": [
       "数字ルーレット｜1〜100の抽選・範囲指定と番号の除外",
@@ -660,7 +673,12 @@
     "colorTable": {
       "label": "配色",
       "manual": "自動でコピーできませんでした。選択されたコードをコピーしてください。"
-    }
+    },
+    "picture": [
+      "ルーレットのタイトルを表示",
+      "画像を共有",
+      "画像を共有できませんでした。PNGで保存してください。"
+    ]
   },
   "zh-cn": {
     "saveImage": "保存为 PNG",
@@ -675,7 +693,7 @@
       "替换当前列表并清空抽取记录？",
       "仅将你主动保存的列表和设置保留在此浏览器中，可从“我的转盘”删除。请勿在公用设备上保存。",
       "嵌入网站",
-      "链接和嵌入代码只能打开预设列表，不包含你输入的内容和抽奖结果。",
+      "默认分享链接和嵌入代码只会打开预设列表，不包含你输入的内容或抽奖结果。",
       "结果图片",
       "显示结果",
       "已保存。",
@@ -790,7 +808,8 @@
     "shelf": [
       "保存或打开转盘文件",
       "搜索已保存的转盘",
-      "保存在此浏览器中的转盘"
+      "保存在此浏览器中的转盘",
+      "已保存的转盘有变动。请查看更新后的列表并重新选择。"
     ],
     "numberGuide": [
       "随机数字转盘｜1 到 100 抽号、自定义范围和排除号码",
@@ -881,7 +900,12 @@
     "colorTable": {
       "label": "配色",
       "manual": "无法自动复制，请手动复制选中的色号。"
-    }
+    },
+    "picture": [
+      "显示转盘标题",
+      "分享图片",
+      "无法分享图片，请保存为 PNG。"
+    ]
   },
   "zh-tw": {
     "saveImage": "儲存為 PNG",
@@ -896,7 +920,7 @@
       "要取代目前的清單並清除抽選紀錄嗎？",
       "這個瀏覽器只會保留你主動儲存的清單和設定，可從「我的轉盤」刪除。請勿在共用裝置上儲存。",
       "嵌入網站",
-      "連結和嵌入程式碼只能開啟預設清單，不包含你輸入的內容和抽籤結果。",
+      "預設分享連結和嵌入程式碼只會開啟預設清單，不包含你輸入的內容或抽籤結果。",
       "結果圖片",
       "顯示結果",
       "已儲存。",
@@ -1011,7 +1035,8 @@
     "shelf": [
       "儲存或開啟轉盤檔案",
       "搜尋已儲存的轉盤",
-      "儲存在此瀏覽器的轉盤"
+      "儲存在此瀏覽器的轉盤",
+      "已儲存的轉盤有變動。請確認更新後的清單，再重新選擇。"
     ],
     "numberGuide": [
       "隨機數字轉盤｜1 到 100 抽號、自訂範圍與排除號碼",
@@ -1102,7 +1127,12 @@
     "colorTable": {
       "label": "配色",
       "manual": "無法自動複製，請手動複製已選取的色碼。"
-    }
+    },
+    "picture": [
+      "顯示轉盤標題",
+      "分享圖片",
+      "無法分享圖片，請儲存為 PNG。"
+    ]
   },
   "es": {
     "saveImage": "Guardar en PNG",
@@ -1117,7 +1147,7 @@
       "¿Sustituir la lista y borrar los resultados actuales?",
       "Solo se conservan en este navegador las listas y los ajustes que guardes. Puedes borrarlos en Mis ruletas. Evita guardar en equipos compartidos.",
       "Insertar en una web",
-      "Los enlaces y el código para insertar solo abren listas predefinidas. No incluyen tus cambios ni los resultados.",
+      "Los enlaces de uso compartido predeterminados y el código para insertar solo abren listas predefinidas. No incluyen tus cambios ni los resultados.",
       "Imagen del resultado",
       "Mostrar resultado",
       "Guardado.",
@@ -1232,7 +1262,8 @@
     "shelf": [
       "Guardar o abrir un archivo",
       "Buscar ruletas guardadas",
-      "Ruletas guardadas en este navegador"
+      "Ruletas guardadas en este navegador",
+      "La ruleta guardada ha cambiado. Revisa la lista actualizada y vuelve a elegir."
     ],
     "numberGuide": [
       "Ruleta de números del 1 al 100 con rango personalizado",
@@ -1323,7 +1354,12 @@
     "colorTable": {
       "label": "Paleta",
       "manual": "No se pudo copiar el código. Copia el texto seleccionado."
-    }
+    },
+    "picture": [
+      "Mostrar el título de la ruleta",
+      "Compartir imagen",
+      "No se pudo compartir la imagen. Guárdala como PNG."
+    ]
   },
   "fr": {
     "saveImage": "Enregistrer en PNG",
@@ -1338,7 +1374,7 @@
       "Remplacer la liste et effacer les résultats actuels ?",
       "Seuls les listes et réglages enregistrés ici restent dans ce navigateur. Supprimez-les dans Mes roues. Évitez tout enregistrement sur un appareil partagé.",
       "Intégrer à un site",
-      "Les liens et les codes d’intégration ouvrent uniquement les listes proposées. Vos modifications et les résultats restent privés.",
+      "Les liens de partage par défaut et les codes d’intégration ouvrent uniquement les listes proposées, sans vos modifications ni les résultats.",
       "Image du résultat",
       "Afficher le résultat",
       "Enregistré.",
@@ -1453,7 +1489,8 @@
     "shelf": [
       "Enregistrer ou ouvrir un fichier",
       "Rechercher une roue",
-      "Roues enregistrées dans ce navigateur"
+      "Roues enregistrées dans ce navigateur",
+      "La roue enregistrée a changé. Consultez la liste mise à jour et choisissez à nouveau."
     ],
     "numberGuide": [
       "Roue des nombres de 1 à 100 avec numéros à exclure",
@@ -1544,7 +1581,12 @@
     "colorTable": {
       "label": "Palette",
       "manual": "La copie automatique a échoué. Copiez le code sélectionné."
-    }
+    },
+    "picture": [
+      "Afficher le titre de la roue",
+      "Partager l’image",
+      "Impossible de partager l’image. Enregistrez-la au format PNG."
+    ]
   },
   "de": {
     "saveImage": "Als PNG speichern",
@@ -1559,7 +1601,7 @@
       "Liste ersetzen und bisherige Ergebnisse löschen?",
       "Gespeicherte Listen und Einstellungen bleiben in diesem Browser. Unter „Meine Räder“ kannst du sie löschen. Speichere nichts auf gemeinsam genutzten Geräten.",
       "In Website einbetten",
-      "Links und eingebettete Räder zeigen nur vorgegebene Listen. Deine Änderungen und Ergebnisse bleiben privat.",
+      "Standardlinks und eingebettete Räder zeigen nur die vorgegebenen Listen. Deine Änderungen und Ergebnisse sind darin nicht enthalten.",
       "Ergebnisbild",
       "Ergebnis zeigen",
       "Gespeichert.",
@@ -1674,7 +1716,8 @@
     "shelf": [
       "Rad als Datei speichern oder öffnen",
       "Gespeicherte Räder suchen",
-      "In diesem Browser gespeichert"
+      "In diesem Browser gespeichert",
+      "Das gespeicherte Rad hat sich geändert. Prüfe die aktualisierte Liste und wähle erneut."
     ],
     "numberGuide": [
       "Zahlen-Glücksrad von 1 bis 100 mit freiem Zahlenbereich",
@@ -1765,7 +1808,12 @@
     "colorTable": {
       "label": "Palette",
       "manual": "Kopiere den markierten Code von Hand. Das automatische Kopieren hat nicht geklappt."
-    }
+    },
+    "picture": [
+      "Titel des Glücksrads anzeigen",
+      "Bild teilen",
+      "Das Bild konnte nicht geteilt werden. Speichere es als PNG."
+    ]
   },
   "pt-br": {
     "saveImage": "Salvar como PNG",
@@ -1780,7 +1828,7 @@
       "Substituir a lista e limpar os resultados atuais?",
       "Só ficam neste navegador as listas e configurações que você salvar. Apague em Minhas roletas. Evite salvar em aparelhos compartilhados.",
       "Incorporar ao site",
-      "Os links e o código de incorporação abrem apenas as listas prontas. Suas edições e os resultados ficam de fora.",
+      "Os links padrão de compartilhamento e o código de incorporação abrem apenas as listas prontas. Suas edições e os resultados ficam de fora.",
       "Imagem do resultado",
       "Mostrar resultado",
       "Salvo.",
@@ -1895,7 +1943,8 @@
     "shelf": [
       "Salvar ou abrir um arquivo",
       "Buscar roletas salvas",
-      "Roletas salvas neste navegador"
+      "Roletas salvas neste navegador",
+      "A roleta salva mudou. Confira a lista atualizada e escolha novamente."
     ],
     "numberGuide": [
       "Roleta de números de 1 a 100 com intervalo personalizado",
@@ -1986,7 +2035,12 @@
     "colorTable": {
       "label": "Paleta",
       "manual": "Não foi possível copiar automaticamente. Copie o código selecionado."
-    }
+    },
+    "picture": [
+      "Mostrar o título da roleta",
+      "Compartilhar imagem",
+      "Não foi possível compartilhar a imagem. Salve em PNG."
+    ]
   },
   "it": {
     "saveImage": "Salva in PNG",
@@ -2001,7 +2055,7 @@
       "Sostituire la lista e cancellare i risultati attuali?",
       "Le liste e le impostazioni che salvi restano in questo browser. Eliminale da Le mie ruote. Evita di salvare su dispositivi condivisi.",
       "Incorpora nel sito",
-      "I link e il codice da incorporare aprono solo gli elenchi predefiniti. Le modifiche e i risultati restano privati.",
+      "I link di condivisione standard e il codice da incorporare aprono solo gli elenchi predefiniti, senza le tue modifiche né i risultati.",
       "Immagine del risultato",
       "Mostra risultato",
       "Salvato.",
@@ -2116,7 +2170,8 @@
     "shelf": [
       "Salva o apri un file",
       "Cerca tra le ruote salvate",
-      "Ruote salvate in questo browser"
+      "Ruote salvate in questo browser",
+      "La ruota salvata è cambiata. Controlla l’elenco aggiornato e scegli di nuovo."
     ],
     "numberGuide": [
       "Ruota dei numeri da 1 a 100 con intervallo personalizzato",
@@ -2207,7 +2262,12 @@
     "colorTable": {
       "label": "Tavolozza",
       "manual": "Copia automatica non riuscita. Copia il codice selezionato."
-    }
+    },
+    "picture": [
+      "Mostra il titolo della ruota",
+      "Condividi immagine",
+      "Impossibile condividere l’immagine. Salvala in formato PNG."
+    ]
   },
   "nl": {
     "saveImage": "Opslaan als PNG",
@@ -2222,7 +2282,7 @@
       "De lijst vervangen en de resultaten wissen?",
       "Lijsten en instellingen die je opslaat, blijven in deze browser. Verwijder ze via Mijn wielen. Sla niets op een gedeeld apparaat op.",
       "Op een site insluiten",
-      "Links en ingesloten draairaden openen alleen de standaardlijsten. Je wijzigingen en de uitslagen blijven privé.",
+      "Standaardlinks en ingesloten draairaden openen alleen de voorbeeldlijsten. Je wijzigingen en de uitslagen staan er niet in.",
       "Afbeelding van uitslag",
       "Uitslag tonen",
       "Opgeslagen.",
@@ -2337,7 +2397,8 @@
     "shelf": [
       "Bestand opslaan of openen",
       "Opgeslagen draairaden zoeken",
-      "Opgeslagen in deze browser"
+      "Opgeslagen in deze browser",
+      "Het opgeslagen rad is gewijzigd. Controleer de bijgewerkte lijst en kies opnieuw."
     ],
     "numberGuide": [
       "Getallenrad van 1 tot 100 met eigen bereik",
@@ -2428,7 +2489,12 @@
     "colorTable": {
       "label": "Palet",
       "manual": "Automatisch kopiëren is mislukt. Kopieer de geselecteerde code."
-    }
+    },
+    "picture": [
+      "Titel van het rad tonen",
+      "Afbeelding delen",
+      "Delen is niet gelukt. Sla de afbeelding op als PNG."
+    ]
   },
   "ru": {
     "saveImage": "Сохранить в PNG",
@@ -2443,7 +2509,7 @@
       "Заменить список и очистить результаты?",
       "Списки и настройки сохраняются в этом браузере по вашему выбору. Удалить их можно в разделе «Мои колёса». Не сохраняйте их на общем устройстве.",
       "Встроить на сайт",
-      "Ссылки и встроенные колёса открывают только готовые списки. Ваши изменения и результаты в них не попадают.",
+      "Обычные ссылки и встроенные колёса открывают только готовые списки. Ваши изменения и результаты в них не попадают.",
       "Картинка с итогом",
       "Показать результат",
       "Сохранено.",
@@ -2558,7 +2624,8 @@
     "shelf": [
       "Сохранить или открыть файл",
       "Найти сохранённое колесо",
-      "Колёса в этом браузере"
+      "Колёса в этом браузере",
+      "Сохранённое колесо изменилось. Проверьте обновлённый список и выберите ещё раз."
     ],
     "numberGuide": [
       "Колесо случайных чисел от 1 до 100 со своим диапазоном",
@@ -2649,7 +2716,12 @@
     "colorTable": {
       "label": "Палитра",
       "manual": "Не удалось скопировать автоматически. Скопируйте выделенный код."
-    }
+    },
+    "picture": [
+      "Показать название колеса",
+      "Поделиться изображением",
+      "Не удалось поделиться изображением. Сохраните его в формате PNG."
+    ]
   },
   "tr": {
     "saveImage": "PNG olarak kaydet",
@@ -2664,7 +2736,7 @@
       "Liste değiştirilsin ve sonuçlar silinsin mi?",
       "Kaydettiğiniz liste ve ayarlar bu tarayıcıda kalır. Çarklarım bölümünden silebilirsiniz. Ortak cihazlarda kaydetmeyin.",
       "Siteye ekle",
-      "Bağlantılar ve yerleştirme kodları yalnızca hazır listeleri açar. Değişiklikleriniz ve sonuçlar paylaşılmaz.",
+      "Standart paylaşım bağlantıları ve yerleştirme kodları yalnızca hazır listeleri açar. Değişiklikleriniz ve sonuçlarınız bunlara eklenmez.",
       "Sonuç görseli",
       "Sonucu göster",
       "Kaydedildi.",
@@ -2779,7 +2851,8 @@
     "shelf": [
       "Dosya kaydet veya aç",
       "Kayıtlı çarklarda ara",
-      "Bu tarayıcıda kayıtlı çarklar"
+      "Bu tarayıcıda kayıtlı çarklar",
+      "Kayıtlı çark değişti. Güncel listeyi kontrol edip yeniden seçin."
     ],
     "numberGuide": [
       "1 ile 100 arası sayı çarkı ve özel sayı aralığı",
@@ -2870,7 +2943,12 @@
     "colorTable": {
       "label": "Palet",
       "manual": "Otomatik kopyalama başarısız oldu. Seçili kodu kopyalayın."
-    }
+    },
+    "picture": [
+      "Çarkın başlığını göster",
+      "Görseli paylaş",
+      "Görsel paylaşılamadı. PNG olarak kaydedin."
+    ]
   },
   "id": {
     "saveImage": "Simpan sebagai PNG",
@@ -2885,7 +2963,7 @@
       "Ganti daftar dan hapus hasil saat ini?",
       "Daftar dan pengaturan yang Anda simpan tetap di peramban ini. Hapus dari Roda saya. Jangan simpan di perangkat bersama.",
       "Sematkan di situs",
-      "Tautan dan kode sematan hanya membuka daftar bawaan. Perubahan dan hasil undian Anda tidak disertakan.",
+      "Tautan berbagi standar dan kode sematan hanya membuka daftar bawaan. Perubahan dan hasil undian Anda tidak disertakan.",
       "Gambar hasil",
       "Tampilkan hasil",
       "Tersimpan.",
@@ -3000,7 +3078,8 @@
     "shelf": [
       "Simpan atau buka berkas",
       "Cari roda tersimpan",
-      "Roda yang disimpan di peramban ini"
+      "Roda yang disimpan di peramban ini",
+      "Roda yang tersimpan telah berubah. Periksa daftar terbaru dan pilih lagi."
     ],
     "numberGuide": [
       "Roda angka acak 1 sampai 100 dengan rentang khusus",
@@ -3091,7 +3170,12 @@
     "colorTable": {
       "label": "Palet",
       "manual": "Tidak dapat menyalin otomatis. Salin kode yang dipilih."
-    }
+    },
+    "picture": [
+      "Tampilkan judul roda",
+      "Bagikan gambar",
+      "Gambar tidak dapat dibagikan. Simpan sebagai PNG."
+    ]
   },
   "vi": {
     "saveImage": "Lưu dạng PNG",
@@ -3106,7 +3190,7 @@
       "Thay danh sách và xóa kết quả hiện tại?",
       "Danh sách và cài đặt bạn lưu nằm trong trình duyệt này. Bạn có thể xóa ở Vòng quay của tôi. Đừng lưu trên thiết bị dùng chung.",
       "Nhúng vào trang web",
-      "Liên kết và mã nhúng chỉ mở danh sách có sẵn, không kèm nội dung bạn sửa hay kết quả quay.",
+      "Liên kết chia sẻ mặc định và mã nhúng chỉ mở danh sách có sẵn, không kèm nội dung bạn sửa hay kết quả quay.",
       "Ảnh kết quả",
       "Hiện kết quả",
       "Đã lưu.",
@@ -3221,7 +3305,8 @@
     "shelf": [
       "Lưu hoặc mở tệp vòng quay",
       "Tìm vòng quay đã lưu",
-      "Vòng quay lưu trên trình duyệt này"
+      "Vòng quay lưu trên trình duyệt này",
+      "Vòng quay đã lưu có thay đổi. Hãy kiểm tra danh sách mới và chọn lại."
     ],
     "numberGuide": [
       "Vòng quay số ngẫu nhiên từ 1 đến 100, tùy chọn khoảng số",
@@ -3312,7 +3397,12 @@
     "colorTable": {
       "label": "Bảng màu",
       "manual": "Không thể tự động sao chép. Hãy sao chép mã đã chọn."
-    }
+    },
+    "picture": [
+      "Hiện tiêu đề vòng quay",
+      "Chia sẻ ảnh",
+      "Không chia sẻ được ảnh. Hãy lưu ảnh dưới dạng PNG."
+    ]
   },
   "ar": {
     "saveImage": "حفظ بصيغة PNG",
@@ -3327,7 +3417,7 @@
       "هل تريد استبدال القائمة ومسح النتائج الحالية؟",
       "تبقى القوائم والإعدادات التي تحفظها في هذا المتصفح. يمكنك حذفها من «عجلاتي». تجنب الحفظ على جهاز مشترك.",
       "تضمين في موقع",
-      "لا تفتح الروابط وأكواد التضمين إلا القوائم الجاهزة. ولا تشمل تعديلاتك أو نتائج السحب.",
+      "لا تفتح روابط المشاركة الافتراضية وأكواد التضمين إلا القوائم الجاهزة. ولا تشمل تعديلاتك أو نتائج السحب.",
       "صورة النتيجة",
       "إظهار النتيجة",
       "تم الحفظ.",
@@ -3442,7 +3532,8 @@
     "shelf": [
       "حفظ ملف العجلة أو فتحه",
       "البحث في العجلات المحفوظة",
-      "العجلات المحفوظة في هذا المتصفح"
+      "العجلات المحفوظة في هذا المتصفح",
+      "تغيّرت العجلة المحفوظة. راجع القائمة المحدّثة واختر من جديد."
     ],
     "numberGuide": [
       "عجلة الأرقام العشوائية من 1 إلى 100 مع تحديد النطاق",
@@ -3533,7 +3624,12 @@
     "colorTable": {
       "label": "الألوان",
       "manual": "تعذّر النسخ التلقائي. انسخ الرمز المحدد."
-    }
+    },
+    "picture": [
+      "إظهار عنوان العجلة",
+      "مشاركة الصورة",
+      "تعذّرت مشاركة الصورة. احفظها بصيغة PNG."
+    ]
   },
   "hi": {
     "saveImage": "PNG में सहेजें",
@@ -3548,7 +3644,7 @@
       "सूची बदलकर अभी के नतीजे मिटाएँ?",
       "आपकी सहेजी सूचियाँ और सेटिंग इसी ब्राउज़र में रहती हैं। इन्हें मेरे चक्र से हटा सकते हैं। साझा डिवाइस पर न सहेजें।",
       "साइट में जोड़ें",
-      "लिंक और एम्बेड कोड से केवल पहले से तैयार सूचियाँ खुलती हैं। आपके बदलाव और ड्रॉ के नतीजे इनमें शामिल नहीं होते।",
+      "सामान्य शेयर लिंक और एम्बेड कोड से केवल तैयार सूचियाँ खुलती हैं। आपके बदलाव और ड्रॉ के नतीजे इनमें शामिल नहीं होते।",
       "नतीजे की तस्वीर",
       "नतीजा दिखाएँ",
       "सहेजा गया।",
@@ -3663,7 +3759,8 @@
     "shelf": [
       "फ़ाइल सेव करें या खोलें",
       "सेव किए गए पहिए खोजें",
-      "इस ब्राउज़र में सेव किए गए पहिए"
+      "इस ब्राउज़र में सेव किए गए पहिए",
+      "सेव किए गए पहिए में बदलाव हुआ है। नई सूची देखकर फिर से चुनें।"
     ],
     "numberGuide": [
       "1 से 100 तक रैंडम नंबर व्हील और अपनी पसंद की सीमा",
@@ -3754,7 +3851,12 @@
     "colorTable": {
       "label": "पैलेट",
       "manual": "कोड अपने आप कॉपी नहीं हुआ। चुना हुआ कोड कॉपी करें।"
-    }
+    },
+    "picture": [
+      "व्हील का शीर्षक दिखाएँ",
+      "तस्वीर शेयर करें",
+      "तस्वीर शेयर नहीं हो सकी। इसे PNG के रूप में सेव करें।"
+    ]
   },
   "th": {
     "saveImage": "บันทึกเป็น PNG",
@@ -3769,7 +3871,7 @@
       "เปลี่ยนรายการและล้างผลเดิมหรือไม่",
       "รายการและการตั้งค่าที่คุณบันทึกจะอยู่ในเบราว์เซอร์นี้ ลบได้ที่วงล้อของฉัน ไม่ควรบันทึกบนอุปกรณ์ที่ใช้ร่วมกัน",
       "ฝังในเว็บไซต์",
-      "ลิงก์และโค้ดฝังจะแสดงเฉพาะรายการที่มีให้ โดยไม่รวมข้อมูลที่คุณแก้ไขหรือผลการสุ่ม",
+      "ลิงก์แชร์เริ่มต้นและโค้ดฝังจะแสดงเฉพาะรายการที่มีให้ โดยไม่รวมข้อมูลที่คุณแก้ไขหรือผลการสุ่ม",
       "รูปผลการสุ่ม",
       "แสดงผล",
       "บันทึกแล้ว",
@@ -3884,7 +3986,8 @@
     "shelf": [
       "บันทึกหรือเปิดไฟล์วงล้อ",
       "ค้นหาวงล้อที่บันทึกไว้",
-      "วงล้อที่บันทึกในเบราว์เซอร์นี้"
+      "วงล้อที่บันทึกในเบราว์เซอร์นี้",
+      "วงล้อที่บันทึกไว้มีการเปลี่ยนแปลง โปรดตรวจสอบรายการล่าสุดแล้วเลือกอีกครั้ง"
     ],
     "numberGuide": [
       "วงล้อสุ่มตัวเลข 1 ถึง 100 กำหนดช่วงและยกเว้นเลขได้",
@@ -3975,6 +4078,11 @@
     "colorTable": {
       "label": "ชุดสี",
       "manual": "คัดลอกอัตโนมัติไม่ได้ โปรดคัดลอกรหัสที่เลือกไว้"
-    }
+    },
+    "picture": [
+      "แสดงชื่อวงล้อ",
+      "แชร์รูปภาพ",
+      "แชร์รูปภาพไม่ได้ โปรดบันทึกเป็นไฟล์ PNG"
+    ]
   }
 }

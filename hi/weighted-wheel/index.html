@@ -2,7 +2,63 @@
 <html lang="hi" data-third-party="ads"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="google-adsense-account" content="ca-pub-1010168647313500">
-<script src="/assets/js/pick-language.js?v=f61822d6bc"></script>
+<script>(function guardInvitation(){
+  const match=()=>location.hash.startsWith('#rp1-');
+  const value=()=>location.hash.length<=1500?location.hash:'';
+  const clear=hash=>history.replaceState(history.state,'',location.pathname+location.search+hash);
+  let code=match()?value():null;
+  if(code!==null){
+    clear('#rp-open');
+    // Only the language router runs here, before any third-party code.
+    // Pass the destination in the event, never the invitation.
+    document.addEventListener('rp:invite-redirect',event=>{
+      if(code===null||location.hash!=='#rp-open')return;
+      const to=new URL(event.detail);
+      const canonical=location.origin==='https://www.randomly-pick.com'&&to.origin==='https://randomly-pick.com';
+      if((to.origin!==location.origin&&!canonical)||to.username||to.password||to.hash!=='#rp-open')return;
+      const route=path=>path.replace(/\/index\.html$/,'/').replace(/^\/[a-z]{2}(?:-[a-z]{2})?\//,'/');
+      if(route(to.pathname)!==route(location.pathname))return;
+      event.preventDefault();
+      to.hash=code||'#rp1-invalid';
+      code=null;
+      location.replace(to.href);
+    },{once:true});
+  }
+  // Keep failure handling independent of the two optional sharing scripts.
+  function unavailable(){
+    if(document.getElementById('wd-invalid'))return;
+    const t=JSON.parse(document.getElementById('wd-data').textContent);
+    const d=document.createElement('dialog'),p=document.createElement('p'),b=document.createElement('button');
+    d.id='wd-invalid';
+    p.id='wd-error-text';p.textContent=t.unavailable;
+    d.setAttribute('aria-labelledby',p.id);
+    b.textContent=t.skip;b.type='button';b.onclick=()=>d.close();
+    d.onclose=()=>d.remove();
+    d.append(p,b);document.body.append(d);d.showModal();
+  }
+  function start(){
+    const pending=code;code=null;
+    if(pending===null||location.hash!=='#rp-open')return;
+    clear('');
+    if(window.RPWheelDesign)window.RPWheelDesign.receive(pending);
+    else unavailable();
+  }
+  document.addEventListener('rp:invite-ready',start,{once:true});
+  document.addEventListener('DOMContentLoaded',()=>{
+    if(code===null)return;
+    code=null;
+    if(location.hash==='#rp-open'){clear('');unavailable()}
+  },{once:true});
+  // Keep the original public preset, never another private fragment.
+  window.addEventListener('hashchange',event=>{
+    if(!match())return;
+    const pending=value(),previous=new URL(event.oldURL).hash;
+    clear(/^#(?:wheel-\d{1,4}-\d{1,4}|set-\d+)$/.test(previous)?previous:'');
+    event.stopImmediatePropagation();
+    if(window.RPWheelDesign)window.RPWheelDesign.offer(pending);
+    else unavailable();
+  },true);
+})()</script><script src="/assets/js/pick-language.js?v=7195c925f4"></script>
 <script defer src="/assets/js/third-party-loader.js?v=6685f10fac"></script>
 <title>हर विकल्प की संभावना तय करने वाला पहिया | Randomly Pick</title><meta name="description" content="हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।">
 <link rel="canonical" href="https://randomly-pick.com/hi/weighted-wheel/"><!--rp-search--><meta property="og:site_name" content="Randomly Pick">
@@ -28,14 +84,24 @@
 <link rel="alternate" hreflang="x-default" href="https://randomly-pick.com/en/weighted-wheel/">
 <meta property="og:title" content="हर विकल्प की संभावना तय करने वाला पहिया | Randomly Pick"><meta property="og:description" content="हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।">
 <meta property="og:type" content="website"><meta property="og:url" content="https://randomly-pick.com/hi/weighted-wheel/">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/hi/weighted-wheel.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · भार वाला पहिया">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/hi/weighted-wheel.png">
+<meta name="twitter:image:alt" content="Randomly Pick · भार वाला पहिया">
 <link rel="icon" href="/assets/rp-mark.svg">
 <link rel="stylesheet" href="/assets/css/pick-base.css?v=a1df2c58d7">
 <link rel="stylesheet" href="/assets/css/pick-font.css?v=46e67ed158">
-<link rel="stylesheet" href="/assets/css/pick-core.css?v=76e501436b">
+<link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
 <link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060">
 <link rel="stylesheet" href="/assets/css/pick-events.css?v=9f413cb8d2">
-<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=e8261488b0">
+<link rel="stylesheet" href="/assets/css/pick-weighted.css?v=a72df3c89c">
+<link rel="stylesheet" href="/assets/css/wheel-design.css?v=b3ab71f343">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"हर विकल्प की संभावना तय करने वाला पहिया","inLanguage":"hi","applicationCategory":"EducationalApplication","operatingSystem":"Any","description":"हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।","url":"https://randomly-pick.com/hi/weighted-wheel/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
 <link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="weighted-wheel">
 <a class="ev-skip" href="#ev-tool">हर विकल्प की संभावना तय करने वाला पहिया</a>
@@ -91,32 +157,38 @@
 <dl><dt>भार</dt><dd dir="ltr" id="ww-detail-weight"></dd><dt>संभावना</dt><dd dir="ltr" id="ww-detail-chance"></dd></dl>
 </div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-prev"><span>पिछला</span></button><button type="button" class="ev-button " id="ww-next"><span>अगला</span></button></div></dialog>
-<dialog class="ev-dialog" id="ww-choose" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Excel से पेस्ट करें</h2>
+<dialog class="ev-dialog" id="ww-choose" data-clarity-mask="true" aria-labelledby="ww-choose-title"><h2 id="ww-choose-title">Excel से पेस्ट करें</h2>
 <textarea id="ww-bulk" dir="auto" aria-label="Excel से पेस्ट करें" spellcheck="false" placeholder="Ctrl + V / ⌘ V"></textarea>
 <label>विकल्प का कॉलम<select id="ww-name-col"></select></label><label>भार का कॉलम<select id="ww-weight-col"></select></label>
 <label class="ev-check"><input type="checkbox" id="ww-skip">पहली पंक्ति में शीर्षक हैं</label>
 <label class="ev-check" hidden><input type="checkbox" id="ww-append">मौजूदा सूची में जोड़ें</label>
-<p id="ww-help" role="status"></p>
+<div class="ww-review-line"><p id="ww-help" role="status"></p>
+<button id="ww-review" type="button" hidden aria-controls="ww-probabilities" aria-expanded="false">संभावनाएँ देखें</button></div>
+<div id="ww-probabilities" data-clarity-mask="true" hidden></div>
 <div class="ev-actions"><button type="button" class="ev-button " id="ww-cancel"><span>रद्द करें</span></button><button type="button" class="ev-button ev-main" id="ww-apply"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#check"/></svg><span>लागू करें</span></button></div></dialog>
 <dialog class="ev-dialog" id="ev-confirm" aria-labelledby="ev-confirm-text">
 <h2 id="ev-confirm-text">क्या पिछले नतीजे मिटाएँ?</h2>
 <form method="dialog" class="ev-actions"><button class="ev-button" value="no" autofocus>रद्द करें</button><button class="ev-button ev-main" value="yes">लागू करें</button></form>
 </dialog>
+<script type="application/json" id="wd-data">{"edit":"सजाएँ और शेयर करें","heading":"अपना व्हील सजाएँ","bg":"पृष्ठभूमि","paper":"सफ़ेद","cool":"आसमानी","warm":"क्रीम","tone":"आवाज़","basic":"डिफ़ॉल्ट","bell":"घंटी","silent":"बंद","confetti":"जीत पर रंगीन कतरनें उड़ाएँ","publish":"लिंक और QR कोड में शामिल करें","safe":"सिर्फ़ सेटिंग शेयर होंगी। लिंक में शीर्षक, विकल्प या नतीजे नहीं होंगे।","warn":"लिंक या QR कोड पाने वाला व्यक्ति आपकी चुनी हुई जानकारी देख और आगे शेयर कर सकता है। निजी जानकारी न डालें। नतीजे शेयर नहीं होंगे।","long":"लिंक में ज़्यादा से ज़्यादा 200 विकल्प आ सकते हैं। लंबे विकल्प कम आएँगे। सूची छोटी करें या विकल्प का चयन हटाकर फिर कोशिश करें।","receive":"शेयर किया गया व्हील","invalid":"लिंक नहीं खुल रहा। भेजने वाले से पूरा लिंक दोबारा माँगें।","settingsOnly":"शेयर की गई सेटिंग","apply":"यह व्हील इस्तेमाल करें","link":"शेयर लिंक बनाएँ","change":"फिर से संपादित करें","empty":"पहले शीर्षक लिखें या कोई विकल्प जोड़ें।","off":"बंद","on":"चालू","skip":"बंद करें","note":"बाद में किए गए बदलाव इस लिंक में नहीं दिखेंगे।","qr":"QR कोड","stay":"आपकी मौजूदा सेटिंग नहीं बदली हैं। शेयर किया गया लिंक नए टैब में खोलें।","share":"लिंक शेयर करें","copy":"लिंक कॉपी करें","copied":"लिंक कॉपी हो गया।","manual":"चुने हुए पते को दबाकर रखें या कॉपी करने के लिए Ctrl+C दबाएँ।","save":"QR कोड सहेजें","failed":"क्यूआर कोड नहीं दिख रहा है। आप अब भी लिंक इस्तेमाल कर सकते हैं।","themes":"मूल|इंद्रधनुष|समुद्र|सूर्यास्त|लैवेंडर","compact":"सजाएँ","unavailable":"शेयर किया गया पहिया लोड नहीं हुआ। इस पेज का पहिया नहीं बदला है। मूल लिंक दोबारा खोलें।","openTab":"नए टैब में खोलें","titleLabel":"शीर्षक","items":"विकल्प","characters":"इसमें ऐसा अक्षर है जो मान्य नहीं है। इसे दोबारा लिखें।","size":"लिंक बहुत लंबा है। नाम छोटे करें या “विकल्प” का चयन हटाएँ।","savedShare":"सेव किया हुआ पहिया शेयर करें","large":"QR कोड बड़ा करें","ui":{"3":"चक्र का नाम","14":"थीम"}}</script>
 </div>
 <section class="ev-guide" data-adsense-content="weighted-wheel" data-ad-after>
 <div><h2>भार</h2><p>प्रश्नोत्तरी को 5 हिस्से, पढ़ने को 3 और चित्रकारी को 2 हिस्से दें। कुल 10 हिस्सों में प्रश्नोत्तरी को आधा पहिया मिलता है। एक बार में उसकी संभावना 50% है। सभी भारों का जोड़ 100 होना ज़रूरी नहीं है। किसी विकल्प को कुछ समय के लिए हटाने के लिए उसका भार शून्य रखें।</p></div>
 <div><h2>Excel से पेस्ट करें</h2><p>Excel से विकल्प और भार के कॉलम कॉपी करें। पहली पंक्ति में शीर्षक हो तो उसे छोड़ दें। सिर्फ़ विकल्प हों तो सभी का भार 1 रखें। एक जैसे नामों के साथ पंक्ति नंबर दिखेगा। पहिया रुकने पर ऊपर का तीर नतीजा बताता है। रिकॉर्ड में उसी समय की संभावना रहती है।</p></div>
 <div><h2>कम से कम एक बार चुने जाने की संभावना</h2><p>भार बदले बिना तीन स्वतंत्र बार घुमाने पर प्रश्नोत्तरी कभी न आने की संभावना 0.5 × 0.5 × 0.5 यानी 12.5% है। इसलिए कम से कम एक बार आने की संभावना 87.5% है। 1,000 बार के प्रयोग में नई गिनती दिखती है और पिछले नतीजे सुरक्षित रहते हैं।</p></div>
+<div id="wd-guide"><h2>पहिए का लिंक और QR कोड बनाएँ</h2><p>विकल्पों के साथ उनके भार भी जाते हैं। अगर दो ही विकल्प हैं और उनके भार 2 और 1 हैं, तो पाने वाले के लिए भी उनकी संभावनाएँ ⅔ और ⅓ रहेंगी। <span id="wd-how-label">सजाएँ और शेयर करें</span> खोलें। “शीर्षक” और “विकल्प” में से जो भेजना है उसे चुनें और “शेयर लिंक बनाएँ” दबाएँ। पुराने नतीजे लिंक में शामिल नहीं होते।</p></div>
 </section>
 <nav class="draw-links" aria-label="Randomly Pick"><a href="/hi/">नाम चुनने का पहिया</a><a href="/hi/luckydraw/">रैंडम नंबर जनरेटर</a><a href="/hi/bingo-card-generator/">बिंगो</a></nav>
 </main>
 <footer class="ev-footer"><a id="footer-about" href="/hi/about/">हमारे बारे में</a><a id="footer-guides" href="/hi/guides/">गाइड</a><a id="footer-privacy" href="/hi/privacy/">गोपनीयता नीति</a><a id="footer-terms" href="/hi/terms/">उपयोग की शर्तें</a><a id="footer-contact" href="/hi/contact/">संपर्क</a></footer>
-<script type="application/json" id="ev-copy">{"paste":"Excel से पेस्ट करें","example":"उदाहरण","clear":"साफ़ करें","hint":"हर पंक्ति में एक नाम","undo":"पूर्ववत करें","print":"प्रिंट करें","column":"नाम वाला कॉलम चुनें","skip":"पहली पंक्ति में शीर्षक हैं","all":"सभी सेल","apply":"लागू करें","cancel":"रद्द करें","privacy":"नाम सिर्फ़ इसी ब्राउज़र में संसाधित होते हैं।","totalWeight":"कुल भार","nav":"भार वाला पहिया","title":"हर विकल्प की संभावना तय करने वाला पहिया","intro":"हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।","item":"विकल्प","weight":"भार","chance":"संभावना","add":"विकल्प जोड़ें","duration":"समय (सेकंड)","spin":"घुमाएँ","spinning":"घूम रहा है","history":"पिछले नतीजे","clearHistory":"नतीजे मिटाएँ","invalid":"0 से 10000 तक का भार डालें। दशमलव के बाद अधिकतम दो अंक रखें।","invalidName":"हर विकल्प में 1 से 80 अक्षर रखें।","zero":"कम से कम एक भार शून्य से अधिक होना चाहिए।","range":"1 से 200 विकल्प डालें।","nameCol":"विकल्प का कॉलम","weightCol":"भार का कॉलम","same":"सभी का भार 1 रखें","trials":"कितनी बार घुमाएँ","atLeast":"कम से कम एक बार चुने जाने की संभावना","experiment":"1,000 बार आज़माएँ","observed":"कितनी बार चुना गया","winner":"नतीजा","save":"पहिया सेव करें","load":"सेव किया पहिया खोलें","badFile":"यहाँ सेव की गई भार वाले पहिए की फ़ाइल चुनें।","confirm":"क्या पिछले नतीजे मिटाएँ?","labels":["प्रश्नोत्तरी","पढ़ना","चित्रकारी"],"setup":"प्रश्नोत्तरी को 5 हिस्से, पढ़ने को 3 और चित्रकारी को 2 हिस्से दें। कुल 10 हिस्सों में प्रश्नोत्तरी को आधा पहिया मिलता है। एक बार में उसकी संभावना 50% है। सभी भारों का जोड़ 100 होना ज़रूरी नहीं है। किसी विकल्प को कुछ समय के लिए हटाने के लिए उसका भार शून्य रखें।","fair":"Excel से विकल्प और भार के कॉलम कॉपी करें। पहली पंक्ति में शीर्षक हो तो उसे छोड़ दें। सिर्फ़ विकल्प हों तो सभी का भार 1 रखें। एक जैसे नामों के साथ पंक्ति नंबर दिखेगा। पहिया रुकने पर ऊपर का तीर नतीजा बताता है। रिकॉर्ड में उसी समय की संभावना रहती है।","learn":"भार बदले बिना तीन स्वतंत्र बार घुमाने पर प्रश्नोत्तरी कभी न आने की संभावना 0.5 × 0.5 × 0.5 यानी 12.5% है। इसलिए कम से कम एक बार आने की संभावना 87.5% है। 1,000 बार के प्रयोग में नई गिनती दिखती है और पिछले नतीजे सुरक्षित रहते हैं।","append":"मौजूदा सूची में जोड़ें","sheetRow":"पंक्ति {n}","sameColumn":"नाम और भार के लिए अलग-अलग कॉलम चुनें।","excludeWin":"यह विजेता हटाएँ","excluded":"अगले ड्रॉ से बाहर"}</script>
+<script type="application/json" id="ev-copy">{"paste":"Excel से पेस्ट करें","example":"उदाहरण","clear":"साफ़ करें","hint":"हर पंक्ति में एक नाम","undo":"पूर्ववत करें","print":"प्रिंट करें","column":"नाम वाला कॉलम चुनें","skip":"पहली पंक्ति में शीर्षक हैं","all":"सभी सेल","apply":"लागू करें","cancel":"रद्द करें","privacy":"नाम सिर्फ़ इसी ब्राउज़र में संसाधित होते हैं।","totalWeight":"कुल भार","nav":"भार वाला पहिया","title":"हर विकल्प की संभावना तय करने वाला पहिया","intro":"हर विकल्प का भार तय करें या Excel से दो कॉलम पेस्ट करें। पहिए में हर विकल्प का हिस्सा और उसके चुने जाने की संभावना देखें।","item":"विकल्प","weight":"भार","chance":"संभावना","add":"विकल्प जोड़ें","duration":"समय (सेकंड)","spin":"घुमाएँ","spinning":"घूम रहा है","history":"पिछले नतीजे","clearHistory":"नतीजे मिटाएँ","invalid":"0 से 10000 तक का भार डालें। दशमलव के बाद अधिकतम दो अंक रखें।","invalidName":"हर विकल्प में 1 से 80 अक्षर रखें।","zero":"कम से कम एक भार शून्य से अधिक होना चाहिए।","range":"1 से 200 विकल्प डालें।","nameCol":"विकल्प का कॉलम","weightCol":"भार का कॉलम","same":"सभी का भार 1 रखें","trials":"कितनी बार घुमाएँ","atLeast":"कम से कम एक बार चुने जाने की संभावना","experiment":"1,000 बार आज़माएँ","observed":"कितनी बार चुना गया","winner":"नतीजा","save":"पहिया सेव करें","load":"सेव किया पहिया खोलें","badFile":"यहाँ सेव की गई भार वाले पहिए की फ़ाइल चुनें।","confirm":"क्या पिछले नतीजे मिटाएँ?","labels":["प्रश्नोत्तरी","पढ़ना","चित्रकारी"],"setup":"प्रश्नोत्तरी को 5 हिस्से, पढ़ने को 3 और चित्रकारी को 2 हिस्से दें। कुल 10 हिस्सों में प्रश्नोत्तरी को आधा पहिया मिलता है। एक बार में उसकी संभावना 50% है। सभी भारों का जोड़ 100 होना ज़रूरी नहीं है। किसी विकल्प को कुछ समय के लिए हटाने के लिए उसका भार शून्य रखें।","fair":"Excel से विकल्प और भार के कॉलम कॉपी करें। पहली पंक्ति में शीर्षक हो तो उसे छोड़ दें। सिर्फ़ विकल्प हों तो सभी का भार 1 रखें। एक जैसे नामों के साथ पंक्ति नंबर दिखेगा। पहिया रुकने पर ऊपर का तीर नतीजा बताता है। रिकॉर्ड में उसी समय की संभावना रहती है।","learn":"भार बदले बिना तीन स्वतंत्र बार घुमाने पर प्रश्नोत्तरी कभी न आने की संभावना 0.5 × 0.5 × 0.5 यानी 12.5% है। इसलिए कम से कम एक बार आने की संभावना 87.5% है। 1,000 बार के प्रयोग में नई गिनती दिखती है और पिछले नतीजे सुरक्षित रहते हैं।","append":"मौजूदा सूची में जोड़ें","sheetRow":"पंक्ति {n}","sameColumn":"नाम और भार के लिए अलग-अलग कॉलम चुनें।","excludeWin":"यह विजेता हटाएँ","excluded":"अगले ड्रॉ से बाहर","review":"संभावनाएँ देखें"}</script>
 <script src="/assets/js/random.js?v=f5b04def19"></script>
 <script src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script type="application/json" id="rp-directory">{"labels":{"search":"टूल खोजें","empty":"कोई टूल नहीं मिला। दूसरा शब्द आज़माएँ।","events":"कार्यक्रम और कक्षा","find":"टूल चुनें","odds":"जीतने की संभावना","schedule":"ड्रॉ की समयसारणी","records":"इनाम वितरण","pairs":"जोड़ी बदलें","time":"टूर्नामेंट की अवधि","balance":"टीम का संतुलन","qr":"QR पोस्टर बनाएँ"},"links":{"find":"which-random-tool-to-use","odds":"fair-random-draw","schedule":"event-draw-checklist","records":"winner-records","pairs":"classroom-random-picker","time":"tournament-format","balance":"balanced-team-generator","qr":""},"terms":{"roulette":"नाम चुनने का पहिया","luckydraw":"रैंडम नंबर जनरेटर","ladder":"सीढ़ी से पर्ची निकालें","team-generator":"टीम बनाएँ","coinflip":"सिक्का उछालें","dice":"पासा फेंकें","seating-chart":"कक्षा में बैठने की व्यवस्था","bracket-maker":"नॉकआउट टूर्नामेंट का चार्ट बनाएँ","round-robin":"राउंड रॉबिन मैच शेड्यूल और अंक तालिका","bingo-card-generator":"बिंगो कार्ड बनाएँ और पर्ची निकालें","presentation-order":"प्रस्तुति का क्रम चुनें और टाइमर चलाएँ","weighted-wheel":"हर विकल्प की संभावना तय करने वाला पहिया","classroom-jobs":"कक्षा का ड्यूटी चार्ट बनाएँ","group-stage":"ग्रुप ड्रॉ और मैच तालिका बनाएँ","raffle-tickets":"काउंटरफ़ॉइल वाले क्रमांकित ड्रॉ टिकट की PDF बनाएँ","team-scoreboard":"क्विज़ टाइमर के साथ ऑनलाइन टीम स्कोरबोर्ड","find":"अपने समूह के लिए कौन सा ड्रॉ चुनें?","odds":"ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम","schedule":"इनाम के ड्रॉ का कार्यक्रम और जाँच सूची","records":"विजेता सूची और पुरस्कार प्राप्ति तालिका","pairs":"कक्षा के लिए बिना दोहराव के रैंडम जोड़ी बनाएँ","time":"नॉकआउट या लीग टूर्नामेंट में कितना समय लगेगा?","balance":"टीम का संतुलन जाँचें और खिलाड़ी बदलें","qr":"कक्षा और कार्यक्रम की गाइड और QR पोस्टर","party":"गोलियों से ड्रॉ समूह बनाएँ बत्तखों की दौड़ प्रस्तुति का क्रम झंडों की दौड़ नामों के साथ कंचों की रेस","yes-no-wheel":"हाँ या नहीं का पहिया – दोनों के लिए 50% मौका हाँ या नहीं","number-wheel":"1 से 100 तक रैंडम नंबर व्हील और अपनी पसंद की सीमा नंबर संख्या","food-wheel":"आज क्या खाएं? दोपहर और रात का खाना चुनें खाना 5 दिन","student-picker":"नाम या रोल नंबर से छात्र चुनें विद्यार्थी अनुपस्थित","color-wheel":"रंगों का पहिया और HEX व RGB कोड रंग","country-wheel":"महाद्वीप के अनुसार 195 देशों में से एक देश चुनें देश","challenge-wheel":"चैलेंज व्हील · इशारों, चित्रों और शब्दों के 36 खेल चुनौती"},"wheels":{"yes-no-wheel":"हाँ या नहीं का चक्र","number-wheel":"रैंडम नंबर व्हील","food-wheel":"आज क्या खाएँ?","student-picker":"कक्षा में नाम चुनें","color-wheel":"रैंडम रंग चुनें","country-wheel":"कोई देश चुनें","challenge-wheel":"चैलेंज व्हील"},"wheelGroup":"और चक्र"}</script><script src="/assets/js/pick-core.js?v=95a9b6acbe"></script>
 <script src="/assets/js/pick-events.js?v=a1aafc9ac3"></script>
 <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script src="/assets/js/weighted-engine.js?v=568545cc96"></script>
-<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=d063a79180"></script>
+<script src="/assets/js/weighted-engine.js?v=522bcebc82"></script>
+<script src="/assets/js/wheel-invite.js?v=8245004ab1"></script>
+<script src="/assets/js/wheel-design.js?v=c297a1ba9b"></script>
+<!--record-entry--><script src="/assets/js/record-transfer.js?v=6e5649c95c" data-label="विजेताओं का रिकॉर्ड" data-href="/hi/guides/winner-records/#records" data-blocked="परिणाम भेजने के लिए साइट को डेटा सेव करने दें।" data-limit="कॉलम और कोड जाँचें। अधिकतम 20,000 रिकॉर्ड रख सकते हैं।"></script><!--/record-entry--><script src="/assets/js/pick-weighted.js?v=948880035e"></script>
 </body></html>
