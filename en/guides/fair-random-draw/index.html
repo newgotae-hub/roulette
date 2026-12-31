@@ -48,7 +48,7 @@
 <meta property="og:title" content="Raffle odds calculator and fair draw rules | Randomly Pick">
 <meta property="og:description" content="Have more than one raffle ticket? Compare the chance of winning at least once and the draws needed to reach a target, with and without replacing tickets.">
 <meta property="og:url" content="https://randomly-pick.com/en/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -68,7 +68,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Each ticket has the same chance. These results do not apply if you remove all tickets held by a winner.</p>
-<details id="odds-explanation"><summary>Example · 2 / 10</summary><p>If 2 of 10 tickets are yours and there are three draws, the chance of winning at least once is about 53.33% without replacement and 48.8% with replacement.</p><p>Subtract the chance of three misses from 1. Removing drawn tickets gives <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Returning them gives <bdi dir="ltr">1 − (8/10)³</bdi>. Both average 0.6 wins.</p></details>
+<details id="odds-explanation"><summary>Example · 2 / 10</summary><p>If 2 of 10 tickets are yours and there are three draws, the chance of winning at least once is about 53.33% without replacement and 48.8% with replacement. Suppose the first ticket belongs to someone else. Remove it and you hold 2 of the 9 tickets left for the second draw. Put it back and you still hold 2 of 10.</p><p>Subtract the chance of three misses from 1. Removing drawn tickets gives <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Returning them gives <bdi dir="ltr">1 − (8/10)³</bdi>. Both average 0.6 wins.</p></details>
 <div class="odds-links"><a href="/en/weighted-wheel/">Weighted wheel ↗</a><a href="/en/luckydraw/">Random Number Generator ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -97,7 +97,7 @@
       <h2>5. The best rule set is a simple rule set</h2>
       <p>The more conditions you add, the harder it is to explain them clearly. A short rule set like “no duplicate names, winners are excluded, results are saved” is easier for participants to understand and easier for organizers to enforce consistently.</p>
 
-      <!-- example --><section class="guide-lab" data-lab="fair-random-draw"><h2>Chance of winning at least once</h2><p>Each person has one ticket. Every remaining ticket is equally likely on each draw. Without repeat wins, prizes cannot outnumber entrants.</p><div class="lab-fields"><label>Entrants<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Prizes<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Exclude previous winners<strong>25%</strong></div><div>Allow repeat wins<strong>22.97%</strong></div></div></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
+      <!-- example --><section class="guide-lab" data-lab="fair-random-draw"><h2>Chance of winning at least once</h2><p>Each person has one ticket. Every remaining ticket is equally likely on each draw. Without repeat wins, prizes cannot outnumber entrants.</p><div class="lab-fields"><label>Entrants<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Prizes<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Exclude previous winners<strong>25%</strong></div><div>Allow repeat wins<strong>22.975%</strong></div></div><details><summary>If a name appears twice</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>On the first spin, A has a 50% chance with both entries, or about 33.3% with one entry per name. Add a number to distinguish people who share a name.</p><table><caption>A wins the first spin with four tickets in play. What happens next?</caption><thead><tr><th scope="col">After the first spin</th><th scope="col">Tickets left</th><th scope="col">A wins again</th></tr></thead><tbody><tr><th scope="row">Keep all four tickets</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">Remove only the winning ticket</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33.3%</bdi></td></tr><tr><th scope="row">Remove all entries for this name (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
       <div class="links"><!--guide-next--><a class="btn" href="/en/weighted-wheel/">Weighted Wheel – Set and Calculate Probabilities</a><!--/guide-next-->
         <a class="btn" href="/en/guides/">Guide list</a>
         <a class="btn" href="/en/">Open Wheel of Names</a>

@@ -60,7 +60,7 @@
     warningMaxTeamCount: "팀 수는 최대 {max}팀까지 지원합니다.",
     warningTeamCountAdjusted: "참가자 수보다 팀 수가 많아서 {count}팀으로 자동 조정했습니다.",
     warningBalancedFallback: "점수 정보가 없어서 이번 배정은 완전 랜덤으로 처리했습니다.",
-    warningMissingScores: "점수 미입력 {count}명은 입력된 점수 평균 {score}으로 계산했습니다.",
+    warningMissingScores: "숫자 점수가 없는 {count}명은 팀을 나눌 때만 평균 {score}으로 계산했습니다.",
     teamCountHintDefault: "명단을 붙여넣으면 예상 팀 크기가 바로 계산됩니다.",
     teamCountHintSingle: "참가자가 1명이면 팀 생성이 불가능합니다.",
     teamCountHintSized: "{teamCount}팀 기준 예상 인원수: {sizes}",
@@ -247,22 +247,8 @@
   }
 
   function parseScoreToken(raw) {
-    // Accept local digits in ratings and match scores. Never turn malformed
-    // separators or a multi-cell paste into a different, larger number.
-    let value=String(raw??'').trim().replace(/[！-～]/g,ch=>String.fromCharCode(ch.charCodeAt(0)-0xfee0)).replace(/[\u202f\u00a0]/g,' ')
-      .replace(/[٠-٩۰-۹०-९๐-๙]/g,ch=>{
-        const code=ch.charCodeAt(0);
-        return String(code-[0x0e50,0x0966,0x06f0,0x0660].find(n=>code>=n));
-      })
-      .replace(/−/g,'-').replace(/٫/g,'.').replace(/٬/g,',')
-      .replace(/\s*[%٪]$/,'');
-    if(/^[+-]?\d{1,3}(?: \d{3})+(?:[.,]\d+)?$/.test(value))value=value.replaceAll(' ','');
-    if(/^[+-]?\d{1,3}(?:,\d{3})+(?:\.\d+)?$/.test(value))value=value.replaceAll(',','');
-    else if(/^[+-]?\d{1,3}(?:\.\d{3})+,\d+$/.test(value))value=value.replaceAll('.','').replace(',','.');
-    else if(/^[+-]?\d*,\d+$/.test(value))value=value.replace(',','.');
-    if(!/^[+-]?(?:\d+(?:\.\d*)?|\.\d+)$/.test(value))return null;
-    const parsed=Number(value);
-    return Number.isFinite(parsed)&&Math.abs(parsed)<=Number.MAX_SAFE_INTEGER?parsed:null;
+    const n = window.TeamScore(raw);
+    return Number.isFinite(n) ? n : null;
   }
   function pasteMatchScores(event){
     const field=event.target;
@@ -299,7 +285,7 @@
       }else if(k>=teams[g].members.length)return fail(editorText.pasteSize,i+1);
       const input=row[scoreCol]||'',value=parseScoreToken(input);
       if(!input||value===null)return fail(editorText.scoreError,i+1);
-      changes.push({g,k,input,team:formatTeamLabel(g),name:teams[g].members[k].name,
+      changes.push({g,k,input,team:formatTeamLabel(g),name:result.labels.get(teams[g].members[k].id),
         value:String(value),old:state.memberScoreInputs[g][k]});
     }
     if(!changes.length)return fail(editorText.pasteScores);
@@ -336,9 +322,11 @@
   }
 
   function columnType(label) {
-    const compact = label.toLowerCase().replace(/[\s_.-]+/g, "");
+    // Turkish capital İ lowercases to i plus a combining dot. Fold this
+    // in headings only; never normalize a participant's displayed spelling.
+    const compact = label.toLowerCase().replace(/i\u0307/g, "i").replace(/[\s_.-]+/g, "");
     if (/^(?:names?|fullname|participant|player|member|nickname|membername|playername|studentname|이름|성명|학생명|참가자|참가자명|플레이어|닉네임|名前|参加者|氏名|姓名|名字|成员|成員|玩家|membre|joueur|nomcomplet|nom|mitglied|teilnehmer|nome|participante|nombre|nombrecompleto|miembro|नाम|खिलाड़ी|सदस्य|الاسم|المشارك|اللاعب|имя|участник|игрок|nama|namalengkap|peserta|anggota|isim|oyuncu|ad|adsoyad|giocatore|membro|tên|họvàtên|họtên|ngườichơi|thànhviên|ชื่อ|ผู้เล่น|naam|deelnemer|speler)$/.test(compact)) return "name";
-    if (/^(?:scores?|rating|mmr|points?|점수|평점|성적|총점|실력|티어|スコア|点数|評点|分数|分數|得分|評分|puntaje|puntuación|note|bewertung|punkte|pontuação|pontos|स्कोर|अंक|रेटिंग|النتيجة|النقاط|التقييم|очки|рейтинг|skor|puan|punteggio|punti|điểm|xếphạng|แต้ม|คะแนน|punten|beoordeling)$/.test(compact)) return "score";
+    if (/^(?:scores?|rating|mmr|points?|점수|평점|성적|총점|실력|티어|スコア|点数|得点|評点|分数|分數|得分|評分|puntaje|puntuación|puntos|note|bewertung|punkte|punktzahl|pontuação|pontos|स्कोर|अंक|रेटिंग|النتيجة|النقاط|التقييم|очки|баллы|рейтинг|skor|puan|punteggio|punti|điểm|xếphạng|แต้ม|คะแนน|punten|beoordeling)$/.test(compact)) return "score";
     return "";
   }
 
@@ -347,7 +335,7 @@
     if (ui.rosterInput?.dataset.fromWheel === "1") {
       const players = String(rawText || "").split(/\r\n?|\n/).filter(name => name.trim())
         .map((name, i) => ({ id: i + 1, name, score: 0, hasScore: false }));
-      return { players, scoredCount: 0, missingCount: players.length, headerSkipped: false, imputedScore: null };
+      return { players, scoredCount: 0, missingCount: players.length, headerSkipped: false, imputedScore: null, invalidRatings: [] };
     }
     // Keep empty columns. A score by itself must never become a participant.
     const cells = window.RPickPaste?.rows
@@ -355,6 +343,7 @@
       : String(rawText || "").split(/\r\n?|\n/).map(line => line.split("\t").map(cell => cell.trim()));
     const players = [];
     let ambiguous = false;
+    const invalidRatings = [];
     let sawHeader = false;
     function add(name, score = null) {
       if (!name) return;
@@ -396,7 +385,11 @@
         } else {
           let score = null;
           if (scoreColumn >= 0) {
-            score = parseScoreToken(row[scoreColumn]);
+            const cell = row[scoreColumn];
+            score = parseScoreToken(cell);
+            // Only an explicit score column can identify a typo. Empty cells,
+            // a names-only grid and wheel transfers are legitimate entries.
+            if (row[nameIndex] && cell?.trim() && score === null) invalidRatings.push(players.length + 1);
           } else if (nameColumn < 0) {
             for (let i = row.length - 1; i > nameIndex && score === null; i--) score = parseScoreToken(row[i]);
           }
@@ -445,6 +438,7 @@
       players: normalizedPlayers,
       scoredCount,
       missingCount,
+      invalidRatings,
       ambiguous,
       headerSkipped: sawHeader,
       imputedScore
@@ -574,6 +568,7 @@
       teams,
       capacities,
       parsed,
+      labels: Plan.labels(parsed.players),
       requestedMode,
       effectiveMode,
       generatedAt: formatNow(),
@@ -852,7 +847,19 @@
     });
   }
 
-  function renderSummary(result) {
+  const ratingWarning = document.createElement("p");
+  ratingWarning.id = "tm-bad-ratings";
+  ratingWarning.setAttribute("role", "status");
+  ui.rosterInput.after(ratingWarning);
+  function ratingMessage(parsed) {
+    const ids = parsed.invalidRatings;
+    if (!ids?.length) return "";
+    const format = new Intl.NumberFormat(document.documentElement.lang, {useGrouping:false});
+    const positions = ids.slice(0, 3).map(format.format).join(", ") + (ids.length > 3 ? "…" : "");
+    return editorText.number + " " + positions + " · " + editorText.scoreError;
+  }
+
+  function renderSummary(result, transferWarning = "") {
     dismissManual();
     shareOption.hidden=!result||!(result.parsed.scoredCount||state.memberScoreInputs.some(team=>team.some(v=>v.trim())));
     if(shareOption.hidden)includeScores.checked=false;
@@ -867,7 +874,10 @@
     }
     if (!note) return;
     const notices = [];
+    if (transferWarning) notices.push(transferWarning);
     if (result) {
+      const invalid = ratingMessage(result.parsed);
+      if (invalid) notices.push(invalid);
       if (state.memberScoreInputs.some(team=>team.some(invalidScore))) notices.push(editorText.scoreError);
       if (result.requestedMode !== result.effectiveMode) notices.push(t("warningBalancedFallback"));
       if (result.effectiveMode === "balanced" && result.parsed.missingCount) {
@@ -904,6 +914,7 @@
       const articleTone = winningMode === "none" ? "border-slate-200 bg-white/95" : highlightTone.card;
       const metricView = getTeamMetricView(team, teamStat, showRosterScores, preferMatchScores);
       const memberHtml = team.members.map((member, memberIndex) => {
+        const label = result.labels.get(member.id);
         const rosterScoreBadge = showRosterScores && !preferMatchScores
           ? `<span class="inline-flex h-9 w-full items-center justify-center rounded-xl border border-slate-200 bg-white px-2 text-center text-[11px] font-semibold tabular-nums text-slate-600 shadow-[inset_0_1px_0_rgba(255,255,255,0.7)]">${member.hasScore ? formatScoreText(member.score) : t("scoreMissing", { score: formatScoreText(member.score) })}</span>`
           : "";
@@ -923,14 +934,14 @@
               class="h-9 w-full rounded-xl border border-slate-300 bg-white px-2 text-center text-[13px] font-semibold tabular-nums text-slate-900 shadow-[0_1px_2px_rgba(15,23,42,0.05),inset_0_1px_0_rgba(255,255,255,0.7)] outline-none transition focus:border-slate-900"
               placeholder="${escapeHtml(t("scoreInputPlaceholder"))}"
               value="${escapeHtml(state.memberScoreInputs[index][memberIndex])}"
-              aria-label="${escapeHtml(t("scoreInputLabel", { member: member.name }))}"
+              aria-label="${escapeHtml(t("scoreInputLabel", { member: label }))}"
             />
           `
           : "";
         const trailingUi = scoreInput || matchScoreBadge || rosterScoreBadge || `<span aria-hidden="true" class="block h-9 w-full rounded-xl border border-transparent"></span>`;
         return `
           <li class="grid min-w-0 grid-cols-[minmax(0,1fr)_4.5rem] items-center gap-2 rounded-xl border border-slate-200 bg-slate-50/80 px-3 py-1.5">
-            <span class="min-w-0 truncate pr-1 text-[13px] font-semibold text-slate-800">${escapeHtml(member.name)}</span>
+            <bdi class="tm-member min-w-0 pr-1 text-[13px] font-semibold text-slate-800">${escapeHtml(label)}</bdi>
             <span class="flex h-9 w-[4.5rem] items-center justify-self-end">${trailingUi}</span>
           </li>
         `;
@@ -1175,6 +1186,15 @@
   function refreshPreview() {
     lastRoster = rosterSnapshot();
     state.parsed = parseRoster(ui.rosterInput.value);
+    const invalid = ratingMessage(state.parsed);
+    if (ratingWarning.textContent !== invalid) ratingWarning.textContent = invalid;
+    if (invalid) {
+      ui.rosterInput.setAttribute("aria-invalid", "true");
+      ui.rosterInput.setAttribute("aria-describedby", "roster-hint tm-bad-ratings");
+    } else {
+      ui.rosterInput.removeAttribute("aria-invalid");
+      ui.rosterInput.setAttribute("aria-describedby", "roster-hint");
+    }
     if (ui.useSuffix) ui.useSuffix.parentElement.hidden = !state.parsed.ambiguous;
     const requestedTeamCount = Math.floor(Number(ui.teamCount.value) || 2);
     const effectiveTeamCount = normalizeTeamCount(requestedTeamCount, state.parsed.players.length);
@@ -1538,7 +1558,7 @@
     } catch (error) {}
   }
 
-  // Transfer the current draw, excluding all input scores and match scores.
+  // Only the balance checker receives roster numbers and input ratings. Never send match scores.
   // Save only on an intentional same-tab trip to the selected destination.
   function openTeamTool(event) {
     if (!state.result || event.defaultPrevented || event.ctrlKey || event.shiftKey || event.altKey || event.metaKey) return;
@@ -1557,6 +1577,18 @@
       teams: state.result.teams.map(team => team.members.map(member => member.name))
     };
     if (route === "balanced-team-generator") {
+      const {plain, rating} = window.TeamScore.balance;
+      for (const team of state.result.teams) {
+        const p = team.members.find(member => !plain(member.name) || (member.hasScore && !rating(member.score)));
+        if (!p) continue;
+        event.preventDefault();
+        const field = !plain(p.name)
+          ? [editorText.name, editorText.textRange] : [editorText.score, editorText.scoreRange];
+        renderSummary(state.result, [link.textContent, editorText.number + ' ' + p.id, ...field].join(' · '));
+        document.getElementById('team-result-note').scrollIntoView({block:'nearest'});
+        return;
+      }
+      entry.ids = state.result.teams.map(team => team.members.map(p => p.id));
       entry.scores = state.result.teams.map(team => team.members.map(p => p.hasScore ? p.score : null));
     }
     event.preventDefault();

@@ -51,7 +51,7 @@
 <meta property="og:title" content="เครื่องคำนวณโอกาสถูกรางวัลและกติกาจับฉลากที่เป็นธรรม | Randomly Pick">
 <meta property="og:description" content="มีฉลากหลายใบไหม เปรียบเทียบโอกาสถูกรางวัลอย่างน้อยหนึ่งครั้งและจำนวนครั้งที่ต้องจับเพื่อให้ถึงเป้าหมาย ทั้งแบบใส่ฉลากคืนและไม่ใส่คืน">
 <meta property="og:url" content="https://randomly-pick.com/th/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>ฉลากทุกใบมีโอกาสเท่ากัน การคำนวณนี้ใช้ไม่ได้หากนำฉลากของผู้ถูกรางวัลออกทั้งหมด</p>
-<details id="odds-explanation"><summary>ตัวอย่าง · 2 / 10</summary><p>ถ้าคุณมีฉลาก 2 ใบจาก 10 ใบและจับ 3 ครั้ง โอกาสถูกอย่างน้อยหนึ่งครั้งคือประมาณ 53.33% เมื่อไม่ใส่คืน และ 48.8% เมื่อใส่คืน</p><p>นำ 1 ลบด้วยโอกาสที่ไม่ถูกทั้งสามครั้ง แบบไม่ใส่คืนได้ <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> แบบใส่คืนได้ <bdi dir="ltr">1 − (8/10)³</bdi> ทั้งสองแบบถูกรางวัลเฉลี่ย 0.6 ครั้ง</p></details>
+<details id="odds-explanation"><summary>ตัวอย่าง · 2 / 10</summary><p>ถ้าคุณมีฉลาก 2 ใบจาก 10 ใบและจับ 3 ครั้ง โอกาสถูกอย่างน้อยหนึ่งครั้งคือประมาณ 53.33% เมื่อไม่ใส่คืน และ 48.8% เมื่อใส่คืน ถ้าใบแรกเป็นของคนอื่นและนำออกไป รอบที่สองจะมีฉลากของคุณ 2 ใบจาก 9 ใบ แต่ถ้าใส่คืนก็ยังเป็น 2 ใบจาก 10 ใบ</p><p>นำ 1 ลบด้วยโอกาสที่ไม่ถูกทั้งสามครั้ง แบบไม่ใส่คืนได้ <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> แบบใส่คืนได้ <bdi dir="ltr">1 − (8/10)³</bdi> ทั้งสองแบบถูกรางวัลเฉลี่ย 0.6 ครั้ง</p></details>
 <div class="odds-links"><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก ↗</a><a href="/th/luckydraw/">สุ่มตัวเลข ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>วิธีนำไปใช้ใน Randomly Pick</h2>
       <p>ถ้าใช้วงล้อหรือตัวสุ่มเลข การแสดงค่าตั้งต้นที่เปิดอยู่พร้อมประวัติผลลัพธ์ที่บันทึกไว้จะช่วยเพิ่มความน่าเชื่อถือ</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>โอกาสชนะอย่างน้อยหนึ่งครั้ง</h2><p>แต่ละคนมีบัตรหนึ่งใบ บัตรที่เหลือมีโอกาสเท่ากันในแต่ละรอบ หากห้ามชนะซ้ำ จำนวนรางวัลต้องไม่เกินจำนวนผู้เข้าร่วม</p><div class="lab-fields"><label>ผู้เข้าร่วม<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>รางวัล<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>ตัดผู้ชนะออก<strong>25%</strong></div><div>ชนะซ้ำได้<strong>22.97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>โอกาสชนะอย่างน้อยหนึ่งครั้ง</h2><p>แต่ละคนมีบัตรหนึ่งใบ บัตรที่เหลือมีโอกาสเท่ากันในแต่ละรอบ หากห้ามชนะซ้ำ จำนวนรางวัลต้องไม่เกินจำนวนผู้เข้าร่วม</p><div class="lab-fields"><label>ผู้เข้าร่วม<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>รางวัล<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>ตัดผู้ชนะออก<strong>25%</strong></div><div>ชนะซ้ำได้<strong>22.975%</strong></div></div><details><summary>ถ้าใส่ชื่อเดิมสองครั้งจะเกิดอะไรขึ้น</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>รอบแรก A มีโอกาสชนะ 50% เมื่อนับทั้งสองใบ หรือประมาณ 33.3% เมื่อนับเพียงชื่อละหนึ่งใบ ให้เติมหมายเลขเพื่อแยกคนที่ชื่อเหมือนกัน</p><table><caption>ถ้าจับสลากจาก 4 ใบแล้ว A ชนะรอบแรก รอบต่อไปจะเป็นอย่างไร</caption><thead><tr><th scope="col">หลังรอบแรก</th><th scope="col">สลากที่เหลือ</th><th scope="col">A ชนะอีกครั้ง</th></tr></thead><tbody><tr><th scope="row">เก็บสลากไว้ทั้ง 4 ใบ</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">นำออกเฉพาะสลากที่ถูกรางวัล</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33.3%</bdi></td></tr><tr><th scope="row">นำสิทธิ์ทั้งหมดของชื่อนี้ออก (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/th/weighted-wheel/">วงล้อกำหนดเปอร์เซ็นต์ด้วยน้ำหนักของแต่ละตัวเลือก</a><!--/guide-next-->

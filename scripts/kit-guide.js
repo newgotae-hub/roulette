@@ -64,7 +64,7 @@ ${layouts.school.map(link).join('\n')}</fieldset>
 <button type="button" id="kt-pdf" disabled>${icon('download',17)} PDF</button><button id="kt-png" type="button" disabled>${icon('download',17)} PNG</button>
 <button id="kt-print" type="button" disabled>${icon('print',17)} ${esc(s.print)}</button></div>
 <p role="alert" id="kt-error" hidden></p>
-<p id="kt-privacy">${esc(c.privacy)}</p>
+<p id="kt-privacy">${esc(c.privacy)} <a href="${prefix(lang)}#wd-guide">${esc(require('./wheel-privacy.json')[lang].guide[0])}</a></p>
 </div>
 <div class="kt-view">
 <button id="kt-enlarge" type="button" aria-label="${esc(c.preview)}" disabled>

@@ -51,7 +51,7 @@
 <meta property="og:title" content="Calcolo delle probabilità di vincita e regole per un’estrazione equa | Randomly Pick">
 <meta property="og:description" content="Hai più biglietti? Confronta la probabilità di vincere almeno una volta e quante estrazioni servono per raggiungere l’obiettivo, con e senza reinserimento.">
 <meta property="og:url" content="https://randomly-pick.com/it/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Tutti i biglietti hanno la stessa probabilità. Il calcolo non vale se si ritirano tutti i biglietti di chi vince.</p>
-<details id="odds-explanation"><summary>Esempio · 2 / 10</summary><p>Se hai 2 biglietti su 10 e si fanno 3 estrazioni, la probabilità di vincere almeno una volta è di circa il 53,33% senza reinserimento e del 48,8% con reinserimento.</p><p>Sottrai da 1 la probabilità di non vincere in tutte e tre le estrazioni. Senza reinserimento ottieni <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, con reinserimento <bdi dir="ltr">1 − (8/10)³</bdi>. In entrambi i casi la media è 0,6 vincite.</p></details>
+<details id="odds-explanation"><summary>Esempio · 2 / 10</summary><p>Se hai 2 biglietti su 10 e si fanno 3 estrazioni, la probabilità di vincere almeno una volta è di circa il 53,33% senza reinserimento e del 48,8% con reinserimento. Se il primo biglietto è di un’altra persona e lo togli, alla seconda estrazione hai 2 biglietti su 9. Se lo rimetti, ne hai ancora 2 su 10.</p><p>Sottrai da 1 la probabilità di non vincere in tutte e tre le estrazioni. Senza reinserimento ottieni <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, con reinserimento <bdi dir="ltr">1 − (8/10)³</bdi>. In entrambi i casi la media è 0,6 vincite.</p></details>
 <div class="odds-links"><a href="/it/weighted-wheel/">Ruota ponderata ↗</a><a href="/it/luckydraw/">Generatore di numeri casuali ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Come applicarlo in Randomly Pick</h2>
       <p>Quando usi ruota o estrazione numerica, mostrare insieme impostazioni attive e storico salvato aumenta spesso la fiducia.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Probabilità di vincere almeno una volta</h2><p>Ogni persona ha un biglietto. A ogni turno i biglietti rimasti hanno la stessa probabilità. Senza vincite multiple, i premi non possono superare i partecipanti.</p><div class="lab-fields"><label>Partecipanti<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Premi<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Escludi chi ha già vinto<strong>25%</strong></div><div>Consenti vincite multiple<strong>22,97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Probabilità di vincere almeno una volta</h2><p>Ogni persona ha un biglietto. A ogni turno i biglietti rimasti hanno la stessa probabilità. Senza vincite multiple, i premi non possono superare i partecipanti.</p><div class="lab-fields"><label>Partecipanti<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Premi<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Escludi chi ha già vinto<strong>25%</strong></div><div>Consenti vincite multiple<strong>22,975%</strong></div></div><details><summary>E se un nome compare due volte?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>Al primo giro A ha il 50% di probabilità di vincere con due biglietti e circa il 33,3% con un solo biglietto per nome. Aggiungi un numero per distinguere gli omonimi.</p><table><caption>Su quattro biglietti, al primo giro vince A. E al giro successivo?</caption><thead><tr><th scope="col">Dopo il primo giro</th><th scope="col">Biglietti rimasti</th><th scope="col">A vince ancora</th></tr></thead><tbody><tr><th scope="row">Mantieni tutti e quattro i biglietti</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">Rimuovi solo il biglietto estratto</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3%</bdi></td></tr><tr><th scope="row">Rimuovi tutte le voci con questo nome (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/it/weighted-wheel/">Ruota con percentuali e pesi personalizzati</a><!--/guide-next-->

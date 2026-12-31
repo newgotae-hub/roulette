@@ -15,10 +15,11 @@
   let players=[],prior=null,choice=null,stats=[],labels=new Map();
   const markedLabel=p=>labels.get(p.id);
   function problem(message){
+    $('sheet').removeAttribute('aria-invalid');
     $('error').hidden=!message;$('error').textContent=message||'';
   }
-  function checkpoint(){
-    prior=players.slice();$('undo').disabled=false;
+  function checkpoint(sheet=null){
+    prior={players:players.slice(),sheet};$('undo').disabled=false;
   }
   function summarize(){
     const metric=$('metric').value;
@@ -30,7 +31,7 @@
     $('pair').replaceChildren();
     $('save').disabled=players.some(p=>Number.isNaN(p.score));
     if(result.missing){
-      $('status').textContent=$('save').disabled?t.invalid:t.missing;
+      $('status').textContent=$('save').disabled?t.scoreRange:t.missing;
       $('change').textContent=fmt(result.missing);
     }else if(choice){
       $('status').textContent=t.offer;
@@ -62,9 +63,9 @@
       const card=el('section'),head=el('h3'),value=el('bdi');
       stats.push(value);
       head.append(el('bdi',g.name+' ('+fmt(g.ids.length)+')'),value);
-      const labels=el('div',undefined,'bal-labels');
-      for(const k of ['name','score','lock'])labels.append(el('span',t[k]));
-      card.append(head,labels);
+      const headings=el('div',undefined,'bal-labels');
+      for(const k of ['name','score','lock'])headings.append(el('span',t[k]));
+      card.append(head,headings);
       const list=el('ol');
       for(const i of g.ids){
         const p=players[i],row=el('li'),name=el('bdi',markedLabel(p)),score=el('input'),lock=el('input');
@@ -89,22 +90,41 @@
           players[i]={...players[i],locked:lock.checked};
           summarize();
         };
-        row.append(name,score,lock);list.append(row);
+        const target=el('label');
+        target.append(lock);
+        row.append(name,score,target);list.append(row);
       }
       card.append(list);
       return card;
     });
     $('groups').replaceChildren(...cards);summarize();
   }
-  function use(rows){
-    if(!rows){problem(t.invalid);return}
-    if(players.length)checkpoint();
-    players=rows;$('sheet').value='';$('skip').checked=false;$('import').open=false;
+  function use(rows,{detail,preview=false}={}){
+    if(!rows){
+      problem(detail||t.invalid);
+      $('sheet').setAttribute('aria-invalid','true');
+      $('sheet').focus();
+      return;
+    }
+    // Undo a paste as one operation, including the very first import.
+    if(!preview)checkpoint({text:$('sheet').value,skip:$('skip').checked});
+    players=rows;
+    // Trying the example must not consume an unapplied spreadsheet.
+    if(!preview){$('sheet').value='';$('skip').checked=false}
+    $('import').open=preview&&!!$('sheet').value.trim();
     problem('');render();
     $('metric').focus({preventScroll:true});
   }
-  $('sample').onclick=()=>use(R.parse(R.sample));
-  $('use').onclick=()=>use(R.parse(window.RPickPaste.rows($('sheet').value),$('skip').checked));
+  $('sample').onclick=()=>use(R.parse(R.sample),{preview:true});
+  $('use').onclick=()=>{
+    let detail;
+    const rows=R.parse(window.RPickPaste.rows($('sheet').value),$('skip').checked,(n,field)=>{
+      const row=t.sheetRow.replace('{n}',nf.format(n));
+      const hint={lock:'0 / 1 / X',score:t.scoreRange,team:t.textRange,name:t.textRange,number:t.numberRule,format:t.format+' '+t.sheetTip}[field];
+      detail=[row,field==='format'?'':t[field],hint].filter(Boolean).join(' · ');
+    },t.exportHeaders,t.balanceHeaders);
+    use(rows,{detail});
+  };
   $('sheet').oninput=$('skip').onchange=()=>problem('');
   $('paste').onclick=async()=>{
     const el=$('sheet'),before=el.value;
@@ -123,8 +143,16 @@
   };
   $('undo').onclick=()=>{
     if(!prior)return;
-    players=prior;prior=null;problem('');render();
-    $('metric').focus({preventScroll:true});
+    const previous=prior;prior=null;players=previous.players;
+    problem('');render();
+    if(previous.sheet){
+      // A newer, unapplied draft takes precedence over the old source.
+      if(!$('sheet').value&&!$('skip').checked){
+        $('sheet').value=previous.sheet.text;
+        $('skip').checked=previous.sheet.skip;
+      }
+      $('import').open=true;$('sheet').focus();
+    }else $('metric').focus({preventScroll:true});
   };
   $('save').onclick=()=>{
     if(!R.valid(players)){problem(t.invalid);return}

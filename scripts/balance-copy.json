@@ -16,9 +16,13 @@
     "missing": "점수 확인이 필요해요",
     "format": "엑셀에서 팀, 이름, 점수 순으로 복사하세요. 4열에 1을 쓰면 그 사람은 고정됩니다. 적용하면 아래 팀이 바뀝니다.",
     "invalid": "2~12개 팀, 총 2~300명을 입력하세요. 점수는 비워 두거나 절댓값이 100만 이하인 숫자로 적으세요.",
-    "tip": "예시에서 A팀은 평균 80점, B팀은 60점이에요. A팀의 90점과 B팀의 60점을 바꾸면 두 팀 모두 평균 70점이 됩니다.",
+    "tip": "예시에서 A팀 90점과 B팀 60점을 바꾸면 두 팀 평균이 70점으로 같아집니다. 90점인 사람을 A팀에 남겨야 한다면 먼저 고정하세요. 80점과 55점, 이어서 70점과 65점을 바꾸면 두 팀 모두 평균 70점이 됩니다.",
     "method": "인원이 다르면 한 사람당 실력을 비교할 때는 평균을, 팀원 점수를 합산하는 경기에는 총점을 쓰세요. 한 번에 한 쌍만 비교하므로 여러 명을 바꾸는 더 나은 편성이 있을 수 있어요.",
-    "zero": "모든 팀의 값이 같아요."
+    "zero": "모든 팀의 값이 같아요.",
+    "textRange": "1~300자로 입력하세요.",
+    "scoreRange": "−100만부터 100만까지 숫자로 입력하거나 비워 두세요.",
+    "sheetTip": "엑셀은 제목 행까지 붙여 넣으세요. 여기서 저장한 파일은 고정 상태까지 복원됩니다. 팀 나누기 파일에서는 명단 번호와 배정 점수만 가져오고 경기 점수는 제외합니다.",
+    "numberRule": "1~300 사이의 정수를 한 번씩만 사용하세요."
   },
   "en": {
     "title": "Team balance checker and player swaps",
@@ -37,9 +41,13 @@
     "missing": "Scores to check",
     "format": "Paste team, name and score from Excel in that order. A 1 in column four locks a player. Applying the list replaces the teams below.",
     "invalid": "Enter 2–12 teams and 2–300 players in total. Leave scores blank or use numbers between −1,000,000 and 1,000,000.",
-    "tip": "In the example, A averages 80 and B averages 60. Swap A’s 90 for B’s 60 and both teams average 70.",
+    "tip": "In the example, swap A’s 90 with B’s 60 for an average of 70 on each team. If the player with 90 must stay on A, lock them before you start. Swap 80 with 55, then 70 with 65. Both teams still average 70.",
     "method": "For unequal team sizes use averages to compare a typical player, or totals if the game adds everyone’s points. The check considers one pair at a time. A larger reshuffle might work better.",
-    "zero": "All teams have the same value."
+    "zero": "All teams have the same value.",
+    "textRange": "Use 1–300 characters.",
+    "scoreRange": "Enter a number from −1,000,000 to 1,000,000 or leave the cell blank.",
+    "sheetTip": "Paste the header row too. Files saved here restore locked players. Team generator files keep list numbers and ratings and leave out match scores.",
+    "numberRule": "Use each whole number from 1 to 300 at most once."
   },
   "ja": {
     "title": "チームの戦力差チェックとメンバー交換",
@@ -58,9 +66,13 @@
     "missing": "得点の確認が必要な人数",
     "format": "Excel からチーム、名前、得点の順に貼り付けます。4列目に1を入れると固定されます。適用すると下のチームを置き換えます。",
     "invalid": "2～12チーム、合計2～300人を入力してください。得点は空欄または−100万～100万の数値にします。",
-    "tip": "例ではAの平均は80点、Bは60点です。Aの90点の人とBの60点の人を交換すると、どちらも平均70点になります。",
+    "tip": "例ではAの90点の人とBの60点の人を交換すると、両チームとも平均70点です。90点の人をAに残すなら、まずその人を固定します。80点と55点の人、次に70点と65点の人を入れ替えると、どちらも平均70点になります。",
     "method": "人数が違う場合、1人あたりを比べるなら平均、全員の得点を足す試合なら合計を選びます。候補は一度に1組だけなので、複数人の移動でさらに差が縮まることもあります。",
-    "zero": "全チームが同じ値です。"
+    "zero": "全チームが同じ値です。",
+    "textRange": "1～300文字で入力してください。",
+    "scoreRange": "−100万から100万までの数値を入力するか、空欄にしてください。",
+    "sheetTip": "Excelの見出し行も一緒に貼り付けてください。ここで保存した表は固定したメンバーも復元します。チーム分けの表からは名簿番号と振り分け用の得点を引き継ぎ、試合の得点は除きます。",
+    "numberRule": "1～300の整数を重複しないように入力してください。"
   },
   "zh-cn": {
     "title": "队伍实力对比与队员互换",
@@ -79,9 +91,13 @@
     "missing": "需要核对的分数",
     "format": "从 Excel 依次粘贴队伍、姓名、分数。第 4 列填 1 可锁定队员。应用后会替换下方队伍。",
     "invalid": "请输入 2 至 12 支队伍，共 2 至 300 人。分数可留空，或填写 −100 万至 100 万之间的数字。",
-    "tip": "示例中 A 队平均 80 分，B 队平均 60 分。将 A 队的 90 分队员和 B 队的 60 分队员互换，两队平均分都变成 70 分。",
+    "tip": "示例中，互换 A 队的 90 分队员和 B 队的 60 分队员，两队平均分都是 70 分。如果 90 分的队员必须留在 A 队，请先锁定该队员。先互换 80 分和 55 分的队员，再互换 70 分和 65 分的队员，两队平均分也能达到 70 分。",
     "method": "人数不同时，比较个人水平可用平均分，比赛累计每个人的得分则用总分。这里只比较一次互换一对队员的方案，调整更多人可能更合适。",
-    "zero": "所有队伍的数值相同。"
+    "zero": "所有队伍的数值相同。",
+    "textRange": "请输入 1 到 300 个字符。",
+    "scoreRange": "请输入 −100 万到 100 万之间的数字，也可以留空。",
+    "sheetTip": "请连同 Excel 表头一起粘贴。这里保存的表格会恢复锁定状态。分队工具导出的表格会保留名单序号和分队分数，忽略比赛分数。",
+    "numberRule": "请输入 1 到 300 之间的整数，每个编号只能用一次。"
   },
   "zh-tw": {
     "title": "隊伍實力比較與隊員互換",
@@ -100,9 +116,13 @@
     "missing": "需要確認的分數",
     "format": "從 Excel 依序貼上隊伍、姓名、分數。在第 4 欄填 1 即可固定隊員。套用後會取代下方的隊伍。",
     "invalid": "請輸入 2 至 12 隊，共 2 至 300 人。分數可留白，或填入 −100 萬到 100 萬之間的數字。",
-    "tip": "範例中 A 隊平均 80 分，B 隊平均 60 分。將 A 隊的 90 分隊員和 B 隊的 60 分隊員互換，兩隊平均都是 70 分。",
+    "tip": "範例中，互換 A 隊的 90 分隊員和 B 隊的 60 分隊員，兩隊平均都是 70 分。如果 90 分的隊員必須留在 A 隊，請先固定這位隊員。先互換 80 分和 55 分的隊員，再互換 70 分和 65 分的隊員，兩隊平均也都是 70 分。",
     "method": "人數不同時，比較個人實力可用平均，累加所有人得分的比賽則用總分。這裡只比較一次互換一對隊員的方案，調整更多人可能更合適。",
-    "zero": "各隊的數值相同。"
+    "zero": "各隊的數值相同。",
+    "textRange": "請輸入 1 到 300 個字元。",
+    "scoreRange": "請填入 −100 萬到 100 萬之間的數字，也可以留白。",
+    "sheetTip": "請連同 Excel 標題列一起貼上。在這裡儲存的表格會還原固定狀態。分組工具匯出的表格會保留名單序號和分組分數，略過比賽分數。",
+    "numberRule": "請輸入 1 到 300 之間的整數，每個編號只能用一次。"
   },
   "es": {
     "title": "Equilibrar equipos con un intercambio de jugadores",
@@ -121,9 +141,13 @@
     "missing": "Puntuaciones por revisar",
     "format": "Pega las columnas equipo, nombre y puntos desde Excel. Un 1 en la cuarta columna fija al jugador. Al aplicar se sustituyen los equipos de abajo.",
     "invalid": "Usa entre 2 y 12 equipos con 2 a 300 jugadores en total. Deja los puntos en blanco o escribe un número entre −1.000.000 y 1.000.000.",
-    "tip": "En el ejemplo, A tiene un promedio de 80 y B de 60. Si el jugador de 90 de A cambia de equipo con el de 60 de B, ambos promedios quedan en 70.",
+    "tip": "En el ejemplo, intercambiar a quien tiene 90 puntos en A con quien tiene 60 en B deja ambos promedios en 70. Si la persona con 90 debe quedarse en A, fíjala antes de empezar. Intercambia primero a quienes tienen 80 y 55 puntos y después a quienes tienen 70 y 65. Ambos equipos también promediarán 70.",
     "method": "Si los tamaños varían, usa el promedio para comparar el nivel individual o el total cuando se suman los puntos de todos. Solo se prueba una pareja a la vez. Mover a más personas podría dar mejor resultado.",
-    "zero": "Todos los equipos tienen el mismo valor."
+    "zero": "Todos los equipos tienen el mismo valor.",
+    "textRange": "Escribe entre 1 y 300 caracteres.",
+    "scoreRange": "Introduce un número entre −1 000 000 y 1 000 000 o deja la celda en blanco.",
+    "sheetTip": "Pega también la fila de encabezados de Excel. Los archivos guardados aquí conservan los jugadores fijos. Del generador de equipos se importan la posición en la lista y los puntos iniciales. Se omiten los del partido.",
+    "numberRule": "Usa números enteros del 1 al 300 sin repetirlos."
   },
   "fr": {
     "title": "Équilibrer les équipes en échangeant deux joueurs",
@@ -142,9 +166,13 @@
     "missing": "Scores à vérifier",
     "format": "Collez les colonnes équipe, nom et score depuis Excel. Un 1 en quatrième colonne bloque le joueur. La validation remplace les équipes ci-dessous.",
     "invalid": "Saisissez 2 à 12 équipes et 2 à 300 joueurs au total. Laissez le score vide ou indiquez un nombre entre −1 000 000 et 1 000 000.",
-    "tip": "Dans l’exemple, A a une moyenne de 80 et B de 60. Échangez le joueur à 90 de A et celui à 60 de B pour obtenir 70 de chaque côté.",
+    "tip": "Dans l’exemple, échanger le joueur à 90 points de A et celui à 60 de B donne une moyenne de 70 par équipe. Si le joueur à 90 doit rester dans A, bloquez-le dès le départ. Échangez les joueurs à 80 et 55 points, puis ceux à 70 et 65. Les deux moyennes atteignent aussi 70.",
     "method": "Si les effectifs diffèrent, comparez les moyennes pour le niveau individuel, ou les totaux si tous les points s’additionnent. Un seul échange est examiné à la fois. Déplacer plusieurs joueurs peut donner un meilleur résultat.",
-    "zero": "Toutes les équipes ont la même valeur."
+    "zero": "Toutes les équipes ont la même valeur.",
+    "textRange": "Saisissez de 1 à 300 caractères.",
+    "scoreRange": "Saisissez un nombre entre −1 000 000 et 1 000 000 ou laissez la cellule vide.",
+    "sheetTip": "Collez aussi les en-têtes Excel. Les fichiers enregistrés ici conservent les joueurs bloqués. Le générateur d’équipes transmet le numéro dans la liste et le score initial. Le score du match est ignoré.",
+    "numberRule": "Utilisez des nombres entiers de 1 à 300, sans doublons."
   },
   "pt-br": {
     "title": "Equilíbrio dos times e troca de jogadores",
@@ -163,9 +191,13 @@
     "missing": "Pontuações a conferir",
     "format": "Cole do Excel as colunas time, nome e pontos. Um 1 na quarta coluna fixa o jogador. Ao aplicar, os times abaixo serão substituídos.",
     "invalid": "Use de 2 a 12 times com 2 a 300 jogadores ao todo. Deixe os pontos em branco ou digite um número entre −1.000.000 e 1.000.000.",
-    "tip": "No exemplo, a média de A é 80 e a de B é 60. Troque o jogador de 90 de A pelo de 60 de B e os dois times ficam com média 70.",
+    "tip": "No exemplo, trocar quem tem 90 pontos no time A por quem tem 60 no B deixa as duas médias em 70. Se a pessoa com 90 tiver que ficar no A, fixe-a antes de começar. Troque primeiro quem tem 80 e 55 pontos e depois quem tem 70 e 65. Os dois times também ficam com média 70.",
     "method": "Se o tamanho dos times varia, use a média para comparar o nível individual ou o total quando o jogo soma os pontos de todos. Só se testa uma dupla por vez. Mover mais pessoas pode dar um resultado melhor.",
-    "zero": "Todos os times têm o mesmo valor."
+    "zero": "Todos os times têm o mesmo valor.",
+    "textRange": "Use de 1 a 300 caracteres.",
+    "scoreRange": "Digite um número de −1.000.000 a 1.000.000 ou deixe a célula em branco.",
+    "sheetTip": "Cole também o cabeçalho do Excel. Os arquivos salvos aqui mantêm os jogadores fixos. Do gerador de times vêm a posição na lista e os pontos iniciais. Os pontos da partida ficam de fora.",
+    "numberRule": "Use números inteiros de 1 a 300, sem repetir."
   },
   "de": {
     "title": "Teams vergleichen und Spieler tauschen",
@@ -184,9 +216,13 @@
     "missing": "Zu prüfende Punktzahlen",
     "format": "Füge aus Excel Team, Name und Punkte in dieser Reihenfolge ein. Eine 1 in der vierten Spalte fixiert die Person. Beim Übernehmen werden die Teams unten ersetzt.",
     "invalid": "Gib 2 bis 12 Teams mit insgesamt 2 bis 300 Personen ein. Die Punkte dürfen leer sein oder zwischen −1.000.000 und 1.000.000 liegen.",
-    "tip": "Im Beispiel liegt der Schnitt von A bei 80 und von B bei 60. Tauscht man die Person mit 90 aus A gegen die mit 60 aus B, kommen beide auf 70.",
+    "tip": "Im Beispiel ergibt ein Tausch von 90 Punkten aus A gegen 60 aus B auf beiden Seiten einen Schnitt von 70. Muss die Person mit 90 Punkten in A bleiben, fixiere sie zuerst. Tausche dann 80 gegen 55 und anschließend 70 gegen 65. So kommen beide Teams ebenfalls auf einen Schnitt von 70.",
     "method": "Bei ungleichen Teamgrößen zeigt der Schnitt die Leistung pro Kopf. Zählt jeder Punkt im Spiel, vergleiche die Summe. Geprüft wird jeweils ein Paar. Größere Änderungen können ein besseres Ergebnis bringen.",
-    "zero": "Alle Teams haben denselben Wert."
+    "zero": "Alle Teams haben denselben Wert.",
+    "textRange": "Gib 1 bis 300 Zeichen ein.",
+    "scoreRange": "Gib eine Zahl zwischen −1.000.000 und 1.000.000 ein oder lass die Zelle leer.",
+    "sheetTip": "Füge die Excel-Kopfzeile mit ein. Hier gespeicherte Dateien behalten die Fixierungen bei. Aus dem Teamgenerator werden Listenplatz und ursprüngliche Punkte übernommen. Spielpunkte bleiben außen vor.",
+    "numberRule": "Verwende ganze Zahlen von 1 bis 300 und vergib jede Nummer nur einmal."
   },
   "it": {
     "title": "Equilibrare le squadre con uno scambio",
@@ -205,9 +241,13 @@
     "missing": "Punteggi da verificare",
     "format": "Incolla da Excel le colonne squadra, nome e punti. Un 1 nella quarta colonna blocca il giocatore. La conferma sostituisce le squadre qui sotto.",
     "invalid": "Inserisci da 2 a 12 squadre con 2–300 giocatori in tutto. Lascia i punti vuoti o inserisci un numero tra −1.000.000 e 1.000.000.",
-    "tip": "Nell’esempio A ha una media di 80 e B di 60. Scambiando chi ha 90 in A con chi ha 60 in B, entrambe le medie diventano 70.",
+    "tip": "Nell’esempio, scambiare il giocatore da 90 punti di A con quello da 60 di B porta entrambe le medie a 70. Se chi ha 90 punti deve restare in A, bloccalo prima di iniziare. Scambia prima i giocatori da 80 e 55 punti, poi quelli da 70 e 65. Anche così la media di ogni squadra è 70.",
     "method": "Se le squadre hanno dimensioni diverse, usa la media per confrontare il livello individuale o il totale se il gioco somma i punti di tutti. Si valuta una coppia alla volta. Muovere più persone può dare un risultato migliore.",
-    "zero": "Tutte le squadre hanno lo stesso valore."
+    "zero": "Tutte le squadre hanno lo stesso valore.",
+    "textRange": "Inserisci da 1 a 300 caratteri.",
+    "scoreRange": "Inserisci un numero tra −1.000.000 e 1.000.000 oppure lascia la cella vuota.",
+    "sheetTip": "Incolla anche la riga di intestazione di Excel. I file salvati qui mantengono i giocatori bloccati. Dal generatore di squadre si importano posizione in elenco e punti iniziali. I punti della partita sono esclusi.",
+    "numberRule": "Usa numeri interi da 1 a 300 senza ripeterli."
   },
   "nl": {
     "title": "Teambalans controleren en spelers ruilen",
@@ -226,9 +266,13 @@
     "missing": "Te controleren scores",
     "format": "Plak uit Excel de kolommen team, naam en score. Een 1 in de vierde kolom zet een speler vast. Bij toepassen vervang je de teams hieronder.",
     "invalid": "Voer 2 tot 12 teams met in totaal 2 tot 300 spelers in. Laat de score leeg of vul een getal van −1.000.000 tot 1.000.000 in.",
-    "tip": "In het voorbeeld heeft A een gemiddelde van 80 en B van 60. Ruil de speler met 90 van A met de speler met 60 van B en beide komen uit op 70.",
+    "tip": "Ruil in het voorbeeld de speler met 90 punten uit A met die met 60 uit B en beide teams komen gemiddeld op 70. Moet de speler met 90 punten in A blijven? Zet die speler dan eerst vast. Ruil 80 met 55 en daarna 70 met 65. Zo komen beide teams ook op een gemiddelde van 70.",
     "method": "Bij ongelijke teams vergelijk je met het gemiddelde de score per speler. Kies het totaal als alle punten meetellen. De controle bekijkt één paar tegelijk. Een grotere wissel kan beter uitpakken.",
-    "zero": "Alle teams hebben dezelfde waarde."
+    "zero": "Alle teams hebben dezelfde waarde.",
+    "textRange": "Gebruik 1 tot 300 tekens.",
+    "scoreRange": "Vul een getal tussen −1.000.000 en 1.000.000 in of laat de cel leeg.",
+    "sheetTip": "Plak ook de kopregel uit Excel. In bestanden die je hier opslaat, blijven spelers vastgezet. Uit de teamgenerator nemen we het lijstnummer en de beginscore over. Wedstrijdpunten tellen niet mee.",
+    "numberRule": "Gebruik hele getallen van 1 tot en met 300, zonder dubbele nummers."
   },
   "ru": {
     "title": "Баланс команд и обмен игроками",
@@ -247,9 +291,13 @@
     "missing": "Проверить баллы",
     "format": "Вставьте из Excel столбцы «Команда», «Имя» и «Баллы». Единица в четвёртом столбце закрепит игрока. После подтверждения команды ниже будут заменены.",
     "invalid": "Введите от 2 до 12 команд и от 2 до 300 игроков. Оставьте баллы пустыми или укажите числа от −1 000 000 до 1 000 000.",
-    "tip": "В примере средний балл A равен 80, B — 60. Если обменять игрока с 90 баллами из A на игрока с 60 из B, у обеих команд получится 70.",
+    "tip": "В примере после обмена игрока с 90 баллами из A на игрока с 60 баллами из B средний балл обеих команд станет равен 70. Если игрок с 90 баллами должен остаться в A, сначала закрепите его. Поменяйте местами игроков с 80 и 55 баллами, затем с 70 и 65. Обе команды тоже получат в среднем по 70 баллов.",
     "method": "При разном составе среднее показывает уровень одного игрока, а сумма подходит для игр, где учитывают очки всех. За раз проверяется обмен одной пары. Перестановка нескольких игроков может дать лучший результат.",
-    "zero": "У всех команд одинаковое значение."
+    "zero": "У всех команд одинаковое значение.",
+    "textRange": "Введите от 1 до 300 символов.",
+    "scoreRange": "Введите число от −1 000 000 до 1 000 000 или оставьте ячейку пустой.",
+    "sheetTip": "Вставьте и строку заголовков Excel. В файлах, сохранённых здесь, игроки останутся закреплёнными. Из генератора команд переносятся номер в списке и исходные баллы. Очки за матч не учитываются.",
+    "numberRule": "Используйте целые числа от 1 до 300 без повторов."
   },
   "hi": {
     "title": "टीम का संतुलन जाँचें और खिलाड़ी बदलें",
@@ -268,9 +316,13 @@
     "missing": "जाँचने वाले अंक",
     "format": "Excel से टीम, नाम और अंक इसी क्रम में पेस्ट करें। चौथे कॉलम में 1 डालने पर खिलाड़ी लॉक होगा। लागू करने से नीचे की टीमें बदल जाएँगी।",
     "invalid": "2 से 12 टीमों में कुल 2 से 300 खिलाड़ी भरें। अंक खाली छोड़ें या −10,00,000 से 10,00,000 के बीच की संख्या लिखें।",
-    "tip": "उदाहरण में A का औसत 80 और B का 60 है। A के 90 अंक वाले खिलाड़ी को B के 60 अंक वाले खिलाड़ी से बदलने पर दोनों का औसत 70 हो जाता है।",
+    "tip": "उदाहरण में टीम A के 90 अंक वाले और टीम B के 60 अंक वाले खिलाड़ी को आपस में बदलने से दोनों टीमों का औसत 70 हो जाता है। अगर 90 अंक वाले खिलाड़ी को टीम A में ही रखना है, तो पहले उसे लॉक करें। फिर 80 और 55 अंक वाले खिलाड़ियों को आपस में बदलें और उसके बाद 70 और 65 अंक वालों को। दोनों टीमों का औसत फिर भी 70 होगा।",
     "method": "टीमों में अलग-अलग संख्या हो तो प्रति खिलाड़ी स्तर के लिए औसत चुनें। जिस खेल में सबके अंक जुड़ते हैं वहाँ कुल अंक चुनें। एक बार में एक जोड़ी की जाँच होती है। अधिक खिलाड़ियों को बदलने से बेहतर परिणाम मिल सकता है।",
-    "zero": "सभी टीमों के अंक बराबर हैं।"
+    "zero": "सभी टीमों के अंक बराबर हैं।",
+    "textRange": "1 से 300 अक्षर लिखें।",
+    "scoreRange": "−10,00,000 से 10,00,000 तक कोई संख्या लिखें या सेल खाली छोड़ दें।",
+    "sheetTip": "Excel में शीर्षक वाली पंक्ति भी कॉपी करें। यहाँ सेव की गई फ़ाइल से खिलाड़ियों के लॉक वापस आ जाते हैं। टीम जनरेटर की फ़ाइल से सूची क्रम और शुरुआती अंक लिए जाते हैं। मैच के अंक शामिल नहीं होते।",
+    "numberRule": "1 से 300 तक की पूर्ण संख्याएँ लिखें। किसी भी संख्या को दोबारा न लिखें।"
   },
   "ar": {
     "title": "مقارنة توازن الفرق وتبديل اللاعبين",
@@ -289,9 +341,13 @@
     "missing": "نقاط تحتاج إلى مراجعة",
     "format": "الصق أعمدة الفريق والاسم والنقاط من Excel بهذا الترتيب. أدخل 1 في العمود الرابع لتثبيت اللاعب. عند التطبيق ستُستبدل الفرق أدناه.",
     "invalid": "أدخل من فريقين إلى 12 فريقًا بإجمالي 2 إلى 300 لاعب. يمكنك ترك النقاط فارغة أو إدخال عدد بين ‎−1,000,000 و1,000,000.",
-    "tip": "في المثال يبلغ متوسط الفريق A‏ 80 ومتوسط الفريق B‏ 60. إذا تبادل لاعب A صاحب 90 نقطة ولاعب B صاحب 60 نقطة مكانيهما أصبح متوسط كل فريق 70.",
+    "tip": "في المثال، إذا بدّلت لاعب الفريق A الذي سجّل 90 نقطة بلاعب الفريق B الذي سجّل 60 نقطة، يصبح متوسط كل فريق 70. إذا كان صاحب 90 نقطة سيبقى في A، فثبّته أولًا. بدّل اللاعبين صاحبي 80 و55 نقطة، ثم صاحبي 70 و65 نقطة. ستحصل أيضًا على متوسط 70 لكل فريق.",
     "method": "إذا اختلف عدد اللاعبين فاختر المتوسط لمقارنة مستوى الفرد، أو المجموع إذا كانت اللعبة تجمع نقاط الجميع. نفحص كل زوج على حدة وقد يعطي تبديل عدة لاعبين نتيجة أفضل.",
-    "zero": "القيمة متساوية في جميع الفرق."
+    "zero": "القيمة متساوية في جميع الفرق.",
+    "textRange": "اكتب ما بين حرف واحد و٣٠٠ حرف.",
+    "scoreRange": "أدخل عددًا من سالب مليون إلى مليون أو اترك الخلية فارغة.",
+    "sheetTip": "الصق صف عناوين Excel أيضًا. تستعيد الملفات المحفوظة هنا تثبيت اللاعبين في فرقهم. من ملف مولّد الفرق نأخذ ترتيب القائمة والدرجات الأصلية ونتجاهل نقاط المباراة.",
+    "numberRule": "أدخل أعدادًا صحيحة من 1 إلى 300 من دون تكرار."
   },
   "tr": {
     "title": "Takım dengesini kontrol et ve oyuncu değiştir",
@@ -310,9 +366,13 @@
     "missing": "Kontrol edilecek puanlar",
     "format": "Excel’den takım, ad ve puan sütunlarını bu sırayla yapıştırın. Dördüncü sütundaki 1 oyuncuyu sabitler. Uyguladığınızda aşağıdaki takımlar değişir.",
     "invalid": "2–12 takım ve toplam 2–300 oyuncu girin. Puanı boş bırakın veya −1.000.000 ile 1.000.000 arasında bir sayı girin.",
-    "tip": "Örnekte A takımının ortalaması 80, B takımınınki 60. A’dan 90 puanlı oyuncuyla B’den 60 puanlı oyuncu yer değiştirirse iki takımın ortalaması da 70 olur.",
+    "tip": "Örnekte A takımındaki 90 puanlı oyuncuyla B takımındaki 60 puanlı oyuncu yer değiştirince iki takımın da ortalaması 70 olur. 90 puanlı oyuncu A’da kalacaksa önce onu sabitleyin. Önce 80 ve 55 puanlı, ardından 70 ve 65 puanlı oyuncuların yerlerini değiştirin. Yine her iki takımın ortalaması 70 olur.",
     "method": "Takımların büyüklüğü farklıysa oyuncu başına düzey için ortalamayı, tüm puanların toplandığı oyunlarda toplamı seçin. Her seferinde bir çift incelenir. Daha fazla oyuncu değişimi daha iyi sonuç verebilir.",
-    "zero": "Tüm takımların değeri eşit."
+    "zero": "Tüm takımların değeri eşit.",
+    "textRange": "1 ile 300 karakter arasında bir metin girin.",
+    "scoreRange": "−1.000.000 ile 1.000.000 arasında bir sayı girin veya hücreyi boş bırakın.",
+    "sheetTip": "Excel başlık satırını da yapıştırın. Burada kaydettiğiniz dosyalarda sabitlenen oyuncular korunur. Takım oluşturucudan liste sırası ve ilk puanlar alınır. Maç puanları aktarılmaz.",
+    "numberRule": "1 ile 300 arasında tam sayılar kullanın. Aynı numarayı iki kez girmeyin."
   },
   "id": {
     "title": "Cek keseimbangan tim dan tukar pemain",
@@ -331,9 +391,13 @@
     "missing": "Skor yang perlu dicek",
     "format": "Tempel kolom tim, nama dan skor dari Excel. Angka 1 di kolom keempat mengunci pemain. Saat diterapkan, daftar ini menggantikan tim di bawah.",
     "invalid": "Masukkan 2–12 tim dengan total 2–300 pemain. Biarkan skor kosong atau isi angka antara −1.000.000 dan 1.000.000.",
-    "tip": "Dalam contoh, rata-rata A adalah 80 dan B adalah 60. Jika pemain A dengan skor 90 ditukar dengan pemain B dengan skor 60, rata-rata keduanya menjadi 70.",
+    "tip": "Dalam contoh, menukar pemain berskor 90 dari A dengan pemain berskor 60 dari B membuat rata-rata kedua tim menjadi 70. Jika pemain berskor 90 harus tetap di A, kunci pemain itu terlebih dahulu. Tukar pemain berskor 80 dan 55, lalu pemain berskor 70 dan 65. Kedua tim juga akan mencapai rata-rata 70.",
     "method": "Jika jumlah pemain berbeda, gunakan rata-rata untuk membandingkan kemampuan per pemain atau total untuk permainan yang menjumlahkan semua skor. Hanya satu pasang yang diperiksa setiap kali. Memindahkan lebih banyak pemain mungkin lebih baik.",
-    "zero": "Semua tim memiliki nilai yang sama."
+    "zero": "Semua tim memiliki nilai yang sama.",
+    "textRange": "Gunakan 1–300 karakter.",
+    "scoreRange": "Masukkan angka dari −1.000.000 hingga 1.000.000 atau kosongkan sel.",
+    "sheetTip": "Tempel juga baris judul kolom Excel. File yang disimpan di sini mempertahankan pemain yang dikunci. Dari pembagi tim, nomor urut dan skor awal diambil. Skor pertandingan diabaikan.",
+    "numberRule": "Gunakan bilangan bulat dari 1 sampai 300 tanpa pengulangan."
   },
   "vi": {
     "title": "Kiểm tra độ cân bằng và đổi người giữa các đội",
@@ -352,9 +416,13 @@
     "missing": "Số điểm cần kiểm tra",
     "format": "Dán các cột đội, tên và điểm theo thứ tự từ Excel. Nhập 1 ở cột thứ tư để cố định người chơi. Khi áp dụng, danh sách sẽ thay thế các đội bên dưới.",
     "invalid": "Nhập 2–12 đội với tổng cộng 2–300 người. Để trống điểm hoặc nhập số từ −1.000.000 đến 1.000.000.",
-    "tip": "Trong ví dụ, điểm trung bình của A là 80, B là 60. Đổi người 90 điểm ở A với người 60 điểm ở B thì cả hai đội cùng đạt trung bình 70.",
+    "tip": "Trong ví dụ, đổi người được 90 điểm ở đội A với người được 60 điểm ở đội B thì cả hai đội đều có điểm trung bình là 70. Nếu người được 90 điểm phải ở lại đội A, hãy cố định người đó trước. Đổi hai người được 80 và 55 điểm, rồi đổi hai người được 70 và 65 điểm. Điểm trung bình của mỗi đội vẫn là 70.",
     "method": "Khi số người khác nhau, dùng điểm trung bình để so sánh trình độ mỗi người hoặc tổng điểm khi trò chơi cộng điểm của tất cả thành viên. Mỗi lần chỉ xét một cặp. Đổi nhiều người có thể cho kết quả tốt hơn.",
-    "zero": "Tất cả các đội có giá trị bằng nhau."
+    "zero": "Tất cả các đội có giá trị bằng nhau.",
+    "textRange": "Nhập từ 1 đến 300 ký tự.",
+    "scoreRange": "Nhập một số từ −1.000.000 đến 1.000.000 hoặc để trống ô.",
+    "sheetTip": "Dán cả hàng tiêu đề của Excel. Tệp lưu tại đây sẽ khôi phục trạng thái khóa của từng người. Tệp từ công cụ chia đội giữ số thứ tự và điểm ban đầu, bỏ qua điểm thi đấu.",
+    "numberRule": "Dùng các số nguyên từ 1 đến 300 và không lặp lại số nào."
   },
   "th": {
     "title": "ตรวจความสมดุลของทีมและสลับผู้เล่น",
@@ -373,8 +441,12 @@
     "missing": "คะแนนที่ต้องตรวจสอบ",
     "format": "วางคอลัมน์ทีม ชื่อ และคะแนนจาก Excel ตามลำดับ ใส่ 1 ในคอลัมน์ที่สี่เพื่อล็อกผู้เล่น เมื่อใช้แล้วจะแทนที่ทีมด้านล่าง",
     "invalid": "กรอก 2–12 ทีม รวม 2–300 คน เว้นคะแนนว่างได้หรือใส่ตัวเลขตั้งแต่ −1,000,000 ถึง 1,000,000",
-    "tip": "ในตัวอย่าง ทีม A เฉลี่ย 80 และทีม B เฉลี่ย 60 หากสลับคนที่ได้ 90 ในทีม A กับคนที่ได้ 60 ในทีม B ทั้งสองทีมจะเฉลี่ย 70 เท่ากัน",
+    "tip": "ในตัวอย่าง เมื่อสลับผู้เล่นทีม A ที่ได้ 90 คะแนนกับผู้เล่นทีม B ที่ได้ 60 คะแนน ทั้งสองทีมจะมีคะแนนเฉลี่ย 70 ถ้าคนที่ได้ 90 คะแนนต้องอยู่ทีม A ให้ล็อกคนนี้ไว้ก่อน แล้วสลับคนที่ได้ 80 กับ 55 คะแนน จากนั้นสลับคนที่ได้ 70 กับ 65 คะแนน ทั้งสองทีมจะมีคะแนนเฉลี่ย 70 เช่นกัน",
     "method": "ถ้าจำนวนคนต่างกัน ใช้ค่าเฉลี่ยเพื่อเทียบระดับต่อคน หรือเลือกผลรวมเมื่อเกมนับคะแนนทุกคนรวมกัน ระบบตรวจทีละคู่ การย้ายหลายคนอาจให้ผลดีกว่า",
-    "zero": "ทุกทีมมีค่าเท่ากัน"
+    "zero": "ทุกทีมมีค่าเท่ากัน",
+    "textRange": "กรอก 1–300 ตัวอักษร",
+    "scoreRange": "กรอกตัวเลขตั้งแต่ −1,000,000 ถึง 1,000,000 หรือเว้นช่องไว้",
+    "sheetTip": "วางแถวหัวตาราง Excel ด้วย ไฟล์ที่บันทึกจากหน้านี้จะคงสถานะล็อกของผู้เล่นไว้ ส่วนไฟล์จากเครื่องมือแบ่งทีมจะใช้ลำดับในรายชื่อและคะแนนเริ่มต้น โดยไม่นำคะแนนการแข่งขันมาใช้",
+    "numberRule": "ใช้จำนวนเต็มตั้งแต่ 1 ถึง 300 โดยไม่ซ้ำกัน"
   }
 }

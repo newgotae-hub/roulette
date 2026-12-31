@@ -51,7 +51,7 @@
 <meta property="og:title" content="Kalkulator peluang menang dan aturan undian yang adil | Randomly Pick">
 <meta property="og:description" content="Punya beberapa kupon? Bandingkan peluang menang setidaknya sekali dan jumlah pengundian untuk mencapai target jika kupon dikembalikan atau disisihkan.">
 <meta property="og:url" content="https://randomly-pick.com/id/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Setiap kupon punya peluang yang sama. Hitungan ini tidak berlaku jika semua kupon milik pemenang disisihkan.</p>
-<details id="odds-explanation"><summary>Contoh · 2 / 10</summary><p>Jika 2 dari 10 kupon adalah milik Anda dan diadakan 3 kali pengundian, peluang menang setidaknya sekali sekitar 53,33% jika kupon disisihkan dan 48,8% jika dikembalikan.</p><p>Kurangi 1 dengan peluang gagal tiga kali. Jika kupon disisihkan, hitung <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Jika dikembalikan, hitung <bdi dir="ltr">1 − (8/10)³</bdi>. Keduanya menghasilkan rata-rata 0,6 kemenangan.</p></details>
+<details id="odds-explanation"><summary>Contoh · 2 / 10</summary><p>Jika 2 dari 10 kupon adalah milik Anda dan diadakan 3 kali pengundian, peluang menang setidaknya sekali sekitar 53,33% jika kupon disisihkan dan 48,8% jika dikembalikan. Jika tiket pertama milik orang lain dan disisihkan, pada undian kedua kamu punya 2 dari 9 tiket. Jika tiket itu dikembalikan, kamu tetap punya 2 dari 10 tiket.</p><p>Kurangi 1 dengan peluang gagal tiga kali. Jika kupon disisihkan, hitung <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Jika dikembalikan, hitung <bdi dir="ltr">1 − (8/10)³</bdi>. Keduanya menghasilkan rata-rata 0,6 kemenangan.</p></details>
 <div class="odds-links"><a href="/id/weighted-wheel/">Roda berbobot ↗</a><a href="/id/luckydraw/">Pengacak angka ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Cara menerapkannya di Randomly Pick</h2>
       <p>Saat memakai wheel atau pengacak angka, menampilkan pengaturan aktif dan riwayat hasil secara bersamaan biasanya meningkatkan kepercayaan.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Peluang menang setidaknya sekali</h2><p>Setiap orang punya satu tiket. Semua tiket yang tersisa memiliki peluang yang sama di setiap putaran. Jika pemenang tidak boleh berulang, jumlah hadiah tidak boleh melebihi jumlah peserta.</p><div class="lab-fields"><label>Peserta<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Hadiah<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Keluarkan pemenang sebelumnya<strong>25%</strong></div><div>Boleh menang lagi<strong>22,97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Peluang menang setidaknya sekali</h2><p>Setiap orang punya satu tiket. Semua tiket yang tersisa memiliki peluang yang sama di setiap putaran. Jika pemenang tidak boleh berulang, jumlah hadiah tidak boleh melebihi jumlah peserta.</p><div class="lab-fields"><label>Peserta<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Hadiah<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Keluarkan pemenang sebelumnya<strong>25%</strong></div><div>Boleh menang lagi<strong>22,975%</strong></div></div><details><summary>Bagaimana jika satu nama muncul dua kali?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>Pada putaran pertama, peluang A menang adalah 50% jika kedua tiket dihitung, atau sekitar 33,3% jika tiap nama hanya mendapat satu tiket. Tambahkan nomor untuk membedakan peserta yang namanya sama.</p><table><caption>Dari empat tiket, A menang pada putaran pertama. Bagaimana dengan putaran kedua?</caption><thead><tr><th scope="col">Setelah putaran pertama</th><th scope="col">Sisa tiket</th><th scope="col">A menang lagi</th></tr></thead><tbody><tr><th scope="row">Pertahankan keempat tiket</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">Hanya hapus tiket yang terpilih</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3%</bdi></td></tr><tr><th scope="row">Hapus semua entri dengan nama ini (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/id/weighted-wheel/">Roda acak dengan bobot dan peluang pilihan</a><!--/guide-next-->

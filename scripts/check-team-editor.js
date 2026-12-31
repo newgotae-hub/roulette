@@ -32,6 +32,15 @@ for(const n of [120,300,600]){
 const players=['001','=1+2','A','A','B'].map((name,i)=>({id:i+1,name,score:[30,12.5,0,-2,10.125][i],hasScore:i!==4}));
 const caps=[3,2],titles=['한강 <A>','달 & 별'],groups=[[1,2,3],[4,5]];
 const teams=P.resolve(groups,players,caps),values=[['12','14.5','-3'],['0','']];
+// The same visible name can arrive in composed or decomposed form from Excel.
+const twins=[{id:4,name:'Zoë'},{id:2,name:'Sam'},{id:1,name:'Zoe\u0308'},{id:3,name:'Zoë · #1'}];
+const display=P.labels(twins);
+assert.equal(display.get(2),'Sam');
+assert.equal(display.get(4),'Zoë · #4');
+assert.equal(display.get(1).normalize('NFC'),'Zoë · #1 · #1');
+assert.equal(new Set([...display.values()].map(x=>x.normalize('NFC'))).size,4);
+assert.equal(twins[2].name,'Zoe\u0308');
+assert.deepEqual([...P.labels(twins.slice().reverse())].sort(),[...display].sort());
 const owned=P.scoreMap(teams,values);
 assert.equal(P.swap(groups,3,3),false);
 assert.equal(P.swap(groups,2,3),false);
@@ -59,10 +68,64 @@ const numbers=relocated.map(row=>row.map(v=>v===''?null:Number(v)));
 const rows=P.rows(moved,titles,numbers,true),publicRows=P.rows(moved,titles,numbers,false);
 assert.deepEqual(publicRows,rows.map(row=>row.slice(0,3)));
 assert.deepEqual(rows.map(r=>r.slice(3)),[[30,12],[12.5,14.5],[-2,0],[0,-3],['','']]);
+// Exercise the real beforeprint and button handlers with the same teams and scores.
+// A stale opt-in in a closed export dialog must not reveal either score column.
+{
+  const elements=new Map(),classes=new Set(),win=new EventTarget();
+  function element(){
+    return {
+      children:[],parentNode:{append(){}},append(...nodes){this.children.push(...nodes)},
+      replaceChildren(...nodes){this.children=nodes},closest(){},addEventListener(){},setAttribute(){},
+      insertRow(){const r=element();this.append(r);return r},
+      insertCell(){const c=element();this.append(c);return c},
+      createTHead(){return element()},createTBody(){return this},
+      showModal(){this.open=true},close(){this.open=false}
+    };
+  }
+  function get(id){if(!elements.has(id))elements.set(id,element());return elements.get(id)}
+  const document={documentElement:{lang:'en'},getElementById:get,createElement:element,
+    body:{classList:{add:s=>classes.add(s),remove:s=>classes.delete(s)}}};
+  const state={result:{teams:moved,parsed:{players}}};
+  get('tm-copy').textContent=JSON.stringify(copy.en);
+  win.TeamPlan=P;
+  require('node:vm').runInNewContext(fs.readFileSync('assets/js/team-editor.js','utf8'),{window:win,document});
+  win.TeamEditor.mount({state,teamLabel:i=>titles[i],teamCount:String,countLabel:String,
+    scoreboard:()=>({teamStats:numbers.map(memberValues=>({memberValues}))}),checkExportScores:()=>true});
+  const paper=get('tm-paper');
+  const print=expected=>{
+    win.dispatchEvent(new Event('beforeprint'));
+    assert(classes.has('tm-printing')&&!paper.hidden);
+    assert.deepEqual(paper.children[2].children.map(row=>row.children.map(c=>c.textContent)),expected);
+    win.dispatchEvent(new Event('afterprint'));
+    assert(paper.hidden&&!paper.children.length&&!classes.has('tm-printing'));
+  };
+  print(publicRows);
+  get('tm-save').onclick();
+  print(publicRows);
+  get('tm-scores').checked=true;
+  print(rows);
+  win.print=()=>print(rows);
+  get('tm-print').onclick();
+  assert(!get('tm-out').open);
+  print(publicRows);
+  state.result=null;
+  win.dispatchEvent(new Event('beforeprint'));
+  assert(!classes.has('tm-printing'));
+}
+const localeFile=fs.readFileSync('assets/js/team-generator-i18n.js','utf8');
+const localized=JSON.parse(localeFile.match(/const dataMap = (\{[^\r\n]+\})/)[1]);
 for(const lang of ALL_LOCALES){
   const page=fs.readFileSync('.'+prefix(lang)+'team-generator/index.html','utf8');
-  for(const name of ['js/pick-feedback.js','js/team-editor.js','js/team-plan.js','js/team-generator.js','js/pick-workbook.js','css/team-editor.css'])
+  for(const name of ['js/pick-feedback.js','js/team-editor.js','js/team-plan.js','js/team-scores.js','js/team-generator-i18n.js','js/team-generator.js','js/pick-workbook.js','css/team-editor.css'])
     assert.ok(page.includes(asset('/assets/'+name)),lang+' '+name);
+  const data=localized[lang],msg=data.messages.warningMissingScores;
+  assert.deepEqual(msg.match(/\{[a-z]+\}/g)?.sort(),['{count}','{score}'],lang+' missing rating');
+  if(lang==='zh-tw'){
+    for(const key of ['navSpin','navLotto','mnavSpin','mnavLotto','mnavTeam','mnavCoin','teamCountHint'])
+      assert(page.includes('>'+esc(data[key])+'<'),key);
+    const labels=[data.navSpin,data.navLotto,data.mnavTeam,data.mnavCoin,data.teamCountHint,...Object.values(data.messages)];
+    assert.doesNotMatch(labels.join(' '),/[转盘签组队贴单参计时动机数币输]/);
+  }
   assert.ok(page.includes(esc(copy[lang].guide)),lang);
   const t=JSON.parse(page.match(/id="tm-copy">([\s\S]+?)<\/script>/)[1]);
   for(const k of ['fail','edit','output','scores','teamName','jump','invalid','reroll','match'])assert.ok(t[k]&&t[k]===copy[lang][k]);

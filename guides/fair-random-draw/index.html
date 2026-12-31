@@ -48,7 +48,7 @@
 <meta property="og:title" content="응모권 당첨 확률 계산기와 공정한 추첨 방법 | Randomly Pick">
 <meta property="og:description" content="응모권이 여러 장이라면 한 번이라도 당첨될 확률은 얼마일까요? 당첨된 표를 뺄 때와 다시 넣을 때의 확률과 목표 확률에 필요한 추첨 횟수를 비교해 보세요.">
 <meta property="og:url" content="https://randomly-pick.com/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -68,7 +68,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>모든 응모권을 같은 확률로 뽑을 때의 계산이에요. 당첨된 사람의 표를 한꺼번에 모두 빼는 행사에는 적용되지 않아요.</p>
-<details id="odds-explanation"><summary>예시 · 2 / 10</summary><p>10장 중 2장이 내 표이고 세 번 뽑는다면, 뽑은 표를 뺄 때는 약 53.33%, 다시 넣을 때는 48.8% 확률로 한 번 이상 당첨돼요.</p><p>세 번 모두 빗나갈 확률을 1에서 빼면 돼요. 표를 빼면 <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, 다시 넣으면 <bdi dir="ltr">1 − (8/10)³</bdi>이에요. 평균 당첨 횟수는 두 방식 모두 0.6회입니다.</p></details>
+<details id="odds-explanation"><summary>예시 · 2 / 10</summary><p>10장 중 2장이 내 표이고 세 번 뽑는다면, 뽑은 표를 뺄 때는 약 53.33%, 다시 넣을 때는 48.8% 확률로 한 번 이상 당첨돼요. 첫 추첨에서 남의 표가 나왔다고 해 볼게요. 그 표를 빼면 두 번째에는 9장 중 2장이 내 표이고, 다시 넣으면 여전히 10장 중 2장입니다.</p><p>세 번 모두 빗나갈 확률을 1에서 빼면 돼요. 표를 빼면 <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, 다시 넣으면 <bdi dir="ltr">1 − (8/10)³</bdi>이에요. 평균 당첨 횟수는 두 방식 모두 0.6회입니다.</p></details>
 <div class="odds-links"><a href="/weighted-wheel/">확률 룰렛 ↗</a><a href="/luckydraw/">랜덤 번호 추첨기 ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -97,7 +97,7 @@
       <h2>5. 가장 좋은 운영 방식은 단순한 방식입니다</h2>
       <p>규칙이 많을수록 운영자는 설명에 실패하기 쉽습니다. 가능한 한 단순하게 정리하는 편이 안전합니다. 예를 들어 “중복 이름 없음, 당첨 즉시 제외, 결과는 CSV 저장”처럼 세 문장으로 요약되는 규칙이 가장 좋습니다. 사용자가 이해할 수 있는 수준으로 단순화한 뒤, 그 규칙을 끝까지 지키는 것이 진짜 공정성입니다.</p>
 
-      <!-- example --><section class="guide-lab" data-lab="fair-random-draw"><h2>내가 한 번 이상 당첨될 확률</h2><p>한 사람당 응모권 한 장으로, 매회 남아 있는 응모권을 같은 확률로 뽑는 경우입니다. 당첨자를 제외할 때는 경품 수가 참가자 수 이하여야 합니다.</p><div class="lab-fields"><label>참가자 수<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>경품 수<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>당첨자 제외<strong>25%</strong></div><div>중복 당첨 허용<strong>22.97%</strong></div></div></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
+      <!-- example --><section class="guide-lab" data-lab="fair-random-draw"><h2>내가 한 번 이상 당첨될 확률</h2><p>한 사람당 응모권 한 장으로, 매회 남아 있는 응모권을 같은 확률로 뽑는 경우입니다. 당첨자를 제외할 때는 경품 수가 참가자 수 이하여야 합니다.</p><div class="lab-fields"><label>참가자 수<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>경품 수<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>당첨자 제외<strong>25%</strong></div><div>중복 당첨 허용<strong>22.975%</strong></div></div><details><summary>같은 이름을 두 번 넣으면?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>첫 추첨에서 A의 당첨 확률은 두 장을 모두 인정하면 50%, 이름당 한 장만 인정하면 약 33.3%입니다. 동명이인은 번호를 붙여 구분하세요.</p><table><caption>응모권 4장 중 A가 먼저 뽑혔다면?</caption><thead><tr><th scope="col">첫 추첨 후</th><th scope="col">남은 표</th><th scope="col">A 재당첨</th></tr></thead><tbody><tr><th scope="row">네 장 모두 유지</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">뽑힌 응모권 1장만 자동 제외</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33.3%</bdi></td></tr><tr><th scope="row">같은 이름 모두 제외 (2장)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section><script defer src="/assets/js/guide-examples.js"></script><!-- end example -->
       <div class="links"><!--guide-next--><a class="btn" href="/weighted-wheel/">확률 룰렛 · 엑셀로 가중치 설정하기</a><!--/guide-next-->
         <a class="btn" href="/guides/">가이드 목록</a>
         <a class="btn" href="/">룰렛 열기</a>

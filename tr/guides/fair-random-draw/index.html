@@ -51,7 +51,7 @@
 <meta property="og:title" content="Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları | Randomly Pick">
 <meta property="og:description" content="Birden çok biletiniz mi var? Çekilen bilet geri konduğunda veya ayrıldığında en az bir kez kazanma olasılığını ve hedef için gereken çekim sayısını karşılaştırın.">
 <meta property="og:url" content="https://randomly-pick.com/tr/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Her biletin şansı eşittir. Kazananın tüm biletleri çıkarılırsa bu hesap geçerli olmaz.</p>
-<details id="odds-explanation"><summary>Örnek · 2 / 10</summary><p>10 biletin 2’si sizinse 3 çekimde en az bir kez kazanma olasılığı, çekilen bilet ayrılırsa yaklaşık %53,33, geri konursa %48,8’dir.</p><p>Üç çekimi de kaybetme olasılığını 1’den çıkarın. Bilet ayrılırsa <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, geri konursa <bdi dir="ltr">1 − (8/10)³</bdi> elde edilir. Her iki durumda da ortalama 0,6 kez kazanılır.</p></details>
+<details id="odds-explanation"><summary>Örnek · 2 / 10</summary><p>10 biletin 2’si sizinse 3 çekimde en az bir kez kazanma olasılığı, çekilen bilet ayrılırsa yaklaşık %53,33, geri konursa %48,8’dir. İlk bilet başkasına aitse ve çıkarılırsa ikinci çekilişte kalan 9 biletin 2’si sizindir. Geri konursa 10 biletin 2’si yine sizindir.</p><p>Üç çekimi de kaybetme olasılığını 1’den çıkarın. Bilet ayrılırsa <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, geri konursa <bdi dir="ltr">1 − (8/10)³</bdi> elde edilir. Her iki durumda da ortalama 0,6 kez kazanılır.</p></details>
 <div class="odds-links"><a href="/tr/weighted-wheel/">Ağırlıklı çark ↗</a><a href="/tr/luckydraw/">Rastgele sayı üretici ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Bunu Randomly Pick içinde nasıl uygularsın</h2>
       <p>Çark veya sayı seçici kullanırken aktif ayarları ve kaydedilmiş sonucu birlikte göstermek genelde güveni artırır.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>En az bir kez kazanma olasılığı</h2><p>Herkesin bir bileti var. Her turda kalan biletlerin şansı eşit. Tekrar kazanmak yasaksa ödül sayısı katılımcı sayısını aşamaz.</p><div class="lab-fields"><label>Katılımcılar<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Ödüller<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Kazananları çıkar<strong>%25</strong></div><div>Tekrar kazanmaya izin ver<strong>%22,97</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>En az bir kez kazanma olasılığı</h2><p>Herkesin bir bileti var. Her turda kalan biletlerin şansı eşit. Tekrar kazanmak yasaksa ödül sayısı katılımcı sayısını aşamaz.</p><div class="lab-fields"><label>Katılımcılar<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Ödüller<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Kazananları çıkar<strong>%25</strong></div><div>Tekrar kazanmaya izin ver<strong>%22,975</strong></div></div><details><summary>Bir isim iki kez yazılırsa ne olur?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>İlk turda A’nın kazanma şansı iki biletle %50, her isme tek bilet verilirse yaklaşık %33,3 olur. Aynı adı taşıyan kişileri numarayla ayırt edin.</p><table><caption>Dört bilet arasından ilk çekilişte A çıktı. İkinci çekilişte ne olur?</caption><thead><tr><th scope="col">İlk çekilişten sonra</th><th scope="col">Kalan biletler</th><th scope="col">A tekrar kazanır</th></tr></thead><tbody><tr><th scope="row">Dört bileti de tut</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>%50</bdi></td></tr><tr><th scope="row">Yalnızca çıkan bileti kaldır</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>%33,3</bdi></td></tr><tr><th scope="row">Bu ada ait tüm hakları kaldır (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>%0</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/tr/weighted-wheel/">Ağırlıklı çark ve olasılık hesabı</a><!--/guide-next-->

@@ -51,7 +51,7 @@
 <meta property="og:title" content="Calculadora de chances em rifas e regras para um sorteio justo | Randomly Pick">
 <meta property="og:description" content="Tem vários bilhetes? Compare a chance de ganhar pelo menos uma vez e quantos sorteios são necessários para atingir a meta, com e sem reposição dos bilhetes.">
 <meta property="og:url" content="https://randomly-pick.com/pt-br/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Cada bilhete tem a mesma chance. O cálculo não vale se todos os bilhetes do ganhador forem retirados.</p>
-<details id="odds-explanation"><summary>Exemplo · 2 / 10</summary><p>Com 2 de 10 bilhetes e 3 sorteios, a chance de ganhar pelo menos uma vez é de cerca de 53,33% sem reposição e 48,8% com reposição.</p><p>Subtraia de 1 a chance de não ganhar nas três vezes. Sem reposição, use <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Com reposição, use <bdi dir="ltr">1 − (8/10)³</bdi>. A média é de 0,6 prêmio nos dois casos.</p></details>
+<details id="odds-explanation"><summary>Exemplo · 2 / 10</summary><p>Com 2 de 10 bilhetes e 3 sorteios, a chance de ganhar pelo menos uma vez é de cerca de 53,33% sem reposição e 48,8% com reposição. Se o primeiro bilhete for de outra pessoa e você o retirar, no segundo sorteio terá 2 dos 9 bilhetes restantes. Se o devolver, continuará com 2 de 10.</p><p>Subtraia de 1 a chance de não ganhar nas três vezes. Sem reposição, use <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Com reposição, use <bdi dir="ltr">1 − (8/10)³</bdi>. A média é de 0,6 prêmio nos dois casos.</p></details>
 <div class="odds-links"><a href="/pt-br/weighted-wheel/">Roleta com pesos ↗</a><a href="/pt-br/luckydraw/">Sorteador de números ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Como aplicar no Randomly Pick</h2>
       <p>Se você usar roleta ou sorteio numérico, mostrar as configurações ativas e o histórico salvo ao mesmo tempo costuma aumentar a confiança.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Chance de ganhar pelo menos uma vez</h2><p>Cada pessoa tem um bilhete. Em cada rodada, os bilhetes restantes têm chances iguais. Sem ganhadores repetidos, o número de prêmios não pode superar o de participantes.</p><div class="lab-fields"><label>Participantes<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Prêmios<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Excluir quem já ganhou<strong>25%</strong></div><div>Permitir ganhar novamente<strong>22,97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Chance de ganhar pelo menos uma vez</h2><p>Cada pessoa tem um bilhete. Em cada rodada, os bilhetes restantes têm chances iguais. Sem ganhadores repetidos, o número de prêmios não pode superar o de participantes.</p><div class="lab-fields"><label>Participantes<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Prêmios<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Excluir quem já ganhou<strong>25%</strong></div><div>Permitir ganhar novamente<strong>22,975%</strong></div></div><details><summary>E se um nome aparecer duas vezes?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>No primeiro giro, A tem 50% de chance com duas entradas e cerca de 33,3% com uma por nome. Use números para diferenciar pessoas com o mesmo nome.</p><table><caption>Com quatro bilhetes, A ganha no primeiro giro. E no próximo?</caption><thead><tr><th scope="col">Após o giro</th><th scope="col">Bilhetes restantes</th><th scope="col">A ganha de novo</th></tr></thead><tbody><tr><th scope="row">Manter os quatro bilhetes</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">Remover só o bilhete sorteado</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3%</bdi></td></tr><tr><th scope="row">Remover todas as chances deste nome (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/pt-br/weighted-wheel/">Roleta com porcentagem e pesos personalizados</a><!--/guide-next-->

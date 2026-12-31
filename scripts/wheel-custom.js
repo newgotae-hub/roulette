@@ -72,7 +72,7 @@ function shareGuide(lang,route){
   const weighted=route==='weighted-wheel';
   const tip=weighted?weight:tips[route||'home'];
   if(!tip||steps.split('{edit}').length!==2)throw Error('Incomplete guide '+lang+' '+route);
-  const body=[tip,steps,history].join(/^ja$|^zh-/.test(lang)?'':' ');
+  const body=[tip,steps,history,terms[lang].note].join(/^ja$|^zh-/.test(lang)?'':' ');
   const content=esc(body).replace(/\{(\w+)\}/g,(_,key)=>{
     if(!Object.hasOwn(terms[lang],key))throw Error('Missing wheel guide action '+key);
     const text=esc(terms[lang][key]);

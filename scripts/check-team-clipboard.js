@@ -3,6 +3,7 @@ const fs=require('node:fs'),assert=require('node:assert/strict'),vm=require('nod
 const read=name=>fs.readFileSync('assets/js/'+name+'.js','utf8');
 const context=vm.createContext({window:{},document:{documentElement:{lang:'ko'}},ui:{rosterInput:{dataset:{}},useSuffix:{checked:false}}});
 vm.runInContext(read('pick-paste'),context);
+vm.runInContext(read('team-scores'),context);
 const source=read('team-generator');
 const start=source.indexOf('function parseScoreToken('),end=source.indexOf('function getSelectedMode()',start);
 assert.ok(start>=0&&end>start);
@@ -25,6 +26,15 @@ assert.deepEqual(list('A 1\tB 2\nC 3\tD 4'),[['A 1',null],['B 2',null],['C 3',nu
 assert.deepEqual(list('A 1\nB / 2',true,true),[['A 1',null],['B / 2',null]]);
 assert.deepEqual(list('Name\tScore\nA\t1e308\nB\t0\nC\t,\nD\t-2,5'),[['A',null],['B',0],['C',null],['D',-2.5]]);
 assert.equal(parsed('Sample 01').ambiguous,true);
+// A mistyped rating under an explicit heading is not an intentionally empty cell.
+const badGrades=parsed('Name\tScore\n007\t90\n\tbad\n008\t8O\n009\t\n\nScore\tName\n-12.5\tTwo\n?\tThree');
+assert.deepEqual(badGrades.invalidRatings,[2,5]);
+assert.equal(badGrades.missingCount,3);
+assert.equal(badGrades.imputedScore,38.75);
+assert.deepEqual(parsed('Name\tScore\nA\t0\nB\t\nC\t12,5').invalidRatings,[]);
+assert.deepEqual(parsed('A\tB\nC\tD').invalidRatings,[]);
+assert.deepEqual(parsed('Name\tScore\nA\tbad',false,true).invalidRatings,[]);
+assert.deepEqual(list('Name\tScore\nA\t1,250\nB\t0,125'),[['A',1250],['B',0.125]]);
 assert.equal(parsed('Sample\t01').ambiguous,false);
 const headers=['이름','Name','氏名','姓名','名字','Nombre','Nom','Name','Nome','नाम','الاسم','Имя','Nama','Nome','Ad Soyad','Họ và tên','ชื่อ','Naam'];
 for(const name of headers){
@@ -41,6 +51,46 @@ for(const name of headers){
 assert.deepEqual(list('A\t1\nB\t2\n점수\t이름\n3\tC'),[['A',1],['B',2],['C',3]]);
 assert.deepEqual(list('A\t1\nName\t7'),[['A',1],['Name',7]]);
 assert.deepEqual(list('A\nName\nB'),[['A',null],['Name',null],['B',null]]);
+// Check the actual labels people copy from the localized examples, exported
+// team lists and the balance worksheet. A match score or lock is not a rating.
+const localCopy=JSON.parse(read('team-generator-i18n').match(/const dataMap = (\{[^\r\n]+\})/)[1]);
+for(const lang of require('./legal-shared').ALL_LOCALES){
+  const example=localCopy[lang],b=require('./balance-copy.json')[lang];
+  const position=require('./party-report-copy.json')[lang].row,match=require('./team-editor-copy.json')[lang].match;
+  const fromRows=(...rs)=>list(rs.map(r=>r.join('\t')).join('\n'));
+  const result=[['007',86],['A',0]];
+  assert.deepEqual(fromRows([example.exampleHeaderName,example.exampleHeaderScore],['007',86],['A',0]),result,lang+' visible example');
+  assert.deepEqual(fromRows([b.team,position,b.name,b.score,match],['Blue',2,'007',86,10],['Red',1,'A',0,9]),result,lang+' full export');
+  assert.deepEqual(fromRows([b.team,b.name,b.score,b.lock],['Blue','007',86,1],['Red','A',0,0]),result,lang+' balance export');
+  assert.deepEqual(fromRows([b.team,position,b.name],['Blue',2,'007'],['Red',1,'A']),[['007',null],['A',null]],lang+' no ratings');
+}
+// Both entry points must parse Excel cells in the page language.
+const parser=require('../assets/js/team-scores');
+for(const lang of require('./legal-shared').ALL_LOCALES){
+  const parse=parser(lang);
+  const comma=['fr','de','es','pt-br','ru','it','vi','tr','id','nl'].includes(lang);
+  assert.equal(parse('1,250'),comma?1.25:1250,lang);
+  assert.equal(parse('0,125'),0.125,lang);
+  assert.equal(parse('1.250'),1.25,lang+' decimal export');
+  const pct=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:3,useGrouping:false});
+  for(const value of [0,0.125,12.5,80,-12.25,1234.75]){
+    const cell=pct.format(value/100);
+    assert.equal(parse(cell),value,lang+' percent '+cell);
+  }
+  for(const bad of ['%5%','%%5','5%%','1%2','%+5','1\t%','1\u200e2%','1\u061c2٪'])assert(Number.isNaN(parse(bad)),lang+' '+bad);
+  for(const value of [0,0.125,12.5,1234.5,-12.25,123456.75]){
+    const text=new Intl.NumberFormat(lang).format(value);
+    assert.equal(parse(text),value,lang+' '+text);
+  }
+  for(const bad of ['1,,3','123,45.6','1 2','1\t2','1;2','10%%','--10','1.2.3','1..2'])assert(Number.isNaN(parse(bad)),lang+' '+bad);
+}
+assert.equal(parser('hi')('१,२३,४५६.७५'),123456.75);
+assert.equal(parser('tr')('-%12,25'),-12.25);
+assert.equal(parser('ar')('\u061c-١٢٫٢٥٪\u061c'),-12.25);
+assert.equal(parser('ar')('\u200e-12.25\u200e%\u200e'),-12.25);
+assert.ok(Number.isNaN(parser('en')('%12')));
+assert.equal(parser('ar')('\u061c-١٢٫٢٥'),-12.25);
+assert.ok(Number.isNaN(parser('ar')('1\u200e2')));
 console.log('Team import: literal numbers, explicit ratings, spaced ratings, TSV headers, cells, wheel and score-only rows passed.');
 
 for(const text of ['١٢٫٥','۱۲٫۵','१२.५','๑๒.๕','１２．５','12,5','12.5 %']){

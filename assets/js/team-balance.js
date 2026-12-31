@@ -1,24 +1,17 @@
 /* A bounded one-for-one check on existing teams. This is not a global optimizer.
    Names are display text. The stable participant ID disambiguates repeated names. */
 (function(factory){
-  const api=factory();
-  if(typeof module==='object'&&module.exports)module.exports=api;
-  else window.TeamBalance=api;
-})(function(){
+  if(typeof module==='object'&&module.exports)module.exports=factory(require('./team-scores')('en'),require('./team-plan').labels);
+  else window.TeamBalance=factory(window.TeamScore,window.TeamPlan.labels);
+})(function(parseScore,labels){
   'use strict';
   const maxSize=300,maxTeams=12,key='rp:balanced-team-generator:teams',sample=[
     ['A','01',90],['A','02',80],['A','03',70],['B','04',65],['B','05',60],['B','06',55]
   ];
-  const plain=v=>typeof v==='string'&&v===v.trim()&&v.length>0&&v.length<=300&&!/[\r\n\t]/.test(v);
-  const rating=v=>Number.isFinite(v)&&Math.abs(v)<=1000000;
+  const {plain,rating}=parseScore.balance;
   function score(text){
-    const raw=String(text??'').trim().normalize('NFKC')
-      .replace(/[٠-٩]/g,c=>String(c.charCodeAt(0)-1632))
-      .replace(/[۰-۹]/g,c=>String(c.charCodeAt(0)-1776)).replace(/[٫,]/g,'.').replace('−','-');
-    if(!raw)return null;
-    if(!/^[+-]?(?:\d+\.?\d*|\.\d+)(?:[eE][+-]?\d{1,3})?$/.test(raw))return NaN;
-    const n=Number(raw);
-    return rating(n)?n:NaN;
+    const n=parseScore(text,true);
+    return n===null||rating(n)?n:NaN;
   }
   function valid(players){
     if(!Array.isArray(players)||players.length<2||players.length>maxSize)return false;
@@ -30,31 +23,65 @@
     }
     return teams.size>=2&&teams.size<=maxTeams;
   }
-  function parse(matrix,skip=false){
-    const rows=matrix.filter(row=>row.some(c=>String(c??'').trim()));
-    if(skip)rows.shift();
-    const list=[];
-    for(const row of rows){
-      if(row.length<2||row.length>4||!/^(?:1|0|x)?$/i.test(row[3]||''))return null;
-      list.push({team:row[0],name:row[1],score:score(row[2]),locked:/^(?:1|x)$/i.test(row[3]||''),id:list.length+1});
+  function parse(matrix,skip=false,onProblem,exportHeaders=[],balanceHeaders=[]){
+    const list=[],ids=new Set();
+    let first=true,exportWidth=0;
+    for(const [i,row] of matrix.entries()){
+      if(!row.some(c=>String(c??'').trim()))continue;
+      // Use the original worksheet row, including the heading and empty lines.
+      const fail=field=>{onProblem?.(i+1,field);return null};
+      if(first){
+        first=false;
+        // Only skip an exact balance export header. Its fourth column is
+        // the lock flag. Keep the ordinary team/name/score/lock order.
+        if(balanceHeaders.some(h=>row.length===h.length&&row.every((v,j)=>v===h[j])))continue;
+        // Only an explicit team export header changes the column order.
+        // Never infer it from a numeric name or a column of scores.
+        const header=exportHeaders.find(h=>row[0]===h[0]&&row[1]===h[1]);
+        if(header){
+          if(row.length<3||row.length>header.length||row.some((v,j)=>v!==header[j]))return fail('format');
+          exportWidth=row.length;
+          continue;
+        }
+        if(skip)continue;
+      }
+      let [team,name,value,flag]=row,id=list.length+1;
+      if(exportWidth){
+        if(row.length<3||row.length>exportWidth)return fail('format');
+        const position=parseScore.normalizeDigits(row[1]);
+        id=Number(position);
+        if(!/^\d+$/.test(position)||id<1||id>maxSize||ids.has(id))return fail('number');
+        ids.add(id);
+        name=row[2];value=row[3];flag=''; // Match scores never become ratings or locks.
+      }else if(row.length<2||row.length>4)return fail('format');
+      if(!plain(team))return fail('team');
+      if(!plain(name))return fail('name');
+      const n=score(value);
+      if(Number.isNaN(n))return fail('score');
+      const lock=parseScore.normalizeDigits(flag);
+      if(!/^(?:1|0|x)?$/i.test(lock))return fail('lock');
+      list.push({team,name,score:n,locked:/^(?:1|x)$/i.test(lock),id});
     }
     return valid(list)?list:null;
   }
   function receive(raw,now){
     try{
-      const {created,names,teams,scores}=JSON.parse(raw);
+      const {created,names,teams,scores,ids}=JSON.parse(raw);
       if(!Number.isFinite(created)||created>now||now-created>=90000||
          !Array.isArray(names)||!Array.isArray(teams)||!Array.isArray(scores)||
          names.length!==teams.length||names.length!==scores.length||new Set(names).size!==names.length||
          names.length>maxTeams)return null;
+      // Older tabs sent no IDs. If present they must form the original roster permutation.
+      if(ids!==undefined&&(!Array.isArray(ids)||ids.length!==teams.length))return null;
       const list=[];
       for(let i=0;i<teams.length;i++){
         const members=teams[i];
         if(!Array.isArray(members)||!members.length||!Array.isArray(scores[i])||members.length!==scores[i].length||
            list.length+members.length>maxSize)return null;
-        members.forEach((name,k)=>list.push({name,score:scores[i][k],id:list.length+1,team:names[i],locked:false}));
+        if(ids&&(!Array.isArray(ids[i])||ids[i].length!==members.length))return null;
+        members.forEach((name,k)=>list.push({name,score:scores[i][k],id:ids?ids[i][k]:list.length+1,team:names[i],locked:false}));
       }
-      return valid(list)?list:null;
+      return valid(list)&&list.every(p=>p.id<=list.length)?list:null;
     }catch{return null}
   }
   function groups(players){
@@ -112,22 +139,6 @@
     const next=players.slice();
     next[x]={...b,team:a.team};next[y]={...a,team:b.team};
     return next;
-  }
-  function labels(players){
-    const names=new Set(),repeated=new Set(),used=new Set(),byId=new Map();
-    for(const p of players){
-      if(names.has(p.name))repeated.add(p.name);
-      names.add(p.name);
-    }
-    for(const p of players){
-      let label=p.name;
-      if(repeated.has(p.name)){
-        label+=' · #'+p.id;
-        while(names.has(label)||used.has(label))label+=' · #'+p.id;
-      }
-      used.add(label);byId.set(p.id,label);
-    }
-    return byId;
   }
   function send(players,created){
     const group=groups(players),display=labels(players);

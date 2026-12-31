@@ -142,6 +142,24 @@
     const scores=new Map(players.map((p,i)=>[p.id,data.scores[i]]));
     return {teams,names:data.names.slice(),exchanged:data.exchanged===true,created:data.created,values:relocate(teams,scores)};
   }
+  // Match Excel's name lookup while preserving the spelling and row ID of each player.
+  function labels(players){
+    const names=new Set(),repeated=new Set(),used=new Set(),byId=new Map();
+    for(const p of players){
+      const key=p.name.normalize('NFC');
+      if(names.has(key))repeated.add(key);
+      names.add(key);
+    }
+    for(const p of players){
+      let label=p.name;
+      if(repeated.has(label.normalize('NFC'))){
+        // A real name can already contain our disambiguating suffix.
+        do{label+=' · #'+p.id}while(names.has(label.normalize('NFC'))||used.has(label.normalize('NFC')));
+      }
+      used.add(label.normalize('NFC'));byId.set(p.id,label);
+    }
+    return byId;
+  }
   function rows(teams,names,values,include){
     return teams.flatMap((team,i)=>team.members.map((p,j)=>{
       const row=[names[i],p.id,p.name];
@@ -154,5 +172,5 @@
     if(typeof value==='string'&&/^[\s]*[=+@-]/.test(s))s="'"+s;
     return '"'+s.replace(/"/g,'""')+'"';
   }
-  return {balanced,titles,edit,swap,resolve,scoreMap,relocate,capture,read,rows,csvField};
+  return {balanced,titles,edit,swap,resolve,scoreMap,relocate,capture,read,labels,rows,csvField};
 });

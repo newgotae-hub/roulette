@@ -226,8 +226,9 @@
       }
       return grid;
     }
-    function sheet(){
-      const r=state.result,include=$('scores').checked;
+    const summary=r=>teamCount(r.teams.length)+' · '+countLabel(r.parsed.players.length);
+    function sheet(include=$('scores').checked){
+      const r=state.result;
       const titles=r.teams.map((_,i)=>teamLabel(i));
       const columns=[t.team,t.number,t.name];
       if(include)columns.push(t.score,t.match);
@@ -245,7 +246,7 @@
     $('save').onclick=()=>{
       const r=state.result;if(!r)return;
       $('scores').checked=false;
-      $('summary').textContent=teamCount(r.teams.length)+' · '+countLabel(r.parsed.players.length);
+      $('summary').textContent=summary(r);
       preview();$('out').showModal();$('out').scrollTop=0;
     };
     function exportReady(){
@@ -263,15 +264,31 @@
         $('out').close();
       }catch{$('out').close();toast(t.fail)}
     };
+    const page=$('paper');
+    let printingFromButton=false;
+    function preparePaper(include){
+      const {columns,rows}=sheet(include);
+      page.replaceChildren(node('h1',document.getElementById('results-title').textContent),
+        node('p',summary(state.result)),table(columns,rows));
+      page.hidden=false;document.body.classList.add('tm-printing');
+    }
+    function clearPaper(){
+      document.body.classList.remove('tm-printing');page.hidden=true;page.replaceChildren();
+    }
+    // Browser Print can bypass the export button. Keep the roster input and
+    // score cards off the page, even after a previous export included scores.
+    window.addEventListener('beforeprint',()=>{
+      if(printingFromButton||!state.result)return;
+      preparePaper($('out').open&&$('scores').checked&&exportReady());
+    });
+    window.addEventListener('afterprint',clearPaper);
     $('print').onclick=()=>{
       if(!state.result||!exportReady())return;
-      const {columns,rows}=sheet();
-      const page=$('paper');
-      page.replaceChildren(node('h1',document.getElementById('results-title').textContent),node('p',$('summary').textContent),table(columns,rows));
+      preparePaper($('scores').checked);
       $('out').close();
-      page.hidden=false;document.body.classList.add('tm-printing');
+      printingFromButton=true;
       try{window.print()}finally{
-        document.body.classList.remove('tm-printing');page.hidden=true;page.replaceChildren();
+        printingFromButton=false;clearPaper();
       }
     };
     return {

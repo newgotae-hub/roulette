@@ -51,7 +51,7 @@
 <meta property="og:title" content="Calculadora de probabilidades para rifas y sorteos justos | Randomly Pick">
 <meta property="og:description" content="¿Tienes varias papeletas? Compara la probabilidad de ganar al menos una vez y cuántas extracciones hacen falta para alcanzar tu objetivo, con y sin reposición.">
 <meta property="og:url" content="https://randomly-pick.com/es/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Todas las papeletas tienen la misma probabilidad. El cálculo no sirve si se retiran todas las papeletas de quien gana.</p>
-<details id="odds-explanation"><summary>Ejemplo · 2 / 10</summary><p>Con 2 de las 10 papeletas y 3 extracciones, la probabilidad de ganar al menos una vez es de un 53,33 % sin reposición y de un 48,8 % con reposición.</p><p>Resta de 1 la probabilidad de fallar las tres veces. Sin reposición se obtiene <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> y con reposición, <bdi dir="ltr">1 − (8/10)³</bdi>. La media en ambos casos es de 0,6 premios.</p></details>
+<details id="odds-explanation"><summary>Ejemplo · 2 / 10</summary><p>Con 2 de las 10 papeletas y 3 extracciones, la probabilidad de ganar al menos una vez es de un 53,33 % sin reposición y de un 48,8 % con reposición. Si el primer boleto es de otra persona y lo retiras, en el segundo sorteo tienes 2 de los 9 restantes. Si lo devuelves, sigues teniendo 2 de 10.</p><p>Resta de 1 la probabilidad de fallar las tres veces. Sin reposición se obtiene <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> y con reposición, <bdi dir="ltr">1 − (8/10)³</bdi>. La media en ambos casos es de 0,6 premios.</p></details>
 <div class="odds-links"><a href="/es/weighted-wheel/">Ruleta con pesos ↗</a><a href="/es/luckydraw/">Generador de números aleatorios ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Cómo aplicarlo en Randomly Pick</h2>
       <p>Si usas ruleta o selector numérico, mostrar al mismo tiempo la configuración y el historial guardado suele aumentar la confianza.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Probabilidad de ganar al menos una vez</h2><p>Cada persona tiene un boleto y todos los boletos restantes tienen la misma probabilidad en cada ronda. Sin repetir ganadores, no puede haber más premios que participantes.</p><div class="lab-fields"><label>Participantes<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Premios<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Excluir a quienes ya ganaron<strong>25 %</strong></div><div>Permitir repetir premio<strong>22,97 %</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Probabilidad de ganar al menos una vez</h2><p>Cada persona tiene un boleto y todos los boletos restantes tienen la misma probabilidad en cada ronda. Sin repetir ganadores, no puede haber más premios que participantes.</p><div class="lab-fields"><label>Participantes<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Premios<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Excluir a quienes ya ganaron<strong>25 %</strong></div><div>Permitir repetir premio<strong>22,975 %</strong></div></div><details><summary>¿Qué pasa si un nombre aparece dos veces?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>En el primer giro, A tiene un 50 % de probabilidades con dos participaciones y un 33,3 % aproximadamente con una por nombre. Añade un número para distinguir a quienes se llaman igual.</p><table><caption>Si hay cuatro boletos y A gana en el primer giro, ¿qué pasa en el segundo?</caption><thead><tr><th scope="col">Tras el giro</th><th scope="col">Boletos restantes</th><th scope="col">A vuelve a ganar</th></tr></thead><tbody><tr><th scope="row">Conservar los cuatro boletos</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50 %</bdi></td></tr><tr><th scope="row">Quitar solo el boleto ganador</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3 %</bdi></td></tr><tr><th scope="row">Quitar todas las participaciones de este nombre (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0 %</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/es/weighted-wheel/">Ruleta con porcentajes y pesos personalizados</a><!--/guide-next-->

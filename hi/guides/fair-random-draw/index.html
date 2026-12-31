@@ -51,7 +51,7 @@
 <meta property="og:title" content="ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम | Randomly Pick">
 <meta property="og:description" content="आपके पास कई टिकट हैं? टिकट वापस रखने और अलग करने पर कम से कम एक बार जीतने की संभावना और लक्ष्य तक पहुँचने के लिए ज़रूरी ड्रॉ की संख्या की तुलना करें।">
 <meta property="og:url" content="https://randomly-pick.com/hi/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>हर टिकट के चुने जाने की संभावना बराबर है। अगर विजेता के सभी टिकट हटा दिए जाते हैं, तो यह गणना लागू नहीं होती।</p>
-<details id="odds-explanation"><summary>उदाहरण · 2 / 10</summary><p>अगर 10 में से 2 टिकट आपके हैं और 3 ड्रॉ होते हैं, तो कम से कम एक बार जीतने की संभावना टिकट अलग रखने पर लगभग 53.33% और वापस रखने पर 48.8% है।</p><p>तीनों बार हारने की संभावना को 1 से घटाएँ। टिकट अलग रखने पर <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> और वापस रखने पर <bdi dir="ltr">1 − (8/10)³</bdi> मिलता है। दोनों में जीत की औसत संख्या 0.6 है।</p></details>
+<details id="odds-explanation"><summary>उदाहरण · 2 / 10</summary><p>अगर 10 में से 2 टिकट आपके हैं और 3 ड्रॉ होते हैं, तो कम से कम एक बार जीतने की संभावना टिकट अलग रखने पर लगभग 53.33% और वापस रखने पर 48.8% है। मान लें कि पहली पर्ची किसी और की निकली। उसे हटा दें तो दूसरी बार बची 9 पर्चियों में से 2 आपकी हैं। वापस डालें तो अब भी 10 में से 2 आपकी हैं।</p><p>तीनों बार हारने की संभावना को 1 से घटाएँ। टिकट अलग रखने पर <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> और वापस रखने पर <bdi dir="ltr">1 − (8/10)³</bdi> मिलता है। दोनों में जीत की औसत संख्या 0.6 है।</p></details>
 <div class="odds-links"><a href="/hi/weighted-wheel/">भार वाला पहिया ↗</a><a href="/hi/luckydraw/">रैंडम नंबर जनरेटर ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Randomly Pick में इसे कैसे लागू करें</h2>
       <p>अगर आप व्हील या नंबर ड्रॉ चला रहे हैं, तो सक्रिय सेटिंग और सेव किया गया इतिहास साथ दिखाना भरोसा बढ़ाता है।</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>कम से कम एक बार जीतने की संभावना</h2><p>हर व्यक्ति का एक टिकट है। हर दौर में बचे सभी टिकटों का मौका बराबर है। दोबारा जीतने की मनाही हो तो पुरस्कारों की संख्या प्रतिभागियों से अधिक नहीं हो सकती।</p><div class="lab-fields"><label>प्रतिभागी<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>पुरस्कार<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>विजेताओं को हटाएँ<strong>25%</strong></div><div>दोबारा जीतने दें<strong>22.97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>कम से कम एक बार जीतने की संभावना</h2><p>हर व्यक्ति का एक टिकट है। हर दौर में बचे सभी टिकटों का मौका बराबर है। दोबारा जीतने की मनाही हो तो पुरस्कारों की संख्या प्रतिभागियों से अधिक नहीं हो सकती।</p><div class="lab-fields"><label>प्रतिभागी<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>पुरस्कार<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>विजेताओं को हटाएँ<strong>25%</strong></div><div>दोबारा जीतने दें<strong>22.975%</strong></div></div><details><summary>एक नाम दो बार लिखने पर क्या होगा?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>पहली बार में A के जीतने की संभावना दोनों पर्चियाँ गिनने पर 50% और हर नाम की एक पर्ची गिनने पर लगभग 33.3% है। एक जैसे नामों के साथ अलग-अलग नंबर लिखें।</p><table><caption>चार पर्चियों में से पहले A की पर्ची निकली। अगली बार क्या होगा?</caption><thead><tr><th scope="col">पहले ड्रॉ के बाद</th><th scope="col">बची पर्चियाँ</th><th scope="col">फिर से A</th></tr></thead><tbody><tr><th scope="row">चारों पर्चियाँ रखें</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">सिर्फ़ निकला हुआ टिकट हटाएँ</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33.3%</bdi></td></tr><tr><th scope="row">इस नाम की सभी पर्चियाँ हटाएँ (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/hi/weighted-wheel/">हर विकल्प की संभावना तय करने वाला पहिया</a><!--/guide-next-->

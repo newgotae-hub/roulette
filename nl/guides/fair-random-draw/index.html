@@ -51,7 +51,7 @@
 <meta property="og:title" content="Winkans bij een loting berekenen en eerlijke spelregels afspreken | Randomly Pick">
 <meta property="og:description" content="Heb je meerdere loten? Vergelijk de kans op minstens één prijs en het aantal trekkingen dat nodig is voor je doel, met en zonder terugleggen.">
 <meta property="og:url" content="https://randomly-pick.com/nl/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Elk lot heeft evenveel kans. De berekening gaat niet op als je alle loten van een winnaar verwijdert.</p>
-<details id="odds-explanation"><summary>Voorbeeld · 2 / 10</summary><p>Met 2 van de 10 loten en 3 trekkingen is de kans op minstens één prijs ongeveer 53,33% zonder terugleggen en 48,8% met terugleggen.</p><p>Trek de kans om drie keer mis te grijpen af van 1. Zonder terugleggen krijg je <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, met terugleggen <bdi dir="ltr">1 − (8/10)³</bdi>. Het gemiddelde is in beide gevallen 0,6 prijs.</p></details>
+<details id="odds-explanation"><summary>Voorbeeld · 2 / 10</summary><p>Met 2 van de 10 loten en 3 trekkingen is de kans op minstens één prijs ongeveer 53,33% zonder terugleggen en 48,8% met terugleggen. Is het eerste lot van iemand anders? Haal je het weg, dan heb je bij de tweede trekking 2 van de 9 loten. Leg je het terug, dan houd je 2 van de 10.</p><p>Trek de kans om drie keer mis te grijpen af van 1. Zonder terugleggen krijg je <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, met terugleggen <bdi dir="ltr">1 − (8/10)³</bdi>. Het gemiddelde is in beide gevallen 0,6 prijs.</p></details>
 <div class="odds-links"><a href="/nl/weighted-wheel/">Gewogen rad ↗</a><a href="/nl/luckydraw/">Willekeurige getallen ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Hoe je dit toepast in Randomly Pick</h2>
       <p>Als je een wheel of nummertool gebruikt, vergroot het meestal het vertrouwen wanneer actieve instellingen en opgeslagen resultaten tegelijk zichtbaar zijn.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Kans om minstens één keer te winnen</h2><p>Iedereen heeft één lot. Alle resterende loten hebben per ronde evenveel kans. Zonder dubbele winnaars kunnen er niet meer prijzen dan deelnemers zijn.</p><div class="lab-fields"><label>Deelnemers<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Prijzen<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Eerdere winnaars uitsluiten<strong>25%</strong></div><div>Vaker winnen toestaan<strong>22,97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Kans om minstens één keer te winnen</h2><p>Iedereen heeft één lot. Alle resterende loten hebben per ronde evenveel kans. Zonder dubbele winnaars kunnen er niet meer prijzen dan deelnemers zijn.</p><div class="lab-fields"><label>Deelnemers<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Prijzen<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Eerdere winnaars uitsluiten<strong>25%</strong></div><div>Vaker winnen toestaan<strong>22,975%</strong></div></div><details><summary>Wat als een naam twee keer voorkomt?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>Bij de eerste draai heeft A met twee loten 50% kans om te winnen en met één lot per naam ongeveer 33,3%. Geef mensen met dezelfde naam een eigen nummer.</p><table><caption>Er zijn vier loten en A wint bij de eerste trekking. Hoe zit het bij de volgende?</caption><thead><tr><th scope="col">Na de trekking</th><th scope="col">Loten over</th><th scope="col">A wint opnieuw</th></tr></thead><tbody><tr><th scope="row">Alle vier de loten behouden</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">Alleen het getrokken lot verwijderen</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3%</bdi></td></tr><tr><th scope="row">Alle loten met deze naam verwijderen (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/nl/weighted-wheel/">Gewogen rad met instelbare kansen</a><!--/guide-next-->

@@ -131,7 +131,7 @@ function choices(wheel,lang,source){
   const apply=copy?.applyLabel;
   return '<section class="wc-examples" data-adsense-content="wheel" data-ad-after><h2>'+esc(guide?guide[0]:searchTitles[index]||wheel.name)+'</h2>'+
     (wheel.colors?'<button type="button" hidden id="wc-color-from-list" aria-controls="wc-spectrum" aria-haspopup="dialog">'+esc(catalog[lang].spectrum[0])+'</button><output id="wc-list-status" aria-atomic="true" role="status"></output>':'')+
-    (example?'<p>'+esc(example)+'</p>':'')+
+    (example?'<p>'+esc(example).replace('012, 020-022','<bdi dir="ltr">012, 020-022</bdi>')+'</p>':'')+
     (wheel.week?'<p>'+esc(catalog[lang].weekExample)+'</p>':'')+
     (presets?'<ul id="wc-presets" role="list">':'')+
     (guide?quickChoices(wheel,lang,copy):wheel.titles.map((title,i)=>{

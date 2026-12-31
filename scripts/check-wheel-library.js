@@ -2,7 +2,7 @@
 // node scripts/check-wheel-library.js — check the shipped pages, not just the source dictionaries.
 const fs=require('node:fs'),A=require('node:assert/strict');
 const {ALL_LOCALES}=require('./legal-shared');
-const {asset,prefix}=require('./event-page');
+const {asset,prefix,esc}=require('./event-page');
 const routes=require('./wheel-routes.json');
 const words=require('./wheel-catalog.json');
 const read=file=>fs.readFileSync(file,'utf8');
@@ -192,7 +192,15 @@ for(const lang of ALL_LOCALES){
     const guide=suffix==='number-wheel'?words[lang].numberGuide:suffix==='yes-no-wheel'?words[lang].binaryGuide:null;
     const target=guide?guide[0]:words[lang].searchTitles[routes.indexOf(suffix)-2]||w.name;
     if(guide){
-      A.ok(html.includes(guide[1])&&html.includes(words[lang].binaryGuide[2]),route);
+      // Check the exact visible example once, including bidi isolation for
+      // the number range. A match in embedded JSON cannot satisfy the gate.
+      let example=esc(guide[1]);
+      if(suffix==='number-wheel'){
+        A.equal(example.split('012, 020-022').length,2,route+' range');
+        example=example.replace('012, 020-022','<bdi dir="ltr">012, 020-022</bdi>');
+      }
+      A.equal(html.split('<p>'+example+'</p>').length,2,route+' visible example');
+      A.ok(html.includes(words[lang].binaryGuide[2]),route);
       A.equal(html.split('data-wc-apply=').length,w.sets.length+1);
       for(const pool of w.sets)A.ok(html.includes('dir="ltr">'+(pool.length===2?'50%':'1 / '+pool.length)+'</bdi>'),route);
     }

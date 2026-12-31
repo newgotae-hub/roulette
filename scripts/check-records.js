@@ -13,6 +13,9 @@ for(const lang of locales){
   const home=prefix(lang),path=home+'guides/winner-records/',page=read('.'+path+'index.html');
   const copy=opts[lang]=JSON.parse(page.match(/id="rec-copy">(.+?)<\/script>/)[1]);
   assert.equal(new Set(copy.states).size,3);
+  assert.equal(copy.sheetRow,require('./weighted-copy.json')[lang].sheetRow,lang+' duplicate row number');
+  assert(page.includes('aria-describedby="rec-info rec-warning"'),lang+' paste errors');
+  assert(page.includes(asset('/assets/css/record-print.css')),lang+' print stylesheet');
   assert(!Object.values(copy).includes('undefined'));
   assert.equal(page.split('id="records"').length,2);
   const article=page.replace(/\r\n/g,'\n');

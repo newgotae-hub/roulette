@@ -51,7 +51,7 @@
 <meta property="og:title" content="Calcul des chances de gagner à une tombola et règles du tirage | Randomly Pick">
 <meta property="og:description" content="Vous avez plusieurs billets ? Comparez vos chances de gagner au moins une fois et le nombre de tirages nécessaires pour atteindre votre objectif, avec ou sans remise.">
 <meta property="og:url" content="https://randomly-pick.com/fr/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Chaque billet a la même chance. Le calcul ne convient pas si tous les billets du gagnant sont retirés.</p>
-<details id="odds-explanation"><summary>Exemple · 2 / 10</summary><p>Avec 2 billets sur 10 et 3 tirages, la probabilité de gagner au moins une fois est d’environ 53,33 % sans remise et de 48,8 % avec remise.</p><p>Soustrayez de 1 la probabilité de trois échecs. Sans remise, on obtient <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> et avec remise, <bdi dir="ltr">1 − (8/10)³</bdi>. La moyenne est de 0,6 gain dans les deux cas.</p></details>
+<details id="odds-explanation"><summary>Exemple · 2 / 10</summary><p>Avec 2 billets sur 10 et 3 tirages, la probabilité de gagner au moins une fois est d’environ 53,33 % sans remise et de 48,8 % avec remise. Si le premier billet tiré appartient à quelqu’un d’autre et que vous le retirez, vous avez 2 billets sur 9 au deuxième tirage. Si vous le remettez, vous en avez toujours 2 sur 10.</p><p>Soustrayez de 1 la probabilité de trois échecs. Sans remise, on obtient <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> et avec remise, <bdi dir="ltr">1 − (8/10)³</bdi>. La moyenne est de 0,6 gain dans les deux cas.</p></details>
 <div class="odds-links"><a href="/fr/weighted-wheel/">Roue pondérée ↗</a><a href="/fr/luckydraw/">Générateur de nombres aléatoires ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Application dans Randomly Pick</h2>
       <p>Avec la roue ou le tirage numérique, afficher en même temps les réglages actifs et l’historique sauvegardé renforce souvent la confiance.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Probabilité de gagner au moins une fois</h2><p>Chaque personne a un billet. À chaque tour, tous les billets restants ont la même chance. Sans gain multiple, il faut au moins autant de participants que de lots.</p><div class="lab-fields"><label>Participants<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Lots<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Exclure les gagnants précédents<strong>25 %</strong></div><div>Autoriser plusieurs gains<strong>22,97 %</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Probabilité de gagner au moins une fois</h2><p>Chaque personne a un billet. À chaque tour, tous les billets restants ont la même chance. Sans gain multiple, il faut au moins autant de participants que de lots.</p><div class="lab-fields"><label>Participants<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Lots<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Exclure les gagnants précédents<strong>25 %</strong></div><div>Autoriser plusieurs gains<strong>22,975 %</strong></div></div><details><summary>Et si un nom apparaît deux fois ?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>Au premier tour, A a 50 % de chances de gagner avec ses deux tickets, contre environ 33,3 % avec un seul ticket par nom. Ajoutez un numéro pour distinguer les homonymes.</p><table><caption>Sur quatre tickets, A gagne au premier tirage. Et au suivant ?</caption><thead><tr><th scope="col">Après le tirage</th><th scope="col">Tickets restants</th><th scope="col">A gagne encore</th></tr></thead><tbody><tr><th scope="row">Garder les quatre tickets</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50 %</bdi></td></tr><tr><th scope="row">Retirer uniquement le ticket gagnant</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3 %</bdi></td></tr><tr><th scope="row">Retirer toutes les participations à ce nom (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0 %</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/fr/weighted-wheel/">Roue pondérée avec calcul des probabilités</a><!--/guide-next-->

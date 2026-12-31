@@ -1,6 +1,7 @@
 #balance a{font-size:14px;font-weight:650;color:#223c61;text-underline-offset:4px;text-decoration:underline;min-height:36px;display:inline-flex;align-items:center}
 #bal-import{border-top:1px solid var(--gp-line);padding-top:12px;margin:10px 0 0}
 #bal-import textarea{tab-size:10;line-height:1.55;font-variant-numeric:tabular-nums}
+@media print{#bal-import{display:none!important}}
 #bal-error{color:#953e20;font-weight:610}
 #bal-toolbar{margin-block:16px 12px}
 #bal-toolbar label{flex-wrap:wrap;gap:7px 12px}
@@ -20,11 +21,12 @@
 #bal-groups h3 bdi:first-child{font-size:16px}
 #bal-groups h3 bdi:last-child{color:#24547a;font-size:20px;font-weight:735;font-variant-numeric:tabular-nums}
 #bal-groups ol{list-style:none;padding:0;margin:0}
-#bal-groups li,#bal-groups .bal-labels{display:grid;grid-template-columns:minmax(0,1fr) minmax(72px,31%) minmax(42px,23%);gap:8px;align-items:center;margin:0}
+#bal-groups li,#bal-groups .bal-labels{display:grid;grid-template-columns:minmax(0,1fr) minmax(108px,31%) minmax(44px,20%);gap:8px;align-items:center;margin:0}
 #bal-groups .bal-labels{color:var(--gp-muted);font-size:13px;padding-block:5px;font-weight:620}
 .bal-labels span:not(:first-child){text-align:center}
-#bal-groups li{padding:6px 0;border-top:1px solid #e3e9f0;font-size:15px;font-weight:610;line-height:1.35}
-#bal-groups li input[type=checkbox]{width:22px;height:22px;justify-self:center}
+#bal-groups li{padding:4px 0;border-top:1px solid #e3e9f0;font-size:15px;font-weight:610;line-height:1.35}
+#bal-groups li label{min-height:44px;justify-content:center;cursor:pointer}
+#bal-groups li input[type=checkbox]{width:22px;height:22px;cursor:pointer}
 #bal-groups li input[type=text]{padding-inline:4px;min-height:38px;font-variant-numeric:tabular-nums;text-align:center}
 #bal-groups li input[aria-invalid=true]{border-color:#a04321;background:#fff1e8}
 #bal-footer{padding-top:16px;gap:8px 15px}

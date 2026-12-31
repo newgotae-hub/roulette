@@ -1836,3 +1836,172 @@ How to use it:
 - Repaired the Korean and English page shells for `snake`, `brick-breaker`, `bubble-pop`, `reaction-tap`, and `sequence-flash` so broken locale text and malformed inline scripts no longer block runtime boot or strict webgame QA.
 - Kept the gameplay-side polish from this pass focused on hand-feel and repeat loops: quicker Snake steering/restart flow, Brick Breaker combo and serve feel, Bubble Pop move refund on large clears, Reaction Tap pressed-state feedback, and Sequence Flash input flash/haptic clarity.
 - Re-ran focused validation with `node --check`, strict KO/EN `qa-webgames` scenarios for all five games, `validate-seo.js`, and `adsense-readiness-check.js` before deploy.
+
+### 2026-12-31 · Duplicate tickets in the fair draw guide
+- Explain first-spin odds with A, A, B, C and how to distinguish namesakes. All 18 original calculator sections matched before inserting the expandable example.
+- Local Chrome passed 18/18 locales, alternating 360, 768 and 1366 px widths. Opened the example, checked lab overflow, localized wheel link and both 4-person, 1-prize outputs (25%). This calculator assumes one ticket per person. Release pending.
+
+### 2026-12-31 · Entry codes in winner records
+- Link to the local wheel for alphanumeric codes. Copy only the Excel code column without the heading. Original sample table and CSV retained. Local Chrome 18/18 checked wheel href, CSV A007 and section overflow at alternating 360/768/1366 widths. No automatic transfer. Release pending.
+
+### 2026-12-31 · Equal turns for unequal teams
+- Added a four-team presentation example to the balanced team guide with a local wheel link. Each team gets one entry regardless of size. Chrome 18/18 passed disclosure, wheel href, overflow and 23-person 4-team split (6/6/6/5) at alternating 360/768/1366 widths. Release pending.
+
+### 2027-01-01 · Everyday wheel choices
+- Added lunch selection and drawing color to the existing task list, linking directly to localized food and color wheels. All 36 destination files exist. Updated exact chooser path and label expectations. check-chooser passed 157056 plans in 18 languages. Local Chrome verified both visible links and section width across 18 locales at alternating 360/768/1366 widths. Release pending.
+
+### 2027-01-01 · Raffle timing example
+- Distinguish the five-prize walkthrough from the four-winner planner defaults. One row with five winners and one alternate, 10 seconds to call and 30 to respond. Schedule engine verified 14:03:20 to 14:04:00 from 14:00. 36 operations checks and 4320 schedule plans passed. Local Chrome 18/18 verified new timing text and section width at alternating 360/768/1366 px. Release pending.
+
+### 2027-01-01 · Absence and roster numbers
+- Classroom guide explains why to start with 24 and mark 7 absent instead of losing number 24. Original calculator and link preserved across 18 generated pages. check-partners passed 398 layouts, 34948 rounds and 18 locales. Browser and release pending.
+
+### 2027-01-01 · Attendance walkthrough verification
+- Chrome exposed a setup dialog before attendance. Added instructions to dismiss it without drawing. Passed all 18 locales from guide to wheel at alternating 360/768/1366 widths. Clicked close, marked 7 absent, applied and verified the exact 23 remaining numbers including 24. Release pending.
+
+### 2027-01-01 · Paper bracket bye draw
+- Added a two-bye example and localized wheel links to the six-team bracket explanation. Verified 3968 estimates and generator syntax. Chrome followed all 18 links to the local wheel participant field (DOM) and checked paragraph width at alternating 360/768/1366 px. No changes to scheduling. Release pending.
+
+### 2027-01-01 · Localized guide regression checks
+- Run node scripts/check-guide-examples.js after rebuilding guides. Verified 126 rendered examples across seven guide families and their linked local tools and canonicals. In-memory wrong-language link, duplicate, changed entry code and missing block all rejected. No changes to CI. Release pending.
+
+### 2027-01-01 · Second-draw odds
+- Explain why a missed first draw leaves 2 of 9 vs 2 of 10 before the formula. Verified 23408 cases and 880 limits via check-fair, plus localized demo button, visible text and paragraph width in Chrome for 18 locales at rotating 360/768/1366 widths. Release pending.
+
+### 2027-01-01 · Reweighting after removing an activity
+- Added the 0/3/2 example to the weighted wheel. Chrome changed the quiz weight from 5 to 0 in 18 locales, confirming 0%, 60%, 40% and guide width at alternating 360/768/1366. check-weighted passed 49824 pointer checks and localized Excel recognition. Release pending.
+
+### 2027-01-01 · Five-day menu swap requirements
+- Explained why swapping a single day requires a sixth distinct option. Local Chrome 18/18 verified five unique meals, hidden swaps with five, and only Wednesday changed with six. Checked paragraph fit at alternating 360/768/1366 px. Release pending.
+
+### 2027-01-01 · Yes/no wheel lunch example
+- Contrasted one entry per dish with a 2:1 split in one merged sector. Chrome verified localized paragraph fit and two choices / three tickets for repeated synthetic entries across 18 locales at alternating 360/768/1366 widths. Release pending.
+
+### 2027-01-01 · Poster palette exercise
+- Replaced generic color instructions with a single-color replacement exercise. Chrome 18/18 checked paragraph fit, locked four of five, regenerated only the fifth, and confirmed the selected HEX and RGB values agree. Alternating 360/768/1366 widths. Clipboard write not tested. Release pending.
+
+### 2027-01-01 · Travel shortlist by country code
+- Added KR/JP/BR selection and a reminder to save history before switching lists. Chrome 18/18 tested paragraph fit, clear, three code searches, selection and apply resulting in three entries at alternating 360/768/1366 widths. No real or saved lists used. Release pending.
+
+### 2027-01-01 · Two-round challenge example
+- Added a 30-second mime and 60-second drawing format, including when to hide and reveal prompts. Local Chrome checked text fit across 18 locales at rotating 360/768/1366 widths. KO, EN and AR tested a mime spin, both timer buttons, pause and return to result under reduced motion. No full countdown wait. Release pending.
+
+### 2027-01-01 · Leading zeros and excluded numbers
+- Isolated 012, 020-022 left-to-right and explained first-draw 4% and the next 24 equal slices after removal. Local Chrome 18/18 verified paragraph text, width and extracted example; production ticket-range parser returned the exact 25 padded tickets from 007 through 035. Release pending.
+
+### 2027-01-01 · Namesakes in student attendance
+- Replaced abstract advice with a localized Excel cell example. Local Chrome verified 18/18 student-picker guides and distinct numbered names: marking -07 absent kept -16. Unnumbered duplicates excluded together in KO/AR/HI. Tested via direct roster input, not desktop Excel. Release pending.
+
+### 2027-01-01 · Explain what a shared wheel preserves
+- Exposed the localized snapshot warning before sharing across 9 wheels x 18 languages using existing copy. Previously visible only inside the sharing flow. Passed check-wheel-invite (144 pages), check-weighted-invite (18 pages), and Chrome main guide visibility and fit at alternating 360/768/1366 widths for 18 locales. Release pending.
+
+### 2027-01-01 · Wheel content release checks
+- Extended check-guide-examples.js to cover the 162 wheel pages, all share warnings, per-tool examples, menu limits and number direction. 126 guide + 162 wheel checks passed. In-memory AR range, EN meal and KO sharing regressions correctly failed. build-search-pages.js --check exited 0. Release pending.
+
+### 2027-01-01 · Preserve localized examples on rebuild
+- Extended the existing guide refresh path to fair draws, winner records and team sizes. Verified stale replacement and unchanged second pass in 54 pages without rewriting surrounding article text. Added stale-content cases to check-guide-examples.js; all 126 guides and 162 wheel checks passed. Release pending.
+
+### 2027-01-01 · QR handout to personal wheel instructions
+- Added an in-language link beside the tool-only QR privacy note to the wheel sharing instructions, without modifying exported QR content. check-kit passed 936 codes, 144 layouts, 18720 placements, 144 PDFs. Chrome followed 18/18 links to #wd-guide. Strict y >= 0 initially flagged fractional rounding in JA (-0.14 px); all offsets rounded to zero and KO/EN/JA hit tests reached the heading. Release pending.
+
+### 2027-01-01 · Guard handout QR destinations
+- Added checks for exactly one localized wheel instructions link, matching heading at its destination, and separation from QR data. Missing link and missing target both failed in isolated fixtures. check-kit passed 18 locales, 936 codes, 144 layouts, 18720 placements and 144 PDFs. Release pending.
+
+### 2027-01-01 · Reachable example disclosures
+- Measured 25px targets with zero separation on the team calculator in KO/EN/AR. Scoped the two new guide disclosures to a minimum 44px target with 12px separation. Chrome checked all 36 instances for size, focus outline, fit and Enter/Space open-close at alternating 360/768/1366 widths. Release pending.
+
+### 2027-01-01 · Stable first-render probability
+- Default 12 entries / 3 prizes with replacement showed 22.97% in the article then 22.975% after JavaScript ran. Matched the generator to existing calculator precision and formula. Chrome 18/18 confirmed exact localized text after changing draws to 2 then back to 3. Added independent initial odds check. Release pending.
+
+### 2027-01-01 · Compact team-size preview for large groups
+- At 320px and 125% text, 100 teams of 100 previously printed 597 characters in a 1243px result. Grouped repeated team sizes above ten teams with localized labels, preserving small lists and the previous order. Updated script versions and guide refresh. Chrome 18/18 checked 10000/100, 1001/100 (two groups 73–110px), invalid 23/100 and recovery to 23/4. Guide checks passed. Release pending.
+
+### 2027-01-01 · Regenerate QR guide links safely
+- Full build-search-pages --check exposed a missing base binding in the QR guide generator despite correct rendered files. Used prefix(lang) in the template. Added 18 in-memory regeneration cases to check-kit. Build check, kit and partner tests, git diff --check and validate-seo (1027 HTML, 57 complete language sets) passed. No deployment yet.
+
+### 2027-01-01 · Verify group summaries against one-by-one assignment
+- Compared the rendered team calculator with a separate round-robin counter in Chrome for 93 cases per locale (1674 cases). Added placeholder and calculator asset version assertions. Rejected both stale asset and repeated size token in memory. Release pending.
+
+### 2027-01-01 · Keep roster numbers across the team handoff
+- Print preview showed #4 and #1 for two identical names, but the balance checker relabeled those same students #6 and #12. Forward the original participant IDs only in the existing short-lived same-tab transfer to the balance checker. Verify ID shape and permutation, tolerate legacy payloads without IDs and keep bracket transfer free of ratings and ID arrays.
+- Added a failing unsorted-ID fixture, invalid IDs, legacy transfer, lock, swap and reimport checks. check-balance passed 1540 plans/93154 unlocked pairs, team editor and clipboard checks passed. Local Chrome 18/18 from team-generator at alternating 320/390/768/1366 CSS pixels: checked 12 synthetic members, print-media DOM with and without scores against preview, private default on reopen, consumed session data, name/number/score associations, locked team, swap and undo. Native print dialog intercepted; physical printer not tested. Release pending.
+
+### 2027-01-01 · Mobile balance score and lock controls
+- A 72px input on 320px screens cropped -1000000 and -987654.32 by 14 and 28px. Raised its minimum width to 108px and wrapped the existing 22px checkbox in a 44px or larger label. All 18 locales at 320px had zero clipping for -1000000, 1000000, -987654.32 and 999999.95, no page overflow, and exact lock/unlock via edge tap then Space. Very long names wrap. Before and after screenshots in ../reach/team-balance-{pre,post}-ko-320.png. Release pending.
+
+### 2027-01-01 · Shared localized team scores and A4 checks
+- Reproduced divergent ratings for the same cells: 1,250 became 1250 vs 1.25 in KO, 0,125 became 125 vs 0.125 in FR, and the balance worksheet rejected grouped decimals and Hindi/Thai digits. Added one shared score parser for the two tools, preserving per-tool bounds and scientific notation for balance only. A single ambiguous comma follows page decimal conventions, 0,125 stays fractional and ordinary dot decimals remain valid for round trips. Kept the percent display convention.
+- The two fixtures failed before the fix. Browser comparison passed for 18 localized TSV inputs on both tools. Added formatter round trips, catching and fixing an Arabic leading directional mark. Team clipboard, balance, editor, draw-start, scoreboard and guide checks passed.
+- Chrome A4 PDF from captured print DOM for 103 synthetic participants in KO/EN/AR produced 5 pages per run with 101 distinct test labels plus both duplicate rows. KO excluded all scores; EN/AR included all 103 on explicit opt-in. EN page regions visually checked. Native printer not tested. Release pending.
+
+### 2027-01-01 · Fix localized team locks and recover from Excel errors
+- Fullwidth, Hindi, Thai and Arabic 1 were rejected by the lock column even when accepted as scores. A typo there triggered unrelated team count advice. Normalize digits before strict flag validation. Invalid rows now identify the original spreadsheet row and field, keep both the pasted sheet and prior teams, and refocus the field with an accessible error.
+- Verified a failing fullwidth fixture first. Chrome in 18 languages at widths 320, 390, 768 and 1366 checked localized flags, 36 bad lock/score rows after a header and blank line, error clearance on edit, retry and 18 undo operations. Balance, clipboard, editor, guide regeneration and whitespace checks passed. Release pending.
+
+### 2027-01-01 · Keep unsupported transfers on the source roster
+- A rating of ±1,000,001 or a 301-character name opened an empty balance checker and lost the current view. Share eligibility checks with the worksheet. Before staging any roster or leaving the generator, report the original list number, field and supported range in the selected language. No name or score in the notice. Added short, field-specific hints in all 18 languages, also used for worksheet corrections.
+- New negative fixture first reproduced the invalid navigation. Chrome checked all 18 languages, 36 bad transfers with no writes or navigation, unchanged input/results and enabled exports, and 18 accepted transfers at 300 characters and ±1,000,000. Rechecked 36 worksheet errors and successful corrections with undo. Template check caught stylesheet order after an isolated refresh; restored the original order and confirmed build-search-pages --check, SEO (1027 HTML), git diff --check and KO/EN/AR smoke. No change to limits or original export eligibility. Release pending.
+
+### 2027-01-01 · Preserve a pasted draft when trying the balance example
+- At 360px, trying the sample erased the unapplied spreadsheet, reset its header checkbox and left no undo. Sample mode now keeps the sheet and header choice, including while locking, swapping or undoing. Only applying a valid import consumes the sheet.
+- Expanded the existing explanation in 18 languages. With a 90-point player locked, swap 80/55 and then 70/65 to get both averages to 70. An initial browser expectation of a final 3.33 gap after the first swap was wrong; the live tool found the second pair. Covered both pairs and the locked player in check-balance. Chrome verified the full sequence, original draft, apply, blank score and real zero at rotating 320/390/768/1366 widths in 18 locales.
+- Corrected the Korean suggestion that people with missing scores are randomly placed and replaced a generic paragraph in the other 17 articles. A worked 80, 60, blank example explains temporary imputation, explicit zero, the no-score fallback and the stricter existing-team worksheet. Browser confirmed 18/18 cases with the generator using 70 and preserving the blank on transfer. Release pending.
+
+### 2027-01-01 · Missing score notices and Traditional Chinese labels
+- Replaced ambiguous notices such as "1 participants" with count-safe explanations of the temporary score in all 18 languages. Matched the Korean fallback. Corrected Simplified Chinese in the zh-TW team navigation, live hints, result and copied labels. Check both static text and runtime messages and guard the versioned locale bundle.
+- Chrome tested 72 assignments in 18 languages: all blank, explicit zero, one missing and two missing. Verified original blanks in 18 subsequent worksheet handoffs, all seven corrected zh-TW first-view strings, no leftover placeholders and no horizontal overflow. Team editor, clipboard, balance, draft, draw-start, local search, build-search-pages --check, SEO (1027 HTML) and git diff --check passed. Release pending.
+
+### 2027-01-01 · Open a team-number wheel from the team-size calculator
+- Before: choosing five teams still linked to the blank home wheel with instructions for four letters. The existing team-order example now follows the chosen 2–100 teams via the built-in #wheel-1-N range, showing the exact numbers before opening a new tab. No roster, membership, score or participant count goes in the link. Invalid counts and one-team plans remove the link. Kept the wheel’s existing manual auto-exclusion switch and documented it in all 18 languages.
+- Added a failing default range assertion first. Chrome in 18 locales checked 2/4/5/8/12/100-team cases at 320–1366px, 90 invalid or single-team cases, correct language and roster in a separate tab without an opener, and original sheet intact. KO used the switch and three real spins with four teams, leaving exactly one. Guide, ticket (6000 ranges), partner, operations, ad placement, rebuild, SEO (1027 HTML), whitespace checks passed. Release pending.
+
+### 2027-01-01 · Protect browser printing of a completed team list
+- With the 12-person export preview open and scores off, browser Print produced three pages containing the raw roster, repeated controls and 17 occurrences of the test score suffix. The in-app print button had a separate path. Browser beforeprint now prepares the same full team list, with ratings and match scores only if explicitly selected in the currently open dialog. Closed dialogs cannot carry an opt-in into later prints. afterprint clears the temporary table.
+- Chrome A4 output with scores off now has one page, 12 rows and zero test scores. Twelve PDFs covered KO/EN/AR before opening, in preview without and with scores, and after closing. EN included all 103 records on five pages. RTL text extraction split hyphenated IDs; verified unique IDs and visually confirmed the rendered Arabic page. Also checked 90 print-event cases in 18 locales, including the button route. Added a Node fixture that rejected the old print path. No physical printer or operating-system dialog test. Release pending.
+
+### 2027-01-01 · Disambiguate names on team score entry
+- Six namesakes produced six identical match inputs, accessible names and Excel review captions. Shared the balance checker's row labels through TeamPlan. Match fields, the result list and positional paste review use the original list number for repeated names. Canonically equivalent Unicode spellings are recognized without changing the original cells. Names wrap rather than hiding the suffix; raw records, workbook names, IDs and scoring rules stay intact.
+- Added tests for composed and decomposed text, a literal suffix collision and reordered players. Chrome 18 locales checked six namesakes each, rejected an ambiguous two-column paste, reviewed and applied a three-score column, swapped members, compared all 108 raw preview rows and transferred to the balance checker. No horizontal overflow at the sampled 320/390/768/1366 widths. Release pending.
+
+### 2027-01-01 · Paste a team workbook back into the balance worksheet
+- A three-column export with numeric names silently mapped list numbers to names and the name 007 to a rating of 7. A five-column export was rejected. Recognize the generator’s own header in any of the 18 locales and keep the original row IDs, literal names and optional ratings. Match scores never count as ratings or locks. Repeated or invalid positions report the row and retain the source and previous teams. Ordinary headerless team/name/score/lock imports are unchanged.
+- Gave the header-row instructions and number error in every language. Added a failing fixture first, now passing 108 header variations (3/4/5 columns, header skip on/off, 18 languages). Chrome captured 36 generated Excel files in memory, verified ZIP integrity and parsed worksheet cells. All 54 TSV reimports into the live local form passed (18 unscored, 18 rated, 18 other-language headers); another 18 duplicate-ID cases preserved drafts and teams. No native Excel instance or real data used.
+- Team editor, clipboard, 1540 swap plans, scoreboard, guide exercises, drafts, draw entry, rebuild, SEO (1027 HTML) and diff checks passed. Pre-release production team-editor.js?v=c8ff71283a still matched 714ecd7dc and had no browser print guard. Release pending.
+
+### 2027-01-01 · Read the site's own translated spreadsheet labels
+- Before: the generator dropped ratings from Japanese, Spanish and Russian team exports (six variants). German and Russian examples lost scores, and Turkish İsim became an extra participant. Added the four missing score labels and folded the Turkish dotted I only in header matching. Participant spellings are unchanged.
+- New tests cover 72 example, team and balance sheet variants, including scoreless exports, leading-zero names and real zeros. Chrome pasted the on-page example plus both exported header formats in 18 locales (54 runs), then checked the team preview against the source names and ratings. Match scores and lock columns stayed separate. Editor, balance and clipboard tests passed. Release pending.
+
+### 2027-01-01 · Keep drafts off paper and separate repeated claim codes
+- Chrome print-to-PDF included raw unapplied spreadsheet values on the team, balance and winner-record pages. Scoped print rules now omit these inputs. The same three KO PDFs no longer contain any synthetic name, code or score markers.
+- Loading sample winners while typing or pasting erased the draft and its header choice, even after Undo. Disable the sample while text is present. On a rejected import, keep the spreadsheet, describe the error to assistive technology and focus the field. Mark duplicate codes by their original ledger row so prize, status and delete controls can be distinguished even within one draw.
+- Local Chrome in 18 languages checked sample and undo, disabled sample guard, invalid paste and correction, 162 distinct controls across repeated and unique codes, and 18 filtered print sheets showing only the chosen record with the draft intact. Record CLI (324 language pairs, 5184 wheel import paths), guide, team and whitespace checks passed. Release pending.
+
+### 2027-01-01 · What changes after a repeated name wins
+- The fairness guide explained A's first spin in A, A, B, C but did not show the second spin. Added a folded example in all 18 locales using the live remove-one and remove-all labels. The three remaining lists give 50%, about 33.3% or 0% for A next. No changes to draws, lists or tracking.
+- Verified the three actual KO wheel outcomes after A won in Chrome, including automatic exclusion and removing both A tickets. The new guide assertion first failed on the absent table. The keyboard and calculator checks covered all 18 pages and 54 layouts (320/768/1366px). Improved Korean wrapping after reviewing the 320px capture and checked 27 layouts again. Release pending.
+
+### 2027-01-01 · Keep Turkish and Arabic percentage cells in team scores
+- Reproduced with Chrome's localized 80%, 0%, 12.5% and −12.25%. Both languages lost all four scores in team preview and rejected row one in the balance sheet. The shared parser now accepts the Turkish leading percent sign after a sign, and Arabic direction marks around a percent suffix. This still uses the displayed points and leaves the decimal-point convention unchanged.
+- The new CLI fixture failed on Arabic 0% before the fix. Added 108 localized formatted cells and malformed cases including embedded direction marks and doubled percent signs. Chrome read 144 ratings in 18 languages across both tools and rejected 18 invalid pastes without losing the draft or an existing team lock. No real worksheet or account data. Release pending.
+
+### 2027-01-01 · Reopen saved team balance sheets with their locks
+- All 18 languages rejected their own four-column balance file as an invalid score on row 1 unless the header skip box was checked. The balance sheet now recognizes an exact localized team/name/score/lock heading on its own or across languages. Kept the team generator's separate column order and the manual header option. The paste hint explains which file keeps locks and which file omits match results.
+- Added a regression that initially failed on the KO header and tests for literal names, malformed lock values and original row numbers. In isolated Chrome, generated 18 Excel workbooks with a locked player, a swap and two namesakes, checked ZIP integrity and worksheet cells, then pasted the cells back via 36 local and cross-language imports. All 36 follow-up swaps and undos kept the lock and identities. All 18 invalid imports preserved the current teams and input and focused the error. 320 to 1366px. No native Excel session. Release pending.
+
+### 2027-01-01 · Undo an Excel paste without losing the source cells
+- At 320px the first balance paste had no undo, and the winner ledger erased the original 55 characters and header choice on undo. Keyboard focus landed on the document body on both add and undo. Balance and ledger now restore the input, header choice and previous rows together. An intervening draft takes priority. The one-step paste backup stays in the current page's memory, separate from language transfers and exports.
+- Winner entry now focuses the first new row after the input closes. Tab reaches that row's prize without forcing a mobile keyboard open. In Chrome across 18 languages and four sampled widths, checked 36 first pastes, 36 replacements, 36 newer drafts, 36 next edits, 36 checks for the ignored header in browser storage and 18 keyboard paths. Restored the original 55/54 characters in the two KO examples. Release pending.
+
+### 2027-01-01 · Keep the full prize status visible
+- Nine locales had a selected status wider than the filter in 16 of 162 Chrome layout checks. On Italian at 481px only “Nessuna ris…” fit a 120px column. Let the existing grid reserve the select's intrinsic width (165px in this case), keeping the single-column phone layout.
+- Verified 18 languages at 320/481/540/755/756/768/820/1024/1366px. No shortfall for any status, row selector or search hint, and no document overflow. Release pending.
+
+### 2027-01-01 · Point out mistyped ratings before team assignment
+- A two-column paste with “8O” and one intentionally empty cell counted two missing scores without identifying the typo. A recognized score heading now triggers a localized warning for nonempty, nonnumeric ratings. Both the form and the result identify the first affected list positions, never echoing raw input. Correcting the cell clears the warning. The mean used for team formation and blank export fields are unchanged.
+- Added a failing parser fixture for reordered blocks, empty names, accepted zeros, plain name grids and wheel transfers. In Chrome all 18 languages flagged position 2, showed the same result notice, left both missing values blank in Excel preview, and cleared the warning on correction. Checked four invalid cells, names-only input and mobile fit. Release pending.
+
+### 2027-01-01 · Preflight the localized wheel and clipboard release
+- A full rehearsal caught a stop at check-wheel-library.js for /number-wheel/. The old assertion searched for an uninterrupted string even after the numeric range gained a left-to-right bdi. The gate now checks one exact escaped paragraph including the range markup and still requires the probability heading. No change to workflow, publishing or page code.
+- Evaluated the same assertion against 36 real examples and 144 rejected in-memory mutations (missing, duplicated, script-only examples, incorrect direction or changed numbers). Library checks passed for 126 wheels, 504 sets and 18 widgets. Invite, weighted invite, social preview, preset and ad placement checks passed. No push was attempted during rehearsal.
+- Chrome combined a synthetic paste error, restoration by Ctrl+Z or the undo button, rating and match-score preview, and private printing in all 18 locales. All 216 preview rows returned with the scores intact and 216 print rows had no scores. Localized page, build consistency, guide, team, record, format and QR checks passed. No new URLs, advertising services or analytics changes.

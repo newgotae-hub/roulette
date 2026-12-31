@@ -51,7 +51,7 @@
 <meta property="og:title" content="Tính xác suất trúng thưởng và đặt quy tắc bốc thăm công bằng | Randomly Pick">
 <meta property="og:description" content="Bạn có nhiều phiếu? So sánh xác suất trúng ít nhất một lần và số lượt cần để đạt mục tiêu khi bỏ riêng hoặc trả lại phiếu đã rút.">
 <meta property="og:url" content="https://randomly-pick.com/vi/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Mỗi phiếu có cơ hội như nhau. Phép tính không áp dụng khi loại tất cả phiếu của người trúng.</p>
-<details id="odds-explanation"><summary>Ví dụ · 2 / 10</summary><p>Nếu bạn có 2 trong 10 phiếu và rút 3 lượt, xác suất trúng ít nhất một lần là khoảng 53,33% khi bỏ riêng phiếu đã rút và 48,8% khi trả lại phiếu.</p><p>Lấy 1 trừ xác suất trượt cả ba lượt. Khi bỏ riêng phiếu, ta có <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Khi trả lại phiếu, ta có <bdi dir="ltr">1 − (8/10)³</bdi>. Cả hai cách đều cho trung bình 0,6 lần trúng.</p></details>
+<details id="odds-explanation"><summary>Ví dụ · 2 / 10</summary><p>Nếu bạn có 2 trong 10 phiếu và rút 3 lượt, xác suất trúng ít nhất một lần là khoảng 53,33% khi bỏ riêng phiếu đã rút và 48,8% khi trả lại phiếu. Nếu lượt đầu rút trúng vé của người khác và bỏ vé đó ra, ở lượt hai bạn có 2 trong 9 vé. Nếu đặt vé đó lại, bạn vẫn có 2 trong 10 vé.</p><p>Lấy 1 trừ xác suất trượt cả ba lượt. Khi bỏ riêng phiếu, ta có <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>. Khi trả lại phiếu, ta có <bdi dir="ltr">1 − (8/10)³</bdi>. Cả hai cách đều cho trung bình 0,6 lần trúng.</p></details>
 <div class="odds-links"><a href="/vi/weighted-wheel/">Vòng quay có trọng số ↗</a><a href="/vi/luckydraw/">Tạo số ngẫu nhiên ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Áp dụng trong Randomly Pick như thế nào</h2>
       <p>Khi dùng vòng quay hoặc bộ chọn số, việc hiển thị đồng thời cài đặt đang bật và lịch sử đã lưu thường giúp tăng độ tin cậy.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Xác suất trúng ít nhất một lần</h2><p>Mỗi người có một vé. Các vé còn lại có cơ hội như nhau ở mỗi lượt. Nếu không được trúng lại thì số giải không được vượt quá số người tham gia.</p><div class="lab-fields"><label>Người tham gia<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Giải thưởng<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Loại người đã trúng<strong>25%</strong></div><div>Cho phép trúng lại<strong>22,97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Xác suất trúng ít nhất một lần</h2><p>Mỗi người có một vé. Các vé còn lại có cơ hội như nhau ở mỗi lượt. Nếu không được trúng lại thì số giải không được vượt quá số người tham gia.</p><div class="lab-fields"><label>Người tham gia<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Giải thưởng<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Loại người đã trúng<strong>25%</strong></div><div>Cho phép trúng lại<strong>22,975%</strong></div></div><details><summary>Nếu một tên xuất hiện hai lần thì sao?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>Ở lượt đầu, A có 50% cơ hội trúng nếu tính cả hai phiếu, hoặc khoảng 33,3% nếu mỗi tên chỉ tính một phiếu. Thêm số để phân biệt những người trùng tên.</p><table><caption>Có bốn vé và A trúng lượt đầu. Lượt tiếp theo thì sao?</caption><thead><tr><th scope="col">Sau lượt đầu</th><th scope="col">Vé còn lại</th><th scope="col">A trúng tiếp</th></tr></thead><tbody><tr><th scope="row">Giữ cả bốn vé</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">Chỉ loại vé vừa trúng</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3%</bdi></td></tr><tr><th scope="row">Xóa tất cả lượt mang tên này (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/vi/weighted-wheel/">Vòng quay tùy chỉnh tỉ lệ trúng</a><!--/guide-next-->

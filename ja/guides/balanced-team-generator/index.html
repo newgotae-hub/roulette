@@ -51,7 +51,7 @@
 <meta property="og:title" content="チームの戦力差チェックとメンバー交換 | Randomly Pick">
 <meta property="og:description" content="編成済みのチームの平均点や合計点を比べます。移動させない人を固定すると、残りのメンバーを1人ずつ交換して差を縮められるか分かります。">
 <meta property="og:url" content="https://randomly-pick.com/ja/guides/balanced-team-generator/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/team-balance.css?v=43a5f67279"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -61,8 +61,8 @@
 <div class="gp-bar"><h2 id="bal-title">チームの戦力差を確認</h2><a href="/ja/team-generator/">チーム分け ↗</a></div>
 <details id="bal-import" open>
 <summary>Excelから貼り付け</summary>
-<p id="bal-format">Excel からチーム、名前、得点の順に貼り付けます。4列目に1を入れると固定されます。適用すると下のチームを置き換えます。</p>
-<textarea id="bal-sheet" rows="4" aria-label="名簿" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<p id="bal-format">Excel からチーム、名前、得点の順に貼り付けます。4列目に1を入れると固定されます。適用すると下のチームを置き換えます。<br>Excelの見出し行も一緒に貼り付けてください。ここで保存した表は固定したメンバーも復元します。チーム分けの表からは名簿番号と振り分け用の得点を引き継ぎ、試合の得点は除きます。</p>
+<textarea id="bal-sheet" rows="4" aria-label="名簿" dir="auto" aria-describedby="bal-format bal-error" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
 <div class="gp-actions"><label><input type="checkbox" id="bal-skip">先頭行は見出し</label><button type="button" id="bal-paste">Excelから貼り付け</button><button type="button" id="bal-sample">例を試す</button><button type="button" id="bal-use" class="gp-primary">適用</button></div>
 </details>
 <p id="bal-error" role="alert" hidden></p>
@@ -80,13 +80,15 @@
 <a href="/ja/round-robin/">リーグ戦を作る</a>
 </div>
 </div>
-<p class="gp-tip">例ではAの平均は80点、Bは60点です。Aの90点の人とBの60点の人を交換すると、どちらも平均70点になります。</p><p>人数が違う場合、1人あたりを比べるなら平均、全員の得点を足す試合なら合計を選びます。候補は一度に1組だけなので、複数人の移動でさらに差が縮まることもあります。</p>
+<p class="gp-tip">例ではAの90点の人とBの60点の人を交換すると、両チームとも平均70点です。90点の人をAに残すなら、まずその人を固定します。80点と55点の人、次に70点と65点の人を入れ替えると、どちらも平均70点になります。</p><p>人数が違う場合、1人あたりを比べるなら平均、全員の得点を足す試合なら合計を選びます。候補は一度に1組だけなので、複数人の移動でさらに差が縮まることもあります。</p>
 </section>
-<script type="application/json" id="bal-copy">{"title":"チームの戦力差チェックとメンバー交換","intro":"編成済みのチームの平均点や合計点を比べます。移動させない人を固定すると、残りのメンバーを1人ずつ交換して差を縮められるか分かります。","send":"チームの戦力差を確認","team":"チーム","name":"名前","score":"得点","lock":"固定","mean":"チーム平均","sum":"チーム合計","gap":"最高と最低の差","offer":"交換候補","apply":"2人を交換","none":"1人ずつ交換しても今より差は縮まりません。","missing":"得点の確認が必要な人数","format":"Excel からチーム、名前、得点の順に貼り付けます。4列目に1を入れると固定されます。適用すると下のチームを置き換えます。","invalid":"2～12チーム、合計2～300人を入力してください。得点は空欄または−100万～100万の数値にします。","tip":"例ではAの平均は80点、Bは60点です。Aの90点の人とBの60点の人を交換すると、どちらも平均70点になります。","method":"人数が違う場合、1人あたりを比べるなら平均、全員の得点を足す試合なら合計を選びます。候補は一度に1組だけなので、複数人の移動でさらに差が縮まることもあります。","zero":"全チームが同じ値です。","blocked":"チームを移すにはブラウザでサイトのデータ保存を許可してください。"}</script>
+<script type="application/json" id="bal-copy">{"title":"チームの戦力差チェックとメンバー交換","intro":"編成済みのチームの平均点や合計点を比べます。移動させない人を固定すると、残りのメンバーを1人ずつ交換して差を縮められるか分かります。","send":"チームの戦力差を確認","team":"チーム","name":"名前","score":"得点","lock":"固定","mean":"チーム平均","sum":"チーム合計","gap":"最高と最低の差","offer":"交換候補","apply":"2人を交換","none":"1人ずつ交換しても今より差は縮まりません。","missing":"得点の確認が必要な人数","format":"Excel からチーム、名前、得点の順に貼り付けます。4列目に1を入れると固定されます。適用すると下のチームを置き換えます。","invalid":"2～12チーム、合計2～300人を入力してください。得点は空欄または−100万～100万の数値にします。","tip":"例ではAの90点の人とBの60点の人を交換すると、両チームとも平均70点です。90点の人をAに残すなら、まずその人を固定します。80点と55点の人、次に70点と65点の人を入れ替えると、どちらも平均70点になります。","method":"人数が違う場合、1人あたりを比べるなら平均、全員の得点を足す試合なら合計を選びます。候補は一度に1組だけなので、複数人の移動でさらに差が縮まることもあります。","zero":"全チームが同じ値です。","textRange":"1～300文字で入力してください。","scoreRange":"−100万から100万までの数値を入力するか、空欄にしてください。","sheetTip":"Excelの見出し行も一緒に貼り付けてください。ここで保存した表は固定したメンバーも復元します。チーム分けの表からは名簿番号と振り分け用の得点を引き継ぎ、試合の得点は除きます。","numberRule":"1～300の整数を重複しないように入力してください。","blocked":"チームを移すにはブラウザでサイトのデータ保存を許可してください。","sheetRow":"{n}行目","number":"名簿の番号","exportHeaders":[["팀","명단 번호","이름","점수","경기 점수"],["Team","List position","Name","Score","Match score"],["チーム","名簿の番号","名前","得点","試合の得点"],["队伍","名单序号","姓名","分数","比赛分数"],["隊伍","名單序號","姓名","分數","比賽分數"],["Equipo","N.º en la lista","Nombre","Puntos","Puntos del partido"],["Équipe","N° dans la liste","Nom","Score","Score du match"],["Team","Listenplatz","Name","Punkte","Spielpunkte"],["Time","Nº na lista","Nome","Pontos","Pontos da partida"],["टीम","सूची में क्रम","नाम","अंक","मैच के अंक"],["الفريق","الرقم في القائمة","الاسم","النقاط","نقاط المباراة"],["Команда","№ в списке","Имя","Баллы","Очки за игру"],["Tim","Nomor dalam daftar","Nama","Skor","Skor pertandingan"],["Takım","Liste sırası","Ad","Puan","Maç puanı"],["Squadra","N. in elenco","Nome","Punti","Punti della partita"],["Đội","Số thứ tự trong danh sách","Tên","Điểm","Điểm thi đấu"],["ทีม","ลำดับในรายชื่อ","ชื่อ","คะแนน","คะแนนการแข่งขัน"],["Team","Plek in de lijst","Naam","Score","Wedstrijdpunten"]],"balanceHeaders":[["팀","이름","점수","고정"],["Team","Name","Score","Lock"],["チーム","名前","得点","固定"],["队伍","姓名","分数","锁定"],["隊伍","姓名","分數","固定"],["Equipo","Nombre","Puntos","Fijar"],["Équipe","Nom","Score","Bloquer"],["Team","Name","Punkte","Fixieren"],["Time","Nome","Pontos","Fixar"],["टीम","नाम","अंक","लॉक"],["الفريق","الاسم","النقاط","تثبيت"],["Команда","Имя","Баллы","Закрепить"],["Tim","Nama","Skor","Kunci"],["Takım","Ad","Puan","Sabitle"],["Squadra","Nome","Punti","Blocca"],["Đội","Tên","Điểm","Cố định"],["ทีม","ชื่อ","คะแนน","ล็อก"],["Team","Naam","Score","Vastzetten"]]}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
-<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
+<script defer src="/assets/js/team-scores.js?v=942c391dd5"></script>
+<script defer src="/assets/js/team-plan.js?v=1f9dd3bc7c"></script>
+<script defer src="/assets/js/team-balance.js?v=747de2fdca"></script>
+<script defer src="/assets/js/pick-balance.js?v=46fee0ebf0"></script><!--/practice-panel-->
       <p>戦力差が活動の満足度を下げる場面ではバランス型チーム分けが有効ですが、入力する評価が今の状況に合っていることが前提です。</p>
 
       <h2>確認ポイント</h2>
@@ -96,11 +98,11 @@
         <li>バランス調整は偏りを減らす手段であり、完全な同戦力保証ではありません。</li>
       </ul>
 
-      <h2>Randomly Pick で使う時の見方</h2>
-      <p>見た目の演出よりロスターの公平感が重要なときは、チーム生成ツールを優先して使う方が説明しやすくなります。</p>
+      <h2 id="balance-missing">点数が不明なら、空欄と0点のどちらにする？</h2>
+      <p>不明な点数は空欄にします。3人のうち2人が80点と60点なら、チーム分けの際に限り、残る1人を平均の70点として計算します。0と入力すれば実際の0点として扱います。全員が空欄ならランダムに分けます。上のツールで既存チームの入れ替え案を出すには、全員の点数が必要です。</p>
 
-      <section class="guide-lab" data-lab="balanced-team-generator"><h2>班ごとの人数</h2><p>人数差が一人以内になるように分けます。実力差は考慮しません。</p><div class="lab-fields"><label>参加者数<input type="number" inputmode="numeric" required min="1" max="10000" value="23"></label><label>班の数<input type="number" inputmode="numeric" required min="1" max="100" value="4"></label></div><div class="lab-output" aria-live="polite"><div>班ごとの人数<strong>6 · 6 · 6 · 5</strong></div></div></section>
-      <script defer src="/assets/js/guide-examples.js"></script>
+      <section class="guide-lab" data-lab="balanced-team-generator" data-sizes="{size}人ずつ × {count}班"><h2>班ごとの人数</h2><p>人数差が一人以内になるように分けます。実力差は考慮しません。</p><div class="lab-fields"><label>参加者数<input type="number" inputmode="numeric" required min="1" max="10000" value="23"></label><label>班の数<input type="number" inputmode="numeric" required min="1" max="100" value="4"></label></div><div class="lab-output" aria-live="polite"><div>班ごとの人数<strong>6 · 6 · 6 · 5</strong></div></div><details><summary>発表する順番を決めるには？</summary><p>各チームに番号を付けます。新しいタブにチーム番号だけのルーレットが開きます。当選者の自動除外をオンにして、残りが1チームになるまで回してください。残ったチームが最後に発表します。</p><a data-team-order href="/ja/#wheel-1-4" target="_blank" rel="noopener">発表順を決める · <bdi dir="ltr">1–4</bdi></a></details></section>
+      <script defer src="/assets/js/guide-examples.js?v=9378abe962"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/ja/guides/tournament-format/">トーナメントと総当たり戦の所要時間は？</a>
         <a class="btn" href="/ja/bracket-maker/">トーナメント表作成</a>

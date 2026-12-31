@@ -109,10 +109,10 @@
     },
     "examples": [
       "쌀국수와 비빔밥 중 하나만 고르려면 두 메뉴만 남기세요. 자주 가는 식당도 한 줄에 하나씩 넣을 수 있습니다.",
-      "결석자를 표시하면 남은 학생만 룰렛에 올라갑니다. 늦게 온 학생의 체크를 풀어도 이미 뽑혀서 빠진 학생은 돌아오지 않습니다. 동명이인은 이름 옆에 번호를 붙여 주세요.",
-      "HEX나 RGB 값을 누르면 코드가 복사됩니다. 팔레트에서 마음에 드는 색을 고정하고 나머지만 다시 뽑아 보세요.",
-      "한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
-      "출제자만 화면을 보고 시간을 고르세요. 말없이 연기하거나 글자 없이 그림을 그립니다. ‘문제 보기’를 눌러 정답을 확인하세요. 먼저 맞힌 사람이 다음 문제를 냅니다."
+      "결석자를 표시하면 남은 학생만 룰렛에 올라갑니다. 늦게 온 학생의 체크를 풀어도 이미 뽑혀서 빠진 학생은 돌아오지 않습니다. 같은 이름은 함께 빠지므로 엑셀에서 지우-07, 지우-16처럼 번호까지 한 셀에 적어 주세요.",
+      "포스터에 쓸 색을 하나만 바꾸고 싶다면 나머지 네 색을 잠그고 다시 뽑으세요. 바뀐 색을 선택한 뒤 HEX나 RGB 값을 누르면 코드가 복사됩니다.",
+      "여행 후보가 세 나라라면 ‘나라 선택’에서 전체 해제한 뒤 KR, JP, BR을 하나씩 검색해 체크하세요. 적용하면 기존 명단과 추첨 기록이 바뀌므로 필요한 기록은 먼저 저장하세요. 한 사람이 국가 코드 두 글자를 읽으면 다른 사람이 나라 이름을 맞혀 보세요. 아래에서 대륙을 열어 정답을 확인할 수 있습니다.",
+      "첫 판은 30초 동안 말없이 연기하고, 다음 판은 60초 동안 글자 없이 그림을 그려 보세요. 출제자만 룰렛 결과를 읽고 시간을 눌러 문제를 가린 뒤 화면을 보여 주세요. 정답이 나오거나 시간이 끝나면 ‘문제 보기’를 누르세요."
     ],
     "presetPrivacy": "위에 표시된 목록이 열립니다. 직접 입력한 내용과 추첨 결과는 공유되지 않습니다.",
     "spectrum": [
@@ -132,11 +132,11 @@
     ],
     "numberGuide": [
       "숫자 룰렛 · 1~100 번호 뽑기와 제외 번호 설정",
-      "응모권이 007부터 035까지라면 두 번호를 그대로 입력하세요. 012와 020~022를 빼려면 제외할 번호에 012, 020-022를 적으세요. 29장 중 25장이 남습니다."
+      "응모권이 007부터 035까지라면 두 번호를 그대로 입력하세요. 012와 020~022를 빼려면 제외할 번호에 012, 020-022를 적으세요. 29장 중 25장이 남습니다. 첫 추첨에서 각 번호의 당첨 확률은 4%입니다. 당첨 번호를 빼면 다음에는 남은 24개 번호가 똑같이 한 칸씩 차지합니다."
     ],
     "binaryGuide": [
       "예 아니오 룰렛 · 두 가지 선택지 반반 뽑기",
-      "점심 메뉴가 두 개 남았다면 ‘예’와 ‘아니오’를 지우고 메뉴를 한 줄씩 적으세요. 같은 메뉴를 두 번 쓰면 중복 참여가 켜져 있을 때 그 메뉴가 뽑힐 확률은 3분의 2가 됩니다.",
+      "점심 메뉴 두 개를 반반으로 뽑으려면 ‘예’와 ‘아니오’ 대신 메뉴를 한 줄에 하나씩, 한 번만 적으세요. 중복 참여를 켜고 김밥, 김밥, 라면을 넣으면 김밥은 한 칸으로 보여도 당첨 확률은 3분의 2입니다.",
       "한 칸의 확률"
     ],
     "countryPicker": [
@@ -158,7 +158,7 @@
       "서로 다른 메뉴가 5개 이상 필요합니다. 목록에 더 넣거나 점심·저녁 중에서 고르세요.",
       "메뉴가 5개라 순서만 바꿀 수 있습니다. 하나 더 넣으면 하루만 바꿀 수 있습니다."
     ],
-    "weekExample": "‘5일 메뉴’에서는 월요일부터 금요일까지 겹치지 않게 뽑습니다. 수요일 점심만 바꾸려면 수요일 옆의 ‘바꾸기’를 누르세요.",
+    "weekExample": "서로 다른 메뉴가 5개면 순서만 바꿀 수 있어요. 하루만 바꾸려면 6개 이상 준비하세요. ‘5일 메뉴’에서는 월요일부터 금요일까지 겹치지 않게 뽑습니다. 수요일 점심만 바꾸려면 수요일 옆의 ‘바꾸기’를 누르세요.",
     "attendance": [
       "결석자",
       "결석한 학생을 선택하세요",
@@ -336,10 +336,10 @@
     },
     "examples": [
       "Deciding between tacos and ramen? Leave just those two lines. For a group meal, remove any dish someone can’t eat before spinning.",
-      "If a student arrives late, uncheck their name under Absent. Students already picked and removed stay out. Add a class number to distinguish students with the same name.",
-      "Select a HEX or RGB value to copy it. In the five-color palette, lock the colors you like and shuffle the rest.",
-      "Use the two-letter codes for a geography quiz. Have a friend read a code, guess the country, then open its continent below to check.",
-      "Only the player giving clues should see the spin. Act without speaking or draw without letters. Tap “Show prompt” to check the answer. The first person to guess takes the next turn."
+      "If a student arrives late, uncheck their name under Absent. Students already picked and removed stay out. Identical names are excluded together. In Excel, put the name and number in the same cell, as in Sam-07 and Sam-16.",
+      "Want to change just one color in a poster palette? Lock the other four and draw again. Select the new color and tap its HEX or RGB value to copy it.",
+      "To try a three-country travel shortlist, clear all selections in the country picker. Search for KR, JP and BR one at a time and tick each match. Save any results you need before applying a new list, which clears the draw history. Use the two-letter codes for a geography quiz. Have a friend read a code, guess the country, then open its continent below to check.",
+      "Try two rounds. Act without speaking for 30 seconds, then draw without letters for 60 seconds. Only the host reads each spin result. Tap the time to hide the prompt before showing the screen. Reveal it after a correct guess or when time runs out."
     ],
     "presetPrivacy": "The link opens the list shown above. Your edits and spin results stay private.",
     "spectrum": [
@@ -359,11 +359,11 @@
     ],
     "numberGuide": [
       "Random Number Wheel – Spin 1 to 100 or Set a Range",
-      "For tickets 007 through 035, type both endpoints with their leading zeros. Enter 012, 020-022 in the exclusions box to remove four tickets. That leaves 25 of the original 29."
+      "For tickets 007 through 035, type both endpoints with their leading zeros. Enter 012, 020-022 in the exclusions box to remove four tickets. That leaves 25 of the original 29. Each number has a 4% chance on the first spin. Remove the winner and the next spin has 24 equal slices."
     ],
     "binaryGuide": [
       "Yes or No Wheel – 50/50 Spinner with Optional Maybe",
-      "Choosing between two restaurants? Replace Yes and No with their names, one per line. If one appears twice and duplicates are on, it gets two of the three chances.",
+      "For a 50/50 lunch choice, replace Yes and No with two dishes, one per line. With duplicates enabled, enter Pizza, Pizza, Tacos. Pizza appears in one slice but has a 2 in 3 chance.",
       "Chance per choice"
     ],
     "countryPicker": [
@@ -385,7 +385,7 @@
       "Choose at least five different meals. Add more to your list or switch to lunch or dinner.",
       "All five meals are in use. Add a sixth to swap a single day."
     ],
-    "weekExample": "The 5-day menu picks a different meal for each weekday. If Wednesday’s lunch doesn’t work, swap just that day and keep the rest.",
+    "weekExample": "With five distinct meals, you can only shuffle the order. Add a sixth to swap just one day. The 5-day menu picks a different meal for each weekday. If Wednesday’s lunch doesn’t work, swap just that day and keep the rest.",
     "attendance": [
       "Absent",
       "Who’s absent?",
@@ -563,10 +563,10 @@
     },
     "examples": [
       "カレーかラーメンで迷ったら、2つだけ残して回します。グループで使うときは、食べられない料理を先に外してください。",
-      "遅れて来た人は「欠席者」でチェックを外すと抽選に加わります。すでに当たって外れた人は戻りません。同姓同名の人は出席番号で区別してください。",
-      "色名の横にあるHEXまたはRGBの値を押すとコピーできます。5色のパレットでは、好きな色を固定して残りの色だけを引き直せます。",
-      "2文字の国コードを読んで国名を当ててみましょう。下で大陸を開くと、国名とコードを照合できます。",
-      "出題者だけが画面を見て時間を選びます。声を出さずに演じるか、文字を使わずに絵を描きましょう。「お題を見る」で答え合わせ。最初に当てた人が次の出題者です。"
+      "遅れて来た人は「欠席者」でチェックを外すと抽選に加わります。すでに当たって外れた人は戻りません。同じ名前はまとめて除外されます。Excelでは、あおい-07、あおい-16のように名前と出席番号を同じセルに入力します。",
+      "ポスターの配色を1色だけ変えるには、ほかの4色を固定して引き直します。新しい色を選び、HEXまたはRGBの値を押すとコピーできます。",
+      "旅行先を3か国から選ぶなら、国の選択画面でいったんすべて解除し、KR、JP、BRを順に検索してチェックします。新しいリストを適用すると抽選履歴が消えるので、必要な結果は先に保存してください。 2文字の国コードを読んで国名を当ててみましょう。下で大陸を開くと、国名とコードを照合できます。",
+      "1回目は30秒間声を出さずに演じ、2回目は60秒間文字を使わずに絵を描きます。出題者だけが結果を読み、秒数を押してお題を隠してから画面を見せます。正解が出るか時間が切れたらお題を表示します。"
     ],
     "presetPrivacy": "上に表示されたリストが開きます。入力した内容や抽選結果は共有されません。",
     "spectrum": [
@@ -586,11 +586,11 @@
     ],
     "numberGuide": [
       "数字ルーレット｜1〜100の抽選・範囲指定と番号の除外",
-      "抽選券が007から035までなら、先頭の0を付けたまま入力します。除外する番号に「012, 020-022」と入れると、29枚から4枚を除いた25枚で抽選できます。"
+      "抽選券が007から035までなら、先頭の0を付けたまま入力します。除外する番号に「012, 020-022」と入れると、29枚から4枚を除いた25枚で抽選できます。 初回は各番号の当選確率が4%です。当選番号を除くと、次は残り24個の番号が同じ確率で選ばれます。"
     ],
     "binaryGuide": [
       "二択ルーレット｜はい・いいえを半々で抽選",
-      "昼食の候補が2つなら、「はい」「いいえ」を消して料理名を1行ずつ入力します。重複を許可したまま片方を2回書くと、その料理が当たる確率は3分の2になります。",
+      "昼食を半々の確率で選ぶなら、「はい」と「いいえ」の代わりに料理名を1行に1つずつ入力します。重複を許可してカレー、カレー、うどんと入れると、カレーは1区画でも当たる確率は3分の2です。",
       "各項目の確率"
     ],
     "countryPicker": [
@@ -612,7 +612,7 @@
       "メニューは5種類以上必要です。候補を増やすか、昼ご飯か晩ご飯を選んでください。",
       "候補が5種類の場合は並べ替えのみです。もう1種類加えると1日分だけ変更できます。"
     ],
-    "weekExample": "「5日分」を押すと、月曜から金曜まで違うメニューを選べます。水曜の昼ご飯だけ変えたいときは、水曜の横の「変更」を押してください。",
+    "weekExample": "料理が5種類なら、変えられるのは順番だけです。1日分だけ差し替えるには6種類以上用意してください。 「5日分」を押すと、月曜から金曜まで違うメニューを選べます。水曜の昼ご飯だけ変えたいときは、水曜の横の「変更」を押してください。",
     "attendance": [
       "欠席者",
       "欠席者を選んでください",
@@ -790,10 +790,10 @@
     },
     "examples": [
       "在牛肉面和炒饭之间拿不定主意？只留下这两行。和朋友一起吃时，先删掉有人不能吃的菜。",
-      "迟到的学生到校后，在“缺席”中取消勾选即可。已经抽中并移出的学生不会重新参加。遇到同名学生，请在姓名后加上学号。",
-      "点击 HEX 或 RGB 值即可复制。在五色调色板中，锁定喜欢的颜色，再随机生成其余颜色。",
-      "请朋友读出两位国家代码，试着猜出国名。展开下面各洲的列表就能核对答案。",
-      "只有出题的人看转盘。比划时不能说话，画画时不能写字。点“查看题目”核对答案，最先猜中的人出下一题。"
+      "迟到的学生到校后，在“缺席”中取消勾选即可。已经抽中并移出的学生不会重新参加。同名学生会被一起移除。在 Excel 里把姓名和学号写在同一个单元格中，例如小林-07 和小林-16。",
+      "想给海报只换一种颜色？锁定另外四种颜色，再抽一次。选中新颜色，点击 HEX 或 RGB 数值即可复制。",
+      "想从三个国家中选出旅行目的地？在国家选择窗口取消全选，依次搜索 KR、JP 和 BR 并逐一勾选。应用新名单会清空抽取记录，请先保存需要的结果。 请朋友读出两位国家代码，试着猜出国名。展开下面各洲的列表就能核对答案。",
+      "第一轮用30秒做动作，不能说话。第二轮用60秒画画，不能写字。每轮只有出题人看转盘结果，点选时长隐藏题目后再展示屏幕。猜对或时间到后再揭晓题目。"
     ],
     "presetPrivacy": "链接会打开上方所示的列表。你输入的内容和抽奖结果不会分享给他人。",
     "spectrum": [
@@ -813,11 +813,11 @@
     ],
     "numberGuide": [
       "随机数字转盘｜1 到 100 抽号、自定义范围和排除号码",
-      "有 007 到 035 的抽奖券时，起止编号都要保留前面的零。在排除栏输入 012, 020-022，可去掉 4 张，从剩余的 25 张中抽取。"
+      "有 007 到 035 的抽奖券时，起止编号都要保留前面的零。在排除栏输入 012, 020-022，可去掉 4 张，从剩余的 25 张中抽取。 第一次抽取时，每个号码的中奖概率为4%。移除中奖号码后，下一轮剩下的24个号码机会相同。"
     ],
     "binaryGuide": [
       "二选一转盘｜随机选是或否，各占一半",
-      "午餐在两家店之间选不定时，把“是”和“否”换成店名，每行写一家。如果允许重复且其中一家写了两次，它被抽中的概率就会变成三分之二。",
+      "午餐二选一时，把“是”和“否”换成两道菜，每行写一道，各写一次。允许重复时，输入饺子、饺子、面条，饺子虽然只占一格，抽中的概率却是三分之二。",
       "每项概率"
     ],
     "countryPicker": [
@@ -839,7 +839,7 @@
       "至少需要5种不同的菜。请添加更多菜品，或选择午餐或晚餐。",
       "5种菜都已排好，只能调整顺序。再加一种就能单独换一天。"
     ],
-    "weekExample": "点击“五天菜单”，为周一到周五各抽一道不同的菜。只想换周三的午餐时，点击周三旁边的“换一个”。",
+    "weekExample": "只有5种不同的菜时，只能调整顺序。想单独换一天的菜，至少要有6种。 点击“五天菜单”，为周一到周五各抽一道不同的菜。只想换周三的午餐时，点击周三旁边的“换一个”。",
     "attendance": [
       "缺席",
       "勾选缺席的学生",
@@ -1017,10 +1017,10 @@
     },
     "examples": [
       "牛肉麵和滷肉飯選不出來？只留下這兩行。大家一起吃飯時，先刪掉有人不能吃的餐點。",
-      "遲到的學生到班後，在「缺席」中取消勾選即可。已經抽中並移出的學生不會再加入。有同名的學生時，請在姓名後加上座號。",
-      "點選 HEX 或 RGB 值即可複製。在五色調色盤中鎖定喜歡的顏色，就能只重抽其他顏色。",
-      "請朋友念出兩個字母的國家代碼，試著猜出國名。展開下方各洲的清單就能對答案。",
-      "只有出題的人看轉盤。比手畫腳時不能說話，畫圖時不能寫字。按「查看題目」核對答案，最先猜中的人出下一題。"
+      "遲到的學生到班後，在「缺席」中取消勾選即可。已經抽中並移出的學生不會再加入。同名的學生會一起被排除。在 Excel 中將姓名和座號填入同一個儲存格，例如小林-07 和小林-16。",
+      "想替海報換掉其中一種顏色？鎖定其他四種顏色，再抽一次。選取新顏色，點選 HEX 或 RGB 數值即可複製。",
+      "想從三個國家中選出旅遊目的地？在國家選擇視窗取消全選，依序搜尋 KR、JP 和 BR 並逐一勾選。套用新名單會清除抽選紀錄，請先儲存需要的結果。 請朋友念出兩個字母的國家代碼，試著猜出國名。展開下方各洲的清單就能對答案。",
+      "第一輪用30秒比動作，不能說話。第二輪用60秒畫圖，不能寫字。每輪只有出題者看轉盤結果，點選秒數隱藏題目後再展示畫面。猜對或時間到後再揭曉題目。"
     ],
     "presetPrivacy": "連結會開啟上方顯示的清單。你輸入的內容和抽籤結果不會分享給他人。",
     "spectrum": [
@@ -1040,11 +1040,11 @@
     ],
     "numberGuide": [
       "隨機數字轉盤｜1 到 100 抽號、自訂範圍與排除號碼",
-      "抽獎券從 007 到 035 時，請保留開頭的零。排除欄填入 012, 020-022，就會從 29 張中扣掉 4 張，剩下 25 張可抽。"
+      "抽獎券從 007 到 035 時，請保留開頭的零。排除欄填入 012, 020-022，就會從 29 張中扣掉 4 張，剩下 25 張可抽。 第一次抽取時，每個號碼的中獎機率為4%。移除中獎號碼後，下一輪剩下的24個號碼機會相同。"
     ],
     "binaryGuide": [
       "二選一轉盤｜隨機選是或否，機率各半",
-      "午餐有兩家店可選時，把「是」和「否」改成店名，一行一家。若允許重複，而且其中一家寫了兩次，它被抽中的機率就會變成三分之二。",
+      "午餐二選一時，把「是」和「否」換成兩道菜，每行一道，各寫一次。允許重複時，輸入水餃、水餃、牛肉麵，水餃雖然只有一格，抽中的機率卻是三分之二。",
       "各項機率"
     ],
     "countryPicker": [
@@ -1066,7 +1066,7 @@
       "至少要有 5 道不同的菜。請新增餐點，或選擇午餐或晚餐。",
       "5 道菜都已排入，只能調整順序。再加一道就能單獨更換一天。"
     ],
-    "weekExample": "點選「五天菜單」，週一到週五每天都能抽到不同的餐點。只想換週三的午餐，就按週三旁的「換一道」。",
+    "weekExample": "只有5種不同的菜色時，只能調整順序。想單獨換一天的菜，至少要有6種。 點選「五天菜單」，週一到週五每天都能抽到不同的餐點。只想換週三的午餐，就按週三旁的「換一道」。",
     "attendance": [
       "缺席",
       "勾選缺席的學生",
@@ -1244,10 +1244,10 @@
     },
     "examples": [
       "¿Tacos o pasta? Deja solo esas dos líneas. Si coméis en grupo, quita antes los platos que alguien no pueda comer.",
-      "Si alguien llega tarde, desmarca su nombre en Ausentes. Quienes ya salieron y quedaron fuera no vuelven a entrar. Añade un número si hay dos estudiantes con el mismo nombre.",
-      "Pulsa un valor HEX o RGB para copiarlo. En la paleta de cinco colores, bloquea los que te gusten y vuelve a sortear los demás.",
-      "Pide a alguien que lea un código de dos letras y adivina el país. Abre la lista del continente para comprobarlo.",
-      "Solo quien da las pistas mira la ruleta. Haz mímica sin hablar o dibuja sin usar letras. Pulsa «Ver pista» para comprobar la respuesta. Quien acierte primero gira la ruleta."
+      "Si alguien llega tarde, desmarca su nombre en Ausentes. Quienes ya salieron y quedaron fuera no vuelven a entrar. Los nombres idénticos se excluyen juntos. En Excel, escribe el nombre y el número en la misma celda, como Alex-07 y Alex-16.",
+      "Para cambiar un solo color del cartel, bloquea los otros cuatro y vuelve a sortear. Selecciona el nuevo color y pulsa su valor HEX o RGB para copiarlo.",
+      "Para elegir entre tres destinos, desmarca todos los países. Busca KR, JP y BR uno por uno y marca cada resultado. Guarda los resultados que necesites antes de aplicar la nueva lista, ya que se borrará el historial. Pide a alguien que lea un código de dos letras y adivina el país. Abre la lista del continente para comprobarlo.",
+      "Primera ronda, 30 segundos de mímica sin hablar. Segunda, 60 segundos para dibujar sin letras. Solo quien da las pistas lee el resultado y pulsa el tiempo para ocultarlo antes de mostrar la pantalla. Revela la palabra cuando alguien acierte o se acabe el tiempo."
     ],
     "presetPrivacy": "El enlace abre la lista indicada arriba. No se comparten tus cambios ni los resultados.",
     "spectrum": [
@@ -1267,11 +1267,11 @@
     ],
     "numberGuide": [
       "Ruleta de números del 1 al 100 con rango personalizado",
-      "Para sortear boletos del 007 al 035, escribe ambos números con los ceros iniciales. Si excluyes 012, 020-022, quitas cuatro boletos y quedan 25 de los 29 originales."
+      "Para sortear boletos del 007 al 035, escribe ambos números con los ceros iniciales. Si excluyes 012, 020-022, quitas cuatro boletos y quedan 25 de los 29 originales. Cada número tiene un 4 % de probabilidad de salir en el primer giro. Si retiras el ganador, quedan 24 sectores iguales para el siguiente giro."
     ],
     "binaryGuide": [
       "Ruleta de sí o no al 50 % con opción de «Tal vez»",
-      "Si dudas entre dos restaurantes, sustituye Sí y No por sus nombres, uno por línea. Si permites duplicados y escribes uno dos veces, tendrá dos de las tres oportunidades.",
+      "Para decidir la comida al 50 %, sustituye Sí y No por dos platos, uno por línea. Si admites duplicados y escribes Pizza, Pizza, Tacos, la pizza ocupa un solo sector, pero tiene 2 de 3 posibilidades de salir.",
       "Probabilidad por opción"
     ],
     "countryPicker": [
@@ -1293,7 +1293,7 @@
       "Necesitas al menos cinco platos distintos. Añade más a la lista o elige almuerzo o cena.",
       "Los cinco platos ya están en el menú. Añade un sexto para cambiar solo un día."
     ],
-    "weekExample": "Pulsa «5 días» para preparar un menú de lunes a viernes sin repetir platos. Si quieres cambiar solo la comida del miércoles, pulsa «Cambiar» en esa fila.",
+    "weekExample": "Con cinco platos distintos solo puedes cambiar el orden. Añade un sexto para cambiar un solo día. Pulsa «5 días» para preparar un menú de lunes a viernes sin repetir platos. Si quieres cambiar solo la comida del miércoles, pulsa «Cambiar» en esa fila.",
     "attendance": [
       "Ausentes",
       "¿Quién ha faltado?",
@@ -1471,10 +1471,10 @@
     },
     "examples": [
       "Vous hésitez entre une quiche et des pâtes ? Gardez ces deux lignes. Pour un repas à plusieurs, retirez les plats que certains ne peuvent pas manger.",
-      "Si un élève arrive en retard, décochez son nom dans Absents. Les élèves déjà tirés au sort et retirés restent hors du tirage. Ajoutez un numéro pour distinguer les homonymes.",
-      "Touchez une valeur HEX ou RGB pour la copier. Dans la palette de cinq couleurs, verrouillez celles qui vous plaisent et tirez les autres au sort.",
-      "Demandez à un ami de lire un code à deux lettres et devinez le pays. Dépliez le continent pour vérifier la réponse.",
-      "Seule la personne qui fait deviner regarde la roue. Mimez sans parler ou dessinez sans lettres. Touchez « Voir le sujet » pour vérifier la réponse. La première personne qui trouve prend la main."
+      "Si un élève arrive en retard, décochez son nom dans Absents. Les élèves déjà tirés au sort et retirés restent hors du tirage. Les noms identiques sont exclus ensemble. Dans Excel, saisissez le nom et le numéro dans la même cellule, par exemple Camille-07 et Camille-16.",
+      "Pour changer une seule couleur de votre affiche, verrouillez les quatre autres et relancez le tirage. Sélectionnez la nouvelle couleur et touchez sa valeur HEX ou RGB pour la copier.",
+      "Pour choisir entre trois destinations, décochez tous les pays. Recherchez KR, JP et BR un par un et cochez chaque pays. Enregistrez les résultats à conserver avant d’appliquer la nouvelle liste, car elle efface l’historique. Demandez à un ami de lire un code à deux lettres et devinez le pays. Dépliez le continent pour vérifier la réponse.",
+      "Au premier tour, mimez sans parler pendant 30 secondes. Au second, dessinez sans lettres pendant 60 secondes. Seule la personne qui fait deviner lit le résultat et touche la durée pour le masquer avant de montrer l’écran. Révélez le mot dès qu’il est deviné ou que le temps est écoulé."
     ],
     "presetPrivacy": "Le lien ouvre la liste indiquée ci-dessus. Vos modifications et les résultats restent privés.",
     "spectrum": [
@@ -1494,11 +1494,11 @@
     ],
     "numberGuide": [
       "Roue des nombres de 1 à 100 avec numéros à exclure",
-      "Pour des billets allant de 007 à 035, gardez les zéros au début. Saisissez 012, 020-022 dans le champ des exclusions. Il reste 25 billets sur 29."
+      "Pour des billets allant de 007 à 035, gardez les zéros au début. Saisissez 012, 020-022 dans le champ des exclusions. Il reste 25 billets sur 29. Chaque numéro a 4 % de chances de sortir au premier tour. Retirez le gagnant et la roue se divise en 24 parts égales au tour suivant."
     ],
     "binaryGuide": [
       "Roue oui ou non à 50/50 avec option « Peut-être »",
-      "Vous hésitez entre deux restaurants ? Remplacez Oui et Non par leurs noms, un par ligne. Si les doublons sont autorisés, le nom inscrit deux fois aura deux chances sur trois de sortir.",
+      "Pour un déjeuner à chances égales, remplacez Oui et Non par deux plats, un par ligne. Si les doublons sont autorisés, saisissez Pizza, Pizza, Salade. La pizza occupe une seule case mais a deux chances sur trois de sortir.",
       "Chance par choix"
     ],
     "countryPicker": [
@@ -1520,7 +1520,7 @@
       "Il faut au moins cinq plats différents. Ajoutez des plats ou choisissez le déjeuner ou le dîner.",
       "Les cinq plats sont déjà au menu. Ajoutez-en un sixième pour pouvoir changer un seul jour."
     ],
-    "weekExample": "Avec « 5 jours », tirez un plat différent pour chaque jour de la semaine, du lundi au vendredi. Pour remplacer le déjeuner du mercredi, cliquez sur « Changer » sur sa ligne.",
+    "weekExample": "Avec cinq plats différents, seul l’ordre peut changer. Ajoutez un sixième plat pour remplacer le menu d’une seule journée. Avec « 5 jours », tirez un plat différent pour chaque jour de la semaine, du lundi au vendredi. Pour remplacer le déjeuner du mercredi, cliquez sur « Changer » sur sa ligne.",
     "attendance": [
       "Absents",
       "Qui est absent ?",
@@ -1698,10 +1698,10 @@
     },
     "examples": [
       "Döner oder Pasta? Lass nur diese beiden Zeilen stehen. Wenn ihr zusammen esst, streicht vorher alle Gerichte, die jemand nicht essen kann.",
-      "Wer später kommt, kann über „Fehlende“ wieder teilnehmen. Entferne dazu das Häkchen. Bereits gezogene und entfernte Namen bleiben draußen. Unterscheide gleiche Namen mit einer Nummer.",
-      "Tippe auf einen HEX- oder RGB-Wert, um ihn zu kopieren. In der Palette kannst du einzelne Farben fixieren und die anderen neu mischen.",
-      "Lass dir einen Ländercode mit zwei Buchstaben vorlesen und rate das Land. Klappe den Kontinent auf, um die Antwort zu prüfen.",
-      "Nur wer den Begriff darstellt, schaut auf das Rad. Spielt ohne Worte oder zeichnet ohne Buchstaben. Mit „Begriff zeigen“ löst ihr auf. Wer zuerst richtig rät, dreht als Nächstes."
+      "Wer später kommt, kann über „Fehlende“ wieder teilnehmen. Entferne dazu das Häkchen. Bereits gezogene und entfernte Namen bleiben draußen. Gleiche Namen werden zusammen ausgeschlossen. Trage in Excel Name und Nummer in dieselbe Zelle ein, etwa Kim-07 und Kim-16.",
+      "Du willst nur eine Farbe für dein Plakat ändern? Sperre die übrigen vier und ziehe erneut. Wähle die neue Farbe aus und tippe zum Kopieren auf den HEX- oder RGB-Wert.",
+      "Für drei Reiseziele hebe zuerst die Auswahl aller Länder auf. Suche nacheinander nach KR, JP und BR und setze jeweils ein Häkchen. Speichere wichtige Ergebnisse vorher, denn die neue Liste löscht den Verlauf. Lass dir einen Ländercode mit zwei Buchstaben vorlesen und rate das Land. Klappe den Kontinent auf, um die Antwort zu prüfen.",
+      "In der ersten Runde hast du 30 Sekunden für eine Pantomime, in der zweiten 60 Sekunden zum Zeichnen ohne Buchstaben. Lies den Begriff allein und tippe auf die Zeit, um ihn vor dem Zeigen des Bildschirms zu verbergen. Decke ihn auf, wenn jemand richtig rät oder die Zeit abläuft."
     ],
     "presetPrivacy": "Der Link öffnet die oben genannte Liste. Deine Änderungen und Ergebnisse bleiben privat.",
     "spectrum": [
@@ -1721,11 +1721,11 @@
     ],
     "numberGuide": [
       "Zahlen-Glücksrad von 1 bis 100 mit freiem Zahlenbereich",
-      "Für Lose von 007 bis 035 gibst du die Nullen am Anfang mit ein. Trage 012, 020-022 als Ausnahmen ein. Damit entfallen vier der 29 Lose und 25 bleiben im Rad."
+      "Für Lose von 007 bis 035 gibst du die Nullen am Anfang mit ein. Trage 012, 020-022 als Ausnahmen ein. Damit entfallen vier der 29 Lose und 25 bleiben im Rad. Beim ersten Dreh hat jede Nummer eine Chance von 4 %. Entfernst du die Gewinnnummer, bleiben für den nächsten Dreh 24 gleich große Felder."
     ],
     "binaryGuide": [
       "Ja-Nein-Glücksrad mit gleichen Chancen und „Vielleicht“",
-      "Zwei Lokale stehen zur Wahl? Ersetze Ja und Nein durch die Namen, einen pro Zeile. Sind doppelte Einträge erlaubt, bekommt ein zweimal genanntes Lokal zwei der drei Chancen.",
+      "Ersetze Ja und Nein durch zwei Gerichte, jedes einmal in einer eigenen Zeile. So stehen die Chancen 50 zu 50. Sind Doppeleinträge erlaubt, hat Pizza bei Pizza, Pizza, Pasta trotz nur eines Feldes eine Chance von zwei Dritteln.",
       "Chance pro Eintrag"
     ],
     "countryPicker": [
@@ -1747,7 +1747,7 @@
       "Du brauchst mindestens fünf verschiedene Gerichte. Ergänze die Liste oder wähle Mittagessen oder Abendessen.",
       "Alle fünf Gerichte sind vergeben. Mit einem sechsten kannst du einen einzelnen Tag ändern."
     ],
-    "weekExample": "Mit „5 Tage“ bekommt jeder Wochentag von Montag bis Freitag ein anderes Gericht. Passt das Essen am Mittwoch nicht, wähle in dieser Zeile „Tauschen“.",
+    "weekExample": "Bei fünf verschiedenen Gerichten lässt sich nur die Reihenfolge ändern. Mit einem sechsten kannst du ein einzelnes Gericht ersetzen. Mit „5 Tage“ bekommt jeder Wochentag von Montag bis Freitag ein anderes Gericht. Passt das Essen am Mittwoch nicht, wähle in dieser Zeile „Tauschen“.",
     "attendance": [
       "Fehlende",
       "Wer fehlt heute?",
@@ -1925,10 +1925,10 @@
     },
     "examples": [
       "Feijoada ou macarrão? Deixe só essas duas linhas. Para comer em grupo, tire antes os pratos que alguém não pode comer.",
-      "Se alguém chegar atrasado, desmarque o nome em Ausentes. Quem já foi sorteado e retirado continua fora. Diferencie alunos com o mesmo nome pelo número da chamada.",
-      "Toque em um valor HEX ou RGB para copiá-lo. Na paleta de cinco cores, fixe as suas favoritas e sorteie apenas as outras.",
-      "Peça a alguém que leia um código de duas letras e adivinhe o país. Abra a lista do continente para conferir.",
-      "Só quem vai dar a pista olha a roleta. Faça mímica sem falar ou desenhe sem usar letras. Toque em “Ver tema” para conferir a resposta. Quem acertar primeiro gira a roleta."
+      "Se alguém chegar atrasado, desmarque o nome em Ausentes. Quem já foi sorteado e retirado continua fora. Nomes idênticos são excluídos juntos. No Excel, escreva o nome e o número da chamada na mesma célula, como Dani-07 e Dani-16.",
+      "Para mudar só uma cor do cartaz, bloqueie as outras quatro e sorteie de novo. Selecione a nova cor e toque no valor HEX ou RGB para copiá-lo.",
+      "Para escolher entre três destinos, desmarque todos os países. Pesquise KR, JP e BR um de cada vez e marque cada resultado. Salve os resultados importantes antes de aplicar a nova lista, pois o histórico será apagado. Peça a alguém que leia um código de duas letras e adivinhe o país. Abra a lista do continente para conferir.",
+      "Na primeira rodada, faça mímica por 30 segundos sem falar. Na segunda, desenhe por 60 segundos sem usar letras. Só quem dá as pistas lê o resultado e toca no tempo para escondê-lo antes de mostrar a tela. Revele a resposta quando alguém acertar ou o tempo acabar."
     ],
     "presetPrivacy": "O link abre a lista indicada acima. Suas alterações e os resultados ficam só com você.",
     "spectrum": [
@@ -1948,11 +1948,11 @@
     ],
     "numberGuide": [
       "Roleta de números de 1 a 100 com intervalo personalizado",
-      "Para bilhetes de 007 a 035, mantenha os zeros à esquerda. Digite 012, 020-022 no campo de exclusões para retirar quatro bilhetes. Sobram 25 dos 29 iniciais."
+      "Para bilhetes de 007 a 035, mantenha os zeros à esquerda. Digite 012, 020-022 no campo de exclusões para retirar quatro bilhetes. Sobram 25 dos 29 iniciais. Cada número tem 4% de chance no primeiro giro. Se retirar o número sorteado, a roleta fica com 24 setores iguais para o próximo giro."
     ],
     "binaryGuide": [
       "Roleta sim ou não com 50% de chance para cada opção",
-      "Em dúvida entre dois restaurantes? Troque Sim e Não pelos nomes, um por linha. Se as repetições estiverem ativadas, o nome que aparecer duas vezes terá duas chances em três.",
+      "Para escolher o almoço com chances iguais, troque Sim e Não por dois pratos, um por linha. Com repetições permitidas, digite Pizza, Pizza, Lasanha. A pizza ocupa uma única fatia, mas tem 2 chances em 3 de sair.",
       "Chance por opção"
     ],
     "countryPicker": [
@@ -1974,7 +1974,7 @@
       "Escolha pelo menos cinco pratos diferentes. Adicione opções ou selecione almoço ou jantar.",
       "Os cinco pratos já estão no cardápio. Adicione mais um para trocar só um dia."
     ],
-    "weekExample": "Em “5 dias”, sorteie um prato diferente para cada dia de segunda a sexta. Para mudar apenas o almoço de quarta, toque em “Trocar” nessa linha.",
+    "weekExample": "Com cinco pratos diferentes, só dá para mudar a ordem. Adicione um sexto para trocar o prato de um único dia. Em “5 dias”, sorteie um prato diferente para cada dia de segunda a sexta. Para mudar apenas o almoço de quarta, toque em “Trocar” nessa linha.",
     "attendance": [
       "Ausentes",
       "Quem faltou?",
@@ -2152,10 +2152,10 @@
     },
     "examples": [
       "Pasta o pizza? Lascia solo queste due righe. Se mangiate insieme, togli prima i piatti che qualcuno non può mangiare.",
-      "Se qualcuno arriva in ritardo, togli la spunta al suo nome in Assenti. Chi è già stato estratto e rimosso resta fuori. Aggiungi il numero di registro per distinguere gli omonimi.",
-      "Tocca un valore HEX o RGB per copiarlo. Nella tavolozza di cinque colori, blocca quelli che preferisci ed estrai di nuovo gli altri.",
-      "Fatti leggere un codice di due lettere e indovina il paese. Apri la lista del continente per controllare la risposta.",
-      "Solo chi dà gli indizi guarda la ruota. Mima senza parlare o disegna senza lettere. Tocca «Mostra il tema» per controllare la risposta. Chi indovina per primo gira la ruota."
+      "Se qualcuno arriva in ritardo, togli la spunta al suo nome in Assenti. Chi è già stato estratto e rimosso resta fuori. I nomi identici vengono esclusi insieme. In Excel scrivi nome e numero di registro nella stessa cella, ad esempio Luca-07 e Luca-16.",
+      "Per cambiare un solo colore del poster, blocca gli altri quattro e ripeti l’estrazione. Seleziona il nuovo colore e tocca il valore HEX o RGB per copiarlo.",
+      "Per scegliere fra tre mete, deseleziona tutti i paesi. Cerca KR, JP e BR uno alla volta e spunta ciascun risultato. Salva i risultati che ti servono prima di applicare la nuova lista, perché la cronologia verrà cancellata. Fatti leggere un codice di due lettere e indovina il paese. Apri la lista del continente per controllare la risposta.",
+      "Nel primo turno mima senza parlare per 30 secondi. Nel secondo disegna per 60 secondi senza lettere. Solo chi dà gli indizi legge il risultato e tocca la durata per nasconderlo prima di mostrare lo schermo. Svela la risposta quando qualcuno indovina o scade il tempo."
     ],
     "presetPrivacy": "Il link apre l’elenco indicato sopra. Le modifiche e i risultati restano privati.",
     "spectrum": [
@@ -2175,11 +2175,11 @@
     ],
     "numberGuide": [
       "Ruota dei numeri da 1 a 100 con intervallo personalizzato",
-      "Per i biglietti da 007 a 035, mantieni gli zeri iniziali. Scrivi 012, 020-022 tra le esclusioni. Togli così quattro biglietti e ne rimangono 25 su 29."
+      "Per i biglietti da 007 a 035, mantieni gli zeri iniziali. Scrivi 012, 020-022 tra le esclusioni. Togli così quattro biglietti e ne rimangono 25 su 29. Ogni numero ha il 4% di probabilità di uscire al primo giro. Se togli il numero estratto, al giro successivo restano 24 spicchi uguali."
     ],
     "binaryGuide": [
       "Ruota del sì o no al 50% con opzione «Forse»",
-      "Hai due ristoranti in mente? Sostituisci Sì e No con i nomi, uno per riga. Se ammetti i duplicati, il ristorante scritto due volte avrà due probabilità su tre di uscire.",
+      "Per scegliere il pranzo al 50%, sostituisci Sì e No con due piatti, uno per riga. Con i duplicati attivi, inserisci Pizza, Pizza, Pasta. La pizza occupa un solo spicchio ma ha 2 probabilità su 3 di uscire.",
       "Probabilità per voce"
     ],
     "countryPicker": [
@@ -2201,7 +2201,7 @@
       "Servono almeno cinque piatti diversi. Aggiungi altri piatti o scegli il pranzo o la cena.",
       "Tutti e cinque i piatti sono già in menù. Aggiungine un sesto per cambiare un solo giorno."
     ],
-    "weekExample": "Scegli «5 giorni» per estrarre cinque piatti diversi, uno per ogni giorno da lunedì a venerdì. Per sostituire solo il pranzo di mercoledì premi «Cambia» sulla sua riga.",
+    "weekExample": "Con cinque piatti diversi puoi solo cambiare l’ordine. Aggiungi un sesto piatto per sostituire quello di un solo giorno. Scegli «5 giorni» per estrarre cinque piatti diversi, uno per ogni giorno da lunedì a venerdì. Per sostituire solo il pranzo di mercoledì premi «Cambia» sulla sua riga.",
     "attendance": [
       "Assenti",
       "Chi è assente?",
@@ -2379,10 +2379,10 @@
     },
     "examples": [
       "Een tosti of soep? Laat alleen die twee regels staan. Eten jullie samen, haal dan eerst weg wat iemand niet kan eten.",
-      "Komt een leerling later binnen? Haal dan het vinkje bij Afwezig weg. Eerder gekozen en verwijderde leerlingen blijven buiten de loting. Zet een nummer achter gelijke namen.",
-      "Tik op een HEX- of RGB-waarde om deze te kopiëren. Zet in het palet van vijf kleuren je favorieten vast en laat de rest opnieuw kiezen.",
-      "Laat iemand een landcode van twee letters voorlezen en raad het land. Klap het werelddeel open om het antwoord te controleren.",
-      "Alleen de speler die de hints geeft kijkt naar het rad. Beeld uit zonder te praten of teken zonder letters. Tik op ‘Toon opdracht’ om het antwoord te controleren. Wie het als eerste raadt, draait daarna."
+      "Komt een leerling later binnen? Haal dan het vinkje bij Afwezig weg. Eerder gekozen en verwijderde leerlingen blijven buiten de loting. Gelijke namen vallen samen af. Zet in Excel de naam en het nummer in dezelfde cel, bijvoorbeeld Sam-07 en Sam-16.",
+      "Wil je één kleur van je poster vervangen? Zet de andere vier vast en trek opnieuw. Kies de nieuwe kleur en tik op de HEX- of RGB-waarde om die te kopiëren.",
+      "Kies uit drie reisbestemmingen door eerst alle landen uit te vinken. Zoek KR, JP en BR één voor één op en vink elk land aan. Sla belangrijke resultaten vooraf op, want de nieuwe lijst wist de geschiedenis. Laat iemand een landcode van twee letters voorlezen en raad het land. Klap het werelddeel open om het antwoord te controleren.",
+      "Beeld in de eerste ronde 30 seconden iets uit zonder te praten. Teken in de tweede ronde 60 seconden zonder letters. Alleen de spelleider leest de opdracht en tikt op de tijd om die te verbergen voordat de anderen het scherm zien. Toon de opdracht zodra iemand goed raadt of de tijd om is."
     ],
     "presetPrivacy": "De link opent de lijst die hierboven staat. Je wijzigingen en de uitslagen blijven privé.",
     "spectrum": [
@@ -2402,11 +2402,11 @@
     ],
     "numberGuide": [
       "Getallenrad van 1 tot 100 met eigen bereik",
-      "Gebruik voor loten 007 tot en met 035 ook de nullen vooraan. Vul bij de uitgesloten nummers 012, 020-022 in. Zo vallen er vier loten af en blijven er 25 van de 29 over."
+      "Gebruik voor loten 007 tot en met 035 ook de nullen vooraan. Vul bij de uitgesloten nummers 012, 020-022 in. Zo vallen er vier loten af en blijven er 25 van de 29 over. Bij de eerste draai heeft elk nummer 4% kans. Haal je het winnende nummer weg, dan blijven er voor de volgende draai 24 even grote vakken over."
     ],
     "binaryGuide": [
       "Ja-nee-rad met gelijke kansen en de optie Misschien",
-      "Twijfel je tussen twee restaurants? Vervang Ja en Nee door de namen, elk op een eigen regel. Als dubbele namen meetellen, heeft een restaurant dat er twee keer staat twee van de drie kansen.",
+      "Vervang Ja en Nee door twee gerechten, elk één keer op een eigen regel. Dan is de kans voor beide 50%. Sta je dubbele invoer toe, dan krijgt pizza bij Pizza, Pizza, Pasta één vak met een kans van twee derde.",
       "Kans per keuze"
     ],
     "countryPicker": [
@@ -2428,7 +2428,7 @@
       "Je hebt minstens vijf verschillende gerechten nodig. Vul de lijst aan of kies lunch of avondeten.",
       "Alle vijf gerechten staan al op het menu. Voeg een zesde toe om één dag te kunnen wisselen."
     ],
-    "weekExample": "Met ‘5 dagen’ loot je van maandag tot en met vrijdag elke dag een ander gerecht. Wil je alleen de lunch op woensdag vervangen? Kies ‘Wisselen’ op die regel.",
+    "weekExample": "Met vijf verschillende gerechten kun je alleen de volgorde veranderen. Voeg een zesde toe om één dag te wijzigen. Met ‘5 dagen’ loot je van maandag tot en met vrijdag elke dag een ander gerecht. Wil je alleen de lunch op woensdag vervangen? Kies ‘Wisselen’ op die regel.",
     "attendance": [
       "Afwezig",
       "Wie is er afwezig?",
@@ -2606,10 +2606,10 @@
     },
     "examples": [
       "Борщ или пельмени? Оставьте только эти две строки. Если едите вместе, сначала уберите блюда, которые кому-то нельзя.",
-      "Если ученик опоздал, снимите отметку в разделе «Кого нет». Уже выбранные и исключённые ученики в список не вернутся. Чтобы различать тёзок, добавьте номера по журналу.",
-      "Нажмите на значение HEX или RGB, чтобы скопировать его. В палитре из пяти цветов можно закрепить понравившиеся цвета и заново подобрать остальные.",
-      "Пусть друг прочитает код из двух букв, а вы угадайте страну. Раскройте список по континенту и проверьте ответ.",
-      "На колесо смотрит только ведущий. Покажите задание без слов или нарисуйте его без букв. Нажмите «Показать задание», чтобы проверить ответ. Следующий ход у того, кто первым угадал."
+      "Если ученик опоздал, снимите отметку в разделе «Кого нет». Уже выбранные и исключённые ученики в список не вернутся. Одинаковые имена исключаются вместе. В Excel укажите имя и номер по журналу в одной ячейке, например Саша-07 и Саша-16.",
+      "Чтобы заменить один цвет на плакате, закрепите остальные четыре и повторите розыгрыш. Выберите новый цвет и нажмите на значение HEX или RGB, чтобы скопировать его.",
+      "Чтобы выбрать одно из трёх направлений, снимите все отметки в списке стран. Найдите по очереди KR, JP и BR и отметьте каждую страну. Перед применением нового списка сохраните нужные результаты, так как история будет очищена. Пусть друг прочитает код из двух букв, а вы угадайте страну. Раскройте список по континенту и проверьте ответ.",
+      "В первом раунде покажите задание без слов за 30 секунд. Во втором нарисуйте ответ без букв за 60 секунд. Только ведущий читает задание и нажимает на время, чтобы скрыть его перед показом экрана. Откройте задание после верного ответа или по истечении времени."
     ],
     "presetPrivacy": "По ссылке откроется список, указанный выше. Ваши правки и результаты останутся у вас.",
     "spectrum": [
@@ -2629,11 +2629,11 @@
     ],
     "numberGuide": [
       "Колесо случайных чисел от 1 до 100 со своим диапазоном",
-      "Для билетов с 007 по 035 введите оба номера с нулями в начале. В поле исключений укажите 012, 020-022. Из 29 билетов останется 25."
+      "Для билетов с 007 по 035 введите оба номера с нулями в начале. В поле исключений укажите 012, 020-022. Из 29 билетов останется 25. При первом вращении шанс каждого номера — 4 %. Если убрать выигравший номер, на колесе останется 24 равных сектора."
     ],
     "binaryGuide": [
       "Колесо «Да или нет» с равными шансами и вариантом «Может быть»",
-      "Выбираете из двух кафе? Замените «Да» и «Нет» названиями, каждое с новой строки. Если повторы разрешены, у кафе, указанного дважды, будет два шанса из трёх.",
+      "Чтобы шансы были равны, вместо «Да» и «Нет» впишите два блюда, каждое с новой строки. Если разрешить повторы и ввести «Пицца», «Пицца», «Паста», пицца займёт один сектор, но выпадет с вероятностью 2 из 3.",
       "Шанс для каждого"
     ],
     "countryPicker": [
@@ -2655,7 +2655,7 @@
       "Нужно хотя бы пять разных блюд. Дополните список или выберите обед либо ужин.",
       "Все пять блюд уже в меню. Добавьте шестое, чтобы заменить блюдо только на один день."
     ],
-    "weekExample": "Нажмите «5 дней», чтобы составить меню без повторов с понедельника по пятницу. Чтобы поменять только обед в среду, нажмите «Заменить» в строке среды.",
+    "weekExample": "С пятью разными блюдами можно менять только порядок. Добавьте шестое блюдо, чтобы заменить обед в один из дней. Нажмите «5 дней», чтобы составить меню без повторов с понедельника по пятницу. Чтобы поменять только обед в среду, нажмите «Заменить» в строке среды.",
     "attendance": [
       "Кого нет",
       "Кто отсутствует?",
@@ -2833,10 +2833,10 @@
     },
     "examples": [
       "Döner mi mantı mı? Yalnızca bu iki satırı bırakın. Birlikte yiyecekseniz önce gruptan birinin yiyemediği yemekleri çıkarın.",
-      "Geç gelen öğrencinin adının yanındaki işareti Yoklama bölümünden kaldırın. Daha önce seçilip çıkarılan öğrenciler listeye geri dönmez. Adları aynı olanlar için numara ekleyin.",
-      "Kopyalamak için HEX veya RGB değerine dokunun. Beş renkli palette beğendiğiniz renkleri sabitleyip diğerlerini yeniden seçebilirsiniz.",
-      "Bir arkadaşınız iki harfli kodu okusun, siz ülkeyi tahmin edin. Kontrol etmek için aşağıdaki kıta listesini açın.",
-      "Çarka yalnızca ipucu verecek kişi baksın. Konuyu konuşmadan canlandır ya da harf kullanmadan çiz. Yanıtı kontrol etmek için “Konuyu göster” düğmesine dokun. Sıradaki turu ilk bilen oynar."
+      "Geç gelen öğrencinin adının yanındaki işareti Yoklama bölümünden kaldırın. Daha önce seçilip çıkarılan öğrenciler listeye geri dönmez. Aynı adlar birlikte çıkarılır. Excel’de adı ve öğrenci numarasını aynı hücreye yazın. Örneğin Deniz-07 ve Deniz-16.",
+      "Afişte tek bir rengi değiştirmek için diğer dört rengi kilitleyip yeniden çekin. Yeni rengi seçin ve kopyalamak için HEX veya RGB değerine dokunun.",
+      "Üç seyahat rotası arasından seçim yapmak için önce tüm ülkelerin işaretini kaldırın. KR, JP ve BR kodlarını sırayla arayıp her ülkeyi işaretleyin. Yeni liste geçmişi sileceği için gerekli sonuçları önceden kaydedin. Bir arkadaşınız iki harfli kodu okusun, siz ülkeyi tahmin edin. Kontrol etmek için aşağıdaki kıta listesini açın.",
+      "İlk turda 30 saniye konuşmadan canlandırın. İkinci turda 60 saniye harf kullanmadan çizin. Her turda sonucu yalnızca anlatan kişi okusun ve ekranı göstermeden önce süreye dokunarak gizlesin. Doğru cevap gelince veya süre dolunca sonucu gösterin."
     ],
     "presetPrivacy": "Bağlantı yukarıda belirtilen listeyi açar. Değişiklikleriniz ve çekiliş sonuçları paylaşılmaz.",
     "spectrum": [
@@ -2856,11 +2856,11 @@
     ],
     "numberGuide": [
       "1 ile 100 arası sayı çarkı ve özel sayı aralığı",
-      "007 ile 035 arasındaki biletlerin başındaki sıfırları da yazın. Hariç tutulacak numaralara 012, 020-022 girerseniz dört bilet çıkar. 29 biletten 25’i kalır."
+      "007 ile 035 arasındaki biletlerin başındaki sıfırları da yazın. Hariç tutulacak numaralara 012, 020-022 girerseniz dört bilet çıkar. 29 biletten 25’i kalır. İlk çevirmede her numaranın seçilme olasılığı %4’tür. Kazanan numarayı çıkarırsanız bir sonraki tur için 24 eşit dilim kalır."
     ],
     "binaryGuide": [
       "Evet hayır çarkı ile iki seçenek arasında eşit şans",
-      "İki restoran arasında mı kaldınız? Evet ve Hayır yerine restoranların adlarını ayrı satırlara yazın. Tekrarlara izin verirseniz iki kez yazılan restoranın seçilme olasılığı üçte iki olur.",
+      "Öğle yemeği için iki seçeneğe eşit şans vermek istiyorsanız Evet ve Hayır yerine iki yemeği ayrı satırlara birer kez yazın. Tekrarlara izin verirseniz Pizza, Pizza, Makarna listesinde pizza tek dilimde görünür ama seçilme olasılığı 3’te 2’dir.",
       "Seçenek başına olasılık"
     ],
     "countryPicker": [
@@ -2882,7 +2882,7 @@
       "En az beş farklı yemek gerekiyor. Listeye yemek ekleyin veya öğle ya da akşam yemeğini seçin.",
       "Beş yemeğin tümü menüde. Tek bir günü değiştirmek için altıncı bir yemek ekleyin."
     ],
-    "weekExample": "“5 gün” seçeneğiyle pazartesiden cumaya her gün için farklı bir yemek seçin. Yalnızca çarşamba öğle yemeğini değiştirmek için o satırdaki “Değiştir” düğmesine basın.",
+    "weekExample": "Beş farklı yemek varsa yalnızca sıralamayı değiştirebilirsiniz. Tek bir günün yemeğini değiştirmek için altıncı bir seçenek ekleyin. “5 gün” seçeneğiyle pazartesiden cumaya her gün için farklı bir yemek seçin. Yalnızca çarşamba öğle yemeğini değiştirmek için o satırdaki “Değiştir” düğmesine basın.",
     "attendance": [
       "Yoklama",
       "Kimler yok?",
@@ -3060,10 +3060,10 @@
     },
     "examples": [
       "Nasi goreng atau soto? Sisakan dua baris itu saja. Jika makan bersama, coret dulu hidangan yang tidak bisa dimakan salah satu anggota kelompok.",
-      "Jika ada siswa yang terlambat, hapus centang di samping namanya di menu Absen. Siswa yang sudah terpilih dan dikeluarkan tetap tidak ikut. Bedakan nama yang sama dengan nomor absen.",
-      "Ketuk nilai HEX atau RGB untuk menyalinnya. Di palet lima warna, kunci warna yang Anda suka lalu acak warna lainnya.",
-      "Minta teman membacakan kode dua huruf lalu tebak negaranya. Buka daftar benua untuk memeriksa jawaban.",
-      "Hanya pemberi petunjuk yang boleh melihat roda. Peragakan tanpa bicara atau gambarlah tanpa huruf. Ketuk “Lihat soal” untuk mencocokkan jawaban. Penebak pertama yang benar mendapat giliran berikutnya."
+      "Jika ada siswa yang terlambat, hapus centang di samping namanya di menu Absen. Siswa yang sudah terpilih dan dikeluarkan tetap tidak ikut. Nama yang sama akan dikeluarkan bersamaan. Di Excel, tulis nama dan nomor absen dalam satu sel, misalnya Ari-07 dan Ari-16.",
+      "Untuk mengganti satu warna poster, kunci empat warna lainnya lalu acak lagi. Pilih warna baru dan ketuk nilai HEX atau RGB untuk menyalinnya.",
+      "Untuk memilih satu dari tiga tujuan wisata, hapus semua centang di daftar negara. Cari KR, JP, dan BR satu per satu lalu centang setiap negara. Simpan hasil penting sebelum menerapkan daftar baru karena riwayat akan dihapus. Minta teman membacakan kode dua huruf lalu tebak negaranya. Buka daftar benua untuk memeriksa jawaban.",
+      "Pada ronde pertama, peragakan tanpa bicara selama 30 detik. Pada ronde kedua, gambarlah tanpa huruf selama 60 detik. Hanya pemberi petunjuk yang membaca hasilnya. Ketuk durasi untuk menyembunyikannya sebelum memperlihatkan layar. Buka jawaban saat ada yang benar atau waktu habis."
     ],
     "presetPrivacy": "Tautan membuka daftar yang tertera di atas. Perubahan dan hasil undian Anda tidak dibagikan.",
     "spectrum": [
@@ -3083,11 +3083,11 @@
     ],
     "numberGuide": [
       "Roda angka acak 1 sampai 100 dengan rentang khusus",
-      "Untuk tiket 007 hingga 035, ketik juga nol di depan. Masukkan 012, 020-022 di kolom pengecualian. Empat tiket dikeluarkan dan tersisa 25 dari 29 tiket."
+      "Untuk tiket 007 hingga 035, ketik juga nol di depan. Masukkan 012, 020-022 di kolom pengecualian. Empat tiket dikeluarkan dan tersisa 25 dari 29 tiket. Pada putaran pertama, peluang setiap nomor adalah 4%. Jika nomor pemenang dihapus, tersisa 24 bagian sama besar untuk putaran berikutnya."
     ],
     "binaryGuide": [
       "Roda ya atau tidak dengan peluang 50% untuk setiap pilihan",
-      "Bingung memilih satu dari dua restoran? Ganti Ya dan Tidak dengan nama restoran, satu per baris. Jika entri ganda diizinkan, nama yang ditulis dua kali mendapat dua dari tiga peluang.",
+      "Agar peluangnya sama, ganti Ya dan Tidak dengan dua menu makan siang, masing-masing satu baris. Jika duplikat diizinkan, masukkan Bakso, Bakso, Soto. Bakso hanya terlihat di satu bidang, tetapi peluangnya 2 dari 3.",
       "Peluang per pilihan"
     ],
     "countryPicker": [
@@ -3109,7 +3109,7 @@
       "Perlu setidaknya lima hidangan berbeda. Tambahkan pilihan atau pilih menu makan siang atau malam.",
       "Kelima hidangan sudah dipakai. Tambahkan satu lagi untuk mengganti menu satu hari saja."
     ],
-    "weekExample": "Pilih “5 hari” untuk mengundi hidangan berbeda setiap hari dari Senin sampai Jumat. Untuk mengganti makan siang hari Rabu saja, tekan “Ganti” pada baris Rabu.",
+    "weekExample": "Dengan lima menu berbeda, kamu hanya bisa mengubah urutannya. Tambahkan menu keenam untuk mengganti satu hari saja. Pilih “5 hari” untuk mengundi hidangan berbeda setiap hari dari Senin sampai Jumat. Untuk mengganti makan siang hari Rabu saja, tekan “Ganti” pada baris Rabu.",
     "attendance": [
       "Absen",
       "Siapa yang tidak hadir?",
@@ -3287,10 +3287,10 @@
     },
     "examples": [
       "Phở hay cơm tấm? Chỉ giữ lại hai dòng đó. Nếu đi ăn cùng nhóm, hãy bỏ trước những món có người không ăn được.",
-      "Nếu học sinh đến muộn, hãy bỏ dấu chọn bên cạnh tên trong mục Vắng. Những học sinh đã được chọn và loại khỏi danh sách sẽ không tự động tham gia lại. Thêm số thứ tự để phân biệt các em trùng tên.",
-      "Nhấn vào mã HEX hoặc RGB để sao chép. Trong bảng năm màu, hãy khóa những màu bạn thích rồi chọn ngẫu nhiên lại các màu còn lại.",
-      "Nhờ một người đọc mã gồm hai chữ cái rồi đoán tên nước. Mở danh sách theo châu lục để kiểm tra đáp án.",
-      "Chỉ người ra gợi ý được nhìn vòng quay. Hãy diễn mà không nói hoặc vẽ mà không viết chữ. Nhấn “Xem đề” để kiểm tra đáp án. Ai đoán đúng đầu tiên sẽ quay lượt tiếp theo."
+      "Nếu học sinh đến muộn, hãy bỏ dấu chọn bên cạnh tên trong mục Vắng. Những học sinh đã được chọn và loại khỏi danh sách sẽ không tự động tham gia lại. Các tên giống nhau sẽ bị loại cùng lúc. Trong Excel, nhập tên và số thứ tự vào cùng một ô, chẳng hạn An-07 và An-16.",
+      "Để đổi một màu trên áp phích, hãy khóa bốn màu còn lại rồi chọn ngẫu nhiên lần nữa. Chọn màu mới và nhấn vào giá trị HEX hoặc RGB để sao chép.",
+      "Để chọn một trong ba điểm đến, hãy bỏ chọn tất cả các nước. Lần lượt tìm KR, JP và BR rồi đánh dấu từng nước. Hãy lưu kết quả cần giữ trước khi áp dụng danh sách mới vì lịch sử sẽ bị xóa. Nhờ một người đọc mã gồm hai chữ cái rồi đoán tên nước. Mở danh sách theo châu lục để kiểm tra đáp án.",
+      "Vòng đầu diễn tả không lời trong 30 giây. Vòng sau vẽ trong 60 giây, không viết chữ. Chỉ người ra đề xem kết quả rồi chạm vào thời lượng để ẩn đề trước khi cho mọi người xem màn hình. Mở đề khi có người đoán đúng hoặc hết giờ."
     ],
     "presetPrivacy": "Liên kết mở danh sách ghi ở trên. Các thay đổi và kết quả quay của bạn sẽ không được chia sẻ.",
     "spectrum": [
@@ -3310,11 +3310,11 @@
     ],
     "numberGuide": [
       "Vòng quay số ngẫu nhiên từ 1 đến 100, tùy chọn khoảng số",
-      "Với vé từ 007 đến 035, hãy nhập cả các số 0 ở đầu. Điền 012, 020-022 vào ô loại trừ để bỏ bốn vé. Trong 29 vé ban đầu còn lại 25 vé."
+      "Với vé từ 007 đến 035, hãy nhập cả các số 0 ở đầu. Điền 012, 020-022 vào ô loại trừ để bỏ bốn vé. Trong 29 vé ban đầu còn lại 25 vé. Ở lượt đầu, mỗi số có 4% cơ hội trúng. Nếu bỏ số đã trúng, vòng quay còn 24 ô bằng nhau cho lượt sau."
     ],
     "binaryGuide": [
       "Vòng quay có hay không với xác suất 50% mỗi bên",
-      "Nếu đang phân vân giữa hai quán ăn, hãy thay Có và Không bằng tên hai quán, mỗi dòng một tên. Khi cho phép trùng lặp, quán được ghi hai lần có xác suất được chọn là 2/3.",
+      "Để hai món trưa có cơ hội ngang nhau, thay Có và Không bằng tên hai món, mỗi món một dòng. Khi cho phép trùng và nhập Phở, Phở, Bún, phở chỉ chiếm một ô nhưng có xác suất được chọn là 2/3.",
       "Xác suất mỗi lựa chọn"
     ],
     "countryPicker": [
@@ -3336,7 +3336,7 @@
       "Cần ít nhất năm món khác nhau. Hãy thêm món hoặc chọn bữa trưa hay bữa tối.",
       "Cả năm món đều đã có trong thực đơn. Thêm món thứ sáu để đổi riêng một ngày."
     ],
-    "weekExample": "Chọn “5 ngày” để mỗi ngày từ thứ Hai đến thứ Sáu có một món khác nhau. Nếu chỉ muốn thay bữa trưa thứ Tư, hãy nhấn “Đổi món” ở dòng thứ Tư.",
+    "weekExample": "Nếu chỉ có năm món khác nhau, bạn chỉ có thể đổi thứ tự. Thêm món thứ sáu để đổi riêng một ngày. Chọn “5 ngày” để mỗi ngày từ thứ Hai đến thứ Sáu có một món khác nhau. Nếu chỉ muốn thay bữa trưa thứ Tư, hãy nhấn “Đổi món” ở dòng thứ Tư.",
     "attendance": [
       "Vắng",
       "Hôm nay ai vắng?",
@@ -3514,10 +3514,10 @@
     },
     "examples": [
       "شاورما أم كبسة؟ اترك هذين السطرين فقط. إذا كنتم ستأكلون معًا فاحذف أولًا الأطباق التي لا يستطيع أحدكم تناولها.",
-      "إذا حضر طالب متأخرًا، فأزل العلامة بجانب اسمه في قائمة الغياب. لن يعود إلى القرعة من سبق اختيارهم واستبعادهم. أضف أرقام الطلاب للتمييز بين الأسماء المتطابقة.",
-      "اضغط على قيمة HEX أو RGB لنسخها. في لوحة الألوان الخمسة، ثبّت الألوان التي تعجبك وأعد السحب للباقي.",
-      "اطلب من صديق قراءة رمز من حرفين وحاول تخمين الدولة. افتح قائمة القارة للتحقق من إجابتك.",
-      "ينظر إلى العجلة من سيعطي التلميحات فقط. مثّل من دون كلام أو ارسم من دون حروف. اضغط على «عرض المطلوب» للتحقق من الإجابة. من يخمّن الإجابة أولًا يدير العجلة في الجولة التالية."
+      "إذا حضر طالب متأخرًا، فأزل العلامة بجانب اسمه في قائمة الغياب. لن يعود إلى القرعة من سبق اختيارهم واستبعادهم. تُستبعد الأسماء المتطابقة معًا. في Excel، اكتب اسم الطالب ورقمه في الخلية نفسها، مثل نور-07 ونور-16.",
+      "لتغيير لون واحد في الملصق، ثبّت الألوان الأربعة الأخرى وأعد السحب. اختر اللون الجديد واضغط على قيمة HEX أو RGB لنسخها.",
+      "للاختيار بين ثلاث وجهات سفر، ألغِ تحديد جميع الدول. ابحث عن KR ثم JP ثم BR وحدد كل دولة على حدة. احفظ النتائج المهمة قبل تطبيق القائمة الجديدة لأنها تمسح سجل السحب. اطلب من صديق قراءة رمز من حرفين وحاول تخمين الدولة. افتح قائمة القارة للتحقق من إجابتك.",
+      "في الجولة الأولى مثّل دون كلام لمدة 30 ثانية. في الثانية ارسم دون حروف لمدة 60 ثانية. يقرأ مقدم اللعبة وحده النتيجة ويضغط على المدة لإخفائها قبل عرض الشاشة. اكشف الإجابة عند التخمين الصحيح أو انتهاء الوقت."
     ],
     "presetPrivacy": "يفتح الرابط القائمة المذكورة أعلاه. لن تتم مشاركة تعديلاتك أو نتائج السحب.",
     "spectrum": [
@@ -3537,11 +3537,11 @@
     ],
     "numberGuide": [
       "عجلة الأرقام العشوائية من 1 إلى 100 مع تحديد النطاق",
-      "للسحب من التذاكر المرقمة من 007 إلى 035، اكتب الأصفار في البداية. أدخل ⁦012, 020-022⁩ في خانة الاستبعاد لإزالة أربع تذاكر. ستبقى 25 تذكرة من أصل 29."
+      "للسحب من التذاكر المرقمة من 007 إلى 035، اكتب الأصفار في البداية. أدخل ⁦012, 020-022⁩ في خانة الاستبعاد لإزالة أربع تذاكر. ستبقى 25 تذكرة من أصل 29. فرصة كل رقم في السحب الأول 4%. إذا حذفت الرقم الفائز، يبقى في العجلة 24 قطاعًا متساويًا للسحب التالي."
     ],
     "binaryGuide": [
       "عجلة نعم أو لا بفرص متساوية وخيار «ربما»",
-      "إذا كنت تحتار بين مطعمين، فاكتب اسم كل مطعم في سطر بدلًا من نعم ولا. إذا سمحت بالتكرار وكتبت اسم أحدهما مرتين، فسيكون احتمال اختياره اثنين من ثلاثة.",
+      "لفرصة متساوية بين وجبتين، استبدل نعم ولا باسمَي الطبقين، كل اسم في سطر واحد. إذا سمحت بالتكرار وأدخلت بيتزا، بيتزا، معكرونة، تظهر البيتزا في قطاع واحد لكن فرصتها اثنتان من ثلاث.",
       "احتمال كل خيار"
     ],
     "countryPicker": [
@@ -3563,7 +3563,7 @@
       "تحتاج إلى خمسة أطباق مختلفة على الأقل. أضف أطباقًا أو اختر قائمة الغداء أو العشاء.",
       "استُخدمت الأطباق الخمسة كلها. أضف طبقًا سادسًا لتبديل طبق يوم واحد فقط."
     ],
-    "weekExample": "اختر «٥ أيام» للحصول على طبق مختلف لكل يوم من الاثنين إلى الجمعة. لتغيير غداء الأربعاء فقط، اضغط على «تبديل» في سطر الأربعاء.",
+    "weekExample": "إذا كانت لديك خمسة أطباق مختلفة، يمكنك تغيير ترتيبها فقط. أضف طبقًا سادسًا لتبديل وجبة يوم واحد. اختر «٥ أيام» للحصول على طبق مختلف لكل يوم من الاثنين إلى الجمعة. لتغيير غداء الأربعاء فقط، اضغط على «تبديل» في سطر الأربعاء.",
     "attendance": [
       "الغياب",
       "من غاب اليوم؟",
@@ -3741,10 +3741,10 @@
     },
     "examples": [
       "डोसा या राजमा? बस ये दो लाइनें रहने दें। साथ खाना हो तो पहले वे व्यंजन हटा दें जो कोई नहीं खा सकता।",
-      "देर से आने वाले विद्यार्थी के नाम से “अनुपस्थित” का निशान हटा दें। पहले चुने और हटाए गए विद्यार्थी सूची में वापस नहीं आएँगे। एक जैसे नामों में फ़र्क करने के लिए रोल नंबर जोड़ें।",
-      "HEX या RGB कोड कॉपी करने के लिए उस पर टैप करें। पाँच रंगों के पैलेट में पसंद के रंग लॉक करें और बाकी रंग फिर से चुनें।",
-      "किसी दोस्त से दो अक्षरों का कोड पढ़ने को कहें और देश का नाम बताएँ। जवाब जाँचने के लिए महाद्वीप की सूची खोलें।",
-      "सिर्फ़ इशारा देने वाला खिलाड़ी पहिया देखे। बिना बोले अभिनय करें या बिना अक्षर लिखे चित्र बनाएँ। जवाब मिलाने के लिए “विषय देखें” दबाएँ। जो पहले सही जवाब दे, अगली बारी उसकी है।"
+      "देर से आने वाले विद्यार्थी के नाम से “अनुपस्थित” का निशान हटा दें। पहले चुने और हटाए गए विद्यार्थी सूची में वापस नहीं आएँगे। एक जैसे नाम एक साथ हट जाते हैं। Excel में नाम और रोल नंबर एक ही सेल में लिखें, जैसे आरव-07 और आरव-16।",
+      "पोस्टर का सिर्फ़ एक रंग बदलने के लिए बाकी चार रंग लॉक करके फिर से रंग चुनें। नए रंग को चुनकर उसका HEX या RGB मान कॉपी करने के लिए उस पर टैप करें।",
+      "यात्रा के लिए तीन देशों में से एक चुनने के लिए पहले सभी देशों का चयन हटाएँ। फिर KR, JP और BR को एक-एक करके खोजें और हर देश को चुनें। नई सूची लागू करने पर पुराना रिकॉर्ड मिट जाएगा, इसलिए ज़रूरी नतीजे पहले सहेज लें। किसी दोस्त से दो अक्षरों का कोड पढ़ने को कहें और देश का नाम बताएँ। जवाब जाँचने के लिए महाद्वीप की सूची खोलें।",
+      "पहले दौर में 30 सेकंड तक बिना बोले अभिनय करें। दूसरे दौर में 60 सेकंड तक बिना अक्षर लिखे चित्र बनाएँ। सिर्फ़ संकेत देने वाला नतीजा पढ़े और स्क्रीन दिखाने से पहले समय पर टैप करके उसे छिपाए। सही जवाब मिलने या समय खत्म होने पर नतीजा दिखाएँ।"
     ],
     "presetPrivacy": "लिंक से ऊपर दी गई सूची खुलेगी। आपके बदलाव और ड्रॉ के नतीजे साझा नहीं होंगे।",
     "spectrum": [
@@ -3764,11 +3764,11 @@
     ],
     "numberGuide": [
       "1 से 100 तक रैंडम नंबर व्हील और अपनी पसंद की सीमा",
-      "007 से 035 तक के टिकटों के लिए शुरू के शून्य भी लिखें। चार टिकट हटाने के लिए बाहर रखने वाले नंबरों में 012, 020-022 लिखें। 29 में से 25 टिकट बचेंगे।"
+      "007 से 035 तक के टिकटों के लिए शुरू के शून्य भी लिखें। चार टिकट हटाने के लिए बाहर रखने वाले नंबरों में 012, 020-022 लिखें। 29 में से 25 टिकट बचेंगे। पहली बार हर नंबर के जीतने की संभावना 4% है। जीतने वाला नंबर हटाने पर अगली बार पहिए में 24 बराबर हिस्से बचते हैं।"
     ],
     "binaryGuide": [
       "हाँ या नहीं का पहिया – दोनों के लिए 50% मौका",
-      "दो रेस्तराँ में से एक चुनना है? हाँ और नहीं की जगह दोनों के नाम अलग-अलग पंक्तियों में लिखें। अगर दोहराव की अनुमति है, तो दो बार लिखे नाम के चुने जाने की संभावना तीन में से दो होगी।",
+      "दोपहर के खाने के लिए बराबर मौका देने के लिए हाँ और नहीं की जगह दो व्यंजन अलग-अलग पंक्तियों में एक-एक बार लिखें। दोहराव चालू हो तो डोसा, डोसा, इडली लिखने पर डोसा एक ही हिस्से में दिखेगा, लेकिन उसके चुने जाने की संभावना 3 में से 2 होगी।",
       "हर विकल्प की संभावना"
     ],
     "countryPicker": [
@@ -3790,7 +3790,7 @@
       "कम से कम पाँच अलग व्यंजन चाहिए। सूची में और व्यंजन जोड़ें या दोपहर या रात का खाना चुनें।",
       "पाँचों व्यंजन इस्तेमाल हो गए हैं। सिर्फ़ एक दिन का खाना बदलने के लिए एक और व्यंजन जोड़ें।"
     ],
-    "weekExample": "“5 दिन” से सोमवार से शुक्रवार तक हर दिन के लिए एक अलग व्यंजन चुनें। सिर्फ़ बुधवार का खाना बदलना हो तो उसी पंक्ति में “बदलें” दबाएँ।",
+    "weekExample": "पाँच अलग-अलग व्यंजन हों तो आप सिर्फ़ उनका क्रम बदल सकते हैं। किसी एक दिन का खाना बदलने के लिए छठा व्यंजन जोड़ें। “5 दिन” से सोमवार से शुक्रवार तक हर दिन के लिए एक अलग व्यंजन चुनें। सिर्फ़ बुधवार का खाना बदलना हो तो उसी पंक्ति में “बदलें” दबाएँ।",
     "attendance": [
       "अनुपस्थित",
       "आज कौन अनुपस्थित है?",
@@ -3968,10 +3968,10 @@
     },
     "examples": [
       "ข้าวมันไก่หรือผัดไทยดี ลองเหลือแค่สองบรรทัดนี้ ถ้ากินด้วยกันหลายคน ให้ลบเมนูที่มีคนกินไม่ได้ออกก่อน",
-      "หากนักเรียนมาสาย ให้เอาเครื่องหมายถูกหน้าชื่อออกในเมนูขาดเรียน นักเรียนที่สุ่มได้และนำออกไปแล้วจะไม่กลับเข้ามา หากมีชื่อซ้ำกันให้ใส่เลขที่กำกับ",
-      "แตะค่า HEX หรือ RGB เพื่อคัดลอก ในชุดสี 5 สี คุณล็อกสีที่ชอบไว้แล้วสุ่มเฉพาะสีที่เหลือได้",
-      "ให้เพื่อนอ่านรหัสประเทศสองตัวอักษรแล้วลองทายชื่อประเทศ เปิดรายชื่อในแต่ละทวีปเพื่อตรวจคำตอบ",
-      "ให้คนใบ้ดูวงล้อคนเดียว ทำท่าโดยไม่พูดหรือวาดภาพโดยไม่เขียนตัวอักษร แตะ “ดูโจทย์” เพื่อตรวจคำตอบ คนที่ทายถูกก่อนจะได้หมุนรอบถัดไป"
+      "หากนักเรียนมาสาย ให้เอาเครื่องหมายถูกหน้าชื่อออกในเมนูขาดเรียน นักเรียนที่สุ่มได้และนำออกไปแล้วจะไม่กลับเข้ามา ชื่อที่เหมือนกันจะถูกนำออกพร้อมกัน ใน Excel ให้ใส่ชื่อและเลขที่ในเซลล์เดียวกัน เช่น มะลิ-07 และ มะลิ-16",
+      "หากต้องการเปลี่ยนสีโปสเตอร์เพียงสีเดียว ให้ล็อกอีกสี่สีแล้วสุ่มใหม่ เลือกสีใหม่แล้วแตะค่า HEX หรือ RGB เพื่อคัดลอก",
+      "ถ้าต้องการเลือกที่เที่ยวจากสามประเทศ ให้ยกเลิกการเลือกทั้งหมดก่อน แล้วค้นหา KR, JP และ BR ทีละรหัสและเลือกแต่ละประเทศ บันทึกผลที่ต้องการเก็บไว้ก่อนใช้รายชื่อใหม่ เพราะประวัติการสุ่มจะถูกล้าง ให้เพื่อนอ่านรหัสประเทศสองตัวอักษรแล้วลองทายชื่อประเทศ เปิดรายชื่อในแต่ละทวีปเพื่อตรวจคำตอบ",
+      "รอบแรกให้ทำท่าโดยไม่พูด 30 วินาที รอบสองให้วาดรูปโดยไม่เขียนตัวอักษร 60 วินาที ให้คนใบ้ดูผลวงล้อคนเดียว แล้วแตะเวลาเพื่อซ่อนโจทย์ก่อนหันหน้าจอให้คนอื่นดู เปิดเฉลยเมื่อมีคนตอบถูกหรือหมดเวลา"
     ],
     "presetPrivacy": "ลิงก์จะเปิดรายการที่ระบุไว้ด้านบน ข้อมูลที่คุณแก้ไขและผลการสุ่มจะไม่ถูกแชร์",
     "spectrum": [
@@ -3991,11 +3991,11 @@
     ],
     "numberGuide": [
       "วงล้อสุ่มตัวเลข 1 ถึง 100 กำหนดช่วงและยกเว้นเลขได้",
-      "ถ้าบัตรมีหมายเลข 007 ถึง 035 ให้พิมพ์เลขศูนย์ข้างหน้าด้วย ใส่ 012, 020-022 ในช่องยกเว้นเพื่อตัดบัตรออก 4 ใบ จาก 29 ใบจะเหลือ 25 ใบ"
+      "ถ้าบัตรมีหมายเลข 007 ถึง 035 ให้พิมพ์เลขศูนย์ข้างหน้าด้วย ใส่ 012, 020-022 ในช่องยกเว้นเพื่อตัดบัตรออก 4 ใบ จาก 29 ใบจะเหลือ 25 ใบ รอบแรกแต่ละหมายเลขมีโอกาสออก 4% เมื่อนำหมายเลขที่ชนะออก รอบถัดไปจะเหลือ 24 ช่องเท่า ๆ กัน"
     ],
     "binaryGuide": [
       "วงล้อใช่หรือไม่ สุ่มสองตัวเลือกโอกาสเท่ากัน 50%",
-      "ถ้าเลือกร้านอาหารอยู่สองร้าน ให้แทนคำว่าใช่และไม่ด้วยชื่อร้าน บรรทัดละหนึ่งร้าน หากอนุญาตให้ชื่อซ้ำ ร้านที่พิมพ์สองครั้งจะมีโอกาสถูกเลือก 2 ใน 3",
+      "ถ้าอยากให้เมนูมื้อกลางวันสองอย่างมีโอกาสเท่ากัน ให้แทนที่ใช่และไม่ใช่ด้วยชื่ออาหารอย่างละหนึ่งบรรทัด เมื่อเปิดให้ใส่ชื่อซ้ำแล้วใส่ ข้าวผัด ข้าวผัด ผัดไทย ข้าวผัดจะอยู่ในช่องเดียวแต่มีโอกาสออก 2 ใน 3",
       "โอกาสของแต่ละตัวเลือก"
     ],
     "countryPicker": [
@@ -4017,7 +4017,7 @@
       "ต้องมีอย่างน้อย 5 เมนูที่ไม่ซ้ำกัน เพิ่มเมนูหรือเลือกมื้อกลางวันหรือมื้อเย็น",
       "ใช้ครบทั้ง 5 เมนูแล้ว เพิ่มอีกหนึ่งเมนูเพื่อเปลี่ยนเฉพาะวันได้"
     ],
-    "weekExample": "กด “5 วัน” เพื่อสุ่มเมนูไม่ซ้ำกันตั้งแต่วันจันทร์ถึงวันศุกร์ ถ้าอยากเปลี่ยนแค่มื้อกลางวันวันพุธ ให้กด “เปลี่ยน” ที่แถววันพุธ",
+    "weekExample": "หากมีอาหารต่างกัน 5 เมนู จะเปลี่ยนได้เฉพาะลำดับ เพิ่มเมนูที่ 6 เพื่อเปลี่ยนอาหารเฉพาะวันได้ กด “5 วัน” เพื่อสุ่มเมนูไม่ซ้ำกันตั้งแต่วันจันทร์ถึงวันศุกร์ ถ้าอยากเปลี่ยนแค่มื้อกลางวันวันพุธ ให้กด “เปลี่ยน” ที่แถววันพุธ",
     "attendance": [
       "ขาดเรียน",
       "วันนี้ใครขาดเรียนบ้าง",

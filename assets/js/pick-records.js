@@ -18,14 +18,25 @@
   };
   const warn=(flag,line=0)=>{
     $('warning').hidden=!flag;
+    if(flag)$('data').setAttribute('aria-invalid','true');
+    else $('data').removeAttribute('aria-invalid');
     $('warning').textContent=flag?(line?t.line.replace('{n}',fmt(line))+' · ':'')+t.error:'';
   };
+  function draftChanged(){
+    // The example would otherwise replace the unfinished paste and its header option.
+    $('example').disabled=!!$('data').value.trim();
+    warn(false);
+  }
   const options=()=>({exact:$('exact').checked,only:$('only').checked});
   function restoreOptions(state){
     $('exact').checked=state.exact===true;
     $('only').checked=state.only===true;
   }
+  // Keep the original paste in memory for a single undo. Exclude it from
+  // the language handoff, storage, print and workbook exports.
+  let lastPaste=null;
   const checkpoint=()=>{
+    lastPaste=null;
     prior={...options(),rows:rows.slice(),search:$('search').value,status:$('state').value,page};
     $('undo').disabled=false;$('footer').hidden=false;
   };
@@ -128,8 +139,14 @@
       const li=node('li'),group=node('div',undefined,'rec-draw');
       group.append(node('span',t.headers[0]+' '+fmt(draw)),node('small',time));
       const code=node('bdi',id,'rec-code');
-      if(duplicates.has(id)){code.classList.add('rec-dup');code.title=t.dup}
-      const prize=rowControl(node('input'),t.prize,id);
+      let label=id;
+      if(duplicates.has(id)){
+        const line=t.sheetRow.replace('{n}',fmt(i+1));
+        code.classList.add('rec-dup');code.title=t.dup;
+        group.append(node('small',line));
+        label+=' · '+line;
+      }
+      const prize=rowControl(node('input'),t.prize,label);
       prize.value=gift;prize.placeholder=t.prize;prize.spellcheck=false;prize.dir='auto';
       prize.autocomplete='off';prize.maxLength=32767;
       prize.oninput=()=>{
@@ -143,7 +160,7 @@
         }
       };
       prize.onblur=()=>{editing=null};
-      const choose=rowControl(node('select'),t.claim,id);
+      const choose=rowControl(node('select'),t.claim,label);
       t.states.forEach((label,n)=>choose.add(new Option(label,String(n))));
       choose.value=String(status);choose.dataset.claim=choose.value;
       choose.onchange=()=>{
@@ -153,7 +170,7 @@
         if($('state').value==='-1')counters();
         else {refresh();$('state').focus({preventScroll:true})}
       };
-      const remove=rowControl(node('button','×','rec-remove'),t.del,id);
+      const remove=rowControl(node('button','×','rec-remove'),t.del,label);
       remove.type='button';remove.title=t.del;
       remove.onclick=()=>{
         checkpoint();rows.splice(i,1);refresh();
@@ -169,19 +186,26 @@
   }
   function append(block){
     if(!R.ready(block)||rows.length+block.length>R.limit){warn(true);return}
-    checkpoint();resetFilter();page=Math.floor(rows.length/pageSize);
+    checkpoint();resetFilter();
+    const first=rows.length;
+    page=Math.floor(first/pageSize);
+    if($('data').value.trim())lastPaste={text:$('data').value,skip:$('skip').checked};
     rows=rows.concat(block);
-    warn(false);$('data').value='';$('skip').checked=false;$('edit').open=false;
+    $('data').value='';$('skip').checked=false;$('edit').open=false;draftChanged();
     refresh();
+    // The add button just collapsed. Continue at the first new entry,
+    // without automatically opening the phone keyboard.
+    const added=$('rows').querySelector('[data-row="'+first+'"]');
+    if(added){added.tabIndex=-1;added.focus()}
   }
   $('add').onclick=()=>{
     const cells=window.RPickPaste.rows($('data').value);
     let line=0;
     const block=R.parse(cells,{capacity:R.limit-rows.length,onError:n=>{line=n},skip:$('skip').checked,headers:t.headers,states:t.states,books:t.books,wheelHeaders:t.wheelHeaders,round:R.count(rows).next});
-    if(!block){warn(true,line);return}
+    if(!block){warn(true,line);$('data').focus();return}
     append(block);
   };
-  $('data').oninput=()=>warn(false);
+  $('data').oninput=$('skip').onchange=draftChanged;
   $('paste').onclick=async()=>{
     const input=$('data'),start=input.value;
     try{
@@ -189,13 +213,13 @@
       if(input.value!==start||!$('edit').open)return;
       if(data?.trim()){
         input.setRangeText(data,input.selectionStart,input.selectionEnd,'end');
-        warn(false);
+        draftChanged();
       }
     }catch{input.placeholder='Ctrl+V / ⌘V'}
     input.focus();
   };
   $('example').onclick=()=>{
-    if(rows.length)return;
+    if(rows.length||$('data').value.trim())return;
     append([[1,'A007','14:00:05','A',1],[2,'A012','14:00:22','B',2],[3,'A004','14:00:41','B',0]]);
   };
   $('clear').onclick=()=>{
@@ -204,7 +228,15 @@
   $('undo').onclick=()=>{
     if(!prior)return;
     restoreOptions(prior);rows=prior.rows;page=prior.page;$('state').value=prior.status;$('search').value=prior.search;
-    prior=null;warn(false);$('edit').open=!rows.length;refresh();
+    if(lastPaste&&!$('data').value&&!$('skip').checked){
+      $('data').value=lastPaste.text;
+      $('skip').checked=lastPaste.skip;
+    }
+    const edit=!!lastPaste||!rows.length||!!$('data').value;
+    prior=null;lastPaste=null;
+    $('edit').open=edit;draftChanged();refresh();
+    if(edit&&$('data').value)$('data').focus();
+    else $('edit').querySelector('summary').focus();
   };
   $('prev').onclick=()=>{page--;refresh()};
   $('next').onclick=()=>{page++;refresh()};
@@ -250,5 +282,5 @@
       }
     }
   }catch{}
-  $('edit').open=open||!rows.length;refresh();
+  $('edit').open=open||!rows.length;draftChanged();refresh();
 })();

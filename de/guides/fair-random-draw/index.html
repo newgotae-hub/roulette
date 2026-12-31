@@ -51,7 +51,7 @@
 <meta property="og:title" content="Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen | Randomly Pick">
 <meta property="og:description" content="Sie haben mehrere Lose? Vergleichen Sie die Chance auf mindestens einen Gewinn und die nötige Zahl der Ziehungen für Ihr Ziel, mit und ohne Zurücklegen.">
 <meta property="og:url" content="https://randomly-pick.com/de/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>Jedes Los hat die gleiche Chance. Werden bei einem Gewinn alle Lose der Person entfernt, gilt die Rechnung nicht.</p>
-<details id="odds-explanation"><summary>Beispiel · 2 / 10</summary><p>Gehören Ihnen 2 von 10 Losen, liegt die Chance auf mindestens einen Gewinn bei 3 Ziehungen ohne Zurücklegen bei rund 53,33 % und mit Zurücklegen bei 48,8 %.</p><p>Ziehen Sie die Wahrscheinlichkeit für drei Nieten von 1 ab. Ohne Zurücklegen ergibt sich <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, mit Zurücklegen <bdi dir="ltr">1 − (8/10)³</bdi>. Beide Varianten liefern im Mittel 0,6 Gewinne.</p></details>
+<details id="odds-explanation"><summary>Beispiel · 2 / 10</summary><p>Gehören Ihnen 2 von 10 Losen, liegt die Chance auf mindestens einen Gewinn bei 3 Ziehungen ohne Zurücklegen bei rund 53,33 % und mit Zurücklegen bei 48,8 %. Gehört das erste Los jemand anderem und wird es entfernt, gehören Ihnen bei der zweiten Ziehung 2 von 9 Losen. Wird es zurückgelegt, sind es weiterhin 2 von 10.</p><p>Ziehen Sie die Wahrscheinlichkeit für drei Nieten von 1 ab. Ohne Zurücklegen ergibt sich <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>, mit Zurücklegen <bdi dir="ltr">1 − (8/10)³</bdi>. Beide Varianten liefern im Mittel 0,6 Gewinne.</p></details>
 <div class="odds-links"><a href="/de/weighted-wheel/">Gewichtetes Rad ↗</a><a href="/de/luckydraw/">Zufallszahlengenerator ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>So nutzt du es in Randomly Pick</h2>
       <p>Wenn du Wheel oder Zahlenauswahl nutzt, hilft es meist, aktive Einstellungen und gespeicherte Ergebnisse gleichzeitig sichtbar zu machen.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>Chance auf mindestens einen Gewinn</h2><p>Jede Person hat ein Los. Jedes verbleibende Los hat pro Runde die gleiche Chance. Ohne Mehrfachgewinn darf es höchstens so viele Preise wie Teilnehmende geben.</p><div class="lab-fields"><label>Teilnehmende<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Preise<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Bisherige Gewinner ausschließen<strong>25 %</strong></div><div>Mehrfachgewinne zulassen<strong>22,97 %</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>Chance auf mindestens einen Gewinn</h2><p>Jede Person hat ein Los. Jedes verbleibende Los hat pro Runde die gleiche Chance. Ohne Mehrfachgewinn darf es höchstens so viele Preise wie Teilnehmende geben.</p><div class="lab-fields"><label>Teilnehmende<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>Preise<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>Bisherige Gewinner ausschließen<strong>25 %</strong></div><div>Mehrfachgewinne zulassen<strong>22,975 %</strong></div></div><details><summary>Was passiert, wenn ein Name zweimal vorkommt?</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>Beim ersten Dreh gewinnt A mit zwei Losen zu 50 %, mit einem Los pro Name zu rund 33,3 %. Unterscheide Personen mit gleichem Namen durch eine Nummer.</p><table><caption>Vier Lose sind im Topf. Wie stehen die Chancen für A nach dem ersten Gewinn?</caption><thead><tr><th scope="col">Nach der Ziehung</th><th scope="col">Übrige Lose</th><th scope="col">A gewinnt erneut</th></tr></thead><tbody><tr><th scope="row">Alle vier Lose behalten</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50 %</bdi></td></tr><tr><th scope="row">Nur das gezogene Los entfernen</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33,3 %</bdi></td></tr><tr><th scope="row">Alle Lose mit diesem Namen entfernen (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0 %</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/de/weighted-wheel/">Glücksrad mit eigenen Wahrscheinlichkeiten</a><!--/guide-next-->

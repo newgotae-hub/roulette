@@ -29,6 +29,14 @@ async function check(){
     A.deepEqual(Object.keys(copy),Object.keys(K.copy.ko));
     A.ok(Object.values(copy).every(s=>s&&s.trim()===s&&!/undefined|�/.test(s)));
     const saved=JSON.parse(html.match(/id="kt-copy" type="application\/json">([^<]+)</)[1]);
+    const shareTitle=esc(require('./wheel-privacy.json')[lang].guide[0]);
+    const guideLink='<a href="'+prefix(lang)+'#wd-guide">'+shareTitle+'</a>';
+    A.equal(html.split(guideLink).length,2,lang+' wheel QR instructions');
+    const rebuilt=K.enhance(html.replace(guideLink,''),lang);
+    A.ok(rebuilt===html,lang+' regenerate missing wheel QR instructions');
+    const home=node('.'+prefix(lang)+'index.html');
+    A.ok(home.includes('id="wd-guide"><h3>'+shareTitle+'</h3>'),lang+' wheel QR target');
+    A.ok(!JSON.stringify(saved).includes('#wd-guide'),lang+' guide link outside QR data');
     A.deepEqual(saved.items,catalog);
     A.deepEqual(saved.layouts,K.layouts);
     for(const src of ['js/kit-paper.js','js/kit-art.js','js/pick-kit.js','css/kit.css'])A.ok(html.includes(asset('/assets/'+src)));

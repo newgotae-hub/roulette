@@ -51,7 +51,7 @@
 <meta property="og:title" content="مقارنة توازن الفرق وتبديل اللاعبين | Randomly Pick">
 <meta property="og:description" content="قارن متوسط النقاط أو مجموعها بين الفرق الحالية. ثبّت من يجب أن يبقى في فريقه وتحقّق مما إذا كان تبادل لاعبين يقلّل الفارق.">
 <meta property="og:url" content="https://randomly-pick.com/ar/guides/balanced-team-generator/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/team-balance.css?v=c820b41ae1"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/team-balance.css?v=43a5f67279"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -61,8 +61,8 @@
 <div class="gp-bar"><h2 id="bal-title">تحقّق من توازن الفرق</h2><a href="/ar/team-generator/">تقسيم الفرق ↗</a></div>
 <details id="bal-import" open>
 <summary>لصق من Excel</summary>
-<p id="bal-format">الصق أعمدة الفريق والاسم والنقاط من Excel بهذا الترتيب. أدخل 1 في العمود الرابع لتثبيت اللاعب. عند التطبيق ستُستبدل الفرق أدناه.</p>
-<textarea id="bal-sheet" rows="4" aria-label="قائمة الطلاب" dir="auto" aria-describedby="bal-format" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
+<p id="bal-format">الصق أعمدة الفريق والاسم والنقاط من Excel بهذا الترتيب. أدخل 1 في العمود الرابع لتثبيت اللاعب. عند التطبيق ستُستبدل الفرق أدناه.<br>الصق صف عناوين Excel أيضًا. تستعيد الملفات المحفوظة هنا تثبيت اللاعبين في فرقهم. من ملف مولّد الفرق نأخذ ترتيب القائمة والدرجات الأصلية ونتجاهل نقاط المباراة.</p>
+<textarea id="bal-sheet" rows="4" aria-label="قائمة الطلاب" dir="auto" aria-describedby="bal-format bal-error" spellcheck="false" autocomplete="off" placeholder="A&#9;01&#9;90&#10;A&#9;02&#9;80&#10;B&#9;03&#9;60&#10;B&#9;04&#9;50"></textarea>
 <div class="gp-actions"><label><input type="checkbox" id="bal-skip">الصف الأول للعناوين</label><button type="button" id="bal-paste">لصق من Excel</button><button type="button" id="bal-sample">عرض مثال</button><button type="button" id="bal-use" class="gp-primary">تطبيق</button></div>
 </details>
 <p id="bal-error" role="alert" hidden></p>
@@ -80,13 +80,15 @@
 <a href="/ar/round-robin/">إنشاء دوري</a>
 </div>
 </div>
-<p class="gp-tip">في المثال يبلغ متوسط الفريق A‏ 80 ومتوسط الفريق B‏ 60. إذا تبادل لاعب A صاحب 90 نقطة ولاعب B صاحب 60 نقطة مكانيهما أصبح متوسط كل فريق 70.</p><p>إذا اختلف عدد اللاعبين فاختر المتوسط لمقارنة مستوى الفرد، أو المجموع إذا كانت اللعبة تجمع نقاط الجميع. نفحص كل زوج على حدة وقد يعطي تبديل عدة لاعبين نتيجة أفضل.</p>
+<p class="gp-tip">في المثال، إذا بدّلت لاعب الفريق A الذي سجّل 90 نقطة بلاعب الفريق B الذي سجّل 60 نقطة، يصبح متوسط كل فريق 70. إذا كان صاحب 90 نقطة سيبقى في A، فثبّته أولًا. بدّل اللاعبين صاحبي 80 و55 نقطة، ثم صاحبي 70 و65 نقطة. ستحصل أيضًا على متوسط 70 لكل فريق.</p><p>إذا اختلف عدد اللاعبين فاختر المتوسط لمقارنة مستوى الفرد، أو المجموع إذا كانت اللعبة تجمع نقاط الجميع. نفحص كل زوج على حدة وقد يعطي تبديل عدة لاعبين نتيجة أفضل.</p>
 </section>
-<script type="application/json" id="bal-copy">{"title":"مقارنة توازن الفرق وتبديل اللاعبين","intro":"قارن متوسط النقاط أو مجموعها بين الفرق الحالية. ثبّت من يجب أن يبقى في فريقه وتحقّق مما إذا كان تبادل لاعبين يقلّل الفارق.","send":"تحقّق من توازن الفرق","team":"الفريق","name":"الاسم","score":"النقاط","lock":"تثبيت","mean":"متوسط الفريق","sum":"مجموع الفريق","gap":"الفارق بين الأعلى والأدنى","offer":"التبديل المقترح","apply":"تبديل اللاعبين","none":"لا يمكن تقليل الفارق بتبديل لاعب واحد من كل فريق.","missing":"نقاط تحتاج إلى مراجعة","format":"الصق أعمدة الفريق والاسم والنقاط من Excel بهذا الترتيب. أدخل 1 في العمود الرابع لتثبيت اللاعب. عند التطبيق ستُستبدل الفرق أدناه.","invalid":"أدخل من فريقين إلى 12 فريقًا بإجمالي 2 إلى 300 لاعب. يمكنك ترك النقاط فارغة أو إدخال عدد بين ‎−1,000,000 و1,000,000.","tip":"في المثال يبلغ متوسط الفريق A‏ 80 ومتوسط الفريق B‏ 60. إذا تبادل لاعب A صاحب 90 نقطة ولاعب B صاحب 60 نقطة مكانيهما أصبح متوسط كل فريق 70.","method":"إذا اختلف عدد اللاعبين فاختر المتوسط لمقارنة مستوى الفرد، أو المجموع إذا كانت اللعبة تجمع نقاط الجميع. نفحص كل زوج على حدة وقد يعطي تبديل عدة لاعبين نتيجة أفضل.","zero":"القيمة متساوية في جميع الفرق.","blocked":"اسمح للمتصفح بحفظ بيانات الموقع لنقل الفرق."}</script>
+<script type="application/json" id="bal-copy">{"title":"مقارنة توازن الفرق وتبديل اللاعبين","intro":"قارن متوسط النقاط أو مجموعها بين الفرق الحالية. ثبّت من يجب أن يبقى في فريقه وتحقّق مما إذا كان تبادل لاعبين يقلّل الفارق.","send":"تحقّق من توازن الفرق","team":"الفريق","name":"الاسم","score":"النقاط","lock":"تثبيت","mean":"متوسط الفريق","sum":"مجموع الفريق","gap":"الفارق بين الأعلى والأدنى","offer":"التبديل المقترح","apply":"تبديل اللاعبين","none":"لا يمكن تقليل الفارق بتبديل لاعب واحد من كل فريق.","missing":"نقاط تحتاج إلى مراجعة","format":"الصق أعمدة الفريق والاسم والنقاط من Excel بهذا الترتيب. أدخل 1 في العمود الرابع لتثبيت اللاعب. عند التطبيق ستُستبدل الفرق أدناه.","invalid":"أدخل من فريقين إلى 12 فريقًا بإجمالي 2 إلى 300 لاعب. يمكنك ترك النقاط فارغة أو إدخال عدد بين ‎−1,000,000 و1,000,000.","tip":"في المثال، إذا بدّلت لاعب الفريق A الذي سجّل 90 نقطة بلاعب الفريق B الذي سجّل 60 نقطة، يصبح متوسط كل فريق 70. إذا كان صاحب 90 نقطة سيبقى في A، فثبّته أولًا. بدّل اللاعبين صاحبي 80 و55 نقطة، ثم صاحبي 70 و65 نقطة. ستحصل أيضًا على متوسط 70 لكل فريق.","method":"إذا اختلف عدد اللاعبين فاختر المتوسط لمقارنة مستوى الفرد، أو المجموع إذا كانت اللعبة تجمع نقاط الجميع. نفحص كل زوج على حدة وقد يعطي تبديل عدة لاعبين نتيجة أفضل.","zero":"القيمة متساوية في جميع الفرق.","textRange":"اكتب ما بين حرف واحد و٣٠٠ حرف.","scoreRange":"أدخل عددًا من سالب مليون إلى مليون أو اترك الخلية فارغة.","sheetTip":"الصق صف عناوين Excel أيضًا. تستعيد الملفات المحفوظة هنا تثبيت اللاعبين في فرقهم. من ملف مولّد الفرق نأخذ ترتيب القائمة والدرجات الأصلية ونتجاهل نقاط المباراة.","numberRule":"أدخل أعدادًا صحيحة من 1 إلى 300 من دون تكرار.","blocked":"اسمح للمتصفح بحفظ بيانات الموقع لنقل الفرق.","sheetRow":"الصف {n}","number":"الرقم في القائمة","exportHeaders":[["팀","명단 번호","이름","점수","경기 점수"],["Team","List position","Name","Score","Match score"],["チーム","名簿の番号","名前","得点","試合の得点"],["队伍","名单序号","姓名","分数","比赛分数"],["隊伍","名單序號","姓名","分數","比賽分數"],["Equipo","N.º en la lista","Nombre","Puntos","Puntos del partido"],["Équipe","N° dans la liste","Nom","Score","Score du match"],["Team","Listenplatz","Name","Punkte","Spielpunkte"],["Time","Nº na lista","Nome","Pontos","Pontos da partida"],["टीम","सूची में क्रम","नाम","अंक","मैच के अंक"],["الفريق","الرقم في القائمة","الاسم","النقاط","نقاط المباراة"],["Команда","№ в списке","Имя","Баллы","Очки за игру"],["Tim","Nomor dalam daftar","Nama","Skor","Skor pertandingan"],["Takım","Liste sırası","Ad","Puan","Maç puanı"],["Squadra","N. in elenco","Nome","Punti","Punti della partita"],["Đội","Số thứ tự trong danh sách","Tên","Điểm","Điểm thi đấu"],["ทีม","ลำดับในรายชื่อ","ชื่อ","คะแนน","คะแนนการแข่งขัน"],["Team","Plek in de lijst","Naam","Score","Wedstrijdpunten"]],"balanceHeaders":[["팀","이름","점수","고정"],["Team","Name","Score","Lock"],["チーム","名前","得点","固定"],["队伍","姓名","分数","锁定"],["隊伍","姓名","分數","固定"],["Equipo","Nombre","Puntos","Fijar"],["Équipe","Nom","Score","Bloquer"],["Team","Name","Punkte","Fixieren"],["Time","Nome","Pontos","Fixar"],["टीम","नाम","अंक","लॉक"],["الفريق","الاسم","النقاط","تثبيت"],["Команда","Имя","Баллы","Закрепить"],["Tim","Nama","Skor","Kunci"],["Takım","Ad","Puan","Sabitle"],["Squadra","Nome","Punti","Blocca"],["Đội","Tên","Điểm","Cố định"],["ทีม","ชื่อ","คะแนน","ล็อก"],["Team","Naam","Score","Vastzetten"]]}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-<script defer src="/assets/js/team-balance.js?v=297322b875"></script>
-<script defer src="/assets/js/pick-balance.js?v=2f9c6fd7e4"></script><!--/practice-panel-->
+<script defer src="/assets/js/team-scores.js?v=942c391dd5"></script>
+<script defer src="/assets/js/team-plan.js?v=1f9dd3bc7c"></script>
+<script defer src="/assets/js/team-balance.js?v=747de2fdca"></script>
+<script defer src="/assets/js/pick-balance.js?v=46fee0ebf0"></script><!--/practice-panel-->
       <p>تقسيم الفرق بشكل متوازن مفيد عندما قد تؤثر فروق المستوى في النشاط، لكنه يعتمد على وجود تقييمات حديثة ومرتبطة بالوضع الحالي.</p>
 
       <h2>نقاط مهمة</h2>
@@ -96,11 +98,11 @@
         <li>التوازن يقلل التفاوت لكنه لا يضمن قوة متطابقة تمامًا.</li>
       </ul>
 
-      <h2>كيفية تطبيق ذلك في Randomly Pick</h2>
-      <p>عندما تكون عدالة التشكيل أهم من شكل السحب نفسه، فمن الأفضل فتح مولد الفرق أولًا.</p>
+      <h2 id="balance-missing">هل أترك الخلية فارغة أم أكتب 0؟</h2>
+      <p>اترك الخلية فارغة إذا كنت لا تعرف النتيجة. إذا سجّل لاعبان من أصل ثلاثة 80 و60 نقطة، يستخدم مولّد الفرق المتوسط 70 للاعب الثالث عند حساب التوازن فقط. إذا كتبت 0 فسيُحسب نتيجة فعلية. وإذا كانت كل الخلايا فارغة فالتوزيع عشوائي. تحتاج الأداة أعلاه إلى نتائج الجميع لاقتراح تبديل بين فريقين سبق تشكيلهما.</p>
 
-      <section class="guide-lab" data-lab="balanced-team-generator"><h2>حجم كل فريق</h2><p>لا يتجاوز الفرق في العدد شخصًا واحدًا ولا تراعي الحسبة مستوى المهارة.</p><div class="lab-fields"><label>المشاركون<input type="number" inputmode="numeric" required min="1" max="10000" value="23"></label><label>الفرق<input type="number" inputmode="numeric" required min="1" max="100" value="4"></label></div><div class="lab-output" aria-live="polite"><div>حجم كل فريق<strong>6 · 6 · 6 · 5</strong></div></div></section>
-      <script defer src="/assets/js/guide-examples.js"></script>
+      <section class="guide-lab" data-lab="balanced-team-generator" data-sizes="حجم الفريق {size} × {count}"><h2>حجم كل فريق</h2><p>لا يتجاوز الفرق في العدد شخصًا واحدًا ولا تراعي الحسبة مستوى المهارة.</p><div class="lab-fields"><label>المشاركون<input type="number" inputmode="numeric" required min="1" max="10000" value="23"></label><label>الفرق<input type="number" inputmode="numeric" required min="1" max="100" value="4"></label></div><div class="lab-output" aria-live="polite"><div>حجم كل فريق<strong>6 · 6 · 6 · 5</strong></div></div><details><summary>أي فريق يقدّم عرضه أولًا؟</summary><p>أعطِ كل فريق رقمًا. ستُفتح العجلة في علامة تبويب جديدة بأرقام الفرق فقط. فعّل إزالة الفائز تلقائيًا وأدر العجلة حتى يتبقى فريق واحد. يقدّم هذا الفريق عرضه أخيرًا.</p><a data-team-order href="/ar/#wheel-1-4" target="_blank" rel="noopener">اسحب ترتيب الفرق · <bdi dir="ltr">1–4</bdi></a></details></section>
+      <script defer src="/assets/js/guide-examples.js?v=9378abe962"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/ar/guides/tournament-format/">كم يستغرق دوري أو بطولة خروج المغلوب؟</a>
         <a class="btn" href="/ar/bracket-maker/">إنشاء جدول بطولة خروج المغلوب</a>

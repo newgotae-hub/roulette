@@ -4,6 +4,7 @@
 .rec-paper{display:none}
 #records .gp-bar .gp-actions{margin:0;flex-wrap:wrap}
 @media print{
+  #rec-edit{display:none!important}
   body:has(> .rec-paper)>:not(.rec-paper){display:none!important}
   body:has(> .rec-paper),html:has(.rec-paper){display:block!important;margin:0;padding:0;height:auto;overflow:visible;background:white}
   .rec-paper{display:block;color:#111;font-size:10pt;line-height:1.35}

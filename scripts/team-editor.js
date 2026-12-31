@@ -4,6 +4,7 @@ const copy=require('./team-editor-copy.json'),seats=require('./seating-copy.json
 function add(page,lang){
   const t=copy[lang],b=balance[lang],s=seats[lang],w=k=>esc(t[k]);
   const strings={...t,undoPaste:require('./wheel-undo-paste.json')[lang],mean:b.mean,team:b.team,name:b.name,score:b.score,
+    textRange:b.textRange,scoreRange:b.scoreRange,
     number:require('./party-report-copy.json')[lang].row};
   delete strings.how;delete strings.guide;
   const wrap=(k,v)=>'<!--tmedit-'+k+'-->'+v+'<!--/tmedit-'+k+'-->';
@@ -31,6 +32,7 @@ function add(page,lang){
 <section id="tm-paper" hidden data-clarity-mask="true" dir="${dir}"></section>
 <script type="application/json" id="tm-copy">${JSON.stringify(strings).replaceAll('<','\\u003c')}</script>
 <script src="${asset('/assets/js/pick-workbook.js')}"></script>
+<script src="${asset('/assets/js/team-scores.js')}"></script>
 <script src="${asset('/assets/js/team-plan.js')}"></script>
 <script src="${asset('/assets/js/pick-feedback.js')}"></script>
 <script src="${asset('/assets/js/team-editor.js')}"></script>`);

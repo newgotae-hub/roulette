@@ -8,6 +8,19 @@
   const percent = new Intl.NumberFormat(document.documentElement.lang, {style:'percent',maximumFractionDigits:3});
   const picker = lab.querySelector('a[data-class-plan]');
   const studentPath = picker?.getAttribute('href');
+  const order = lab.querySelector('a[data-team-order]');
+  const wheelPath = order?.getAttribute('href').split('#')[0];
+  function teamOrder(count) {
+    // Only consecutive team numbers belong in the public range link.
+    const ready = Number.isInteger(count) && count >= 2 && count <= 100;
+    order.closest('details').hidden = !ready;
+    if (!ready) {
+      order.removeAttribute('href');
+      return;
+    }
+    order.setAttribute('href', wheelPath+'#wheel-1-'+count);
+    order.querySelector('bdi').textContent = '1–'+count;
+  }
   function planLesson(n, k) {
     const preview = picker.querySelector('[data-class-preview]');
     const valid = Number.isSafeInteger(n) && Number.isSafeInteger(k) && n > 0 && n <= 10000 && k > 0 && k <= 10000;
@@ -34,6 +47,7 @@
     if (lab.dataset.lab === 'balanced-team-generator') fields[1].max = Math.min(n || 100,100);
     const invalid = fields.some(field => !field.validity.valid);
     if (picker) planLesson(invalid ? 0 : n, k);
+    if (order) teamOrder(invalid ? 0 : k);
     if (invalid) {
       answers.forEach(answer => answer.textContent = '—');
       return;
@@ -48,7 +62,16 @@
         answers[1].textContent = (n-1)%k+1;
         break;
       case 'balanced-team-generator':
-        answers[0].textContent = Array.from({length:k},(_,i)=> Math.floor(n/k) + Number(i<n%k)).join(' · ');
+        if (k <= 10 || !lab.dataset.sizes) {
+          answers[0].textContent = Array.from({length:k},(_,i)=> Math.floor(n/k) + Number(i<n%k)).join(' · ');
+          break;
+        }
+        // The larger teams come first, just as in the short list.
+        const size = Math.floor(n/k), extra = n%k;
+        const group = (people, count) => lab.dataset.sizes
+          .replace('{size}', people).replace('{count}', count);
+        answers[0].textContent = [extra && group(size+1, extra), group(size, k-extra)]
+          .filter(Boolean).join(' · ');
         break;
     }
   }

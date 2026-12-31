@@ -27,7 +27,7 @@ html[lang=ko] main:has(.gp-box) :is(h1,h2,.gp-box p,.gp-lead){word-break:keep-al
 .gp-box summary{padding:4px 0;font-weight:670;font-size:15px}
 #rec-warning,#rec-repeat{color:#914215;font-weight:630}
 #rec-panel{margin-top:15px}
-.rec-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(120px,28%);gap:9px;margin-bottom:14px}
+.rec-filter{display:grid;grid-template-columns:minmax(0,1fr) minmax(max-content,28%);gap:9px;margin-bottom:14px}
 .rec-head,#rec-rows li{display:grid;grid-template-columns:minmax(0,.88fr) minmax(0,1.2fr) minmax(0,1.38fr) minmax(112px,1.28fr) 34px;gap:9px;align-items:center;font-size:14px}
 .rec-head{padding-bottom:8px;color:var(--gp-muted);font-weight:620;font-size:13px}
 #rec-rows{padding:0;list-style:none;margin:0}

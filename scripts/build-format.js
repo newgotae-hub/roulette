@@ -8,6 +8,7 @@ const origin='https://randomly-pick.com';
 const sample=F.compare(F.defaults);
 const text=(s,n)=>s.replace('{n}',n);
 function page(lang){
+  const [byeTip,byeLink]=require('./format-byes.json')[lang];
   const base=prefix(lang),url=origin+base+tag;
   const t=copy[lang],b=require('./bracket-copy.json')[lang],l=require('./league-copy.json')[lang];
   const labels=FOOTER_LABELS[lang],title=esc(t.title)+' | Randomly Pick';
@@ -84,7 +85,7 @@ ${row('league','round-robin',l.send)}
 </div></section>
 <div class="fmt-story">
 <section><h2>${esc(t.why)}</h2><p>${esc(t.example)}</p></section>
-<section><h2>${esc(t.bracket)}</h2><p>${esc(t.out)}</p></section>
+<section><h2>${esc(t.bracket)}</h2><p>${esc(t.out)}</p><p>${esc(byeTip)} <a href="${base}">${esc(byeLink)}</a></p></section>
 <section><h2>${esc(t.league)}</h2><p>${esc(t.all)}</p></section>
 <section><h2>${esc(t.check)}</h2><p>${esc(t.tips)}</p></section>
 </div>

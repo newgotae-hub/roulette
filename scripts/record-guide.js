@@ -21,7 +21,7 @@ function format(lang){
 }
 function guide(lang){
   const t=record[lang],s=seating[lang],r=examples[lang].record;
-  const data={...t,line:require("./raffle-copy.json")[lang].lines[0],print:s.print,...format(lang),wheelHeaders:wheelFormats(),books:Object.keys(record).filter(k=>k!==lang).map(format)};
+  const data={...t,sheetRow:require('./weighted-copy.json')[lang].sheetRow,line:require("./raffle-copy.json")[lang].lines[0],print:s.print,...format(lang),wheelHeaders:wheelFormats(),books:Object.keys(record).filter(k=>k!==lang).map(format)};
   const options=data.states.map((text,i)=>`<option value="${i}">${esc(text)}</option>`).join('');
   const meter=data.states.map((text,i)=>`<span>${esc(text)} <b id="rec-n${i}">0</b></span>`).join('');
   const button=(id,text,primary=false)=>`<button type="button" id="rec-${id}"${primary?' class="gp-primary"':''}>${esc(text)}</button>`;
@@ -33,7 +33,7 @@ function guide(lang){
 <details id="rec-edit" open>
 <summary>${esc(t.add)}</summary>
 <p id="rec-info">${esc(t.format)}</p>
-<textarea rows="3" id="rec-data" dir="auto" aria-label="${esc(t.add)}" aria-describedby="rec-info" spellcheck="false" autocomplete="off" placeholder="A007&#10;A012&#10;A004"></textarea>
+<textarea rows="3" id="rec-data" dir="auto" aria-label="${esc(t.add)}" aria-describedby="rec-info rec-warning" spellcheck="false" autocomplete="off" placeholder="A007&#10;A012&#10;A004"></textarea>
 <div class="gp-actions"><label><input id="rec-skip" type="checkbox">${esc(s.skip)}</label>${button('paste',s.paste)}${button('example',t.sample)}${button('add',s.apply,true)}</div>
 </details>
 <p id="rec-warning" role="alert" hidden></p>

@@ -51,7 +51,7 @@
 <meta property="og:title" content="抽選の当選確率計算と公平なくじ引きの進め方 | Randomly Pick">
 <meta property="og:description" content="抽選券を複数持っているとき、1回以上当たる確率は？ 引いた券を戻す場合と戻さない場合で、目標の確率に達する抽選回数も比べられます。">
 <meta property="og:url" content="https://randomly-pick.com/ja/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>どの券も同じ確率で引かれると仮定します。当選者の券をすべて除く場合には使えません。</p>
-<details id="odds-explanation"><summary>例 · 2 / 10</summary><p>10枚中2枚が自分の券で、3回引くとします。1回以上当たる確率は、券を戻さないと約53.33%、戻すと48.8%です。</p><p>1から3回とも外れる確率を引きます。戻さない場合は <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>、戻す場合は <bdi dir="ltr">1 − (8/10)³</bdi>。どちらも平均当選回数は0.6回です。</p></details>
+<details id="odds-explanation"><summary>例 · 2 / 10</summary><p>10枚中2枚が自分の券で、3回引くとします。1回以上当たる確率は、券を戻さないと約53.33%、戻すと48.8%です。 最初にほかの人の券が出たとします。その券を除くと、次は残り9枚のうち2枚が自分の券です。戻すと10枚中2枚のままです。</p><p>1から3回とも外れる確率を引きます。戻さない場合は <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>、戻す場合は <bdi dir="ltr">1 − (8/10)³</bdi>。どちらも平均当選回数は0.6回です。</p></details>
 <div class="odds-links"><a href="/ja/weighted-wheel/">確率ルーレット ↗</a><a href="/ja/luckydraw/">乱数生成・番号抽選 ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>Randomly Pick で使う時の見方</h2>
       <p>ルーレットや番号抽選を使うときは、設定状態と保存結果を画面に見せながら進行すると信頼を得やすくなります。</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>自分が一度以上当たる確率</h2><p>一人一枚で、残った券は毎回どれも同じ確率で当たるとします。重複当選なしの場合、景品数は参加者数までです。</p><div class="lab-fields"><label>参加者数<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>景品数<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>当選者を除外<strong>25%</strong></div><div>重複当選あり<strong>22.97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>自分が一度以上当たる確率</h2><p>一人一枚で、残った券は毎回どれも同じ確率で当たるとします。重複当選なしの場合、景品数は参加者数までです。</p><div class="lab-fields"><label>参加者数<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>景品数<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>当選者を除外<strong>25%</strong></div><div>重複当選あり<strong>22.975%</strong></div></div><details><summary>同じ名前を2回入れたら？</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>初回にAが当たる確率は、2口とも有効なら50%、名前ごとに1口なら約33.3%です。同姓同名の人は番号で区別しましょう。</p><table><caption>4口のうち、最初にAが当たったら？</caption><thead><tr><th scope="col">初回の後</th><th scope="col">残るくじ</th><th scope="col">次もA</th></tr></thead><tbody><tr><th scope="row">4口とも残す</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">当選した1口だけ自動で除外</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33.3%</bdi></td></tr><tr><th scope="row">この名前をすべて除外（2口）</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/ja/weighted-wheel/">確率ルーレット｜重みを設定して抽選</a><!--/guide-next-->

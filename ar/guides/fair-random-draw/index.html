@@ -51,7 +51,7 @@
 <meta property="og:title" content="حاسبة فرص الفوز وقواعد السحب العادل | Randomly Pick">
 <meta property="og:description" content="هل لديك عدة تذاكر؟ قارن فرصة الفوز مرة واحدة على الأقل وعدد السحوبات اللازمة لبلوغ النسبة المطلوبة عند إعادة التذكرة أو استبعادها.">
 <meta property="og:url" content="https://randomly-pick.com/ar/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>لكل تذكرة الفرصة نفسها. لا ينطبق الحساب إذا استُبعدت جميع تذاكر الفائز.</p>
-<details id="odds-explanation"><summary>مثال · 2 / 10</summary><p>إذا كنت تملك تذكرتين من أصل 10 وأُجريت 3 سحوبات، ففرصة الفوز مرة على الأقل نحو 53.33% عند استبعاد التذكرة و48.8% عند إعادتها.</p><p>اطرح احتمال عدم الفوز في السحوبات الثلاثة من 1. عند الاستبعاد نحسب <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> وعند الإعادة نحسب <bdi dir="ltr">1 − (8/10)³</bdi>. متوسط مرات الفوز في الحالتين 0.6.</p></details>
+<details id="odds-explanation"><summary>مثال · 2 / 10</summary><p>إذا كنت تملك تذكرتين من أصل 10 وأُجريت 3 سحوبات، ففرصة الفوز مرة على الأقل نحو 53.33% عند استبعاد التذكرة و48.8% عند إعادتها. إذا كانت التذكرة الأولى لشخص آخر واستبعدتها، فلك تذكرتان من أصل 9 في السحب الثاني. وإذا أعدتها، تبقى لك تذكرتان من أصل 10.</p><p>اطرح احتمال عدم الفوز في السحوبات الثلاثة من 1. عند الاستبعاد نحسب <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi> وعند الإعادة نحسب <bdi dir="ltr">1 − (8/10)³</bdi>. متوسط مرات الفوز في الحالتين 0.6.</p></details>
 <div class="odds-links"><a href="/ar/weighted-wheel/">عجلة مرجّحة ↗</a><a href="/ar/luckydraw/">مولد أرقام عشوائية ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>كيفية تطبيق ذلك في Randomly Pick</h2>
       <p>عند استخدام العجلة أو أداة الأرقام، فإن إظهار الإعدادات الحالية وسجل النتائج المحفوظ يزيد الثقة عادةً.</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>احتمال الفوز مرة واحدة على الأقل</h2><p>لكل شخص تذكرة واحدة ولكل التذاكر المتبقية فرصة متساوية في كل جولة. عند منع تكرار الفوز يجب ألا يتجاوز عدد الجوائز عدد المشاركين.</p><div class="lab-fields"><label>المشاركون<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>الجوائز<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>استبعاد الفائزين السابقين<strong>25‎%‎</strong></div><div>السماح بتكرار الفوز<strong>22.97‎%‎</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>احتمال الفوز مرة واحدة على الأقل</h2><p>لكل شخص تذكرة واحدة ولكل التذاكر المتبقية فرصة متساوية في كل جولة. عند منع تكرار الفوز يجب ألا يتجاوز عدد الجوائز عدد المشاركين.</p><div class="lab-fields"><label>المشاركون<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>الجوائز<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>استبعاد الفائزين السابقين<strong>25‎%‎</strong></div><div>السماح بتكرار الفوز<strong>22.975‎%‎</strong></div></div><details><summary>ماذا لو تكرر اسم مرتين؟</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>في السحب الأول، فرصة فوز A هي 50% عند احتساب البطاقتين ونحو 33.3% عند احتساب بطاقة واحدة لكل اسم. أضف رقمًا للتمييز بين أصحاب الاسم نفسه.</p><table><caption>فاز A في السحب الأول من بين أربع تذاكر. ما فرصته في السحب التالي؟</caption><thead><tr><th scope="col">بعد السحب الأول</th><th scope="col">التذاكر المتبقية</th><th scope="col">فوز A مجددًا</th></tr></thead><tbody><tr><th scope="row">الإبقاء على التذاكر الأربع</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50‎%‎</bdi></td></tr><tr><th scope="row">إزالة التذكرة الفائزة فقط</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33.3‎%‎</bdi></td></tr><tr><th scope="row">استبعاد كل الفرص بهذا الاسم (2)</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0‎%‎</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/ar/weighted-wheel/">عجلة احتمالات بأوزان تختارها لكل خيار</a><!--/guide-next-->

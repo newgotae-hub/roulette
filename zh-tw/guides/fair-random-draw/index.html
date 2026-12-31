@@ -51,7 +51,7 @@
 <meta property="og:title" content="抽獎中獎機率計算機與公平抽獎規則 | Randomly Pick">
 <meta property="og:description" content="有好幾張抽獎券，至少中一次的機率是多少？比較抽出的券放回與不放回時的中獎機率，以及達到目標機率要抽幾次。">
 <meta property="og:url" content="https://randomly-pick.com/zh-tw/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=1dabdb0b76"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -71,7 +71,7 @@
 <output class="odds-live" id="odds-live" for="odds-total odds-mine odds-draws odds-goal" aria-live="polite" aria-atomic="true"></output>
 </div>
 <p>假設每張券被抽到的機率相同。若中獎後移除該人持有的所有抽獎券，則不適用。</p>
-<details id="odds-explanation"><summary>範例 · 2 / 10</summary><p>10 張券中有 2 張是你的，一共抽 3 次。至少中一次的機率在不放回時約為 53.33%，放回時為 48.8%。</p><p>用 1 減掉 3 次都沒中的機率。不放回時為 <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>，放回時為 <bdi dir="ltr">1 − (8/10)³</bdi>。兩種方式平均都中 0.6 次。</p></details>
+<details id="odds-explanation"><summary>範例 · 2 / 10</summary><p>10 張券中有 2 張是你的，一共抽 3 次。至少中一次的機率在不放回時約為 53.33%，放回時為 48.8%。 假設第一次抽到別人的券。拿走這張券，第二次抽時剩下的9張裡有2張是你的。放回去，仍是10張裡有2張。</p><p>用 1 減掉 3 次都沒中的機率。不放回時為 <bdi dir="ltr">1 − (8/10 × 7/9 × 6/8)</bdi>，放回時為 <bdi dir="ltr">1 − (8/10)³</bdi>。兩種方式平均都中 0.6 次。</p></details>
 <div class="odds-links"><a href="/zh-tw/weighted-wheel/">機率轉盤 ↗</a><a href="/zh-tw/luckydraw/">亂數產生器 ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
@@ -89,7 +89,7 @@
       <h2>在 Randomly Pick 中怎麼用</h2>
       <p>使用轉盤或號碼抽籤時，同時展示目前設定與結果紀錄，通常更容易建立信任。</p>
 
-      <section class="guide-lab" data-lab="fair-random-draw"><h2>個人至少中獎一次的機率</h2><p>假設每人一張券，每輪剩餘的券機會均等。若不能重複中獎，獎品數不得超過人數。</p><div class="lab-fields"><label>參加人數<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>獎品數<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>排除已中獎者<strong>25%</strong></div><div>允許重複中獎<strong>22.97%</strong></div></div></section>
+      <section class="guide-lab" data-lab="fair-random-draw"><h2>個人至少中獎一次的機率</h2><p>假設每人一張券，每輪剩餘的券機會均等。若不能重複中獎，獎品數不得超過人數。</p><div class="lab-fields"><label>參加人數<input type="number" inputmode="numeric" required min="1" max="10000" value="12"></label><label>獎品數<input type="number" inputmode="numeric" required min="1" max="10000" value="3"></label></div><div class="lab-output" aria-live="polite"><div>排除已中獎者<strong>25%</strong></div><div>允許重複中獎<strong>22.975%</strong></div></div><details><summary>同一個名字填兩次會怎樣？</summary><p><bdi dir="ltr">A, A, B, C</bdi></p><p>第一次抽籤時，A 的兩張籤都算，中籤率為 50%；每個名字只算一張，則約為 33.3%。同名者請加編號區分。</p><table><caption>4 張籤中，第一次抽到 A，下一次呢？</caption><thead><tr><th scope="col">第一次抽籤後</th><th scope="col">剩下的籤</th><th scope="col">再抽到 A</th></tr></thead><tbody><tr><th scope="row">保留全部 4 張籤</th><td><bdi dir="ltr">A, A, B, C</bdi></td><td><bdi>50%</bdi></td></tr><tr><th scope="row">只移除抽中的那一票</th><td><bdi dir="ltr">A, B, C</bdi></td><td><bdi>33.3%</bdi></td></tr><tr><th scope="row">移除此名字的所有機會（2 次）</th><td><bdi dir="ltr">B, C</bdi></td><td><bdi>0%</bdi></td></tr></tbody></table></details></section>
       <script defer src="/assets/js/guide-examples.js"></script>
 
       <div class="links"><!--guide-next--><a class="btn" href="/zh-tw/weighted-wheel/">加權轉盤｜自訂抽籤機率</a><!--/guide-next-->
