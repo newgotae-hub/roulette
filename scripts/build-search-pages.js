@@ -73,7 +73,7 @@ function localHeader(page,i){
 }
 function version(page) {
   return page
-    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-tools|pick-language|third-party-loader|pick-party|party-report|party-i18n|party-example|party-bus|party-race|party-market|party-orbit|party-physics|pick-paste|pick-wheel|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
+    .replace(/(\/assets\/(?:js\/(?:pick-core|pick-tools|pick-language|third-party-loader|pick-party|party-report|party-i18n|party-example|party-bus|party-race|party-market|party-orbit|party-physics|pick-paste|pick-wheel|coin-flip|lotto|ticket-range|team-generator|team-generator-i18n|ladder)\.js|css\/(?:pick-(?:wheel|tools|core|party|games|draw|tickets)|draw-links)\.css))(?:\?v=[^"]*)?"/g,(_,asset)=>{
       if(!versions.has(asset)){
         const data=fs.readFileSync(path.join(root,asset),'utf8').replace(/\r\n/g,'\n');
         versions.set(asset,require('node:crypto').createHash('sha256').update(data).digest('hex').slice(0,10));
@@ -168,6 +168,7 @@ function build(lang,{titles,copy}) {
       page=page.replace(/^[ \t]*ui\.meta(?:Og|Twitter)?Description\.setAttribute\('content', t\('meta\w+'\)\);\n/gm,'');
       page=meta(page,title,name,require('./coin-dice-copy-data').COIN_DICE_COPY[lang].coinflip.guideSubtitle);
     }
+    if(i===4||i===5)page=require('./tool-comparisons').strip(page);
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
     if(i===5){
       const dice=require('./dice-panel');

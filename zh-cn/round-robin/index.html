@@ -38,7 +38,7 @@
 <link rel="stylesheet" href="/assets/css/tournament-sheets.css?v=b3cb38e781">
 <link rel="stylesheet" href="/assets/css/pick-league.css?v=0c209460b0">
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"循环赛赛程与积分榜生成器","inLanguage":"zh-cn","applicationCategory":"SportsApplication","operatingSystem":"Any","description":"让每支队伍都与其他队伍交手。录入比分后，积分和排名将自动更新。","url":"https://randomly-pick.com/zh-cn/round-robin/","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
-<link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"></head><body data-rp-page="round-robin">
+<link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--toolcompare--><link rel="stylesheet" href="/assets/css/tool-workspace.css?v=63e2a9919f"><!--/toolcompare--></head><body data-rp-page="round-robin">
 <a class="ev-skip" href="#ev-tool">循环赛赛程与积分榜生成器</a>
 <main>
 <section data-rp-heading><h1 id="hero-title">循环赛赛程与积分榜生成器</h1><p id="hero-subtitle">让每支队伍都与其他队伍交手。录入比分后，积分和排名将自动更新。</p></section>
@@ -107,7 +107,7 @@
 <dialog class="ev-dialog" id="lg-tie" aria-labelledby="lg-decide"><h2 id="lg-decide"></h2><div id="lg-equal"></div>
 <div class="ev-actions"><button type="button" class="ev-button " id="lg-cancel"><span>取消</span></button><button type="button" class="ev-button ev-main" id="lg-choose"><svg class="rp-icon" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"><use href="/assets/rp-icons.svg#arrow-up-right"/></svg><span>生成对阵表</span></button></div></dialog>
 </div>
-<section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
+<!--toolcompare--><div class="tc-example" dir="ltr"><table><caption>单循环赛</caption><thead><tr><th scope="col">队伍数</th><th scope="col">每队场次</th><th scope="col">总场次</th></tr></thead><tbody><tr><th scope="row"><bdi dir="ltr">4</bdi></th><td><bdi dir="ltr">3</bdi></td><td><bdi dir="ltr">4 × 3 ÷ 2 = 6</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">5</bdi></th><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">5 × 4 ÷ 2 = 10</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">6</bdi></th><td><bdi dir="ltr">5</bdi></td><td><bdi dir="ltr">6 × 5 ÷ 2 = 15</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">8</bdi></th><td><bdi dir="ltr">7</bdi></td><td><bdi dir="ltr">8 × 7 ÷ 2 = 28</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">10</bdi></th><td><bdi dir="ltr">9</bdi></td><td><bdi dir="ltr">10 × 9 ÷ 2 = 45</bdi></td></tr></tbody></table></div><!--/toolcompare--><section class="ev-guide" data-adsense-content="round-robin" data-ad-after>
 <div><h2>单循环</h2><p>5 支队伍参赛时，每轮有 2 场比赛，另有 1 队轮休。完成 5 轮后，每支队伍各打 4 场、休息 1 轮。选择主客场双循环后，每对对手还要交换主客场再比一场，总共需要安排 20 场比赛。</p></div>
 <div><h2>赛程</h2><p>比赛用 12 分钟，换场用 3 分钟，就把每场时段设为 15 分钟。5 队单循环从上午 9 点开始，使用两块场地可在 10 点 15 分完成最后一次换场，只用一块场地则要到 11 点 30 分。跨过午夜时，时间旁会标出经过的天数。</p></div>
 <div><h2>积分榜</h2><p>积分相同时先比较净胜分，再比较总得分。三项完全相同则并列。如果并列影响晋级，请按赛前约定的规则手动选择。比分留空表示尚未比赛，双方都填 0 则会记为平局。</p></div>

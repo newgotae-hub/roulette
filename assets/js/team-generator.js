@@ -1186,6 +1186,7 @@
   function refreshPreview() {
     lastRoster = rosterSnapshot();
     state.parsed = parseRoster(ui.rosterInput.value);
+    ui.teamCountHint.hidden = state.parsed.players.length === 0;
     const invalid = ratingMessage(state.parsed);
     if (ratingWarning.textContent !== invalid) ratingWarning.textContent = invalid;
     if (invalid) {

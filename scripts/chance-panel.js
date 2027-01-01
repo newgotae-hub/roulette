@@ -38,7 +38,7 @@ function add(page,lang,coin) {
       return icon(icons[key]);
     })
     .replace(/src="\/assets\/js\/pick-tools\.js(?:\?v=\w+)?"/,'src="'+asset('/assets/js/pick-tools.js')+'"')
-    .replace('</head>',()=>css+'</head>')
+    .replace(/<!--toolcompare-->(?=<link )|<\/head>/,tag=>css+tag)
     .replace('</main>',()=>credit+'</main>');
   if(coin){
     const t=labels[lang];
@@ -62,7 +62,7 @@ function add(page,lang,coin) {
     for(const [id,value] of Object.entries({
       'controls-title':t.controlsTitle,'count-label':lang==='ko'?'동전 개수':t.countLabel,
       'duration-label':t.durationLabel,'motion-note-text':t.motionNote,
-      'banner':t.bannerReady,'flip-label':t.flip,'heads-label':t.heads,
+      'banner':'','flip-label':t.flip,'heads-label':t.heads,
       'tails-label':t.tails,'history-title':t.historyTitle
     })){
       out=out.replace(new RegExp('(<(?:span|p) id="'+id+'"[^>]*>)[^<]*'),(_,start)=>start+esc(value));

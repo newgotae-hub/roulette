@@ -209,7 +209,7 @@
     $('count-value').textContent=number.format(n)+(lang==='ko'?'개':'');
     visible=null;stage.build(n);
     $('heads-count').textContent=$('tails-count').textContent=number.format(0);
-    setBanner(labels.bannerReady);
+    setBanner('');
   }
   function updateDuration(){
     $('duration-value').textContent=number.format(Number(duration.value))+(lang==='ko'?'초':'s');

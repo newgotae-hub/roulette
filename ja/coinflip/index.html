@@ -379,7 +379,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=a4a2ad0e7f"></script><!--/outcome-deps--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c3a17c7bb7"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=a4a2ad0e7f"></script><!--/outcome-deps--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c3a17c7bb7"><!--/chance-css--><!--toolcompare--><link rel="stylesheet" href="/assets/css/tool-workspace.css?v=63e2a9919f"><!--/toolcompare--></head>
 
 <body data-clarity-mask="true" data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -494,7 +494,7 @@
             </div>
 
             <div class="p-4 border-t border-slate-100 bg-slate-50/60 space-y-2">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">準備ができたら「投げる」を押してください。</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="flip-button" class="w-full bg-slate-900 text-white rounded-xl py-2.5 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="flip-label">投げる</span>
@@ -586,7 +586,7 @@
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="0 · 12.5%" title="0 · 12.5%" aria-pressed="false" data-value="0"><i style="height:33.333333333333336%"></i><b>0</b></button><button type="button" class="oc-bar" aria-label="1 · 37.5%" title="1 · 37.5%" aria-pressed="false" data-value="1"><i style="height:100%"></i><b>1</b></button><button type="button" class="oc-bar" aria-label="2 · 37.5%" title="2 · 37.5%" aria-pressed="true" data-value="2"><i style="height:100%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 12.5%" title="3 · 12.5%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button></div></div>
 </div>
 <div class="oc-notes"><p>コイン3枚の表と裏の出方は順序を区別すると8通りです。表がちょうど2枚なら3通り、2枚以上なら全部が表の場合を加えて4通りです。条件を変えて37.5%から50%に変わることを確かめてください。</p><p>このページで同じ個数を使った記録だけを比較します。棒を押すとその値になる確率が分かります。試行回数が少ないと実際の割合は理論値と大きく異なることがあります。</p></div>
-</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">表が0枚ならどちらの勝ち？</h2><p>コインを3枚投げます。表が1枚か3枚なら奇数チーム、0枚か2枚なら偶数チームの勝ちです。3枚とも裏なら表は0枚。0は偶数です。何度か試して結果をExcelやCSVに保存できます。</p><button id="cn-three" type="button"><bdi>3 ×</bdi> この個数を使う</button></section><!--/chance-lesson--><section class="rp-notes" data-adsense-content="v2" data-ad-after><div class="rp-notes-inner">
+</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">表が0枚ならどちらの勝ち？</h2><p>コインを3枚投げます。表が1枚か3枚なら奇数チーム、0枚か2枚なら偶数チームの勝ちです。3枚とも裏なら表は0枚。0は偶数です。何度か試して結果をExcelやCSVに保存できます。</p><button id="cn-three" type="button"><bdi>3 ×</bdi> この個数を使う</button></section><!--/chance-lesson--><!--toolcompare--><div class="tc-example" dir="ltr"><table><caption>コイン4枚のうち、ちょうど2枚が表になる確率は？</caption><thead><tr><th scope="col">コイン4枚の表の数</th><th scope="col">通り数</th><th scope="col">確率</th></tr></thead><tbody><tr><th scope="row"><bdi dir="ltr">0</bdi></th><td><bdi dir="ltr">1</bdi></td><td><bdi dir="ltr">1 / 16 ≈ 6.25%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">1</bdi></th><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">4 / 16 = 25%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">2</bdi></th><td><bdi dir="ltr">6</bdi></td><td><bdi dir="ltr">6 / 16 ≈ 37.5%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">3</bdi></th><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">4 / 16 = 25%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">4</bdi></th><td><bdi dir="ltr">1</bdi></td><td><bdi dir="ltr">1 / 16 ≈ 6.25%</bdi></td></tr></tbody></table></div><!--/toolcompare--><section class="rp-notes" data-adsense-content="v2" data-ad-after><div class="rp-notes-inner">
 <article><h2>使い方</h2><ol><li>一度に投げるコインの枚数を選びます。</li>
             <li>用途に合わせてアニメーション時間を短くするか長くするか決めます。</li>
             <li>コインを投げて、表/裏の結果をすぐ確認します。</li>
@@ -637,7 +637,7 @@
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
   <script src="/assets/js/chance-stage.js?v=989354d6f3"></script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/coin-flip.js?v=9d541ed986"></script><!--/cn-flip-->
+  <script src="/assets/js/coin-flip.js?v=1ec03da491"></script><!--/cn-flip-->
   <nav aria-label="関連ツール" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">関連ツール</strong>
     <a href="/ja/" style="margin-right:12px">ルーレット</a>

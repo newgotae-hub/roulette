@@ -42,7 +42,11 @@ ${guideLinks(old,lang,false,tool==='dice'?['pairs','schedule','records','find']:
 }
 
 // Run after each template has placed its controls and before structured metadata.
-function finish(html) {
+function finish(html){
+  const comparisons=require('./tool-comparisons');
+  return comparisons.apply(format(comparisons.strip(html)));
+}
+function format(html) {
   const lang = html.match(/<html[^>]*lang="([^"]+)/)[1].toLowerCase();
   const tool = html.match(/<body[^>]*data-rp-page="([^"]+)/)?.[1];
   html = require('./tool-directory').add(html)

@@ -2033,3 +2033,8 @@ How to use it:
 - Omit the repeated subtitle from the home screen. Use one localized row-format hint for the visible list and its accessible description. The paste button still names Excel. Preserve the purpose-specific guidance on standalone wheels, empty results, errors and draw settings.
 - Align the main compact actions to a 44px minimum target, with shared action color, press and keyboard focus states. A 16px outer radius and half-size field corners suit the wide gutters. Enable squircle corners only when supported.
 - Checked all 18 home languages at 320, 390, 768, 1024 and 1366px, with mirrored layout checks in Arabic. Tested keyboard sample entry, repeated names, spin results, library and lunch wheel in Korean, English and Arabic. A synthetic two-column sheet preserved two tickets for Alpha and one for Beta after resizing.
+
+## 2027-01-01 — Tool workspaces and worked examples
+- Simplified first-use controls on 29 draw and planning tools in 18 locales. Hide empty team counters and the idle coin prompt, keeping results, errors, spreadsheet actions and print layouts. No changes to the home wheel or ad placements.
+- Generate one localized comparison per tool in static HTML before the existing guide. Examples use fixed inputs, never roster data. Keep the coin and dice stylesheet order stable during regeneration.
+- Verified 522 pages with `node scripts/check-tool-comparisons.js`, including mathematical cases, locale coverage, stable markup and asset versions. Checked 87 Chrome layouts at 320, 390 and 1366 px plus tablet flows with synthetic inputs.

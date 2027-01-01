@@ -1,0 +1,101 @@
+/* Scoped to drawing and planning pages with a worked example. */
+body[data-rp-page]{
+  --tool-panel:16px;
+  --tool-field:8px;
+  --tool-gap:8px;
+  --tool-gutter:16px;
+  --tool-hit:44px;
+  --tool-ink:#162237;
+  --tool-detail:#47596f;
+  --tool-line:#d9e1eb;
+}
+@media screen{
+  /* Keep tips that explain limits, weighting, score entry or print behaviour. */
+  body:is([data-rp-page=luckydraw],[data-rp-page=ladder],[data-rp-page=seating-chart],
+    [data-rp-page=bingo-card-generator],[data-rp-page=presentation-order],
+    [data-rp-page=group-stage],[data-rp-page=round-robin],[data-rp-page=classroom-jobs])
+    [data-rp-heading] #hero-subtitle,
+  #team-controls-panel:has(#roster-input:placeholder-shown) div:has(> div > #participant-count),
+  #team-count-hint[hidden], #team-count-hint:empty, #coin-stage-panel #banner:empty{display:none}
+  body[data-rp-page] main>[data-rp-heading] #hero-title{line-height:1.22;letter-spacing:-.025em;text-wrap:balance}
+  body[data-rp-page] main>[data-rp-heading] #hero-subtitle{
+    max-width:62ch;line-height:1.5;overflow-wrap:anywhere;color:var(--tool-detail)
+  }
+  body[data-rp-page] main>[data-rp-heading] #hero-subtitle:lang(ko){word-break:keep-all}
+  /* Style the shells, never the animated stage, game pieces or printable output. */
+  body[data-rp-page] main :is(.ev-panel,.seat-card,.party-card,#team-controls-panel,#team-results-panel,
+    #lotto-controls-panel,#lotto-stage-panel,#coin-controls-panel,#coin-stage-panel,#coin-history-panel,
+    #dice-controls-panel,#dice-stage-panel,#dice-history-panel,#controls-panel>div,#results-card,
+    #roulette-controls,#history-card){
+    border-radius:var(--tool-panel);
+    border-color:var(--tool-line);
+    box-shadow:none
+  }
+  @supports(corner-shape:squircle){
+    body[data-rp-page] main :is(.ev-panel,.seat-card,.party-card,#team-controls-panel,#team-results-panel,
+      #lotto-controls-panel,#lotto-stage-panel,#coin-controls-panel,#coin-stage-panel,#coin-history-panel,
+      #dice-controls-panel,#dice-stage-panel,#dice-history-panel,#controls-panel>div,#results-card,
+      #roulette-controls,#history-card){corner-shape:squircle}
+  }
+  /* These text fields are inset by at least half the outer radius. */
+  body[data-rp-page] main :is(#ev-roster,#roster,#party-names,#roster-input,#input-participants,
+    #input-results,#participant-list,#custom-list){
+    border-radius:var(--tool-field);line-height:1.5;padding:12px;font-size:16px
+  }
+  body[data-rp-page] main :is(#ev-roster,#roster,#party-names,#roster-input,#input-participants,
+    #input-results,#participant-list,#custom-list)::placeholder{color:#59687b;opacity:1}
+  body[data-rp-page] main :is(#rp-full,#fullscreen-toggle,#ev-clear,#ev-paste,#ev-example,
+    #party-clear,#party-example,#paste-party-names,#paste-roster-input,#team-controls-panel .rp-quiet,
+    #team-controls-panel [data-team-count],#paste-input-participants,#paste-input-results,
+    #btn-clear-participants,#btn-clear-results,#preset-team,#preset-class,#preset-seat,#lp-open,
+    #rp-numbers,#rp-sample,#rp-inspect,#reset-list,#paste-participant-list,#wc-library,#wc-variant,
+    #wc-menu summary,#wc-tools .wc-fast a,#rp-series-open,.seat-line button,#paste,#example,#clear,
+    .seat-files summary,.ev-choice .ev-button,.ev-actions .ev-button,.ev-toolbar .ev-button){
+    min-height:var(--tool-hit)
+  }
+  body[data-rp-page] main :is(#rp-full,#fullscreen-toggle,#paste-input-participants,#paste-input-results,#wc-library,#wc-menu summary,#ev-clear,#rp-inspect){
+    min-width:var(--tool-hit)
+  }
+  #ev-tool .ev-choice{padding:4px;border-radius:12px;gap:4px}
+  #ev-tool .ev-choice .ev-button{border-radius:var(--tool-field);font-weight:600}
+  #ev-tool .ev-button.ev-main,#shuffle,#party-start,#generate-btn,#roll-button,#flip-button,#btn-generate,#btn-playall-footer{
+    min-height:48px;border-radius:var(--tool-field);font-weight:600;line-height:1.35
+  }
+  #ev-tool .ev-actions,.seat-line,#party-paste{gap:var(--tool-gap)}
+  body[data-rp-page] main :is(#ev-paste,#ev-example,#party-example,#paste-party-names,#paste-roster-input,
+    #paste,#example,#rp-sample,#paste-participant-list,#team-controls-panel .rp-quiet){
+    font-size:13px;line-height:1.35;font-weight:600;overflow-wrap:anywhere
+  }
+  body[data-rp-page] main :is(.ev-roster,.roster,#team-controls-panel,#party-input,#controls-panel,#roulette-controls) button:enabled:active{filter:brightness(.92)}
+  body[data-rp-page] main :is(button,summary,select,textarea,a):focus-visible{
+    outline:2px solid #315e93;outline-offset:1px
+  }
+  #controls-panel :is(#btn-clear-participants,#btn-clear-results){padding-inline:4px}
+  @media(max-width:630px){
+    #controls-panel :is(#paste-input-participants,#paste-input-results){padding-inline:6px}
+    #ev-tool .ev-main{padding-inline:var(--tool-gutter)}
+    #team-controls-panel [data-team-count]{padding-inline:4px}
+  }
+}
+.tc-example{
+  width:min(calc(100% - 32px),780px);margin:32px auto;color:var(--tool-ink);
+  font-size:15px;line-height:1.5;overflow-wrap:anywhere
+}
+.tc-example table{table-layout:fixed;border-collapse:collapse;width:100%;font:inherit}
+.tc-example caption{text-align:start;font-weight:650;padding-block-end:var(--tool-gap)}
+.tc-example :is(th,td){
+  text-align:end;vertical-align:middle;padding:12px var(--tool-gutter);
+  border-block-end:1px solid var(--tool-line);font-variant-numeric:tabular-nums
+}
+.tc-example :is(th,td):first-child{text-align:start}
+.tc-example thead th{color:var(--tool-detail);font-size:14px;font-weight:600;background:#f5f7fa}
+.tc-example tbody th{font-weight:500}
+.tc-example td:last-child{font-weight:650}
+.tc-example .tc-swatch{display:inline-block;width:1em;height:1em;vertical-align:-.12em;margin-inline-end:8px;border-radius:50%}
+@media(max-width:630px){
+  .tc-example{margin-block:24px;font-size:14px}
+  .tc-example :is(th,td){padding:10px 6px}
+  .tc-example thead th{font-size:13px}
+  .tc-example :is(th,td):last-child{width:39%}
+}
+@media print{.tc-example{display:none}}

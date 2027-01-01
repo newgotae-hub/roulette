@@ -362,7 +362,7 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=466ce476ee">
   <link rel="stylesheet" href="/assets/css/pick-tools.css?v=ea6cf877b1">
-<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=a4a2ad0e7f"></script><!--/outcome-deps--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c3a17c7bb7"><!--/chance-css--></head>
+<link rel="stylesheet" href="/assets/css/draw-links.css?v=0c1b913060"><!--outcome-deps--><link rel="stylesheet" href="/assets/css/pick-outcome.css?v=7865d1c9a8"><script defer src="/assets/js/outcome-model.js?v=53c00cd919"></script><script defer src="/assets/js/pick-outcome.js?v=a4a2ad0e7f"></script><!--/outcome-deps--><link rel="stylesheet" href="/assets/css/pick-finish.css?v=0ae5a29e0f"><!--chance-css--><link rel="stylesheet" href="/assets/css/chance-stage.css?v=c3a17c7bb7"><!--/chance-css--><!--toolcompare--><link rel="stylesheet" href="/assets/css/tool-workspace.css?v=63e2a9919f"><!--/toolcompare--></head>
 
 <body data-clarity-mask="true" data-rp-page="coinflip" class="text-slate-900 font-sans antialiased selection:bg-slate-200 selection:text-slate-900 min-h-screen flex flex-col">
 
@@ -477,7 +477,7 @@
             </div>
 
             <div class="p-4 border-t border-slate-100 bg-slate-50/60 space-y-2">
-              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse">준비되면 “던지기”를 눌러주세요.</p>
+              <p id="banner" class="text-xs text-slate-500 animate-soft-pulse"></p>
 
               <button id="flip-button" class="hidden md:block w-full bg-slate-900 text-white rounded-xl py-2.5 text-sm font-semibold hover:bg-slate-800 transition-colors shadow-sm disabled:opacity-60 disabled:cursor-not-allowed">
                 <span id="flip-label">던지기</span>
@@ -548,7 +548,7 @@
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label"><button type="button" class="oc-bar" aria-label="0 · 12.5%" title="0 · 12.5%" aria-pressed="false" data-value="0"><i style="height:33.333333333333336%"></i><b>0</b></button><button type="button" class="oc-bar" aria-label="1 · 37.5%" title="1 · 37.5%" aria-pressed="false" data-value="1"><i style="height:100%"></i><b>1</b></button><button type="button" class="oc-bar" aria-label="2 · 37.5%" title="2 · 37.5%" aria-pressed="true" data-value="2"><i style="height:100%"></i><b>2</b></button><button type="button" class="oc-bar" aria-label="3 · 12.5%" title="3 · 12.5%" aria-pressed="false" data-value="3"><i style="height:33.333333333333336%"></i><b>3</b></button></div></div>
 </div>
 <div class="oc-notes"><p>동전 세 개를 던지면 앞면과 뒷면의 조합은 순서에 따라 8가지예요. 앞면이 정확히 두 개이면 3가지이고, 두 개 이상이면 모두 앞면인 경우까지 4가지입니다. 조건을 바꿔 37.5%가 50%로 달라지는지 확인하세요.</p><p>같은 개수로 이 페이지에서 직접 실행한 결과만 비교해요. 막대를 누르면 그 값이 정확히 나올 확률을 볼 수 있어요. 횟수가 적으면 실제 비율과 이론 확률이 크게 다를 수 있습니다.</p></div>
-</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">앞면이 0개면 누가 이길까요?</h2><p>동전 3개를 던져 앞면이 1개나 3개면 홀수 팀, 0개나 2개면 짝수 팀이 이깁니다. 3개가 모두 뒷면이어도 0은 짝수입니다. 한 번 더 던져 결과를 비교하고, 기록을 Excel이나 CSV로 저장하세요.</p><button id="cn-three" type="button"><bdi>3 ×</bdi> 이 개수로 설정</button></section><!--/chance-lesson--><section class="rp-notes" data-adsense-content="v2" data-ad-after><div class="rp-notes-inner">
+</section><!--/outcome--><!--chance-lesson--><section class="cn-lesson" dir="ltr" aria-labelledby="cn-guide-title"><h2 id="cn-guide-title">앞면이 0개면 누가 이길까요?</h2><p>동전 3개를 던져 앞면이 1개나 3개면 홀수 팀, 0개나 2개면 짝수 팀이 이깁니다. 3개가 모두 뒷면이어도 0은 짝수입니다. 한 번 더 던져 결과를 비교하고, 기록을 Excel이나 CSV로 저장하세요.</p><button id="cn-three" type="button"><bdi>3 ×</bdi> 이 개수로 설정</button></section><!--/chance-lesson--><!--toolcompare--><div class="tc-example" dir="ltr"><table><caption>동전 4개 중 정확히 2개가 앞면일 확률은?</caption><thead><tr><th scope="col">동전 4개 중 앞면</th><th scope="col">경우의 수</th><th scope="col">확률</th></tr></thead><tbody><tr><th scope="row"><bdi dir="ltr">0</bdi></th><td><bdi dir="ltr">1</bdi></td><td><bdi dir="ltr">1 / 16 ≈ 6.25%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">1</bdi></th><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">4 / 16 = 25%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">2</bdi></th><td><bdi dir="ltr">6</bdi></td><td><bdi dir="ltr">6 / 16 ≈ 37.5%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">3</bdi></th><td><bdi dir="ltr">4</bdi></td><td><bdi dir="ltr">4 / 16 = 25%</bdi></td></tr><tr><th scope="row"><bdi dir="ltr">4</bdi></th><td><bdi dir="ltr">1</bdi></td><td><bdi dir="ltr">1 / 16 ≈ 6.25%</bdi></td></tr></tbody></table></div><!--/toolcompare--><section class="rp-notes" data-adsense-content="v2" data-ad-after><div class="rp-notes-inner">
 <article><h2>사용 방법</h2><ol><li>한 번에 던질 동전 수를 선택합니다.</li>
             <li>짧게 확인할지, 화면에서 보여줄지에 맞춰 애니메이션 시간을 정합니다.</li>
             <li>동전을 던진 뒤 앞/뒤 개수와 결과를 바로 확인합니다.</li>
@@ -599,7 +599,7 @@
   <script src="/assets/js/chance-shapes.js?v=43425b1c4f"></script>
   <script src="/assets/js/chance-stage.js?v=989354d6f3"></script>
   <script src="/assets/js/pick-workbook.js?v=c98d4ac0e4"></script>
-  <script src="/assets/js/coin-flip.js?v=9d541ed986"></script><!--/cn-flip-->
+  <script src="/assets/js/coin-flip.js?v=1ec03da491"></script><!--/cn-flip-->
   <nav aria-label="관련 도구" style="padding:16px 20px;border-top:1px solid rgba(15,23,42,.08);background:#fff">
     <strong style="display:block;margin-bottom:8px;font-size:12px;color:#334155">관련 도구</strong>
     <a href="/" style="margin-right:12px">룰렛돌리기</a>
