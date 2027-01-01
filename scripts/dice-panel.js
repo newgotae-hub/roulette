@@ -8,7 +8,9 @@ const play=require('./dice-play-copy.json');
 const errors=require('./team-editor-copy.json');
 
 function add(page,lang) {
-  const m=copy[lang],t=labels[lang];
+  const intent=require('./dice-search-intent.json')[lang];
+  const m={...copy[lang],desc:intent.description},t=labels[lang];
+  const odds=require('./outcome-copy.json')[lang];
   const json=JSON.stringify({...t,play:play[lang],series:{...m,two:require('./chance-copy.json')[lang].two,include:require('./chance-copy.json')[lang].include,fail:errors[lang].fail}}).replaceAll('<','\\u003c');
   const num=new Intl.NumberFormat(lang);
   const options=goals.map(n=>`<label><input type="radio" name="ds-goal" value="${n}" autocomplete="off"${n?'':' checked'}><span>${esc(n?m.first.replace('{n}',num.format(n)):m.free)}</span></label>`).join('');
@@ -21,7 +23,12 @@ function add(page,lang) {
   </div>
 </div><!--/ds-top-->`;
   const help=`<!--ds-help--><p id="ds-help">${esc(m.pair)}</p><p role="status" id="ds-notice"></p><!--/ds-help-->`;
-  const lesson=`<!--ds-lesson--><section class="ds-lesson" dir="${lang==='ar'?'rtl':'ltr'}" aria-labelledby="ds-guide-title"><h2 id="ds-guide-title">${esc(m.lesson)}</h2><p id="ds-description">${esc(m.example)}</p></section><!--/ds-lesson-->`;
+  const presets=[['eq',7,'='],['ge',10,'≥'],['eq',12,'=']].map(([op,value,sign])=>
+    `<button type="button" aria-controls="outcome-lab" data-op="${op}" data-sum="${value}" aria-label="${esc(odds.sum+' '+odds[op]+' '+num.format(value))}"><bdi dir="ltr">${sign} ${num.format(value)}</bdi></button>`).join('');
+  const lesson=`<!--ds-lesson--><section class="ds-lesson" dir="${lang==='ar'?'rtl':'ltr'}" aria-labelledby="ds-guide-title"><h2 id="dice-probability">${esc(intent.heading)}</h2>
+<p>${esc(intent.example)}</p>
+<div id="ds-sums" role="group" aria-labelledby="dice-probability"><span>${esc(odds.sum)} <bdi dir="ltr">(2d6)</bdi></span>${presets}</div>
+<h2 id="ds-guide-title">${esc(m.lesson)}</h2><p id="ds-description">${esc(m.example)}</p></section><!--/ds-lesson-->`;
   const controller=`<!--ds-roll--><script type="application/json" id="ds-copy">${json}</script>
   <script src="${asset('/assets/js/pick-workbook.js')}"></script>
   <script src="${asset('/assets/js/dice-series.js')}"></script>

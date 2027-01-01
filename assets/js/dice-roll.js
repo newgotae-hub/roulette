@@ -416,6 +416,20 @@
   }
 
   init();
+  // Set the probability worksheet only. Applying the count to a live roll stays explicit.
+  document.getElementById('ds-sums')?.addEventListener('click',event=>{
+    const button=event.target.closest('button[data-sum]');
+    const count=document.getElementById('oc-n');
+    if(!button||!count?.onchange)return;
+    count.value='2';
+    count.dispatchEvent(new Event('change'));
+    document.getElementById('oc-op').value=button.dataset.op;
+    const sum=document.getElementById('oc-target');
+    sum.value=button.dataset.sum;
+    sum.dispatchEvent(new Event('change'));
+    count.focus({preventScroll:true});
+    document.getElementById('outcome-lab').scrollIntoView({block:'center'});
+  });
   const table=window.RPChanceTable;
   const prior=table.localeSession('dice',()=>({
     count:state.diceCount,seconds:state.durationSec,sound:ui.sound.checked,

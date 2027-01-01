@@ -35,8 +35,9 @@ for(const url of urls){
     stats.homes++;
     A.ok((desc.includes('Excel')||desc.includes('엑셀'))&&desc.includes('CSV'),url);
     const copy=JSON.parse(html.match(/id="rp-copy">(.+?)<\/script>/)[1]);
-    const home=require('./search-copy.json')[lang];
-    const pageTitle=home.titles[0]+' | Randomly Pick';
+    const home=require('./home-search-intent.json')[lang];
+    const pageTitle=home.title+' | Randomly Pick';
+    A.equal(desc,esc(home.description),url);
     A.equal(head.match(/<title[^>]*>([^<]+)<\/title>/)[1],esc(pageTitle),url);
     A.equal(label,esc(copy.heroTitle),url);
     A.ok(copy.multiLead.includes(copy.series.title),url);

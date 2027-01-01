@@ -90,6 +90,15 @@ async function verify(){
     const m=dict.series;
     const title=page.match(/<title[^>]*>([^<]+)<\/title>/)[1];
     titles.add(title);
+    const intent=require('./dice-search-intent.json')[lang];
+    const escape=require('./event-page').esc;
+    assert.equal(title,escape(intent.title+' | Randomly Pick'),lang);
+    assert.equal(m.desc,intent.description,lang);
+    assert.equal(page.split('id="dice-probability"').length,2,lang);
+    assert.ok(page.includes('id="dice-probability">'+escape(intent.heading)+'</h2>'),lang);
+    assert.ok(page.includes('<p>'+escape(intent.example)+'</p>'),lang);
+    const examples=[...page.matchAll(/data-op="(\w+)" data-sum="(\d+)"/g)];
+    assert.deepEqual(examples.map(x=>[x[1],+x[2]]),[['eq',7],['ge',10],['eq',12]],lang);
     assert.ok(title.includes(m.keyword),lang);
     assert.ok(page.includes('content="'+m.desc.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'),lang);
     assert.ok(!page.includes('const i18n = ') && !page.includes('function doRoll()'),lang);

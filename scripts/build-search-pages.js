@@ -171,9 +171,9 @@ function build(lang,{titles,copy}) {
     if(i===4||i===5)page=require('./outcome-section').outcomeSection(page,lang,i===4?'coin':'dice');
     if(i===5){
       const dice=require('./dice-panel');
-      const d=dice.copy[lang];
+      const d=require('./dice-search-intent.json')[lang];
       page=dice.add(page,lang);
-      page=meta(page,name+' · '+d.keyword+' | Randomly Pick',name,d.desc);
+      page=meta(page,d.title+' | Randomly Pick',name,d.description);
     }else page=meta(page,title,i===0?name.split(/ · | – /)[0]:name,i<2?copy[i]:null);
     if(i<2)page=page.replace(/(<p id="hero-subtitle"[^>]*>)[\s\S]*?(<\/p>)/,'$1'+esc(copy[i])+'$2');
     if(i===4||i===5)page=page.replace(/^ +(?:document.title = t\('title'\)|ui.meta(?:Og|Twitter)Title.setAttribute\('content', t\('[^']+'\)\)|ui.heroTitle.textContent = t\('heroTitle'\));\n/gm,'');

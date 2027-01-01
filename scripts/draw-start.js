@@ -23,17 +23,16 @@ function add(page,lang,i,meta){
     let content;
     if(i===0){
       // Keep the specialist wheel templates independent of the home page.
-      if(lang==='en'){
-        // Preserve existing search titles and use the task as the on-page heading.
-        const label='Random Name Picker';
-        const desc=require('./search-copy.json').en.copy[0];
-        page=meta(page,titles[0]+' | Randomly Pick',label,desc);
-        page=page.replace(/(<script type="application\/json" id="rp-copy">)([^<]+)(<\/script>)/,(_,a,json,b)=>{
-          const copy=JSON.parse(json);
-          Object.assign(copy,{heroTitle:label,metaDescription:desc,metaOgDescription:desc,metaTwitterDescription:desc});
-          return a+JSON.stringify(copy).replaceAll('<','\\u003c')+b;
-        });
-      }
+      const intent=require('./home-search-intent.json')[lang];
+      const title=intent.title+' | Randomly Pick',desc=intent.description;
+      const label=lang==='en'?'Random Name Picker':titles[0].split(/ · | – /)[0];
+      page=meta(page,title,label,desc);
+      page=page.replace(/(<script type="application\/json" id="rp-copy">)([^<]+)(<\/script>)/,(_,a,json,b)=>{
+        const copy=JSON.parse(json);
+        Object.assign(copy,{heroTitle:label,title,metaOgTitle:title,metaTwitterTitle:title,
+          metaDescription:desc,metaOgDescription:desc,metaTwitterDescription:desc});
+        return a+JSON.stringify(copy).replaceAll('<','\\u003c')+b;
+      });
       const wheel=n=>link('#wheel-1-'+n,'1–'+n,true);
       content='<h2>'+esc(t.numbers)+'</h2><div>'+[wheel(10),wheel(30),wheel(100),link('luckydraw/',lang==='ko'?'무작위 번호 추첨기':titles[1]),link('luckydraw/#number-sets',require('./number-sets').copy[lang].title,true),link('team-generator/',titles[3])].join('')+'</div>';
       content+='<div>'+link('guides/which-random-tool-to-use/#quick-wheels',require('./guide-quick-wheels.json')[lang][0],true)+'</div>';
