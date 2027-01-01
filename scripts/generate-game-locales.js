@@ -27,7 +27,7 @@ function chrome(code,slug,ui) {
   const links = ALL_LOCALES.map((l,i)=>'<a lang="'+l+'" hreflang="'+l+'" href="'+route(l,slug)+'"'+(l===code?' aria-current="true"':'')+'>'+names[i]+'</a>').join('\n');
   const head = '<header class="pg-head"><nav aria-label="'+esc(ui.games)+'">\n'+
     '<a class="pg-brand" href="'+home+'"><img alt="" width="32" height="32" src="/assets/rp-mark.svg">Randomly Pick</a>\n'+
-    '<a href="'+home+'">'+ui.home+'</a><a aria-current="'+(slug?'location':'page')+'" href="'+home+'games/">'+ui.games+'</a><a href="'+home+'party/">'+ui.party+'</a>\n'+
+    '<a href="'+home+'">'+ui.home+'</a><a href="'+home+'party/">'+ui.party+'</a>\n'+
     '<details class="pg-language"><summary class="pg-lang" aria-label="'+esc(ui.language+' · '+names[here])+'">'+
     '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></svg>'+
     names[here]+'</summary><div>\n'+links+'\n</div></details></nav></header>';
@@ -223,9 +223,11 @@ function generate(sourceHtml,slug,code) {
     });
   }
   if(!slug){
-    html=html.replace(/<html [^>]*>/,tag=>tag.slice(0,-1)+' data-third-party="ads">')
-      .replace('</head>',adsHead+linksStyle+'</head>')
-      .replace('<div class="pg-library">','<section class="pg-library" data-adsense-content="library" data-ad-after>')
+    // The gallery is a navigation directory. Its card labels, sample tiles
+    // and links are not an editorial ad placement.
+    html=html.replace('</head>',linksStyle+'</head>')
+      .replace('<section class="pg-library" data-adsense-content="library" data-ad-after>','<section class="pg-library">')
+      .replace('<div class="pg-library">','<section class="pg-library">')
       .replace(/<\/a><\/div>\s*<\/main>/,'</a></section>\n </main>');
   }
   const before=slug?'<section class="pg-related">':'<div class="pg-tabs"';

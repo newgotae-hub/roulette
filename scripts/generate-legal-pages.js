@@ -656,6 +656,7 @@ function renderPrivacy(locale) {
     }
     if (section.content === 'partners') {
       return `      <h2 id="advertising">${esc(section.title)}</h2>
+      <p class="meta">${esc(text.adRevision)} <time datetime="2027-01-01" dir="ltr">2027-01-01</time></p>
       <p>${esc(text.analytics)}</p>
       ${require('./clarity-notice').notice(locale)}
       <p>${esc(text.ads)}</p>

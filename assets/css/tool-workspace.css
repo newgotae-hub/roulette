@@ -82,7 +82,8 @@ body[data-rp-page]{
   font-size:15px;line-height:1.5;overflow-wrap:anywhere
 }
 .tc-example table{table-layout:fixed;border-collapse:collapse;width:100%;font:inherit}
-.tc-example caption{text-align:start;font-weight:650;padding-block-end:var(--tool-gap)}
+.tc-example caption{text-align:start;font-weight:600;padding-block-end:var(--tool-gap);text-wrap:pretty}
+.tc-example caption:lang(ko){word-break:keep-all}
 .tc-example :is(th,td){
   text-align:end;vertical-align:middle;padding:12px var(--tool-gutter);
   border-block-end:1px solid var(--tool-line);font-variant-numeric:tabular-nums

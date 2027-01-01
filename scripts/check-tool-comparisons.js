@@ -3,7 +3,7 @@ const fs = require('node:fs');
 const assert = require('node:assert/strict');
 const {ALL_LOCALES} = require('./legal-shared');
 const {prefix, asset} = require('./event-page');
-const {apply, strip, example} = require('./tool-comparisons');
+const {apply, strip, example, posterInk} = require('./tool-comparisons');
 const labels = require('./tool-comparisons.json');
 const tools = [
   'luckydraw', 'ladder', 'team-generator', 'coinflip', 'dice', 'seating-chart',
@@ -34,6 +34,11 @@ for (const lang of ALL_LOCALES) {
     assert.equal(table.split('<th scope="col">').length,4,path);
     const rows = table.split('<th scope="row">').length-1;
     assert.ok(rows>=2 && table.split('<td>').length===2*rows+1,path);
+    if (require('./wheel-routes.json').includes(tool)) {
+      assert.match(table,/<caption>[^<]+<\/caption>/,path);
+      assert.ok(!html.includes('id="guide-step2-body"'),path);
+      assert.ok(html.includes('id="faq8-a"')&&html.includes('id="wd-guide"'),path);
+    }
     if (tools.indexOf(tool)<5) assert.match(table,/<caption>[^<]+<\/caption>/,path);
     assert.ok(apply(html)===html && apply(strip(html))===html,path);
     if (tool==='coinflip') assert.ok(html.includes(asset('/assets/js/coin-flip.js')),path);
@@ -58,4 +63,14 @@ assert.deepEqual(values('bracket-maker'),[[6,2,5],[8,0,7],[10,6,9],[12,4,11],[16
 assert.equal(values('weighted-wheel')[0][2],'2 / 4 = 50%');
 assert.equal(values('raffle-tickets')[2][2],'125 − 101 + 1 = 25');
 assert.equal(values('luckydraw')[1][2],'3 / 50 = 6%');
+assert.deepEqual(values('yes-no-wheel').map(row=>row[2]),['1 / 4 = 25%','1 / 9 ≈ 11.11%','1 / 16 = 6.25%']);
+assert.equal(values('food-wheel')[1][2],'1 / 8 = 12.5%');
+assert.deepEqual(values('student-picker')[1],[2,28,'1 / 28 ≈ 3.57%']);
+assert.deepEqual(values('challenge-wheel').map(row=>row[2]),['4분 15초','7분 15초','12분 15초']);
+assert.deepEqual(posterInk('#FFFFFF'),['#000000',21]);
+assert.deepEqual(posterInk('#000000'),['#FFFFFF',21]);
+assert.equal(posterInk('#777777')[0],'#000000');
+assert.equal(posterInk('#757575')[0],'#FFFFFF');
+assert.throws(()=>posterInk('x'));
+for(let i=0;i<256;i++)assert.ok(posterInk('#'+i.toString(16).padStart(2,'0').repeat(3))[1]>=4.5);
 console.log(count+' tool pages checked, including captions, arithmetic, locale and asset versions.');

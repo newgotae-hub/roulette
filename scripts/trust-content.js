@@ -11,7 +11,8 @@ module.exports = {
     "transfer": "명단이나 팀을 다른 도구로 옮기거나 일부 도구에서 언어를 바꾸면 같은 탭의 sessionStorage에 명단, 팀 구성이나 진행 기록을 잠시 담습니다. 도착 페이지는 이 항목을 읽을 때 지우고 90초 미만인 데이터만 사용합니다. 대회 진행 파일에는 팀원 이름도 포함될 수 있습니다.",
     "erase": "공용 기기라면 도구를 연 탭을 모두 닫고 브라우저 설정에서 randomly-pick.com의 사이트 데이터를 삭제하세요. 내려받은 CSV/XLSX/JSON 파일과 복사한 명단은 별도로 지워야 합니다.",
     "analytics": "일부 페이지에서 Google Tag Manager로 태그를 관리하고 Google Analytics로 방문과 이용 현황을 측정합니다. Google 서비스가 로드되면 페이지 주소와 IP 주소가 Google에 전송될 수 있으며, 쿠키를 이용해 방문을 구분할 수 있습니다.",
-    "ads": "일부 페이지에 Google AdSense 광고가 표시될 수 있습니다. Google과 광고 파트너 등 외부 업체는 쿠키를 사용해 이 사이트나 다른 사이트의 이전 방문을 바탕으로 광고를 게재하고 효과를 측정할 수 있습니다.",
+    "adRevision": "광고 안내 수정일",
+    "ads": "일부 도구에 Google AdSense 광고가 표시될 수 있습니다. Google과 광고 파트너는 브라우저에 쿠키를 저장하거나 읽고, 웹 비콘과 IP 주소를 통해 광고가 표시된 시점과 기기 정보를 수집할 수 있습니다. 이 정보는 광고 효과 측정과 이 사이트 또는 다른 사이트의 방문 이력을 바탕으로 한 광고 게재에 쓰일 수 있습니다. 브라우저가 전역 개인정보 보호 제어(GPC) 신호를 보내면 이 사이트는 광고를 요청하지 않습니다.",
     "details": "Google의 파트너 사이트 데이터 이용 방식",
     "settings": "Google 맞춤 광고 해제",
     "optout": "Google 애널리틱스 차단 부가 기능"
@@ -26,7 +27,8 @@ module.exports = {
     "transfer": "When you move a list or teams between tools or change languages in some tools, the same tab temporarily holds names, teams or progress in sessionStorage. The destination deletes the entry on reading it and uses only data less than 90 seconds old. Saved tournament files may include team members’ names.",
     "erase": "On a shared device, close all tool tabs and clear site data for randomly-pick.com in browser settings. Delete downloaded CSV/XLSX/JSON files and copied lists separately.",
     "analytics": "Some pages use Google Tag Manager to manage tags and Google Analytics to measure visits and interactions. Loading Google services may send Google the page URL and IP address. Cookies can help distinguish visits.",
-    "ads": "Some pages may display Google AdSense ads. Third parties including Google and its advertising partners may use cookies to measure ads and serve them based on prior visits to this site or other sites.",
+    "adRevision": "Advertising notice updated",
+    "ads": "Some tools may show Google AdSense ads. Google and its advertising partners may set or read cookies in your browser and use web beacons and your IP address to collect device information and record when an ad appears. They may use this information to measure ads and select them based on past visits to this or other sites. We do not request ads when your browser sends a Global Privacy Control (GPC) signal.",
     "details": "How Google uses data from partner sites",
     "settings": "Turn off personalized Google ads",
     "optout": "Google Analytics opt-out add-on"
@@ -41,7 +43,8 @@ module.exports = {
     "transfer": "名簿やチームを別のツールに移したり、一部のツールで言語を変更したりすると、同じタブの sessionStorage に名前、チーム編成、進行状況が一時的に入ります。移動先は読み取り時にデータを削除し、保存から90秒未満のものだけを使います。保存した大会ファイルにはメンバーの名前が含まれることがあります。",
     "erase": "共用端末ではすべてのツールのタブを閉じ、ブラウザ設定で randomly-pick.com のサイトデータを削除してください。保存したCSV/XLSX/JSONやコピーした名簿は別に削除してください。",
     "analytics": "一部のページで Google Tag Manager によるタグ管理と Google Analytics による訪問・操作の計測を行います。読み込み時にURLやIPアドレスがGoogleに送られ、Cookieで訪問を区別する場合があります。",
-    "ads": "一部のページで Google AdSense の広告を表示することがあります。Googleや広告パートナーなどの第三者はCookieを使い、当サイトや他サイトへの過去の訪問に基づいて広告を配信し、効果を測定する場合があります。",
+    "adRevision": "広告に関する説明の更新日",
+    "ads": "一部のツールでは Google AdSense の広告が表示されることがあります。Google と広告パートナーは、ブラウザに Cookie を保存したり読み取ったりするほか、ウェブビーコンや IP アドレスを使って端末の情報や広告の表示時刻を取得することがあります。これらの情報は、広告の効果測定や、当サイトや他のサイトへの訪問履歴に応じた広告の配信に使われる場合があります。ブラウザがグローバル・プライバシー・コントロール（GPC）の信号を送る場合、当サイトは広告をリクエストしません。",
     "details": "Googleによるパートナーサイトのデータ利用",
     "settings": "Googleの広告のパーソナライズをオフにする",
     "optout": "Google Analytics オプトアウト アドオン"
@@ -56,7 +59,8 @@ module.exports = {
     "transfer": "在工具间传递名单或队伍，或在某些工具中切换语言时，当前标签页会在 sessionStorage 中暂存姓名、分组或进度。目标页面读取后会删除该条目，仅使用保存时间不足 90 秒的数据。保存的赛事文件可能包含队员姓名。",
     "erase": "使用公用设备后，请关闭所有工具标签页，在浏览器设置中清除 randomly-pick.com 的网站数据。下载的 CSV/XLSX/JSON 和复制的名单需另行删除。",
     "analytics": "部分页面使用 Google Tag Manager 管理标签，使用 Google Analytics 统计访问和互动。加载 Google 服务时，页面网址和 IP 地址可能会发送给 Google，Cookie 可用于区分访问。",
-    "ads": "部分页面可能展示 Google AdSense 广告。Google 及其广告合作伙伴等第三方可能使用 Cookie 衡量广告效果，并根据您之前访问本站或其他网站的记录投放广告。",
+    "adRevision": "广告说明更新日期",
+    "ads": "部分工具可能展示 Google AdSense 广告。Google 及其广告合作伙伴可能在浏览器中写入或读取 Cookie，并通过网络信标和 IP 地址收集设备信息，记录广告展示时间。这些信息可用于衡量广告效果，以及根据您此前访问本站或其他网站的记录投放广告。如果浏览器发送全球隐私控制（GPC）信号，本站不会请求广告。",
     "details": "Google 如何使用合作网站的数据",
     "settings": "关闭 Google 个性化广告",
     "optout": "Google Analytics 停用插件"
@@ -71,7 +75,8 @@ module.exports = {
     "transfer": "在工具間傳遞名單或隊伍，或在部分工具切換語言時，目前分頁會在 sessionStorage 中暫存姓名、分組或進度。目的頁面讀取時會刪除該項目，只使用儲存時間未滿 90 秒的資料。儲存的賽事檔案可能包含隊員姓名。",
     "erase": "使用共用裝置後，請關閉所有工具分頁，在瀏覽器設定中清除 randomly-pick.com 的網站資料。下載的 CSV/XLSX/JSON 和複製的名單需另外刪除。",
     "analytics": "部分頁面使用 Google Tag Manager 管理代碼，並透過 Google Analytics 統計造訪和互動。載入 Google 服務時，網頁網址和 IP 位址可能會傳送給 Google，Cookie 可用來區分造訪。",
-    "ads": "部分頁面可能顯示 Google AdSense 廣告。Google 及其廣告合作夥伴等第三方可能使用 Cookie 衡量廣告成效，並依據您過去造訪本站或其他網站的紀錄投放廣告。",
+    "adRevision": "廣告說明更新日期",
+    "ads": "部分工具可能會顯示 Google AdSense 廣告。Google 和廣告合作夥伴可能在瀏覽器中設定或讀取 Cookie，並透過網路信標和 IP 位址收集裝置資訊、記錄廣告顯示時間。這些資訊可用於評估廣告成效，以及根據您先前造訪本站或其他網站的紀錄放送廣告。若瀏覽器送出全球隱私控制（GPC）訊號，本站不會請求廣告。",
     "details": "Google 如何使用合作網站的資料",
     "settings": "關閉 Google 個人化廣告",
     "optout": "Google Analytics 停用外掛程式"
@@ -86,7 +91,8 @@ module.exports = {
     "transfer": "Al pasar listas o equipos entre herramientas o cambiar el idioma en algunas de ellas, la misma pestaña guarda temporalmente nombres, equipos o avances en sessionStorage. La página de destino borra los datos al leerlos y solo usa los que tienen menos de 90 segundos. Los archivos de torneo pueden incluir nombres de integrantes.",
     "erase": "En equipos compartidos, cierra las pestañas de las herramientas y borra los datos de randomly-pick.com en el navegador. Elimina aparte los CSV/XLSX/JSON descargados y las listas copiadas.",
     "analytics": "Algunas páginas usan Google Tag Manager para gestionar etiquetas y Google Analytics para medir visitas e interacciones. Al cargar estos servicios, Google puede recibir la URL y la dirección IP y usar cookies para distinguir visitas.",
-    "ads": "Algunas páginas pueden mostrar anuncios de Google AdSense. Terceros como Google y sus socios publicitarios pueden usar cookies para medir anuncios y mostrarlos según visitas anteriores a este u otros sitios.",
+    "adRevision": "Aviso de publicidad actualizado",
+    "ads": "Algunas herramientas pueden mostrar anuncios de Google AdSense. Google y sus socios publicitarios pueden guardar o leer cookies en tu navegador y usar balizas web y tu dirección IP para recoger datos del dispositivo y registrar cuándo se muestra un anuncio. Pueden usar estos datos para medir el rendimiento de los anuncios y elegirlos según tus visitas anteriores a este u otros sitios. Si tu navegador envía la señal de control global de privacidad (GPC), no solicitamos anuncios.",
     "details": "Cómo usa Google los datos de sitios asociados",
     "settings": "Desactivar los anuncios personalizados de Google",
     "optout": "Complemento de inhabilitación de Google Analytics"
@@ -101,7 +107,8 @@ module.exports = {
     "transfer": "Le transfert de listes ou d’équipes et certains changements de langue placent provisoirement les noms, les équipes ou la progression dans sessionStorage, dans le même onglet. La page de destination supprime les données à la lecture et n’utilise que celles de moins de 90 secondes. Un fichier de tournoi peut contenir les noms des membres.",
     "erase": "Sur un appareil partagé, fermez les onglets des outils et effacez les données de randomly-pick.com dans le navigateur. Supprimez séparément les CSV/XLSX/JSON téléchargés et les listes copiées.",
     "analytics": "Certaines pages utilisent Google Tag Manager pour les balises et Google Analytics pour mesurer visites et interactions. Au chargement, Google peut recevoir l’URL et l’adresse IP et utiliser des cookies pour distinguer les visites.",
-    "ads": "Certaines pages peuvent afficher des annonces Google AdSense. Des tiers, dont Google et ses partenaires publicitaires, peuvent utiliser des cookies pour mesurer les annonces et les diffuser selon vos visites antérieures sur ce site ou d’autres.",
+    "adRevision": "Mise à jour de la notice publicitaire",
+    "ads": "Certains outils peuvent afficher des annonces Google AdSense. Google et ses partenaires publicitaires peuvent déposer ou lire des cookies dans votre navigateur et utiliser des balises web et votre adresse IP pour recueillir des informations sur votre appareil et noter quand une annonce apparaît. Ces données peuvent servir à mesurer les performances des annonces et à les sélectionner selon vos visites antérieures sur ce site ou ailleurs. Si votre navigateur envoie le signal Global Privacy Control (GPC), nous ne demandons aucune annonce.",
     "details": "Utilisation par Google des données des sites partenaires",
     "settings": "Désactiver les annonces personnalisées de Google",
     "optout": "Module de désactivation de Google Analytics"
@@ -116,7 +123,8 @@ module.exports = {
     "transfer": "Beim Übertragen von Listen oder Teams und bei manchen Sprachwechseln speichert derselbe Tab Namen, Teams oder den Spielstand kurzzeitig in sessionStorage. Die Zielseite löscht den Eintrag beim Lesen und verwendet nur Daten, die jünger als 90 Sekunden sind. Turnierdateien können Namen der Teammitglieder enthalten.",
     "erase": "Schließen Sie auf gemeinsam genutzten Geräten alle Werkzeug-Tabs und löschen Sie im Browser die Websitedaten für randomly-pick.com. Entfernen Sie CSV/XLSX/JSON-Dateien und kopierte Listen separat.",
     "analytics": "Einige Seiten nutzen Google Tag Manager zur Tag-Verwaltung und Google Analytics zur Messung von Besuchen und Interaktionen. Google kann beim Laden die URL und IP-Adresse erhalten und Besuche per Cookie unterscheiden.",
-    "ads": "Auf manchen Seiten kann Google AdSense Werbung zeigen. Drittanbieter wie Google und seine Werbepartner können mit Cookies die Wirkung messen und Anzeigen anhand früherer Besuche auf dieser oder anderen Websites schalten.",
+    "adRevision": "Werbehinweise aktualisiert",
+    "ads": "Einige Tools können Anzeigen von Google AdSense einblenden. Google und seine Werbepartner können Cookies im Browser setzen oder auslesen und über Web-Beacons und deine IP-Adresse Geräteinformationen und den Zeitpunkt einer Einblendung erfassen. Damit können sie die Wirkung von Anzeigen messen und Werbung anhand früherer Besuche auf dieser oder anderen Websites auswählen. Sendet dein Browser das Signal Global Privacy Control (GPC), fordern wir keine Anzeigen an.",
     "details": "So nutzt Google Daten von Partnerseiten",
     "settings": "Personalisierte Google-Werbung deaktivieren",
     "optout": "Browser-Add-on zur Deaktivierung von Google Analytics"
@@ -131,7 +139,8 @@ module.exports = {
     "transfer": "Ao transferir listas ou equipes ou mudar o idioma em algumas ferramentas, a mesma aba guarda temporariamente nomes, equipes ou progresso no sessionStorage. A página de destino apaga a entrada ao ler e só usa dados com menos de 90 segundos. Arquivos de torneio podem conter nomes dos integrantes.",
     "erase": "Em dispositivos compartilhados, feche as abas das ferramentas e apague os dados de randomly-pick.com no navegador. Exclua separadamente os arquivos CSV/XLSX/JSON baixados e as listas copiadas.",
     "analytics": "Algumas páginas usam o Google Tag Manager para gerenciar tags e o Google Analytics para medir visitas e interações. Ao carregar esses serviços, o Google pode receber a URL e o endereço IP e usar cookies para distinguir visitas.",
-    "ads": "Algumas páginas podem exibir anúncios do Google AdSense. Terceiros, como o Google e seus parceiros de publicidade, podem usar cookies para medir anúncios e exibi-los conforme visitas anteriores a este ou a outros sites.",
+    "adRevision": "Atualização do aviso de publicidade",
+    "ads": "Algumas ferramentas podem exibir anúncios do Google AdSense. O Google e seus parceiros de publicidade podem gravar ou ler cookies no navegador e usar web beacons e seu endereço IP para coletar informações do dispositivo e registrar quando um anúncio aparece. Esses dados podem servir para medir o desempenho dos anúncios e selecioná-los com base em visitas anteriores a este ou a outros sites. Se o navegador enviar o sinal de controle global de privacidade (GPC), não solicitaremos anúncios.",
     "details": "Como o Google usa dados de sites parceiros",
     "settings": "Desativar anúncios personalizados do Google",
     "optout": "Complemento para desativar o Google Analytics"
@@ -146,7 +155,8 @@ module.exports = {
     "transfer": "सूची या टीमों को दूसरे टूल में ले जाने या कुछ टूल में भाषा बदलने पर इसी टैब के sessionStorage में नाम, टीमें या प्रगति थोड़ी देर के लिए रखी जाती हैं। अगला पेज डेटा पढ़ते ही उसे मिटा देता है और केवल 90 सेकंड से कम पुराना डेटा इस्तेमाल करता है। टूर्नामेंट की फ़ाइल में टीम के सदस्यों के नाम हो सकते हैं।",
     "erase": "साझा डिवाइस पर टूल के सभी टैब बंद करें और ब्राउज़र सेटिंग में randomly-pick.com का साइट डेटा मिटाएँ। डाउनलोड की गई CSV/XLSX/JSON और कॉपी की गई सूचियाँ अलग से हटाएँ।",
     "analytics": "कुछ पेज टैग प्रबंधन के लिए Google Tag Manager और विज़िट व गतिविधि मापने के लिए Google Analytics इस्तेमाल करते हैं। सेवाएँ लोड होने पर Google को URL और IP पता मिल सकता है और कुकी से विज़िट पहचानी जा सकती हैं।",
-    "ads": "कुछ पेज Google AdSense के विज्ञापन दिखा सकते हैं। Google और उसके विज्ञापन साझेदार जैसे तीसरे पक्ष कुकी से विज्ञापनों का असर माप सकते हैं और इस या अन्य साइटों पर पिछली विज़िट के आधार पर विज्ञापन दिखा सकते हैं।",
+    "adRevision": "विज्ञापन सूचना में बदलाव",
+    "ads": "कुछ टूल पर Google AdSense के विज्ञापन दिख सकते हैं। Google और उसके विज्ञापन पार्टनर आपके ब्राउज़र में कुकी सेव कर सकते हैं या उन्हें पढ़ सकते हैं। वे वेब बीकन और आपके IP पते की मदद से डिवाइस की जानकारी और विज्ञापन दिखने का समय दर्ज कर सकते हैं। इस जानकारी से विज्ञापनों का असर मापा जा सकता है और इस या दूसरी साइटों पर आपकी पिछली विज़िट के आधार पर विज्ञापन चुने जा सकते हैं। अगर आपका ब्राउज़र ग्लोबल प्राइवेसी कंट्रोल (GPC) का संकेत भेजता है, तो हम विज्ञापन नहीं मँगाते।",
     "details": "Google पार्टनर साइटों के डेटा का उपयोग कैसे करता है",
     "settings": "Google के व्यक्तिगत विज्ञापन बंद करें",
     "optout": "Google Analytics ऑप्ट-आउट ऐड-ऑन"
@@ -161,7 +171,8 @@ module.exports = {
     "transfer": "عند نقل القوائم أو الفرق بين الأدوات أو تغيير اللغة في بعض الأدوات، تُحفظ الأسماء أو الفرق أو حالة التقدم مؤقتًا في sessionStorage ضمن علامة التبويب نفسها. تحذف الصفحة التالية البيانات عند قراءتها ولا تستخدم إلا ما مضى على حفظه أقل من 90 ثانية. قد تتضمن ملفات البطولة أسماء أعضاء الفرق.",
     "erase": "على جهاز مشترك، أغلق تبويبات الأدوات وامسح بيانات randomly-pick.com من إعدادات المتصفح. احذف ملفات CSV/XLSX/JSON المنزلة والقوائم المنسوخة بشكل منفصل.",
     "analytics": "تستخدم بعض الصفحات Google Tag Manager لإدارة العلامات وGoogle Analytics لقياس الزيارات والتفاعلات. عند التحميل قد تتلقى Google رابط الصفحة وعنوان IP وتستخدم ملفات تعريف الارتباط لتمييز الزيارات.",
-    "ads": "قد تعرض بعض الصفحات إعلانات Google AdSense. قد تستخدم جهات خارجية، منها Google وشركاؤها الإعلانيون، ملفات تعريف الارتباط لقياس الإعلانات وعرضها بناءً على زيارات سابقة لهذا الموقع أو لمواقع أخرى.",
+    "adRevision": "آخر تحديث لإشعار الإعلانات",
+    "ads": "قد تعرض بعض الأدوات إعلانات Google AdSense. يمكن أن تضع Google وشركاؤها في مجال الإعلانات ملفات تعريف ارتباط في متصفحك أو تقرأها، وأن تستخدم إشارات الويب وعنوان IP لجمع معلومات عن جهازك وتسجيل وقت ظهور الإعلان. ويمكن استخدام هذه البيانات لقياس أداء الإعلانات واختيارها بناءً على زياراتك السابقة لهذا الموقع أو لمواقع أخرى. لا نطلب إعلانات إذا أرسل متصفحك إشارة التحكم العالمي في الخصوصية (GPC).",
     "details": "كيف تستخدم Google بيانات المواقع الشريكة",
     "settings": "إيقاف تخصيص إعلانات Google",
     "optout": "إضافة إيقاف Google Analytics"
@@ -176,7 +187,8 @@ module.exports = {
     "transfer": "При передаче списков или команд и при смене языка в некоторых инструментах имена, составы или ход игры временно сохраняются в sessionStorage той же вкладки. Следующая страница удаляет запись при чтении и использует только данные младше 90 секунд. Файлы турнира могут содержать имена игроков.",
     "erase": "На общем устройстве закройте вкладки с инструментами и удалите данные randomly-pick.com в настройках браузера. Загруженные CSV/XLSX/JSON и скопированные списки удалите отдельно.",
     "analytics": "На некоторых страницах Google Tag Manager управляет тегами, а Google Analytics измеряет посещения и действия. При загрузке Google может получить URL и IP-адрес и различать посещения с помощью файлов cookie.",
-    "ads": "Некоторые страницы могут показывать рекламу Google AdSense. Третьи лица, включая Google и рекламных партнёров, могут использовать cookie для оценки рекламы и её показа с учётом прошлых посещений этого и других сайтов.",
+    "adRevision": "Уведомление о рекламе обновлено",
+    "ads": "В некоторых инструментах может появляться реклама Google AdSense. Google и рекламные партнёры могут записывать и считывать файлы cookie в браузере, а с помощью веб-маяков и IP-адреса собирать данные об устройстве и фиксировать время показа рекламы. Эти сведения могут использоваться для оценки эффективности рекламы и подбора объявлений с учётом прошлых посещений этого и других сайтов. Если браузер отправляет сигнал Global Privacy Control (GPC), мы не запрашиваем рекламу.",
     "details": "Как Google использует данные сайтов-партнёров",
     "settings": "Отключить персонализацию рекламы Google",
     "optout": "Дополнение для отключения Google Analytics"
@@ -191,7 +203,8 @@ module.exports = {
     "transfer": "Saat memindahkan daftar atau tim antaralat atau mengganti bahasa pada alat tertentu, tab yang sama menyimpan nama, tim, atau progres sementara di sessionStorage. Halaman tujuan menghapus data saat membacanya dan hanya memakai data yang berusia kurang dari 90 detik. Berkas turnamen bisa berisi nama anggota tim.",
     "erase": "Pada perangkat bersama, tutup semua tab alat dan hapus data situs randomly-pick.com di pengaturan peramban. Hapus unduhan CSV/XLSX/JSON dan salinan daftar secara terpisah.",
     "analytics": "Beberapa halaman memakai Google Tag Manager untuk mengelola tag dan Google Analytics untuk mengukur kunjungan serta interaksi. Saat layanan dimuat, Google dapat menerima URL dan alamat IP serta memakai cookie untuk membedakan kunjungan.",
-    "ads": "Beberapa halaman dapat menampilkan iklan Google AdSense. Pihak ketiga termasuk Google dan mitra iklannya dapat memakai cookie untuk mengukur iklan dan menayangkannya berdasarkan kunjungan sebelumnya ke situs ini atau situs lain.",
+    "adRevision": "Pembaruan pemberitahuan iklan",
+    "ads": "Beberapa alat dapat menampilkan iklan Google AdSense. Google dan mitra iklannya dapat menyimpan atau membaca cookie di browser serta menggunakan suar web dan alamat IP untuk mengumpulkan informasi perangkat dan mencatat waktu tayang iklan. Informasi ini dapat digunakan untuk mengukur kinerja iklan dan memilih iklan berdasarkan kunjungan sebelumnya ke situs ini atau situs lain. Kami tidak meminta iklan jika browser mengirim sinyal Global Privacy Control (GPC).",
     "details": "Cara Google menggunakan data situs mitra",
     "settings": "Nonaktifkan iklan Google yang dipersonalisasi",
     "optout": "Add-on penonaktifan Google Analytics"
@@ -206,7 +219,8 @@ module.exports = {
     "transfer": "Listeleri veya takımları araçlar arasında taşırken ya da bazı araçlarda dili değiştirirken adlar, takımlar veya ilerleme bilgisi aynı sekmedeki sessionStorage alanına geçici olarak kaydedilir. Hedef sayfa kaydı okurken siler ve yalnızca 90 saniyeden daha yeni verileri kullanır. Turnuva dosyaları takım üyelerinin adlarını içerebilir.",
     "erase": "Ortak cihazda araç sekmelerini kapatın ve tarayıcı ayarlarından randomly-pick.com site verilerini silin. İndirilen CSV/XLSX/JSON dosyalarını ve liste kopyalarını ayrıca kaldırın.",
     "analytics": "Bazı sayfalar etiket yönetimi için Google Tag Manager, ziyaret ve etkileşim ölçümü için Google Analytics kullanır. Yükleme sırasında Google URL ve IP adresini alabilir ve ziyaretleri çerezlerle ayırt edebilir.",
-    "ads": "Bazı sayfalar Google AdSense reklamları gösterebilir. Google ve reklam ortakları dahil üçüncü taraflar reklamları ölçmek ve bu veya başka sitelere önceki ziyaretlere göre reklam sunmak için çerez kullanabilir.",
+    "adRevision": "Reklam bildirimi güncellendi",
+    "ads": "Bazı araçlarda Google AdSense reklamları gösterilebilir. Google ve reklam ortakları tarayıcınıza çerez kaydedebilir veya çerezleri okuyabilir. Web işaretçileri ve IP adresiniz aracılığıyla cihaz bilgilerini ve reklamın gösterildiği zamanı kaydedebilirler. Bu bilgiler reklamların performansını ölçmek ve bu siteye ya da diğer sitelere yaptığınız önceki ziyaretlere göre reklam seçmek için kullanılabilir. Tarayıcınız Küresel Gizlilik Kontrolü (GPC) sinyali gönderirse reklam talep etmeyiz.",
     "details": "Google iş ortağı sitelerin verilerini nasıl kullanır?",
     "settings": "Kişiselleştirilmiş Google reklamlarını kapat",
     "optout": "Google Analytics devre dışı bırakma eklentisi"
@@ -221,7 +235,8 @@ module.exports = {
     "transfer": "Quando trasferisci elenchi o squadre o cambi lingua in alcuni strumenti, la stessa scheda conserva temporaneamente nomi, squadre o progressi in sessionStorage. La pagina di destinazione cancella i dati alla lettura e usa solo quelli salvati da meno di 90 secondi. I file dei tornei possono contenere i nomi dei componenti.",
     "erase": "Su dispositivi condivisi, chiudi le schede degli strumenti e cancella i dati di randomly-pick.com nelle impostazioni del browser. Elimina separatamente i CSV/XLSX/JSON scaricati e le liste copiate.",
     "analytics": "Alcune pagine usano Google Tag Manager per gestire i tag e Google Analytics per misurare visite e interazioni. Al caricamento Google può ricevere URL e indirizzo IP e usare cookie per distinguere le visite.",
-    "ads": "Alcune pagine possono mostrare annunci Google AdSense. Terze parti, tra cui Google e i suoi partner pubblicitari, possono usare cookie per misurare gli annunci e mostrarli in base alle visite precedenti a questo o ad altri siti.",
+    "adRevision": "Aggiornamento dell’informativa sulla pubblicità",
+    "ads": "Alcuni strumenti possono mostrare annunci Google AdSense. Google e i suoi partner pubblicitari possono salvare o leggere cookie nel browser e usare web beacon e indirizzo IP per raccogliere dati sul dispositivo e registrare quando appare un annuncio. Questi dati possono servire a misurare il rendimento degli annunci e a sceglierli in base alle visite precedenti a questo o ad altri siti. Se il browser invia il segnale Global Privacy Control (GPC), non richiediamo annunci.",
     "details": "Utilizzo dei dati dei siti partner da parte di Google",
     "settings": "Disattiva gli annunci personalizzati di Google",
     "optout": "Componente per disattivare Google Analytics"
@@ -236,7 +251,8 @@ module.exports = {
     "transfer": "Khi chuyển danh sách hoặc đội giữa các công cụ hay đổi ngôn ngữ trong một số công cụ, tên, đội hoặc tiến độ được lưu tạm trong sessionStorage của cùng thẻ. Trang đích xóa dữ liệu khi đọc và chỉ dùng dữ liệu đã lưu chưa đầy 90 giây. Tệp giải đấu có thể chứa tên thành viên.",
     "erase": "Trên thiết bị dùng chung, đóng các thẻ công cụ và xóa dữ liệu của randomly-pick.com trong cài đặt trình duyệt. Xóa riêng tệp CSV/XLSX/JSON đã tải và các bản sao danh sách.",
     "analytics": "Một số trang dùng Google Tag Manager để quản lý thẻ và Google Analytics để đo lượt truy cập, tương tác. Khi tải dịch vụ, Google có thể nhận URL và địa chỉ IP, đồng thời dùng cookie để phân biệt lượt truy cập.",
-    "ads": "Một số trang có thể hiển thị quảng cáo Google AdSense. Các bên thứ ba như Google và đối tác quảng cáo có thể dùng cookie để đo hiệu quả và hiển thị quảng cáo dựa trên các lần truy cập trước vào trang này hoặc trang khác.",
+    "adRevision": "Ngày cập nhật thông báo quảng cáo",
+    "ads": "Một số công cụ có thể hiển thị quảng cáo Google AdSense. Google và các đối tác quảng cáo có thể lưu hoặc đọc cookie trong trình duyệt, dùng đèn hiệu web và địa chỉ IP để thu thập thông tin thiết bị và ghi lại thời điểm quảng cáo xuất hiện. Họ có thể dùng dữ liệu này để đo hiệu quả và chọn quảng cáo dựa trên các lần bạn truy cập trang này hoặc các trang khác trước đây. Nếu trình duyệt gửi tín hiệu kiểm soát quyền riêng tư toàn cầu (GPC), chúng tôi sẽ không yêu cầu quảng cáo.",
     "details": "Cách Google sử dụng dữ liệu từ trang đối tác",
     "settings": "Tắt quảng cáo cá nhân hóa của Google",
     "optout": "Tiện ích tắt Google Analytics"
@@ -251,7 +267,8 @@ module.exports = {
     "transfer": "เมื่อย้ายรายชื่อหรือทีมระหว่างเครื่องมือหรือเปลี่ยนภาษาในบางเครื่องมือ แท็บเดิมจะเก็บชื่อ ทีม หรือความคืบหน้าไว้ชั่วคราวใน sessionStorage หน้าปลายทางจะลบข้อมูลเมื่ออ่านและใช้เฉพาะข้อมูลที่บันทึกไว้ไม่ถึง 90 วินาที ไฟล์การแข่งขันอาจมีชื่อสมาชิกทีม",
     "erase": "หากใช้อุปกรณ์ร่วมกัน ให้ปิดแท็บเครื่องมือทั้งหมดและลบข้อมูลเว็บไซต์ randomly-pick.com ในการตั้งค่าเบราว์เซอร์ ลบไฟล์ CSV/XLSX/JSON ที่ดาวน์โหลดและรายชื่อที่คัดลอกแยกต่างหาก",
     "analytics": "บางหน้าใช้ Google Tag Manager จัดการแท็กและ Google Analytics วัดการเข้าชมและการโต้ตอบ เมื่อโหลดบริการ Google อาจได้รับ URL และที่อยู่ IP และใช้คุกกี้แยกการเข้าชม",
-    "ads": "บางหน้าอาจแสดงโฆษณา Google AdSense บุคคลที่สามรวมถึง Google และพาร์ทเนอร์โฆษณาอาจใช้คุกกี้วัดผลและแสดงโฆษณาตามการเข้าชมเว็บไซต์นี้หรือเว็บไซต์อื่นก่อนหน้า",
+    "adRevision": "วันที่ปรับปรุงประกาศเกี่ยวกับโฆษณา",
+    "ads": "เครื่องมือบางรายการอาจแสดงโฆษณา Google AdSense โดย Google และพาร์ทเนอร์โฆษณาอาจบันทึกหรืออ่านคุกกี้ในเบราว์เซอร์ รวมถึงใช้เว็บบีคอนและที่อยู่ IP เพื่อเก็บข้อมูลอุปกรณ์และบันทึกเวลาที่โฆษณาปรากฏ ข้อมูลนี้อาจใช้วัดผลโฆษณาและเลือกโฆษณาตามประวัติการเข้าชมเว็บไซต์นี้หรือเว็บไซต์อื่น หากเบราว์เซอร์ส่งสัญญาณควบคุมความเป็นส่วนตัวทั่วโลก (GPC) เราจะไม่ขอโฆษณามาแสดง",
     "details": "วิธีที่ Google ใช้ข้อมูลจากเว็บไซต์พาร์ทเนอร์",
     "settings": "ปิดโฆษณาเฉพาะบุคคลของ Google",
     "optout": "ส่วนเสริมปิดใช้ Google Analytics"
@@ -266,7 +283,8 @@ module.exports = {
     "transfer": "Bij het overnemen van lijsten of teams en bij het wisselen van taal in sommige hulpmiddelen bewaart hetzelfde tabblad namen, teams of de voortgang tijdelijk in sessionStorage. De doelpagina verwijdert de gegevens bij het lezen en gebruikt alleen gegevens van minder dan 90 seconden oud. Toernooibestanden kunnen namen van teamleden bevatten.",
     "erase": "Sluit op een gedeeld apparaat de tabbladen van de tools en wis in de browserinstellingen de sitegegevens van randomly-pick.com. Verwijder gedownloade CSV/XLSX/JSON-bestanden en gekopieerde lijsten apart.",
     "analytics": "Sommige pagina’s gebruiken Google Tag Manager voor tagbeheer en Google Analytics om bezoeken en interacties te meten. Google kan bij het laden de URL en het IP-adres ontvangen en cookies gebruiken om bezoeken te onderscheiden.",
-    "ads": "Sommige pagina’s kunnen Google AdSense-advertenties tonen. Derden zoals Google en zijn advertentiepartners kunnen cookies gebruiken om advertenties te meten en te tonen op basis van eerdere bezoeken aan deze of andere sites.",
+    "adRevision": "Advertentieverklaring bijgewerkt",
+    "ads": "Sommige hulpmiddelen kunnen advertenties van Google AdSense tonen. Google en zijn advertentiepartners kunnen cookies in je browser plaatsen of uitlezen en via webbakens en je IP-adres apparaatgegevens verzamelen en vastleggen wanneer een advertentie verschijnt. Ze kunnen daarmee het effect van advertenties meten en advertenties kiezen op basis van eerdere bezoeken aan deze of andere sites. Als je browser het signaal Global Privacy Control (GPC) verstuurt, vragen we geen advertenties aan.",
     "details": "Hoe Google gegevens van partnersites gebruikt",
     "settings": "Gepersonaliseerde Google-advertenties uitzetten",
     "optout": "Browserextensie om Google Analytics uit te schakelen"

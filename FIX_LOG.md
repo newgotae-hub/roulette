@@ -2038,3 +2038,8 @@ How to use it:
 - Simplified first-use controls on 29 draw and planning tools in 18 locales. Hide empty team counters and the idle coin prompt, keeping results, errors, spreadsheet actions and print layouts. No changes to the home wheel or ad placements.
 - Generate one localized comparison per tool in static HTML before the existing guide. Examples use fixed inputs, never roster data. Keep the coin and dice stylesheet order stable during regeneration.
 - Verified 522 pages with `node scripts/check-tool-comparisons.js`, including mathematical cases, locale coverage, stable markup and asset versions. Checked 87 Chrome layouts at 320, 390 and 1366 px plus tablet flows with synthetic inputs.
+
+## 2027-01-01 — Tool advertising boundaries and editorial review
+- Excluded the game directory from ads, marked local QA fixtures noindex and blocked script loading without a usable guide slot or when GPC is active. Updated advertising disclosures in 18 languages.
+- Replaced repetitive material on 126 specialty wheels with targeted examples, corrected exact percentage notation and added coverage for arithmetic, contrast, placement and privacy.
+- [Scope, checks, policy references and remaining account-side checks](PUBLISHER_REVIEW_2027-01-01.md).

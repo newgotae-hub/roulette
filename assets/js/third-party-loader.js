@@ -59,7 +59,12 @@
     watcher.observe(unit, { attributes: true, attributeFilter: ['data-ad-status'] });
   }
 
+  function privacyOptOut() {
+    return !!(window.navigator && window.navigator.globalPrivacyControl);
+  }
+
   function reserveGuideSlot() {
+    if (privacyOptOut()) return null;
     if (!isPreview && (!isProduction || !/^\d{6,15}$/.test(GUIDE_SLOT))) return null;
     if (!document.documentElement.matches('[data-third-party~="ads"]') ||
         getPublisherContentUnits() < MIN_ADSENSE_CONTENT_UNITS || isLocalQaMode()) return null;
@@ -295,12 +300,17 @@
     document.documentElement.setAttribute('data-adsense-units', String(contentUnitCount));
     document.documentElement.setAttribute('data-adsense-state', hasContent ? 'eligible' : 'suppressed-low-content');
 
-    if (isProduction && cfg.indexOf('ads') >= 0 && hasContent) {
-      loadAds();
-      if (guideUnit && guideUnit.clientWidth > 0) {
-        (window.adsbygoogle = window.adsbygoogle || []).push({});
-      }
+    // Do not start the network script on a directory, failed template or
+    // hidden placement. Only our labeled, visible guide slot can start ads.
+    if (!isProduction || cfg.indexOf('ads') < 0 || !hasContent) return;
+    if (privacyOptOut() || !guideUnit || !(guideUnit.clientWidth > 0)) {
+      document.documentElement.setAttribute('data-adsense-state',
+        privacyOptOut() ? 'suppressed-privacy' : 'suppressed-position');
+      retireGuideSlot(guideUnit);
+      return;
     }
+    loadAds();
+    (window.adsbygoogle = window.adsbygoogle || []).push({});
   }
 
   var guideUnit = reserveGuideSlot();

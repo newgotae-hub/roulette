@@ -153,8 +153,9 @@ function choices(wheel,lang,source){
         esc(apply+' · '+title)+'">'+esc(apply)+'</button></li>';
     }).join(''))+(presets?'</ul>':'')+'<p>'+esc(ui[10])+'</p></section>';
 }
-// Keep the full roster reference within reach without repeating it before
-// the actual tool examples. The ad anchor is outside the disclosure.
+// Keep the shared file, privacy, export and recovery reference. The
+// home-only prize walkthrough and duplicate-name example are irrelevant
+// on the preset wheels (the weight rule is already covered by the FAQ).
 function purposeHelp(html){
   const start=html.indexOf('<section id="guide"');
   const end=html.indexOf('<!-- adsense-content-start -->',start);
@@ -163,8 +164,13 @@ function purposeHelp(html){
   const heading=section.match(/<h2 id="guide-title"[^>]*>[^<]+<\/h2>/)?.[0];
   const names=html.slice(end).match(/<div data-tool-editorial="1" data-editorial-tool="roulette">[\s\S]*?<\/div>/)?.[0];
   assert(heading&&names,'Missing shared wheel instructions');
+  const reference=section.replace(heading,'')
+    .replace(/<div class="mt-6 grid grid-cols-1 md:grid-cols-3 gap-4">\s*<article [\s\S]*?<\/div>(?=<!--wheel-file-help-->)/,'')
+    .replace(/^[ \t]+$/gm,'');
+  assert(!reference.includes('id="guide-step2-body"') && reference.includes('id="faq8-a"') &&
+    reference.includes('<!--wheel-file-help-->'),'Check specialty wheel help');
   return html.slice(0,start)+'<details class="wc-reference"><summary>'+heading+'</summary>'+
-    section.replace(heading,'').replace(/^[ \t]+$/gm,'')+names+'</details>'+html.slice(end).replace(names,'').replace(/^[ \t]+$/gm,'');
+    reference+'</details>'+html.slice(end).replace(names,'').replace(/^[ \t]+$/gm,'');
 }
 function build(page,lang,write,meta){
   const {ui,modes,terms}=catalog[lang],base=prefix(lang),wheels=datasets(lang);

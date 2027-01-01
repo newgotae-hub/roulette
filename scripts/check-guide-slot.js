@@ -45,6 +45,7 @@ function page(options={}){
   }
   class MutationObserver extends Observer{constructor(fn){super(fn);changes.push(this)}}
   const window={
+    navigator:{globalPrivacyControl:options.gpc||false},
     innerHeight:750,
     requestIdleCallback:fn=>pending.push(fn),
     requestAnimationFrame:fn=>frames.push(fn),
@@ -68,7 +69,7 @@ function page(options={}){
     status(value){unit.setAttribute('data-ad-status',value);changes.forEach(v=>v.run())}
   };
 }
-for(const opts of [{disabled:true},{qa:true},{search:'?qa=1'},{search:'?qa_headless=1'},{copy:'가'.repeat(199)},{hostname:'staging.example.org'},{hostname:'localhost'}]){
+for(const opts of [{disabled:true},{gpc:true},{qa:true},{search:'?qa=1'},{search:'?qa_headless=1'},{copy:'가'.repeat(199)},{hostname:'staging.example.org'},{hostname:'localhost'}]){
   const p=page(opts);
   assert.equal(p.slots.length,0);
   assert.equal(p.requests.length,0);
@@ -121,7 +122,13 @@ for(const top of [-720,-42,0,431,749]){
   p.status('unfilled');p.move(1700);
   assert.ok(p.aside.hidden);assert.equal(p.events.size,0);
 }
-for(const options of [{width:0},{noIntro:true}])assert.equal(page(options).window.adsbygoogle,undefined);
+for(const options of [{width:0},{noIntro:true},{gpc:true}]){
+  const p=page(options);
+  assert.equal(p.window.adsbygoogle,undefined);
+  assert.equal(p.requests.length,0,'no ad script without a usable placement');
+  assert.equal(p.root.getAttribute('data-adsense-state'),options.gpc?'suppressed-privacy':'suppressed-position');
+  assert.ok(!p.aside || p.aside.hidden);
+}
 console.log('Guide ad checks passed: 400-unit boundary, QA, previews, no-fill, no script, optimized and filled states.');
 
 // Exercise the published guide markup too. The previous template moved

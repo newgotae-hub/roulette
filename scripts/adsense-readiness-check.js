@@ -112,17 +112,37 @@ const files = [
   ...LOCALES.flatMap((locale) => PAGES.map((page) => `${locale}/${page}`))
 ].filter((rel) => fs.existsSync(path.join(ROOT, rel)));
 const htmlFiles = walk(ROOT);
+// Only complete draw/planning tools can host ads. Check all generated HTML
+// against the allowlist, including unlisted paths and navigation directories.
+const adPages = new Set(files.filter(file=>!/(?:^|\/)(?:roulette|games)\/index\.html$/.test(file)));
 
 const findings = [];
 const summaries = [];
 
 for (const rel of htmlFiles) {
   const html = readFile(rel);
+  if (!adPages.has(rel) && /data-third-party="[^"]*\bads\b|third-party-loader\.js|adsbygoogle|data-ad-after\b|google-adsense-account/i.test(html)) {
+    findings.push(rel+': ads outside the tool allowlist');
+  }
+  if (/(?:^|\/)privacy\/index\.html$/.test(rel) &&
+      (!html.includes('id="advertising"') || !html.includes('myadcenter.google.com') ||
+       !html.includes('Google AdSense') || !html.includes('GPC') || !html.includes('CMP'))) {
+    findings.push(rel+': missing advertising notice or settings');
+  }
   if (/<html[^>]*data-third-party="[^"]*\buserback\b/i.test(html)) {
     findings.push(`${rel}: Userback auto-load should stay disabled during AdSense review.`);
   }
 }
 
+// HTML outside the site index is also published by Pages. Do not expose
+// local test harnesses as search results or monetizable screens.
+for (const dir of ['assets/qa', 'assets/qa/webgames']) {
+  for (const file of fs.readdirSync(path.join(ROOT,dir)).filter(name=>name.endsWith('.html'))) {
+    const rel=dir+'/'+file, html=readFile(rel);
+    if (!/<meta name="robots" content="noindex">/.test(html) ||
+        /adsbygoogle|third-party-loader\.js|google-adsense-account/.test(html)) findings.push(rel+': QA page must be ad-free and noindex');
+  }
+}
 const loaderPath = '/assets/js/third-party-loader.js';
 const thirdPartyLoader = readFile(loaderPath.slice(1));
 const publishedLoader = require('./event-page').asset(loaderPath);
@@ -238,8 +258,12 @@ for (const rel of REQUIRED_GUIDE_FILES.filter((file) => fs.existsSync(path.join(
 for (const rel of files) {
   const html = readFile(rel);
   const hasAds = /<html[^>]*data-third-party="[^"]*\bads\b/i.test(html);
-  if (!hasAds) {if(!rel.endsWith('roulette/index.html')) findings.push(rel+': ads not enabled');continue;}
-  if (!html.includes('name="google-adsense-account" content="ca-pub-1010168647313500"') || !html.includes('src="'+publishedLoader+'"') || (html.match(/third-party-loader\.js/g)||[]).length!==1) findings.push(rel+': check publisher and loader');
+  const gallery = /(?:^|\/)games\/index\.html$/.test(rel);
+  if (!hasAds && !gallery) {if(!rel.endsWith('roulette/index.html')) findings.push(rel+': ads not enabled');continue;}
+  if (gallery) {
+    if (hasAds || /data-adsense-content|data-ad-after|pick-ads\.css/.test(html)) findings.push(rel+': game directory must be ad-free');
+    if ((html.match(/class="pg-game"/g)||[]).length < RELEASE_GAME_SLUGS.length) findings.push(rel+': incomplete game directory');
+  } else if (!html.includes('name="google-adsense-account" content="ca-pub-1010168647313500"') || !html.includes('src="'+publishedLoader+'"') || (html.match(/third-party-loader\.js/g)||[]).length!==1) findings.push(rel+': check publisher and loader');
 
   if (/<meta[^>]*http-equiv=["']refresh["']/i.test(html)) {
     findings.push(`${rel}: ad-enabled page still contains meta refresh.`);
@@ -249,10 +273,10 @@ for (const rel of files) {
   }
 
   const units = getAdSenseUnits(html);
-  if (!/data-adsense-content="/i.test(html)) {
+  if (!gallery && !/data-adsense-content="/i.test(html)) {
     findings.push(`${rel}: missing data-adsense-content block.`);
   }
-  if (units < MIN_CONTENT_UNITS) {
+  if (!gallery && units < MIN_CONTENT_UNITS) {
     findings.push(`${rel}: content units ${units} below threshold ${MIN_CONTENT_UNITS}.`);
   }
 
@@ -273,9 +297,14 @@ for (const rel of files) {
     }
   }
 
-  summaries.push({ rel, units });
+  if (!gallery) summaries.push({ rel, units });
 }
 
+if (summaries.length !== 30 * (LOCALES.length+1)) findings.push('Incomplete tool coverage: '+summaries.length);
+for (const lang of ['ko',...LOCALES]) {
+  const base=lang==='ko'?'':lang+'/';
+  if (!htmlFiles.includes(base+'games/index.html')) findings.push(base+'games/: missing directory');
+}
 summaries.sort((a, b) => a.units - b.units);
 const min = summaries[0];
 console.log(`audited ad-enabled pages: ${summaries.length}`);

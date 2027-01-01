@@ -46,7 +46,17 @@
     "ladderQuestion": "사다리타기 12명, 꽝은 몇 칸으로 설정할까요?",
     "teamQuestion": "23명을 3팀, 4팀, 5팀으로 나누면 몇 명씩 될까요?",
     "coinQuestion": "동전 4개 중 정확히 2개가 앞면일 확률은?",
-    "diceQuestion": "주사위 두 개를 굴리면 어떤 합이 가장 자주 나올까요?"
+    "diceQuestion": "주사위 두 개를 굴리면 어떤 합이 가장 자주 나올까요?",
+    "yesRepeat": "각 칸의 크기가 같고 ‘예’가 한 칸일 때, 자동 제외를 끄면 두 번 모두 ‘예’가 나올 확률은?",
+    "streak": "두 번 모두 ‘예’",
+    "numberSkip": "시작 번호와 끝 번호도 한 장씩 셉니다. 011–014를 빼면 11, 12, 13, 14번 네 장이 빠집니다.",
+    "menuLeft": "서로 다른 메뉴 12개에서 매번 뽑힌 메뉴를 빼면, 아직 남은 한 메뉴가 다음에 뽑힐 확률은?",
+    "studentFirst": "한 반 30명 중 결석자를 빼고 한 명당 한 칸씩 넣었을 때, 첫 발표자로 뽑힐 확률은?",
+    "textColor": "글자색",
+    "contrast": "명암비",
+    "poster": "배경색에 따라 검정과 흰색 중 더 잘 보이는 글자색을 골랐습니다. 일반 글자의 WCAG AA 기준은 4.5 대 1 이상입니다.",
+    "quizCode": "퀴즈 진행자는 세 글자 코드를 읽고 참가자는 두 글자 코드를 찾아 룰렛에서 나라를 검색해 보세요.",
+    "challengeTime": "문제 사이에 15초씩 쉬면 총 몇 분 걸릴까요? 10문제라면 9번 쉽니다."
   },
   "en": {
     "participants": "Participants",
@@ -95,7 +105,17 @@
     "ladderQuestion": "How many non-winning slots do you need for 12 players?",
     "teamQuestion": "How do 23 people split into 3, 4 or 5 teams?",
     "coinQuestion": "What are the odds of exactly two heads with four coins?",
-    "diceQuestion": "Which total is most likely when you roll two dice?"
+    "diceQuestion": "Which total is most likely when you roll two dice?",
+    "yesRepeat": "With one Yes among equally sized slices and no removals, how likely are two Yes results in a row?",
+    "streak": "Yes both times",
+    "numberSkip": "Count both endpoints. Excluding 011–014 removes four tickets, numbered 11, 12, 13 and 14.",
+    "menuLeft": "Start with 12 different dishes and remove each pick. What is the chance of a particular remaining dish coming up next?",
+    "studentFirst": "A class has 30 students. With one entry per student present, what is each student’s chance of going first?",
+    "textColor": "Text color",
+    "contrast": "Contrast ratio",
+    "poster": "For each poster background, the table shows which text has higher contrast, black or white. WCAG AA calls for at least 4.5 to 1 for normal text.",
+    "quizCode": "For a geography quiz, read the three-letter code aloud. Find its two-letter equivalent and use that to look up the country on the wheel.",
+    "challengeTime": "How long will the round take with 15 seconds between prompts? Ten prompts need nine breaks."
   },
   "ja": {
     "participants": "参加者",
@@ -144,7 +164,17 @@
     "ladderQuestion": "12人であみだくじを引くなら、はずれは何本必要？",
     "teamQuestion": "23人を3・4・5チームに分けると何人ずつ？",
     "coinQuestion": "コイン4枚のうち、ちょうど2枚が表になる確率は？",
-    "diceQuestion": "サイコロを2個振ると、最も出やすい合計は？"
+    "diceQuestion": "サイコロを2個振ると、最も出やすい合計は？",
+    "yesRepeat": "均等なマスのうち「はい」は1つ。引いたマスを残すと、2回とも「はい」になる確率は？",
+    "streak": "2回とも「はい」",
+    "numberSkip": "最初と最後の番号も数えます。011–014を除くと、11、12、13、14の4枚が減ります。",
+    "menuLeft": "異なる12品から当たった料理を毎回外すと、残った特定の1品が次に当たる確率は？",
+    "studentFirst": "30人のクラスで、出席者を1人1回ずつ登録すると、最初の発表者に選ばれる確率は？",
+    "textColor": "文字色",
+    "contrast": "コントラスト比",
+    "poster": "ポスターの背景ごとに、黒と白のうちコントラストが高い文字色を示します。通常の文字の WCAG AA 基準は 4.5 対 1 以上です。",
+    "quizCode": "地理クイズでは出題者が3文字コードを読み、回答者が対応する2文字コードでルーレットの国名を検索してみましょう。",
+    "challengeTime": "問題と問題の間に15秒ずつ準備すると全部で何分？ 10問なら準備は9回です。"
   },
   "zh-cn": {
     "participants": "参与人数",
@@ -193,7 +223,17 @@
     "ladderQuestion": "12 人玩爬梯子，要留几个未中奖的位置？",
     "teamQuestion": "23 人分成 3、4 或 5 队，每队几人？",
     "coinQuestion": "抛 4 枚硬币，恰好 2 枚正面朝上的概率是多少？",
-    "diceQuestion": "掷两颗骰子，点数之和最可能是多少？"
+    "diceQuestion": "掷两颗骰子，点数之和最可能是多少？",
+    "yesRepeat": "每格大小相同，只有一格是“是”。保留抽中的选项，连续两次抽中“是”的概率是多少？",
+    "streak": "两次都是“是”",
+    "numberSkip": "起始和结束号码都要算。排除 011–014 就是去掉 11、12、13、14 这四张票。",
+    "menuLeft": "从 12 道不同的菜中抽选，每次移除抽中的菜，剩下的某道菜下次被抽中的概率是多少？",
+    "studentFirst": "全班 30 人，到场的每人占一格。每个人第一个发言的概率是多少？",
+    "textColor": "文字颜色",
+    "contrast": "对比度",
+    "poster": "针对每种海报背景，列出黑白两色中对比度更高的文字颜色。WCAG AA 要求普通文字的对比度至少为 4.5 比 1。",
+    "quizCode": "做地理问答时，一人念出三字母代码，另一人找出对应的两字母代码，再用它在转盘中搜索国家。",
+    "challengeTime": "每两题之间留 15 秒准备，一轮要多久？10 道题只需准备 9 次。"
   },
   "zh-tw": {
     "participants": "參加人數",
@@ -242,7 +282,17 @@
     "ladderQuestion": "12 人玩爬梯子，要留幾個沒中獎的位置？",
     "teamQuestion": "23 人分成 3、4 或 5 隊，每隊幾人？",
     "coinQuestion": "擲 4 枚硬幣，剛好 2 枚正面朝上的機率是多少？",
-    "diceQuestion": "擲兩顆骰子，最容易出現的點數總和是多少？"
+    "diceQuestion": "擲兩顆骰子，最容易出現的點數總和是多少？",
+    "yesRepeat": "每格一樣大，只有一格是「是」。保留抽中的選項，連續兩次抽到「是」的機率是多少？",
+    "streak": "兩次都是「是」",
+    "numberSkip": "起始和結束號碼都要算。排除 011–014 就是去掉 11、12、13、14 這四張票。",
+    "menuLeft": "從 12 道不同的菜中抽選，每次移除抽中的菜，剩下的某道菜下次被抽中的機率是多少？",
+    "studentFirst": "全班 30 人，出席的每人占一格。每個人第一個發言的機率是多少？",
+    "textColor": "文字顏色",
+    "contrast": "對比度",
+    "poster": "針對每種海報背景，列出黑白兩色中對比度較高的文字顏色。WCAG AA 要求一般文字的對比度至少為 4.5 比 1。",
+    "quizCode": "玩地理問答時，一人唸出三字母代碼，另一人找出對應的兩字母代碼，再用它在轉盤中搜尋國家。",
+    "challengeTime": "每兩題之間留 15 秒準備，一輪要多久？10 道題只需準備 9 次。"
   },
   "es": {
     "participants": "Participantes",
@@ -291,7 +341,17 @@
     "ladderQuestion": "¿Cuántas casillas sin premio hacen falta para 12 participantes?",
     "teamQuestion": "¿Cómo se reparten 23 personas en 3, 4 o 5 equipos?",
     "coinQuestion": "¿Qué probabilidad hay de sacar exactamente dos caras al lanzar cuatro monedas?",
-    "diceQuestion": "¿Cuál es la suma más probable al tirar dos dados?"
+    "diceQuestion": "¿Cuál es la suma más probable al tirar dos dados?",
+    "yesRepeat": "Con una sola casilla «Sí» y todas del mismo tamaño, ¿qué probabilidad hay de sacar «Sí» dos veces sin quitar casillas?",
+    "streak": "Dos veces «Sí»",
+    "numberSkip": "Cuenta ambos extremos. Al excluir 011–014 quitas cuatro boletos, el 11, el 12, el 13 y el 14.",
+    "menuLeft": "Empieza con 12 platos distintos y retira el que salga en cada giro. ¿Qué probabilidad tiene un plato que queda de salir en el siguiente giro?",
+    "studentFirst": "En una clase de 30, cada alumno presente tiene una entrada. ¿Qué probabilidad tiene cada uno de presentar primero?",
+    "textColor": "Color del texto",
+    "contrast": "Contraste",
+    "poster": "Para cada fondo de cartel se indica si el texto negro o el blanco ofrece más contraste. WCAG AA pide al menos 4,5 a 1 para texto normal.",
+    "quizCode": "En un concurso de geografía, lee el código de tres letras. Busca su equivalente de dos letras y úsalo para encontrar el país en la ruleta.",
+    "challengeTime": "¿Cuánto dura la ronda si dejas 15 segundos entre retos? Con diez retos hay nueve pausas."
   },
   "fr": {
     "participants": "Participants",
@@ -340,7 +400,17 @@
     "ladderQuestion": "Combien de cases perdantes faut-il pour 12 joueurs ?",
     "teamQuestion": "Comment répartir 23 personnes en 3, 4 ou 5 équipes ?",
     "coinQuestion": "Quelle est la probabilité d’obtenir exactement deux faces en lançant quatre pièces ?",
-    "diceQuestion": "Quelle somme a le plus de chances de sortir avec deux dés ?"
+    "diceQuestion": "Quelle somme a le plus de chances de sortir avec deux dés ?",
+    "yesRepeat": "Avec une seule case « Oui » parmi des cases égales, quelles sont les chances de tirer deux fois « Oui » sans retirer de case ?",
+    "streak": "Deux « Oui »",
+    "numberSkip": "Comptez les deux bornes. En excluant 011–014, vous retirez quatre billets, les numéros 11, 12, 13 et 14.",
+    "menuLeft": "Sur 12 plats différents, retirez chaque plat tiré. Quelle est la probabilité de tirer ensuite un plat précis parmi ceux qui restent ?",
+    "studentFirst": "Dans une classe de 30 élèves, chaque élève présent a une case. Quelle est sa probabilité de passer en premier ?",
+    "textColor": "Couleur du texte",
+    "contrast": "Contraste",
+    "poster": "Pour chaque fond d’affiche, le tableau indique si le noir ou le blanc offre le meilleur contraste. Le niveau AA des WCAG demande au moins 4,5 pour 1 pour un texte courant.",
+    "quizCode": "Pour un quiz de géographie, lisez le code à trois lettres. Trouvez son équivalent à deux lettres et utilisez-le pour chercher le pays sur la roue.",
+    "challengeTime": "Combien de temps dure la manche avec 15 secondes entre les défis ? Pour dix défis, comptez neuf pauses."
   },
   "de": {
     "participants": "Teilnehmer",
@@ -389,7 +459,17 @@
     "ladderQuestion": "Wie viele Nieten braucht das Leiterspiel bei 12 Personen?",
     "teamQuestion": "Wie verteilen sich 23 Personen auf 3, 4 oder 5 Teams?",
     "coinQuestion": "Wie wahrscheinlich ist genau zweimal Kopf bei vier Münzen?",
-    "diceQuestion": "Welche Summe fällt mit zwei Würfeln am häufigsten?"
+    "diceQuestion": "Welche Summe fällt mit zwei Würfeln am häufigsten?",
+    "yesRepeat": "Alle Felder sind gleich groß, eines zeigt „Ja“. Wie wahrscheinlich ist zweimal „Ja“, wenn alle Felder bleiben?",
+    "streak": "Zweimal „Ja“",
+    "numberSkip": "Anfang und Ende zählen mit. Mit 011–014 schließt du die vier Lose 11, 12, 13 und 14 aus.",
+    "menuLeft": "Entferne aus 12 verschiedenen Gerichten nach jeder Drehung das gezogene Gericht. Wie groß ist die Chance für ein bestimmtes verbliebenes Gericht beim nächsten Dreh?",
+    "studentFirst": "Eine Klasse hat 30 Kinder. Jedes anwesende Kind hat ein Feld. Wie groß ist seine Chance, zuerst dranzukommen?",
+    "textColor": "Textfarbe",
+    "contrast": "Kontrast",
+    "poster": "Für jeden Plakathintergrund zeigt die Tabelle, ob schwarze oder weiße Schrift mehr Kontrast bietet. WCAG AA verlangt bei normalem Text mindestens 4,5 zu 1.",
+    "quizCode": "Lies beim Länderquiz den Code mit drei Buchstaben vor. Finde den passenden Zweibuchstabencode und suche damit das Land auf dem Rad.",
+    "challengeTime": "Wie lange dauert eine Runde mit 15 Sekunden zwischen den Aufgaben? Bei zehn Aufgaben gibt es neun Pausen."
   },
   "pt-br": {
     "participants": "Participantes",
@@ -438,7 +518,17 @@
     "ladderQuestion": "Quantas casas sem prêmio são necessárias para 12 pessoas?",
     "teamQuestion": "Como dividir 23 pessoas em 3, 4 ou 5 equipes?",
     "coinQuestion": "Qual é a chance de sair cara em exatamente duas das quatro moedas?",
-    "diceQuestion": "Qual soma tem mais chance de sair ao lançar dois dados?"
+    "diceQuestion": "Qual soma tem mais chance de sair ao lançar dois dados?",
+    "yesRepeat": "Com uma única opção “Sim” em fatias iguais, qual é a chance de sair “Sim” duas vezes sem remover fatias?",
+    "streak": "Dois “Sim”",
+    "numberSkip": "Conte o primeiro e o último número. Excluir 011–014 retira quatro bilhetes, os de número 11, 12, 13 e 14.",
+    "menuLeft": "Comece com 12 pratos diferentes e remova cada prato sorteado. Qual é a chance de um prato específico entre os restantes sair no próximo giro?",
+    "studentFirst": "Numa turma de 30 alunos, cada um que veio à aula tem uma entrada. Qual é a chance de cada um apresentar primeiro?",
+    "textColor": "Cor do texto",
+    "contrast": "Contraste",
+    "poster": "Para cada fundo de cartaz, a tabela mostra qual texto tem mais contraste, preto ou branco. O nível AA das WCAG exige pelo menos 4,5 para 1 em texto comum.",
+    "quizCode": "Num quiz de geografia, leia o código de três letras em voz alta. Encontre o equivalente de duas letras e use-o para buscar o país na roleta.",
+    "challengeTime": "Quanto dura a rodada com 15 segundos entre os desafios? Dez desafios têm nove intervalos."
   },
   "hi": {
     "participants": "प्रतिभागी",
@@ -487,7 +577,17 @@
     "ladderQuestion": "12 खिलाड़ियों के लिए बिना इनाम वाले कितने खाने चाहिए?",
     "teamQuestion": "23 लोगों की 3, 4 या 5 टीमें बनाएँ तो हर टीम में कितने लोग होंगे?",
     "coinQuestion": "चार सिक्के उछालने पर ठीक दो चित आने की कितनी संभावना है?",
-    "diceQuestion": "दो पासे फेंकने पर कौन सा जोड़ आने की संभावना सबसे ज़्यादा है?"
+    "diceQuestion": "दो पासे फेंकने पर कौन सा जोड़ आने की संभावना सबसे ज़्यादा है?",
+    "yesRepeat": "सभी खाने बराबर हैं और एक में ‘हाँ’ है। कोई खाना हटाए बिना दोनों बार ‘हाँ’ आने की कितनी संभावना है?",
+    "streak": "दोनों बार ‘हाँ’",
+    "numberSkip": "पहला और आखिरी नंबर भी गिनें। 011–014 हटाने पर 11, 12, 13 और 14 के चार टिकट निकलते हैं।",
+    "menuLeft": "12 अलग-अलग व्यंजनों में से हर बार चुना गया व्यंजन हटा दें। बचे हुए किसी खास व्यंजन के अगली बार चुने जाने की कितनी संभावना है?",
+    "studentFirst": "30 बच्चों की कक्षा में हर उपस्थित बच्चे का नाम एक बार है। किसी एक बच्चे के पहले बोलने की कितनी संभावना है?",
+    "textColor": "अक्षर का रंग",
+    "contrast": "कंट्रास्ट अनुपात",
+    "poster": "पोस्टर की हर पृष्ठभूमि पर काले और सफ़ेद में से ज़्यादा कंट्रास्ट वाला अक्षर रंग दिखाया गया है। सामान्य टेक्स्ट के लिए WCAG AA का न्यूनतम अनुपात 4.5 से 1 है।",
+    "quizCode": "भूगोल की प्रश्नोत्तरी में तीन अक्षरों वाला कोड बोलें। उससे मिलता दो अक्षरों वाला कोड खोजें और उसे डालकर पहिए पर देश ढूँढें।",
+    "challengeTime": "हर दो सवालों के बीच 15 सेकंड रखें तो कुल कितना समय लगेगा? दस सवालों में नौ बार रुकना होगा।"
   },
   "ar": {
     "participants": "المشاركون",
@@ -536,7 +636,17 @@
     "ladderQuestion": "كم خانة بلا جائزة نحتاج إلى تخصيصها لـ 12 لاعبًا؟",
     "teamQuestion": "كم شخصًا في كل فريق عند تقسيم 23 شخصًا إلى 3 أو 4 أو 5 فرق؟",
     "coinQuestion": "ما احتمال ظهور الوجه على قطعتين بالضبط عند رمي أربع قطع نقدية؟",
-    "diceQuestion": "ما المجموع الأكثر احتمالًا عند رمي حجرَي نرد؟"
+    "diceQuestion": "ما المجموع الأكثر احتمالًا عند رمي حجرَي نرد؟",
+    "yesRepeat": "إذا تساوت الخانات وكانت «نعم» في خانة واحدة، فما احتمال ظهورها مرتين متتاليتين دون حذف أي خانة؟",
+    "streak": "«نعم» في المرتين",
+    "numberSkip": "احسب الرقمين الأول والأخير أيضًا. استبعاد النطاق 011–014 يحذف التذاكر الأربع 11 و12 و13 و14.",
+    "menuLeft": "ابدأ بـ 12 طبقًا مختلفًا واحذف الطبق المختار في كل مرة. ما احتمال اختيار طبق معين من الأطباق المتبقية في المرة التالية؟",
+    "studentFirst": "في صف من 30 طالبًا، لكل طالب حاضر خانة واحدة. ما احتمال اختيار طالب بعينه ليقدم عرضه أولًا؟",
+    "textColor": "لون النص",
+    "contrast": "نسبة التباين",
+    "poster": "لكل خلفية ملصق، يعرض الجدول لون النص الأعلى تباينًا بين الأسود والأبيض. يشترط معيار WCAG AA للنص العادي نسبة لا تقل عن 4.5 إلى 1.",
+    "quizCode": "في مسابقة جغرافيا، اقرأ الرمز المكوّن من ثلاثة أحرف. ابحث عن الرمز المقابل من حرفين واستخدمه للعثور على البلد في العجلة.",
+    "challengeTime": "كم تستغرق الجولة إذا تركت 15 ثانية بين كل تحديين؟ تحتاج عشرة تحديات إلى تسع فترات استراحة."
   },
   "ru": {
     "participants": "Участники",
@@ -585,7 +695,17 @@
     "ladderQuestion": "Сколько ячеек без приза нужно для 12 участников?",
     "teamQuestion": "Как распределятся 23 человека по 3, 4 или 5 командам?",
     "coinQuestion": "Какова вероятность, что из четырёх монет ровно две выпадут орлом?",
-    "diceQuestion": "Какая сумма чаще всего выпадает на двух кубиках?"
+    "diceQuestion": "Какая сумма чаще всего выпадает на двух кубиках?",
+    "yesRepeat": "Секторы равны, «Да» встречается один раз. Какова вероятность получить два «Да» подряд, если не удалять сектора?",
+    "streak": "Два «Да» подряд",
+    "numberSkip": "Учитывайте обе границы. Если исключить 011–014, останется на четыре билета меньше — без номеров 11, 12, 13 и 14.",
+    "menuLeft": "Из 12 разных блюд убирайте каждое выпавшее. Какова вероятность, что следующим выпадет конкретное блюдо из оставшихся?",
+    "studentFirst": "В классе 30 учеников. У каждого присутствующего один сектор. Каков шанс выступить первым?",
+    "textColor": "Цвет текста",
+    "contrast": "Контрастность",
+    "poster": "Для каждого фона плаката указан более контрастный цвет текста — чёрный или белый. По WCAG AA для обычного текста нужен контраст не менее 4,5 к 1.",
+    "quizCode": "Для викторины по географии прочитайте код из трёх букв. Найдите соответствующий двухбуквенный код и по нему отыщите страну на колесе.",
+    "challengeTime": "Сколько продлится раунд, если между заданиями делать паузы по 15 секунд? На десять заданий приходится девять пауз."
   },
   "id": {
     "participants": "Peserta",
@@ -634,7 +754,17 @@
     "ladderQuestion": "Berapa kotak tanpa hadiah yang dibutuhkan untuk 12 pemain?",
     "teamQuestion": "Jika 23 orang dibagi menjadi 3, 4, atau 5 tim, berapa anggota tiap tim?",
     "coinQuestion": "Berapa peluang muncul tepat dua sisi gambar saat empat koin dilempar?",
-    "diceQuestion": "Berapa jumlah mata dadu yang paling sering muncul saat dua dadu dilempar?"
+    "diceQuestion": "Berapa jumlah mata dadu yang paling sering muncul saat dua dadu dilempar?",
+    "yesRepeat": "Semua bagian sama besar dan hanya satu bertuliskan “Ya”. Tanpa menghapus bagian, berapa peluang mendapat “Ya” dua kali berturut-turut?",
+    "streak": "Dua kali “Ya”",
+    "numberSkip": "Hitung juga nomor awal dan akhir. Mengecualikan 011–014 menghapus empat tiket bernomor 11, 12, 13, dan 14.",
+    "menuLeft": "Mulai dengan 12 hidangan berbeda dan hapus setiap hidangan terpilih. Berapa peluang satu hidangan tertentu yang tersisa terpilih berikutnya?",
+    "studentFirst": "Di kelas berisi 30 siswa, tiap siswa yang hadir mendapat satu bagian. Berapa peluang tiap siswa tampil pertama?",
+    "textColor": "Warna teks",
+    "contrast": "Rasio kontras",
+    "poster": "Untuk setiap latar poster, tabel menunjukkan warna teks yang lebih kontras, hitam atau putih. WCAG AA mensyaratkan rasio minimal 4,5 banding 1 untuk teks biasa.",
+    "quizCode": "Untuk kuis geografi, bacakan kode tiga huruf. Temukan padanannya yang terdiri dari dua huruf dan gunakan untuk mencari negara di roda.",
+    "challengeTime": "Berapa lama satu babak dengan jeda 15 detik antartantangan? Sepuluh tantangan memerlukan sembilan jeda."
   },
   "tr": {
     "participants": "Katılımcı",
@@ -683,7 +813,17 @@
     "ladderQuestion": "12 oyuncu için kaç ödülsüz kutu gerekir?",
     "teamQuestion": "23 kişi 3, 4 veya 5 takıma ayrılırsa her takımda kaç kişi olur?",
     "coinQuestion": "Dört madeni para atıldığında tam iki tanesinin tura gelme olasılığı nedir?",
-    "diceQuestion": "İki zar atıldığında en sık hangi toplam gelir?"
+    "diceQuestion": "İki zar atıldığında en sık hangi toplam gelir?",
+    "yesRepeat": "Dilimler eşit ve yalnız biri “Evet”. Hiçbir dilimi çıkarmadan iki kez üst üste “Evet” gelme olasılığı nedir?",
+    "streak": "İki kez “Evet”",
+    "numberSkip": "İlk ve son numarayı da sayın. 011–014 aralığını çıkardığınızda 11, 12, 13 ve 14 numaralı dört bilet elenir.",
+    "menuLeft": "12 farklı yemekle başlayıp her seferinde çıkanı listeden silin. Kalanlardan belirli bir yemeğin sonraki turda çıkma olasılığı nedir?",
+    "studentFirst": "30 kişilik bir sınıfta derse gelen her öğrenciye bir dilim ayrılırsa her birinin ilk sunumu yapma olasılığı nedir?",
+    "textColor": "Metin rengi",
+    "contrast": "Kontrast oranı",
+    "poster": "Her afiş zemini için siyah ve beyazdan daha yüksek kontrast veren metin rengi gösterilir. WCAG AA normal metinde en az 4,5’e 1 oranını gerektirir.",
+    "quizCode": "Coğrafya yarışmasında üç harfli kodu okuyun. İki harfli karşılığını bulup çarkta ülkeyi bu kodla arayın.",
+    "challengeTime": "Görevler arasında 15 saniye bırakırsanız tur ne kadar sürer? On görev için dokuz ara gerekir."
   },
   "it": {
     "participants": "Partecipanti",
@@ -732,7 +872,17 @@
     "ladderQuestion": "Quante caselle senza premio servono per 12 giocatori?",
     "teamQuestion": "Come si dividono 23 persone in 3, 4 o 5 squadre?",
     "coinQuestion": "Qual è la probabilità che esca esattamente due volte testa lanciando quattro monete?",
-    "diceQuestion": "Qual è la somma più probabile lanciando due dadi?"
+    "diceQuestion": "Qual è la somma più probabile lanciando due dadi?",
+    "yesRepeat": "Con spicchi uguali e un solo “Sì”, qual è la probabilità di ottenere due “Sì” di fila senza rimuovere spicchi?",
+    "streak": "Due “Sì” di fila",
+    "numberSkip": "Conta anche gli estremi. Escludendo 011–014 togli quattro biglietti, i numeri 11, 12, 13 e 14.",
+    "menuLeft": "Parti da 12 piatti diversi e togli ogni volta quello estratto. Qual è la probabilità che al prossimo giro esca un determinato piatto tra quelli rimasti?",
+    "studentFirst": "In una classe di 30 alunni ogni presente ha uno spicchio. Che probabilità ha ciascuno di presentare per primo?",
+    "textColor": "Colore del testo",
+    "contrast": "Contrasto",
+    "poster": "Per ogni sfondo del poster la tabella indica quale testo offre più contrasto, nero o bianco. Il livello AA delle WCAG richiede almeno 4,5 a 1 per il testo normale.",
+    "quizCode": "Per un quiz di geografia, leggi il codice di tre lettere. Trova il codice corrispondente di due lettere e usalo per cercare il Paese sulla ruota.",
+    "challengeTime": "Quanto dura il turno con 15 secondi tra una prova e l’altra? Dieci prove richiedono nove pause."
   },
   "vi": {
     "participants": "Người tham gia",
@@ -781,7 +931,17 @@
     "ladderQuestion": "Với 12 người chơi, cần bao nhiêu ô không trúng thưởng?",
     "teamQuestion": "Chia 23 người thành 3, 4 hoặc 5 đội thì mỗi đội có bao nhiêu người?",
     "coinQuestion": "Tung 4 đồng xu, xác suất có đúng 2 mặt ngửa là bao nhiêu?",
-    "diceQuestion": "Khi gieo hai xúc xắc, tổng số chấm nào dễ xuất hiện nhất?"
+    "diceQuestion": "Khi gieo hai xúc xắc, tổng số chấm nào dễ xuất hiện nhất?",
+    "yesRepeat": "Các ô bằng nhau và chỉ một ô ghi “Có”. Nếu không bỏ ô nào, xác suất quay được “Có” hai lần liên tiếp là bao nhiêu?",
+    "streak": "Hai lần “Có”",
+    "numberSkip": "Tính cả số đầu và số cuối. Loại 011–014 là bỏ bốn vé số 11, 12, 13 và 14.",
+    "menuLeft": "Bắt đầu với 12 món khác nhau rồi bỏ món đã chọn sau mỗi lượt. Xác suất một món cụ thể còn lại được chọn ở lượt tiếp theo là bao nhiêu?",
+    "studentFirst": "Lớp có 30 học sinh, mỗi bạn có mặt được ghi tên một lần. Xác suất mỗi bạn thuyết trình đầu tiên là bao nhiêu?",
+    "textColor": "Màu chữ",
+    "contrast": "Độ tương phản",
+    "poster": "Với mỗi màu nền áp phích, bảng cho biết chữ đen hay trắng có độ tương phản cao hơn. WCAG AA yêu cầu tỷ lệ ít nhất 4,5 trên 1 cho chữ cỡ thường.",
+    "quizCode": "Khi đố vui địa lý, hãy đọc mã ba chữ cái. Tìm mã hai chữ cái tương ứng rồi dùng mã đó để tra tên nước trên vòng quay.",
+    "challengeTime": "Mỗi lần chuyển thử thách mất 15 giây thì một lượt kéo dài bao lâu? Mười thử thách có chín khoảng nghỉ."
   },
   "th": {
     "participants": "ผู้เข้าร่วม",
@@ -830,7 +990,17 @@
     "ladderQuestion": "ถ้ามีผู้เล่น 12 คน ต้องมีช่องที่ไม่ได้รางวัลกี่ช่อง?",
     "teamQuestion": "แบ่ง 23 คนเป็น 3, 4 หรือ 5 ทีม จะได้ทีมละกี่คน?",
     "coinQuestion": "โยนเหรียญ 4 เหรียญ โอกาสออกหัวพอดี 2 เหรียญเป็นเท่าไร?",
-    "diceQuestion": "เมื่อทอยลูกเต๋า 2 ลูก ผลรวมใดมีโอกาสออกมากที่สุด?"
+    "diceQuestion": "เมื่อทอยลูกเต๋า 2 ลูก ผลรวมใดมีโอกาสออกมากที่สุด?",
+    "yesRepeat": "ถ้าทุกช่องมีขนาดเท่ากันและมีช่อง “ใช่” เพียงช่องเดียว โอกาสออก “ใช่” สองครั้งติดกันโดยไม่ลบช่องใดเลยเป็นเท่าไร?",
+    "streak": "“ใช่” ทั้งสองครั้ง",
+    "numberSkip": "นับทั้งเลขต้นและเลขท้าย การตัด 011–014 ออกจะตัดบัตร 4 ใบ คือ 11, 12, 13 และ 14",
+    "menuLeft": "เริ่มจากอาหาร 12 เมนูที่ไม่ซ้ำกัน แล้วนำเมนูที่สุ่มได้ออกทุกครั้ง เมนูใดเมนูหนึ่งที่เหลือมีโอกาสถูกสุ่มได้ครั้งต่อไปเท่าไร?",
+    "studentFirst": "ในชั้นเรียน 30 คน ถ้าใส่ชื่อนักเรียนที่มาเรียนคนละหนึ่งครั้ง แต่ละคนมีโอกาสได้นำเสนอเป็นคนแรกเท่าไร?",
+    "textColor": "สีตัวอักษร",
+    "contrast": "อัตราส่วนคอนทราสต์",
+    "poster": "ตารางแสดงว่าสำหรับพื้นหลังโปสเตอร์แต่ละสี ตัวอักษรสีดำหรือสีขาวมีคอนทราสต์สูงกว่า เกณฑ์ WCAG AA สำหรับข้อความขนาดปกติคืออย่างน้อย 4.5 ต่อ 1",
+    "quizCode": "เล่นเกมภูมิศาสตร์โดยอ่านรหัสสามตัวอักษร แล้วให้ผู้เล่นหารหัสสองตัวอักษรที่ตรงกันเพื่อค้นหาชื่อประเทศในวงล้อ",
+    "challengeTime": "ถ้าพัก 15 วินาทีระหว่างโจทย์ จะใช้เวลารวมเท่าไร? โจทย์ 10 ข้อมีช่วงพัก 9 ครั้ง"
   },
   "nl": {
     "participants": "Deelnemers",
@@ -879,6 +1049,16 @@
     "ladderQuestion": "Hoeveel vakjes zonder prijs heb je nodig voor 12 spelers?",
     "teamQuestion": "Hoe verdeel je 23 mensen over 3, 4 of 5 teams?",
     "coinQuestion": "Hoe groot is de kans op precies twee keer kop met vier munten?",
-    "diceQuestion": "Welke som gooi je het vaakst met twee dobbelstenen?"
+    "diceQuestion": "Welke som gooi je het vaakst met twee dobbelstenen?",
+    "yesRepeat": "Alle vakken zijn even groot en één vak is ‘Ja’. Hoe groot is de kans op twee keer ‘Ja’ achter elkaar als je geen vak weghaalt?",
+    "streak": "Twee keer ‘Ja’",
+    "numberSkip": "Tel het eerste en laatste nummer mee. Met 011–014 sluit je de vier loten 11, 12, 13 en 14 uit.",
+    "menuLeft": "Begin met 12 verschillende gerechten en haal het gekozen gerecht telkens weg. Hoe groot is de kans dat een bepaald overgebleven gerecht hierna aan de beurt is?",
+    "studentFirst": "Een klas heeft 30 leerlingen. Elke aanwezige leerling krijgt één vak. Hoe groot is ieders kans om als eerste te presenteren?",
+    "textColor": "Tekstkleur",
+    "contrast": "Contrastverhouding",
+    "poster": "Per posterachtergrond zie je welke tekstkleur meer contrast geeft, zwart of wit. WCAG AA vereist voor gewone tekst minstens 4,5 op 1.",
+    "quizCode": "Lees bij een aardrijkskundequiz de drielettercode voor. Zoek de bijbehorende tweelettercode en gebruik die om het land op het rad te vinden.",
+    "challengeTime": "Hoe lang duurt een ronde met 15 seconden tussen de opdrachten? Bij tien opdrachten zijn er negen pauzes."
   }
 }
