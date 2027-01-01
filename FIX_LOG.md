@@ -2026,3 +2026,4 @@ How to use it:
 - Improved small-screen clipboard hints, library and customization hit areas without adding home fields. Kept the three-column desktop layout and the existing drawing engine.
 - Added previewable cleaning, lunch rotation and exam supervision presets to classroom-jobs only. Invalid group sizes cannot generate a partial lunch schedule. Undo and manual edits remain available.
 - Verified local Chrome across 18 locales for sample, menu, handoff and duty flows plus Korean synthetic spreadsheet paste and draw. Checked localized builds, sitemap references, chooser plans and schedule invariants.
+- The release check now verifies the exact 12-name home list including its original eight entries, and independently checks the compact eight-name list against its existing source on widgets and specialist pages.

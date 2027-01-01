@@ -189,7 +189,7 @@ function build(page,lang,write,meta){
         .replace(/(<script type="application\/json" id="rp-copy">)([\s\S]*?)(<\/script>)/,(_,a,data,b)=>{
           const copy=JSON.parse(data);
           // Keep the smaller trial on specialist wheels, independent of the home demo.
-          copy.dial.sample=copy.dial.sample.slice(0,8);
+          copy.dial.sample=require('./wheel-ui-copy.json')[lang].sample;
           delete copy.multiLead;
           Object.assign(copy,{winner:'{name}',rosterTitle:terms[0],count:terms[0]+' · {count}',
             historyTitle:terms[1],historyEmpty:terms[4],autoExcludeLabel:terms[3]});
@@ -250,7 +250,7 @@ function build(page,lang,write,meta){
 }
 function widget(lang,wheels,html){
   const copy=JSON.parse(html.match(/id="rp-copy">([\s\S]*?)<\/script>/)[1]);
-  const sample=copy.dial.sample.slice(0,8);
+  const sample=require('./wheel-ui-copy.json')[lang].sample;
   const data={base:prefix(lang),spin:copy.spinButtonLabel,trial:copy.trial[0],again:copy.revealSpin,
     items:{names:{name:catalog[lang].ui[15],list:sample},...Object.fromEntries(wheels.map(w=>[w.slug,{name:w.name,list:w.sets[0],
       variants:w.sets.slice(1).map((list,i)=>({list,title:w.titles[i+1]})),colors:w.colors,exclude:w.exclude}]))}};

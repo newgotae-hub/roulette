@@ -139,7 +139,10 @@ for(const lang of ALL_LOCALES){
     }
     for(const file of ['/assets/js/wheel-challenge.js','/assets/css/wheel-challenge.css','/assets/js/wheel-prompt.js'])A.equal(html.includes(asset(file)),suffix==='challenge-wheel',route);
     const ui=require('./wheel-ui-copy.json')[lang];
-    A.deepEqual(copy.dial,ui,route+' wheel UI');
+    const homeNames=require('./large-wheel-copy.json')[lang].names;
+    A.equal(homeNames.length,12,route+' full home sample');
+    A.deepEqual(homeNames.slice(0,8),ui.sample,route+' original names in order');
+    A.deepEqual(copy.dial,suffix?ui:{...ui,sample:homeNames},route+' wheel UI');
     A.deepEqual(ui.sample,publicWheels.items.names.list,route+' wheel samples');
     A.ok(ui.excludeTicket?.trim()&&ui.excludeTicket!==copy.autoExcludeLabel,route);
     A.ok(ui.rangePrivacy.trim()&&ui.keepDraw.trim(),route+' number links');
