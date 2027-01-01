@@ -51,4 +51,32 @@ for(const bad of [{names:[]},{roles:[' ']},{roles:roster(9)},{days:0},{week:[]},
   {order:s.order.map(i=>i||false)},{order:[]},{teams:['bad']},{days:61},{changes:[[1,null]]},{changes:[[1,0]]},
   {changes:[[0,1],[1,1]]},{changes:[[0,0],[0,0]]},{changes:[[0,1],[13,0]]},{changes:[[9999,0]]},{changes:{}},
   {names:['A','B'],order:[0,1]},{names:roster(201),order:J.range(201)}])assert.equal(J.read({...s,...bad}),null,JSON.stringify(bad));
+const presets=require('./duty-presets.json');
+const {ALL_LOCALES}=require('./legal-shared');
+assert.deepEqual(Object.keys(presets).sort(),[...ALL_LOCALES].sort());
+for(const [locale,p] of Object.entries(presets)){
+  for(const value of Object.values(p).flat())assert(value.trim(),locale);
+  for(const [key,n] of [['clean',4],['exam',3]]){
+    assert.equal(J.presetRoles(key,n-1,p),null);
+    const roles=J.presetRoles(key,n,p);
+    assert.equal(new Set(roles).size,n);
+    const sample={...init(),roles,preset:key};
+    assert.deepEqual(J.read(sample),sample);
+    assert.deepEqual(J.build(sample).rows,J.build(init(12,n)).rows);
+  }
+  for(const invalid of [0,1,9,200])assert.equal(J.presetRoles('lunch',invalid,p),null);
+  for(let n=2;n<=J.maxJobs;n++){
+    const roles=J.presetRoles('lunch',n,p);
+    const sample={...init(n),days:n,roles,preset:'lunch'};
+    sample.order.reverse();
+    const rows=J.build(sample).rows;
+    assert.equal(new Set(roles).size,n);
+    assert.equal(new Set(rows.map(row=>row[0])).size,n);
+    assert.deepEqual(J.read(sample),sample);
+    assert.equal(J.read({...sample,roles:null}),null);
+    assert.equal(J.read({...sample,roles:roles.slice(1)}),null);
+    assert.deepEqual(J.build(J.advance(sample)).rows,rows);
+  }
+}
+console.log('Duty templates:',ALL_LOCALES.length,'languages, cleaning, exam supervision and 2–8 lunch groups.');
 console.log('Duties:',configs,'roster/job combinations,',prefixes,'prefixes, date exclusions, rotation carry-over, swaps and file validation.');

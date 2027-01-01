@@ -2019,3 +2019,10 @@ How to use it:
 - Kept the localized wheel headings and URLs. Set the home search and share text after specialty pages are built so Excel import, prize quantities and result exports are described only where supported. Synchronized the six runtime title/description fields with the static head. Preserved titles that already matched the search task.
 - Added a worked example for a sum of 10 or more on two dice. Keyboard-accessible controls compare exactly 7, at least 10 and exactly 12 using the existing probability worksheet. The roll count changes only if the visitor explicitly applies it. No changes to draw selection, analytics, ads or stored lists.
 - Verified 36 localized pages and 54 worksheet selections in isolated Chrome, including Arabic and narrow screens. Completed a wheel spin and dice roll in Korean, English and Arabic. Compared 36 original H1s, canonicals and language alternates and changed only their corresponding sitemap dates. Added checks for dice example markup and localized metadata. Search performance remains unmeasured after rollout.
+
+## 2027-01-01 — Name and lunch wheels, mobile paste, separate classroom schedules
+
+- Localized the 12-name home example and the shortcut to the 12-item lunch wheel. The existing guide can load the same sample without replacing a list or exclusions. It puts the wheel first for eligible single-winner lists and moves focus to the next action. Compact embeds and specialist demos retain their original samples.
+- Improved small-screen clipboard hints, library and customization hit areas without adding home fields. Kept the three-column desktop layout and the existing drawing engine.
+- Added previewable cleaning, lunch rotation and exam supervision presets to classroom-jobs only. Invalid group sizes cannot generate a partial lunch schedule. Undo and manual edits remain available.
+- Verified local Chrome across 18 locales for sample, menu, handoff and duty flows plus Korean synthetic spreadsheet paste and draw. Checked localized builds, sitemap references, chooser plans and schedule invariants.

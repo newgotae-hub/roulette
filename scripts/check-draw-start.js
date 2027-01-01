@@ -18,7 +18,10 @@ for(const lang of languages){
   });
   for(const part of [esc(t.limit),esc(t.apply),esc(t.minimum),esc(t.description),esc(t.team),asset('/assets/js/team-generator.js')])assert.ok(teams.includes(part),lang+' team '+part);
   assert.equal(teams.split('id="cap-size"').length,2);
-  for(const part of [esc(t.save),esc(t.saved),asset('/assets/js/home-shelf.js')])assert.ok(home.includes(part),lang+' '+part);
+  const demo=require('./large-wheel-copy.json')[lang];
+  assert.deepEqual(JSON.parse(home.match(/id="rp-copy">([^<]+)</)[1]).dial.sample,demo.names);
+  assert.ok(home.includes('href="'+base+'food-wheel/#set-2" target="_blank" rel="noopener"'));
+  for(const part of [esc(demo.heading),asset('/assets/css/mobile-wheel-start.css'),asset('/assets/js/mobile-wheel-start.js'),esc(t.save),esc(t.saved),asset('/assets/js/home-shelf.js')])assert.ok(home.includes(part),lang+' '+part);
   for(const [page,limits] of [[home,[10,30,100]],[numbers,[45]]]){
     const block=page.split('<!--start-links-->')[1].split('<!--/start-links-->')[0];
     assert.ok(block.includes('href="'+base+'team-generator/"'));

@@ -1,4 +1,5 @@
 /* Group size and plan stay side by side on a classroom display. */
+html:lang(ko) h1{word-break:keep-all;text-wrap:balance}
 #choose[inert] button:disabled{opacity:1}
 #choose{--ch-accent:#204870;font-variant-numeric:tabular-nums}
 #choose fieldset,#choose legend,#choose dl,#choose dd{margin:0;padding:0;border:0}
@@ -22,6 +23,8 @@
 #choose[dir=rtl] small{text-align:right}
 #ch-odd-label{margin-top:14px}
 .ch-sources{display:flex;flex-wrap:wrap;gap:0 14px;margin-top:14px;border-top:1px solid var(--gp-line);padding-top:5px}
+#choose #ch-sample{font-size:14px;min-height:44px;align-self:center;margin-block:5px;white-space:normal}
+#choose #ch-sample[hidden]{display:none}
 .ch-sources details[open]{flex:1 0 100%}
 #ch-omit label{font-variant-numeric:tabular-nums}
 #ch-skip{font-size:16px;min-height:44px;margin-top:5px}

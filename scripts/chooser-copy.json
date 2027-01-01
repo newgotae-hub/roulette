@@ -1,7 +1,7 @@
 {
   "ko": {
-    "title": "랜덤 번호 추첨과 당첨 확률 계산",
-    "intro": "결석한 학생의 번호를 빼거나 엑셀 명단을 붙여넣으세요. 당첨 확률을 확인한 뒤 같은 명단으로 추첨할 수 있어요.",
+    "title": "9명 이상 룰렛 돌리기와 당첨 확률 계산",
+    "intro": "엑셀에서 이름을 한 줄에 하나씩 붙여넣으세요. 12명 중 한 명을 뽑으면 각자 당첨될 확률은 약 8.33%예요. 번호로 추첨할 때는 빠진 번호를 제외할 수 있어요.",
     "goal": "무엇을 할까요?",
     "people": "인원수",
     "draw": "경품 추첨",
@@ -28,8 +28,8 @@
     "finder": "인원수에 맞는 랜덤 추첨 도구 찾기"
   },
   "en": {
-    "title": "Random number picker and raffle odds calculator",
-    "intro": "Skip missing numbers or paste a list from Excel. Check each person’s chance of winning, then use the same list for the draw.",
+    "title": "Spin a wheel with 9+ names and check the odds",
+    "intro": "Paste one name per line to see each person’s chance of winning. With one winner out of 12, it’s about 8.33%. Using numbers instead? Skip any missing entries.",
     "goal": "What are you planning?",
     "people": "Participants",
     "draw": "Prize draw",
@@ -56,8 +56,8 @@
     "finder": "Which random picker fits your group?"
   },
   "ja": {
-    "title": "番号抽選と当選確率の計算",
-    "intro": "欠番を除くか、Excelから名簿を貼り付けてください。1人あたりの当選確率を確認し、そのまま抽選に進めます。",
+    "title": "9人以上のルーレット抽選と当選確率の計算",
+    "intro": "名前を1行に1人ずつ貼り付けると、当選確率がわかります。12人から1人を選ぶ場合は約8.33％です。番号で抽選する場合は、欠番を除外できます。",
     "goal": "何をしますか？",
     "people": "参加人数",
     "draw": "景品抽選",
@@ -84,8 +84,8 @@
     "finder": "人数に合った抽選ツールの選び方"
   },
   "zh-cn": {
-    "title": "随机抽号与中奖概率计算",
-    "intro": "跳过缺号，或从 Excel 粘贴名单。查看每个人的中奖概率后，可直接用这份名单抽奖。",
+    "title": "9 人以上的转盘抽奖与中奖概率计算",
+    "intro": "每行粘贴一个名字，即可查看每个人的中奖概率。12 人抽 1 人，概率约为 8.33%。按编号抽奖时，可以跳过缺号。",
     "goal": "准备做什么？",
     "people": "参加人数",
     "draw": "抽奖",
@@ -112,8 +112,8 @@
     "finder": "按人数选择合适的随机抽取工具"
   },
   "zh-tw": {
-    "title": "隨機抽號與中獎機率計算",
-    "intro": "略過缺號，或從 Excel 貼上名單。確認每個人的中獎機率後，就能用同一份名單抽獎。",
+    "title": "9 人以上的轉盤抽獎與中獎機率計算",
+    "intro": "每行貼上一個名字，就能查看每個人的中獎機率。12 人抽出 1 人，機率約為 8.33%。用號碼抽獎時，也能排除缺號。",
     "goal": "要進行什麼活動？",
     "people": "參加人數",
     "draw": "抽獎",
@@ -140,8 +140,8 @@
     "finder": "依人數選擇適合的隨機抽籤工具"
   },
   "es": {
-    "title": "Sorteo de números y cálculo de probabilidades",
-    "intro": "Excluye los números que faltan o pega una lista de Excel. Comprueba la probabilidad de ganar de cada participante y usa la misma lista para el sorteo.",
+    "title": "Ruleta de 9 o más nombres y cálculo de probabilidades",
+    "intro": "Pega un nombre por línea para ver la probabilidad de ganar. Si hay un ganador entre 12 personas, es del 8,33 % aproximadamente. Si usas números, puedes excluir los que falten.",
     "goal": "¿Qué vas a organizar?",
     "people": "Participantes",
     "draw": "Sorteo de premios",
@@ -168,8 +168,8 @@
     "finder": "¿Qué herramienta de sorteo le conviene a tu grupo?"
   },
   "fr": {
-    "title": "Tirage de numéros et calcul des chances de gagner",
-    "intro": "Écartez les numéros manquants ou collez une liste depuis Excel. Vérifiez les chances de chacun, puis lancez le tirage avec la même liste.",
+    "title": "Roue de 9 noms ou plus et calcul des chances de gagner",
+    "intro": "Collez un nom par ligne pour connaître les chances de chacun. Pour un gagnant sur 12, elles sont d’environ 8,33 %. Avec des numéros, vous pouvez exclure ceux qui manquent.",
     "goal": "Que préparez-vous ?",
     "people": "Participants",
     "draw": "Tirage au sort",
@@ -196,8 +196,8 @@
     "finder": "Quel outil de tirage choisir pour votre groupe ?"
   },
   "de": {
-    "title": "Zahlen auslosen und Gewinnchancen berechnen",
-    "intro": "Lass fehlende Nummern aus oder füge eine Liste aus Excel ein. Prüfe die Gewinnchance pro Person und nutze dieselbe Liste für die Ziehung.",
+    "title": "Glücksrad ab 9 Namen und Gewinnchancen berechnen",
+    "intro": "Füge pro Zeile einen Namen ein. Bei einem Gewinn und 12 Personen liegt die Chance für jede Person bei rund 8,33 %. Bei einer Ziehung mit Nummern kannst du fehlende Nummern ausschließen.",
     "goal": "Was planen Sie?",
     "people": "Teilnehmende",
     "draw": "Verlosung",
@@ -224,8 +224,8 @@
     "finder": "Welcher Zufallsgenerator passt zu Ihrer Gruppe?"
   },
   "pt-br": {
-    "title": "Sorteio de números e cálculo das chances de ganhar",
-    "intro": "Exclua os números que faltam ou cole uma lista do Excel. Confira a chance de cada pessoa ganhar e use a mesma lista no sorteio.",
+    "title": "Roleta com 9 ou mais nomes e cálculo das chances de ganhar",
+    "intro": "Cole um nome por linha para ver a chance de cada pessoa. Com um ganhador entre 12, a chance é de cerca de 8,33%. Se usar números, você pode excluir os que faltam.",
     "goal": "O que você vai organizar?",
     "people": "Participantes",
     "draw": "Sorteio de prêmios",
@@ -252,8 +252,8 @@
     "finder": "Qual ferramenta de sorteio usar com a sua turma?"
   },
   "it": {
-    "title": "Estrazione di numeri e calcolo delle probabilità di vincita",
-    "intro": "Escludi i numeri mancanti o incolla un elenco da Excel. Verifica le probabilità di vincita di ogni partecipante e usa lo stesso elenco per il sorteggio.",
+    "title": "Ruota con 9 o più nomi e calcolo delle probabilità di vincita",
+    "intro": "Incolla un nome per riga per vedere le probabilità di ciascuno. Con un vincitore su 12 persone, la probabilità è circa l’8,33%. Se usi i numeri, puoi escludere quelli mancanti.",
     "goal": "Cosa vuoi organizzare?",
     "people": "Partecipanti",
     "draw": "Estrazione premi",
@@ -280,8 +280,8 @@
     "finder": "Quale strumento di estrazione usare per il tuo gruppo?"
   },
   "nl": {
-    "title": "Nummers trekken en winkansen berekenen",
-    "intro": "Sla ontbrekende nummers over of plak een lijst uit Excel. Bekijk de winkans per deelnemer en gebruik dezelfde lijst voor de trekking.",
+    "title": "Rad met 9 of meer namen en berekening van de winkans",
+    "intro": "Plak één naam per regel om de winkans per persoon te zien. Bij één winnaar uit 12 deelnemers is die ongeveer 8,33%. Bij een trekking met nummers kun je ontbrekende nummers overslaan.",
     "goal": "Wat ga je organiseren?",
     "people": "Deelnemers",
     "draw": "Verloting",
@@ -308,8 +308,8 @@
     "finder": "Welke loting past bij je groep?"
   },
   "ru": {
-    "title": "Розыгрыш по номерам и расчёт шансов на выигрыш",
-    "intro": "Исключите пропущенные номера или вставьте список из Excel. Проверьте шансы каждого участника и проведите розыгрыш по тому же списку.",
+    "title": "Колесо для 9 и более имён и расчёт шансов на выигрыш",
+    "intro": "Вставьте по одному имени в строку. Если из 12 участников выбирают одного, шанс каждого составляет около 8,33 %. При розыгрыше по номерам можно исключить пропущенные номера.",
     "goal": "Что вы планируете?",
     "people": "Участники",
     "draw": "Розыгрыш призов",
@@ -336,8 +336,8 @@
     "finder": "Какой инструмент для жеребьёвки подойдёт вашей группе?"
   },
   "hi": {
-    "title": "नंबरों से लकी ड्रॉ और जीत की संभावना",
-    "intro": "जो नंबर नहीं बाँटे गए हैं उन्हें हटा दें या Excel से सूची पेस्ट करें। हर व्यक्ति के जीतने की संभावना देखें और उसी सूची से ड्रॉ करें।",
+    "title": "9 या ज़्यादा नामों का पहिया और जीतने की संभावना",
+    "intro": "हर लाइन में एक नाम पेस्ट करें। 12 लोगों में से एक विजेता चुनने पर हर व्यक्ति के जीतने की संभावना लगभग 8.33% है। नंबरों से ड्रॉ करते समय छूटे हुए नंबर हटा सकते हैं।",
     "goal": "आप क्या करना चाहते हैं?",
     "people": "प्रतिभागियों की संख्या",
     "draw": "इनाम का ड्रॉ",
@@ -364,8 +364,8 @@
     "finder": "अपने समूह के लिए कौन सा ड्रॉ चुनें?"
   },
   "ar": {
-    "title": "سحب أرقام عشوائية وحساب فرص الفوز",
-    "intro": "استبعد الأرقام غير الموزعة أو الصق قائمة من Excel. تحقّق من فرصة كل مشارك في الفوز ثم استخدم القائمة نفسها للسحب.",
+    "title": "عجلة سحب لـ٩ أسماء فأكثر وحساب فرص الفوز",
+    "intro": "الصق كل اسم في سطر لمعرفة فرصة فوز كل شخص. عند اختيار فائز واحد من بين ١٢ شخصًا، تبلغ فرصة كل منهم نحو ٨٫٣٣٪. وإذا استخدمت الأرقام، يمكنك استبعاد الأرقام الناقصة.",
     "goal": "ما النشاط الذي تخطط له؟",
     "people": "عدد المشاركين",
     "draw": "سحب الجوائز",
@@ -392,8 +392,8 @@
     "finder": "ما أداة القرعة المناسبة لمجموعتك؟"
   },
   "id": {
-    "title": "Undian nomor dan kalkulator peluang menang",
-    "intro": "Lewati nomor yang tidak dibagikan atau tempel daftar dari Excel. Periksa peluang menang tiap peserta, lalu gunakan daftar yang sama untuk mengundi.",
+    "title": "Undi 9 nama atau lebih dan hitung peluang menang",
+    "intro": "Tempel satu nama per baris untuk melihat peluang setiap peserta. Jika ada satu pemenang dari 12 peserta, peluangnya sekitar 8,33%. Saat mengundi nomor, Anda bisa melewati nomor yang tidak terpakai.",
     "goal": "Apa rencana Anda?",
     "people": "Jumlah peserta",
     "draw": "Undian hadiah",
@@ -420,8 +420,8 @@
     "finder": "Alat undian mana yang cocok untuk kelompok Anda?"
   },
   "tr": {
-    "title": "Numara çekilişi ve kazanma olasılığı hesabı",
-    "intro": "Dağıtılmayan numaraları çıkarın veya Excel’den bir liste yapıştırın. Her katılımcının kazanma olasılığını kontrol edip aynı listeyle çekilişe geçin.",
+    "title": "9 veya daha fazla isimle çark çevirme ve kazanma olasılığı",
+    "intro": "Her satıra bir isim yapıştırın. 12 kişiden biri seçilirse her birinin kazanma olasılığı yaklaşık %8,33 olur. Numarayla çekiliş yaparken eksik numaraları atlayabilirsiniz.",
     "goal": "Ne planlıyorsunuz?",
     "people": "Katılımcı sayısı",
     "draw": "Ödül çekilişi",
@@ -448,8 +448,8 @@
     "finder": "Grubunuza hangi kura aracı uygun?"
   },
   "vi": {
-    "title": "Bốc thăm theo số và tính xác suất trúng thưởng",
-    "intro": "Loại các số chưa phát hoặc dán danh sách từ Excel. Xem xác suất trúng của mỗi người rồi dùng chính danh sách đó để bốc thăm.",
+    "title": "Vòng quay từ 9 tên trở lên và cách tính xác suất trúng thưởng",
+    "intro": "Dán mỗi tên trên một dòng để xem cơ hội của từng người. Nếu chọn 1 trong 12 người, xác suất trúng của mỗi người là khoảng 8,33%. Khi quay theo số, bạn có thể bỏ qua các số còn thiếu.",
     "goal": "Bạn định tổ chức hoạt động gì?",
     "people": "Số người tham gia",
     "draw": "Bốc thăm trúng thưởng",
@@ -476,8 +476,8 @@
     "finder": "Công cụ bốc thăm nào phù hợp với nhóm của bạn?"
   },
   "th": {
-    "title": "สุ่มหมายเลขและคำนวณโอกาสถูกรางวัล",
-    "intro": "ตัดหมายเลขที่ไม่ได้แจกออกหรือวางรายชื่อจาก Excel ดูโอกาสถูกรางวัลของแต่ละคน แล้วใช้รายชื่อเดิมจับรางวัลได้เลย",
+    "title": "วงล้อสุ่มชื่อ 9 คนขึ้นไปและคำนวณโอกาสถูกรางวัล",
+    "intro": "วางรายชื่อบรรทัดละหนึ่งชื่อเพื่อดูโอกาสของแต่ละคน หากสุ่มผู้ชนะ 1 คนจาก 12 คน แต่ละคนมีโอกาสประมาณ 8.33% หากสุ่มด้วยหมายเลข คุณตัดหมายเลขที่ขาดไปออกได้",
     "goal": "อยากจัดกิจกรรมอะไร",
     "people": "จำนวนผู้เข้าร่วม",
     "draw": "จับรางวัล",

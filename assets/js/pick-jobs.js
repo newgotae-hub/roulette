@@ -3,6 +3,7 @@
   const E=window.PickEvent,J=window.RPJobs,{$,make,t,icon}=E,lang=document.documentElement.lang;
   const settings=['start','days','roles','caption'].map(k=>$('jb-'+k));
   const [start,days,roles,caption]=settings,week=$('jb-week'),panel=$('jb-panel');
+  const preset=$('jb-preset'),preview=$('jb-preview'),applyPreset=$('jb-apply-preset');
   const menu=$('jb-index'),scroll=$('jb-scroll'),history=[];
   const today=()=>{
     const now=new Date();
@@ -39,9 +40,12 @@
     roles.value=s.roles.join('\n');caption.value=s.caption;
     render();
   }
+  function resizedLunch(list){
+    return J.presetRoles('lunch',list.length,t.presets)||state.roles;
+  }
   function renew(list,example){
     const defaults=state.roles.length>0&&state.roles.every((v,i)=>t.defaults[i]===v);
-    const tasks=defaults?t.defaults.slice(0,Math.max(1,list.length)):state.roles;
+    const tasks=state.preset==='lunch'?resizedLunch(list):defaults?t.defaults.slice(0,Math.max(1,list.length)):state.roles;
     change({...state,roles:tasks,names:list,example,teams:null,order:J.range(list.length),offset:0,changes:[]},true);
   }
   const roster=E.roster({
@@ -49,6 +53,10 @@
     edit(list){
       const resizing=list.length!==state.names.length;
       const next={...state,names:list,example:false};
+      if(resizing&&state.preset==='lunch'){
+        next.roles=resizedLunch(list);
+        if(!state.changes.length)roles.value=next.roles.join('\n');
+      }
       if(resizing)Object.assign(next,{order:J.range(list.length),offset:0,changes:[]});
       edit(next,resizing);
     }
@@ -80,7 +88,7 @@
       remember();
       delete roles.dataset.dirty;
       roles.setRangeText(block,left.length,roles.value.length-right.length,'end');
-      state=resize?{...state,roles:list,offset:0,changes:[]}:{...state,roles:list};
+      state={...state,preset:null,roles:list,...(resize?{offset:0,changes:[]}:{})};
       render();
       if(!right)roles.scrollTop=roles.scrollHeight;
     });
@@ -93,7 +101,7 @@
   roles.oninput=()=>{
     const list=roles.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);
     const resizing=list.length!==state.roles.length;
-    const next={...state,roles:list};
+    const next={...state,preset:null,roles:list};
     if(resizing)Object.assign(next,{offset:0,changes:[]});
     edit(next,resizing);
   };
@@ -306,7 +314,30 @@
     }else{drawTable();printTable()}
     selection();
   }
+  function previewPreset(){
+    const key=preset.value,list=J.presetRoles(key,state.names.length,t.presets);
+    preview.hidden=applyPreset.hidden=!key;
+    const hint=key==='lunch'?t.presets.rule:'';
+    preview.textContent=!key?'':list?[list.join(' · '),hint].filter(Boolean).join(' — '):hint||t.roleError;
+    applyPreset.disabled=!list||!J.validNames(state.names)||!J.dates(state);
+  }
+  preset.onchange=previewPreset;
+  applyPreset.onclick=()=>{
+    const key=preset.value,list=J.presetRoles(key,state.names.length,t.presets);
+    if(!list||applyPreset.disabled)return;
+    // Keep the current order and manual swaps when only relabelling columns.
+    const reset=list.length!==state.roles.length||key==='lunch'&&state.preset!=='lunch';
+    E.confirmChange(reset&&state.changes.length>0,()=>{
+      remember();
+      state={...state,preset:key,roles:list,...(reset?{offset:0,changes:[]}:{})};
+      roles.value=list.join('\n');
+      mode='schedule';preset.value='';
+      render();reveal();
+      scroll.focus({preventScroll:true});
+    });
+  };
   function render(){
+    previewPreset();
     selected=null;
     plan=J.build(state);
     $('ev-count').textContent=state.names.length;
@@ -315,7 +346,9 @@
     $('ev-validation').hidden=J.validNames(state.names);
     $('ev-validation').textContent=$('ev-validation').hidden?'':t.range;
     const error=$('jb-error');
-    error.textContent=!J.dates(state)?t.dateError:!J.labels(state.roles,J.maxJobs)||state.roles.length>state.names.length?t.roleError:'';
+    const invalidLunch=state.preset==='lunch'&&!J.presetRoles('lunch',state.names.length,t.presets);
+    error.textContent=!J.dates(state)?t.dateError:invalidLunch?t.presets.rule:
+      !J.labels(state.roles,J.maxJobs)||state.roles.length>state.names.length?t.roleError:'';
     days.setAttribute('aria-invalid',String(!days.validity.valid));
     error.hidden=!error.textContent||!state.names.length;
     roles.setAttribute('aria-invalid',String(!error.hidden&&error.textContent===t.roleError));
@@ -384,7 +417,9 @@
     load(initial(incoming.names,incoming.teams));
     document.dispatchEvent(new Event('rp:tool-handoff'));
   }else if(resume){
-    if(restore.defaults)resume.roles=t.defaults.slice();
+    const translated=J.presetRoles(resume.preset,resume.names.length,t.presets);
+    if(translated&&translated.length===resume.roles.length)resume.roles=translated;
+    else if(restore.defaults)resume.roles=t.defaults.slice();
     if(resume.example&&resume.names.length===t.exampleTeams.length)resume.names=t.exampleTeams.slice();
     if(['schedule','counts','day','byName'].includes(restore.mode))mode=restore.mode;
     if(Number.isInteger(restore.current))current=restore.current;

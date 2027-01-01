@@ -41,12 +41,20 @@
       return row;
     });
   }
+  function presetRoles(key,n,p){
+    if(!positive(n,limit))return null;
+    if(key==='clean'&&n>=p.zones.length)return p.zones.slice();
+    if(key==='exam'&&n>=p.rooms.length)return p.rooms.slice();
+    if(key==='lunch'&&n>=2&&n<=maxJobs)return range(n).map(i=>p.turn.replace('{n}',i+1));
+    return null;
+  }
   function initial(names,roles,start,teams=null,example=false){
     return {names,roles,start,teams,example,caption:'',days:10,week:[1,2,3,4,5],skip:[],offset:0,order:range(names.length),changes:[]};
   }
   function build(s){
     const calendar=dates(s);
     if(!calendar||!validNames(s.names)||!labels(s.roles,maxJobs)||s.roles.length>s.names.length||
+       (s.preset==='lunch'&&(s.names.length<2||s.names.length!==s.roles.length))||
        !Array.isArray(s.changes)||s.changes.length>s.days*s.roles.length)return null;
     const n=s.names.length,r=s.roles.length;
     if(!(Array.isArray(s.order)&&s.order.length===n&&new Set(s.order).size===n&&s.order.every(id=>index(id,n)))||
@@ -93,7 +101,8 @@
     if(!(teams===null||Array.isArray(teams)&&teams.length===names.length&&teams.every(group=>labels(group,10000))))return null;
     if(typeof data.caption!=='string'||data.caption.length>100||/[\n\r]/.test(data.caption))return null;
     const s={names,roles,teams,example:!!example,caption:data.caption,days,week,skip,offset,order,start,changes};
+    if(['clean','exam','lunch'].includes(data.preset))s.preset=data.preset;
     return build(s)?s:null;
   }
-  return {limit,maxDays,maxJobs,maxSkips,range,labels,validNames,validDate,canStart,dates,initial,rotation,build,swap,advance,read};
+  return {limit,maxDays,maxJobs,maxSkips,presetRoles,range,labels,validNames,validDate,canStart,dates,initial,rotation,build,swap,advance,read};
 });

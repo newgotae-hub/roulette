@@ -1,7 +1,9 @@
 /* Class roster, job columns and a day view readable from the back of the room. */
 #jb-panel{scroll-margin-top:84px;overflow-wrap:anywhere}
 .jb-roles label,#jb-settings{font-weight:640;font-size:14px}
-#jb-roles,#jb-settings input,.jb-title input{box-sizing:border-box;min-width:0;font-size:16px;color:var(--ev-ink);padding:9px 11px;border:1px solid var(--ev-border);border-radius:10px;line-height:1.5;width:100%;background:#fff}
+#jb-preview{font-size:14px;line-height:1.55;margin:0;overflow-wrap:anywhere}
+#jb-preset{overflow:hidden;text-overflow:ellipsis}
+#jb-preset,#jb-roles,#jb-settings input,.jb-title input{box-sizing:border-box;min-width:0;font-size:16px;color:var(--ev-ink);padding:9px 11px;border:1px solid var(--ev-border);border-radius:10px;line-height:1.5;width:100%;background:#fff}
 #jb-roles{resize:vertical;min-height:85px;background:#fafbfc}
 .jb-roles .ev-actions{gap:6px}
 .jb-roles .ev-button{flex:auto}
@@ -71,7 +73,7 @@
 }
 @media(max-width:820px){
   .ev-roster>.jb-roles{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:6px 12px}
-  .jb-roles label{grid-column:1/-1}
+  .jb-roles label,#jb-preset,#jb-preview,#jb-apply-preset{grid-column:1/-1}
   .jb-roles .ev-actions{flex-direction:column;align-items:stretch}
   .jb-roles .ev-main{width:100%}
   #jb-table{font-size:16px}

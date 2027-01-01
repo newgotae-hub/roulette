@@ -6,13 +6,19 @@ const copy={};
 for(const [lang,text] of Object.entries(labels)){
   const {members,teamLink,original}=bracket[lang],{shuffle,range}=presentation[lang];
   const {prev,next}=require('./record-copy.json')[lang];
-  copy[lang]={...text,adjacent:{prev,next},fail:require('./team-editor-copy.json')[lang].fail,members,teamLink,original,shuffle,range,roster:seats[lang].roster,exampleTeams:seats[lang].names.slice(0,12)};
+  copy[lang]={...text,presets:require('./duty-presets.json')[lang],adjacent:{prev,next},fail:require('./team-editor-copy.json')[lang].fail,members,teamLink,original,shuffle,range,roster:seats[lang].roster,exampleTeams:seats[lang].names.slice(0,12)};
 }
 generate({
   slug:'classroom-jobs',copy,category:'EducationalApplication',css:['pick-jobs'],scripts:['pick-workbook','jobs-engine','pick-jobs'],
   view(ctx){
     const {t}=ctx;
     const controls=`<div class="ev-options jb-roles">
+<select id="jb-preset" aria-label="${esc(t.presets.choose)}" aria-describedby="jb-preview">
+<option value="">${esc(t.presets.choose)}</option>
+${['clean','lunch','exam'].map(key=>`<option value="${key}">${esc(t.presets[key])}</option>`).join('')}
+</select>
+<p id="jb-preview" role="status" hidden></p>
+<button type="button" class="ev-button" id="jb-apply-preset" hidden>${esc(t.presets.apply)}</button>
 <label for="jb-roles">${esc(t.roles)}</label>
 <textarea id="jb-roles" rows="3" spellcheck="false" autocomplete="off" dir="auto" aria-describedby="jb-error"></textarea>
 <div class="ev-actions">${button('jb-shuffle',t.shuffle,'shuffle',false,'ev-main')}${button('jb-original',t.original,'rows-3',false,'ev-quiet')}</div></div>`;
@@ -48,6 +54,6 @@ ${button('jb-schedule',t.schedule,'clipboard-list') }${button('jb-counts',t.coun
 ${columns(t)}
 ${confirmDialog(t)}`;
   },
-  guide:({t})=>guideSections([[t.send,t.setup],[t.counts,t.fair],[t.next,t.carry]]),
+  guide:({t})=>guideSections([[t.send,t.setup],[t.presets.lunch,t.presets.rule],[t.counts,t.fair],[t.next,t.carry]]),
   related:({teams,lang,seats})=>[['seating-chart/',seats],['team-generator/',teams],['presentation-order/',presentation[lang].title]]
 });

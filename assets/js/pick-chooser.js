@@ -52,6 +52,7 @@
     count.readOnly=!!size;oldCount=size;
     $('total').textContent=size?fmt(size):'';
     $('clear').disabled=!list.value;
+    $('sample').hidden=!!list.value||!!skip.value||goal()!=='draw';
     const raw=args(),pool=P.pool(raw,roster,skip.value);
     const p=pool.params||raw,{n,goal:g}=p;
     omit.hidden=g!=='draw'||!!size;
@@ -130,7 +131,8 @@
       :size?t.roster+' · '+fmt(size):withN(t.num,fmt(n));
     out.append(node('p',summary,'ch-summary'));
     results.replaceChildren(out);
-    r.options.forEach((key,i)=>go(key,i===0));
+    const options=size&&r.options.includes('wheel')?['wheel',...r.options.filter(k=>k!=='wheel')]:r.options;
+    options.forEach((key,i)=>go(key,i===0));
   }
   const forward=clip.bind(list,$('paste'),'lines');
   section.addEventListener('paste',e=>{
@@ -144,6 +146,15 @@
   // A column of skipped numbers is not a replacement roster.
   skip.addEventListener('input',render);
   list.addEventListener('input',render);
+  $('sample').onclick=()=>{
+    if(list.value||skip.value||goal()!=='draw')return;
+    list.value=t.sample.join('\n');
+    edit.open=true;
+    render();
+    list.scrollTop=0;
+    const next=buttons.querySelector('button')||section.querySelector('[aria-invalid="true"]')||list;
+    next.focus();
+  };
   $('clear').onclick=()=>{list.value='';delete list.dataset.sheet;render();list.focus()};
   section.querySelectorAll('input[name="ch-goal"]').forEach(el=>el.onchange=render);
   for(const k of fields)$(k).oninput=()=>{

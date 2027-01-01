@@ -153,6 +153,11 @@ for(const lang of all){
   A.ok(page.includes('id="rp-sheet-dialog"'));
   const state=JSON.parse(page.match(/id="ch-copy">([^<]*)</)[1]);
   A.equal(state.base,prefix(lang));
+  const demo=require('./large-wheel-copy.json')[lang];
+  A.equal(demo.names.length,12);
+  A.equal(new Set(demo.names).size,12);
+  A.deepEqual(state.sample,demo.names);
+  A.ok(page.includes('id="ch-sample"')&&page.includes(esc(demo.tryList)));
   A.ok(page.includes('id="ch-skip"')&&page.includes('<title>'+esc(c.title)+' | Randomly Pick</title>'),lang);
   for(const source of ['', 'luckydraw/']){
     const html=fs.readFileSync('.'+prefix(lang)+source+'index.html','utf8');

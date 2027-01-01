@@ -1,0 +1,19 @@
+/* Loaded on the home wheel at <=630px only. Keep the existing toolbar in one row. */
+#wc-tools #wc-library,
+#wc-tools #wc-menu summary,
+#wc-tools #wd-open{
+  min-height:44px;
+  min-width:44px;
+  line-height:1.25;
+  text-wrap:balance;
+}
+#wc-tools #wc-library{font-weight:650}
+#roulette:has(#spin-button.rp-trial) #rp-import #paste-participant-list{
+  flex:1 1 auto;
+  white-space:normal;
+  text-wrap:balance;
+}
+#roulette #paste-participant-list:focus-visible{
+  outline:2px solid #305e94;
+  outline-offset:2px;
+}

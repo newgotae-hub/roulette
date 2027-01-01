@@ -11,7 +11,7 @@ const strokes={
   talk:'M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2',
   cup:'M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6'
 };
-const prepare=(html,lang)=>columnPrompt(html,lang).replace(/(<p class="meta">(?:<a [^>]+>[^<]*<\/a>)?[^<]*)2026-(?:03-18|12-27|12-30)/,(_,s)=>s+'2026-12-31');
+const prepare=(html,lang)=>columnPrompt(html,lang).replace(/(<p class="meta">(?:<a [^>]+>[^<]*<\/a>)?[^<]*)2026-(?:03-18|12-27|12-30|12-31)/,(_,s)=>s+'2027-01-01');
 function guide(lang){
   const c=copy[lang],s=require('./seating-copy.json')[lang],v=require('./presentation-copy.json')[lang];
   const b=require('./bracket-copy.json')[lang],p=require('./partner-copy.json')[lang];
@@ -21,7 +21,8 @@ function guide(lang){
   const labels={n:c.people,winners:r.win,teams:f.teams,rounds:p.rounds,cols:s.cols,budget:v.budget,gap:v.gap,gapExtra:v.gapExtra};
   const titles=require('./search-copy.json')[lang].titles;
   const destinations={draw:titles[1],wheel:titles[0],team:titles[3],seat:s.title,talk:v.title,cup:b.send,league:l.send,pair:p.build};
-  const settings={...c,omitted,ready,invalid,allSkipped,labels,destinations,base:prefix(lang),rows:s.rows,empty:s.empty,
+  const example=require('./large-wheel-copy.json')[lang];
+  const settings={...c,sample:example.names,omitted,ready,invalid,allSkipped,labels,destinations,base:prefix(lang),rows:s.rows,empty:s.empty,
     unique:p.unique,bye:b.bye,bracket:f.bracket,league:f.league,matches:b.matches,left:v.left};
   delete settings.intro;delete settings.title;delete settings.link;delete settings.finder;
   const field=(k,min,max,goal='')=>`<label class="ch-field" for="ch-${k}"${goal?' data-mode="'+goal+'"'+(goal==='draw'?'':' hidden'):''}>
@@ -50,6 +51,7 @@ ${field('cols',1,10,'seat')}${field('budget',1,1440,'talk')}${field('gap',0,30,'
 <label id="ch-odd-label" for="ch-odd" hidden>${esc(p.odd)}
 <select id="ch-odd"><option value="observer">${esc(p.observer)}</option><option value="trio">${esc(p.trio)}</option></select></label>
 <div class="ch-sources">
+<button type="button" id="ch-sample" aria-controls="ch-edit">${esc(example.tryList)}</button>
 <details id="ch-omit"><summary id="ch-omit-label">${esc(skip)} <b id="ch-skipped" dir="ltr"></b></summary>
 <label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – ${defaults.n}</bdi></label>
 <textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>

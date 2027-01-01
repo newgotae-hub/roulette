@@ -24,19 +24,26 @@ function add(page,lang,i,meta){
     if(i===0){
       // Keep the specialist wheel templates independent of the home page.
       const intent=require('./home-search-intent.json')[lang];
+      const example=require('./large-wheel-copy.json')[lang];
+      const food=require('./guide-quick-wheels.json')[lang];
       const title=intent.title+' | Randomly Pick',desc=intent.description;
       const label=lang==='en'?'Random Name Picker':titles[0].split(/ · | – /)[0];
       page=meta(page,title,label,desc);
       page=page.replace(/(<script type="application\/json" id="rp-copy">)([^<]+)(<\/script>)/,(_,a,json,b)=>{
         const copy=JSON.parse(json);
+        copy.dial.sample=example.names;
         Object.assign(copy,{heroTitle:label,title,metaOgTitle:title,metaTwitterTitle:title,
           metaDescription:desc,metaOgDescription:desc,metaTwitterDescription:desc});
         return a+JSON.stringify(copy).replaceAll('<','\\u003c')+b;
       });
       const wheel=n=>link('#wheel-1-'+n,'1–'+n,true);
-      content='<h2>'+esc(t.numbers)+'</h2><div>'+[wheel(10),wheel(30),wheel(100),link('luckydraw/',lang==='ko'?'무작위 번호 추첨기':titles[1]),link('luckydraw/#number-sets',require('./number-sets').copy[lang].title,true),link('team-generator/',titles[3])].join('')+'</div>';
+      const guide=require('./chooser-copy.json')[lang];
+      content='<h2>'+esc(example.heading)+'</h2><div>'+link('guides/which-random-tool-to-use/',guide.title,true)+
+        link('food-wheel/#set-2',food[2],true)+'</div>';
+      content+='<h2>'+esc(t.numbers)+'</h2><div>'+[wheel(10),wheel(30),wheel(100),link('luckydraw/',lang==='ko'?'무작위 번호 추첨기':titles[1]),link('luckydraw/#number-sets',require('./number-sets').copy[lang].title,true),link('team-generator/',titles[3])].join('')+'</div>';
       content+='<div>'+link('guides/which-random-tool-to-use/#quick-wheels',require('./guide-quick-wheels.json')[lang][0],true)+'</div>';
       page=page.replace('</body>',()=>wrap('save','<script defer src="'+asset('/assets/js/home-shelf.js')+'" data-saved="'+esc(t.saved)+'" data-save="'+esc(t.save)+'"></script>')+'</body>');
+      page=require('./mobile-wheel-start').add(page,lang,wrap);
     }else{
       const title=lang==='ko'?'무작위 번호 추첨기 · 로또 랜덤 뽑기 6/45':titles[1];
       page=meta(page,title+' | Randomly Pick',titles[1],require('./number-sets').copy[lang].description);
