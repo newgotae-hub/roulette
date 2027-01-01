@@ -47,11 +47,20 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/fr/guides/which-random-tool-to-use.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Roue de 9 noms ou plus et calcul des chances de gagner">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/fr/guides/which-random-tool-to-use.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Roue de 9 noms ou plus et calcul des chances de gagner">
 <meta property="og:title" content="Roue de 9 noms ou plus et calcul des chances de gagner | Randomly Pick">
 <meta property="og:description" content="Collez un nom par ligne pour connaître les chances de chacun. Pour un gagnant sur 12, elles sont d’environ 8,33 %. Avec des numéros, vous pouvez exclure ceux qui manquent.">
 <meta property="og:url" content="https://randomly-pick.com/fr/guides/which-random-tool-to-use/">
-<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=bbfb45cba9"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=fba31a73da"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -59,7 +68,7 @@
       <h1>Roue de 9 noms ou plus et calcul des chances de gagner</h1><!--practice-panel--><p class="gp-lead">Collez un nom par ligne pour connaître les chances de chacun. Pour un gagnant sur 12, elles sont d’environ 8,33 %. Avec des numéros, vous pouvez exclure ceux qui manquent.</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
-<fieldset><legend id="ch-legend">Que préparez-vous ?</legend><div class="ch-goals"><label class="ch-choice">
+<fieldset id="tickets-101"><legend id="ch-legend">Que préparez-vous ?</legend><div class="ch-goals"><label class="ch-choice">
 <input type="radio" name="ch-goal" value="draw" checked>
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
 <span>Tirage au sort</span></label>
@@ -88,18 +97,18 @@
 <div class="ch-fields">
 <label class="ch-field" for="ch-n">
 <span id="ch-n-label">Participants</span>
-<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="12" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
 <small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
 <span id="ch-winners-label">Gagnants</span>
-<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
-<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="12" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 12</small></label>
 <label class="ch-field" for="ch-teams" data-mode="team" hidden>
 <span id="ch-teams-label">Équipes</span>
 <input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
 <small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
 <span id="ch-rounds-label">Nombre de tours</span>
-<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
-<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="11" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 11</small></label>
 <label class="ch-field" for="ch-cols" data-mode="seat" hidden>
 <span id="ch-cols-label">Colonnes</span>
 <input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
@@ -119,7 +128,7 @@
 <div class="ch-sources">
 <button type="button" id="ch-sample" aria-controls="ch-edit">Essayer avec 12 noms</button>
 <details id="ch-omit"><summary id="ch-omit-label">Numéros à exclure <b id="ch-skipped" dir="ltr"></b></summary>
-<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 24</bdi></label>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 12</bdi></label>
 <textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>Coller depuis Excel <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="Liste des élèves" placeholder="01&#10;02&#10;03"></textarea>
@@ -128,32 +137,32 @@
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl class="ch-draw"><div class="ch-major"><dt>Chance de gagner par personne</dt><dd dir="ltr">4,167 %</dd></div>
-<div><dt>Gagnants</dt><dd dir="ltr">1 / 24</dd></div></dl>
-<p class="ch-summary">Utiliser les numéros de 1 à 24</p></div>
+<dl class="ch-draw"><div class="ch-major"><dt>Chance de gagner par personne</dt><dd dir="ltr">8,333 %</dd></div>
+<div><dt>Gagnants</dt><dd dir="ltr">1 / 12</dd></div></dl>
+<p class="ch-summary">Utiliser les numéros de 1 à 12</p></div>
 <div id="ch-buttons" role="group" aria-label="Démarrer avec ces réglages"><button type="button" class="gp-primary" disabled><span>Générateur de nombres aléatoires</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>Roue aléatoire – Tirage au sort de noms</span><span aria-hidden="true">→</span></button></div>
-<p id="ch-tip">Chaque personne participe une fois et sort du tirage si elle gagne. Pour un seul gagnant, vous pouvez aussi montrer le tirage sur une roue.</p>
+<p id="ch-tip">Chaque personne participe une fois et sort du tirage si elle gagne.</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"Que préparez-vous ?","people":"Participants","draw":"Tirage au sort","cup":"Tournoi","num":"Utiliser les numéros de 1 à {n}","roster":"Utiliser la liste saisie","sizes":"Personnes par équipe","chance":"Chance de gagner par personne","pairCap":"Nombre maximal de tours sans retrouver le même partenaire","talkTime":"Temps de parole par personne","clock":"Prévoyez au moins {n} minutes. Allongez la durée totale ou réduisez le temps de transition.","bad":"Vérifiez les limites indiquées.","dup":"Le tirage regroupe les noms identiques. Ajoutez une colonne de numéros avant les noms lors du collage depuis Excel.","launch":"Démarrer avec ces réglages","trouble":"Cet onglet n’a pas pu transmettre la liste. Vérifiez les réglages des données de site dans votre navigateur.","single":"Pour un seul gagnant, vous pouvez aussi montrer le tirage sur une roue.","noRepeat":"Chaque personne participe une fois et sort du tirage si elle gagne.","group":"L’écart entre les équipes ne dépasse pas une personne. Vous pourrez ensuite échanger deux membres.","pairTip":"Si l’effectif est impair, alternez le rôle d’observateur ou formez un trio.","chairs":"Choisissez le nombre de personnes par rangée. À l’étape suivante, vous pourrez prévoir des allées et fixer des places.","talkTip":"Aucune transition après la dernière intervention. Chaque tour de parole dure 90 minutes au maximum.","cupTip":"Les éliminations directes ne comptent pas la petite finale. Jusqu’à 32 équipes peuvent se rencontrer une fois chacune en championnat.","sample":["Ana","Léo","Hugo","Zoé","Lucas","Alma","Alex","Mia","Jules","Jade","Tom","Léa"],"omitted":"Exclus","ready":"En jeu","invalid":"Billet incorrect ou hors plage","allSkipped":"Il ne reste aucun billet. Vérifiez les exclusions.","labels":{"n":"Participants","winners":"Gagnants","teams":"Équipes","rounds":"Nombre de tours","cols":"Colonnes","budget":"Durée totale (min)","gap":"Transition (min)","gapExtra":"Transition (s)"},"destinations":{"draw":"Générateur de nombres aléatoires","wheel":"Roue aléatoire – Tirage au sort de noms","team":"Équipes aléatoires","seat":"Plan de classe aléatoire","talk":"Tirage au sort des passages et minuteur pour exposés","cup":"Créer le tableau","league":"Créer un championnat","pair":"Créer les binômes"},"base":"/fr/","rows":"Rangées","empty":"Libre","unique":"Binômes distincts","bye":"Exempt","bracket":"Élimination directe","league":"Toutes rondes","matches":"Matchs","left":"Marge de {n}"}</script>
+<script type="application/json" id="ch-copy">{"goal":"Que préparez-vous ?","people":"Participants","draw":"Tirage au sort","cup":"Tournoi","num":"Utiliser les numéros de 1 à {n}","roster":"Utiliser la liste saisie","sizes":"Personnes par équipe","chance":"Chance de gagner par personne","pairCap":"Nombre maximal de tours sans retrouver le même partenaire","talkTime":"Temps de parole par personne","clock":"Prévoyez au moins {n} minutes. Allongez la durée totale ou réduisez le temps de transition.","bad":"Vérifiez les limites indiquées.","dup":"Le tirage regroupe les noms identiques. Ajoutez une colonne de numéros avant les noms lors du collage depuis Excel.","launch":"Démarrer avec ces réglages","trouble":"Cet onglet n’a pas pu transmettre la liste. Vérifiez les réglages des données de site dans votre navigateur.","wheelLimit":"Ce guide permet d’envoyer jusqu’à 60 participants à la roue pour tirer un seul gagnant.","noRepeat":"Chaque personne participe une fois et sort du tirage si elle gagne.","group":"L’écart entre les équipes ne dépasse pas une personne. Vous pourrez ensuite échanger deux membres.","pairTip":"Si l’effectif est impair, alternez le rôle d’observateur ou formez un trio.","chairs":"Choisissez le nombre de personnes par rangée. À l’étape suivante, vous pourrez prévoir des allées et fixer des places.","talkTip":"Aucune transition après la dernière intervention. Chaque tour de parole dure 90 minutes au maximum.","cupTip":"Les éliminations directes ne comptent pas la petite finale. Jusqu’à 32 équipes peuvent se rencontrer une fois chacune en championnat.","ticketExample":"101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150","unavailable":"Le calculateur ne s’est pas chargé. Copiez vos saisies, puis rechargez la page.","sample":["Ana","Léo","Hugo","Zoé","Lucas","Alma","Alex","Mia","Jules","Jade","Tom","Léa"],"omitted":"Exclus","ready":"En jeu","invalid":"Billet incorrect ou hors plage","allSkipped":"Il ne reste aucun billet. Vérifiez les exclusions.","labels":{"n":"Participants","winners":"Gagnants","teams":"Équipes","rounds":"Nombre de tours","cols":"Colonnes","budget":"Durée totale (min)","gap":"Transition (min)","gapExtra":"Transition (s)"},"destinations":{"draw":"Générateur de nombres aléatoires","wheel":"Roue aléatoire – Tirage au sort de noms","team":"Équipes aléatoires","seat":"Plan de classe aléatoire","talk":"Tirage au sort des passages et minuteur pour exposés","cup":"Créer le tableau","league":"Créer un championnat","pair":"Créer les binômes"},"base":"/fr/","rows":"Rangées","empty":"Libre","unique":"Binômes distincts","bye":"Exempt","bracket":"Élimination directe","league":"Toutes rondes","matches":"Matchs","left":"Marge de {n}"}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
 <script defer src="/assets/js/ticket-range.js?v=b373307932"></script>
-<script defer src="/assets/js/chooser-plan.js?v=24e324820d"></script>
-<script defer src="/assets/js/pick-chooser.js?v=1e58ae29ed"></script><!--/practice-panel-->
-      <p>Roue, tirage de numéros, ladder draw, répartition en équipes, pile ou face et dés se choisissent mieux selon la manière dont vous devrez expliquer le résultat que selon une simple liste de fonctions.</p>
+<script defer src="/assets/js/chooser-plan.js?v=6673df62c2"></script>
+<script defer src="/assets/js/pick-chooser.js?v=b77ecc1468"></script><!--/practice-panel-->
+      <p id="ch-exclusion">Les numéros 4 et 8 sont absents ? Laissez la liste vide, indiquez 12 participants et saisissez <bdi dir="ltr">4, 8</bdi> dans les numéros à exclure. Si vous tirez trois personnes différentes parmi les dix restantes, chacune a <bdi>30 %</bdi> de chances de gagner.</p>
 
       <h2>Points à vérifier</h2>
       <ul>
-        <li>La roue convient quand la liste visible fait partie du processus.</li>
+        <li id="ch-wheel">Sur une roue avec <bdi dir="ltr">A, A, B, C</bdi>, A a une probabilité de <bdi dir="ltr">2/4</bdi> de sortir au premier tour si les doublons comptent, et de <bdi dir="ltr">1/3</bdi> sinon. Pour deux personnes qui portent le même nom, utilisez <bdi dir="ltr">A1, A2</bdi> pour donner à chacune une chance sur quatre (<bdi dir="ltr">1/4</bdi>).</li>
         <li>Les numéros de ticket, de siège ou de plage se gèrent mieux avec un tirage numérique.</li>
         <li>Si l’objectif réel est l’appariement, l’équilibre, un choix binaire ou une règle de jeu, il vaut mieux utiliser l’outil dédié.</li>
       </ul>
 
-      <h2>Application dans Randomly Pick</h2>
-      <p>Commencez par définir ce que vous devrez expliquer après le tirage, puis ouvrez l’outil Randomly Pick le plus cohérent avec cette logique.</p>
+      <h2 id="ch-dice">Tirer un nombre de 2 à 12 ou lancer deux dés ?</h2>
+      <p>Avec un billet par nombre de 2 à 12, le 7 et le 12 ont chacun une chance sur onze (<bdi dir="ltr">1/11</bdi>) de sortir. En distinguant les deux dés, on peut obtenir 7 de six façons (<bdi dir="ltr">6/36</bdi>), mais seul un double six donne 12 (<bdi dir="ltr">1/36</bdi>). <a href="/fr/dice/#outcome-lab">Calcul de probabilité de la somme des dés</a></p>
 
       <section class="guide-lab" data-lab="which-random-tool-to-use"><h2>Choisir selon le besoin</h2><div class="lab-grid"><a href="/fr/">Choisir la prochaine personne à intervenir<span aria-hidden="true">→</span></a><a href="/fr/luckydraw/">Tirer un numéro de billet<span aria-hidden="true">→</span></a><a href="/fr/number-wheel/">Tirer un numéro à la roue<span aria-hidden="true">→</span></a><a href="/fr/yes-no-wheel/">Trancher entre oui et non<span aria-hidden="true">→</span></a><a href="/fr/food-wheel/">Choisir le repas de midi<span aria-hidden="true">→</span></a><a href="/fr/color-wheel/">Tirer une couleur pour un dessin<span aria-hidden="true">→</span></a><a href="/fr/ladder/">Attribuer une tâche par personne<span aria-hidden="true">→</span></a><a href="/fr/team-generator/">Former des équipes<span aria-hidden="true">→</span></a><a href="/fr/coinflip/">Déterminer qui commence<span aria-hidden="true">→</span></a><a href="/fr/dice/">Déterminer le nombre de cases à avancer<span aria-hidden="true">→</span></a></div><h3 id="quick-wheels" tabindex="-1">Idées de repas et jeux à plusieurs</h3><p>Chaque liste s’ouvre dans un nouvel onglet. Retirez les plats à éviter avant de tourner la roue. Pour jouer, seule la personne qui mime ou dessine regarde le mot. Lancez le minuteur pour le masquer.</p><div class="lab-grid" data-quick-wheels><a href="/fr/food-wheel/#set-2" target="_blank" rel="noopener"><span><bdi>12 idées pour le déjeuner</bdi><br><small><bdi>Quiche</bdi> · <bdi>Pâtes</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/fr/food-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>6 idées pour le dîner</bdi><br><small><bdi>Gratin dauphinois</bdi> · <bdi>Omelette</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/fr/challenge-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>12 idées à mimer</bdi><br><small><bdi>Gonfler un ballon</bdi> · <bdi>Bocal coincé</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/fr/challenge-wheel/#set-4" target="_blank" rel="noopener"><span><bdi>12 dessins à faire deviner</bdi><br><small><bdi>Chat sur la lune</bdi> · <bdi>Tasse à roulettes</bdi></small></span><span aria-hidden="true">↗</span></a></div></section>
       <script defer src="/assets/js/guide-examples.js"></script>

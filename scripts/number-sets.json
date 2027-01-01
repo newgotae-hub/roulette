@@ -8,7 +8,11 @@
     "unique": "서로 다른 줄에서도 중복 없이 뽑기",
     "groups": "30명 · 5명씩 6조",
     "short": "번호가 {need}개 필요하지만 {left}개만 남아 있어요. 범위를 넓히거나 뽑을 개수를 줄이세요.",
-    "description": "로또 6/45 번호를 한 번에 5줄 뽑거나 원하는 범위에서 중복 없이 번호를 추첨하세요. 엑셀 명단으로 경품을 뽑을 때는 이름을 가리고 당첨 번호만 보여줄 수 있습니다."
+    "description": "로또 6/45 번호를 한 번에 5줄 뽑거나 원하는 범위에서 중복 없이 번호를 추첨하세요. 엑셀 명단으로 경품을 뽑을 때는 이름을 가리고 당첨 번호만 보여줄 수 있습니다.",
+    "eligible": "추첨 대상 {n}개",
+    "repeatRows": "줄 사이 중복 허용",
+    "distinctRows": "모든 줄에서 중복 제외",
+    "unavailable": "번호 계산 기능을 불러오지 못했어요. 입력한 내용을 복사한 뒤 페이지를 새로고침하세요."
   },
   "en": {
     "title": "Random number sets",
@@ -19,7 +23,11 @@
     "unique": "Use each number only once across all sets",
     "groups": "30 students · 6 groups of 5",
     "short": "You need {need} numbers and have {left}. Widen the range or draw fewer numbers.",
-    "description": "Pick a random number from 1 to 100, generate up to 20 sets, or paste a list from Excel. Exclude missing tickets and choose whether numbers can repeat across sets."
+    "description": "Pick a random number from 1 to 100, generate up to 20 sets, or paste a list from Excel. Exclude missing tickets and choose whether numbers can repeat across sets.",
+    "eligible": "{n} eligible numbers",
+    "repeatRows": "Numbers can repeat across rows",
+    "distinctRows": "No repeats across rows",
+    "unavailable": "The number tool didn’t load. Copy your entries, then reload the page."
   },
   "ja": {
     "title": "ランダムな数字を複数組まとめて抽選",
@@ -30,7 +38,11 @@
     "unique": "全組を通して同じ番号は1回だけ",
     "groups": "30人を5人ずつ6班に",
     "short": "{need}個必要ですが、残りは{left}個です。範囲を広げるか、選ぶ個数を減らしてください。",
-    "description": "1〜100から数字をランダムに選んだり、最大20組の番号をまとめて抽選できます。欠番の除外やExcelからの貼り付けに対応し、組をまたぐ重複も防げます。"
+    "description": "1〜100から数字をランダムに選んだり、最大20組の番号をまとめて抽選できます。欠番の除外やExcelからの貼り付けに対応し、組をまたぐ重複も防げます。",
+    "eligible": "抽選対象は{n}個",
+    "repeatRows": "別の行では重複可",
+    "distinctRows": "全行で重複なし",
+    "unavailable": "番号の計算機能を読み込めませんでした。入力内容をコピーしてからページを再読み込みしてください。"
   },
   "zh-cn": {
     "title": "随机生成多组号码",
@@ -41,7 +53,11 @@
     "unique": "所有组中每个号码只用一次",
     "groups": "30 人分 6 组，每组 5 人",
     "short": "需要 {need} 个号码，只剩 {left} 个。请扩大范围或减少抽取数量。",
-    "description": "从 1 到 100 随机抽号，或自定义范围，一次生成最多 20 组号码。可排除指定号码、设置跨组不重复，也能从 Excel 粘贴名单。"
+    "description": "从 1 到 100 随机抽号，或自定义范围，一次生成最多 20 组号码。可排除指定号码、设置跨组不重复，也能从 Excel 粘贴名单。",
+    "eligible": "可抽号码共 {n} 个",
+    "repeatRows": "不同行可重复",
+    "distinctRows": "所有行均不重复",
+    "unavailable": "号码计算功能未能加载。请先复制输入的内容，再刷新页面。"
   },
   "zh-tw": {
     "title": "隨機抽出多組號碼",
@@ -52,7 +68,11 @@
     "unique": "所有組別中每個號碼只用一次",
     "groups": "30 人分成 6 組，每組 5 人",
     "short": "需要 {need} 個號碼，只剩 {left} 個。請擴大範圍或減少抽取數量。",
-    "description": "從 1 到 100 隨機抽號，或自訂範圍，一次產生最多 20 組號碼。可排除指定號碼、設定跨組不重複，也能從 Excel 貼上名單。"
+    "description": "從 1 到 100 隨機抽號，或自訂範圍，一次產生最多 20 組號碼。可排除指定號碼、設定跨組不重複，也能從 Excel 貼上名單。",
+    "eligible": "可抽號碼共 {n} 個",
+    "repeatRows": "不同行可重複",
+    "distinctRows": "所有行皆不重複",
+    "unavailable": "號碼計算功能未能載入。請先複製輸入的內容，再重新整理頁面。"
   },
   "es": {
     "title": "Generador de series de números aleatorios",
@@ -63,7 +83,11 @@
     "unique": "Usar cada número una sola vez entre todas las series",
     "groups": "30 alumnos · 6 grupos de 5",
     "short": "Necesitas {need} números y quedan {left}. Amplía el intervalo o elige menos números.",
-    "description": "Sortea números del 1 al 100 o genera hasta 20 series sin repetir números entre ellas. Excluye boletos sin repartir o pega una lista de Excel."
+    "description": "Sortea números del 1 al 100 o genera hasta 20 series sin repetir números entre ellas. Excluye boletos sin repartir o pega una lista de Excel.",
+    "eligible": "Números disponibles: {n}",
+    "repeatRows": "Se permiten repeticiones entre filas",
+    "distinctRows": "Sin repeticiones entre filas",
+    "unavailable": "No se pudo cargar la herramienta de números. Copia tus datos y vuelve a cargar la página."
   },
   "fr": {
     "title": "Générateur de séries de nombres aléatoires",
@@ -74,7 +98,11 @@
     "unique": "Utiliser chaque numéro une seule fois, toutes séries confondues",
     "groups": "30 élèves · 6 groupes de 5",
     "short": "Il faut {need} numéros et il en reste {left}. Élargissez la plage ou tirez moins de numéros.",
-    "description": "Tirez un nombre au hasard de 1 à 100 ou créez jusqu’à 20 séries sans doublons. Écartez les billets non distribués ou collez une liste Excel."
+    "description": "Tirez un nombre au hasard de 1 à 100 ou créez jusqu’à 20 séries sans doublons. Écartez les billets non distribués ou collez une liste Excel.",
+    "eligible": "Numéros disponibles : {n}",
+    "repeatRows": "Répétitions possibles entre les lignes",
+    "distinctRows": "Aucune répétition entre les lignes",
+    "unavailable": "Le calculateur ne s’est pas chargé. Copiez vos saisies, puis rechargez la page."
   },
   "de": {
     "title": "Mehrere Zufallszahlenreihen erstellen",
@@ -85,7 +113,11 @@
     "unique": "Jede Zahl in allen Reihen zusammen nur einmal verwenden",
     "groups": "30 Personen · 6 Gruppen à 5",
     "short": "Du brauchst {need} Zahlen, verfügbar sind {left}. Erweitere den Bereich oder ziehe weniger Zahlen.",
-    "description": "Ziehe Zufallszahlen von 1 bis 100 oder erstelle bis zu 20 Reihen ohne Wiederholungen. Schließe fehlende Lose aus oder füge eine Liste aus Excel ein."
+    "description": "Ziehe Zufallszahlen von 1 bis 100 oder erstelle bis zu 20 Reihen ohne Wiederholungen. Schließe fehlende Lose aus oder füge eine Liste aus Excel ein.",
+    "eligible": "Verfügbare Zahlen: {n}",
+    "repeatRows": "Wiederholungen zwischen Reihen möglich",
+    "distinctRows": "Keine Wiederholungen zwischen Reihen",
+    "unavailable": "Die Zahlenfunktion konnte nicht geladen werden. Kopiere deine Eingaben und lade die Seite neu."
   },
   "pt-br": {
     "title": "Gerador de séries de números aleatórios",
@@ -96,7 +128,11 @@
     "unique": "Usar cada número uma única vez em todas as séries",
     "groups": "30 alunos · 6 grupos de 5",
     "short": "Você precisa de {need} números e restam {left}. Aumente o intervalo ou sorteie menos números.",
-    "description": "Sorteie números de 1 a 100 ou gere até 20 séries sem repetir números entre elas. Exclua bilhetes não distribuídos ou cole uma lista do Excel."
+    "description": "Sorteie números de 1 a 100 ou gere até 20 séries sem repetir números entre elas. Exclua bilhetes não distribuídos ou cole uma lista do Excel.",
+    "eligible": "Números disponíveis: {n}",
+    "repeatRows": "Pode haver repetições entre linhas",
+    "distinctRows": "Sem repetições entre linhas",
+    "unavailable": "Não foi possível carregar a ferramenta de números. Copie os dados inseridos e recarregue a página."
   },
   "hi": {
     "title": "एक साथ कई सेट में रैंडम नंबर चुनें",
@@ -107,7 +143,11 @@
     "unique": "सभी सेट मिलाकर हर नंबर सिर्फ़ एक बार चुनें",
     "groups": "30 छात्र · 5 के 6 समूह",
     "short": "{need} नंबर चाहिए और {left} बचे हैं। सीमा बढ़ाएँ या कम नंबर चुनें।",
-    "description": "1 से 100 तक कोई नंबर चुनें या बिना दोहराव के 20 सेट तक बनाएं। जो टिकट नहीं बाँटे गए हैं उन्हें हटाएँ या Excel से सूची पेस्ट करें।"
+    "description": "1 से 100 तक कोई नंबर चुनें या बिना दोहराव के 20 सेट तक बनाएं। जो टिकट नहीं बाँटे गए हैं उन्हें हटाएँ या Excel से सूची पेस्ट करें।",
+    "eligible": "उपलब्ध संख्याएँ: {n}",
+    "repeatRows": "अलग-अलग पंक्तियों में संख्या दोहराई जा सकती है",
+    "distinctRows": "अलग-अलग पंक्तियों में संख्या नहीं दोहराई जाती",
+    "unavailable": "संख्या गणना का टूल लोड नहीं हुआ। पहले अपनी प्रविष्टियाँ कॉपी करें, फिर पेज दोबारा लोड करें।"
   },
   "ar": {
     "title": "توليد مجموعات من الأرقام العشوائية",
@@ -118,7 +158,11 @@
     "unique": "استخدام كل رقم مرة واحدة فقط في جميع المجموعات",
     "groups": "30 طالبًا · 6 مجموعات من 5",
     "short": "تحتاج إلى {need} من الأرقام والمتاح {left}. وسّع النطاق أو قلّل عدد الأرقام المطلوبة.",
-    "description": "اسحب رقمًا عشوائيًا من 1 إلى 100 أو أنشئ حتى 20 مجموعة من الأرقام بلا تكرار. استبعد أرقام التذاكر غير الموزعة أو الصق قائمة من Excel."
+    "description": "اسحب رقمًا عشوائيًا من 1 إلى 100 أو أنشئ حتى 20 مجموعة من الأرقام بلا تكرار. استبعد أرقام التذاكر غير الموزعة أو الصق قائمة من Excel.",
+    "eligible": "الأرقام المتاحة: {n}",
+    "repeatRows": "يمكن تكرار الرقم في صفوف مختلفة",
+    "distinctRows": "لا يتكرر الرقم بين الصفوف",
+    "unavailable": "تعذّر تحميل أداة حساب الأرقام. انسخ ما أدخلته ثم أعد تحميل الصفحة."
   },
   "ru": {
     "title": "Генератор наборов случайных чисел",
@@ -129,7 +173,11 @@
     "unique": "Использовать каждое число только один раз во всех наборах",
     "groups": "30 учеников · 6 групп по 5",
     "short": "Нужно чисел — {need}, доступно — {left}. Расширьте диапазон или выберите меньше чисел.",
-    "description": "Выберите случайное число от 1 до 100 или создайте до 20 наборов без повторений. Исключите невыданные билеты или вставьте список из Excel."
+    "description": "Выберите случайное число от 1 до 100 или создайте до 20 наборов без повторений. Исключите невыданные билеты или вставьте список из Excel.",
+    "eligible": "Доступно номеров: {n}",
+    "repeatRows": "В разных строках возможны повторы",
+    "distinctRows": "Без повторов между строками",
+    "unavailable": "Не удалось загрузить инструмент расчёта. Скопируйте введённые данные и обновите страницу."
   },
   "id": {
     "title": "Generator beberapa set angka acak",
@@ -140,7 +188,11 @@
     "unique": "Gunakan setiap angka hanya sekali di seluruh set",
     "groups": "30 siswa · 6 kelompok berisi 5 orang",
     "short": "Perlu {need} angka, tetapi hanya tersisa {left}. Perluas rentang atau pilih lebih sedikit angka.",
-    "description": "Undi angka 1 sampai 100 atau buat hingga 20 set angka acak tanpa pengulangan. Kecualikan nomor tiket yang belum dibagikan atau tempel daftar dari Excel."
+    "description": "Undi angka 1 sampai 100 atau buat hingga 20 set angka acak tanpa pengulangan. Kecualikan nomor tiket yang belum dibagikan atau tempel daftar dari Excel.",
+    "eligible": "Nomor tersedia: {n}",
+    "repeatRows": "Nomor boleh berulang di baris lain",
+    "distinctRows": "Tanpa pengulangan antarbaris",
+    "unavailable": "Alat penghitung angka gagal dimuat. Salin data yang Anda masukkan, lalu muat ulang halaman."
   },
   "tr": {
     "title": "Birden fazla rastgele sayı grubu oluşturun",
@@ -151,7 +203,11 @@
     "unique": "Her numarayı tüm satırlarda yalnızca bir kez kullan",
     "groups": "30 öğrenci · 5 kişilik 6 grup",
     "short": "{need} sayı gerekiyor, kalan sayı adedi {left}. Aralığı genişletin veya daha az sayı çekin.",
-    "description": "1 ile 100 arasında rastgele sayı çekin veya tekrarsız 20 gruba kadar sayı üretin. Dağıtılmayan biletleri hariç tutun ya da Excel’den liste yapıştırın."
+    "description": "1 ile 100 arasında rastgele sayı çekin veya tekrarsız 20 gruba kadar sayı üretin. Dağıtılmayan biletleri hariç tutun ya da Excel’den liste yapıştırın.",
+    "eligible": "Kullanılabilir sayı adedi: {n}",
+    "repeatRows": "Sayılar farklı satırlarda tekrarlanabilir",
+    "distinctRows": "Satırlar arasında tekrar yok",
+    "unavailable": "Sayı hesaplama aracı yüklenemedi. Girdilerinizi kopyalayıp sayfayı yenileyin."
   },
   "it": {
     "title": "Generatore di serie di numeri casuali",
@@ -162,7 +218,11 @@
     "unique": "Usa ogni numero una sola volta in tutte le serie",
     "groups": "30 alunni · 6 gruppi da 5",
     "short": "Servono {need} numeri e ne restano {left}. Amplia l’intervallo o estrai meno numeri.",
-    "description": "Estrai un numero casuale da 1 a 100 o genera fino a 20 serie senza ripetizioni. Escludi i biglietti non distribuiti o incolla un elenco da Excel."
+    "description": "Estrai un numero casuale da 1 a 100 o genera fino a 20 serie senza ripetizioni. Escludi i biglietti non distribuiti o incolla un elenco da Excel.",
+    "eligible": "Numeri disponibili: {n}",
+    "repeatRows": "Ripetizioni ammesse tra le righe",
+    "distinctRows": "Nessuna ripetizione tra le righe",
+    "unavailable": "Impossibile caricare lo strumento di calcolo. Copia i dati inseriti e ricarica la pagina."
   },
   "vi": {
     "title": "Tạo nhiều bộ số ngẫu nhiên",
@@ -173,7 +233,11 @@
     "unique": "Chỉ dùng mỗi số một lần trong tất cả các bộ",
     "groups": "30 học sinh · 6 nhóm, mỗi nhóm 5 bạn",
     "short": "Cần {need} số nhưng chỉ còn {left}. Hãy mở rộng khoảng hoặc chọn ít số hơn.",
-    "description": "Chọn số ngẫu nhiên từ 1 đến 100 hoặc tạo tối đa 20 bộ số không trùng nhau. Loại các số vé chưa phát hoặc dán danh sách từ Excel."
+    "description": "Chọn số ngẫu nhiên từ 1 đến 100 hoặc tạo tối đa 20 bộ số không trùng nhau. Loại các số vé chưa phát hoặc dán danh sách từ Excel.",
+    "eligible": "Số lượng có thể rút: {n}",
+    "repeatRows": "Các hàng có thể trùng số",
+    "distinctRows": "Không trùng số giữa các hàng",
+    "unavailable": "Không tải được công cụ tính số. Hãy sao chép nội dung đã nhập rồi tải lại trang."
   },
   "th": {
     "title": "สุ่มตัวเลขหลายชุด",
@@ -184,7 +248,11 @@
     "unique": "ใช้แต่ละเลขเพียงครั้งเดียวในทุกชุดรวมกัน",
     "groups": "นักเรียน 30 คน · 6 กลุ่ม กลุ่มละ 5 คน",
     "short": "ต้องใช้ {need} หมายเลข แต่เหลือ {left} หมายเลข ให้ขยายช่วงหรือลดจำนวนที่สุ่ม",
-    "description": "สุ่มเลข 1 ถึง 100 หรือสร้างเลขแบบไม่ซ้ำได้สูงสุด 20 ชุด ระบุเลขบัตรที่ไม่ได้แจกเพื่อเว้นเลขนั้น หรือวางรายชื่อจาก Excel"
+    "description": "สุ่มเลข 1 ถึง 100 หรือสร้างเลขแบบไม่ซ้ำได้สูงสุด 20 ชุด ระบุเลขบัตรที่ไม่ได้แจกเพื่อเว้นเลขนั้น หรือวางรายชื่อจาก Excel",
+    "eligible": "จำนวนหมายเลขที่สุ่มได้: {n}",
+    "repeatRows": "ใช้เลขซ้ำข้ามแถวได้",
+    "distinctRows": "ไม่ใช้เลขซ้ำข้ามแถว",
+    "unavailable": "โหลดเครื่องมือคำนวณตัวเลขไม่สำเร็จ คัดลอกข้อมูลที่กรอกไว้แล้วโหลดหน้าเว็บอีกครั้ง"
   },
   "nl": {
     "title": "Meerdere reeksen willekeurige getallen",
@@ -195,6 +263,10 @@
     "unique": "Elk nummer maar één keer gebruiken in alle reeksen samen",
     "groups": "30 leerlingen · 6 groepjes van 5",
     "short": "Je hebt {need} nummers nodig en er zijn er nog {left}. Vergroot het bereik of trek minder nummers.",
-    "description": "Trek een willekeurig getal van 1 tot 100 of maak tot 20 reeksen zonder herhalingen. Sla niet-uitgedeelde loten over of plak een lijst uit Excel."
+    "description": "Trek een willekeurig getal van 1 tot 100 of maak tot 20 reeksen zonder herhalingen. Sla niet-uitgedeelde loten over of plak een lijst uit Excel.",
+    "eligible": "Beschikbare nummers: {n}",
+    "repeatRows": "Nummers mogen in meerdere rijen voorkomen",
+    "distinctRows": "Elk nummer komt hoogstens één keer voor",
+    "unavailable": "De rekenfunctie is niet geladen. Kopieer je invoer en laad de pagina opnieuw."
   }
 }

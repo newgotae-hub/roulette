@@ -84,6 +84,11 @@ function example(slug,lang,html){
 
 const strip=html=>html.replace(/<!--toolcompare-->[\s\S]*?<!--\/toolcompare-->/g,'');
 const mark=value=>'<!--toolcompare-->'+value+'<!--/toolcompare-->';
+// Keep unsaved draw history in its original tab. Only fixed public URLs are passed.
+function exampleLink(lang,url,label){
+  const hint=require('./wheel-design.json')[lang].openTab;
+  return '<a href="'+esc(url)+'" target="_blank" rel="noopener" aria-label="'+esc(label+' · '+hint)+'" style="text-decoration:underline;text-underline-offset:3px">'+esc(label)+'&nbsp;<span aria-hidden="true">↗</span></a>';
+}
 function apply(html){
   html=strip(html);
   const lang=html.match(/<html[^>]+lang="([^"]+)"/)?.[1];
@@ -101,8 +106,18 @@ function apply(html){
     return i?'<td>'+txt+'</td>':'<th scope="row">'+txt+'</th>';
   }))).join('');
   const table='<div class="tc-example" dir="'+(lang==='ar'?'rtl':'ltr')+'"><table'+(caption?'':' aria-label="'+str(cols.join(' · '))+'"')+'>'+(caption?'<caption>'+str(caption)+'</caption>':'')+'<thead>'+titles+'</thead><tbody>'+body+'</tbody></table></div>';
+  let note='';
+  if(slug==='luckydraw'){
+    const percent=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2});
+    const odds=require('../assets/js/draw-odds').compare(30,1,3);
+    const text=esc(require('./number-probability.json')[lang]).replace(/\{([ab])\}/g,(_,id)=>
+      '<bdi>'+percent.format((id==='a'?odds.removed:odds.returned).any)+'</bdi>');
+    const url=require('./event-page').prefix(lang)+'guides/fair-random-draw/#odds-30';
+    const label=require('./tool-directory').data(lang).labels.odds;
+    note='<p>'+text+'</p>'+exampleLink(lang,url,label);
+  }
   const anchor=/<section [^>]*data-adsense-content="/;
   if(!anchor.test(html))throw Error('Missing guide '+slug);
-  return html.replace(anchor,m=>mark(table)+m).replace('</head>',()=>mark('<link rel="stylesheet" href="'+asset('/assets/css/tool-workspace.css')+'">')+'</head>');
+  return html.replace(anchor,m=>mark(table)+(note?mark('<div class="tc-probability" dir="'+(lang==='ar'?'rtl':'ltr')+'">'+note+'</div>'):'')+m).replace('</head>',()=>mark('<link rel="stylesheet" href="'+asset('/assets/css/tool-workspace.css')+'">'+(note?'<link rel="stylesheet" href="'+asset('/assets/css/number-probability.css')+'">':''))+'</head>');
 }
-module.exports={apply,strip,example,posterInk};
+module.exports={apply,strip,example,posterInk,exampleLink};

@@ -38,8 +38,14 @@ function add(page,lang,i,meta){
       });
       const wheel=n=>link('#wheel-1-'+n,'1–'+n,true);
       const guide=require('./chooser-copy.json')[lang];
-      content='<h2>'+esc(example.heading)+'</h2><div>'+link('guides/which-random-tool-to-use/',guide.title,true)+
-        link('food-wheel/#set-2',food[2],true)+'</div>';
+      const menu=require('./wheel-catalog').datasets(lang).find(w=>w.slug==='food-wheel');
+      const size=example.names.length;
+      const odds=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2}).format(1/size);
+      content='<h2>'+esc(example.heading)+'</h2><div>'+link('guides/which-random-tool-to-use/',guide.chance,true)+
+        '<bdi dir="ltr">1 / '+size+' ≈ '+esc(odds)+'</bdi></div>';
+      // Use the same localized choices as the food wheel. Opening a preset must not replace the active list.
+      content+='<h2>'+esc(menu.name)+'</h2><div>'+[food[2],food[3],menu.titles[4]].map((label,index)=>
+        link('food-wheel/#set-'+(index+2),label,true)).join('')+'</div>';
       content+='<h2>'+esc(t.numbers)+'</h2><div>'+[wheel(10),wheel(30),wheel(100),link('luckydraw/',lang==='ko'?'무작위 번호 추첨기':titles[1]),link('luckydraw/#number-sets',require('./number-sets').copy[lang].title,true),link('team-generator/',titles[3])].join('')+'</div>';
       content+='<div>'+link('guides/which-random-tool-to-use/#quick-wheels',require('./guide-quick-wheels.json')[lang][0],true)+'</div>';
       page=page.replace('</body>',()=>wrap('save','<script defer src="'+asset('/assets/js/home-shelf.js')+'" data-saved="'+esc(t.saved)+'" data-save="'+esc(t.save)+'"></script>')+'</body>');

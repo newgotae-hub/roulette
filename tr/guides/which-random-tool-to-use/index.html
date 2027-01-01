@@ -47,11 +47,20 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/tr/guides/which-random-tool-to-use.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · 9 veya daha fazla isimle çark çevirme ve kazanma olasılığı">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/tr/guides/which-random-tool-to-use.png">
+<meta name="twitter:image:alt" content="Randomly Pick · 9 veya daha fazla isimle çark çevirme ve kazanma olasılığı">
 <meta property="og:title" content="9 veya daha fazla isimle çark çevirme ve kazanma olasılığı | Randomly Pick">
 <meta property="og:description" content="Her satıra bir isim yapıştırın. 12 kişiden biri seçilirse her birinin kazanma olasılığı yaklaşık %8,33 olur. Numarayla çekiliş yaparken eksik numaraları atlayabilirsiniz.">
 <meta property="og:url" content="https://randomly-pick.com/tr/guides/which-random-tool-to-use/">
-<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=bbfb45cba9"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=fba31a73da"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -59,7 +68,7 @@
       <h1>9 veya daha fazla isimle çark çevirme ve kazanma olasılığı</h1><!--practice-panel--><p class="gp-lead">Her satıra bir isim yapıştırın. 12 kişiden biri seçilirse her birinin kazanma olasılığı yaklaşık %8,33 olur. Numarayla çekiliş yaparken eksik numaraları atlayabilirsiniz.</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
-<fieldset><legend id="ch-legend">Ne planlıyorsunuz?</legend><div class="ch-goals"><label class="ch-choice">
+<fieldset id="tickets-101"><legend id="ch-legend">Ne planlıyorsunuz?</legend><div class="ch-goals"><label class="ch-choice">
 <input type="radio" name="ch-goal" value="draw" checked>
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
 <span>Ödül çekilişi</span></label>
@@ -88,18 +97,18 @@
 <div class="ch-fields">
 <label class="ch-field" for="ch-n">
 <span id="ch-n-label">Katılımcı sayısı</span>
-<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="12" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
 <small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
 <span id="ch-winners-label">Asıl</span>
-<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
-<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="12" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 12</small></label>
 <label class="ch-field" for="ch-teams" data-mode="team" hidden>
 <span id="ch-teams-label">Takım sayısı</span>
 <input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
 <small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
 <span id="ch-rounds-label">Tur sayısı</span>
-<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
-<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="11" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 11</small></label>
 <label class="ch-field" for="ch-cols" data-mode="seat" hidden>
 <span id="ch-cols-label">Sütun</span>
 <input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
@@ -119,7 +128,7 @@
 <div class="ch-sources">
 <button type="button" id="ch-sample" aria-controls="ch-edit">12 isimle dene</button>
 <details id="ch-omit"><summary id="ch-omit-label">Atlanacak numaralar <b id="ch-skipped" dir="ltr"></b></summary>
-<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 24</bdi></label>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 12</bdi></label>
 <textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>Excel’den yapıştır <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="Sınıf listesi" placeholder="01&#10;02&#10;03"></textarea>
@@ -128,32 +137,32 @@
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl class="ch-draw"><div class="ch-major"><dt>Kişi başına kazanma olasılığı</dt><dd dir="ltr">%4,167</dd></div>
-<div><dt>Asıl</dt><dd dir="ltr">1 / 24</dd></div></dl>
-<p class="ch-summary">1 ile 24 arasındaki numaraları kullan</p></div>
+<dl class="ch-draw"><div class="ch-major"><dt>Kişi başına kazanma olasılığı</dt><dd dir="ltr">%8,333</dd></div>
+<div><dt>Asıl</dt><dd dir="ltr">1 / 12</dd></div></dl>
+<p class="ch-summary">1 ile 12 arasındaki numaraları kullan</p></div>
 <div id="ch-buttons" role="group" aria-label="Bu ayarlarla başla"><button type="button" class="gp-primary" disabled><span>Rastgele sayı üretici</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>İsim çekilişi için çark çevir</span><span aria-hidden="true">→</span></button></div>
-<p id="ch-tip">Herkes bir kez katılır ve kazanan çekilişten çıkarılır. Tek kazanan için çekilişi çark üzerinde de gösterebilirsiniz.</p>
+<p id="ch-tip">Herkes bir kez katılır ve kazanan çekilişten çıkarılır.</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"Ne planlıyorsunuz?","people":"Katılımcı sayısı","draw":"Ödül çekilişi","cup":"Turnuva","num":"1 ile {n} arasındaki numaraları kullan","roster":"Girilen listeyi kullan","sizes":"Takımlardaki kişi sayıları","chance":"Kişi başına kazanma olasılığı","pairCap":"Aynı eşle karşılaşmadan en fazla tur sayısı","talkTime":"Kişi başına konuşma süresi","clock":"En az {n} dakika gerekli. Toplam süreyi artırın veya geçişleri kısaltın.","bad":"İzin verilen aralığı kontrol edin.","dup":"Çekilişte aynı isimler tek kişi sayılır. Excel’den yapıştırırken adların önüne numara sütunu ekleyin.","launch":"Bu ayarlarla başla","trouble":"Liste bu sekmeden aktarılamadı. Tarayıcınızın site verisi ayarlarını kontrol edin.","single":"Tek kazanan için çekilişi çark üzerinde de gösterebilirsiniz.","noRepeat":"Herkes bir kez katılır ve kazanan çekilişten çıkarılır.","group":"Takımlar arasında en fazla bir kişi fark olur. Sonrasında iki kişinin yerini değiştirebilirsiniz.","pairTip":"Sayı tekse bir kişi sırayla gözlemci olabilir veya üç kişilik bir grup oluşturabilirsiniz.","chairs":"Her sırada kaç kişinin oturacağını seçin. Sonraki ekranda koridor bırakabilir ve yerleri sabitleyebilirsiniz.","talkTip":"Son konuşmadan sonra geçiş süresi eklenmez. Kişi başına en fazla 90 dakika ayrılabilir.","cupTip":"Eleme maçlarına üçüncülük maçı dahil değildir. Tek devreli ligde en fazla 32 takım birbiriyle birer kez oynayabilir.","sample":["Ada","Efe","Ela","Can","Mert","Ece","Ali","Oya","Sude","Mertcan","Deniz","Naz"],"omitted":"Atlanan","ready":"Çekilişe katılan","invalid":"Geçersiz veya aralık dışı bilet","allSkipped":"Bilet kalmadı. Atlanan numaraları kontrol edin.","labels":{"n":"Katılımcı sayısı","winners":"Asıl","teams":"Takım sayısı","rounds":"Tur sayısı","cols":"Sütun","budget":"Toplam süre (dk)","gap":"Geçiş (dk)","gapExtra":"Geçiş (sn)"},"destinations":{"draw":"Rastgele sayı üretici","wheel":"İsim çekilişi için çark çevir","team":"Rastgele takım oluştur","seat":"Sınıf oturma planı oluşturucu","talk":"Sunum sırası kurası ve süre sayacı","cup":"Turnuva şeması oluştur","league":"Lig oluştur","pair":"Eşleşme çizelgesi oluştur"},"base":"/tr/","rows":"Satır","empty":"Boş","unique":"Farklı ikililer","bye":"Bay geçti","bracket":"Tek eleme","league":"Lig usulü","matches":"Maçlar","left":"{n} boş"}</script>
+<script type="application/json" id="ch-copy">{"goal":"Ne planlıyorsunuz?","people":"Katılımcı sayısı","draw":"Ödül çekilişi","cup":"Turnuva","num":"1 ile {n} arasındaki numaraları kullan","roster":"Girilen listeyi kullan","sizes":"Takımlardaki kişi sayıları","chance":"Kişi başına kazanma olasılığı","pairCap":"Aynı eşle karşılaşmadan en fazla tur sayısı","talkTime":"Kişi başına konuşma süresi","clock":"En az {n} dakika gerekli. Toplam süreyi artırın veya geçişleri kısaltın.","bad":"İzin verilen aralığı kontrol edin.","dup":"Çekilişte aynı isimler tek kişi sayılır. Excel’den yapıştırırken adların önüne numara sütunu ekleyin.","launch":"Bu ayarlarla başla","trouble":"Liste bu sekmeden aktarılamadı. Tarayıcınızın site verisi ayarlarını kontrol edin.","wheelLimit":"Bu rehberden çarka tek kazanan seçmek için en fazla 60 katılımcı aktarabilirsiniz.","noRepeat":"Herkes bir kez katılır ve kazanan çekilişten çıkarılır.","group":"Takımlar arasında en fazla bir kişi fark olur. Sonrasında iki kişinin yerini değiştirebilirsiniz.","pairTip":"Sayı tekse bir kişi sırayla gözlemci olabilir veya üç kişilik bir grup oluşturabilirsiniz.","chairs":"Her sırada kaç kişinin oturacağını seçin. Sonraki ekranda koridor bırakabilir ve yerleri sabitleyebilirsiniz.","talkTip":"Son konuşmadan sonra geçiş süresi eklenmez. Kişi başına en fazla 90 dakika ayrılabilir.","cupTip":"Eleme maçlarına üçüncülük maçı dahil değildir. Tek devreli ligde en fazla 32 takım birbiriyle birer kez oynayabilir.","ticketExample":"101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150","unavailable":"Sayı hesaplama aracı yüklenemedi. Girdilerinizi kopyalayıp sayfayı yenileyin.","sample":["Ada","Efe","Ela","Can","Mert","Ece","Ali","Oya","Sude","Mertcan","Deniz","Naz"],"omitted":"Atlanan","ready":"Çekilişe katılan","invalid":"Geçersiz veya aralık dışı bilet","allSkipped":"Bilet kalmadı. Atlanan numaraları kontrol edin.","labels":{"n":"Katılımcı sayısı","winners":"Asıl","teams":"Takım sayısı","rounds":"Tur sayısı","cols":"Sütun","budget":"Toplam süre (dk)","gap":"Geçiş (dk)","gapExtra":"Geçiş (sn)"},"destinations":{"draw":"Rastgele sayı üretici","wheel":"İsim çekilişi için çark çevir","team":"Rastgele takım oluştur","seat":"Sınıf oturma planı oluşturucu","talk":"Sunum sırası kurası ve süre sayacı","cup":"Turnuva şeması oluştur","league":"Lig oluştur","pair":"Eşleşme çizelgesi oluştur"},"base":"/tr/","rows":"Satır","empty":"Boş","unique":"Farklı ikililer","bye":"Bay geçti","bracket":"Tek eleme","league":"Lig usulü","matches":"Maçlar","left":"{n} boş"}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
 <script defer src="/assets/js/ticket-range.js?v=b373307932"></script>
-<script defer src="/assets/js/chooser-plan.js?v=24e324820d"></script>
-<script defer src="/assets/js/pick-chooser.js?v=1e58ae29ed"></script><!--/practice-panel-->
-      <p>Çark, sayı seçici, ladder draw, takım oluşturucu, yazı tura ve zar; sadece özellik listesine göre değil, sonucu sonradan nasıl açıklayacağınıza göre seçilmelidir.</p>
+<script defer src="/assets/js/chooser-plan.js?v=6673df62c2"></script>
+<script defer src="/assets/js/pick-chooser.js?v=b77ecc1468"></script><!--/practice-panel-->
+      <p id="ch-exclusion">4 ve 8 numaralı kişiler yoksa isim listesini boş bırakın, katılımcı sayısını 12 yapın ve hariç tutulacak numaralara <bdi dir="ltr">4, 8</bdi> yazın. Kalan 10 kişiden 3 farklı kişi seçildiğinde her birinin kazanma şansı <bdi>%30</bdi> olur.</p>
 
       <h2>Önemli noktalar</h2>
       <ul>
-        <li>Görünen listenin kendisi sürecin önemli bir parçasıysa çark daha uygundur.</li>
+        <li id="ch-wheel">Çarka <bdi dir="ltr">A, A, B, C</bdi> girildiğinde ilk çevirmede A gelme olasılığı tekrarlar sayılırsa <bdi dir="ltr">2/4</bdi>, silinirse <bdi dir="ltr">1/3</bdi> olur. İki A aynı adı taşıyan farklı kişilerse <bdi dir="ltr">A1, A2</bdi> kullanın. Böylece her birinin şansı <bdi dir="ltr">1/4</bdi> olur.</li>
         <li>Bilet numarası, koltuk numarası ve sayı aralıkları için sayı seçici daha temiz bir çözümdür.</li>
         <li>Amaç eşleştirme, dengeleme, 50:50 karar ya da oyun kuralıysa özel aracı kullanmak daha doğrudur.</li>
       </ul>
 
-      <h2>Bunu Randomly Pick içinde nasıl uygularsın</h2>
-      <p>Önce çekiliş bittikten sonra neyi açıklamanız gerektiğine karar verin, sonra bu açıklamayı en net destekleyen Randomly Pick aracını açın.</p>
+      <h2 id="ch-dice">2 ile 12 arasında sayı mı çekmeli, iki zar mı atmalı?</h2>
+      <p>2’den 12’ye kadar her sayı için bir bilet varsa 7 ve 12’nin çekilme olasılığı ayrı ayrı <bdi dir="ltr">1/11</bdi> olur. İki zarı ayırt ettiğimizde toplam 7 için altı olasılık vardır (<bdi dir="ltr">6/36</bdi>). Toplam 12 için iki zarın da 6 gelmesi gerekir (<bdi dir="ltr">1/36</bdi>). <a href="/tr/dice/#outcome-lab">Zar toplamı olasılık hesaplayıcı</a></p>
 
       <section class="guide-lab" data-lab="which-random-tool-to-use"><h2>Amaca göre seçim</h2><div class="lab-grid"><a href="/tr/">Sıradaki konuşmacıyı seç<span aria-hidden="true">→</span></a><a href="/tr/luckydraw/">Bilet numarası çek<span aria-hidden="true">→</span></a><a href="/tr/number-wheel/">Çarktan bir sayı seç<span aria-hidden="true">→</span></a><a href="/tr/yes-no-wheel/">Evet ya da hayır kararı ver<span aria-hidden="true">→</span></a><a href="/tr/food-wheel/">Öğle yemeğini seç<span aria-hidden="true">→</span></a><a href="/tr/color-wheel/">Resim için rastgele bir renk seç<span aria-hidden="true">→</span></a><a href="/tr/ladder/">Kişi başına bir görev dağıt<span aria-hidden="true">→</span></a><a href="/tr/team-generator/">Takımlara ayır<span aria-hidden="true">→</span></a><a href="/tr/coinflip/">İlk başlayanı belirle<span aria-hidden="true">→</span></a><a href="/tr/dice/">Kaç kare ilerleyeceğini belirle<span aria-hidden="true">→</span></a></div><h3 id="quick-wheels" tabindex="-1">Yemek ve parti oyunu fikirleri</h3><p>Her liste yeni sekmede açılır. Çarkı çevirmeden önce yiyemediğiniz yemekleri çıkarın. Oyunda kelimeyi yalnızca anlatacak veya çizecek kişi görsün. Süreyi başlatınca kelime gizlenir.</p><div class="lab-grid" data-quick-wheels><a href="/tr/food-wheel/#set-2" target="_blank" rel="noopener"><span><bdi>Öğle yemeği için 12 fikir</bdi><br><small><bdi>Döner</bdi> · <bdi>Mantı</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/tr/food-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>Akşam yemeği için 6 fikir</bdi><br><small><bdi>Karnıyarık</bdi> · <bdi>İmam bayıldı</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/tr/challenge-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>Sessiz sinema için 12 fikir</bdi><br><small><bdi>Balon şişirmek</bdi> · <bdi>Sıkışmış kapak</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/tr/challenge-wheel/#set-4" target="_blank" rel="noopener"><span><bdi>Çiz ve bil için 12 konu</bdi><br><small><bdi>Aydaki kedi</bdi> · <bdi>Tekerlekli fincan</bdi></small></span><span aria-hidden="true">↗</span></a></div></section>
       <script defer src="/assets/js/guide-examples.js"></script>

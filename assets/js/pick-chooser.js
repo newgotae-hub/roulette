@@ -11,6 +11,12 @@
   const fields=Object.keys(t.labels);
   const list=$('list'),count=$('n'),edit=$('edit'),results=$('results'),buttons=$('buttons');
   const skip=$('skip'),omit=$('omit'),tip=$('tip');
+  // Only the fixed public example. Never parse a visitor's list from the URL.
+  const exampleTickets=t.ticketExample;
+  if(location.hash==='#tickets-101'&&!list.value&&!skip.value&&count.value===count.defaultValue){
+    list.value=exampleTickets;
+    edit.open=true;
+  }
   let manual=count.value,oldCount=null;
   const changed=new Set();
   const goal=()=>section.querySelector('input[name="ch-goal"]:checked').value;
@@ -57,6 +63,8 @@
     const p=pool.params||raw,{n,goal:g}=p;
     omit.hidden=g!=='draw'||!!size;
     skip.removeAttribute('aria-invalid');
+    list.removeAttribute('aria-invalid');
+    list.removeAttribute('aria-describedby');
     $('skipped').textContent=pool.excluded?'('+fmt(pool.excluded)+')':'';
     $('range').textContent=Number.isInteger(raw.n)&&raw.n>0?'1 – '+fmt(raw.n):'';
     tip.hidden=true;
@@ -79,10 +87,14 @@
     const r=P.inspect(p);
     issue('');buttons.replaceChildren();
     const out=document.createDocumentFragment();
+    if(pool.error==='unavailable'){
+      results.replaceChildren(node('p',t.unavailable,'ch-problem'));
+      return;
+    }
     if(pool.error){
       skip.setAttribute('aria-invalid','true');
       omit.open=true;
-      results.replaceChildren(node('p',pool.error==='empty'?t.allSkipped:t.invalid+' · '+pool.token,'ch-problem'));
+      results.replaceChildren(node('p',pool.error==='empty'?t.allSkipped:t.invalid+(pool.token?' · '+pool.token:''),'ch-problem'));
       return;
     }
     if(r.error){
@@ -96,6 +108,8 @@
       results.replaceChildren(out);return;
     }
     if(g==='draw'&&size&&new Set(roster).size!==size){
+      list.setAttribute('aria-invalid','true');
+      list.setAttribute('aria-describedby','ch-results');
       results.replaceChildren(node('p',t.dup,'ch-problem'));return;
     }
     const meter=node('dl');
@@ -125,13 +139,15 @@
     }
     out.append(meter);
     const tips={draw:'noRepeat',team:'group',pair:'pairTip',seat:'chairs',talk:'talkTip',cup:'cupTip'};
-    tip.textContent=t[tips[g]]+(r.options.includes('wheel')?' '+t.single:'');
+    tip.textContent=t[tips[g]]+(g==='draw'&&!r.options.includes('wheel')?' '+t.wheelLimit:'');
     tip.hidden=false;
-    const summary=pool.excluded?t.omitted+' '+fmt(pool.excluded)+' · '+t.ready+' '+fmt(n)
+    const ticketExample=g==='draw'&&list.value===exampleTickets;
+    const summary=ticketExample?'101–150 · '+t.omitted+' 120, 135 · '+t.ready+' '+fmt(n)
+      :pool.excluded?t.omitted+' '+fmt(pool.excluded)+' · '+t.ready+' '+fmt(n)
       :size?t.roster+' · '+fmt(size):withN(t.num,fmt(n));
     out.append(node('p',summary,'ch-summary'));
     results.replaceChildren(out);
-    const options=size&&r.options.includes('wheel')?['wheel',...r.options.filter(k=>k!=='wheel')]:r.options;
+    const options=size&&!ticketExample&&r.options.includes('wheel')?['wheel',...r.options.filter(k=>k!=='wheel')]:r.options;
     options.forEach((key,i)=>go(key,i===0));
   }
   const forward=clip.bind(list,$('paste'),'lines');

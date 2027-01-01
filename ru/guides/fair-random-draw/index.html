@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="ru_RU">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/ru/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Калькулятор шансов на выигрыш и правила честного розыгрыша">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/ru/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Калькулятор шансов на выигрыш и правила честного розыгрыша">
 <meta property="og:title" content="Калькулятор шансов на выигрыш и правила честного розыгрыша | Randomly Pick">
 <meta property="og:description" content="У вас несколько билетов? Сравните вероятность выиграть хотя бы раз и число розыгрышей для нужного шанса, если билеты возвращают или убирают.">
 <meta property="og:url" content="https://randomly-pick.com/ru/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/ru/guides/">Связанные руководства</a></p>
       <h1>Калькулятор шансов на выигрыш и правила честного розыгрыша</h1><!--practice-panel--><p class="gp-lead">У вас несколько билетов? Сравните вероятность выиграть хотя бы раз и число розыгрышей для нужного шанса, если билеты возвращают или убирают.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">Хотя бы один выигрыш</h2><button id="odds-demo" type="button">Пример</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">Хотя бы один выигрыш</h2><button id="odds-demo" type="button">Пример</button></div>
 <div id="odds-fields"><label>Всего билетов<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Ваши билеты<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Розыгрыши<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Введите целые числа. Всего от 1 до 10 000 билетов, у вас от 1 до общего числа, розыгрышей от 1 до 100 000.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/ru/weighted-wheel/">Колесо с весами ↗</a><a href="/ru/luckydraw/">Генератор случайных чисел ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Как установить честные правила розыгрыша</h2><!--/practice-panel-->
-      <p>Ощущение честности создают не кнопки сами по себе, а заранее зафиксированный список, объявленные правила исключения и записи, которые можно показать позже.</p>
+      <p id="odds-threshold">У вас один билет из 30. Сколько раз нужно тянуть билеты, чтобы шанс выиграть хотя бы раз достиг <bdi>50 %</bdi>? Без возврата достаточно 15 раз. Если билет каждый раз возвращать, после 20 попыток шанс составит <bdi>49,24 %</bdi>, а после 21 попытки — <bdi>50,93 %</bdi>.</p>
 
       <h2>Ключевые моменты</h2>
       <ul>

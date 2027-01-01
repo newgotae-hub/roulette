@@ -11,7 +11,35 @@ const strokes={
   talk:'M12 5a8 8 0 1 0 0 16 8 8 0 0 0 0-16ZM9 2h6M18 7l2-2M12 9v4l3 2',
   cup:'M3 3h6v6H3M3 15h6v6H3M9 6h6v12H9M15 12h6'
 };
-const prepare=(html,lang)=>columnPrompt(html,lang).replace(/(<p class="meta">(?:<a [^>]+>[^<]*<\/a>)?[^<]*)2026-(?:03-18|12-27|12-30|12-31)/,(_,s)=>s+'2027-01-01');
+const updated=require('./sitemap-dates.json').routes['/guides/which-random-tool-to-use/'];
+const prepare=(html,lang)=>columnPrompt(html,lang).replace(/(<p class="meta">(?:<a [^>]+>[^<]*<\/a>)?[^<]*)\d{4}-\d{2}-\d{2}/,(_,s)=>s+updated);
+function workedExample(page,lang){
+  const chance=new Intl.NumberFormat(lang,{style:'percent'}).format(3/10);
+  const text=esc(require('./chooser-exclusion.json')[lang])
+    .replace('{skip}','<bdi dir="ltr">4, 8</bdi>').replace('{pct}','<bdi>'+chance+'</bdi>');
+  // Replace just the old introductory paragraph, never the instructions or the exercise.
+  const lead=/(<!--\/practice-panel-->\s*)(?:<p>[^<]+<\/p>|<p id="ch-exclusion">[\s\S]*?<\/p>)(?=\s*<h2)/;
+  if(!lead.test(page))throw Error('Missing chooser introduction '+lang);
+  page=page.replace(lead,(_,marker)=>marker+'<p id="ch-exclusion">'+text+'</p>');
+  // Replace the generic recommendation in each edition, keeping the other tools intact.
+  const numbered=lang==='ko'||lang==='en';
+  // Distinguish two tickets for one entrant from two entrants with the same name.
+  const values={list:'A, A, B, C',on:'2/4',off:'1/3',ids:'A1, A2',each:'1/4'};
+  const wheel=esc(require('./chooser-wheel.json')[lang]).replace(/\{(\w+)\}/g,(_,key)=>'<bdi dir="ltr">'+values[key]+'</bdi>');
+  const start=page.indexOf('<ul>',page.indexOf('id="ch-exclusion"'));
+  const end=page.indexOf('</ul>',start);
+  const items=page.slice(start,end).match(/<li(?: id="ch-wheel")?>.*?<\/li>/g);
+  if(start<0||end<0||items?.length!==3)throw Error('Missing tool list '+lang);
+  page=page.slice(0,start)+page.slice(start,end).replace(items[numbered?2:0],()=>'<li id="ch-wheel">'+wheel+'</li>')+page.slice(end);
+  const slot=numbered?/<h2(?: id="ch-dice")?>6\. [^<]+<\/h2>\s*<p>[\s\S]*?<\/p>(?=\s*<ul>)/:
+    /<h2(?: id="ch-dice")?>[^<]+<\/h2>\s*<p>(?:[^<]|<bdi [^>]+>[^<]+<\/bdi>|<a [^>]+>[^<]+<\/a>)*<\/p>(?=\s*<section class="guide-lab")/;
+  if(!slot.test(page))throw Error('Missing dice comparison '+lang);
+  const [title,body]=require('./chooser-dice.json')[lang];
+  const fractions={uniform:'1/11',seven:'6/36',twelve:'1/36'};
+  const example=esc(body).replace(/\{(\w+)\}/g,(_,k)=>'<bdi dir="ltr">'+fractions[k]+'</bdi>');
+  const label=esc(require('./outcome-copy.json')[lang].dice);
+  return page.replace(slot,()=>'<h2 id="ch-dice">'+(numbered?'6. ':'')+esc(title)+'</h2>\n      <p>'+example+' <a href="'+prefix(lang)+'dice/#outcome-lab">'+label+'</a></p>');
+}
 function guide(lang){
   const c=copy[lang],s=require('./seating-copy.json')[lang],v=require('./presentation-copy.json')[lang];
   const b=require('./bracket-copy.json')[lang],p=require('./partner-copy.json')[lang];
@@ -22,7 +50,9 @@ function guide(lang){
   const titles=require('./search-copy.json')[lang].titles;
   const destinations={draw:titles[1],wheel:titles[0],team:titles[3],seat:s.title,talk:v.title,cup:b.send,league:l.send,pair:p.build};
   const example=require('./large-wheel-copy.json')[lang];
-  const settings={...c,sample:example.names,omitted,ready,invalid,allSkipped,labels,destinations,base:prefix(lang),rows:s.rows,empty:s.empty,
+  const ticketExample=require('../assets/js/ticket-range').build({start:101,end:150,skip:'120,135'}).names.join('\n');
+  const unavailable=require('./number-sets.json')[lang].unavailable;
+  const settings={...c,ticketExample,unavailable,sample:example.names,omitted,ready,invalid,allSkipped,labels,destinations,base:prefix(lang),rows:s.rows,empty:s.empty,
     unique:p.unique,bye:b.bye,bracket:f.bracket,league:f.league,matches:b.matches,left:v.left};
   delete settings.intro;delete settings.title;delete settings.link;delete settings.finder;
   const field=(k,min,max,goal='')=>`<label class="ch-field" for="ch-${k}"${goal?' data-mode="'+goal+'"'+(goal==='draw'?'':' hidden'):''}>
@@ -40,12 +70,12 @@ function guide(lang){
   return `<p class="gp-lead">${esc(c.intro)}</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="${lang==='ar'?'rtl':'ltr'}" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
-<fieldset><legend id="ch-legend">${esc(c.goal)}</legend><div class="ch-goals">${goals.map(radio).join('\n')}</div></fieldset>
+<fieldset id="tickets-101"><legend id="ch-legend">${esc(c.goal)}</legend><div class="ch-goals">${goals.map(radio).join('\n')}</div></fieldset>
 <div class="ch-split">
 <div class="ch-form">
 <div class="ch-fields">
 ${field('n',...limits.draw)}${field('winners',1,defaults.n,'draw')}
-${field('teams',2,12,'team')}${field('rounds',1,23,'pair')}
+${field('teams',2,12,'team')}${field('rounds',1,defaults.n-1,'pair')}
 ${field('cols',1,10,'seat')}${field('budget',1,1440,'talk')}${field('gap',0,30,'talk')}${field('gapExtra',0,59,'talk')}
 </div>
 <label id="ch-odd-label" for="ch-odd" hidden>${esc(p.odd)}
@@ -66,7 +96,7 @@ ${field('cols',1,10,'seat')}${field('budget',1,1440,'talk')}${field('gap',0,30,'
 <div><dt>${esc(r.win)}</dt><dd dir="ltr">${defaults.winners} / ${defaults.n}</dd></div></dl>
 <p class="ch-summary">${esc(c.num.replace('{n}',defaults.n))}</p></div>
 <div id="ch-buttons" role="group" aria-label="${esc(c.launch)}">${start}</div>
-<p id="ch-tip">${esc(c.noRepeat+' '+c.single)}</p>
+<p id="ch-tip">${esc(c.noRepeat)}</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
@@ -74,4 +104,4 @@ ${field('cols',1,10,'seat')}${field('budget',1,1440,'talk')}${field('gap',0,30,'
 <script type="application/json" id="ch-copy">${JSON.stringify(settings).replaceAll('<','\\u003c')}</script>
 ${scripts.map(k=>'<script defer src="'+asset('/assets/js/'+k+'.js')+'"></script>').join('\n')}`;
 }
-module.exports={guide,copy,prepare,style:'chooser'};
+module.exports={guide,copy,prepare,workedExample,style:'chooser'};

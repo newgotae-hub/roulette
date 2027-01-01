@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="id_ID">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/id/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Kalkulator peluang menang dan aturan undian yang adil">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/id/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Kalkulator peluang menang dan aturan undian yang adil">
 <meta property="og:title" content="Kalkulator peluang menang dan aturan undian yang adil | Randomly Pick">
 <meta property="og:description" content="Punya beberapa kupon? Bandingkan peluang menang setidaknya sekali dan jumlah pengundian untuk mencapai target jika kupon dikembalikan atau disisihkan.">
 <meta property="og:url" content="https://randomly-pick.com/id/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/id/guides/">Panduan terkait</a></p>
       <h1>Kalkulator peluang menang dan aturan undian yang adil</h1><!--practice-panel--><p class="gp-lead">Punya beberapa kupon? Bandingkan peluang menang setidaknya sekali dan jumlah pengundian untuk mencapai target jika kupon dikembalikan atau disisihkan.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">Menang minimal sekali</h2><button id="odds-demo" type="button">Contoh</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">Menang minimal sekali</h2><button id="odds-demo" type="button">Contoh</button></div>
 <div id="odds-fields"><label>Total kupon<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Kupon Anda<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Jumlah pengundian<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Masukkan bilangan bulat. Total kupon 1–10.000, kupon Anda 1 sampai jumlah total, dan pengundian 1–100.000 kali.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/id/weighted-wheel/">Roda berbobot ↗</a><a href="/id/luckydraw/">Pengacak angka ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Cara menentukan aturan undian yang adil</h2><!--/practice-panel-->
-      <p>Kesan adil biasanya datang dari daftar yang sudah dikunci, aturan pengecualian yang diumumkan, dan catatan yang bisa ditunjukkan kembali, bukan dari tombolnya saja.</p>
+      <p id="odds-threshold">Anda memegang satu dari 30 tiket. Berapa kali pengundian agar peluang menang setidaknya sekali mencapai <bdi>50%</bdi>? Tanpa pengembalian, 15 kali sudah cukup. Jika tiket selalu dikembalikan, peluangnya naik dari <bdi>49,24%</bdi> setelah 20 kali menjadi <bdi>50,93%</bdi> setelah 21 kali.</p>
 
       <h2>Poin penting</h2>
       <ul>

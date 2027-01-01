@@ -193,8 +193,8 @@ function build(lang,{titles,copy}) {
     // The home wheel is also the template for the specialty wheels.
     // Add the planning shortcut only to the two draw tools, after templating.
     if(i<2){
-      const label=esc(require('./chooser-copy.json')[lang].link);
-      const shortcut='<a style="text-decoration:underline;text-underline-offset:3px" href="'+base+'guides/which-random-tool-to-use/#choose">'+label+'</a>';
+      const url=base+'guides/which-random-tool-to-use/'+(i===1?'#tickets-101':'#choose');
+      const shortcut=require('./tool-comparisons').exampleLink(lang,url,require('./chooser-copy.json')[lang].link);
       page=page.replace(/(<div data-tool-editorial="1"[^>]*>[\s\S]*?<p>[^<]*)(<\/p>)/,(_,p,end)=>p+' '+shortcut+end);
     }
     if(i===0||i===1||i===3)page=require('./draw-start').add(page,lang,i,meta);

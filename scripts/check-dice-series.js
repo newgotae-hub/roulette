@@ -97,8 +97,10 @@ async function verify(){
     assert.equal(page.split('id="dice-probability"').length,2,lang);
     assert.ok(page.includes('id="dice-probability">'+escape(intent.heading)+'</h2>'),lang);
     assert.ok(page.includes('<p>'+escape(intent.example)+'</p>'),lang);
-    const examples=[...page.matchAll(/data-op="(\w+)" data-sum="(\d+)"/g)];
-    assert.deepEqual(examples.map(x=>[x[1],+x[2]]),[['eq',7],['ge',10],['eq',12]],lang);
+    const examples=[...page.matchAll(/data-dice="(\d)" data-op="(\w+)" data-sum="(\d+)"/g)];
+    assert.deepEqual(examples.map(x=>[+x[1],x[2],+x[3]]),[[2,'eq',7],[2,'ge',10],[2,'eq',12],[3,'eq',10],[3,'ge',10]],lang);
+    const third=require('./dice-third.json')[lang];
+    assert.ok(page.includes('<p>'+escape(third)+'</p>')&&['216','135','27'].every(v=>third.includes(v)),lang);
     assert.ok(title.includes(m.keyword),lang);
     assert.ok(page.includes('content="'+m.desc.replaceAll('&','&amp;').replaceAll('"','&quot;')+'"'),lang);
     assert.ok(!page.includes('const i18n = ') && !page.includes('function doRoll()'),lang);

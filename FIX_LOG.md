@@ -2049,3 +2049,70 @@ How to use it:
 - Keep the close button reachable and reveal copy feedback inside the dialog. Preserve the selected URL for manual copying and give expanded embed code the full width on short screens.
 - Accept the two templates that interpolate the versioned language loader. Continue checking the concrete asset URL on every rendered page. Four invalid fixtures failed as expected.
 - Checked 65 responsive layouts and 18 localized keyboard and share flows in Chrome. Decoded 18 on-screen QR images with synthetic names in the editor. The public links contained only their canonical page URLs.
+
+## 2027-01-02 — Number draw probability example
+- Connect the existing three-winner comparison to the ticket calculator with a fixed 30-person example in 18 languages. Compare the chance of winning at least once with and without replacement. No roster or history travels with the link.
+- Checked the math, localized links and example reset in all 18 locales with synthetic data and Chrome.
+
+## 2027-01-02 — Comparing two and three dice
+- Added a localized three-dice exercise for exactly 10 and at least 10 to the existing distribution calculator. The live dice count is unchanged until the user applies it. Checked 90 example clicks in 18 languages at 320px.
+
+## 2027-01-02 — Direct meal wheel choices
+- Group lunch, dinner and all meals under the localized food wheel heading below the home tool. Use the same public presets as the wheel in separate tabs, keeping the active roster intact. Verified all 54 destinations and 18 mobile launches with synthetic rosters.
+
+## 2027-01-02 — Consistent name wheel example
+- Start the chooser with 12 entries to match the localized 12-name tutorial and sample. Show the single-winner fraction next to the home guide link, independently of live user data. Checked 18 localized launches and edits from one to three winners.
+
+## 2027-01-02 — Batch draw context
+- Keep the eligible number count and cross-row repetition rule with the completed batch, including print and keyboard descriptions. Tested exclusions, switching presets, and an invalid next draw in 18 locales.
+
+- Hide the 6/45 tutorial on printouts so it cannot be mistaken for the current batch rules. Omit the unused batch panel on print in browsers with :has support. Checked screen and print styles in 18 languages.
+
+## 2027-01-02 — Numerical example for missing entries
+- Replaced the generic tool comparison introduction with an example using the live chooser controls. Excluding numbers 4 and 8 leaves 10 of 12 eligible. Three winners give each remaining entry a 30% chance. Verified exclusion and restoration in all 18 languages.
+
+- 2027-01-02 · Multi-row draw exclusions now identify an out-of-range number or reversed interval in the error message. Other pasted cells stay out of the message. Checked recovery across 18 locales.
+
+- 2027-01-02 · Replaced generic tool advice with a uniform 2–12 draw versus two dice. Linked the worked example to the local calculator and verified 7 and 12 across 18 languages.
+
+- 2027-01-02 · Corrected the tool chooser’s duplicate-name advice. Explain first-spin odds with duplicate entries on and off, plus separate IDs for namesakes. Matched all three cases to the wheel in 18 locales.
+
+- 2027-01-02 · Made the range and Excel mode buttons at least 44px tall and equal in height when a translated label wraps. Checked both directions in all 18 languages at 320px.
+
+- 2027-01-02 · Number draw’s 101–150 example now opens the chooser with the 48 eligible tickets, leaving out 120 and 135. Verified the 3/48 calculation and transfer back to number draw in 18 languages.
+
+- 2027-01-02 · Open the wheel and number draw probability examples in separate tabs. Localized accessible names announce the new tab. Verified unsaved results and rosters survive all 54 example visits.
+
+- 2027-01-02 · The shared probability chart now takes one Tab stop instead of up to 61 on dice and 21 on coins. Arrow keys and Home/End move focus without recalculating. Enter or Space selects a value.
+
+- 2027-01-02 · Increased the touch targets for pasting, editing and following examples in the tool chooser and odds calculator. Checked 396 visible controls and links across 18 locales at 320px.
+
+- 2027-01-02 · Replaced a generic fair draw introduction with the minimum draws for a 50% chance when holding one of 30 tickets. Compared the 15th, 20th and 21st draws in each locale against the interactive calculator.
+
+- 2027-01-02 · The chooser explains why its wheel option disappears for multiple winners or over 60 eligible entries. Removed the redundant hint when the wheel button is visible. The wheel itself and its limits are unchanged.
+
+- 2027-01-02 · Added 36 localized share previews for the chooser and fair-draw guides using public headings and fixed illustrations only. The existing offline renderer accepts --guides. Checked preview metadata, dimensions and unique URLs.
+
+- 2027-01-02 · Kept Chinese wheel and probability terms together in four guide previews. Added a duplicate-image check and confirmed it rejects a simulated wrong-language image.
+
+- 2027-01-02 · Home now offers to save a loaded sample and no longer offers to save a separators-only input. Use the wheel’s existing entry state without reading the roster. Confirmed named lists can still be reopened.
+
+- 2027-01-02 · The chooser and number draw ticket dialog no longer repeat arbitrary pasted text in exclusion errors. Preserve the offending numeric range and leave the original input editable. Tested 36 localized correction paths.
+
+- 2027-01-02 · If the ticket script fails to load, the chooser still opens its 48-ticket example. Disable affected actions with a localized recovery message instead of ignoring exclusions or silently failing. Tested blocked and restored scripts.
+
+- 2027-01-02 · Multi-row results now retain the original range and show the number excluded, even when both endpoints were skipped. Verified the screen and print summaries and matched 540 exported Excel cells to the visible rows.
+
+- 2027-01-02 · When a keyboard quick draw leaves too few tickets to repeat, move focus to the explanation. Tab reaches the count adjustment. Never auto-focus reset. Tested 18 locales and confirmed pointer behavior is unchanged.
+
+- 2027-01-02 · Restore keyboard focus after animated number draws when disabling the trigger dropped focus. Keep manual focus changes intact. Confirmed repeat, refocus and exhaustion at three viewport widths plus quick draw in all 18 locales.
+
+- 2027-01-02 · Associate duplicate-entry errors with the chooser roster while invalid and clear them on correction. Checked 18 locales and both tool handoffs with spaces, punctuation and padded numbers.
+
+- 2027-01-02 · Keep keyboard users on Roll after the animation unlocks the button, including when arriving from the 3d6 calculator. Preserve manual focus changes and pointer behavior. Checked all 18 locales with reduced motion plus 320px and 1280px with animation.
+
+- 2027-01-02 · Clarify beside observed dice counts that rolls with held dice are excluded. Tested holds, release, independent 2d6/3d6 samples and label fit across 18 locales. Coin calculator unchanged.
+
+- 2027-01-02 · Update lastmod for five substantive routes across 18 locales. Source the existing chooser update dates from the editorial calendar. Confirmed exactly 90 lastmod-only sitemap changes and preserved all URLs and translations.
+
+- 2027-01-02 · Distinguish cumulative chance through 20 or 21 draws from the chance on a single draw in the Korean and English examples. Checked 108 localized example entries and 72 rendered HTML files for placeholder errors.

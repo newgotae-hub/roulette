@@ -4,7 +4,7 @@ const copy=require('./number-sets.json');
 function attach(page,lang,wrap){
   const t=copy[lang],ticket=require('./ticket-copy.json')[lang],m=require('../assets/js/number-copy.json')[lang];
   const field=(key,label,value,limit)=>`<label>${esc(label)}${limit?' <bdi>1–20</bdi>':''}<input id="ns-${key}" type="text" dir="ltr" inputmode="numeric" autocomplete="off" value="${value}" required></label>`;
-  const attrs={bounds:ticket.bounds,limit:ticket.limit,invalid:ticket.invalid,empty:ticket.empty,short:t.short,copied:m.copied};
+  const attrs={omitted:ticket.omitted,unavailable:t.unavailable,bounds:ticket.bounds,limit:ticket.limit,invalid:ticket.invalid,empty:ticket.empty,short:t.short,copied:m.copied,eligible:t.eligible,repeat:t.repeatRows,distinct:t.distinctRows};
   const messages=Object.entries(attrs).map(([k,v])=>'data-'+k+'="'+esc(v)+'"').join(' ');
   const panel=`<section id="number-sets"${lang==='ar'?' dir="rtl"':''} tabindex="-1" aria-labelledby="ns-title" ${messages}>
 <h2 id="ns-title">${esc(t.title)}</h2><p>${esc(t.example)}</p>
@@ -17,7 +17,8 @@ function attach(page,lang,wrap){
 <button type="submit" id="ns-draw" aria-controls="ns-result">${esc(t.action)}</button>
 </form>
 <div id="ns-result" hidden>
-<h3 id="ns-summary" tabindex="-1">${esc(m.resultTitle)} · <bdi id="ns-conditions" dir="ltr"></bdi></h3>
+<h3 id="ns-summary" tabindex="-1" aria-describedby="ns-rules">${esc(m.resultTitle)} · <bdi id="ns-conditions" dir="ltr"></bdi></h3>
+<p id="ns-rules"></p>
 <ol id="ns-rows" dir="ltr" aria-labelledby="ns-summary"></ol>
 <div class="ns-actions"><button id="ns-copy" type="button">${esc(m.btnCopy)}</button><button id="ns-file" type="button">Excel</button><span id="ns-feedback" role="status"></span></div>
 <label id="ns-manual" hidden>${esc(m.copyPrompt)}<textarea readonly dir="ltr" rows="4"></textarea></label>

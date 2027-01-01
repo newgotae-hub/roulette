@@ -341,7 +341,7 @@
     ui.winnerName.textContent = winner;
   }
 
-  async function doRoll(instant=false) {
+  async function doRoll(instant=false, fromKeyboard=false) {
     if(state.rolling || !state.ready)return;
     if (match?.done()) { match.next(); return; }
     document.dispatchEvent(new Event('rp:tool-start'));
@@ -363,6 +363,10 @@
     state.rolling = false;
     ui.rollLabel.textContent = t('roll');
     setRollingLock(false);
+    // The animation disables the roll button. Respect focus moved during the roll.
+    if (fromKeyboard && document.activeElement === document.body) {
+      ui.rollButton.focus({preventScroll:true});
+    }
   }
 
   function wireEvents() {
@@ -380,7 +384,8 @@
       updateDurationUI();
     });
 
-    ui.rollButton.addEventListener('click', () => doRoll());
+    ui.rollButton.addEventListener('click', event => doRoll(false,
+      event.detail === 0 && document.activeElement === ui.rollButton));
     document.addEventListener('rp:dice-mounted', mountControls, {once:true});
     document.addEventListener('rp:dice-ready', clearCurrent);
   }
@@ -421,7 +426,7 @@
     const button=event.target.closest('button[data-sum]');
     const count=document.getElementById('oc-n');
     if(!button||!count?.onchange)return;
-    count.value='2';
+    count.value=button.dataset.dice==='3'?'3':'2';
     count.dispatchEvent(new Event('change'));
     document.getElementById('oc-op').value=button.dataset.op;
     const sum=document.getElementById('oc-target');

@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/pt-br/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Calculadora de chances em rifas e regras para um sorteio justo">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/pt-br/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Calculadora de chances em rifas e regras para um sorteio justo">
 <meta property="og:title" content="Calculadora de chances em rifas e regras para um sorteio justo | Randomly Pick">
 <meta property="og:description" content="Tem vários bilhetes? Compare a chance de ganhar pelo menos uma vez e quantos sorteios são necessários para atingir a meta, com e sem reposição dos bilhetes.">
 <meta property="og:url" content="https://randomly-pick.com/pt-br/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/pt-br/guides/">Guias relacionados</a></p>
       <h1>Calculadora de chances em rifas e regras para um sorteio justo</h1><!--practice-panel--><p class="gp-lead">Tem vários bilhetes? Compare a chance de ganhar pelo menos uma vez e quantos sorteios são necessários para atingir a meta, com e sem reposição dos bilhetes.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">Pelo menos um prêmio</h2><button id="odds-demo" type="button">Exemplo</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">Pelo menos um prêmio</h2><button id="odds-demo" type="button">Exemplo</button></div>
 <div id="odds-fields"><label>Total de bilhetes<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Seus bilhetes<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Sorteios<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Use números inteiros. Informe de 1 a 10.000 bilhetes, de 1 até o total para os seus e de 1 a 100.000 sorteios.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/pt-br/weighted-wheel/">Roleta com pesos ↗</a><a href="/pt-br/luckydraw/">Sorteador de números ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Como definir regras justas para o sorteio</h2><!--/practice-panel-->
-      <p>A percepção de justiça depende mais de lista travada, regras de exclusão anunciadas e registros verificáveis do que do botão em si.</p>
+      <p id="odds-threshold">Você tem um dos 30 bilhetes. Quantos sorteios são necessários para ter pelo menos <bdi>50%</bdi> de chance de ganhar ao menos uma vez? Sem reposição, bastam 15. Com reposição, a chance passa de <bdi>49,24%</bdi> em 20 sorteios para <bdi>50,93%</bdi> em 21.</p>
 
       <h2>Pontos principais</h2>
       <ul>

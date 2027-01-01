@@ -132,6 +132,8 @@ for(const skip of ['4, 8-10','４、８〜１０','٤، ٨-١٠','4\r\n8\t9-10,1
     A.deepEqual([...w.RPickPaste.fromChooser(target).names],list);
   }
 }
+A.equal(P.pool(original,[],'4\tSampleContact\t9').token,'');
+A.equal(P.pool(original,[],'4\t３３\t9').token,'33');
 for(const skip of ['0','31','1-31','5-2','oops'])A.equal(P.pool(original,[],skip).error,'invalid');
 A.equal(P.pool(original,[],'1-30').error,'empty');
 A.equal(P.inspect(P.pool(config('draw',30,{winners:3}),[],'1-28').params).error,'winners');
@@ -155,13 +157,31 @@ for(const lang of all){
   A.equal(state.base,prefix(lang));
   const demo=require('./large-wheel-copy.json')[lang];
   A.equal(demo.names.length,12);
+  const worked=P.pool({...P.defaults,winners:3},[],'4, 8');
+  A.equal(P.inspect(worked.params).chance,3/10);
+  A.ok(page.includes('<bdi dir="ltr">4, 8</bdi>')&&page.includes('<bdi>'+new Intl.NumberFormat(lang,{style:'percent'}).format(3/10)+'</bdi>'),lang);
+  A.equal(P.defaults.n,demo.names.length);
+  A.equal(P.defaults.winners,1);
+  A.ok(page.includes('id="ch-n" min="1" max="10000" step="1" value="12"'),lang);
+  A.ok(page.includes('>1 / 12</dd>'),lang);
+  const odds=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2}).format(1/12);
+  const home=fs.readFileSync('.'+prefix(lang)+'index.html','utf8');
+  A.ok(home.includes(esc(c.chance)+'</a><bdi dir="ltr">1 / 12 ≈ '+esc(odds)+'</bdi>'),lang);
   A.equal(new Set(demo.names).size,12);
   A.deepEqual(state.sample,demo.names);
+  A.equal(state.unavailable,require('./number-sets.json')[lang].unavailable);
+  A.deepEqual(state.ticketExample.split('\n'),Array.from({length:50},(_,i)=>String(i+101)).filter(s=>s!=='120'&&s!=='135'));
+  A.ok(state.wheelLimit.includes('60')&&!state.wheelLimit.includes('undefined'),lang);
+  A.ok(page.includes('<p id="ch-tip">'+esc(c.noRepeat)+'</p>'),lang);
   A.ok(page.includes('id="ch-sample"')&&page.includes(esc(demo.tryList)));
   A.ok(page.includes('id="ch-skip"')&&page.includes('<title>'+esc(c.title)+' | Randomly Pick</title>'),lang);
   for(const source of ['', 'luckydraw/']){
     const html=fs.readFileSync('.'+prefix(lang)+source+'index.html','utf8');
-    A.ok(html.includes('href="'+prefix(lang)+'guides/which-random-tool-to-use/#choose">'+esc(c.link)+'</a>'),lang+source);
+    const fragment=source?'tickets-101':'choose';
+    A.ok(page.includes('id="'+fragment+'"'),lang);
+    const hint=require('./wheel-design.json')[lang].openTab;
+    A.ok(html.includes('href="'+prefix(lang)+'guides/which-random-tool-to-use/#'+fragment+'" target="_blank" rel="noopener" aria-label="'+esc(c.link+' · '+hint)+'"'),lang+source);
+    A.ok(html.includes('>'+esc(c.link)+'&nbsp;<span aria-hidden="true">↗</span></a>'),lang+source);
   }
   A.equal(state.labels.gapExtra,require('./presentation-copy.json')[lang].gapExtra);
   A.ok(page.includes('id="ch-gapExtra"'));
@@ -173,6 +193,18 @@ for(const lang of all){
   A.deepEqual(links.map(m=>m[1]),['food-wheel/#set-2','food-wheel/#set-3','challenge-wheel/#set-3','challenge-wheel/#set-4'].map(path=>prefix(lang)+path),lang);
   A.ok(links.every(m=>m[0].includes('target="_blank" rel="noopener"')),lang+' new tabs');
   A.ok(page.includes(asset('/assets/css/guide-wheel-links.css')),lang);
+  const wheel=page.split('<li id="ch-wheel">');
+  A.equal(wheel.length,2,lang);
+  A.deepEqual([...wheel[1].split('</li>')[0].matchAll(/<bdi dir="ltr">([^<]+)<\/bdi>/g)].map(m=>m[1]),
+    ['A, A, B, C','2/4','1/3','A1, A2','1/4'],lang);
+  const example=page.split('<h2 id="ch-dice">');
+  A.equal(example.length,2,lang);
+  const comparison=example[1].split('</p>')[0];
+  const sums=Array.from({length:36},(_,i)=>2+Math.floor(i/6)+i%6);
+  const ways=n=>sums.filter(s=>s===n).length+'/36';
+  A.deepEqual([...comparison.matchAll(/<bdi dir="ltr">([^<]+)<\/bdi>/g)].map(m=>m[1]),['1/11',ways(7),ways(12)],lang);
+  A.ok(comparison.includes('href="'+prefix(lang)+'dice/#outcome-lab"'),lang);
+  A.ok(fs.readFileSync('.'+prefix(lang)+'dice/index.html','utf8').includes('id="outcome-lab"'),lang);
   const labels=require('./guide-wheel-links.json')[lang];
   A.ok(labels.length===5&&labels.every(label=>label.trim()===label&&label&&!/[�<>]/.test(label)),lang);
   for(const label of labels.slice(1))A.ok(tasks.includes(esc(label)),lang);

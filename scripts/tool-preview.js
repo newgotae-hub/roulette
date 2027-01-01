@@ -2,7 +2,8 @@
 // Public metadata comes only from the static localized tool heading. Never
 // build the social image from the current session, URL fragment or saved list.
 const assert=require('node:assert/strict');
-const routes=['',...require('./wheel-routes.json'),'weighted-wheel','luckydraw','dice','coinflip'];
+const guideRoutes=['guides/which-random-tool-to-use','guides/fair-random-draw'];
+const routes=[...guideRoutes,'',...require('./wheel-routes.json'),'weighted-wheel','luckydraw','dice','coinflip'];
 const languages=require('./legal-shared').ALL_LOCALES;
 // Match the site's existing regional language choices, including both Chinese scripts.
 const locales={ko:'ko_KR',en:'en_US',ja:'ja_JP','zh-cn':'zh_CN','zh-tw':'zh_TW',es:'es_ES',fr:'fr_FR',de:'de_DE',
@@ -28,4 +29,4 @@ function attach(html,lang,route){
   return html.replace(/[ \t]*<meta (?:property="og:(?:locale(?::alternate)?|image:(?:width|height|alt|type))"|name="twitter:(?:card|image|image:alt)") content="[^"]*"\s*\/?>[ \t]*\n?/g,'')
     .replace(image,(_,indent)=>indent+tags.replaceAll('\n','\n'+indent));
 }
-module.exports={routes,languages,info,attach};
+module.exports={routes,guideRoutes,languages,info,attach};

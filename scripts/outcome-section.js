@@ -29,7 +29,7 @@ function outcomeSection(page,lang,kind){
 <div class="oc-values" role="status" aria-atomic="true">
 <div class="oc-top"><span>${esc(t.chance)}</span><strong id="oc-prob" dir="ltr">${pct.format(result.probability)}</strong></div>
 <div><span>${esc(t.ways)}</span><bdi id="oc-ways" dir="ltr">${result.hits} / ${model.total}</bdi></div>
-<div><span id="oc-observed-label">${esc(t.observed)}</span><bdi id="oc-observed" dir="ltr">—</bdi></div>
+<div><span id="oc-observed-label">${esc(dice?t.observedDice:t.observed)}</span><bdi id="oc-observed" dir="ltr">—</bdi></div>
 </div></div>
 <div class="oc-chart"><div class="oc-key"><span id="oc-label" dir="ltr">${esc(dice?t.sum:t.heads)} = ${num.format(at)}</span><bdi dir="ltr" id="oc-frac">${result.fraction.join(' / ')}</bdi></div>
 <div id="oc-graph" dir="ltr" role="group" aria-labelledby="oc-value-label">${result.rows.map(bar).join('')}</div></div>

@@ -35,6 +35,29 @@
     }));
     render(true);
   }
+  // The horizontal plot is ordered by value, left to right in every locale.
+  // Keep one tab stop even with 61 bars. Moving focus never changes the event.
+  plot.setAttribute('role','toolbar');
+  function tabStop(button){
+    const previous=plot.querySelector('button[tabindex="0"]');
+    if(previous&&previous!==button)previous.tabIndex=-1;
+    button.tabIndex=0;
+  }
+  plot.onkeydown=e=>{
+    if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;
+    const bar=e.target.closest('button[data-value]');
+    if(!bar)return;
+    let next;
+    switch(e.key){
+      case 'ArrowLeft':next=bar.previousElementSibling;break;
+      case 'ArrowRight':next=bar.nextElementSibling;break;
+      case 'Home':next=plot.firstElementChild;break;
+      case 'End':next=plot.lastElementChild;break;
+      default:return;
+    }
+    e.preventDefault();
+    if(next){tabStop(next);next.focus()}
+  };
   function render(center){
     const {model,event}=data();
     $('oc-label').textContent=$('oc-value-label').textContent+' '+({eq:'=',le:'≤',ge:'≥'})[op.value]+' '+num.format(Number(target.value));
@@ -45,7 +68,9 @@
     event.rows.forEach((r,i)=>{
       const el=plot.children[i];
       el.setAttribute('aria-pressed',r.included);
-      el.classList.toggle('oc-focus',r.value===Number(target.value));
+      const current=r.value===Number(target.value);
+      el.classList.toggle('oc-focus',current);
+      el.tabIndex=(plot.contains(document.activeElement)?el===document.activeElement:current)?0:-1;
       el.title=num.format(r.value)+' · '+pct(r.ways/model.total)+(event.sampleSize?' · '+$('oc-observed-label').textContent+' '+num.format(r.seen):'');
       el.setAttribute('aria-label',el.title);
     });

@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/ja/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · 抽選の当選確率計算と公平なくじ引きの進め方">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/ja/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · 抽選の当選確率計算と公平なくじ引きの進め方">
 <meta property="og:title" content="抽選の当選確率計算と公平なくじ引きの進め方 | Randomly Pick">
 <meta property="og:description" content="抽選券を複数持っているとき、1回以上当たる確率は？ 引いた券を戻す場合と戻さない場合で、目標の確率に達する抽選回数も比べられます。">
 <meta property="og:url" content="https://randomly-pick.com/ja/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/ja/guides/">関連ガイド</a></p>
       <h1>抽選の当選確率計算と公平なくじ引きの進め方</h1><!--practice-panel--><p class="gp-lead">抽選券を複数持っているとき、1回以上当たる確率は？ 引いた券を戻す場合と戻さない場合で、目標の確率に達する抽選回数も比べられます。</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">1回以上当たる</h2><button id="odds-demo" type="button">例</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">1回以上当たる</h2><button id="odds-demo" type="button">例</button></div>
 <div id="odds-fields"><label>抽選券の総数<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>自分の券の枚数<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>抽選回数<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>総数は1～10,000枚、自分の券は1枚以上で総数以内、抽選回数は1～100,000回の整数で入力してください。</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/ja/weighted-wheel/">確率ルーレット ↗</a><a href="/ja/luckydraw/">乱数生成・番号抽選 ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">公平な抽選ルールの決め方</h2><!--/practice-panel-->
-      <p>公平さはボタンそのものより、参加者リストの確定、除外ルールの事前告知、後で示せる記録の有無で判断されます。</p>
+      <p id="odds-threshold">30枚のうち自分の券が1枚なら、1回以上当たる確率が<bdi>50%</bdi>以上になるのは何回目でしょうか。引いた券を戻さなければ15回目。毎回戻すと20回で<bdi>49.24%</bdi>、21回で<bdi>50.93%</bdi>になります。</p>
 
       <h2>確認ポイント</h2>
       <ul>

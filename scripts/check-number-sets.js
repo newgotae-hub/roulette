@@ -28,6 +28,19 @@ assert.deepEqual(draw({...one,unique:false},()=>0),[['007','011'],['007','011']]
 // Consecutive spreadsheet rows must exclude 2 and 3, never 23.
 const missing=plan({skip:'2\r\n3\t7-9'}).names;
 assert(missing.includes('23')&&missing.length===40&&['2','3','7','8','9'].every(n=>!missing.includes(n)));
+assert.equal(plan({skip:'4\t8\n４６'}).ticket,'46');
+assert.equal(plan({skip:'3, 12 – 9'}).ticket,'12–9');
+for(const skip of ['Name', '<img>', '1234567890123', '4\tName\t46']){
+  assert.deepEqual(plan({skip}),{error:'invalid',field:'skip'});
+}
+const ends=plan({first:'００１',last:'٥٠',skip:'1,25,50,25'});
+assert.equal(ends.range,'001–050');
+assert.equal(ends.excluded,3);
+assert.equal(ends.names.length,47);
+assert.equal(ends.names[0],'002');
+assert.equal(ends.names.at(-1),'049');
+assert.equal(plan({first:1,last:'0100',skip:'100'}).range,'0001–0100');
+assert.equal(plan({first:1,last:100,skip:'1-10'}).range,'1–100');
 const large=draw(plan({last:400,sets:20,per:20,unique:true}),n=>n-1);
 assert.equal(new Set(large.flat()).size,400);
 assert.deepEqual(plan({last:30,skip:'4,8-10',unique:true}),{error:'short',field:'sets',need:30,left:26});
@@ -52,11 +65,16 @@ function check(page,t){
     asset('/assets/js/number-sets.js'),asset('/assets/css/number-sets.css')
   ])assert(page.includes(token),'Missing '+token);
   assert.equal(page.split('id="number-sets"').length,2);
+  assert(page.includes('aria-describedby="ns-rules"')&&page.includes('id="ns-rules"'));
+  assert(t.unavailable&&page.includes('data-unavailable="'+esc(t.unavailable)+'"'));
+  assert(t.eligible.includes('{n}')&&t.repeatRows!==t.distinctRows);
+  for(const s of [t.eligible,t.repeatRows,t.distinctRows])assert(page.includes(esc(s)));
   assert(t.short.includes('{need}')&&t.short.includes('{left}'));
 }
 for(const lang of ALL_LOCALES){
   const route=prefix(lang),page=read(route+'luckydraw/index.html'),home=read(route+'index.html');
   check(page,labels[lang]);
+  assert(page.includes('data-omitted="'+esc(require('./ticket-copy.json')[lang].omitted)+'"'));
   assert.equal(page.includes('<section id="number-sets" dir="rtl"'),lang==='ar');
   assert.throws(()=>check(page.replace('id="ns-draw"','id="broken"'),labels[lang]),/Missing id="ns-draw"/);
   for(const path of ['luckydraw/#number-sets','guides/which-random-tool-to-use/#quick-wheels']){

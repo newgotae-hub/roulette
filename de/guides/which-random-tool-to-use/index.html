@@ -47,11 +47,20 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/de/guides/which-random-tool-to-use.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Glücksrad ab 9 Namen und Gewinnchancen berechnen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/de/guides/which-random-tool-to-use.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Glücksrad ab 9 Namen und Gewinnchancen berechnen">
 <meta property="og:title" content="Glücksrad ab 9 Namen und Gewinnchancen berechnen | Randomly Pick">
 <meta property="og:description" content="Füge pro Zeile einen Namen ein. Bei einem Gewinn und 12 Personen liegt die Chance für jede Person bei rund 8,33 %. Bei einer Ziehung mit Nummern kannst du fehlende Nummern ausschließen.">
 <meta property="og:url" content="https://randomly-pick.com/de/guides/which-random-tool-to-use/">
-<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=bbfb45cba9"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=fba31a73da"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -59,7 +68,7 @@
       <h1>Glücksrad ab 9 Namen und Gewinnchancen berechnen</h1><!--practice-panel--><p class="gp-lead">Füge pro Zeile einen Namen ein. Bei einem Gewinn und 12 Personen liegt die Chance für jede Person bei rund 8,33 %. Bei einer Ziehung mit Nummern kannst du fehlende Nummern ausschließen.</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
-<fieldset><legend id="ch-legend">Was planen Sie?</legend><div class="ch-goals"><label class="ch-choice">
+<fieldset id="tickets-101"><legend id="ch-legend">Was planen Sie?</legend><div class="ch-goals"><label class="ch-choice">
 <input type="radio" name="ch-goal" value="draw" checked>
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
 <span>Verlosung</span></label>
@@ -88,18 +97,18 @@
 <div class="ch-fields">
 <label class="ch-field" for="ch-n">
 <span id="ch-n-label">Teilnehmende</span>
-<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="12" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
 <small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
 <span id="ch-winners-label">Gewinne</span>
-<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
-<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="12" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 12</small></label>
 <label class="ch-field" for="ch-teams" data-mode="team" hidden>
 <span id="ch-teams-label">Teams</span>
 <input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
 <small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
 <span id="ch-rounds-label">Anzahl der Runden</span>
-<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
-<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="11" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 11</small></label>
 <label class="ch-field" for="ch-cols" data-mode="seat" hidden>
 <span id="ch-cols-label">Spalten</span>
 <input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
@@ -119,7 +128,7 @@
 <div class="ch-sources">
 <button type="button" id="ch-sample" aria-controls="ch-edit">12 Namen ausprobieren</button>
 <details id="ch-omit"><summary id="ch-omit-label">Nummern auslassen <b id="ch-skipped" dir="ltr"></b></summary>
-<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 24</bdi></label>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 12</bdi></label>
 <textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>Aus Excel einfügen <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="Klassenliste" placeholder="01&#10;02&#10;03"></textarea>
@@ -128,32 +137,32 @@
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl class="ch-draw"><div class="ch-major"><dt>Gewinnchance pro Person</dt><dd dir="ltr">4,167 %</dd></div>
-<div><dt>Gewinne</dt><dd dir="ltr">1 / 24</dd></div></dl>
-<p class="ch-summary">Nummern von 1 bis 24 verwenden</p></div>
+<dl class="ch-draw"><div class="ch-major"><dt>Gewinnchance pro Person</dt><dd dir="ltr">8,333 %</dd></div>
+<div><dt>Gewinne</dt><dd dir="ltr">1 / 12</dd></div></dl>
+<p class="ch-summary">Nummern von 1 bis 12 verwenden</p></div>
 <div id="ch-buttons" role="group" aria-label="Mit diesen Einstellungen starten"><button type="button" class="gp-primary" disabled><span>Zufallszahlengenerator</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>Glücksrad mit Namen</span><span aria-hidden="true">→</span></button></div>
-<p id="ch-tip">Jede Person hat ein Los und scheidet nach einem Gewinn aus. Wenn nur eine Person gewinnt, können Sie die Ziehung auch am Glücksrad zeigen.</p>
+<p id="ch-tip">Jede Person hat ein Los und scheidet nach einem Gewinn aus.</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"Was planen Sie?","people":"Teilnehmende","draw":"Verlosung","cup":"Turnier","num":"Nummern von 1 bis {n} verwenden","roster":"Eingegebene Liste verwenden","sizes":"Personen je Team","chance":"Gewinnchance pro Person","pairCap":"Maximale Rundenzahl ohne doppelte Paarung","talkTime":"Redezeit pro Person","clock":"Sie brauchen mindestens {n} Minuten. Planen Sie mehr Zeit oder kürzere Wechsel ein.","bad":"Bitte prüfen Sie den zulässigen Bereich.","dup":"Gleiche Namen zählen bei der Verlosung nur einmal. Stellen Sie beim Einfügen aus Excel eine Spalte mit Kennnummern voran.","launch":"Mit diesen Einstellungen starten","trouble":"Die Liste ließ sich in diesem Tab nicht übergeben. Prüfen Sie die Einstellungen für Websitedaten.","single":"Wenn nur eine Person gewinnt, können Sie die Ziehung auch am Glücksrad zeigen.","noRepeat":"Jede Person hat ein Los und scheidet nach einem Gewinn aus.","group":"Die Teamgrößen unterscheiden sich höchstens um eine Person. Anschließend können Sie zwei Mitglieder tauschen.","pairTip":"Bei ungerader Zahl kann abwechselnd eine Person beobachten oder es gibt eine Dreiergruppe.","chairs":"Legen Sie fest, wie viele Personen in einer Reihe sitzen. Im nächsten Schritt können Sie Gänge und feste Plätze markieren.","talkTip":"Nach dem letzten Beitrag entfällt die Wechselzeit. Pro Person sind höchstens 90 Minuten möglich.","cupTip":"Das Spiel um Platz drei ist im K.-o.-System nicht mitgezählt. Bei bis zu 32 Teams kann jedes Team einmal gegen jedes andere spielen.","sample":["Anna","Leo","Hugo","Zoe","Lukas","Emil","Alex","Mia","Ida","Finn","Marie","Paul"],"omitted":"Ausgelassen","ready":"Im Lostopf","invalid":"Ungültige Nummer oder außerhalb des Bereichs","allSkipped":"Keine Lose übrig. Prüfe die Ausschlüsse.","labels":{"n":"Teilnehmende","winners":"Gewinne","teams":"Teams","rounds":"Anzahl der Runden","cols":"Spalten","budget":"Gesamtzeit (Min.)","gap":"Wechsel (Min.)","gapExtra":"Wechsel (Sek.)"},"destinations":{"draw":"Zufallszahlengenerator","wheel":"Glücksrad mit Namen","team":"Zufällige Teams bilden","seat":"Sitzplan für die Klasse erstellen","talk":"Vortragsreihenfolge auslosen mit Timer","cup":"Turnierbaum erstellen","league":"Liga erstellen","pair":"Partnerplan erstellen"},"base":"/de/","rows":"Reihen","empty":"Frei","unique":"Verschiedene Paare","bye":"Freilos","bracket":"K.-o.-System","league":"Jeder gegen jeden","matches":"Spiele","left":"{n} frei"}</script>
+<script type="application/json" id="ch-copy">{"goal":"Was planen Sie?","people":"Teilnehmende","draw":"Verlosung","cup":"Turnier","num":"Nummern von 1 bis {n} verwenden","roster":"Eingegebene Liste verwenden","sizes":"Personen je Team","chance":"Gewinnchance pro Person","pairCap":"Maximale Rundenzahl ohne doppelte Paarung","talkTime":"Redezeit pro Person","clock":"Sie brauchen mindestens {n} Minuten. Planen Sie mehr Zeit oder kürzere Wechsel ein.","bad":"Bitte prüfen Sie den zulässigen Bereich.","dup":"Gleiche Namen zählen bei der Verlosung nur einmal. Stellen Sie beim Einfügen aus Excel eine Spalte mit Kennnummern voran.","launch":"Mit diesen Einstellungen starten","trouble":"Die Liste ließ sich in diesem Tab nicht übergeben. Prüfen Sie die Einstellungen für Websitedaten.","wheelLimit":"Aus diesem Leitfaden können Sie bis zu 60 Teilnahmeberechtigte ans Glücksrad übertragen, wenn Sie eine Person ziehen.","noRepeat":"Jede Person hat ein Los und scheidet nach einem Gewinn aus.","group":"Die Teamgrößen unterscheiden sich höchstens um eine Person. Anschließend können Sie zwei Mitglieder tauschen.","pairTip":"Bei ungerader Zahl kann abwechselnd eine Person beobachten oder es gibt eine Dreiergruppe.","chairs":"Legen Sie fest, wie viele Personen in einer Reihe sitzen. Im nächsten Schritt können Sie Gänge und feste Plätze markieren.","talkTip":"Nach dem letzten Beitrag entfällt die Wechselzeit. Pro Person sind höchstens 90 Minuten möglich.","cupTip":"Das Spiel um Platz drei ist im K.-o.-System nicht mitgezählt. Bei bis zu 32 Teams kann jedes Team einmal gegen jedes andere spielen.","ticketExample":"101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150","unavailable":"Die Zahlenfunktion konnte nicht geladen werden. Kopiere deine Eingaben und lade die Seite neu.","sample":["Anna","Leo","Hugo","Zoe","Lukas","Emil","Alex","Mia","Ida","Finn","Marie","Paul"],"omitted":"Ausgelassen","ready":"Im Lostopf","invalid":"Ungültige Nummer oder außerhalb des Bereichs","allSkipped":"Keine Lose übrig. Prüfe die Ausschlüsse.","labels":{"n":"Teilnehmende","winners":"Gewinne","teams":"Teams","rounds":"Anzahl der Runden","cols":"Spalten","budget":"Gesamtzeit (Min.)","gap":"Wechsel (Min.)","gapExtra":"Wechsel (Sek.)"},"destinations":{"draw":"Zufallszahlengenerator","wheel":"Glücksrad mit Namen","team":"Zufällige Teams bilden","seat":"Sitzplan für die Klasse erstellen","talk":"Vortragsreihenfolge auslosen mit Timer","cup":"Turnierbaum erstellen","league":"Liga erstellen","pair":"Partnerplan erstellen"},"base":"/de/","rows":"Reihen","empty":"Frei","unique":"Verschiedene Paare","bye":"Freilos","bracket":"K.-o.-System","league":"Jeder gegen jeden","matches":"Spiele","left":"{n} frei"}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
 <script defer src="/assets/js/ticket-range.js?v=b373307932"></script>
-<script defer src="/assets/js/chooser-plan.js?v=24e324820d"></script>
-<script defer src="/assets/js/pick-chooser.js?v=1e58ae29ed"></script><!--/practice-panel-->
-      <p>Wheel, Zahlenauswahl, Ladder Draw, Teamgenerator, Münzwurf und Würfel wählt man in der Praxis besser danach aus, wie das Ergebnis später erklärt werden muss, nicht nur nach einer Funktionsliste.</p>
+<script defer src="/assets/js/chooser-plan.js?v=6673df62c2"></script>
+<script defer src="/assets/js/pick-chooser.js?v=b77ecc1468"></script><!--/practice-panel-->
+      <p id="ch-exclusion">Fehlen die Nummern 4 und 8, lass die Namensliste leer, stelle die Teilnehmerzahl auf 12 und trage bei den auszuschließenden Nummern <bdi dir="ltr">4, 8</bdi> ein. Ziehst du drei verschiedene Personen aus den übrigen zehn, hat jede eine Gewinnchance von <bdi>30 %</bdi>.</p>
 
       <h2>Wichtige Punkte</h2>
       <ul>
-        <li>Das Wheel ist stark, wenn die sichtbare Liste selbst wichtig ist.</li>
+        <li id="ch-wheel">Steht <bdi dir="ltr">A, A, B, C</bdi> auf dem Glücksrad, beträgt die Chance für A beim ersten Dreh mit doppelten Einträgen <bdi dir="ltr">2/4</bdi>, ohne sie <bdi dir="ltr">1/3</bdi>. Haben zwei Personen denselben Namen, gib ihnen die Kürzel <bdi dir="ltr">A1, A2</bdi>. So hat jede eine Chance von <bdi dir="ltr">1/4</bdi>.</li>
         <li>Losnummern, Sitzplätze und Zahlenbereiche lassen sich mit einem Zahlentool sauberer abwickeln.</li>
         <li>Wenn Zuordnung, Balance, 50:50-Entscheidung oder Spielregeln im Mittelpunkt stehen, ist das jeweilige Spezialtool sinnvoller.</li>
       </ul>
 
-      <h2>So nutzt du es in Randomly Pick</h2>
-      <p>Lege zuerst fest, was du nach der Ziehung erklären musst, und öffne dann das Randomly-Pick-Tool, das genau zu dieser Erklärung passt.</p>
+      <h2 id="ch-dice">Eine Zahl von 2 bis 12 ziehen oder zwei Würfel werfen?</h2>
+      <p>Bei einem Los pro Zahl von 2 bis 12 beträgt die Chance für 7 und 12 jeweils <bdi dir="ltr">1/11</bdi>. Unterscheidet man die beiden Würfel, gibt es sechs Möglichkeiten für die Summe 7 (<bdi dir="ltr">6/36</bdi>). Nur zwei Sechsen ergeben 12 (<bdi dir="ltr">1/36</bdi>). <a href="/de/dice/#outcome-lab">Wahrscheinlichkeit der Augensumme berechnen</a></p>
 
       <section class="guide-lab" data-lab="which-random-tool-to-use"><h2>Nach Aufgabe auswählen</h2><div class="lab-grid"><a href="/de/">Nächsten Vortrag auslosen<span aria-hidden="true">→</span></a><a href="/de/luckydraw/">Losnummer ziehen<span aria-hidden="true">→</span></a><a href="/de/number-wheel/">Eine Zahl am Glücksrad ziehen<span aria-hidden="true">→</span></a><a href="/de/yes-no-wheel/">Zwischen Ja und Nein entscheiden<span aria-hidden="true">→</span></a><a href="/de/food-wheel/">Ein Mittagessen auswählen<span aria-hidden="true">→</span></a><a href="/de/color-wheel/">Eine Farbe zum Zeichnen auslosen<span aria-hidden="true">→</span></a><a href="/de/ladder/">Pro Person eine Aufgabe verteilen<span aria-hidden="true">→</span></a><a href="/de/team-generator/">Teams bilden<span aria-hidden="true">→</span></a><a href="/de/coinflip/">Bestimmen, wer anfängt<span aria-hidden="true">→</span></a><a href="/de/dice/">Felder zum Vorrücken auswürfeln<span aria-hidden="true">→</span></a></div><h3 id="quick-wheels" tabindex="-1">Essensideen und Partyspiele</h3><p>Jede Liste öffnet sich in einem neuen Tab. Streiche vor dem Drehen Gerichte, die für dich nicht infrage kommen. Beim Spielen sieht nur die Person, die zeichnet oder etwas vorspielt, den Begriff. Der Timer blendet ihn beim Start aus.</p><div class="lab-grid" data-quick-wheels><a href="/de/food-wheel/#set-2" target="_blank" rel="noopener"><span><bdi>12 Ideen fürs Mittagessen</bdi><br><small><bdi>Döner</bdi> · <bdi>Pasta</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/de/food-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>6 Ideen fürs Abendessen</bdi><br><small><bdi>Ofengemüse</bdi> · <bdi>Spätzle</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/de/challenge-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>12 Begriffe für Pantomime</bdi><br><small><bdi>Ballon aufblasen</bdi> · <bdi>Festsitzender Deckel</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/de/challenge-wheel/#set-4" target="_blank" rel="noopener"><span><bdi>12 Begriffe zum Zeichnen und Raten</bdi><br><small><bdi>Katze auf dem Mond</bdi> · <bdi>Tasse auf Rädern</bdi></small></span><span aria-hidden="true">↗</span></a></div></section>
       <script defer src="/assets/js/guide-examples.js"></script>

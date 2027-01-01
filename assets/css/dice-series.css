@@ -58,7 +58,8 @@
 .ds-row bdi:first-child{font-weight:600}
 .ds-lesson{width:var(--tool-width);margin:28px auto 12px;color:var(--tool-ink);background:white;border:1px solid #e3e7ed;padding:clamp(17px,2.5vw,28px);border-radius:16px}
 #dice-probability{scroll-margin-top:100px}
-#ds-sums{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:14px 0 20px;padding-bottom:18px;border-bottom:1px solid #e3e7ed;font-size:15px}
+#ds-sums [role=group]{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+#ds-sums{margin:0 0 20px;padding-bottom:18px;border-bottom:1px solid #e3e7ed;font-size:15px}
 #ds-sums span{margin-inline-end:6px;color:#465365}
 #ds-sums button{min-height:44px;min-width:52px;padding:6px 14px;border:1px solid #cad3df;border-radius:10px;background:#fff;color:var(--tool-ink);font-weight:600;cursor:pointer}
 #ds-sums button:hover{background:#f4f6fa}

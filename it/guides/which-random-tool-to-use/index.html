@@ -47,11 +47,20 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/it/guides/which-random-tool-to-use.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Ruota con 9 o più nomi e calcolo delle probabilità di vincita">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/it/guides/which-random-tool-to-use.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Ruota con 9 o più nomi e calcolo delle probabilità di vincita">
 <meta property="og:title" content="Ruota con 9 o più nomi e calcolo delle probabilità di vincita | Randomly Pick">
 <meta property="og:description" content="Incolla un nome per riga per vedere le probabilità di ciascuno. Con un vincitore su 12 persone, la probabilità è circa l’8,33%. Se usi i numeri, puoi escludere quelli mancanti.">
 <meta property="og:url" content="https://randomly-pick.com/it/guides/which-random-tool-to-use/">
-<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=bbfb45cba9"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=fba31a73da"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -59,7 +68,7 @@
       <h1>Ruota con 9 o più nomi e calcolo delle probabilità di vincita</h1><!--practice-panel--><p class="gp-lead">Incolla un nome per riga per vedere le probabilità di ciascuno. Con un vincitore su 12 persone, la probabilità è circa l’8,33%. Se usi i numeri, puoi escludere quelli mancanti.</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
-<fieldset><legend id="ch-legend">Cosa vuoi organizzare?</legend><div class="ch-goals"><label class="ch-choice">
+<fieldset id="tickets-101"><legend id="ch-legend">Cosa vuoi organizzare?</legend><div class="ch-goals"><label class="ch-choice">
 <input type="radio" name="ch-goal" value="draw" checked>
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
 <span>Estrazione premi</span></label>
@@ -88,18 +97,18 @@
 <div class="ch-fields">
 <label class="ch-field" for="ch-n">
 <span id="ch-n-label">Partecipanti</span>
-<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="12" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
 <small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
 <span id="ch-winners-label">Vincitori</span>
-<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
-<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="12" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 12</small></label>
 <label class="ch-field" for="ch-teams" data-mode="team" hidden>
 <span id="ch-teams-label">Squadre</span>
 <input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
 <small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
 <span id="ch-rounds-label">Numero di turni</span>
-<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
-<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="11" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 11</small></label>
 <label class="ch-field" for="ch-cols" data-mode="seat" hidden>
 <span id="ch-cols-label">Colonne</span>
 <input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
@@ -119,7 +128,7 @@
 <div class="ch-sources">
 <button type="button" id="ch-sample" aria-controls="ch-edit">Prova con 12 nomi</button>
 <details id="ch-omit"><summary id="ch-omit-label">Numeri da escludere <b id="ch-skipped" dir="ltr"></b></summary>
-<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 24</bdi></label>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 12</bdi></label>
 <textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>Incolla da Excel <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="Elenco alunni" placeholder="01&#10;02&#10;03"></textarea>
@@ -128,32 +137,32 @@
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl class="ch-draw"><div class="ch-major"><dt>Probabilità di vincita a persona</dt><dd dir="ltr">4,167%</dd></div>
-<div><dt>Vincitori</dt><dd dir="ltr">1 / 24</dd></div></dl>
-<p class="ch-summary">Usa i numeri da 1 a 24</p></div>
+<dl class="ch-draw"><div class="ch-major"><dt>Probabilità di vincita a persona</dt><dd dir="ltr">8,333%</dd></div>
+<div><dt>Vincitori</dt><dd dir="ltr">1 / 12</dd></div></dl>
+<p class="ch-summary">Usa i numeri da 1 a 12</p></div>
 <div id="ch-buttons" role="group" aria-label="Inizia con queste impostazioni"><button type="button" class="gp-primary" disabled><span>Generatore di numeri casuali</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>Ruota della fortuna con nomi</span><span aria-hidden="true">→</span></button></div>
-<p id="ch-tip">Ogni persona ha una sola possibilità e chi vince esce dall’estrazione. Se c’è un solo vincitore, puoi anche mostrare l’estrazione con la ruota.</p>
+<p id="ch-tip">Ogni persona ha una sola possibilità e chi vince esce dall’estrazione.</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"Cosa vuoi organizzare?","people":"Partecipanti","draw":"Estrazione premi","cup":"Torneo","num":"Usa i numeri da 1 a {n}","roster":"Usa l’elenco inserito","sizes":"Persone per squadra","chance":"Probabilità di vincita a persona","pairCap":"Numero massimo di turni senza ripetere una coppia","talkTime":"Tempo a persona","clock":"Servono almeno {n} minuti. Aumenta il tempo totale o riduci il tempo per i cambi.","bad":"Controlla l’intervallo consentito.","dup":"L’estrazione accorpa i nomi identici. Quando incolli da Excel, aggiungi una colonna con un codice prima dei nomi.","launch":"Inizia con queste impostazioni","trouble":"Questa scheda non ha potuto trasferire l’elenco. Verifica le impostazioni dei dati del sito nel browser.","single":"Se c’è un solo vincitore, puoi anche mostrare l’estrazione con la ruota.","noRepeat":"Ogni persona ha una sola possibilità e chi vince esce dall’estrazione.","group":"La differenza tra le squadre è al massimo di una persona. Dopo puoi scambiare due partecipanti.","pairTip":"Se il numero è dispari, fate a turno come osservatori oppure formate un gruppo da tre.","chairs":"Scegli quante persone siedono per fila. Nella schermata successiva puoi lasciare corridoi e assegnare posti fissi.","talkTip":"Dopo l’ultimo intervento non si conta il cambio. Ogni intervento può durare fino a 90 minuti.","cupTip":"Il totale a eliminazione diretta esclude la finale per il terzo posto. Fino a 32 squadre possono affrontarsi una volta ciascuna in un girone.","sample":["Anna","Leo","Ugo","Zoe","Luca","Alma","Alex","Mia","Lia","Piero","Eva","Teo"],"omitted":"Esclusi","ready":"In gara","invalid":"Biglietto non valido o fuori intervallo","allSkipped":"Non restano biglietti. Controlla le esclusioni.","labels":{"n":"Partecipanti","winners":"Vincitori","teams":"Squadre","rounds":"Numero di turni","cols":"Colonne","budget":"Tempo totale (min)","gap":"Cambio (min)","gapExtra":"Cambio (s)"},"destinations":{"draw":"Generatore di numeri casuali","wheel":"Ruota della fortuna con nomi","team":"Squadre casuali","seat":"Generatore di posti in classe","talk":"Sorteggio dell’ordine di presentazione con timer","cup":"Crea tabellone","league":"Crea girone","pair":"Crea il piano delle coppie"},"base":"/it/","rows":"File","empty":"Libero","unique":"Coppie diverse","bye":"Passaggio diretto","bracket":"Eliminazione diretta","league":"Girone all’italiana","matches":"Incontri","left":"{n} disponibili"}</script>
+<script type="application/json" id="ch-copy">{"goal":"Cosa vuoi organizzare?","people":"Partecipanti","draw":"Estrazione premi","cup":"Torneo","num":"Usa i numeri da 1 a {n}","roster":"Usa l’elenco inserito","sizes":"Persone per squadra","chance":"Probabilità di vincita a persona","pairCap":"Numero massimo di turni senza ripetere una coppia","talkTime":"Tempo a persona","clock":"Servono almeno {n} minuti. Aumenta il tempo totale o riduci il tempo per i cambi.","bad":"Controlla l’intervallo consentito.","dup":"L’estrazione accorpa i nomi identici. Quando incolli da Excel, aggiungi una colonna con un codice prima dei nomi.","launch":"Inizia con queste impostazioni","trouble":"Questa scheda non ha potuto trasferire l’elenco. Verifica le impostazioni dei dati del sito nel browser.","wheelLimit":"Da questa guida puoi inviare alla ruota fino a 60 partecipanti per estrarre un solo vincitore.","noRepeat":"Ogni persona ha una sola possibilità e chi vince esce dall’estrazione.","group":"La differenza tra le squadre è al massimo di una persona. Dopo puoi scambiare due partecipanti.","pairTip":"Se il numero è dispari, fate a turno come osservatori oppure formate un gruppo da tre.","chairs":"Scegli quante persone siedono per fila. Nella schermata successiva puoi lasciare corridoi e assegnare posti fissi.","talkTip":"Dopo l’ultimo intervento non si conta il cambio. Ogni intervento può durare fino a 90 minuti.","cupTip":"Il totale a eliminazione diretta esclude la finale per il terzo posto. Fino a 32 squadre possono affrontarsi una volta ciascuna in un girone.","ticketExample":"101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150","unavailable":"Impossibile caricare lo strumento di calcolo. Copia i dati inseriti e ricarica la pagina.","sample":["Anna","Leo","Ugo","Zoe","Luca","Alma","Alex","Mia","Lia","Piero","Eva","Teo"],"omitted":"Esclusi","ready":"In gara","invalid":"Biglietto non valido o fuori intervallo","allSkipped":"Non restano biglietti. Controlla le esclusioni.","labels":{"n":"Partecipanti","winners":"Vincitori","teams":"Squadre","rounds":"Numero di turni","cols":"Colonne","budget":"Tempo totale (min)","gap":"Cambio (min)","gapExtra":"Cambio (s)"},"destinations":{"draw":"Generatore di numeri casuali","wheel":"Ruota della fortuna con nomi","team":"Squadre casuali","seat":"Generatore di posti in classe","talk":"Sorteggio dell’ordine di presentazione con timer","cup":"Crea tabellone","league":"Crea girone","pair":"Crea il piano delle coppie"},"base":"/it/","rows":"File","empty":"Libero","unique":"Coppie diverse","bye":"Passaggio diretto","bracket":"Eliminazione diretta","league":"Girone all’italiana","matches":"Incontri","left":"{n} disponibili"}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
 <script defer src="/assets/js/ticket-range.js?v=b373307932"></script>
-<script defer src="/assets/js/chooser-plan.js?v=24e324820d"></script>
-<script defer src="/assets/js/pick-chooser.js?v=1e58ae29ed"></script><!--/practice-panel-->
-      <p>Ruota, estrazione numerica, ladder draw, generatore di squadre, lancio della moneta e dadi vanno scelti soprattutto in base a come dovrai spiegare il risultato, non solo in base alle funzioni disponibili.</p>
+<script defer src="/assets/js/chooser-plan.js?v=6673df62c2"></script>
+<script defer src="/assets/js/pick-chooser.js?v=b77ecc1468"></script><!--/practice-panel-->
+      <p id="ch-exclusion">Se mancano i numeri 4 e 8, lascia vuoto l’elenco, imposta 12 partecipanti e inserisci <bdi dir="ltr">4, 8</bdi> tra i numeri da escludere. Estraendo tre persone diverse tra le dieci rimaste, ciascuna ha il <bdi>30%</bdi> di probabilità di vincere.</p>
 
       <h2>Punti chiave</h2>
       <ul>
-        <li>La ruota è ideale quando la lista visibile deve far parte del processo.</li>
+        <li id="ch-wheel">Con <bdi dir="ltr">A, A, B, C</bdi> sulla ruota, la probabilità che esca A al primo giro è <bdi dir="ltr">2/4</bdi> contando i doppioni e <bdi dir="ltr">1/3</bdi> eliminandoli. Se sono due persone con lo stesso nome, usa <bdi dir="ltr">A1, A2</bdi> per dare a ciascuna una probabilità di <bdi dir="ltr">1/4</bdi>.</li>
         <li>Biglietti, posti e intervalli numerici si gestiscono meglio con un’estrazione di numeri.</li>
         <li>Se il punto è abbinare, bilanciare, decidere un 50:50 o seguire una regola di gioco, è meglio usare lo strumento dedicato.</li>
       </ul>
 
-      <h2>Come applicarlo in Randomly Pick</h2>
-      <p>Prima chiarisci che cosa dovrai spiegare dopo il sorteggio, poi apri lo strumento Randomly Pick più coerente con quella spiegazione.</p>
+      <h2 id="ch-dice">Estrarre un numero da 2 a 12 o lanciare due dadi?</h2>
+      <p>Con un biglietto per ogni numero da 2 a 12, il 7 e il 12 hanno ciascuno probabilità <bdi dir="ltr">1/11</bdi> di uscire. Distinguendo i due dadi, ci sono sei modi per ottenere 7 (<bdi dir="ltr">6/36</bdi>). Per ottenere 12 servono due sei (<bdi dir="ltr">1/36</bdi>). <a href="/it/dice/#outcome-lab">Calcolo della probabilità della somma dei dadi</a></p>
 
       <section class="guide-lab" data-lab="which-random-tool-to-use"><h2>Scegli in base allo scopo</h2><div class="lab-grid"><a href="/it/">Scegli chi parla dopo<span aria-hidden="true">→</span></a><a href="/it/luckydraw/">Estrai un numero di biglietto<span aria-hidden="true">→</span></a><a href="/it/number-wheel/">Estrai un numero con la ruota<span aria-hidden="true">→</span></a><a href="/it/yes-no-wheel/">Scegli tra sì e no<span aria-hidden="true">→</span></a><a href="/it/food-wheel/">Decidere cosa mangiare a pranzo<span aria-hidden="true">→</span></a><a href="/it/color-wheel/">Estrarre un colore per un disegno<span aria-hidden="true">→</span></a><a href="/it/ladder/">Assegna un compito a testa<span aria-hidden="true">→</span></a><a href="/it/team-generator/">Forma le squadre<span aria-hidden="true">→</span></a><a href="/it/coinflip/">Decidi chi inizia<span aria-hidden="true">→</span></a><a href="/it/dice/">Stabilisci di quante caselle avanzare<span aria-hidden="true">→</span></a></div><h3 id="quick-wheels" tabindex="-1">Idee per i pasti e giochi di gruppo</h3><p>Ogni lista si apre in una nuova scheda. Prima di girare la ruota, elimina i piatti che non puoi mangiare. Nei giochi, solo chi mima o disegna legge la proposta. Avvia il timer per nasconderla.</p><div class="lab-grid" data-quick-wheels><a href="/it/food-wheel/#set-2" target="_blank" rel="noopener"><span><bdi>12 idee per il pranzo</bdi><br><small><bdi>Pasta</bdi> · <bdi>Pizza</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/it/food-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>6 idee per la cena</bdi><br><small><bdi>Frittata</bdi> · <bdi>Pollo al forno</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/it/challenge-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>12 idee per il gioco dei mimi</bdi><br><small><bdi>Gonfiare un palloncino</bdi> · <bdi>Barattolo bloccato</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/it/challenge-wheel/#set-4" target="_blank" rel="noopener"><span><bdi>12 soggetti da disegnare e indovinare</bdi><br><small><bdi>Gatto sulla luna</bdi> · <bdi>Tazza con le ruote</bdi></small></span><span aria-hidden="true">↗</span></a></div></section>
       <script defer src="/assets/js/guide-examples.js"></script>

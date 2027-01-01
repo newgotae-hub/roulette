@@ -44,5 +44,10 @@
     el('explanation').open=true;
     render();
   });
+  // Only the fixed example from the number draw. No visitor data in the link.
+  if(location.hash==='#odds-30'&&inputs.every(field=>field.value===field.defaultValue)){
+    inputs[0].value='30';
+    inputs[1].value='1';
+  }
   render();
 })();

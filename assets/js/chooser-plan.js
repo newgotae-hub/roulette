@@ -13,7 +13,7 @@
   };
   const keys={draw:'rp:chooser:draw',wheel:'rp:chooser:wheel',team:'rp:chooser:team',pair:'rp:classroom-random-picker:teams',
     seat:'rp:seats',talk:'rp:presentation-order:teams',cup:'rp:bracket-maker:teams',league:'rp:round-robin:teams'};
-  const defaults={n:24,goal:'draw',winners:1,teams:4,cols:6,rounds:3,trio:false,budget:45,gap:0,gapExtra:0};
+  const defaults={n:12,goal:'draw',winners:1,teams:4,cols:6,rounds:3,trio:false,budget:45,gap:0,gapExtra:0};
   const valid=(x,min,max)=>Number.isSafeInteger(x)&&x>=min&&x<=max;
   function allowed({goal,n,trio,gap}){
     if(!goals.includes(goal))return {};
@@ -77,8 +77,10 @@
   // Keep the last issued number in the form. Only eligible tickets enter the draw.
   function pool(params,list,skip){
     if(params.goal!=='draw'||list.length||!skip.trim()||!valid(params.n,...limits.draw))return {params,list};
+    if(!tickets?.build)return {error:'unavailable'};
     const r=tickets.build({start:1,end:params.n,skip});
-    if(r.error)return {error:r.error,token:r.token};
+    // Keep arbitrary pasted cells out of the public result and live region.
+    if(r.error)return {error:r.error,token:/^\d{1,12}(?:[-~–—〜～]\d{1,12})?$/.test(r.token)?r.token:''};
     return {params:{...params,n:r.names.length},list:r.names,excluded:r.excluded};
   }
   return {defaults,goals,limits,allowed,inspect,prepare,pool};

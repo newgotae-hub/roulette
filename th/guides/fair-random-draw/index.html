@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="th_TH">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/th/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · เครื่องคำนวณโอกาสถูกรางวัลและกติกาจับฉลากที่เป็นธรรม">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/th/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · เครื่องคำนวณโอกาสถูกรางวัลและกติกาจับฉลากที่เป็นธรรม">
 <meta property="og:title" content="เครื่องคำนวณโอกาสถูกรางวัลและกติกาจับฉลากที่เป็นธรรม | Randomly Pick">
 <meta property="og:description" content="มีฉลากหลายใบไหม เปรียบเทียบโอกาสถูกรางวัลอย่างน้อยหนึ่งครั้งและจำนวนครั้งที่ต้องจับเพื่อให้ถึงเป้าหมาย ทั้งแบบใส่ฉลากคืนและไม่ใส่คืน">
 <meta property="og:url" content="https://randomly-pick.com/th/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/th/guides/">คู่มือที่เกี่ยวข้อง</a></p>
       <h1>เครื่องคำนวณโอกาสถูกรางวัลและกติกาจับฉลากที่เป็นธรรม</h1><!--practice-panel--><p class="gp-lead">มีฉลากหลายใบไหม เปรียบเทียบโอกาสถูกรางวัลอย่างน้อยหนึ่งครั้งและจำนวนครั้งที่ต้องจับเพื่อให้ถึงเป้าหมาย ทั้งแบบใส่ฉลากคืนและไม่ใส่คืน</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">ถูกอย่างน้อยหนึ่งครั้ง</h2><button id="odds-demo" type="button">ตัวอย่าง</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">ถูกอย่างน้อยหนึ่งครั้ง</h2><button id="odds-demo" type="button">ตัวอย่าง</button></div>
 <div id="odds-fields"><label>จำนวนฉลากทั้งหมด<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>ฉลากของคุณ<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>จำนวนครั้งที่จับ<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>กรอกจำนวนเต็ม ฉลากทั้งหมด 1–10,000 ใบ ฉลากของคุณตั้งแต่ 1 ใบถึงจำนวนทั้งหมด และจับ 1–100,000 ครั้ง</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/th/weighted-wheel/">วงล้อถ่วงน้ำหนัก ↗</a><a href="/th/luckydraw/">สุ่มตัวเลข ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">วิธีกำหนดกติกาจับฉลากที่เป็นธรรม</h2><!--/practice-panel-->
-      <p>ความรู้สึกว่ายุติธรรมมักเกิดจากการล็อกรายชื่อไว้ก่อน การประกาศกติกาการตัดสิทธิ์ และการมีบันทึกย้อนดูได้ มากกว่าการพึ่งปุ่มสุ่มเพียงอย่างเดียว</p>
+      <p id="odds-threshold">คุณมีสลาก 1 ใบจากทั้งหมด 30 ใบ ต้องจับกี่ครั้งจึงจะมีโอกาสถูกรางวัลอย่างน้อยหนึ่งครั้งถึง <bdi>50%</bdi> ถ้าไม่ใส่สลากคืน จับ 15 ครั้งก็พอ ถ้าใส่คืนทุกครั้ง โอกาสจะเพิ่มจาก <bdi>49.24%</bdi> เมื่อจับ 20 ครั้ง เป็น <bdi>50.93%</bdi> เมื่อจับ 21 ครั้ง</p>
 
       <h2>ประเด็นสำคัญ</h2>
       <ul>

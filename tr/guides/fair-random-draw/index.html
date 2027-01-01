@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="tr_TR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/tr/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/tr/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları">
 <meta property="og:title" content="Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları | Randomly Pick">
 <meta property="og:description" content="Birden çok biletiniz mi var? Çekilen bilet geri konduğunda veya ayrıldığında en az bir kez kazanma olasılığını ve hedef için gereken çekim sayısını karşılaştırın.">
 <meta property="og:url" content="https://randomly-pick.com/tr/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/tr/guides/">İlgili rehberler</a></p>
       <h1>Çekilişte kazanma olasılığı hesaplama ve adil çekiliş kuralları</h1><!--practice-panel--><p class="gp-lead">Birden çok biletiniz mi var? Çekilen bilet geri konduğunda veya ayrıldığında en az bir kez kazanma olasılığını ve hedef için gereken çekim sayısını karşılaştırın.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">En az bir kez kazanma</h2><button id="odds-demo" type="button">Örnek</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">En az bir kez kazanma</h2><button id="odds-demo" type="button">Örnek</button></div>
 <div id="odds-fields"><label>Toplam bilet<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Biletleriniz<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Çekim sayısı<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Tam sayı girin. Toplam bilet sayısı 1–10.000, sizin bilet sayınız 1 ile toplam arasında, çekim sayısı 1–100.000 olmalıdır.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/tr/weighted-wheel/">Ağırlıklı çark ↗</a><a href="/tr/luckydraw/">Rastgele sayı üretici ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Adil çekiliş kuralları nasıl belirlenir?</h2><!--/practice-panel-->
-      <p>Adillik hissi tek başına düğmeden değil; önceden sabitlenen listeden, duyurulan dışlama kurallarından ve sonradan gösterilebilen kayıtlardan gelir.</p>
+      <p id="odds-threshold">30 biletten biri sizin. En az bir kez kazanma şansınızın <bdi>%50</bdi> düzeyine ulaşması için kaç çekiliş gerekir? Çıkan bilet geri konmazsa 15 çekiliş yeter. Her seferinde geri konursa olasılık 20 çekilişte <bdi>%49,24</bdi>, 21 çekilişte <bdi>%50,93</bdi> olur.</p>
 
       <h2>Önemli noktalar</h2>
       <ul>

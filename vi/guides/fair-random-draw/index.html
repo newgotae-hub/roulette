@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="vi_VN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/vi/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Tính xác suất trúng thưởng và đặt quy tắc bốc thăm công bằng">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/vi/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Tính xác suất trúng thưởng và đặt quy tắc bốc thăm công bằng">
 <meta property="og:title" content="Tính xác suất trúng thưởng và đặt quy tắc bốc thăm công bằng | Randomly Pick">
 <meta property="og:description" content="Bạn có nhiều phiếu? So sánh xác suất trúng ít nhất một lần và số lượt cần để đạt mục tiêu khi bỏ riêng hoặc trả lại phiếu đã rút.">
 <meta property="og:url" content="https://randomly-pick.com/vi/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/vi/guides/">Hướng dẫn liên quan</a></p>
       <h1>Tính xác suất trúng thưởng và đặt quy tắc bốc thăm công bằng</h1><!--practice-panel--><p class="gp-lead">Bạn có nhiều phiếu? So sánh xác suất trúng ít nhất một lần và số lượt cần để đạt mục tiêu khi bỏ riêng hoặc trả lại phiếu đã rút.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">Trúng ít nhất một lần</h2><button id="odds-demo" type="button">Ví dụ</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">Trúng ít nhất một lần</h2><button id="odds-demo" type="button">Ví dụ</button></div>
 <div id="odds-fields"><label>Tổng số phiếu<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Phiếu của bạn<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Số lượt rút<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Nhập số nguyên. Tổng số phiếu từ 1 đến 10.000, số phiếu của bạn từ 1 đến tổng số và số lượt rút từ 1 đến 100.000.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/vi/weighted-wheel/">Vòng quay có trọng số ↗</a><a href="/vi/luckydraw/">Tạo số ngẫu nhiên ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Cách đặt quy tắc bốc thăm công bằng</h2><!--/practice-panel-->
-      <p>Cảm giác công bằng thường đến từ danh sách đã chốt, quy tắc loại trừ được công bố trước và hồ sơ có thể xem lại, chứ không chỉ từ nút bấm.</p>
+      <p id="odds-threshold">Bạn có một vé trong tổng số 30 vé. Cần rút bao nhiêu lần để xác suất trúng ít nhất một lần đạt <bdi>50%</bdi>? Nếu không bỏ vé đã rút vào lại, chỉ cần 15 lần. Nếu trả vé lại sau mỗi lần rút, xác suất tăng từ <bdi>49,24%</bdi> sau 20 lần lên <bdi>50,93%</bdi> sau 21 lần.</p>
 
       <h2>Điểm chính</h2>
       <ul>

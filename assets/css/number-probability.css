@@ -1,0 +1,5 @@
+.tc-probability{width:min(calc(100% - 32px),780px);margin:0 auto 32px;color:var(--tool-ink);font-size:15px;line-height:1.65;overflow-wrap:anywhere}
+.tc-probability p{margin:0}
+.tc-probability a{display:inline-flex;align-items:center;min-height:44px;color:#244b81;text-decoration:underline;text-underline-offset:4px;font-weight:600}
+.tc-probability a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+@media print{.tc-probability{display:none}}

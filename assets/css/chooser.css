@@ -29,10 +29,12 @@ html:lang(ko) h1{word-break:keep-all;text-wrap:balance}
 #ch-omit label{font-variant-numeric:tabular-nums}
 #ch-skip{font-size:16px;min-height:44px;margin-top:5px}
 #ch-skip[aria-invalid=true]{border-color:#a23c29}
-.ch-sources summary{font-weight:680;font-size:14px;color:var(--ch-accent);padding-block:10px}
+.ch-sources summary{min-height:44px;font-weight:680;font-size:14px;color:var(--ch-accent);padding-block:10px}
 .ch-sources summary b{margin-inline-start:8px}
 #ch-edit textarea{font-size:16px;margin-block:4px 10px}
-#choose .ch-tools{display:flex;align-items:center;flex-wrap:wrap;gap:7px}
+#choose .ch-tools{display:flex;align-items:center;flex-wrap:wrap;gap:8px}
+#choose .ch-tools button,#choose select{min-height:44px}
+#ch-dice + p a{display:flex;align-items:center;width:fit-content;min-height:44px}
 #ch-paste .rp-paste{display:inline-flex;align-items:center;gap:6px}
 #ch-paste .rp-paste svg{flex-shrink:0}
 #choose p{font-size:14px;line-height:1.6;color:#465d76;margin:10px 0 0}
@@ -66,7 +68,7 @@ html:lang(ko) h1{word-break:keep-all;text-wrap:balance}
   .ch-goals{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
   #choose legend{font-size:16px;margin-bottom:10px}
   #choose .ch-choice{min-height:44px;font-size:13px}
-  #choose .ch-field input{min-height:42px;font-size:18px}
+  #choose .ch-field input{min-height:44px;font-size:18px}
   .ch-sources{margin-top:10px;padding-top:1px}
   #ch-edit[open]{padding-bottom:10px}
   #ch-results .ch-major dd{font-size:24px}

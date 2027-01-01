@@ -23,11 +23,15 @@ function add(page,lang) {
   </div>
 </div><!--/ds-top-->`;
   const help=`<!--ds-help--><p id="ds-help">${esc(m.pair)}</p><p role="status" id="ds-notice"></p><!--/ds-help-->`;
-  const presets=[['eq',7,'='],['ge',10,'≥'],['eq',12,'=']].map(([op,value,sign])=>
-    `<button type="button" aria-controls="outcome-lab" data-op="${op}" data-sum="${value}" aria-label="${esc(odds.sum+' '+odds[op]+' '+num.format(value))}"><bdi dir="ltr">${sign} ${num.format(value)}</bdi></button>`).join('');
+  const presets=(n,items)=>items.map(([op,value,sign])=>
+    `<button type="button" aria-controls="outcome-lab" data-dice="${n}" data-op="${op}" data-sum="${value}" aria-label="${esc(n+'d6 · '+odds.sum+' '+odds[op]+' '+num.format(value))}"><bdi dir="ltr">${sign} ${num.format(value)}</bdi></button>`).join('');
   const lesson=`<!--ds-lesson--><section class="ds-lesson" dir="${lang==='ar'?'rtl':'ltr'}" aria-labelledby="ds-guide-title"><h2 id="dice-probability">${esc(intent.heading)}</h2>
 <p>${esc(intent.example)}</p>
-<div id="ds-sums" role="group" aria-labelledby="dice-probability"><span>${esc(odds.sum)} <bdi dir="ltr">(2d6)</bdi></span>${presets}</div>
+<div id="ds-sums">
+<div role="group" aria-label="2d6"><span>${esc(odds.sum)} <bdi dir="ltr">(2d6)</bdi></span>${presets(2,[['eq',7,'='],['ge',10,'≥'],['eq',12,'=']])}</div>
+<p>${esc(require('./dice-third.json')[lang])}</p>
+<div role="group" aria-label="3d6"><span>${esc(odds.sum)} <bdi dir="ltr">(3d6)</bdi></span>${presets(3,[['eq',10,'='],['ge',10,'≥']])}</div>
+</div>
 <h2 id="ds-guide-title">${esc(m.lesson)}</h2><p id="ds-description">${esc(m.example)}</p></section><!--/ds-lesson-->`;
   const controller=`<!--ds-roll--><script type="application/json" id="ds-copy">${json}</script>
   <script src="${asset('/assets/js/pick-workbook.js')}"></script>

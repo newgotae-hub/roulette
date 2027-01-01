@@ -2,7 +2,8 @@
 // Social previews are static. A crawler sees the public tool, not a user's
 // private options. Verify the published tags and their real image dimensions.
 const fs=require('node:fs'),assert=require('node:assert/strict');
-const {routes,languages,info,attach}=require('./tool-preview');
+const {routes,guideRoutes,languages,info,attach}=require('./tool-preview');
+const guideImages=new Map();
 const unique=new Set();
 function verify(page,lang,route){
   const {file,alt}=info(page,lang,route);
@@ -26,6 +27,12 @@ function verify(page,lang,route){
   assert.equal(png.readUInt32BE(16),1200);
   assert.equal(png.readUInt32BE(20),630);
   assert(png.toString('ascii',png.length-8,png.length-4)==='IEND');
+  // Different localized guide headings must not ship with the same rendered image.
+  if(guideRoutes.includes(route)){
+    const digest=require('node:crypto').createHash('sha256').update(png).digest('hex');
+    assert(!guideImages.has(digest),file+' duplicates '+guideImages.get(digest));
+    guideImages.set(digest,file);
+  }
   return url;
 }
 for(const lang of languages)for(const route of routes){

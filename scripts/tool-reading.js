@@ -20,7 +20,7 @@ function guideLinks(old, lang, addHub = false, tasks = []) {
   const hub = prefix(lang) + 'guides/';
   const links = new Map();
   for (const [, url, body] of old.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>([\s\S]*?)<\/a>/g)) {
-    if (!url.startsWith(hub) || url === hub + 'which-random-tool-to-use/#choose' || links.has(url)) continue;
+    if (!url.startsWith(hub) || ['#choose','#tickets-101'].some(hash=>url===hub+'which-random-tool-to-use/'+hash) || links.has(url)) continue;
     const label = (body.match(/<strong\b[^>]*>(.*?)<\/strong>/)?.[1] || body)
       .replace(/<[^>]*>/g, '').trim();
     if (label) links.set(url, label);

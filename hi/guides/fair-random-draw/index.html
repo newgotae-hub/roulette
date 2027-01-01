@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="hi_IN">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/hi/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/hi/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम">
 <meta property="og:title" content="ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम | Randomly Pick">
 <meta property="og:description" content="आपके पास कई टिकट हैं? टिकट वापस रखने और अलग करने पर कम से कम एक बार जीतने की संभावना और लक्ष्य तक पहुँचने के लिए ज़रूरी ड्रॉ की संख्या की तुलना करें।">
 <meta property="og:url" content="https://randomly-pick.com/hi/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/hi/guides/">संबंधित गाइड</a></p>
       <h1>ड्रॉ में जीत की संभावना का कैलकुलेटर और निष्पक्ष नियम</h1><!--practice-panel--><p class="gp-lead">आपके पास कई टिकट हैं? टिकट वापस रखने और अलग करने पर कम से कम एक बार जीतने की संभावना और लक्ष्य तक पहुँचने के लिए ज़रूरी ड्रॉ की संख्या की तुलना करें।</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">कम से कम एक जीत</h2><button id="odds-demo" type="button">उदाहरण</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">कम से कम एक जीत</h2><button id="odds-demo" type="button">उदाहरण</button></div>
 <div id="odds-fields"><label>कुल टिकट<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>आपके टिकट<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>ड्रॉ की संख्या<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>पूर्ण संख्याएँ लिखें। कुल टिकट 1 से 10,000, आपके टिकट 1 से कुल संख्या तक और ड्रॉ 1 से 1,00,000 तक हो सकते हैं।</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/hi/weighted-wheel/">भार वाला पहिया ↗</a><a href="/hi/luckydraw/">रैंडम नंबर जनरेटर ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">ड्रॉ के निष्पक्ष नियम कैसे तय करें</h2><!--/practice-panel-->
-      <p>निष्पक्षता की भावना केवल बटन से नहीं, बल्कि पहले से तय सूची, घोषित बहिष्करण नियम और बाद में दिखाए जा सकने वाले रिकॉर्ड से बनती है।</p>
+      <p id="odds-threshold">30 में से एक टिकट आपका है। कम से कम एक बार जीतने की संभावना <bdi>50%</bdi> तक पहुँचने के लिए कितने ड्रॉ चाहिए? निकाला हुआ टिकट वापस न रखें तो 15 ड्रॉ काफी हैं। हर बार वापस रखें तो 20 ड्रॉ के बाद संभावना <bdi>49.24%</bdi> और 21 के बाद <bdi>50.93%</bdi> होती है।</p>
 
       <h2>मुख्य बिंदु</h2>
       <ul>

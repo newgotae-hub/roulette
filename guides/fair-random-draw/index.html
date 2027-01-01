@@ -44,18 +44,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/ko/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · 응모권 당첨 확률 계산기와 공정한 추첨 방법">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/ko/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · 응모권 당첨 확률 계산기와 공정한 추첨 방법">
 <meta property="og:title" content="응모권 당첨 확률 계산기와 공정한 추첨 방법 | Randomly Pick">
 <meta property="og:description" content="응모권이 여러 장이라면 한 번이라도 당첨될 확률은 얼마일까요? 당첨된 표를 뺄 때와 다시 넣을 때의 확률과 목표 확률에 필요한 추첨 횟수를 비교해 보세요.">
 <meta property="og:url" content="https://randomly-pick.com/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/guides/">관련 가이드</a></p>
       <h1>응모권 당첨 확률 계산기와 공정한 추첨 방법</h1><!--practice-panel--><p class="gp-lead">응모권이 여러 장이라면 한 번이라도 당첨될 확률은 얼마일까요? 당첨된 표를 뺄 때와 다시 넣을 때의 확률과 목표 확률에 필요한 추첨 횟수를 비교해 보세요.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">한 번 이상 당첨</h2><button id="odds-demo" type="button">예시</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">한 번 이상 당첨</h2><button id="odds-demo" type="button">예시</button></div>
 <div id="odds-fields"><label>전체 응모권 수<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>내 응모권 수<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>추첨 횟수<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>전체 표는 1~10,000장, 내 표는 1장부터 전체 표 수까지, 추첨은 1~100,000회로 입력하세요. 정수만 쓸 수 있어요.</p>
 <div id="odds-result">
@@ -72,9 +81,9 @@
 <div class="odds-links"><a href="/weighted-wheel/">확률 룰렛 ↗</a><a href="/luckydraw/">랜덤 번호 추첨기 ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">추첨 규칙을 미리 정하는 법</h2><!--/practice-panel-->
-      <p>랜덤 추첨이 공정하게 보이려면 알고리즘만으로는 부족합니다. 참가자는 결과보다 먼저 운영 방식을 봅니다. 누가 포함됐는지, 누가 제외되는지, 같은 이름이 여러 번 들어간 것은 아닌지, 다시 돌릴 수 있는 조건이 무엇인지가 분명해야 신뢰가 생깁니다. 그래서 실제 행사나 커뮤니티 추첨에서는 “버튼을 누르기 전 준비”가 가장 중요합니다.</p>
+      <p id="odds-threshold">응모권 30장 중 내 표는 한 장입니다. 한 번이라도 당첨될 확률이 <bdi>50%</bdi> 이상이 되려면 몇 번 뽑아야 할까요? 당첨된 표를 빼는 방식은 15번이면 충분합니다. 매번 다시 넣으면 20번까지의 당첨 확률은 <bdi>49.24%</bdi>이고, 21번까지 뽑아야 <bdi>50.93%</bdi>로 절반을 넘습니다.</p>
 
       <h2>1. 명단을 먼저 확정해야 합니다</h2>
       <p>가장 흔한 실수는 추첨 직전까지 명단을 계속 수정하는 것입니다. 참가자가 보는 화면에서 명단이 계속 바뀌면 추첨 자체가 공정하더라도 신뢰를 잃기 쉽습니다. 추첨을 시작하기 전에 참가자 수와 이름 목록을 먼저 확정하고, 중복이나 오탈자를 모두 정리한 뒤 시작하는 편이 좋습니다.</p>

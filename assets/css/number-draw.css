@@ -1,4 +1,7 @@
 /* This stylesheet belongs to the number draw only. */
+#lotto-controls-panel :is(#tab-btn-basic,#tab-btn-custom) {
+  min-height:44px;align-self:stretch
+}
 #lotto-controls-panel #tab-basic.active {
   display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:13px 7px;
 }

@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="it_IT">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/it/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Calcolo delle probabilità di vincita e regole per un’estrazione equa">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/it/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Calcolo delle probabilità di vincita e regole per un’estrazione equa">
 <meta property="og:title" content="Calcolo delle probabilità di vincita e regole per un’estrazione equa | Randomly Pick">
 <meta property="og:description" content="Hai più biglietti? Confronta la probabilità di vincere almeno una volta e quante estrazioni servono per raggiungere l’obiettivo, con e senza reinserimento.">
 <meta property="og:url" content="https://randomly-pick.com/it/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/it/guides/">Guide correlate</a></p>
       <h1>Calcolo delle probabilità di vincita e regole per un’estrazione equa</h1><!--practice-panel--><p class="gp-lead">Hai più biglietti? Confronta la probabilità di vincere almeno una volta e quante estrazioni servono per raggiungere l’obiettivo, con e senza reinserimento.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">Almeno una vincita</h2><button id="odds-demo" type="button">Esempio</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">Almeno una vincita</h2><button id="odds-demo" type="button">Esempio</button></div>
 <div id="odds-fields"><label>Biglietti totali<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>I tuoi biglietti<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Estrazioni<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Usa numeri interi. Inserisci da 1 a 10.000 biglietti, da 1 al totale per i tuoi e da 1 a 100.000 estrazioni.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/it/weighted-wheel/">Ruota ponderata ↗</a><a href="/it/luckydraw/">Generatore di numeri casuali ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Come stabilire regole eque per l’estrazione</h2><!--/practice-panel-->
-      <p>La percezione di correttezza nasce più da una lista bloccata, da regole di esclusione dichiarate e da registri verificabili che dal pulsante in sé.</p>
+      <p id="odds-threshold">Hai un biglietto su 30. Quante estrazioni servono per raggiungere una probabilità del <bdi>50%</bdi> di vincere almeno una volta? Senza reinserimento ne bastano 15. Rimettendo ogni volta il biglietto nell’urna, si passa dal <bdi>49,24%</bdi> dopo 20 estrazioni al <bdi>50,93%</bdi> dopo 21.</p>
 
       <h2>Punti chiave</h2>
       <ul>

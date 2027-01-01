@@ -178,7 +178,16 @@
   function setupTickets(){
     const byId=id=>document.getElementById('ticket-'+id);
     const modal=byId('dialog'),open=byId('open'),apply=byId('apply');
-    if(!modal||!open||!window.PickTickets)return;
+    if(!modal||!open)return;
+    if(!window.PickTickets){
+      const message=document.getElementById('number-sets')?.dataset.unavailable;
+      if(message){
+        const notice=document.createElement('p');
+        notice.textContent=message;
+        open.replaceWith(notice);
+      }else open.hidden=true;
+      return;
+    }
     const history=byId('history'),warn=byId('warn'),first=byId('first'),paper=byId('print');
     const messages=JSON.parse(byId('errors').textContent);
     const fmt=new Intl.NumberFormat(state.locale).format;
@@ -195,7 +204,9 @@
       byId('ready').textContent=names?fmt(names.length)+' / '+fmt(data.size):'';
       byId('omitted').textContent=names?fmt(data.excluded+data.history):'';
       byId('error').hidden=!error;
-      byId('error').textContent=error?messages[error]+(token?' · '+token:''):'';
+      // Do not echo other spreadsheet columns in the public error message.
+      const numberOnly=/^\d{1,12}(?:[-~–—〜～]\d{1,12})?$/.test(token);
+      byId('error').textContent=error?messages[error]+(numberOnly?' · '+token:''):'';
       const show=names?.length>6?[...names.slice(0,3),'…',...names.slice(-2)]:names||[];
       byId('sample').textContent=show.join(' · ');
       byId('sample').hidden=!show.length;
@@ -1782,6 +1793,8 @@
     // Instant draws run to completion in one task. Keep the logical guard
     // but avoid building and measuring a transient empty result board.
     const instant=skip;
+    const trigger=document.activeElement;
+    const keyboard=[ui.btnDraw,ui.btnDrawMobile,ui.btnQuick].includes(trigger)&&trigger.matches(':focus-visible');
     state.currentResult = [];
     if(instant)state.drawing=true;
     else {
@@ -1857,6 +1870,18 @@
     renderSlots(state.currentResult);
     if(save.length)ui.historyList.scrollTop=0;
     if(instant && window.innerWidth<1024)ui.resultSlots.scrollIntoView({block:'nearest',behavior:'instant'});
+    // Disabling the trigger during animation drops keyboard focus. Leave it
+    // alone if the visitor moved to another control or skipped the animation.
+    const lostFocus=document.activeElement===document.body;
+    if(keyboard&&(instant||!state.quickMode)&&(lostFocus||document.activeElement===trigger)){
+      if(trigger.disabled){
+        const target=ui.problem.hidden?ui.resultSlots:ui.problemText;
+        target.tabIndex=-1;
+        target.focus();
+      }else if(lostFocus&&trigger.getClientRects().length){
+        trigger.focus({preventScroll:true});
+      }
+    }
     if (state.currentResult.length) document.dispatchEvent(new Event('rp:tool-result'));
   }
 

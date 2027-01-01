@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="es_ES">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/es/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Calculadora de probabilidades para rifas y sorteos justos">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/es/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Calculadora de probabilidades para rifas y sorteos justos">
 <meta property="og:title" content="Calculadora de probabilidades para rifas y sorteos justos | Randomly Pick">
 <meta property="og:description" content="¿Tienes varias papeletas? Compara la probabilidad de ganar al menos una vez y cuántas extracciones hacen falta para alcanzar tu objetivo, con y sin reposición.">
 <meta property="og:url" content="https://randomly-pick.com/es/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/es/guides/">Guías relacionadas</a></p>
       <h1>Calculadora de probabilidades para rifas y sorteos justos</h1><!--practice-panel--><p class="gp-lead">¿Tienes varias papeletas? Compara la probabilidad de ganar al menos una vez y cuántas extracciones hacen falta para alcanzar tu objetivo, con y sin reposición.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">Al menos un premio</h2><button id="odds-demo" type="button">Ejemplo</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">Al menos un premio</h2><button id="odds-demo" type="button">Ejemplo</button></div>
 <div id="odds-fields"><label>Papeletas en total<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Tus papeletas<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Extracciones<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Usa números enteros. Indica de 1 a 10.000 papeletas, entre 1 y el total para las tuyas y de 1 a 100.000 extracciones.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/es/weighted-wheel/">Ruleta con pesos ↗</a><a href="/es/luckydraw/">Generador de números aleatorios ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Cómo fijar las reglas de un sorteo justo</h2><!--/practice-panel-->
-      <p>La sensación de justicia depende más de una lista cerrada, reglas de exclusión anunciadas y registros verificables que del botón en sí.</p>
+      <p id="odds-threshold">Tienes uno de los 30 boletos. ¿Cuántas extracciones necesitas para tener al menos un <bdi>50 %</bdi> de probabilidad de ganar alguna vez? Sin reposición bastan 15. Si se devuelve cada boleto, la probabilidad pasa del <bdi>49,24 %</bdi> en 20 extracciones al <bdi>50,93 %</bdi> en 21.</p>
 
       <h2>Puntos clave</h2>
       <ul>

@@ -15,7 +15,7 @@ function guide(lang){
   const math=esc(t.math).replace(/1 − \(8\/10(?: × 7\/9 × 6\/8)?\)³?/g,s=>'<bdi dir="ltr">'+s+'</bdi>');
   return `<p class="gp-lead">${esc(t.intro)}</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">${esc(t.any)}</h2><button id="odds-demo" type="button">${esc(texts[lang].example)}</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">${esc(t.any)}</h2><button id="odds-demo" type="button">${esc(texts[lang].example)}</button></div>
 <div id="odds-fields">${field('total',10,MAX)}${field('mine',2,10)}${field('draws',3,MAX_DRAWS)}</div>
 <p id="odds-invalid" role="alert" hidden>${esc(t.invalid)}</p>
 <div id="odds-result">
@@ -35,4 +35,12 @@ function guide(lang){
 <script defer src="${asset('/assets/js/pick-odds.js')}"></script>
 <h2 class="odds-guide">${esc(t.guide)}</h2>`;
 }
-module.exports={guide,copy,style:'draw-odds'};
+function workedExample(page,lang){
+  const lead=/(<!--\/practice-panel-->\s*)(?:<p>[^<]+<\/p>|<p id="odds-threshold">[\s\S]*?<\/p>)(?=\s*<h2)/;
+  if(!lead.test(page))throw Error('Missing odds introduction '+lang);
+  const values={goal:0.5,low:compare(30,1,20).returned.any,high:compare(30,1,21).returned.any};
+  const fmt=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2});
+  const example=esc(require('./fair-threshold.json')[lang]).replace(/\{(\w+)\}/g,(_,k)=>'<bdi>'+fmt.format(values[k])+'</bdi>');
+  return page.replace(lead,(_,marker)=>marker+'<p id="odds-threshold">'+example+'</p>');
+}
+module.exports={guide,copy,workedExample,style:'draw-odds'};

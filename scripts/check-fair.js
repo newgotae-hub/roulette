@@ -67,6 +67,20 @@ for(const lang of require('./legal-shared').ALL_LOCALES){
   const route=prefix(lang)+'guides/';
   const html=fs.readFileSync('.'+route+'fair-random-draw/index.html','utf8');
   const list=fs.readFileSync('.'+route+'index.html','utf8');
+  const numbers=fs.readFileSync('.'+prefix(lang)+'luckydraw/index.html','utf8');
+  const note=numbers.match(/<div class="tc-probability"[^>]*>([\s\S]+?)<\/div>/)?.[1];
+  assert.ok(note&&note.includes('href="'+route+'fair-random-draw/#odds-30" target="_blank" rel="noopener"'),lang);
+  assert.ok(note.includes(esc(require('./wheel-design.json')[lang].openTab)),lang);
+  assert.ok(html.includes('id="odds-30"')&&numbers.includes(asset('/assets/css/number-probability.css')),lang);
+  const fmt=new Intl.NumberFormat(lang,{style:'percent',maximumFractionDigits:2});
+  const sample=html.match(/<p id="odds-threshold">([\s\S]*?)<\/p>/)?.[1];
+  assert.ok(sample&&['30','15','20','21'].every(v=>sample.includes(v)),lang);
+  assert.deepEqual([...sample.matchAll(/<bdi>([^<]+)<\/bdi>/g)].map(m=>m[1]),
+    [0.5,1-(29/30)**20,1-(29/30)**21].map(v=>fmt.format(v)),lang);
+  assert.equal(compare(30,1,3).removed.draws,15);
+  assert.equal(compare(30,1,3).returned.draws,21);
+  for(const p of [3/30,1-(29/30)**3])assert.ok(note.includes('<bdi>'+fmt.format(p)+'</bdi>'),lang);
+  assert.doesNotMatch(note,/\{[ab]\}|undefined|NaN/);
   const {title,intro}=copy[lang];
   for(const x of [esc(title),esc(intro)])assert.ok(html.includes(x)&&list.includes(x),lang+' '+x);
   assert.deepEqual(Object.keys(copy[lang]),Object.keys(copy.ko));

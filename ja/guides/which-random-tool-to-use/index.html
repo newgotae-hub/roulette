@@ -47,11 +47,20 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="ja_JP">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/ja/guides/which-random-tool-to-use.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · 9人以上のルーレット抽選と当選確率の計算">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/ja/guides/which-random-tool-to-use.png">
+<meta name="twitter:image:alt" content="Randomly Pick · 9人以上のルーレット抽選と当選確率の計算">
 <meta property="og:title" content="9人以上のルーレット抽選と当選確率の計算 | Randomly Pick">
 <meta property="og:description" content="名前を1行に1人ずつ貼り付けると、当選確率がわかります。12人から1人を選ぶ場合は約8.33％です。番号で抽選する場合は、欠番を除外できます。">
 <meta property="og:url" content="https://randomly-pick.com/ja/guides/which-random-tool-to-use/">
-<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=bbfb45cba9"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
+<!--sheet-deps--><link rel="stylesheet" href="/assets/css/pick-columns.css?v=9841f4ca96"><script defer src="/assets/js/pick-columns.js?v=c44ed335fb"></script><!--/sheet-deps--><!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/chooser.css?v=fba31a73da"><link rel="stylesheet" href="/assets/css/guide-wheel-links.css?v=4ca1c5fc3a"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
@@ -59,7 +68,7 @@
       <h1>9人以上のルーレット抽選と当選確率の計算</h1><!--practice-panel--><p class="gp-lead">名前を1行に1人ずつ貼り付けると、当選確率がわかります。12人から1人を選ぶ場合は約8.33％です。番号で抽選する場合は、欠番を除外できます。</p>
 <noscript><style>#choose{display:none}</style></noscript>
 <section id="choose" class="gp-box" dir="ltr" aria-labelledby="ch-legend" data-clarity-mask="true" inert>
-<fieldset><legend id="ch-legend">何をしますか？</legend><div class="ch-goals"><label class="ch-choice">
+<fieldset id="tickets-101"><legend id="ch-legend">何をしますか？</legend><div class="ch-goals"><label class="ch-choice">
 <input type="radio" name="ch-goal" value="draw" checked>
 <svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8h18v4H3zM5 12v9h14v-9M12 8v13M12 8C10 1 4 2 5 6c.5 2 3 2 7 2Zm0 0c2-7 8-6 7-2-.5 2-3 2-7 2Z"/></svg>
 <span>景品抽選</span></label>
@@ -88,18 +97,18 @@
 <div class="ch-fields">
 <label class="ch-field" for="ch-n">
 <span id="ch-n-label">参加人数</span>
-<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="24" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
+<input type="number" inputmode="numeric" id="ch-n" min="1" max="10000" step="1" value="12" required aria-labelledby="ch-n-label" aria-describedby="ch-n-limits">
 <small id="ch-n-limits" dir="ltr">1 – 10000</small></label><label class="ch-field" for="ch-winners" data-mode="draw">
 <span id="ch-winners-label">当選者数</span>
-<input type="number" inputmode="numeric" id="ch-winners" min="1" max="24" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
-<small id="ch-winners-limits" dir="ltr">1 – 24</small></label>
+<input type="number" inputmode="numeric" id="ch-winners" min="1" max="12" step="1" value="1" required aria-labelledby="ch-winners-label" aria-describedby="ch-winners-limits">
+<small id="ch-winners-limits" dir="ltr">1 – 12</small></label>
 <label class="ch-field" for="ch-teams" data-mode="team" hidden>
 <span id="ch-teams-label">チーム数</span>
 <input type="number" inputmode="numeric" id="ch-teams" min="2" max="12" step="1" value="4" required aria-labelledby="ch-teams-label" aria-describedby="ch-teams-limits">
 <small id="ch-teams-limits" dir="ltr">2 – 12</small></label><label class="ch-field" for="ch-rounds" data-mode="pair" hidden>
 <span id="ch-rounds-label">活動の回数</span>
-<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="23" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
-<small id="ch-rounds-limits" dir="ltr">1 – 23</small></label>
+<input type="number" inputmode="numeric" id="ch-rounds" min="1" max="11" step="1" value="3" required aria-labelledby="ch-rounds-label" aria-describedby="ch-rounds-limits">
+<small id="ch-rounds-limits" dir="ltr">1 – 11</small></label>
 <label class="ch-field" for="ch-cols" data-mode="seat" hidden>
 <span id="ch-cols-label">列</span>
 <input type="number" inputmode="numeric" id="ch-cols" min="1" max="10" step="1" value="6" required aria-labelledby="ch-cols-label" aria-describedby="ch-cols-limits">
@@ -119,7 +128,7 @@
 <div class="ch-sources">
 <button type="button" id="ch-sample" aria-controls="ch-edit">12人の例を試す</button>
 <details id="ch-omit"><summary id="ch-omit-label">除外する番号 <b id="ch-skipped" dir="ltr"></b></summary>
-<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 24</bdi></label>
+<label for="ch-skip"><bdi id="ch-range" dir="ltr">1 – 12</bdi></label>
 <textarea id="ch-skip" rows="1" dir="ltr" autocomplete="off" spellcheck="false" placeholder="4, 8-10" aria-labelledby="ch-omit-label ch-range" aria-describedby="ch-results"></textarea></details>
 <details id="ch-edit"><summary>Excelから貼り付け <b id="ch-total" dir="ltr"></b></summary>
 <textarea id="ch-list" dir="auto" rows="4" autocomplete="off" spellcheck="false" aria-label="名簿" placeholder="01&#10;02&#10;03"></textarea>
@@ -128,32 +137,32 @@
 </div>
 <div class="ch-output">
 <div id="ch-results" role="status" aria-atomic="true">
-<dl class="ch-draw"><div class="ch-major"><dt>1人の当選確率</dt><dd dir="ltr">4.167%</dd></div>
-<div><dt>当選者数</dt><dd dir="ltr">1 / 24</dd></div></dl>
-<p class="ch-summary">1番から24番までを使う</p></div>
+<dl class="ch-draw"><div class="ch-major"><dt>1人の当選確率</dt><dd dir="ltr">8.333%</dd></div>
+<div><dt>当選者数</dt><dd dir="ltr">1 / 12</dd></div></dl>
+<p class="ch-summary">1番から12番までを使う</p></div>
 <div id="ch-buttons" role="group" aria-label="この設定で始める"><button type="button" class="gp-primary" disabled><span>乱数生成・番号抽選</span><span aria-hidden="true">→</span></button><button type="button" disabled><span>ルーレット抽選 – 名簿からランダムに選ぶ</span><span aria-hidden="true">→</span></button></div>
-<p id="ch-tip">1人1口で、当選者は次の抽選から外します。 1人を選ぶなら、ルーレットで抽選の様子を見せることもできます。</p>
+<p id="ch-tip">1人1口で、当選者は次の抽選から外します。</p>
 <p id="ch-warning" role="alert" hidden></p>
 </div>
 </div>
 </section>
-<script type="application/json" id="ch-copy">{"goal":"何をしますか？","people":"参加人数","draw":"景品抽選","cup":"対戦表","num":"1番から{n}番までを使う","roster":"入力した名簿を使う","sizes":"チームごとの人数","chance":"1人の当選確率","pairCap":"同じペアにならない最大回数","talkTime":"1人あたりの発表時間","clock":"最低{n}分必要です。全体の時間を延ばすか、交代時間を短くしてください。","bad":"入力範囲を確認してください。","dup":"同じ名前は抽選時に1件になります。Excelの番号列を名前の前に付けて区別してください。","launch":"この設定で始める","trouble":"このタブで名簿を渡せませんでした。ブラウザのサイトデータ設定を確認してください。","single":"1人を選ぶなら、ルーレットで抽選の様子を見せることもできます。","noRepeat":"1人1口で、当選者は次の抽選から外します。","group":"チーム間の人数差は最大1人です。作成後に2人を入れ替えられます。","pairTip":"奇数の場合は交代で1人が見学するか、3人組を1組作れます。","chairs":"横1列の人数を指定します。次の画面で通路用の空席や固定席も選べます。","talkTip":"最後の発表後に交代時間は含めません。1人あたりの上限は90分です。","cupTip":"3位決定戦は含みません。1回総当たり戦は32チームまで対応しています。","sample":["太郎","花子","健太","美咲","翔太","葵","大輝","結衣","蓮","凛","湊","陽菜"],"omitted":"除外","ready":"抽選対象","invalid":"範囲外または無効な番号","allSkipped":"対象が残っていません。除外番号を確認してください。","labels":{"n":"参加人数","winners":"当選者数","teams":"チーム数","rounds":"活動の回数","cols":"列","budget":"全体の時間（分）","gap":"交代（分）","gapExtra":"交代（秒）"},"destinations":{"draw":"乱数生成・番号抽選","wheel":"ルーレット抽選 – 名簿からランダムに選ぶ","team":"ランダムチーム分け","seat":"教室の席替え・座席表作成","talk":"発表順決めと発表タイマー","cup":"対戦表を作る","league":"リーグ戦を作る","pair":"ペア表を作る"},"base":"/ja/","rows":"行","empty":"空席","unique":"異なるペア","bye":"不戦勝","bracket":"トーナメント","league":"総当たり戦","matches":"試合","left":"残り {n}"}</script>
+<script type="application/json" id="ch-copy">{"goal":"何をしますか？","people":"参加人数","draw":"景品抽選","cup":"対戦表","num":"1番から{n}番までを使う","roster":"入力した名簿を使う","sizes":"チームごとの人数","chance":"1人の当選確率","pairCap":"同じペアにならない最大回数","talkTime":"1人あたりの発表時間","clock":"最低{n}分必要です。全体の時間を延ばすか、交代時間を短くしてください。","bad":"入力範囲を確認してください。","dup":"同じ名前は抽選時に1件になります。Excelの番号列を名前の前に付けて区別してください。","launch":"この設定で始める","trouble":"このタブで名簿を渡せませんでした。ブラウザのサイトデータ設定を確認してください。","wheelLimit":"このガイドからルーレットに送れるのは、抽選対象が60人以下で当選者が1人の場合です。","noRepeat":"1人1口で、当選者は次の抽選から外します。","group":"チーム間の人数差は最大1人です。作成後に2人を入れ替えられます。","pairTip":"奇数の場合は交代で1人が見学するか、3人組を1組作れます。","chairs":"横1列の人数を指定します。次の画面で通路用の空席や固定席も選べます。","talkTip":"最後の発表後に交代時間は含めません。1人あたりの上限は90分です。","cupTip":"3位決定戦は含みません。1回総当たり戦は32チームまで対応しています。","ticketExample":"101\n102\n103\n104\n105\n106\n107\n108\n109\n110\n111\n112\n113\n114\n115\n116\n117\n118\n119\n121\n122\n123\n124\n125\n126\n127\n128\n129\n130\n131\n132\n133\n134\n136\n137\n138\n139\n140\n141\n142\n143\n144\n145\n146\n147\n148\n149\n150","unavailable":"番号の計算機能を読み込めませんでした。入力内容をコピーしてからページを再読み込みしてください。","sample":["太郎","花子","健太","美咲","翔太","葵","大輝","結衣","蓮","凛","湊","陽菜"],"omitted":"除外","ready":"抽選対象","invalid":"範囲外または無効な番号","allSkipped":"対象が残っていません。除外番号を確認してください。","labels":{"n":"参加人数","winners":"当選者数","teams":"チーム数","rounds":"活動の回数","cols":"列","budget":"全体の時間（分）","gap":"交代（分）","gapExtra":"交代（秒）"},"destinations":{"draw":"乱数生成・番号抽選","wheel":"ルーレット抽選 – 名簿からランダムに選ぶ","team":"ランダムチーム分け","seat":"教室の席替え・座席表作成","talk":"発表順決めと発表タイマー","cup":"対戦表を作る","league":"リーグ戦を作る","pair":"ペア表を作る"},"base":"/ja/","rows":"行","empty":"空席","unique":"異なるペア","bye":"不戦勝","bracket":"トーナメント","league":"総当たり戦","matches":"試合","left":"残り {n}"}</script>
 <script defer src="/assets/js/pick-paste.js?v=48cd3051e3"></script>
 <script defer src="/assets/js/partner-plan.js?v=a3163b524a"></script>
 <script defer src="/assets/js/ticket-range.js?v=b373307932"></script>
-<script defer src="/assets/js/chooser-plan.js?v=24e324820d"></script>
-<script defer src="/assets/js/pick-chooser.js?v=1e58ae29ed"></script><!--/practice-panel-->
-      <p>ルーレット、番号抽選、あみだくじ、チーム分け、コイントス、サイコロは、機能一覧よりも結果の説明方法で選ぶ方が実運用では失敗しにくくなります。</p>
+<script defer src="/assets/js/chooser-plan.js?v=6673df62c2"></script>
+<script defer src="/assets/js/pick-chooser.js?v=b77ecc1468"></script><!--/practice-panel-->
+      <p id="ch-exclusion">12人のうち4番と8番が欠席なら、名簿は空欄にし、人数を12にして除外する番号に<bdi dir="ltr">4, 8</bdi>と入力します。残り10人から重複なしで3人を選ぶと、1人あたりの当選確率は<bdi>30%</bdi>です。</p>
 
       <h2>確認ポイント</h2>
       <ul>
-        <li>名簿そのものを見せたいときはルーレットが向いています。</li>
+        <li id="ch-wheel">ルーレットに<bdi dir="ltr">A, A, B, C</bdi>を入れると、初回にAが当たる確率は重複を認めると<bdi dir="ltr">2/4</bdi>、除くと<bdi dir="ltr">1/3</bdi>です。同名の2人なら<bdi dir="ltr">A1, A2</bdi>と区別すると、各自の確率は<bdi dir="ltr">1/4</bdi>になります。</li>
         <li>チケット番号や座席番号のような数値結果は番号抽選の方が整理しやすいです。</li>
         <li>対応付け、バランス調整、二択、ゲーム判定が目的なら別の専用ツールを選ぶ方が自然です。</li>
       </ul>
 
-      <h2>Randomly Pick で使う時の見方</h2>
-      <p>抽選後に何をどう説明する必要があるかを先に決め、その説明に合う Randomly Pick のツールを開くと運営がぶれません。</p>
+      <h2 id="ch-dice">2〜12の番号抽選とサイコロ2個の違いは？</h2>
+      <p>2〜12の番号札を1枚ずつ用意すると、7も12も引く確率はそれぞれ<bdi dir="ltr">1/11</bdi>です。サイコロ2個を区別すると、合計7は6通り（<bdi dir="ltr">6/36</bdi>）、合計12は両方が6の1通り（<bdi dir="ltr">1/36</bdi>）です。 <a href="/ja/dice/#outcome-lab">サイコロの合計確率計算機</a></p>
 
       <section class="guide-lab" data-lab="which-random-tool-to-use"><h2>目的から選ぶ</h2><div class="lab-grid"><a href="/ja/">次の発表者を選ぶ<span aria-hidden="true">→</span></a><a href="/ja/luckydraw/">抽選券の番号を引く<span aria-hidden="true">→</span></a><a href="/ja/number-wheel/">ルーレットで番号を1つ選ぶ<span aria-hidden="true">→</span></a><a href="/ja/yes-no-wheel/">はい・いいえを決める<span aria-hidden="true">→</span></a><a href="/ja/food-wheel/">今日のランチを決める<span aria-hidden="true">→</span></a><a href="/ja/color-wheel/">絵に使う色を1色選ぶ<span aria-hidden="true">→</span></a><a href="/ja/ladder/">一人ずつ係を割り当てる<span aria-hidden="true">→</span></a><a href="/ja/team-generator/">班に分ける<span aria-hidden="true">→</span></a><a href="/ja/coinflip/">先攻を決める<span aria-hidden="true">→</span></a><a href="/ja/dice/">進むマス数を決める<span aria-hidden="true">→</span></a></div><h3 id="quick-wheels" tabindex="-1">献立ルーレットとパーティーゲーム</h3><p>リストは新しいタブで開きます。食べられないものは回す前に削除しましょう。ゲームでは出題者だけがお題を見て、タイマーを押すとお題が隠れます。</p><div class="lab-grid" data-quick-wheels><a href="/ja/food-wheel/#set-2" target="_blank" rel="noopener"><span><bdi>お昼ご飯の候補12品</bdi><br><small><bdi>カレー</bdi> · <bdi>ラーメン</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/ja/food-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>晩ご飯の候補6品</bdi><br><small><bdi>焼き魚</bdi> · <bdi>肉じゃが</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/ja/challenge-wheel/#set-3" target="_blank" rel="noopener"><span><bdi>ジェスチャーゲームのお題12選</bdi><br><small><bdi>風船を膨らます</bdi> · <bdi>開かない瓶</bdi></small></span><span aria-hidden="true">↗</span></a><a href="/ja/challenge-wheel/#set-4" target="_blank" rel="noopener"><span><bdi>お絵かきクイズのお題12選</bdi><br><small><bdi>月にいる猫</bdi> · <bdi>車輪のついたカップ</bdi></small></span><span aria-hidden="true">↗</span></a></div></section>
       <script defer src="/assets/js/guide-examples.js"></script>

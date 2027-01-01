@@ -25,7 +25,14 @@ for(const lang of languages){
   const meal=fs.readFileSync('.'+base+'food-wheel/index.html','utf8');
   assert.ok(!meal.includes('<!--start-mobilequick')&&!meal.includes('mobile-wheel-start.'),lang+' specialty wheel stays independent');
   assert.deepEqual(JSON.parse(home.match(/id="rp-copy">([^<]+)</)[1]).dial.sample,demo.names);
-  assert.ok(home.includes('href="'+base+'food-wheel/#set-2" target="_blank" rel="noopener"'));
+  const mealSets=require('./wheel-catalog').datasets(lang).find(w=>w.slug==='food-wheel');
+  const mealLabels=require('./guide-quick-wheels.json')[lang];
+  const homeLinks=home.split('<!--start-links-->')[1].split('<!--/start-links-->')[0];
+  for(const [index,label,count] of [[2,mealLabels[2],12],[3,mealLabels[3],6],[4,mealSets.titles[4],18]]){
+    assert.equal(new Set(mealSets.sets[index]).size,count,lang);
+    assert.ok(homeLinks.includes('href="'+base+'food-wheel/#set-'+index+'" target="_blank" rel="noopener">'+esc(label)+'</a>'),lang);
+  }
+  assert.deepEqual(mealSets.sets[4],[...mealSets.sets[2],...mealSets.sets[3]],lang);
   for(const part of [esc(demo.heading),asset('/assets/css/mobile-wheel-start.css'),asset('/assets/js/mobile-wheel-start.js'),esc(t.save),esc(t.saved),asset('/assets/js/home-shelf.js')])assert.ok(home.includes(part),lang+' '+part);
   for(const [page,limits] of [[home,[10,30,100]],[numbers,[45]]]){
     const block=page.split('<!--start-links-->')[1].split('<!--/start-links-->')[0];

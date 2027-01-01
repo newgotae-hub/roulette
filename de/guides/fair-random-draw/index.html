@@ -47,18 +47,27 @@
   <link rel="stylesheet" href="/assets/css/pick-font.css">
   <link rel="stylesheet" href="/assets/css/pick-core.css?v=d01f6d8bbf">
   <link rel="stylesheet" href="/assets/css/guide-examples.css">
-<meta property="og:image" content="https://randomly-pick.com/og/rp.png">
+<meta property="og:locale" content="de_DE">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:image" content="https://randomly-pick.com/og/tools/de/guides/fair-random-draw.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Randomly Pick · Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://randomly-pick.com/og/tools/de/guides/fair-random-draw.png">
+<meta name="twitter:image:alt" content="Randomly Pick · Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen">
 <meta property="og:title" content="Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen | Randomly Pick">
 <meta property="og:description" content="Sie haben mehrere Lose? Vergleichen Sie die Chance auf mindestens einen Gewinn und die nötige Zahl der Ziehungen für Ihr Ziel, mit und ohne Zurücklegen.">
 <meta property="og:url" content="https://randomly-pick.com/de/guides/fair-random-draw/">
-<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=7c5fa2ce9c"><!--/practice-style--></head>
+<!--practice-style--><link rel="stylesheet" href="/assets/css/guide-practice.css?v=aab27d6a37"><link rel="stylesheet" href="/assets/css/draw-odds.css?v=ed3f6ae468"><!--/practice-style--></head>
 <body data-rp-page="guides">
   <main>
     <article>
       <p class="meta"><a href="/de/guides/">Relevante Leitfäden</a></p>
       <h1>Gewinnchancen bei einer Verlosung berechnen und Regeln festlegen</h1><!--practice-panel--><p class="gp-lead">Sie haben mehrere Lose? Vergleichen Sie die Chance auf mindestens einen Gewinn und die nötige Zahl der Ziehungen für Ihr Ziel, mit und ohne Zurücklegen.</p>
 <section id="odds" class="gp-box" data-clarity-mask="true" aria-labelledby="odds-heading">
-<div class="gp-bar"><h2 id="odds-heading">Mindestens ein Gewinn</h2><button id="odds-demo" type="button">Beispiel</button></div>
+<div class="gp-bar" id="odds-30"><h2 id="odds-heading">Mindestens ein Gewinn</h2><button id="odds-demo" type="button">Beispiel</button></div>
 <div id="odds-fields"><label>Lose insgesamt<input type="number" id="odds-total" value="10" min="1" max="10000" step="1" inputmode="numeric" required></label><label>Ihre Lose<input type="number" id="odds-mine" value="2" min="1" max="10" step="1" inputmode="numeric" required></label><label>Ziehungen<input type="number" id="odds-draws" value="3" min="1" max="100000" step="1" inputmode="numeric" required></label></div>
 <p id="odds-invalid" role="alert" hidden>Geben Sie ganze Zahlen ein. Insgesamt 1 bis 10.000 Lose, davon mindestens eines für Sie, und 1 bis 100.000 Ziehungen.</p>
 <div id="odds-result">
@@ -75,9 +84,9 @@
 <div class="odds-links"><a href="/de/weighted-wheel/">Gewichtetes Rad ↗</a><a href="/de/luckydraw/">Zufallszahlengenerator ↗</a></div>
 </section>
 <script defer src="/assets/js/draw-odds.js?v=d833367b5e"></script>
-<script defer src="/assets/js/pick-odds.js?v=82e9090322"></script>
+<script defer src="/assets/js/pick-odds.js?v=6907713c86"></script>
 <h2 class="odds-guide">Faire Regeln für eine Verlosung festlegen</h2><!--/practice-panel-->
-      <p>Fairness entsteht meist durch eine fixierte Liste, vorab erklärte Ausschlussregeln und nachprüfbare Aufzeichnungen, nicht durch den Button allein.</p>
+      <p id="odds-threshold">Dir gehört eines von 30 Losen. Wie viele Ziehungen brauchst du, um mit mindestens <bdi>50 %</bdi> Wahrscheinlichkeit wenigstens einmal zu gewinnen? Ohne Zurücklegen reichen 15. Mit Zurücklegen steigt die Chance von <bdi>49,24 %</bdi> nach 20 Ziehungen auf <bdi>50,93 %</bdi> nach 21.</p>
 
       <h2>Wichtige Punkte</h2>
       <ul>

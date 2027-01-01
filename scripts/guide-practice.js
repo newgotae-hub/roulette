@@ -43,7 +43,9 @@ function enhance(html,lang,topic){
     .replace('</head>',()=>styles+'</head>')
     .replace(/<h1>[^<]*<\/h1>/,()=>'<h1>'+title+'</h1>'+section);
   if(!page.includes('<!--practice-panel-->'))throw Error('Guide marker missing '+lang+' '+topic);
-  return page;
+  const result=tools[topic].workedExample?.(page,lang)??page;
+  const previews=require('./tool-preview'),route='guides/'+topic;
+  return previews.guideRoutes.includes(route)?previews.attach(result,lang,route):result;
 }
 if(require.main===module){
   let changed=0,tested=0;

@@ -34,4 +34,10 @@
 #number-sets textarea{resize:vertical}
 #ns-manual{display:block;margin-top:8px}
 @media(max-width:620px){#number-sets .ns-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#number-sets #ns-draw{width:100%}#ns-rows div span{width:max(calc(var(--ns-digits) + 1ch),13.5%)}}
-@media print{#ns-jump,#ns-form,#ns-result .ns-actions,#ns-manual{display:none}#ns-rows li{break-inside:avoid}}
+@media print{
+  /* The screen tutorial describes a 6/45 example, not the completed batch. */
+  #ns-jump,#ns-form,#ns-result .ns-actions,#ns-manual,#number-sets>p{display:none}
+  #number-sets:has(>#ns-result[hidden]){display:none}
+  #number-sets :is(h2,#ns-summary,#ns-rules){break-after:avoid}
+  #ns-rows li{break-inside:avoid}
+}

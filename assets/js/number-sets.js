@@ -4,16 +4,23 @@
   else factory(window.PickTickets).connect(document,window);
 })(function(tickets){
   'use strict';
-  function positive(value){
-    const digits=String(value).trim().replace(/[٠-٩۰-۹०-९๐-๙０-９]/g,c=>{
+  function digitsOf(value){
+    return String(value).trim().replace(/[٠-٩۰-۹०-९๐-๙０-９]/g,c=>{
       const n=c.charCodeAt(0);
       return String(n-[0x660,0x6f0,0x966,0xe50,0xff10].find(b=>n>=b&&n<b+10));
     });
+  }
+  function positive(value){
+    const digits=digitsOf(value);
     return /^\d+$/.test(digits)&&+digits>0&&+digits<=20?+digits:0;
   }
   function prepare({first,last,skip,per,sets,unique}){
     const pool=tickets.build({start:first,end:last,skip});
     if(pool.error){
+      // Only echo a ticket number or interval, never other pasted cell contents.
+      if(pool.error==='invalid'&&/^\d{1,12}(?:[-~–—〜～]\d{1,12})?$/.test(pool.token)){
+        return {error:'invalid',field:'skip',ticket:pool.token};
+      }
       if(['invalid','empty'].includes(pool.error))return {error:pool.error,field:'skip'};
       const badStart=pool.error==='bounds'&&tickets.build({start:first,end:first}).error;
       return {error:pool.error,field:badStart?'first':'last'};
@@ -22,7 +29,11 @@
     if(!per||!sets)return {error:'count',field:per?'sets':'per'};
     const need=unique?per*sets:per;
     if(need>pool.names.length)return {error:'short',field:unique?'sets':'per',need,left:pool.names.length};
-    return {names:pool.names,per,sets,unique};
+    // Keep the requested range even when the first or last ticket was excluded.
+    const start=digitsOf(first),end=digitsOf(last);
+    const width=Math.max(/^0./.test(start)?start.length:1,/^0./.test(end)?end.length:1);
+    const range=start.padStart(width,'0')+'–'+end.padStart(width,'0');
+    return {names:pool.names,per,sets,unique,range,excluded:pool.excluded};
   }
   function draw(plan,index){
     if(plan.error)throw new Error('Invalid range');
@@ -37,6 +48,12 @@
     const root=doc.getElementById('number-sets');
     if(!root)return;
     const el=k=>doc.getElementById('ns-'+k),form=el('form'),labels=root.dataset;
+    if(!tickets?.build||!tickets?.take||!win.RLTRandom?.index){
+      form.onsubmit=e=>e.preventDefault();
+      for(const control of form.elements)control.disabled=true;
+      el('error').textContent=labels.unavailable;
+      return;
+    }
     const manual=el('manual'),box=manual.querySelector('textarea');
     const fmt=new Intl.NumberFormat(doc.documentElement.lang,{useGrouping:false}).format;
     const keys=['first','last','per','sets','skip'];
@@ -70,6 +87,11 @@
         if(plan.field==='skip')form.querySelector('details').open=true;
         const message=plan.error==='count'?field.parentElement.textContent:labels[plan.error];
         el('error').textContent=plan.error==='short'?message.replace('{need}',fmt(plan.need)).replace('{left}',fmt(plan.left)):message;
+        if(plan.ticket){
+          const ticket=doc.createElement('bdi');
+          ticket.dir='ltr';ticket.textContent=plan.ticket;
+          el('error').append(' · ',ticket);
+        }
         field.setAttribute('aria-invalid','true');field.setAttribute('aria-describedby',plan.field==='skip'?'ns-error ns-hint':'ns-error');field.focus();
         return;
       }
@@ -87,7 +109,11 @@
         }
         return line;
       }));
-      el('conditions').textContent=plan.names[0]+'–'+plan.names.at(-1)+' · '+fmt(plan.per)+' × '+fmt(plan.sets);
+      el('conditions').textContent=plan.range+' · '+fmt(plan.per)+' × '+fmt(plan.sets);
+      // Preserve the rules of these results when the next batch is being edited.
+      el('rules').textContent=labels.eligible.replace('{n}',fmt(plan.names.length))+
+        (plan.excluded?' · '+labels.omitted+' '+fmt(plan.excluded):'')+
+        ' · '+(plan.unique?labels.distinct:labels.repeat);
       el('result').hidden=false;el('summary').focus();
       doc.dispatchEvent(new win.Event('rp:tool-result'));
     };

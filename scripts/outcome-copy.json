@@ -20,7 +20,8 @@
     "compare": "같은 개수로 이 페이지에서 직접 실행한 결과만 비교해요. 막대를 누르면 그 값이 정확히 나올 확률을 볼 수 있어요. 횟수가 적으면 실제 비율과 이론 확률이 크게 다를 수 있습니다.",
     "hits": "조건에 맞는 경우",
     "total": "전체 경우",
-    "trials": "실행 횟수"
+    "trials": "실행 횟수",
+    "observedDice": "실제 기록 · 고정 없이 굴린 경우만"
   },
   "en": {
     "dice": "Dice sum probability calculator",
@@ -43,7 +44,8 @@
     "compare": "Only trials on this page with the same count are compared. Pick a bar to see the probability of that exact value. A short run can differ considerably from the theoretical probability.",
     "hits": "Matching outcomes",
     "total": "Possible outcomes",
-    "trials": "Trials"
+    "trials": "Trials",
+    "observedDice": "Observed rolls without held dice"
   },
   "ja": {
     "dice": "サイコロの合計確率計算機",
@@ -66,7 +68,8 @@
     "compare": "このページで同じ個数を使った記録だけを比較します。棒を押すとその値になる確率が分かります。試行回数が少ないと実際の割合は理論値と大きく異なることがあります。",
     "hits": "条件に合う場合の数",
     "total": "すべての場合の数",
-    "trials": "試行回数"
+    "trials": "試行回数",
+    "observedDice": "実測値（固定なし）"
   },
   "zh-cn": {
     "dice": "骰子点数之和概率计算器",
@@ -89,7 +92,8 @@
     "compare": "只比较本页上数量相同的实际记录。点击柱形图中的一根柱子可查看恰好出现该值的概率。试验次数较少时，实际比例可能和理论概率差别很大。",
     "hits": "符合条件的结果数",
     "total": "所有可能结果数",
-    "trials": "试验次数"
+    "trials": "试验次数",
+    "observedDice": "实测记录（未锁定骰子）"
   },
   "zh-tw": {
     "dice": "骰子點數總和機率計算機",
@@ -112,7 +116,8 @@
     "compare": "只比較在本頁使用相同數量的實際紀錄。點選長條圖上的一根長條可查看剛好出現該數值的機率。試驗次數少時，實際比例可能跟理論機率差很多。",
     "hits": "符合條件的結果數",
     "total": "所有可能結果數",
-    "trials": "試驗次數"
+    "trials": "試驗次數",
+    "observedDice": "實測紀錄（未鎖定骰子）"
   },
   "es": {
     "dice": "Calculadora de probabilidades de dados",
@@ -135,7 +140,8 @@
     "compare": "Solo se comparan las tiradas de esta página con la misma cantidad. Elige una barra para ver la probabilidad de ese valor exacto. Con pocas tiradas, el resultado puede alejarse bastante de la teoría.",
     "hits": "Casos favorables",
     "total": "Casos posibles",
-    "trials": "Intentos"
+    "trials": "Intentos",
+    "observedDice": "Tiradas sin dados bloqueados"
   },
   "fr": {
     "dice": "Calcul de probabilité de la somme des dés",
@@ -158,7 +164,8 @@
     "compare": "Seuls les lancers de cette page avec le même nombre sont comparés. Sélectionnez une barre pour lire la probabilité de la valeur exacte. Sur une courte série, la fréquence peut s’écarter nettement de la théorie.",
     "hits": "Cas favorables",
     "total": "Cas possibles",
-    "trials": "Essais"
+    "trials": "Essais",
+    "observedDice": "Lancers sans dés bloqués"
   },
   "pt-br": {
     "dice": "Calculadora de probabilidade da soma dos dados",
@@ -181,7 +188,8 @@
     "compare": "Só entram na comparação as jogadas desta página com a mesma quantidade. Toque em uma barra para ver a chance daquele valor exato. Poucas jogadas podem dar resultados bem diferentes da teoria.",
     "hits": "Casos favoráveis",
     "total": "Casos possíveis",
-    "trials": "Tentativas"
+    "trials": "Tentativas",
+    "observedDice": "Jogadas sem dados travados"
   },
   "de": {
     "dice": "Wahrscheinlichkeit der Augensumme berechnen",
@@ -204,7 +212,8 @@
     "compare": "Verglichen werden nur Würfe auf dieser Seite mit derselben Anzahl. Wähle einen Balken für die Wahrscheinlichkeit des genauen Werts. Bei wenigen Versuchen kann das Ergebnis stark von der Theorie abweichen.",
     "hits": "Günstige Ergebnisse",
     "total": "Mögliche Ergebnisse",
-    "trials": "Versuche"
+    "trials": "Versuche",
+    "observedDice": "Würfe ohne fixierte Würfel"
   },
   "it": {
     "dice": "Calcolo della probabilità della somma dei dadi",
@@ -227,7 +236,8 @@
     "compare": "Il confronto considera solo i lanci di questa pagina con la stessa quantità. Seleziona una barra per la probabilità del valore esatto. Su pochi lanci i risultati possono discostarsi molto dalla teoria.",
     "hits": "Casi favorevoli",
     "total": "Casi possibili",
-    "trials": "Prove"
+    "trials": "Prove",
+    "observedDice": "Lanci senza dadi bloccati"
   },
   "nl": {
     "dice": "Kans op een som met dobbelstenen",
@@ -250,7 +260,8 @@
     "compare": "Je vergelijkt alleen worpen op deze pagina met hetzelfde aantal. Kies een staaf voor de kans op precies die waarde. Bij weinig worpen kan de uitkomst flink afwijken van de theorie.",
     "hits": "Gunstige uitkomsten",
     "total": "Mogelijke uitkomsten",
-    "trials": "Pogingen"
+    "trials": "Pogingen",
+    "observedDice": "Worpen zonder vastgezette dobbelstenen"
   },
   "ru": {
     "dice": "Вероятность суммы очков на кубиках",
@@ -273,7 +284,8 @@
     "compare": "Сравниваются только броски на этой странице при том же количестве. Нажмите на столбец, чтобы узнать вероятность точного значения. При небольшом числе бросков результат может заметно отличаться от теории.",
     "hits": "Подходящие исходы",
     "total": "Все исходы",
-    "trials": "Число опытов"
+    "trials": "Число опытов",
+    "observedDice": "Броски без фиксации кубиков"
   },
   "hi": {
     "dice": "पासों के योग की संभावना कैलकुलेटर",
@@ -296,7 +308,8 @@
     "compare": "इस पेज पर एक ही संख्या के साथ किए गए प्रयासों की तुलना होती है। कोई पट्टी चुनकर उस मान की संभावना देखें। कम प्रयासों में वास्तविक अनुपात सैद्धांतिक संभावना से काफ़ी अलग हो सकता है।",
     "hits": "अनुकूल नतीजे",
     "total": "कुल संभावित नतीजे",
-    "trials": "प्रयोगों की संख्या"
+    "trials": "प्रयोगों की संख्या",
+    "observedDice": "बिना पासे रोके किए गए रोल"
   },
   "ar": {
     "dice": "حاسبة احتمال مجموع النرد",
@@ -319,7 +332,8 @@
     "compare": "تقتصر المقارنة على الرميات في هذه الصفحة بالعدد نفسه. اختر عمودًا لعرض احتمال القيمة المحددة. قد تختلف النسبة الفعلية كثيرًا عن النظرية عندما تكون الرميات قليلة.",
     "hits": "النتائج الموافقة",
     "total": "جميع النتائج الممكنة",
-    "trials": "عدد المحاولات"
+    "trials": "عدد المحاولات",
+    "observedDice": "الرميات دون تثبيت أي نرد"
   },
   "id": {
     "dice": "Kalkulator peluang jumlah mata dadu",
@@ -342,7 +356,8 @@
     "compare": "Perbandingan hanya memakai percobaan di halaman ini dengan jumlah yang sama. Pilih batang untuk melihat peluang nilai tepatnya. Hasil dari sedikit percobaan bisa jauh berbeda dari teori.",
     "hits": "Hasil yang sesuai",
     "total": "Semua hasil yang mungkin",
-    "trials": "Jumlah percobaan"
+    "trials": "Jumlah percobaan",
+    "observedDice": "Lemparan tanpa dadu terkunci"
   },
   "tr": {
     "dice": "Zar toplamı olasılık hesaplayıcı",
@@ -365,7 +380,8 @@
     "compare": "Yalnızca bu sayfada aynı sayıda zar veya parayla yapılan atışlar karşılaştırılır. Tam değerin olasılığı için bir sütun seçin. Az sayıda atışta sonuç teoriden çok farklı olabilir.",
     "hits": "Uygun sonuçlar",
     "total": "Tüm olası sonuçlar",
-    "trials": "Deneme sayısı"
+    "trials": "Deneme sayısı",
+    "observedDice": "Zar sabitlenmeden yapılan atışlar"
   },
   "vi": {
     "dice": "Tính xác suất tổng điểm xúc xắc",
@@ -388,7 +404,8 @@
     "compare": "Chỉ so sánh các lượt trên trang này có cùng số lượng. Chọn một cột để xem xác suất của đúng giá trị đó. Khi thử ít lần, kết quả có thể khác nhiều so với lý thuyết.",
     "hits": "Số trường hợp thuận lợi",
     "total": "Tổng số trường hợp",
-    "trials": "Số lần thử"
+    "trials": "Số lần thử",
+    "observedDice": "Lượt gieo không giữ xúc xắc"
   },
   "th": {
     "dice": "คำนวณความน่าจะเป็นของผลรวมลูกเต๋า 6 หน้า",
@@ -411,6 +428,7 @@
     "compare": "เปรียบเทียบเฉพาะรอบในหน้านี้ที่ใช้จำนวนเท่ากัน กดแท่งกราฟเพื่อดูความน่าจะเป็นของค่านั้นโดยตรง ถ้าทดลองไม่กี่ครั้ง สัดส่วนที่ได้อาจต่างจากทฤษฎีมาก",
     "hits": "กรณีที่ตรงเงื่อนไข",
     "total": "กรณีที่เป็นไปได้ทั้งหมด",
-    "trials": "จำนวนครั้งที่ทดลอง"
+    "trials": "จำนวนครั้งที่ทดลอง",
+    "observedDice": "ครั้งที่ทอยโดยไม่ล็อกลูกเต๋า"
   }
 }
