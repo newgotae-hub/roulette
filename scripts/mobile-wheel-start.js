@@ -4,30 +4,30 @@ const {asset, esc}=require('./event-page');
 
 // Home only. Leave the shared copy intact for the wheels generated from this page.
 const hints={
-  ko:'엑셀·카톡 명단 붙여넣기 또는 한 줄에 한 명씩 입력',
-  en:'Paste names from Excel or a chat, one per line.',
-  ja:'Excelやチャットの名簿を1行に1人ずつ貼り付け',
-  'zh-cn':'从 Excel 或聊天中粘贴名单，每行一个名字。',
-  'zh-tw':'從 Excel 或聊天中貼上名單，每行一個名字。',
-  es:'Pega nombres de Excel o del chat, uno por línea.',
-  fr:'Collez les noms depuis Excel ou une discussion, un par ligne.',
-  de:'Namen aus Excel oder einem Chat einfügen, je ein Name pro Zeile.',
-  'pt-br':'Cole os nomes do Excel ou de uma conversa, um por linha.',
-  hi:'Excel या चैट से नाम पेस्ट करें, हर लाइन में एक नाम।',
-  ar:'الصق الأسماء من Excel أو من محادثة، كل اسم في سطر.',
-  ru:'Вставьте имена из Excel или чата, по одному в строке.',
-  id:'Tempel nama dari Excel atau chat, satu nama per baris.',
-  tr:'Excel’den veya sohbetten adları her satıra bir ad gelecek şekilde yapıştırın.',
-  it:'Incolla i nomi da Excel o da una chat, uno per riga.',
-  vi:'Dán tên từ Excel hoặc tin nhắn, mỗi dòng một tên.',
-  th:'วางรายชื่อจาก Excel หรือแชต บรรทัดละหนึ่งชื่อ',
-  nl:'Plak namen uit Excel of een chat, één per regel.'
+  "ko": "이름이나 메뉴를 한 줄에 하나씩 입력하세요.",
+  "en": "One name or dish per line.",
+  "ja": "名前や料理名を1行に1つずつ入力",
+  "zh-cn": "每行输入一个名字或一道菜名。",
+  "zh-tw": "每行輸入一個名字或一道菜名。",
+  "es": "Un nombre o plato por línea.",
+  "fr": "Un nom ou un plat par ligne.",
+  "de": "Ein Name oder Gericht pro Zeile.",
+  "pt-br": "Um nome ou prato por linha.",
+  "hi": "हर लाइन में एक नाम या एक व्यंजन लिखें।",
+  "ar": "اكتب اسمًا أو طبقًا واحدًا في كل سطر.",
+  "ru": "По одному имени или блюду в строке.",
+  "id": "Satu nama atau menu per baris.",
+  "tr": "Her satıra bir isim veya yemek yazın.",
+  "it": "Un nome o un piatto per riga.",
+  "vi": "Mỗi dòng một tên hoặc một món ăn.",
+  "th": "ใส่ชื่อหรือเมนูอาหารบรรทัดละหนึ่งรายการ",
+  "nl": "Eén naam of gerecht per regel."
 };
 
 function add(page,lang,wrap){
   const hint=hints[lang];
   if(!hint||!page.includes('</head>')||!page.includes('</body>'))throw Error('Missing mobile wheel template: '+lang);
-  const css='<link rel="stylesheet" media="screen and (max-width:630px)" href="'+asset('/assets/css/mobile-wheel-start.css')+'">';
+  const css='<link rel="stylesheet" media="screen" href="'+asset('/assets/css/mobile-wheel-start.css')+'">';
   const script='<script defer src="'+asset('/assets/js/mobile-wheel-start.js')+'" data-hint="'+esc(hint)+'"></script>';
   return page.replace('</head>',()=>wrap('mobilequickcss',css)+'</head>')
     .replace('</body>',()=>wrap('mobilequick',script)+'</body>');

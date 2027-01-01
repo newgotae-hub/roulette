@@ -2027,3 +2027,9 @@ How to use it:
 - Added previewable cleaning, lunch rotation and exam supervision presets to classroom-jobs only. Invalid group sizes cannot generate a partial lunch schedule. Undo and manual edits remain available.
 - Verified local Chrome across 18 locales for sample, menu, handoff and duty flows plus Korean synthetic spreadsheet paste and draw. Checked localized builds, sitemap references, chooser plans and schedule invariants.
 - The release check now verifies the exact 12-name home list including its original eight entries, and independently checks the compact eight-name list against its existing source on widgets and specialist pages.
+
+## 2027-01-01 — Home wheel controls and list instructions
+
+- Omit the repeated subtitle from the home screen. Use one localized row-format hint for the visible list and its accessible description. The paste button still names Excel. Preserve the purpose-specific guidance on standalone wheels, empty results, errors and draw settings.
+- Align the main compact actions to a 44px minimum target, with shared action color, press and keyboard focus states. A 16px outer radius and half-size field corners suit the wide gutters. Enable squircle corners only when supported.
+- Checked all 18 home languages at 320, 390, 768, 1024 and 1366px, with mirrored layout checks in Arabic. Tested keyboard sample entry, repeated names, spin results, library and lunch wheel in Korean, English and Arabic. A synthetic two-column sheet preserved two tickets for Alpha and one for Beta after resizing.

@@ -19,6 +19,11 @@ for(const lang of languages){
   for(const part of [esc(t.limit),esc(t.apply),esc(t.minimum),esc(t.description),esc(t.team),asset('/assets/js/team-generator.js')])assert.ok(teams.includes(part),lang+' team '+part);
   assert.equal(teams.split('id="cap-size"').length,2);
   const demo=require('./large-wheel-copy.json')[lang];
+  assert.ok(home.includes('media="screen" href="'+asset('/assets/css/mobile-wheel-start.css')+'"'));
+  const hint=home.match(/<!--start-mobilequick-->[^<]*<script[^>]*data-hint="([^"]+)"/)?.[1];
+  assert.ok(hint&&!/Excel|엑셀|undefined|�/i.test(hint),lang+' home row hint');
+  const meal=fs.readFileSync('.'+base+'food-wheel/index.html','utf8');
+  assert.ok(!meal.includes('<!--start-mobilequick')&&!meal.includes('mobile-wheel-start.'),lang+' specialty wheel stays independent');
   assert.deepEqual(JSON.parse(home.match(/id="rp-copy">([^<]+)</)[1]).dial.sample,demo.names);
   assert.ok(home.includes('href="'+base+'food-wheel/#set-2" target="_blank" rel="noopener"'));
   for(const part of [esc(demo.heading),asset('/assets/css/mobile-wheel-start.css'),asset('/assets/js/mobile-wheel-start.js'),esc(t.save),esc(t.saved),asset('/assets/js/home-shelf.js')])assert.ok(home.includes(part),lang+' '+part);
