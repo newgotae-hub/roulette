@@ -2043,3 +2043,9 @@ How to use it:
 - Excluded the game directory from ads, marked local QA fixtures noindex and blocked script loading without a usable guide slot or when GPC is active. Updated advertising disclosures in 18 languages.
 - Replaced repetitive material on 126 specialty wheels with targeted examples, corrected exact percentage notation and added coverage for arithmetic, contrast, placement and privacy.
 - [Scope, checks, policy references and remaining account-side checks](PUBLISHER_REVIEW_2027-01-01.md).
+
+## 2027-01-01 — Header navigation and public link feedback
+- Close each menu when focus leaves its controls. On narrow screens keep the focused tab visible across resizes. Give the header actions, language choices and share dialog controls 44px targets.
+- Keep the close button reachable and reveal copy feedback inside the dialog. Preserve the selected URL for manual copying and give expanded embed code the full width on short screens.
+- Accept the two templates that interpolate the versioned language loader. Continue checking the concrete asset URL on every rendered page. Four invalid fixtures failed as expected.
+- Checked 65 responsive layouts and 18 localized keyboard and share flows in Chrome. Decoded 18 on-screen QR images with synthetic names in the editor. The public links contained only their canonical page URLs.

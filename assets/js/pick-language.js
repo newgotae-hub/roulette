@@ -140,7 +140,7 @@
     const close = document.createElement('button');
     for (const button of [use, close]) {
       button.type = 'button';
-      button.style.cssText = 'background:transparent;border:0;cursor:pointer;padding:5px 8px;min-width:36px;min-height:36px;font:inherit;color:inherit';
+      button.style.cssText = 'background:transparent;border:0;cursor:pointer;padding:4px 8px;min-width:var(--rp-hit,44px);min-height:var(--rp-hit,44px);font:inherit;color:inherit';
     }
     use.textContent = prompts[preferred][0];
     use.onclick = () => {
@@ -182,7 +182,21 @@
     el.id='rp-share';el.type='button';el.title=name;el.setAttribute('aria-label',name);
     el.setAttribute('aria-haspopup','dialog');
     el.innerHTML='<svg aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V2.8M7.8 7 12 2.8 16.2 7M7 10H5.5a1.8 1.8 0 0 0-1.8 1.8v7.3c0 1 .8 1.8 1.8 1.8h13c1 0 1.8-.8 1.8-1.8v-7.3c0-1-.8-1.8-1.8-1.8H17"/></svg>';
-    css.textContent='body #rp-share{display:inline-flex;flex:none;align-items:center;justify-content:center;cursor:pointer;background:#fff;color:#344258;border-radius:50%;border:1px solid #dae0e8;width:39px;height:39px;padding:0;min-width:0;min-height:0;box-sizing:border-box}body #rp-share:hover{background:#f3f6f9;color:#182233}body #rp-share:focus-visible{outline:3px solid #6582a7;outline-offset:2px} .rp-game-actions{display:flex;align-items:center;margin-inline-start:auto;gap:8px;grid-column:3/5;grid-row:1;justify-self:end} @media(max-width:950px){body #rp-share{width:36px;height:36px}} @media(max-width:470px){.pg-head .rp-game-actions .pg-language .pg-lang{font-size:0;gap:0;width:36px;height:36px;justify-content:center;padding:0}.rp-game-actions .pg-lang:after{display:none}} @media(max-width:365px){.rp-header .rp-bar .rp-brand{gap:5px;font-size:16px}.rp-header .rp-bar .rp-actions{gap:4px}}';
+    css.textContent=`
+      body #rp-share{display:inline-flex;flex:none;align-items:center;justify-content:center;cursor:pointer;background:#fff;color:#344258;border-radius:50%;border:1px solid #dae0e8;width:var(--rp-hit,44px);height:var(--rp-hit,44px);padding:0;box-sizing:border-box}
+      body #rp-share:hover{background:#f3f6f9;color:#182233}
+      body #rp-share:active,.rp-game-actions .pg-lang:active{background:#e4eaf1}
+      body #rp-share:focus-visible{outline:3px solid #45678d;outline-offset:-3px}
+      .rp-game-actions{--rp-hit:44px;display:flex;align-items:center;margin-inline-start:auto;gap:8px;grid-column:3/5;grid-row:1;justify-self:end}
+      .pg-head .rp-game-actions .pg-language :is(.pg-lang,a){min-height:var(--rp-hit)}
+      @media(max-width:470px){
+        .pg-head .rp-game-actions .pg-language .pg-lang{font-size:0;gap:0;width:var(--rp-hit);height:var(--rp-hit);justify-content:center;padding:0}
+        .rp-game-actions .pg-lang:after{display:none}
+      }
+      @media(max-width:365px){
+        .rp-header .rp-bar .rp-brand{gap:5px;font-size:16px}
+        .rp-header .rp-bar .rp-actions{gap:4px}
+      }`;
     document.head.append(css);
     if(controls)controls.prepend(el);
     else{
@@ -200,8 +214,8 @@
         document.head.append(tagEl);
       });
       try{
-        library=library||Promise.all([load('link','/assets/css/pick-share.css?v=3d3fc458d6'),
-          load('script','/assets/js/pick-share.js?v=aaca837c19')]);
+        library=library||Promise.all([load('link','/assets/css/pick-share.css?v=7e9413f431'),
+          load('script','/assets/js/pick-share.js?v=039da4fd28')]);
         await library;
         window.RPPublicLink.open({el,lang,route,url,example});
       }catch{

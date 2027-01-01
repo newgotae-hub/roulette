@@ -1,7 +1,7 @@
 /* Isolate the link controls from the different tools and game themes. */
 body:has(#rp-public-link[open]){overflow:hidden}
 #rp-public-link,#rp-public-link *{box-sizing:border-box}
-#rp-public-link{position:fixed;inset:0;width:min(420px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 34px);padding:23px 24px 16px;margin:auto;border:1px solid #e2e7ed;border-radius:24px;background:#fff;color:#18253b;box-shadow:0 25px 80px #0e21383d;font:inherit;font-size:15px;text-align:start;line-height:1.45;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
+#rp-public-link{--rpl-hit:44px;position:fixed;inset:0;width:min(420px,calc(100% - 28px));max-width:none;max-height:calc(100dvh - 34px);padding:23px 24px 16px;margin:auto;border:1px solid #e2e7ed;border-radius:24px;background:#fff;color:#18253b;box-shadow:0 25px 80px #0e21383d;font:inherit;font-size:15px;text-align:start;line-height:1.45;overscroll-behavior:contain;overflow:auto;overflow-wrap:anywhere}
 /* Public QR projection must also cover the private list behind it. */
 #rp-public-link::backdrop{background:#eef1f6}
 #rp-public-link [hidden]{display:none!important}
@@ -10,19 +10,21 @@ body:has(#rp-public-link[open]){overflow:hidden}
 #rp-public-link .rpl-row{align-items:stretch;flex-wrap:wrap;margin-top:12px}
 #rp-public-link h2{font-size:21px;color:#19253a;font-weight:740;line-height:1.28;margin:0;padding:0;letter-spacing:-.025em;text-align:start}
 #rp-public-link p{font-size:14px;line-height:1.55;margin:7px 0;color:#536179;text-align:start}
-#rp-public-link button{background:#fff;color:#243650;border:1px solid #d7dee8;padding:9px 15px;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:44px;font-size:14px;font-weight:650;cursor:pointer;text-transform:none;letter-spacing:normal}
+#rp-public-link button{background:#fff;color:#243650;border:1px solid #d7dee8;padding:9px 15px;border-radius:12px;display:flex;align-items:center;justify-content:center;min-height:var(--rpl-hit);font-size:14px;font-weight:650;cursor:pointer;text-transform:none;letter-spacing:normal}
 #rp-public-link .rpl-row button{flex:1 1 114px;padding-inline:11px}
 #rp-public-link button:enabled:hover{background:#f2f5f9}
 #rp-public-link button:disabled{opacity:.55;cursor:progress}
 #rp-public-link :focus-visible{outline:3px solid #5879a3;outline-offset:2px}
-#rp-public-link button.rpl-close{width:38px;min-height:38px;height:38px;border-radius:50%;flex:none;font-size:24px;font-weight:450;padding:0;border:0;background:#f2f5f7;color:#3d485b}
+#rp-public-link button.rpl-close{width:var(--rpl-hit);height:var(--rpl-hit);border-radius:50%;flex:none;font-size:24px;font-weight:450;padding:0;border:0;background:#f2f5f7;color:#3d485b}
 #rp-public-link .rpl-copy{background:#1b2b42;color:#fff;border-color:#1b2b42}
 #rp-public-link .rpl-copy:enabled:hover{background:#2d405b}
 #rp-public-link button.rpl-code{flex-direction:column;display:flex;margin:12px auto 18px;gap:0;width:min(100%,236px);border:1px solid #e2e7ed;border-radius:16px;padding:0 0 12px;color:#26364f;cursor:zoom-in;overflow:hidden;background:#fff}
 #rp-public-link button.rpl-code:hover{background:white;border-color:#a4b2c5}
+#rp-public-link button:enabled:active{box-shadow:inset 0 0 0 2px #8494aa}
 #rp-public-link canvas{display:block;width:100%;max-width:100%;aspect-ratio:1/1;height:auto;image-rendering:pixelated;background:#fff;margin:0;border:0;border-radius:0;box-shadow:none}
 #rp-public-link .rpl-code bdi{font:600 14px/1.3 system-ui,sans-serif;letter-spacing:-.02em}
-#rp-public-link textarea{display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;resize:none;overflow:hidden;width:100%;direction:ltr;text-align:start;color:#34435a;background:#f7f9fb;border:1px solid #dce2ea;border-radius:11px;padding:10px 12px;font-size:15px;min-height:44px}
+#rp-public-link textarea{display:block;white-space:pre-wrap;overflow-wrap:anywhere;word-break:break-all;resize:none;overflow:hidden;width:100%;direction:ltr;text-align:start;color:#34435a;background:#f7f9fb;border:1px solid #7a8799;border-radius:11px;padding:10px 12px;font-size:15px;min-height:44px}
+#rp-public-link #wc-embed summary{min-height:var(--rpl-hit)}
 #rp-public-link .rpl-answer{min-height:1.4em;text-align:center;font-size:13px;font-weight:590;color:#36566d;margin-top:8px}
 #rp-public-link:lang(ko) :is(p,button){word-break:keep-all;overflow-wrap:anywhere}
 #rp-public-link.rpl-wide{width:min(96vw,96dvh,950px);padding:15px}
@@ -40,13 +42,20 @@ body:has(#rp-public-link[open]){overflow:hidden}
  #rp-public-link button.rpl-code{width:min(100%,217px)}
  #rp-public-link.rpl-wide{padding:12px;width:calc(100vw - 14px)}
 }
+/* Keep the close button reachable when viewing feedback or the embed code. */
+#rp-public-link:not(.rpl-wide){padding-top:0;scroll-padding-top:76px}
+#rp-public-link:not(.rpl-wide) .rpl-head{position:sticky;top:0;z-index:1;background:#fff;padding-block:12px 4px}
+#rp-public-link #wc-embed textarea{overflow:auto}
 @media(max-height:655px) and (max-width:454px){
+ #rp-public-link p{margin-block:4px}
  #rp-public-link:not(.rpl-wide) button.rpl-code{width:min(100%,184px);margin:6px auto}
 }
 @media(max-height:560px) and (min-width:455px){
- #rp-public-link:not(.rpl-wide)[open]{width:min(680px,calc(100vw - 30px));display:grid;grid-template-columns:minmax(125px,34%) minmax(0,1fr);gap:6px 20px;padding:16px}
+ #rp-public-link:not(.rpl-wide)[open]{width:min(680px,calc(100vw - 30px));display:grid;grid-template-columns:minmax(125px,34%) minmax(0,1fr);gap:8px 16px;padding:0 16px 16px}
  #rp-public-link:not(.rpl-wide) .rpl-code{grid-row:1/6;grid-column:1;margin:auto}
- #rp-public-link:not(.rpl-wide) :is(.rpl-head,p,textarea,.rpl-answer,.rpl-row){grid-column:2}
+ #rp-public-link:not(.rpl-wide) :is(.rpl-head,p,textarea,.rpl-answer,.rpl-row,.wd-launch){grid-column:2}
+ #rp-public-link:not(.rpl-wide) .wd-launch{margin:0}
+ #rp-public-link:not(.rpl-wide) #wc-embed{grid-column:1/-1;margin:0;padding:0}
 }
 @media(max-height:500px){
  #rp-public-link.rpl-wide{width:min(calc(100vw - 15px),100dvh);max-height:calc(100dvh - 10px);padding:6px 8px}
@@ -56,13 +65,14 @@ body:has(#rp-public-link[open]){overflow:hidden}
 }
 @media print{body #rp-share,body #rp-public-link{display:none!important}}
 @media(max-height:409px) and (min-width:455px){
- #rp-public-link:not(.rpl-wide)[open]{padding:9px 12px;gap:5px 11px;max-height:calc(100dvh - 14px);border-radius:17px}
+ #rp-public-link:not(.rpl-wide)[open]{padding:0 12px 8px;gap:4px 12px;max-height:calc(100dvh - 14px);border-radius:17px}
+ #rp-public-link:not(.rpl-wide) .rpl-head{padding-block:8px 0}
  #rp-public-link h2{font-size:17px}
  #rp-public-link .rpl-code bdi{font-size:12px}
  #rp-public-link p{font-size:13px;line-height:1.35;margin:0}
- #rp-public-link textarea{font-size:14px;line-height:1.27;min-height:36px;padding:7px}
+ #rp-public-link textarea{font-size:14px;line-height:1.27;padding:7px}
  #rp-public-link .rpl-row{margin:0;gap:5px}
- #rp-public-link .rpl-row button{padding:7px 8px;flex-basis:96px;min-height:38px;font-size:13px}
+ #rp-public-link .rpl-row button{padding:7px 8px;flex-basis:96px;font-size:13px}
  #rp-public-link .rpl-answer{min-height:0;margin-top:0;font-size:13px}
  #rp-public-link .rpl-answer:empty{display:none}
 }

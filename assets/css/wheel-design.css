@@ -161,10 +161,7 @@ html[data-rp-starting] #roulette:has(>#wd-wait){min-height:calc(var(--rp-panel) 
 @media(max-width:630px) and (max-height:610px) and (orientation:portrait){
   html[data-rp-starting] body[data-rp-page=roulette]:not(:has(>.rp-header))::before{flex-basis:94px}
 }
-html[data-rp-starting] .rp-header .rp-actions:not(:has(#rp-share))::before{content:"";width:39px;height:39px}
-@media(max-width:950px){
-  html[data-rp-starting] .rp-header .rp-actions:not(:has(#rp-share))::before{width:36px;height:36px}
-}
+html[data-rp-starting] .rp-header .rp-actions:not(:has(#rp-share))::before{content:"";width:var(--rp-hit,44px);height:var(--rp-hit,44px)}
 .wd-slot,#wd-wait{display:none}
 html[data-rp-starting] #wc-tools:not(:has(#wd-open)) .wd-slot{display:block;visibility:hidden;min-width:40px;padding-inline-start:24px}
 #roulette:has(>#wd-wait){display:block}

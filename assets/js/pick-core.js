@@ -186,11 +186,16 @@
   more.addEventListener('click',()=>toolbox(panel.hidden));
   document.addEventListener('click',e=>{if(!panel.contains(e.target)&&!more.contains(e.target))toolbox(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!e.isComposing&&!panel.hidden){toolbox(false);more.focus()}});
-  more.parentElement.addEventListener('focusout',e=>{if(!e.currentTarget.contains(e.relatedTarget))toolbox(false)});
   toggler.addEventListener('click',()=>toggle(popup.hidden));
   document.addEventListener('click',e=>{if(!header.querySelector('.rp-actions').contains(e.target))toggle(false)});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!popup.hidden){toggle(false);toggler.focus()}});
-  header.addEventListener('focusout',e=>{if(!header.contains(e.relatedTarget))toggle(false)});
+  // Moving between a trigger and its own list keeps it open. Moving to
+  // another control, including a tab in this same header, dismisses it.
+  header.addEventListener('focusout',e=>{
+    const next=e.relatedTarget;
+    if(!panel.hidden&&next!==more&&!panel.contains(next))toolbox(false);
+    if(!popup.hidden&&next!==toggler&&!popup.contains(next))toggle(false);
+  });
   // Returning to the active tool is an in-page action. A reload here would
   // discard an unsaved roster or interrupt a draw, even on a logo click.
   document.addEventListener('click',e=>{
@@ -218,9 +223,9 @@
   // room for the current page. Every link remains in the categorized toolbox.
   const bar=nav.parentElement,brand=bar.querySelector('.rp-brand'),actions=more.parentElement;
   const current=nav.querySelector('[aria-current]'),wide=matchMedia('(min-width:951px)');
-  function centerCurrent(){
-    if(!current)return;
-    const box=nav.getBoundingClientRect(),item=current.getBoundingClientRect();
+  function centerTab(link){
+    if(!link)return;
+    const box=nav.getBoundingClientRect(),item=link.getBoundingClientRect();
     nav.scrollLeft+=item.left-box.left+(item.width-box.width)/2;
   }
   function fitNavigation(){
@@ -228,7 +233,7 @@
     const focused=nav.contains(document.activeElement)?document.activeElement:null;
     for(const link of links)link.hidden=false;
     if(!wide.matches){
-      centerCurrent();
+      centerTab(focused?.closest('a,#rp-language-hint')||current);
       return;
     }
     const gap=parseFloat(getComputedStyle(nav).columnGap)||0;

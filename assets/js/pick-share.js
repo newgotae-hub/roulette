@@ -303,7 +303,17 @@
     dialog.append(heading,text,enlarge,field,row,answer);
     if(window.RPWheelDesign)text.after(window.RPWheelDesign.launcher(dialog));
     if(!example)window.RPWheelLibrary?.appendEmbed(dialog,t,index,range);
-    const message=value=>answer.textContent=value;
+    // Scroll only the dialog, keeping the selected URL and the page behind it in place.
+    function reveal(item){
+      if(!dialog.open||!item.offsetHeight)return;
+      const bottom=dialog.getBoundingClientRect().top+dialog.clientTop+dialog.clientHeight;
+      const extra=Math.ceil(item.getBoundingClientRect().bottom+8-bottom);
+      if(extra>0)dialog.scrollTop+=extra;
+    }
+    function message(value){
+      answer.textContent=value;
+      reveal(answer);
+    }
     let width=0;
     const fitAddress=()=>{
       if(!field.clientWidth||field.clientWidth===width)return;
@@ -349,6 +359,7 @@
     document.body.append(dialog);dialog.showModal();
     fitAddress();resize?.observe(field);
     copy.focus({preventScroll:true});
+    reveal(copy);
     paint(canvas,lang,route,example,index,range?url:'').then(()=>{
       enlarge.disabled=false;
       canvas.toBlob(image=>{
