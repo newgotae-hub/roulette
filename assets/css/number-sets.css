@@ -1,0 +1,37 @@
+/* Keep the multi-row worksheet independent from the live draw above. */
+#ns-jump{display:inline-flex;align-items:center;gap:6px;color:#304970;font-size:14px;line-height:1.4;font-weight:600;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+#number-sets{scroll-margin-block-start:82px;padding-block:20px 26px;border-bottom:1px solid #dde3eb;line-height:1.55;color:#182237;overflow-wrap:anywhere}
+#number-sets :is(h2,h3){font-weight:680;letter-spacing:-.018em;line-height:1.45;margin:0;font-size:20px}
+#number-sets p{margin-block:8px 14px;max-width:74ch;line-height:1.6;font-size:15px;color:#46566d}
+#number-sets [hidden]{display:none!important}
+#number-sets :is(button,input,textarea){box-sizing:border-box;min-width:0;font:inherit;max-width:100%;border:1px solid #cbd4e1;border-radius:10px;background:#fff;color:inherit;padding:8px 12px;min-height:44px}
+#number-sets button{cursor:pointer;font-weight:600;font-size:14px;line-height:1.4}
+#number-sets button:hover{background:#f3f6fa;border-color:#9eacbf}
+#number-sets .ns-actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#number-sets .ns-fields{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-block:16px 4px}
+#number-sets label,#number-sets summary{font-size:14px;font-weight:600}
+#number-sets .ns-fields label{display:flex;flex-direction:column;justify-content:flex-end;gap:4px}
+#number-sets .ns-fields label bdi{font-size:12px;font-weight:450;color:#526078}
+#number-sets :is(input:not([type=checkbox]),textarea){display:block;width:100%;font-size:16px;font-weight:500;font-variant-numeric:tabular-nums}
+#number-sets summary{min-height:44px;padding-block:11px;cursor:pointer}
+#number-sets details{background:none;padding:0;margin:0;border:0}
+#number-sets .ns-rule{display:flex;align-items:center;gap:10px;cursor:pointer;min-height:44px;margin-block-end:8px}
+#number-sets #ns-unique{flex:none;min-height:20px;width:20px;height:20px;accent-color:#15233a}
+#number-sets #ns-draw{color:white;background:#17243b;border-color:#17243b;padding-inline:22px}
+#number-sets #ns-draw:hover{background:#314463}
+#number-sets #ns-error{color:#9c361d}
+#ns-error:empty{display:none}
+#number-sets :is(input,textarea)[aria-invalid=true]{border-color:#9c361d}
+#number-sets :focus-visible,#ns-jump:focus-visible{outline:3px solid #426998;outline-offset:3px}
+#ns-result{margin-top:22px}
+#number-sets #ns-summary{font-size:16px;scroll-margin-top:90px}
+#ns-rows{margin:8px 0 14px;padding:0;list-style:none;font-variant-numeric:tabular-nums}
+#number-sets #ns-rows li{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:baseline;font-size:17px;color:#15233a;font-weight:620;padding-block:10px;margin:0;border-top:1px solid #e1e6ed}
+#ns-rows li>span{font-size:13px;font-weight:480;color:#53637a;border-right:1px solid #d8dee8}
+#ns-rows li>div{display:flex;flex-wrap:wrap;row-gap:6px}
+#ns-rows div span{width:max(calc(var(--ns-digits) + 1.1ch),clamp(32px,11vw,74px));text-align:center}
+#number-sets summary{list-style:revert}
+#number-sets textarea{resize:vertical}
+#ns-manual{display:block;margin-top:8px}
+@media(max-width:620px){#number-sets .ns-fields{grid-template-columns:repeat(2,minmax(0,1fr))}#number-sets #ns-draw{width:100%}#ns-rows div span{width:max(calc(var(--ns-digits) + 1ch),13.5%)}}
+@media print{#ns-jump,#ns-form,#ns-result .ns-actions,#ns-manual{display:none}#ns-rows li{break-inside:avoid}}

@@ -32,6 +32,9 @@
   border-radius:0;border-bottom:1px solid #e1e6ee;padding:10px 0;background:transparent
 }
 .guide-lab .lab-grid span{color:#516680}
+#quick-wheels{margin:24px 0 8px;scroll-margin-top:92px;font-size:18px;line-height:1.42;font-weight:670}
+.guide-lab [data-quick-wheels] a span:first-child{color:#213b64}
+.guide-lab [data-quick-wheels] small{display:inline-block;font-size:14px;color:#516680;font-weight:430;margin-block-start:3px}
 html[lang="ko"] .guide-lab :is(a,label,.lab-output){word-break:keep-all;overflow-wrap:anywhere}
 /* Related reading and site links stay secondary to the exercise. */
 body[data-rp-page=guides] main .guide-lab~.links{

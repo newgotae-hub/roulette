@@ -163,6 +163,10 @@ for(const lang of all){
   const tasks=page.split('<div class="lab-grid">')[1].split('</div>')[0];
   const next=[...tasks.matchAll(/<a href="([^"]+)">/g)].map(m=>m[1]);
   A.deepEqual(next,['','luckydraw/','number-wheel/','yes-no-wheel/','food-wheel/','color-wheel/','ladder/','team-generator/','coinflip/','dice/'].map(path=>prefix(lang)+path),lang);
+  const presets=page.split('<div class="lab-grid" data-quick-wheels>')[1].split('</div>')[0];
+  const links=[...presets.matchAll(/<a href="([^"]+)"[^>]*>/g)];
+  A.deepEqual(links.map(m=>m[1]),['food-wheel/#set-2','food-wheel/#set-3','challenge-wheel/#set-3','challenge-wheel/#set-4'].map(path=>prefix(lang)+path),lang);
+  A.ok(links.every(m=>m[0].includes('target="_blank" rel="noopener"')),lang+' new tabs');
   A.ok(page.includes(asset('/assets/css/guide-wheel-links.css')),lang);
   const labels=require('./guide-wheel-links.json')[lang];
   A.ok(labels.length===5&&labels.every(label=>label.trim()===label&&label&&!/[�<>]/.test(label)),lang);

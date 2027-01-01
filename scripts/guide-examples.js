@@ -11,8 +11,22 @@ function example(locale, slug) {
       const paths=['','luckydraw/','number-wheel/','yes-no-wheel/','food-wheel/','color-wheel/','ladder/','team-generator/','coinflip/','dice/'];
       const labels=[...options.slice(0,2),...wheels[locale].slice(1),...options.slice(2)];
       const arrow=locale==='ar'?'←':'→';
-      return wrap(choose, '<div class="lab-grid">'+paths.map((path,i) =>
-        `<a href="${prefix(locale)}${path}">${esc(labels[i])}<span aria-hidden="true">${arrow}</span></a>`).join('')+'</div>');
+      const grid = '<div class="lab-grid">'+paths.map((path,i) =>
+        `<a href="${prefix(locale)}${path}">${esc(labels[i])}<span aria-hidden="true">${arrow}</span></a>`).join('')+'</div>';
+      const [heading, tip, ...titles] = require('./guide-quick-wheels.json')[locale];
+      const {items, dinner, guess} = require('./wheel-catalog.json')[locale];
+      // Match the shared preset indices. Never copy a visitor's names or settings.
+      const lists = [
+        ['food-wheel/#set-2', items[2][3].split(',')],
+        ['food-wheel/#set-3', dinner.choices],
+        ['challenge-wheel/#set-3', guess.act],
+        ['challenge-wheel/#set-4', guess.draw]
+      ];
+      const links = lists.map(([path, list], i) => {
+        const sample = list.slice(0, 2).map(s => '<bdi>'+esc(s)+'</bdi>').join(' · ');
+        return `<a href="${prefix(locale)}${path}" target="_blank" rel="noopener"><span><bdi>${esc(titles[i])}</bdi><br><small>${sample}</small></span><span aria-hidden="true">${locale==='ar'?'↖':'↗'}</span></a>`;
+      }).join('');
+      return wrap(choose, grid+`<h3 id="quick-wheels" tabindex="-1">${esc(heading)}</h3><p>${esc(tip)}</p><div class="lab-grid" data-quick-wheels>${links}</div>`);
     }
     case 'event-draw-checklist':
       return wrap(check[0], check.slice(1).map(line => `<label class="lab-check"><input type="checkbox"><span>${line}</span></label>`).join('') + '<output dir="ltr">0 / 5</output>');

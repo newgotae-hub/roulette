@@ -1,0 +1,200 @@
+{
+  "ko": {
+    "title": "랜덤 번호 여러 줄 뽑기",
+    "action": "여러 줄 뽑기",
+    "example": "‘6/45 × 5’를 선택하고 ‘여러 줄 뽑기’를 누르면 1부터 45까지 여섯 개씩 다섯 줄이 나와요. 같은 번호가 다른 줄에 나올 수 있어요. 반 번호로 조를 짤 때는 아래에서 줄 사이 중복도 막아 주세요.",
+    "per": "한 줄당 개수",
+    "sets": "줄 수",
+    "unique": "서로 다른 줄에서도 중복 없이 뽑기",
+    "groups": "30명 · 5명씩 6조",
+    "short": "번호가 {need}개 필요하지만 {left}개만 남아 있어요. 범위를 넓히거나 뽑을 개수를 줄이세요.",
+    "description": "로또 6/45 번호를 한 번에 5줄 뽑거나 원하는 범위에서 중복 없이 번호를 추첨하세요. 엑셀 명단으로 경품을 뽑을 때는 이름을 가리고 당첨 번호만 보여줄 수 있습니다."
+  },
+  "en": {
+    "title": "Random number sets",
+    "action": "Generate multiple sets",
+    "example": "For a 6/45 draw, pick six different numbers from 1 to 45 on each of five lines. A number can appear on another line. For classroom groups, use each number only once across all lines.",
+    "per": "Numbers per set",
+    "sets": "Sets",
+    "unique": "Use each number only once across all sets",
+    "groups": "30 students · 6 groups of 5",
+    "short": "You need {need} numbers and have {left}. Widen the range or draw fewer numbers.",
+    "description": "Pick a random number from 1 to 100, generate up to 20 sets, or paste a list from Excel. Exclude missing tickets and choose whether numbers can repeat across sets."
+  },
+  "ja": {
+    "title": "ランダムな数字を複数組まとめて抽選",
+    "action": "複数組を抽選",
+    "example": "1〜45から重複なしで6個ずつ、5組の数字を作れます。別の組には同じ数字が出ることがあります。出席番号で班を作るときは、全体で重複しない設定を選んでください。",
+    "per": "1組の個数",
+    "sets": "組数",
+    "unique": "全組を通して同じ番号は1回だけ",
+    "groups": "30人を5人ずつ6班に",
+    "short": "{need}個必要ですが、残りは{left}個です。範囲を広げるか、選ぶ個数を減らしてください。",
+    "description": "1〜100から数字をランダムに選んだり、最大20組の番号をまとめて抽選できます。欠番の除外やExcelからの貼り付けに対応し、組をまたぐ重複も防げます。"
+  },
+  "zh-cn": {
+    "title": "随机生成多组号码",
+    "action": "生成多组号码",
+    "example": "从 1 到 45 中每组选 6 个不同的号码，生成 5 组。不同组之间可以重复。按学号分组时，请勾选所有组之间也不重复。",
+    "per": "每组个数",
+    "sets": "组数",
+    "unique": "所有组中每个号码只用一次",
+    "groups": "30 人分 6 组，每组 5 人",
+    "short": "需要 {need} 个号码，只剩 {left} 个。请扩大范围或减少抽取数量。",
+    "description": "从 1 到 100 随机抽号，或自定义范围，一次生成最多 20 组号码。可排除指定号码、设置跨组不重复，也能从 Excel 粘贴名单。"
+  },
+  "zh-tw": {
+    "title": "隨機抽出多組號碼",
+    "action": "抽出多組號碼",
+    "example": "從 1 到 45 中每組抽 6 個不同的號碼，共抽 5 組。不同組可以出現相同的號碼。用座號分組時，請勾選每個號碼只用一次。",
+    "per": "每組個數",
+    "sets": "組數",
+    "unique": "所有組別中每個號碼只用一次",
+    "groups": "30 人分成 6 組，每組 5 人",
+    "short": "需要 {need} 個號碼，只剩 {left} 個。請擴大範圍或減少抽取數量。",
+    "description": "從 1 到 100 隨機抽號，或自訂範圍，一次產生最多 20 組號碼。可排除指定號碼、設定跨組不重複，也能從 Excel 貼上名單。"
+  },
+  "es": {
+    "title": "Generador de series de números aleatorios",
+    "action": "Generar varias series",
+    "example": "En el sorteo 6/45 se generan cinco series de seis números distintos del 1 al 45. Un número puede salir en otra serie. Para formar grupos en clase, marca la opción de usar cada número una sola vez.",
+    "per": "Números por serie",
+    "sets": "Series",
+    "unique": "Usar cada número una sola vez entre todas las series",
+    "groups": "30 alumnos · 6 grupos de 5",
+    "short": "Necesitas {need} números y quedan {left}. Amplía el intervalo o elige menos números.",
+    "description": "Sortea números del 1 al 100 o genera hasta 20 series sin repetir números entre ellas. Excluye boletos sin repartir o pega una lista de Excel."
+  },
+  "fr": {
+    "title": "Générateur de séries de nombres aléatoires",
+    "action": "Tirer plusieurs séries",
+    "example": "Pour un tirage 6/45, chacune des cinq séries contient six numéros distincts de 1 à 45. Un numéro peut revenir dans une autre série. En classe, cochez la case pour que chaque élève soit dans un seul groupe.",
+    "per": "Numéros par série",
+    "sets": "Séries",
+    "unique": "Utiliser chaque numéro une seule fois, toutes séries confondues",
+    "groups": "30 élèves · 6 groupes de 5",
+    "short": "Il faut {need} numéros et il en reste {left}. Élargissez la plage ou tirez moins de numéros.",
+    "description": "Tirez un nombre au hasard de 1 à 100 ou créez jusqu’à 20 séries sans doublons. Écartez les billets non distribués ou collez une liste Excel."
+  },
+  "de": {
+    "title": "Mehrere Zufallszahlenreihen erstellen",
+    "action": "Mehrere Reihen ziehen",
+    "example": "Bei 6 aus 45 enthält jede der fünf Reihen sechs verschiedene Zahlen von 1 bis 45. In anderen Reihen darf dieselbe Zahl erneut vorkommen. Für Schulgruppen kannst du Wiederholungen über alle Reihen hinweg ausschließen.",
+    "per": "Zahlen je Reihe",
+    "sets": "Reihen",
+    "unique": "Jede Zahl in allen Reihen zusammen nur einmal verwenden",
+    "groups": "30 Personen · 6 Gruppen à 5",
+    "short": "Du brauchst {need} Zahlen, verfügbar sind {left}. Erweitere den Bereich oder ziehe weniger Zahlen.",
+    "description": "Ziehe Zufallszahlen von 1 bis 100 oder erstelle bis zu 20 Reihen ohne Wiederholungen. Schließe fehlende Lose aus oder füge eine Liste aus Excel ein."
+  },
+  "pt-br": {
+    "title": "Gerador de séries de números aleatórios",
+    "action": "Sortear várias séries",
+    "example": "No sorteio 6/45, cada uma das cinco séries tem seis números diferentes de 1 a 45. Um número pode sair em outra série. Para dividir a turma, marque a opção de usar cada número uma única vez.",
+    "per": "Números por série",
+    "sets": "Séries",
+    "unique": "Usar cada número uma única vez em todas as séries",
+    "groups": "30 alunos · 6 grupos de 5",
+    "short": "Você precisa de {need} números e restam {left}. Aumente o intervalo ou sorteie menos números.",
+    "description": "Sorteie números de 1 a 100 ou gere até 20 séries sem repetir números entre elas. Exclua bilhetes não distribuídos ou cole uma lista do Excel."
+  },
+  "hi": {
+    "title": "एक साथ कई सेट में रैंडम नंबर चुनें",
+    "action": "कई सेट बनाएं",
+    "example": "6/45 में 1 से 45 तक के नंबरों के पाँच सेट बनते हैं। हर सेट में छह अलग नंबर होते हैं। एक ही नंबर दूसरे सेट में आ सकता है। कक्षा में समूह बनाने के लिए हर नंबर सिर्फ़ एक बार चुनने का विकल्प चालू करें।",
+    "per": "हर सेट में नंबर",
+    "sets": "सेट की संख्या",
+    "unique": "सभी सेट मिलाकर हर नंबर सिर्फ़ एक बार चुनें",
+    "groups": "30 छात्र · 5 के 6 समूह",
+    "short": "{need} नंबर चाहिए और {left} बचे हैं। सीमा बढ़ाएँ या कम नंबर चुनें।",
+    "description": "1 से 100 तक कोई नंबर चुनें या बिना दोहराव के 20 सेट तक बनाएं। जो टिकट नहीं बाँटे गए हैं उन्हें हटाएँ या Excel से सूची पेस्ट करें।"
+  },
+  "ar": {
+    "title": "توليد مجموعات من الأرقام العشوائية",
+    "action": "سحب عدة مجموعات",
+    "example": "في سحب 6 من 45، تحصل على خمس مجموعات، في كل منها ستة أرقام مختلفة من 1 إلى 45. يمكن أن يتكرر الرقم في مجموعة أخرى. لتقسيم الصف، اختر استخدام كل رقم مرة واحدة فقط.",
+    "per": "الأرقام في كل مجموعة",
+    "sets": "عدد المجموعات",
+    "unique": "استخدام كل رقم مرة واحدة فقط في جميع المجموعات",
+    "groups": "30 طالبًا · 6 مجموعات من 5",
+    "short": "تحتاج إلى {need} من الأرقام والمتاح {left}. وسّع النطاق أو قلّل عدد الأرقام المطلوبة.",
+    "description": "اسحب رقمًا عشوائيًا من 1 إلى 100 أو أنشئ حتى 20 مجموعة من الأرقام بلا تكرار. استبعد أرقام التذاكر غير الموزعة أو الصق قائمة من Excel."
+  },
+  "ru": {
+    "title": "Генератор наборов случайных чисел",
+    "action": "Создать несколько наборов",
+    "example": "В режиме «6 из 45» получаются пять наборов по шесть разных чисел от 1 до 45. В другом наборе число может выпасть снова. Чтобы разделить класс на группы, запретите повторы во всех наборах.",
+    "per": "Чисел в наборе",
+    "sets": "Наборов",
+    "unique": "Использовать каждое число только один раз во всех наборах",
+    "groups": "30 учеников · 6 групп по 5",
+    "short": "Нужно чисел — {need}, доступно — {left}. Расширьте диапазон или выберите меньше чисел.",
+    "description": "Выберите случайное число от 1 до 100 или создайте до 20 наборов без повторений. Исключите невыданные билеты или вставьте список из Excel."
+  },
+  "id": {
+    "title": "Generator beberapa set angka acak",
+    "action": "Buat beberapa set",
+    "example": "Dalam undian 6/45, setiap set berisi enam angka berbeda dari 1 hingga 45. Ada lima set dan angka bisa muncul lagi di set lain. Untuk membagi kelas, pilih opsi agar tiap nomor hanya dipakai sekali.",
+    "per": "Angka per set",
+    "sets": "Jumlah set",
+    "unique": "Gunakan setiap angka hanya sekali di seluruh set",
+    "groups": "30 siswa · 6 kelompok berisi 5 orang",
+    "short": "Perlu {need} angka, tetapi hanya tersisa {left}. Perluas rentang atau pilih lebih sedikit angka.",
+    "description": "Undi angka 1 sampai 100 atau buat hingga 20 set angka acak tanpa pengulangan. Kecualikan nomor tiket yang belum dibagikan atau tempel daftar dari Excel."
+  },
+  "tr": {
+    "title": "Birden fazla rastgele sayı grubu oluşturun",
+    "action": "Birden fazla grup çek",
+    "example": "6/45 çekilişinde 1 ile 45 arasından her satıra altı farklı sayı gelecek şekilde beş satır oluşturulur. Bir sayı başka bir satırda tekrar çıkabilir. Sınıfı gruplara ayırırken her numarayı yalnızca bir kez kullanın.",
+    "per": "Satırdaki sayı adedi",
+    "sets": "Satır sayısı",
+    "unique": "Her numarayı tüm satırlarda yalnızca bir kez kullan",
+    "groups": "30 öğrenci · 5 kişilik 6 grup",
+    "short": "{need} sayı gerekiyor, kalan sayı adedi {left}. Aralığı genişletin veya daha az sayı çekin.",
+    "description": "1 ile 100 arasında rastgele sayı çekin veya tekrarsız 20 gruba kadar sayı üretin. Dağıtılmayan biletleri hariç tutun ya da Excel’den liste yapıştırın."
+  },
+  "it": {
+    "title": "Generatore di serie di numeri casuali",
+    "action": "Estrai più serie",
+    "example": "Con 6/45 ottieni cinque serie di sei numeri diversi da 1 a 45. Lo stesso numero può uscire in un’altra serie. Per dividere la classe in gruppi, scegli di usare ogni numero una sola volta.",
+    "per": "Numeri per serie",
+    "sets": "Serie",
+    "unique": "Usa ogni numero una sola volta in tutte le serie",
+    "groups": "30 alunni · 6 gruppi da 5",
+    "short": "Servono {need} numeri e ne restano {left}. Amplia l’intervallo o estrai meno numeri.",
+    "description": "Estrai un numero casuale da 1 a 100 o genera fino a 20 serie senza ripetizioni. Escludi i biglietti non distribuiti o incolla un elenco da Excel."
+  },
+  "vi": {
+    "title": "Tạo nhiều bộ số ngẫu nhiên",
+    "action": "Tạo nhiều bộ số",
+    "example": "Với cách chọn 6/45, bạn có 5 bộ, mỗi bộ gồm 6 số khác nhau từ 1 đến 45. Một số có thể xuất hiện ở bộ khác. Khi chia nhóm trong lớp, hãy chọn cách chỉ dùng mỗi số một lần.",
+    "per": "Số lượng mỗi bộ",
+    "sets": "Số bộ",
+    "unique": "Chỉ dùng mỗi số một lần trong tất cả các bộ",
+    "groups": "30 học sinh · 6 nhóm, mỗi nhóm 5 bạn",
+    "short": "Cần {need} số nhưng chỉ còn {left}. Hãy mở rộng khoảng hoặc chọn ít số hơn.",
+    "description": "Chọn số ngẫu nhiên từ 1 đến 100 hoặc tạo tối đa 20 bộ số không trùng nhau. Loại các số vé chưa phát hoặc dán danh sách từ Excel."
+  },
+  "th": {
+    "title": "สุ่มตัวเลขหลายชุด",
+    "action": "สุ่มหลายชุด",
+    "example": "แบบ 6/45 จะสุ่ม 5 ชุด ชุดละ 6 ตัวเลขจาก 1 ถึง 45 ในชุดเดียวกันตัวเลขจะไม่ซ้ำกัน แต่อาจซ้ำกับชุดอื่นได้ ถ้าจะแบ่งกลุ่มนักเรียน ให้เลือกใช้แต่ละเลขเพียงครั้งเดียว",
+    "per": "จำนวนเลขต่อชุด",
+    "sets": "จำนวนชุด",
+    "unique": "ใช้แต่ละเลขเพียงครั้งเดียวในทุกชุดรวมกัน",
+    "groups": "นักเรียน 30 คน · 6 กลุ่ม กลุ่มละ 5 คน",
+    "short": "ต้องใช้ {need} หมายเลข แต่เหลือ {left} หมายเลข ให้ขยายช่วงหรือลดจำนวนที่สุ่ม",
+    "description": "สุ่มเลข 1 ถึง 100 หรือสร้างเลขแบบไม่ซ้ำได้สูงสุด 20 ชุด ระบุเลขบัตรที่ไม่ได้แจกเพื่อเว้นเลขนั้น หรือวางรายชื่อจาก Excel"
+  },
+  "nl": {
+    "title": "Meerdere reeksen willekeurige getallen",
+    "action": "Meerdere reeksen trekken",
+    "example": "Bij 6 uit 45 krijg je vijf reeksen met elk zes verschillende getallen van 1 tot en met 45. In een andere reeks kan hetzelfde getal terugkomen. Vink voor groepjes in de klas aan dat elk nummer maar één keer mag voorkomen.",
+    "per": "Getallen per reeks",
+    "sets": "Aantal reeksen",
+    "unique": "Elk nummer maar één keer gebruiken in alle reeksen samen",
+    "groups": "30 leerlingen · 6 groepjes van 5",
+    "short": "Je hebt {need} nummers nodig en er zijn er nog {left}. Vergroot het bereik of trek minder nummers.",
+    "description": "Trek een willekeurig getal van 1 tot 100 of maak tot 20 reeksen zonder herhalingen. Sla niet-uitgedeelde loten over of plak een lijst uit Excel."
+  }
+}

@@ -50,11 +50,37 @@ function check(lang, slug, html) {
       assert.equal(block.split(row).length, 2, context + ' second draw ' + rule);
     }
   }
+  // These are the only public preset fragments the task guide may use.
+  const quick = new Map();
+  if (slug === 'which-random-tool-to-use') {
+    const [heading, tip, ...labels] = require('./guide-quick-wheels.json')[lang];
+    assert.equal(labels.length, 4, context);
+    assert.ok([heading, tip, ...labels].every(s => s.trim() && !/[�<>]/.test(s)), context);
+    assert.ok(block.includes('<h3 id="quick-wheels" tabindex="-1">'+esc(heading)+'</h3><p>'+esc(tip)+'</p>'), context);
+    const links = block.split('<div class="lab-grid" data-quick-wheels>')[1].split('</div>')[0];
+    const anchors = [...links.matchAll(/<a href="([^"]+)" target="_blank" rel="noopener">([\s\S]*?)<\/a>/g)];
+    const sets = [['food-wheel',2,12],['food-wheel',3,6],['challenge-wheel',3,12],['challenge-wheel',4,12]];
+    assert.equal(anchors.length, sets.length, context+' quick wheels');
+    sets.forEach(([slug, index, count], i) => {
+      const path = base+slug+'/';
+      const url = path+'#set-'+index;
+      quick.set(url, path);
+      const [, href, body] = anchors[i];
+      assert.equal(href, url, context);
+      const page = fs.readFileSync('.'+path+'index.html','utf8');
+      const {wheel,lang:targetLang} = JSON.parse(page.match(/id="wc-data">([^<]+)</)[1]);
+      assert.equal(targetLang, lang, url);
+      assert.equal(wheel.slug, slug, url);
+      const names = wheel.sets[index];
+      assert.equal(names.length, count, url);
+      const sample = names.slice(0,2).map(name => '<bdi>'+esc(name)+'</bdi>').join(' · ');
+      assert.ok(body.includes('<bdi>'+esc(labels[i])+'</bdi><br><small>'+sample+'</small>'), url);
+    });
+  }
   assert.equal(html.split(block).length, 2, context + ' missing, stale or repeated example');
   for (const [, href] of block.matchAll(/<a\b[^>]*\bhref="(\/[^"]*)"/g)) {
     assert.ok(href.startsWith(base), context + ' wrong locale ' + href);
-    // Only the validated team exercise may append a numeric wheel fragment.
-    const path = slug === 'balanced-team-generator' && href === base + '#wheel-1-4' ? base : href;
+    const path = slug === 'balanced-team-generator' && href === base + '#wheel-1-4' ? base : (quick.get(href) || href);
     const route = path.slice(base.length);
     assert.match(route, /^(?:[a-z0-9-]+\/)?$/, context);
     const target = '.' + path + 'index.html';

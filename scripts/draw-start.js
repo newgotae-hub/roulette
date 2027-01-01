@@ -35,17 +35,19 @@ function add(page,lang,i,meta){
         });
       }
       const wheel=n=>link('#wheel-1-'+n,'1–'+n,true);
-      content='<h2>'+esc(t.numbers)+'</h2><div>'+[wheel(10),wheel(30),wheel(100),link('luckydraw/',lang==='ko'?'무작위 번호 추첨기':titles[1]),link('team-generator/',titles[3])].join('')+'</div>';
+      content='<h2>'+esc(t.numbers)+'</h2><div>'+[wheel(10),wheel(30),wheel(100),link('luckydraw/',lang==='ko'?'무작위 번호 추첨기':titles[1]),link('luckydraw/#number-sets',require('./number-sets').copy[lang].title,true),link('team-generator/',titles[3])].join('')+'</div>';
+      content+='<div>'+link('guides/which-random-tool-to-use/#quick-wheels',require('./guide-quick-wheels.json')[lang][0],true)+'</div>';
       page=page.replace('</body>',()=>wrap('save','<script defer src="'+asset('/assets/js/home-shelf.js')+'" data-saved="'+esc(t.saved)+'" data-save="'+esc(t.save)+'"></script>')+'</body>');
     }else{
-      if(lang==='ko')page=meta(page,'무작위 번호 추첨기 · 로또 랜덤 뽑기 6/45 | Randomly Pick',titles[1],
-        '1부터 45까지 로또 번호 6개를 무작위로 뽑거나 원하는 범위에서 번호를 추첨하세요. 경품 추첨은 엑셀 명단에서 이름을 가리고 당첨 번호만 공개할 수 있습니다.');
+      const title=lang==='ko'?'무작위 번호 추첨기 · 로또 랜덤 뽑기 6/45':titles[1];
+      page=meta(page,title+' | Randomly Pick',titles[1],require('./number-sets').copy[lang].description);
       content='<h2>'+esc(t.question)+'</h2><p>'+esc(t.answer)+'</p><div>'+link('#wheel-1-45',t.numbers+' · 1–45',true)+link('team-generator/',titles[3])+'</div>';
     }
     const marker='<div data-tool-editorial="1"';
     if(!page.includes(marker))throw Error('Missing editorial '+lang);
     page=page.replace(marker,()=>wrap('links','<section class="draw-start">'+content+'</section>')+marker);
   }
+  if(i===1)page=require('./number-sets').attach(page,lang,wrap);
   return page.replace('</head>',()=>wrap('style','<link rel="stylesheet" href="'+asset('/assets/css/draw-start.css')+'">')+'</head>');
 }
 module.exports={strip,add};
